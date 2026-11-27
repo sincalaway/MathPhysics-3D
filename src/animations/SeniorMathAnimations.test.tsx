@@ -1,0 +1,36 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import ArithmeticSequenceAnimation from './ArithmeticSequenceAnimation';
+import UnitCircleTrigAnimation from './UnitCircleTrigAnimation';
+import type { AnimationProps } from './types';
+
+const baseProps: AnimationProps = { params: {}, progress: 1, quality: 'medium' };
+
+describe('阶段四高中数学专属动画', () => {
+  it('单位圆按目标角和进度同步显示投影及正弦曲线坐标', () => {
+    render(<UnitCircleTrigAnimation {...baseProps} params={{ angle: 90 }} />);
+    expect(screen.getByRole('img', { name: /单位圆角度 90\.0 度，余弦 0\.000，正弦 1\.000/ })).toBeInTheDocument();
+    expect(screen.getByText('cos θ = 0.000')).toBeInTheDocument();
+    expect(screen.getByText('sin θ = 1.000')).toBeInTheDocument();
+  });
+
+  it('单位圆进度中点与目标角参数组合为当前演示角', () => {
+    render(<UnitCircleTrigAnimation {...baseProps} progress={0.5} params={{ angle: 90 }} />);
+    expect(screen.getByText('θ = 45.0°')).toBeInTheDocument();
+    expect(screen.getByText('sin θ = 0.707')).toBeInTheDocument();
+  });
+
+  it('等差数列按参数计算每项、首末项配对与前 n 项和', () => {
+    render(<ArithmeticSequenceAnimation {...baseProps} params={{ firstTerm: 3, difference: 2, termCount: 6 }} />);
+    expect(screen.getByRole('img', { name: /6 项等差数列，首项 3，公差 2，第 6 项为 13，前 6 项和为 48/ })).toBeInTheDocument();
+    expect(screen.getByText('a₆ = 3 + (6 − 1) × 2 = 13')).toBeInTheDocument();
+    expect(screen.getByText('a₁ + a₆ = 3 + 13 = 16')).toBeInTheDocument();
+    expect(screen.getByText('S₆ = 6 × (3 + 13) ÷ 2 = 48')).toBeInTheDocument();
+  });
+
+  it('奇数项进度能够定位中间项并保留求和公式', () => {
+    render(<ArithmeticSequenceAnimation {...baseProps} progress={0.4} params={{ firstTerm: 2, difference: 3, termCount: 5 }} />);
+    expect(screen.getByText('a₃ = 2 + (3 − 1) × 3 = 8')).toBeInTheDocument();
+    expect(screen.getByText('S₅ = 5 × (2 + 14) ÷ 2 = 40')).toBeInTheDocument();
+  });
+});

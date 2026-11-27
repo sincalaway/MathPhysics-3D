@@ -1,0 +1,305 @@
+export function cuboidVolume(length: number, width: number, height: number): number {
+  if ([length, width, height].some((value) => !Number.isFinite(value) || value < 0)) {
+    throw new RangeError('长、宽、高必须是非负有限数值');
+  }
+  return length * width * height;
+}
+
+export function linearValue(slope: number, intercept: number, x: number): number {
+  if ([slope, intercept, x].some((value) => !Number.isFinite(value))) {
+    throw new RangeError('斜率、截距和自变量必须是有限数值');
+  }
+  return slope * x + intercept;
+}
+
+export function uniformDistance(speed: number, time: number): number {
+  if (![speed, time].every(Number.isFinite) || speed < 0 || time < 0) {
+    throw new RangeError('速度和时间必须是非负有限数值');
+  }
+  return speed * time;
+}
+
+export function densityGramsPerCubicCentimeter(massGram: number, volumeCm3: number): number {
+  if (!Number.isFinite(massGram) || massGram < 0 || !Number.isFinite(volumeCm3) || volumeCm3 <= 0) {
+    throw new RangeError('质量必须是非负有限数值，体积必须是正的有限数值');
+  }
+  const density = massGram / volumeCm3;
+  if (!Number.isFinite(density)) throw new RangeError('计算得到的密度超出有限数值范围');
+  return density;
+}
+
+export function reflectionAngle(incidentAngleDegrees: number): number {
+  if (!Number.isFinite(incidentAngleDegrees) || incidentAngleDegrees < 0 || incidentAngleDegrees > 90) {
+    throw new RangeError('入射角必须是 0° 到 90° 之间的有限角度，并以法线为基准');
+  }
+  return incidentAngleDegrees;
+}
+
+export function ohmicCurrent(voltage: number, resistance: number): number {
+  if (!Number.isFinite(voltage) || voltage < 0 || !Number.isFinite(resistance) || resistance <= 0) {
+    throw new RangeError('电压必须是非负有限数值，电阻必须是正的有限数值');
+  }
+  const current = voltage / resistance;
+  if (!Number.isFinite(current)) throw new RangeError('计算得到的电流超出有限数值范围');
+  return current;
+}
+
+export type HorizontalProjectileState = {
+  time: number;
+  flightTime: number;
+  range: number;
+  x: number;
+  y: number;
+  verticalVelocity: number;
+};
+
+export function horizontalProjectileState(
+  initialHeight: number,
+  horizontalSpeed: number,
+  time: number,
+  gravity = 9.8,
+): HorizontalProjectileState {
+  if (![initialHeight, horizontalSpeed, time, gravity].every(Number.isFinite)
+    || initialHeight <= 0 || horizontalSpeed < 0 || time < 0 || gravity <= 0) {
+    throw new RangeError('高度和重力加速度必须为正，水平速度与时间必须为非负有限数值');
+  }
+  const flightTime = Math.sqrt(2 * initialHeight / gravity);
+  if (time > flightTime) throw new RangeError('时间不能超过物体到达地面的飞行时间');
+  const range = horizontalSpeed * flightTime;
+  const x = horizontalSpeed * time;
+  const y = Math.max(0, initialHeight - 0.5 * gravity * time ** 2);
+  const verticalVelocity = -gravity * time;
+  if (![flightTime, range, x, y, verticalVelocity].every(Number.isFinite)) {
+    throw new RangeError('平抛模型计算结果超出有限数值范围');
+  }
+  return { time, flightTime, range, x, y, verticalVelocity };
+}
+
+export type NewtonSecondLawState = {
+  acceleration: number;
+  velocity: number;
+  displacement: number;
+};
+
+export function newtonSecondLawState(massKg: number, netForceN: number, time: number): NewtonSecondLawState {
+  if (![massKg, netForceN, time].every(Number.isFinite) || massKg <= 0 || time < 0) {
+    throw new RangeError('质量必须为正，合力可带方向符号，时间必须为非负有限数值');
+  }
+  const acceleration = netForceN / massKg;
+  const velocity = acceleration * time;
+  const displacement = 0.5 * acceleration * time ** 2;
+  if (![acceleration, velocity, displacement].every(Number.isFinite)) {
+    throw new RangeError('牛顿第二定律模型计算结果超出有限数值范围');
+  }
+  return { acceleration, velocity, displacement };
+}
+
+export type MechanicalEnergyDropState = {
+  height: number;
+  potentialEnergy: number;
+  kineticEnergy: number;
+  totalEnergy: number;
+  speed: number;
+  verticalVelocity: number;
+};
+
+export function mechanicalEnergyDropState(
+  massKg: number,
+  initialHeight: number,
+  progress: number,
+  gravity = 9.8,
+): MechanicalEnergyDropState {
+  if (![massKg, initialHeight, progress, gravity].every(Number.isFinite)
+    || massKg <= 0 || initialHeight <= 0 || progress < 0 || progress > 1 || gravity <= 0) {
+    throw new RangeError('质量、高度和重力加速度必须为正，进度必须在 0 到 1 之间');
+  }
+  const height = initialHeight * (1 - progress);
+  const potentialEnergy = massKg * gravity * height;
+  const kineticEnergy = massKg * gravity * (initialHeight - height);
+  const totalEnergy = massKg * gravity * initialHeight;
+  const speed = Math.sqrt(2 * gravity * (initialHeight - height));
+  const verticalVelocity = speed === 0 ? 0 : -speed;
+  if (![height, potentialEnergy, kineticEnergy, totalEnergy, speed, verticalVelocity].every(Number.isFinite)) {
+    throw new RangeError('机械能模型计算结果超出有限数值范围');
+  }
+  return { height, potentialEnergy, kineticEnergy, totalEnergy, speed, verticalVelocity };
+}
+
+export type InelasticCollisionState = {
+  momentum1Before: number;
+  momentum2Before: number;
+  totalMomentumBefore: number;
+  finalVelocity: number;
+  totalMomentumAfter: number;
+  initialKineticEnergy: number;
+  finalKineticEnergy: number;
+  kineticEnergyLoss: number;
+};
+
+export function perfectlyInelasticCollisionState(
+  mass1Kg: number,
+  mass2Kg: number,
+  velocity1Before: number,
+  velocity2Before: number,
+): InelasticCollisionState {
+  if (![mass1Kg, mass2Kg, velocity1Before, velocity2Before].every(Number.isFinite)
+    || mass1Kg <= 0 || mass2Kg <= 0) {
+    throw new RangeError('两物体质量必须为正的有限数值，碰前速度可带方向符号且必须有限');
+  }
+  const momentum1Before = mass1Kg * velocity1Before;
+  const momentum2Before = mass2Kg * velocity2Before;
+  const totalMomentumBefore = momentum1Before + momentum2Before;
+  const finalVelocity = totalMomentumBefore / (mass1Kg + mass2Kg);
+  const totalMomentumAfter = (mass1Kg + mass2Kg) * finalVelocity;
+  const initialKineticEnergy = 0.5 * mass1Kg * velocity1Before ** 2 + 0.5 * mass2Kg * velocity2Before ** 2;
+  const finalKineticEnergy = 0.5 * (mass1Kg + mass2Kg) * finalVelocity ** 2;
+  const kineticEnergyLoss = 0.5 * (mass1Kg * mass2Kg / (mass1Kg + mass2Kg))
+    * (velocity1Before - velocity2Before) ** 2;
+  const results = [momentum1Before, momentum2Before, totalMomentumBefore, finalVelocity,
+    totalMomentumAfter, initialKineticEnergy, finalKineticEnergy, kineticEnergyLoss];
+  if (!results.every(Number.isFinite)) throw new RangeError('完全非弹性碰撞计算结果超出有限数值范围');
+  return {
+    momentum1Before,
+    momentum2Before,
+    totalMomentumBefore,
+    finalVelocity,
+    totalMomentumAfter,
+    initialKineticEnergy,
+    finalKineticEnergy,
+    kineticEnergyLoss,
+  };
+}
+
+export type UniformCircularMotionState = {
+  time: number;
+  period: number | null;
+  angleRadians: number;
+  angularSpeed: number;
+  positionX: number;
+  positionY: number;
+  velocityX: number;
+  velocityY: number;
+  centripetalAcceleration: number;
+  accelerationX: number;
+  accelerationY: number;
+  centripetalForce: number;
+};
+
+export function uniformCircularMotionState(
+  massKg: number,
+  radiusM: number,
+  speedMPerS: number,
+  progress: number,
+): UniformCircularMotionState {
+  if (![massKg, radiusM, speedMPerS, progress].every(Number.isFinite)
+    || massKg <= 0 || radiusM <= 0 || speedMPerS < 0 || progress < 0 || progress > 1) {
+    throw new RangeError('质量和半径必须为正，速率须为非负，进度须在 0 到 1 之间；输入必须有限');
+  }
+  const angularSpeed = speedMPerS / radiusM;
+  const period = speedMPerS === 0 ? null : 2 * Math.PI / angularSpeed;
+  const time = period === null ? 0 : progress * period;
+  const angleRadians = speedMPerS === 0 ? 0 : 2 * Math.PI * progress;
+  const positionX = radiusM * Math.cos(angleRadians);
+  const positionY = radiusM * Math.sin(angleRadians);
+  const velocityX = -speedMPerS * Math.sin(angleRadians);
+  const velocityY = speedMPerS * Math.cos(angleRadians);
+  const centripetalAcceleration = speedMPerS ** 2 / radiusM;
+  const accelerationX = -centripetalAcceleration * Math.cos(angleRadians);
+  const accelerationY = -centripetalAcceleration * Math.sin(angleRadians);
+  const centripetalForce = massKg * centripetalAcceleration;
+  const results = [angularSpeed, time, angleRadians, positionX, positionY, velocityX, velocityY,
+    centripetalAcceleration, accelerationX, accelerationY, centripetalForce];
+  if (!results.every(Number.isFinite) || (period !== null && !Number.isFinite(period))) {
+    throw new RangeError('匀速圆周运动计算结果超出有限数值范围');
+  }
+  return {
+    time,
+    period,
+    angleRadians,
+    angularSpeed,
+    positionX,
+    positionY,
+    velocityX,
+    velocityY,
+    centripetalAcceleration,
+    accelerationX,
+    accelerationY,
+    centripetalForce,
+  };
+}
+
+export type UniformElectricFieldEndpoint = 'upper-plate' | 'lower-plate' | 'right-edge';
+
+export type UniformElectricFieldState = {
+  time: number;
+  eventTime: number;
+  exitTime: number;
+  plateImpactTime: number | null;
+  positionX: number;
+  positionY: number;
+  horizontalVelocity: number;
+  verticalVelocity: number;
+  electricForceY: number;
+  accelerationY: number;
+  endpoint: UniformElectricFieldEndpoint;
+};
+
+/**
+ * Ideal 2D motion in a uniform field directed along +y. The particle starts
+ * at the field-region midpoint with a positive horizontal velocity and zero
+ * vertical velocity. The model stops at the first plate impact or right edge.
+ */
+export function uniformElectricFieldState(
+  massKg: number,
+  chargeC: number,
+  fieldStrengthNPerC: number,
+  initialHorizontalSpeedMPerS: number,
+  progress: number,
+  plateLengthM = 0.4,
+  plateGapM = 0.08,
+): UniformElectricFieldState {
+  if (![massKg, chargeC, fieldStrengthNPerC, initialHorizontalSpeedMPerS,
+    progress, plateLengthM, plateGapM].every(Number.isFinite)
+    || massKg <= 0 || fieldStrengthNPerC < 0 || initialHorizontalSpeedMPerS <= 0
+    || progress < 0 || progress > 1 || plateLengthM <= 0 || plateGapM <= 0) {
+    throw new RangeError('质量、板长和板间距必须为正；电场强度须非负，水平初速度须为正，进度须在 0 到 1 之间；输入必须有限');
+  }
+
+  const electricForceY = chargeC * fieldStrengthNPerC;
+  const accelerationY = electricForceY / massKg;
+  const exitTime = plateLengthM / initialHorizontalSpeedMPerS;
+  // From the centerline, |y| = gap/2 at t = sqrt(gap / |a_y|).
+  const plateImpactTime = accelerationY === 0 ? null : Math.sqrt(plateGapM / Math.abs(accelerationY));
+  const hitsPlateFirst = plateImpactTime !== null && plateImpactTime <= exitTime;
+  const eventTime = hitsPlateFirst ? plateImpactTime : exitTime;
+  const time = progress * eventTime;
+  const endpoint: UniformElectricFieldEndpoint = hitsPlateFirst
+    ? accelerationY > 0 ? 'upper-plate' : 'lower-plate'
+    : 'right-edge';
+  const positionX = progress === 1 && !hitsPlateFirst
+    ? plateLengthM
+    : initialHorizontalSpeedMPerS * time;
+  const positionY = progress === 1 && hitsPlateFirst
+    ? (endpoint === 'upper-plate' ? 1 : -1) * plateGapM / 2
+    : 0.5 * accelerationY * time ** 2;
+  const verticalVelocity = accelerationY * time;
+
+  const results = [electricForceY, accelerationY, exitTime, eventTime, time,
+    positionX, positionY, verticalVelocity, ...(plateImpactTime === null ? [] : [plateImpactTime])];
+  if (!results.every(Number.isFinite)) {
+    throw new RangeError('匀强电场模型计算结果超出有限数值范围');
+  }
+  return {
+    time,
+    eventTime,
+    exitTime,
+    plateImpactTime,
+    positionX,
+    positionY,
+    horizontalVelocity: initialHorizontalSpeedMPerS,
+    verticalVelocity,
+    electricForceY,
+    accelerationY,
+    endpoint,
+  };
+}

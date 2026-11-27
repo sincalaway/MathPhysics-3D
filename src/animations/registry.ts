@@ -1,0 +1,26 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import type { AnimationType } from '../types/topic';
+import type { AnimationProps } from './types';
+
+export const animationRegistry: Record<AnimationType, LazyExoticComponent<ComponentType<AnimationProps>>> = {
+  'cuboid-3d': lazy(() => import('./CuboidVolumeAnimation')),
+  'function-2d': lazy(() => import('./LinearFunctionAnimation')),
+  'physics-motion': lazy(() => import('./UniformMotionAnimation')),
+  'fraction-model-2d': lazy(() => import('./FractionComparisonAnimation').then((module) => ({ default: module.FractionComparisonAnimation }))),
+  'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),
+  'triangle-area-2d': lazy(() => import('./TriangleAreaAnimation').then((module) => ({ default: module.TriangleAreaAnimation }))),
+  'parallelogram-area-2d': lazy(() => import('./ParallelogramAreaAnimation').then((module) => ({ default: module.ParallelogramAreaAnimation }))),
+  'linear-equation-2d': lazy(() => import('./LinearEquationAnimation')),
+  'pythagorean-proof-2d': lazy(() => import('./PythagoreanProofAnimation')),
+  'unit-circle-2d': lazy(() => import('./UnitCircleTrigAnimation')),
+  'arithmetic-sequence-2d': lazy(() => import('./ArithmeticSequenceAnimation')),
+  'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
+  'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
+  'ohms-law-2d': lazy(() => import('./OhmsLawAnimation')),
+  'projectile-motion-2d': lazy(() => import('./HorizontalProjectileAnimation')),
+  'newtons-second-law-2d': lazy(() => import('./NewtonsSecondLawAnimation')),
+  'mechanical-energy-2d': lazy(() => import('./MechanicalEnergyAnimation')),
+  'momentum-conservation-2d': lazy(() => import('./MomentumConservationAnimation')),
+  'uniform-circular-motion-2d': lazy(() => import('./UniformCircularMotionAnimation')),
+  'uniform-electric-field-2d': lazy(() => import('./UniformElectricFieldAnimation')),
+};

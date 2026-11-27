@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { cuboidVolume, densityGramsPerCubicCentimeter, linearValue, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
+
+describe('阶段一数值模型', () => {
+  it('计算长方体体积，并拒绝负数或非有限参数', () => {
+    expect(cuboidVolume(4, 3, 2)).toBe(24);
+    expect(cuboidVolume(0, 3, 2)).toBe(0);
+    expect(() => cuboidVolume(-1, 2, 3)).toThrow(RangeError);
+    expect(() => cuboidVolume(Number.NaN, 2, 3)).toThrow(RangeError);
+  });
+
+  it('计算一次函数值', () => {
+    expect(linearValue(2, 1, 3)).toBe(7);
+    expect(linearValue(0, -2, 10)).toBe(-2);
+    expect(() => linearValue(1, Number.POSITIVE_INFINITY, 2)).toThrow(RangeError);
+  });
+
+  it('计算匀速运动路程，拒绝负速度或负时间', () => {
+    expect(uniformDistance(6, 6)).toBe(36);
+    expect(uniformDistance(0, 6)).toBe(0);
+    expect(() => uniformDistance(-1, 2)).toThrow(RangeError);
+    expect(() => uniformDistance(1, -2)).toThrow(RangeError);
+  });
+
+  it('按质量除以体积计算密度，并拒绝零体积或非法质量', () => {
+    expect(densityGramsPerCubicCentimeter(270, 100)).toBe(2.7);
+    expect(densityGramsPerCubicCentimeter(0, 10)).toBe(0);
+    expect(() => densityGramsPerCubicCentimeter(1, 0)).toThrow(RangeError);
+    expect(() => densityGramsPerCubicCentimeter(-1, 10)).toThrow(RangeError);
+    expect(() => densityGramsPerCubicCentimeter(1, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+  });
+
+  it('平面镜反射角等于相对法线测量的入射角，并限制有效角度', () => {
+    expect(reflectionAngle(0)).toBe(0);
+    expect(reflectionAngle(45)).toBe(45);
+    expect(reflectionAngle(90)).toBe(90);
+    expect(() => reflectionAngle(-1)).toThrow(RangeError);
+    expect(() => reflectionAngle(91)).toThrow(RangeError);
+  });
+
+  it('用欧姆定律 I=U/R 计算电流并拒绝零电阻', () => {
+    expect(ohmicCurrent(6, 20)).toBe(0.3);
+    expect(ohmicCurrent(0, 20)).toBe(0);
+    expect(() => ohmicCurrent(-1, 20)).toThrow(RangeError);
+    expect(() => ohmicCurrent(6, 0)).toThrow(RangeError);
+    expect(() => ohmicCurrent(Number.NaN, 20)).toThrow(RangeError);
+  });
+});

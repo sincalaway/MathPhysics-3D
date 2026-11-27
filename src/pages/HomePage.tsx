@@ -1,0 +1,317 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, Box, Circle, FunctionSquare, Search, Sparkles, Square, Triangle, Waypoints, Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { topics } from '../data/topics';
+import { primaryMathGrades } from '../data/primary-math/curriculum';
+import { juniorMathGrades } from '../data/junior-math/curriculum';
+import { seniorMathDirectory } from '../data/senior-math/curriculum';
+import { searchTopics } from '../lib/search';
+import { DeferredFormulaPreview } from '../components/DeferredFormulaPreview';
+import { useLearningStore } from '../stores/learningStore';
+import type { AnimationType, Topic } from '../types/topic';
+
+type Filter = 'all' | 'math' | 'physics' | 'favorites' | 'completed';
+const icons: Record<AnimationType, typeof Box> = {
+  'cuboid-3d': Box,
+  'function-2d': FunctionSquare,
+  'physics-motion': Waypoints,
+  'fraction-model-2d': Circle,
+  'rectangle-measure-2d': Square,
+  'triangle-area-2d': Triangle,
+  'parallelogram-area-2d': Square,
+  'linear-equation-2d': FunctionSquare,
+  'pythagorean-proof-2d': Triangle,
+  'unit-circle-2d': Circle,
+  'arithmetic-sequence-2d': FunctionSquare,
+  'density-measure-2d': Box,
+  'reflection-2d': Waypoints,
+  'ohms-law-2d': Zap,
+  'projectile-motion-2d': Waypoints,
+  'newtons-second-law-2d': Zap,
+  'mechanical-energy-2d': Circle,
+  'momentum-conservation-2d': Waypoints,
+  'uniform-circular-motion-2d': Circle,
+  'uniform-electric-field-2d': Zap,
+};
+const animationLabels: Record<AnimationType, string> = {
+  'cuboid-3d': '3D 体积模型',
+  'function-2d': '2D 函数图像',
+  'physics-motion': '运动过程模拟',
+  'fraction-model-2d': '分数条形模型',
+  'rectangle-measure-2d': '面积格点演示',
+  'triangle-area-2d': '三角形拼接推导',
+  'parallelogram-area-2d': '剪拼面积转化',
+  'linear-equation-2d': '等式变形步骤',
+  'pythagorean-proof-2d': '勾股面积证明',
+  'unit-circle-2d': '单位圆与正弦曲线',
+  'arithmetic-sequence-2d': '数列项与配对求和',
+  'density-measure-2d': '天平与排水法测密度',
+  'reflection-2d': '平面镜光路与法线',
+  'ohms-law-2d': '简单电路与电流计算',
+  'projectile-motion-2d': '平抛运动分解与轨迹',
+  'newtons-second-law-2d': '一维合力与加速度',
+  'mechanical-energy-2d': '重力势能与动能转化',
+  'momentum-conservation-2d': '碰撞过程与动量/动能对照',
+  'uniform-circular-motion-2d': '切向速度与向心加速度',
+  'uniform-electric-field-2d': '匀强电场与粒子轨迹',
+};
+
+function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {
+  const Icon = icons[topic.animationType];
+  return (
+    <Link to={`/topic/${topic.id}`} className="topic-card" style={{ animationDelay: `${index * 70}ms` }}>
+      <div className="topic-card-top">
+        <span className={`topic-icon topic-icon--${topic.subject}`}><Icon size={19} strokeWidth={1.8} /></span>
+        <span className="topic-subject">{topic.stage === 'primary' ? `小学数学 · ${topic.grade}` : topic.stage === 'junior' ? `${topic.subject === 'physics' ? '初中物理' : '初中数学'} · ${topic.grade.replace('（常见编排参考）', '')}` : topic.stage === 'senior' ? `${topic.subject === 'physics' ? '高中物理 · 阶段六' : '高中数学 · 阶段四'}` : topic.subject === 'math' ? '数学 · 工程演示' : '物理 · 工程演示'}</span>
+        <ArrowRight className="card-arrow" size={17} />
+      </div>
+      <h3>{topic.title}</h3>
+      <p>{topic.summary}</p>
+      <DeferredFormulaPreview formula={topic.formulaLatex} />
+      <div className="topic-card-bottom">
+        <span>{animationLabels[topic.animationType]}</span>
+        <span className="topic-card-statuses">{isFavorite && <span className="topic-state-badge">已收藏</span>}{isCompleted && <span className="topic-state-badge topic-state-badge--complete">已学完</span>}<span className="draft-badge">草稿待核验</span></span>
+      </div>
+    </Link>
+  );
+}
+
+export function HomePage() {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const favoriteTopicIds = useLearningStore((state) => state.favoriteTopicIds);
+  const completedTopicIds = useLearningStore((state) => state.completedTopicIds);
+  const primaryTopics = useMemo(() => topics.filter((topic) => topic.stage === 'primary'), []);
+  const juniorMathTopics = useMemo(() => topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math'), []);
+  const juniorPhysicsTopics = useMemo(() => topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics'), []);
+  const seniorTopics = useMemo(() => topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math'), []);
+  const seniorPhysicsTopics = useMemo(() => topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics'), []);
+  const results = useMemo(() => searchTopics(topics, query).filter((topic) => {
+    if (filter === 'favorites') return favoriteTopicIds.includes(topic.id);
+    if (filter === 'completed') return completedTopicIds.includes(topic.id);
+    return filter === 'all' || topic.subject === filter;
+  }), [query, filter, favoriteTopicIds, completedTopicIds]);
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
+
+  return (
+    <>
+      <section className="hero-section">
+        <div className="hero-glow hero-glow--one" />
+        <div className="hero-glow hero-glow--two" />
+        <div className="hero-content page-width">
+          <div className="hero-copy">
+            <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> QUALITY & EXPERIENCE · STAGE 07 IN PROGRESS</span>
+            <h1>让公式，<br /><span>动起来。</span></h1>
+            <p>阶段七逐步完善按需加载、收藏与学习进度记录，以及键盘可达性；课程内容和专属动画仍按阶段逐项推进，不批量生成或提前审核。</p>
+            <a href="#senior-physics-catalog" className="hero-cta">查看高中物理首批 <ArrowDown size={16} /></a>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="orbit orbit--outer"><span /></div>
+            <div className="orbit orbit--inner"><span /></div>
+            <div className="hero-cube"><div className="cube-face cube-face--front">∫</div><div className="cube-face cube-face--side">π</div><div className="cube-face cube-face--top">Δ</div></div>
+            <div className="floating-formula floating-formula--one">y = kx + b</div>
+            <div className="floating-formula floating-formula--two">S = b × h</div>
+            <div className="hero-coordinate"><i /><i /><i /><span>x</span><b>y</b></div>
+            <div className="hero-note"><Sparkles size={13} /> 交互式学习</div>
+          </div>
+        </div>
+        <div className="hero-bottom page-width">
+          <div className="hero-stat"><strong>{String(topics.length).padStart(2, '0')}</strong><span>结构化知识点</span></div>
+          <div className="hero-stat"><strong>{String(primaryTopics.length).padStart(2, '0')}</strong><span>小学数学首批</span></div>
+          <div className="hero-stat"><strong>{String(juniorMathTopics.length).padStart(2, '0')}</strong><span>初中数学首批</span></div>
+          <div className="hero-stat"><strong>{String(juniorPhysicsTopics.length).padStart(2, '0')}</strong><span>初中物理首批</span></div>
+          <div className="hero-stat"><strong>{String(seniorTopics.length).padStart(2, '0')}</strong><span>高中数学首批</span></div>
+          <div className="hero-stat"><strong>{String(seniorPhysicsTopics.length).padStart(2, '0')}</strong><span>高中物理首批</span></div>
+          <div className="hero-scroll">向下探索 <span /></div>
+        </div>
+      </section>
+
+      <section className="primary-catalog-section page-width" id="primary-catalog" aria-labelledby="primary-catalog-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> PRIMARY MATHEMATICS · GRADES 1–6</span>
+            <h2 id="primary-catalog-heading">小学数学 · 一至六年级</h2>
+            <p>按 2022 年课程标准的学段框架搭建目录，逐步补充知识点、公式、练习与专属动画。</p>
+          </div>
+          <span className="result-count">06 <small>年级</small></span>
+        </div>
+        <div className="grade-grid">
+          {primaryMathGrades.map((grade) => (
+            <article className="grade-card" key={grade.grade}>
+              <div className="grade-card-heading"><strong>{grade.grade}</strong><span>{grade.learningBand}</span></div>
+              <ul>{grade.focusAreas.map((area) => <li key={area}>{area}</li>)}</ul>
+              <div className="grade-planned"><span>后续目录</span><p>{grade.plannedTopics.join(' · ')}</p></div>
+            </article>
+          ))}
+        </div>
+        <div className="primary-launches">
+          <div><span className="eyebrow">FIRST INTERACTIVE SET</span><h3>本轮首批可交互知识点</h3></div>
+          <div className="primary-launch-links">
+            {primaryTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.grade.replace('（常见编排参考）', '')}</small><ArrowRight size={14} /></Link>)}
+          </div>
+        </div>
+        <p className="curriculum-note"><strong>目录说明：</strong>年级分布仅为常见教学编排参考，不是课程标准对具体年级的统一规定；课标按学段组织要求，不同教材版本、地区与学校进度可能有差异，请以所用教材为准。当前只完成首批四个知识点，其余仍在规划中。</p>
+      </section>
+
+      <section className="primary-catalog-section page-width junior-catalog-section" id="junior-catalog" aria-labelledby="junior-catalog-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR MATHEMATICS · GRADES 7–9</span>
+            <h2 id="junior-catalog-heading">初中数学 · 七至九年级</h2>
+            <p>依第四学段建立参考目录；本轮先交付函数、方程和几何证明三类核心模型。</p>
+          </div>
+          <span className="result-count">03 <small>年级</small></span>
+        </div>
+        <div className="grade-grid">
+          {juniorMathGrades.map((grade) => (
+            <article className="grade-card" key={grade.grade}>
+              <div className="grade-card-heading"><strong>{grade.grade}</strong><span>{grade.learningBand}</span></div>
+              <ul>{grade.focusAreas.map((area) => <li key={area}>{area}</li>)}</ul>
+              <div className="grade-planned"><span>后续目录</span><p>{grade.plannedTopics.join(' · ')}</p></div>
+            </article>
+          ))}
+        </div>
+        <div className="primary-launches">
+          <div><span className="eyebrow">FIRST JUNIOR SET</span><h3>本轮首批可交互知识点</h3></div>
+          <div className="primary-launch-links">
+            {juniorMathTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
+          </div>
+        </div>
+        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。三条首批内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
+      </section>
+
+      <section className="primary-catalog-section page-width senior-catalog-section" id="senior-catalog" aria-labelledby="senior-catalog-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> SENIOR MATHEMATICS · STAGE 04</span>
+            <h2 id="senior-catalog-heading">高中数学 · 分批建设</h2>
+            <p>先交付三角函数与数列两个专属演示，其他主题继续按知识点逐项建设。</p>
+          </div>
+          <span className="result-count">{String(seniorTopics.length).padStart(2, '0')} <small>首批</small></span>
+        </div>
+        <div className="grade-grid senior-scope-grid">
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>已有专属交互</span></div>
+            <ul>{seniorMathDirectory.firstSet.map((item) => <li key={item}>{item}</li>)}</ul>
+            <div className="grade-planned"><span>当前记录</span><p>2 条高中数学草稿；均可进入详情页调节参数、观察图形并提交练习。</p></div>
+          </article>
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>后续路线</strong><span>规划中，不计入已覆盖</span></div>
+            <ul>{seniorMathDirectory.laterAreas.map((item) => <li key={item}>{item}</li>)}</ul>
+            <div className="grade-planned"><span>范围说明</span><p>这里只列宽泛方向，不表示已经建立完整高中数学目录。</p></div>
+          </article>
+        </div>
+        <div className="primary-launches">
+          <div><span className="eyebrow">FIRST SENIOR SET</span><h3>本轮可交互知识点</h3></div>
+          <div className="primary-launch-links">
+            {seniorTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
+          </div>
+        </div>
+        <p className="curriculum-note"><strong>课程说明：</strong>{seniorMathDirectory.note}高中数学内容按主题逐步扩充；具体教材版本与教学模块映射尚待核对，所有首批条目仍为草稿，未经过教师或学科专家审核。</p>
+      </section>
+
+      <section className="primary-catalog-section page-width junior-physics-catalog-section" id="junior-physics-catalog" aria-labelledby="junior-physics-catalog-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
+            <h2 id="junior-physics-catalog-heading">初中物理 · 首批三项</h2>
+            <p>先做密度、光的反射和欧姆定律三个代表模型，逐项核对单位、方向、适用条件与数值关系。</p>
+          </div>
+          <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
+        </div>
+        <div className="grade-grid senior-scope-grid">
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>各有专属交互</span></div>
+            <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
+            <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体。</p></div>
+          </article>
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
+            <ul><li>力与运动、压强、浮力和简单机械</li><li>热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
+            <div className="grade-planned"><span>范围说明</span><p>仅作路线提示；本轮不生成这些知识点或动画。</p></div>
+          </article>
+        </div>
+        <div className="primary-launches">
+          <div><span className="eyebrow">FIRST JUNIOR PHYSICS SET</span><h3>本轮可交互知识点</h3></div>
+          <div className="primary-launch-links">
+            {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
+          </div>
+        </div>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；三条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。热学、电磁、力学其他主题继续留待后续逐项开发。</p>
+      </section>
+
+      <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批六项</h2>
+            <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
+          </div>
+          <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
+        </div>
+        <div className="grade-grid senior-scope-grid">
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>六种专属交互</span></div>
+            <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
+            <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
+          </article>
+          <article className="grade-card">
+            <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
+            <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场与电磁感应</li><li>波动、热学与近代物理</li></ul>
+            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的六项内容。</p></div>
+          </article>
+        </div>
+        <div className="primary-launches">
+          <div><span className="eyebrow">FIRST SENIOR PHYSICS SET</span><h3>本轮可交互知识点</h3></div>
+          <div className="primary-launch-links">
+            {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
+          </div>
+        </div>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；五条记录均为草稿，自动测试不等于教师或学科专家审核。电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
+      </section>
+
+      <section className="library-section page-width" id="library">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow"><span className="eyebrow-line" /> KNOWLEDGE LIBRARY</span>
+            <h2>从一个概念开始</h2>
+            <p>搜索知识点、年级、公式或变量；进入详情页，调整参数并观察结果。</p>
+          </div>
+          <span className="result-count" aria-live="polite" aria-atomic="true">{results.length.toString().padStart(2, '0')} <small>/ {topics.length.toString().padStart(2, '0')}</small></span>
+        </div>
+        <div className="library-tools">
+          <label className="search-box">
+            <Search size={18} aria-hidden="true" />
+            <input ref={searchInput} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索知识点、公式、年级或符号…" aria-label="搜索知识点、公式或符号" />
+            <kbd>Ctrl / ⌘ K</kbd>
+          </label>
+          <div className="filter-tabs" role="group" aria-label="按学科或学习状态筛选">
+            {([{ id: 'all', label: '全部' }, { id: 'math', label: '数学' }, { id: 'physics', label: '物理' }, { id: 'favorites', label: '收藏' }, { id: 'completed', label: '已学完' }] satisfies { id: Filter; label: string }[]).map(({ id, label }) => (
+              <button key={id} type="button" className={filter === id ? 'filter-tab is-active' : 'filter-tab'} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="learning-progress">
+          <div className="learning-progress-head"><strong>学习进度</strong><span>{completedTopicIds.length} / {topics.length} 项已学完 · {favoriteTopicIds.length} 项收藏</span></div>
+          <progress max={topics.length} value={completedTopicIds.length} aria-label={`学习进度：${completedTopicIds.length} / ${topics.length} 项已学完`} />
+        </div>
+        <div className="topic-grid">
+          {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
+        </div>
+        {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：2 条工程演示、4 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+      </section>
+    </>
+  );
+}

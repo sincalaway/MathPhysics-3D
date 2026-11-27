@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { topics } from '../data/topics';
+import { TopicSchema } from '../types/topic';
+
+describe('阶段一演示与阶段二小学知识点数据', () => {
+  it('所有记录符合结构化 Schema，且 ID 唯一', () => {
+    const ids = topics.map((topic) => topic.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    topics.forEach((topic) => expect(TopicSchema.safeParse(topic).success).toBe(true));
+  });
+
+  it('参数范围正确，示例条目均清晰标记为草稿', () => {
+    for (const topic of topics) {
+      expect(topic.reviewStatus).toBe('draft');
+      for (const parameter of topic.parameters) {
+        expect(parameter.max).toBeGreaterThan(parameter.min);
+        expect(parameter.initial).toBeGreaterThanOrEqual(parameter.min);
+        expect(parameter.initial).toBeLessThanOrEqual(parameter.max);
+      }
+    }
+  });
+
+  it('每条相关知识链接都指向已存在的知识条目', () => {
+    const ids = new Set(topics.map((topic) => topic.id));
+    for (const topic of topics) {
+      for (const relatedId of topic.relatedTopics) expect(ids.has(relatedId)).toBe(true);
+    }
+  });
+});

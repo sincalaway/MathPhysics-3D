@@ -1,0 +1,32 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { PracticeCard } from './PracticeCard';
+
+const exercises = [{
+  id: 'area-check',
+  prompt: '长 7 cm、宽 3 cm 的长方形面积是多少？',
+  answer: '21',
+  explanation: '面积 = 长 × 宽 = 7 × 3 = 21 cm²。',
+}];
+
+describe('基础练习', () => {
+  it('可以提交答案、显示订正提示，再修改并核对正确答案', () => {
+    render(<PracticeCard exercises={exercises} />);
+    const input = screen.getByRole('textbox', { name: '练习答案' });
+    fireEvent.change(input, { target: { value: '18' } });
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('再想一想')).toBeInTheDocument();
+    expect(screen.getByText(/答案是 21/)).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: '21' } });
+    expect(screen.queryByText('再想一想')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+    expect(screen.getByText('面积 = 长 × 宽 = 7 × 3 = 21 cm²。')).toBeInTheDocument();
+  });
+
+  it('没有练习的数据不渲染空壳卡片', () => {
+    const { container } = render(<PracticeCard exercises={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

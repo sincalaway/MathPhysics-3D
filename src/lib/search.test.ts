@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { topics } from '../data/topics';
+import { searchTopics } from './search';
+
+describe('searchTopics', () => {
+  it('空查询返回全部知识点', () => {
+    expect(searchTopics(topics, '  ')).toHaveLength(topics.length);
+  });
+
+  it('支持中文标题与学科章节检索', () => {
+    expect(searchTopics(topics, '长方体').map((topic) => topic.id)).toEqual(['cuboid-volume']);
+    expect(searchTopics(topics, '机械运动').map((topic) => topic.id)).toEqual(['uniform-motion']);
+  });
+
+  it('支持搜索公式和变量符号', () => {
+    expect(searchTopics(topics, 's=vt').map((topic) => topic.id)).toEqual(['uniform-motion']);
+    expect(searchTopics(topics, '斜率').map((topic) => topic.id)).toEqual(['linear-function']);
+  });
+
+  it('支持按小学数学常见年级范围搜索', () => {
+    expect(searchTopics(topics, '三至四年级').map((topic) => topic.id)).toEqual([
+      'primary-fraction-comparison',
+      'primary-rectangle-area',
+    ]);
+  });
+});

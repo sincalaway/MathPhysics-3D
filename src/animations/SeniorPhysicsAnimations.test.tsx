@@ -1,0 +1,78 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import HorizontalProjectileAnimation from './HorizontalProjectileAnimation';
+import MechanicalEnergyAnimation from './MechanicalEnergyAnimation';
+import NewtonsSecondLawAnimation from './NewtonsSecondLawAnimation';
+import MomentumConservationAnimation from './MomentumConservationAnimation';
+import UniformCircularMotionAnimation from './UniformCircularMotionAnimation';
+import UniformElectricFieldAnimation from './UniformElectricFieldAnimation';
+import type { AnimationProps } from './types';
+
+const baseProps: AnimationProps = { params: {}, progress: 1, quality: 'medium' };
+
+describe('阶段六高中物理专属动画', () => {
+  it('平抛动画将水平位移、离地高度和负的竖直速度同步显示', () => {
+    render(<HorizontalProjectileAnimation {...baseProps} params={{ initialHeight: 19.6, horizontalSpeed: 10 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /时刻 1\.00 秒，水平位移 10\.00 米，高度 14\.70 米，竖直速度 -9\.80 米每秒/ })).toBeInTheDocument();
+    expect(screen.getByText('10.00 m')).toBeInTheDocument();
+    expect(screen.getByText('14.70 m')).toBeInTheDocument();
+    expect(screen.getByText('-9.80 m/s')).toBeInTheDocument();
+    expect(screen.getByText(/落地射程 R = 20\.00 m/)).toBeInTheDocument();
+  });
+
+  it('牛顿动画在合力反向时让加速度、速度和位移保留负号', () => {
+    render(<NewtonsSecondLawAnimation {...baseProps} params={{ massKg: 5, netForceN: -10, duration: 2 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /合力 -10 牛顿；时刻 2\.00 秒，加速度 -2\.00 米每二次方秒，速度 -4\.00 米每秒，位移 -4\.00 米/ })).toBeInTheDocument();
+    expect(screen.getByText('-2.00 m/s²')).toBeInTheDocument();
+    expect(screen.getByText('-4.00 m/s')).toBeInTheDocument();
+    expect(screen.getByText('-4.00 m')).toBeInTheDocument();
+    expect(screen.getByText(/\+x 向右/)).toBeInTheDocument();
+  });
+
+  it('机械能动画同步显示重力势能、动能守恒总量和向下速度', () => {
+    render(<MechanicalEnergyAnimation {...baseProps} params={{ massKg: 2, initialHeight: 10 }} progress={0.25} />);
+    expect(screen.getByRole('img', { name: /当前高度 7\.50 米，重力势能 147\.00 焦耳，动能 49\.00 焦耳，总机械能 196\.00 焦耳，竖直速度 -7\.00 米每秒/ })).toBeInTheDocument();
+    expect(screen.getAllByText('147.00 J').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('49.00 J').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('196.00 J').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('-7.00 m/s')).toBeInTheDocument();
+    expect(screen.getByText(/不模拟落地碰撞/)).toBeInTheDocument();
+  });
+
+  it('动量动画在粘连阶段显示碰前/碰后相同总动量和减少的动能', () => {
+    render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 1 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /碰撞：两物体粘连；物体1碰前速度 6\.0 米每秒，物体2碰前速度 1\.0 米每秒；碰前总动量 15\.00 千克米每秒，碰后总动量 15\.00 千克米每秒；共同速度 3\.00 米每秒/ })).toBeInTheDocument();
+    expect(screen.getAllByText('15.00 kg·m/s')).toHaveLength(2);
+    expect(screen.getByText('37.50 J')).toBeInTheDocument();
+    expect(screen.getByText('22.50 J')).toBeInTheDocument();
+    expect(screen.getByText('15.00 J')).toBeInTheDocument();
+    expect(screen.getByText(/动能一般不守恒/)).toBeInTheDocument();
+  });
+
+  it('圆周运动动画将速度画为切线方向并显示向心量及周期', () => {
+    render(<UniformCircularMotionAnimation {...baseProps} params={{ massKg: 2, radiusM: 4, speedMPerS: 6 }} progress={0.25} />);
+    expect(screen.getByRole('img', { name: /当前位置角度 90\.0 度，速率 6\.0 米每秒，向心加速度 9\.00 米每二次方秒，指向圆心；合径向力 18\.00 牛顿/ })).toBeInTheDocument();
+    expect(screen.getByText('9.00 m/s²')).toBeInTheDocument();
+    expect(screen.getByText('18.00 N')).toBeInTheDocument();
+    expect(screen.getByText('1.50 rad/s')).toBeInTheDocument();
+    expect(screen.getByText('4.19 s')).toBeInTheDocument();
+    expect(screen.getByText(/不是额外力/)).toBeInTheDocument();
+  });
+
+  it('匀强电场动画同步显示正电荷轨迹、SI 读数和右端出场边界', () => {
+    render(<UniformElectricFieldAnimation {...baseProps} params={{ massMg: 2, chargeNc: 2, fieldStrengthNPerC: 2000, initialSpeed: 4 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /时刻 0\.050 秒，水平位移 0\.200 米，竖直位移 \+0\.0025 米，竖直速度 \+0\.100 米每秒，竖直加速度 \+2\.00 米每二次方秒；从场区右端离开/ })).toBeInTheDocument();
+    expect(screen.getByText('0.200 m')).toBeInTheDocument();
+    expect(screen.getByText('+0.0025 m')).toBeInTheDocument();
+    expect(screen.getByText('+0.100 m/s')).toBeInTheDocument();
+    expect(screen.getByText('+2.00 m/s²')).toBeInTheDocument();
+    expect(screen.getByText(/只计算到碰板或右端出场/)).toBeInTheDocument();
+  });
+
+  it('负电荷曲率指向负电场方向并在到达下极板时终止', () => {
+    render(<UniformElectricFieldAnimation {...baseProps} params={{ massMg: 0.5, chargeNc: -4, fieldStrengthNPerC: 5000, initialSpeed: 4 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /竖直位移 -0\.0400 米，竖直速度 -1\.789 米每秒，竖直加速度 -40\.00 米每二次方秒；碰到下极板/ })).toBeInTheDocument();
+    expect(screen.getByText('-0.0400 m')).toBeInTheDocument();
+    expect(screen.getByText('轨迹终点：碰到下极板')).toBeInTheDocument();
+  });
+});

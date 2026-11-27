@@ -1,0 +1,77 @@
+import { z } from 'zod';
+
+export const AnimationTypeSchema = z.enum([
+  'cuboid-3d',
+  'function-2d',
+  'physics-motion',
+  'fraction-model-2d',
+  'rectangle-measure-2d',
+  'triangle-area-2d',
+  'parallelogram-area-2d',
+  'linear-equation-2d',
+  'pythagorean-proof-2d',
+  'unit-circle-2d',
+  'arithmetic-sequence-2d',
+  'density-measure-2d',
+  'reflection-2d',
+  'ohms-law-2d',
+  'projectile-motion-2d',
+  'newtons-second-law-2d',
+  'mechanical-energy-2d',
+  'momentum-conservation-2d',
+  'uniform-circular-motion-2d',
+  'uniform-electric-field-2d',
+]);
+export type AnimationType = z.infer<typeof AnimationTypeSchema>;
+
+export const PracticeExerciseSchema = z.object({
+  id: z.string().min(1),
+  prompt: z.string().min(1),
+  answer: z.string().min(1),
+  explanation: z.string().min(1),
+});
+
+export const ParameterSchema = z.object({
+  key: z.string().min(1),
+  label: z.string().min(1),
+  min: z.number(),
+  max: z.number(),
+  step: z.number().positive(),
+  initial: z.number(),
+  unit: z.string(),
+}).superRefine((parameter, context) => {
+  if (parameter.max <= parameter.min) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: '参数最大值必须大于最小值', path: ['max'] });
+  }
+  if (parameter.initial < parameter.min || parameter.initial > parameter.max) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: '参数初始值必须位于范围内', path: ['initial'] });
+  }
+});
+
+export const TopicSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: z.string().min(1),
+  subject: z.enum(['math', 'physics']),
+  stage: z.enum(['primary', 'junior', 'senior', 'demo']),
+  grade: z.string().min(1),
+  chapter: z.string().min(1),
+  formulaLatex: z.string().min(1),
+  summary: z.string().min(1),
+  variables: z.array(z.object({ symbol: z.string().min(1), name: z.string().min(1), unit: z.string() })).min(1),
+  conditions: z.array(z.string().min(1)).min(1),
+  derivation: z.array(z.string().min(1)).min(1),
+  parameters: z.array(ParameterSchema),
+  animationType: AnimationTypeSchema,
+  difficulty: z.enum(['基础', '进阶', '拓展']),
+  examples: z.array(z.object({ prompt: z.string().min(1), answer: z.string().min(1), explanation: z.string().min(1) })),
+  exercises: z.array(PracticeExerciseSchema),
+  relatedTopics: z.array(z.string()),
+  curriculumTags: z.array(z.string()),
+  textbookVersions: z.array(z.string()),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.string().url().optional(), note: z.string().optional() })),
+  reviewStatus: z.enum(['draft', 'checked', 'verified']),
+  lastReviewed: z.string().nullable(),
+});
+
+export type Topic = z.infer<typeof TopicSchema>;
+export type TopicParameter = Topic['parameters'][number];

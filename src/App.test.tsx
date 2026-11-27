@@ -1,0 +1,173 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import App from './App';
+import { useLearningStore } from './stores/learningStore';
+
+describe('应用流程', () => {
+  beforeEach(() => {
+    useLearningStore.persist.clearStorage();
+    useLearningStore.setState({ favoriteTopicIds: [], completedTopicIds: [] });
+  });
+
+  it('支持搜索、Ctrl/Cmd+K 聚焦、进入详情并实时调整模型参数', async () => {
+    const { container } = render(<App />);
+
+    const search = screen.getByRole('searchbox', { name: '搜索知识点、公式或符号' });
+    expect(screen.getByRole('heading', { name: /让公式/ })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    expect(search).toHaveFocus();
+
+    fireEvent.change(search, { target: { value: 's=vt' } });
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 20');
+    fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
+
+    expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByText('6.0 m/s')).toBeInTheDocument();
+
+    const speedSlider = document.getElementById('parameter-speed');
+    expect(speedSlider).not.toBeNull();
+    fireEvent.change(speedSlider as HTMLInputElement, { target: { value: '8' } });
+    expect(screen.getByText('8.0 m/s')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '播放动画' }));
+    expect(screen.getByText('演示进行中')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '暂停动画' }));
+    expect(screen.getByText('准备就绪')).toBeInTheDocument();
+  });
+
+  it('从阶段二目录进入小学数学详情并提交练习', async () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#primary-catalog-heading')?.textContent).toBe('小学数学 · 一至六年级');
+    expect(container.textContent).toContain('一年级');
+
+    const topicLink = container.querySelector('a[href*="primary-fraction-comparison"]');
+    expect(topicLink).not.toBeNull();
+    fireEvent.click(topicLink as HTMLAnchorElement);
+    await screen.findByText('分数的意义与同分母比较');
+    const answer = container.querySelector('#answer-fraction-same-denominator-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '7/8' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('从阶段三初中目录进入方程详情并提交练习', async () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#junior-catalog-heading')?.textContent).toBe('初中数学 · 七至九年级');
+    expect(container.textContent).toContain('第四学段 · 7–9 年级');
+
+    const topicLink = container.querySelector('a[href*="junior-linear-equation"]');
+    expect(topicLink).not.toBeNull();
+    fireEvent.click(topicLink as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '一元一次方程的等式变形', level: 1 })).toBeInTheDocument();
+
+    const answer = container.querySelector('#answer-junior-linear-equation-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '5' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('从阶段四高中目录进入单位圆详情并提交三角函数练习', async () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#senior-catalog-heading')?.textContent).toBe('高中数学 · 分批建设');
+    expect(container.textContent).toContain('不表示已经建立完整高中数学目录');
+
+    const topicLink = container.querySelector('a[href*="senior-unit-circle-trigonometry"]');
+    expect(topicLink).not.toBeNull();
+    fireEvent.click(topicLink as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '单位圆上的三角函数', level: 1 })).toBeInTheDocument();
+    expect(container.textContent).toContain('高中数学 · 阶段四');
+
+    const answer = container.querySelector('#answer-senior-unit-circle-trigonometry-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '1' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('从阶段五初中物理目录进入密度详情并提交练习', async () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#junior-physics-catalog-heading')?.textContent).toBe('初中物理 · 首批三项');
+    expect(container.textContent).toContain('后续阶段五范围');
+
+    const topicLink = container.querySelector('a[href*="junior-density"]');
+    expect(topicLink).not.toBeNull();
+    fireEvent.click(topicLink as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '密度与排水法测体积', level: 1 })).toBeInTheDocument();
+    expect(container.textContent).toContain('初中物理 · 阶段五');
+    expect(container.textContent).toContain('2.70 g/cm³');
+
+    const answer = container.querySelector('#answer-junior-density-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '2.7' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批六项');
+    expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
+    expect(container.textContent).toContain('匀速圆周运动与向心加速度');
+
+    fireEvent.click(container.querySelector('a[href*="senior-momentum-conservation-inelastic-collision"]') as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '动量守恒：一维完全非弹性碰撞', level: 1 })).toBeInTheDocument();
+    expect(container.textContent).toContain('高中物理 · 阶段六');
+    const momentumAnswer = container.querySelector('#answer-senior-momentum-conservation-inelastic-collision-1');
+    expect(momentumAnswer).not.toBeNull();
+    fireEvent.change(momentumAnswer as HTMLInputElement, { target: { value: '2' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
+    fireEvent.click(container.querySelector('a[href*="senior-uniform-circular-motion"]') as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '匀速圆周运动与向心加速度', level: 1 })).toBeInTheDocument();
+    await screen.findByText('向心加速度 a_c');
+    expect(container.textContent).toContain('向心加速度 a_c');
+    expect(container.textContent).toContain('合径向力 F_c');
+    const circularAnswer = container.querySelector('#answer-senior-uniform-circular-motion-1');
+    expect(circularAnswer).not.toBeNull();
+    fireEvent.change(circularAnswer as HTMLInputElement, { target: { value: '18' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('阶段六新增匀强电场带电粒子主题可打开专属动画并提交带符号位移练习', async () => {
+    const { container } = render(<App />);
+    expect(container.textContent).toContain('匀强电场中的带电粒子运动');
+    fireEvent.click(container.querySelector('a[href*="senior-uniform-electric-field-particle-motion"]') as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '匀强电场中的带电粒子运动', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: /匀强电场中的带电粒子运动/ })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: '匀强电场粒子运动图，可横向滚动查看；聚焦后使用左右方向键' })).toHaveAttribute('tabindex', '0');
+    expect(container.textContent).toContain('qE/m');
+    expect(container.textContent).toContain('碰到上/下极板');
+    const answer = container.querySelector('#answer-senior-uniform-electric-field-particle-motion-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '-0.02' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('可收藏并手动标记已学完，首页进度与状态筛选同步更新', async () => {
+    const { container } = render(<App />);
+    fireEvent.click(container.querySelector('a[href*="junior-density"]') as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '密度与排水法测体积', level: 1 })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '收藏此知识点' }));
+    expect(screen.getByRole('button', { name: '取消收藏此知识点' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: '标记为已学完' }));
+    expect(screen.getByRole('button', { name: '取消已学完标记' })).toHaveAttribute('aria-pressed', 'true');
+    expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
+
+    fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 20 项已学完' })).toHaveAttribute('value', '1');
+    fireEvent.click(screen.getByRole('button', { name: '收藏' }));
+    expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
+    expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');
+    fireEvent.click(screen.getByRole('button', { name: '已学完' }));
+    expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
+    expect(container.querySelector('.topic-card')).toHaveTextContent('已学完');
+  });
+});

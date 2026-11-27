@@ -1,0 +1,140 @@
+import { TopicSchema, type Topic } from '../../types/topic';
+
+const curriculumSource = {
+  label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
+  url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf',
+  note: '仅作义务教育物理课程范围参照；具体知识点的教材版本、年级与单元顺序仍待核对。',
+};
+
+const juniorPhysicsRecords = [
+  {
+    id: 'junior-density',
+    title: '密度与排水法测体积',
+    subject: 'physics',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '质量与密度 · 密度测量',
+    formulaLatex: '\\rho=\\frac{m}{V}',
+    summary: '先测物体质量，再用排水前后的液面差求体积，计算物体的平均密度。',
+    variables: [
+      { symbol: 'ρ', name: '平均密度', unit: 'g/cm³（演示）；SI 单位 kg/m³' },
+      { symbol: 'm', name: '物体质量', unit: 'g（演示）' },
+      { symbol: 'V', name: '物体体积', unit: 'cm³（演示）' },
+      { symbol: 'V₀、V₁', name: '浸入前、后的量筒读数', unit: 'cm³' },
+    ],
+    conditions: [
+      'V 必须大于 0；本页用排水法测不溶于水、不会吸水且能完全浸没的固体，物体体积 V=V₁−V₀。',
+      '质量和体积单位须配套；本演示以 g、cm³ 计算，1 g/cm³ = 1000 kg/m³。',
+      'ρ=m/V 对整个物体给出平均密度；若物体内部不均匀，它不一定等于每一处材料的局部密度。',
+      '量筒刻度、读数误差、气泡和物体未完全浸没未纳入数值模型；动画是理想测量示意，不是实验数据。',
+    ],
+    derivation: [
+      '用天平测得物体质量 m；排水前量筒读数为 V₀。',
+      '将物体完全浸没且不接触量筒壁，读取 V₁；排开液体体积等于物体体积，故 V=V₁−V₀。',
+      '按密度定义用质量除以体积：ρ=m/(V₁−V₀)，并检查质量、体积单位是否一致。',
+    ],
+    parameters: [
+      { key: 'massGram', label: '物体质量 m', min: 100, max: 1000, step: 10, initial: 270, unit: 'g' },
+      { key: 'volumeCm3', label: '物体体积 V', min: 100, max: 500, step: 10, initial: 100, unit: 'cm³' },
+    ],
+    animationType: 'density-measure-2d',
+    difficulty: '基础',
+    examples: [{ prompt: '物体质量为 270 g，排水前后读数分别为 100 cm³ 和 200 cm³，平均密度是多少？', answer: '2.70 g/cm³（即 2700 kg/m³）', explanation: '物体体积 V=200−100=100 cm³；ρ=270 g÷100 cm³=2.70 g/cm³。按 1 g/cm³=1000 kg/m³ 换算为 2700 kg/m³。' }],
+    exercises: [{ id: 'junior-density-1', prompt: '一个物体质量为 540 g，排水法测得体积为 200 cm³。它的平均密度是多少？请输入 g/cm³ 数值。', answer: '2.7', explanation: 'ρ=m/V=540 g÷200 cm³=2.7 g/cm³。' }],
+    relatedTopics: [],
+    curriculumTags: ['物质的物理属性', '质量与密度', '实验测量', '排水法'],
+    textbookVersions: ['义务教育物理课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax《College Physics 2e》§11.2 Density', url: 'https://openstax.org/books/college-physics-2e/pages/11-2-density', note: '核对密度定义为质量与体积之比，以及 SI 单位 kg/m³；本条中文教学内容为独立表述。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
+  {
+    id: 'junior-plane-mirror-reflection',
+    title: '平面镜的光反射定律',
+    subject: 'physics',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '光现象 · 光的反射',
+    formulaLatex: '\\theta_{\\mathrm{i}}=\\theta_{\\mathrm{r}}',
+    summary: '改变入射角，观察入射光线与反射光线相对法线对称，入射角等于反射角。',
+    variables: [
+      { symbol: 'θᵢ', name: '入射角（光线与法线的夹角）', unit: '°（角度制）' },
+      { symbol: 'θᵣ', name: '反射角（光线与法线的夹角）', unit: '°（角度制）' },
+      { symbol: 'n', name: '镜面法线（垂直于镜面）', unit: '方向基准；无数值单位' },
+    ],
+    conditions: [
+      '入射角和反射角都从入射点处的法线量起，不是从镜面量起；动画角度范围为 0°–75°。',
+      '适用于光滑平面镜的镜面反射理想模型；粗糙表面会将光散射到多个方向，不由单一反射光线表示。',
+      '图中是二维剖面示意，镜面水平、法线垂直；不模拟光强、波动效应、镜面误差或折射。',
+    ],
+    derivation: [
+      '在入射点作垂直于镜面的法线，作为测量角度和判断方向的基准。',
+      '反射光线位于入射光线与法线所在的平面内，并位于法线另一侧。',
+      '理想镜面反射满足 θᵣ=θᵢ；因此改变入射角时，反射角以法线为对称基准同步改变。',
+    ],
+    parameters: [
+      { key: 'incidentAngle', label: '入射角 θᵢ', min: 0, max: 75, step: 5, initial: 40, unit: '°' },
+    ],
+    animationType: 'reflection-2d',
+    difficulty: '基础',
+    examples: [{ prompt: '光线与法线的夹角为 35°，射到理想平面镜上，反射角是多少？', answer: '35°', explanation: '反射角也从法线量起。按光的反射定律 θᵣ=θᵢ=35°。' }],
+    exercises: [{ id: 'junior-reflection-1', prompt: '入射角（相对法线）为 50°，反射角是多少？请输入度数。', answer: '50', explanation: '平面镜反射时 θᵣ=θᵢ；两角均相对法线测量，所以反射角为 50°。' }],
+    relatedTopics: [],
+    curriculumTags: ['光现象', '光的反射', '平面镜', '光路图'],
+    textbookVersions: ['义务教育物理课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax《College Physics 2e》§25.2 The Law of Reflection', url: 'https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection', note: '核对反射角等于入射角，且两角相对入射点处的垂线（法线）测量。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
+  {
+    id: 'junior-ohms-law',
+    title: '欧姆定律与简单电路',
+    subject: 'physics',
+    stage: 'junior',
+    grade: '九年级（常见编排参考）',
+    chapter: '电学 · 电流、电压与电阻',
+    formulaLatex: 'U=IR',
+    summary: '在电阻保持不变的欧姆导体上，电压 U 与电流 I 满足 U=IR；调节电压或电阻可实时复算电流。',
+    variables: [
+      { symbol: 'U', name: '电阻两端的电压', unit: 'V' },
+      { symbol: 'I', name: '常规电流强度', unit: 'A' },
+      { symbol: 'R', name: '电阻', unit: 'Ω；1 Ω = 1 V/A' },
+    ],
+    conditions: [
+      '本模型假设电阻是欧姆导体且工作条件（尤其温度）不变，使 R 可视为常量；并非所有电器元件都满足线性欧姆关系。',
+      '使用单电源、单电阻的闭合直流回路；忽略导线电阻和电源内阻，因此电源电压等于电阻两端电压。',
+      '电流方向采用常规电流方向：在电源外部从正极经电阻流向负极；这与电子定向移动方向相反。',
+      '动画参数 U=1–6 V、R=10–60 Ω 仅为演示范围；电流按 I=U/R 计算，电流箭头和流动虚线只示方向，不按漂移速度或电流大小缩放。',
+    ],
+    derivation: [
+      '对满足欧姆关系且温度等条件不变的导体，电流与导体两端电压成正比，比例系数为 1/R。',
+      '由电阻定义 R=U/I（I≠0），整理得到 U=IR，也可求得 I=U/R。',
+      '简单串联回路中，元件两端电压与电阻共同决定电流；动画每次依据当前 U、R 重新计算 I。',
+    ],
+    parameters: [
+      { key: 'voltage', label: '电压 U', min: 1, max: 6, step: 0.5, initial: 6, unit: 'V' },
+      { key: 'resistance', label: '电阻 R', min: 10, max: 60, step: 5, initial: 20, unit: 'Ω' },
+    ],
+    animationType: 'ohms-law-2d',
+    difficulty: '基础',
+    examples: [{ prompt: '一个 20 Ω 的欧姆电阻两端电压为 6 V，电流是多少？', answer: '0.30 A', explanation: 'I=U/R=6 V÷20 Ω=0.30 A；该计算假设电阻值在工作过程中保持不变。' }],
+    exercises: [{ id: 'junior-ohms-law-1', prompt: '一个 20 Ω 的欧姆电阻两端电压为 4 V，电流是多少安培？请输入数值。', answer: '0.2', explanation: 'I=U/R=4 V÷20 Ω=0.20 A。' }],
+    relatedTopics: [],
+    curriculumTags: ['电学', '电流', '电压', '电阻', '欧姆定律'],
+    textbookVersions: ['义务教育物理课程标准（2022年版）；常见教材将相关内容安排在九年级，具体版本与册次待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax《College Physics 2e》§20.2 Ohm’s Law: Resistance and Simple Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits', note: '核对欧姆导体的线性关系、U=IR、简单电路假设和电源外部的常规电流方向。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
+] satisfies Topic[];
+
+export const juniorPhysicsTopics: Topic[] = juniorPhysicsRecords.map((topic) => TopicSchema.parse(topic));
