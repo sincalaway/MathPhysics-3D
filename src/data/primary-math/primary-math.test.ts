@@ -30,8 +30,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-place-value',
       'primary-percent-meaning',
       'primary-ratio-meaning',
+      'primary-percent-of-quantity',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(12);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(13);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -59,6 +60,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-place-value': '0.90',
       'primary-percent-meaning': '25%；25/100；0.25',
       'primary-ratio-meaning': '6:4',
+      'primary-percent-of-quantity': '18',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -160,5 +162,24 @@ describe('阶段二小学数学首批内容', () => {
     expect(percent?.relatedTopics).toEqual(['primary-decimal-place-value', 'primary-fraction-comparison', 'primary-ratio-meaning']);
     expect(percent?.reviewStatus).toBe('draft');
     expect(percent?.lastReviewed).toBeNull();
+
+    const percentOfQuantity = primaryMathTopics.find((topic) => topic.id === 'primary-percent-of-quantity');
+    expect(percentOfQuantity?.title).toBe('求一个数量的百分之几');
+    expect(percentOfQuantity?.animationType).toBe('percent-of-quantity-2d');
+    expect(percentOfQuantity?.formulaLatex).toBe('A=N\\times p\\%=N\\times\\frac{p}{100}');
+    expect(percentOfQuantity?.parameters).toEqual([
+      { key: 'whole', label: '整体量 N', min: 10, max: 100, step: 10, initial: 60, unit: '个' },
+      { key: 'percent', label: '百分率 p', min: 0, max: 100, step: 10, initial: 30, unit: '%' },
+    ]);
+    expect(percentOfQuantity?.conditions.join(' ')).toContain('整体量作为单位 1');
+    expect(percentOfQuantity?.conditions.join(' ')).toContain('无单位的比值');
+    expect(percentOfQuantity?.conditions.join(' ')).toContain('80 的 25%=20');
+    expect(percentOfQuantity?.examples.map((example) => example.answer)).toEqual(['18 个', '0% 得 0；100% 得整体量', '20']);
+    expect(percentOfQuantity?.exercises).toHaveLength(3);
+    expect(percentOfQuantity?.exercises.map((exercise) => exercise.answer)).toEqual(['18', '20', '0']);
+    expect(percentOfQuantity?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(percentOfQuantity?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
+    expect(percentOfQuantity?.reviewStatus).toBe('draft');
+    expect(percentOfQuantity?.lastReviewed).toBeNull();
   });
 });

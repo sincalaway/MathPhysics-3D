@@ -615,6 +615,62 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-percent-of-quantity',
+    title: '求一个数量的百分之几',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；教材年级待核',
+    chapter: '数与运算 · 百分数',
+    formulaLatex: 'A=N\\times p\\%=N\\times\\frac{p}{100}',
+    summary: '整体量作单位1，百分数是无单位的比值；求一个数量的百分之几，用整体量乘百分数，所得部分量与整体量同单位。',
+    variables: [
+      { symbol: 'N', name: '整体量', unit: '题目给定单位' },
+      { symbol: 'p%', name: '百分率', unit: '无单位比值' },
+      { symbol: 'A', name: '部分量', unit: '与整体量相同' },
+    ],
+    conditions: [
+      '整体量作为单位 1；整体量不为零时，百分数表示部分量与整体量的比，是无单位的比值。整体量为零时不能用除法求此比值，但按乘法可求得部分量为零。',
+      '基本关系是部分量=整体量×百分数=整体量×p/100；部分量与整体量使用相同数量单位。',
+      '动画模型把整体量 N 限制为 10–100 且步长为 10，把 p 限制为 0–100% 且步长为 10，分成十个相等的组；这些只是本模型的可视化范围。',
+      '数学关系不受十等分动画限制，0% 得 0，100% 得整个整体量；实际计算可有非整十百分率，例如 80 的 25%=20。',
+    ],
+    derivation: [
+      '把整体量看作 1，百分数 p% 就是 p/100 这个无单位比值。',
+      '整体量非零时，部分量与整体量的比是 p/100，因此部分量=整体量×p/100；整体量为零时，乘法仍得部分量 0。',
+      '若 N=60、p=30%，把 60 平均分成 10 组，每组 6；30% 是 3 组，部分量为 3×6=18。',
+      '边界检查：N×0%=0；N×100%=N；非整十百分率仍直接代入公式，如 80×25/100=20。',
+    ],
+    parameters: [
+      { key: 'whole', label: '整体量 N', min: 10, max: 100, step: 10, initial: 60, unit: '个' },
+      { key: 'percent', label: '百分率 p', min: 0, max: 100, step: 10, initial: 30, unit: '%' },
+    ],
+    animationType: 'percent-of-quantity-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '60 个的 30% 是多少？', answer: '18 个', explanation: '部分量=整体量×百分数=60×30/100=18（个）。十等分模型中每组 6 个，30% 是 3 组。' },
+      { prompt: '0% 和 100% 分别表示整体量的多少？', answer: '0% 得 0；100% 得整体量', explanation: 'N×0/100=0；N×100/100=N。' },
+      { prompt: '80 的 25% 是多少？', answer: '20', explanation: '80×25/100=20；25% 不是十等分动画的滑块值，但不影响公式计算。' },
+    ],
+    exercises: [
+      { id: 'percent-of-quantity-1', prompt: '60 个的 30% 是多少个？请输入数值。', answer: '18', explanation: '部分量=整体量×百分数=60×30/100=18（个）。' },
+      { id: 'percent-of-quantity-2', prompt: '80 的 25% 是多少？请输入数值。', answer: '20', explanation: '80×25/100=20；非整十百分率也可直接用基本关系计算。' },
+      { id: 'percent-of-quantity-3', prompt: '一个数量是 70，求它的 0% 是多少？请输入数值。', answer: '0', explanation: '70×0%=0，表示没有取到整体中的数量。' },
+    ],
+    relatedTopics: ['primary-percent-meaning', 'primary-ratio-meaning', 'primary-decimal-place-value'],
+    curriculumTags: ['数与代数', '数的运算', '百分数', '数量关系', '单位'],
+    textbookVersions: ['教育部《义务教育数学课程标准（2022年版）》仅作课程内容范围参照；具体年级、教材版本与单元顺序待核对。'],
+    sources: [
+      curriculumSource,
+      {
+        label: 'OpenStax Prealgebra 2e：6.2 Solve General Applications of Percent',
+        url: 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent',
+        note: '仅作为“求一个数的百分数”方法与方程关系参考，不用于中国课程标准或教材年级映射。',
+      },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));
