@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 25');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 26');
     fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
 
     expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
@@ -162,7 +162,7 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 25 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 26 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');

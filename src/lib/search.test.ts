@@ -27,7 +27,13 @@ describe('searchTopics', () => {
   });
 
   it('支持检索小数位值与百分之一主题', () => {
-    expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-place-value']);
-    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-place-value']);
+    expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-place-value']);
+    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-place-value']);
+  });
+
+  it('支持检索小数加法的位数对齐与进位主题', () => {
+    expect(searchTopics(topics, '小数加法').map((topic) => topic.id)).toEqual(['primary-decimal-addition']);
+    expect(searchTopics(topics, '进位').map((topic) => topic.id)).toContain('primary-decimal-addition');
+    expect(searchTopics(topics, '数位对齐').map((topic) => topic.id)).toEqual(['primary-decimal-addition']);
   });
 });

@@ -134,6 +134,40 @@ test('小数位值与百分之一可从首页进入、调整位值进度并完�
   await expect(page.getByText('答对了')).toBeVisible();
 });
 
+test('小数加法可观察数位对齐、两次进位、滑块端点和保留末尾零', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /小数加法中的数位对齐与进位/ }).first().click();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-addition$/);
+  await expect(page.getByRole('heading', { name: '小数加法中的数位对齐与进位', level: 1 })).toBeVisible();
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  await expect(page.getByRole('img', { name: /0\.68 \+ 0\.57 = 1\.25/ })).toBeVisible();
+  const formula = page.getByRole('math', { name: /公式：x=/ });
+  await expect(formula).toHaveAttribute('aria-busy', 'false');
+  await expect(formula.locator('.katex-error')).toHaveCount(0);
+  await expect(formula.locator('.katex-html .mfrac')).toHaveCount(5);
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(page.locator('[data-testid="decimal-carry-hundredths"]')).toBeVisible();
+  await expect(page.locator('[data-testid="decimal-carry-tenths"]')).toBeVisible();
+  await expect(page.locator('svg.decimal-addition-svg > text.primary-svg-label').first()).toHaveText('结果：0.68 + 0.57 = 1.25');
+
+  const hundredthsA = page.locator('#parameter-hundredthsA');
+  await hundredthsA.focus();
+  await page.keyboard.press('Home');
+  await expect(hundredthsA).toHaveValue('0');
+  await expect(page.getByRole('img', { name: /0\.60 \+ 0\.57 = 1\.17/ })).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(hundredthsA).toHaveValue('9');
+  await expect(page.getByRole('img', { name: /0\.69 \+ 0\.57 = 1\.26/ })).toBeVisible();
+
+  await page.locator('#answer-decimal-addition-1').fill('0.80');
+  await page.getByRole('button', { name: '检查答案' }).first().click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});
+
 test('二次函数可调 a、b、c，显示顶点判别式并处理 a=0 退化', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

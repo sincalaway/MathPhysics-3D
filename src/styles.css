@@ -292,6 +292,17 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-animation-readout span { display: grid; gap: 5px; min-width: 0; padding: 9px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; color: #91a5b5; background: rgba(255,255,255,.025); font-size: 9px; }
 .primary-animation-readout strong { color: #dff6ef; font: 11px 'DM Mono', 'Noto Sans SC', monospace; overflow-wrap: anywhere; }
 .primary-animation-note { margin: 9px 0 0; color: #899bac; font-size: 9px; line-height: 1.55; }
+.decimal-addition-svg .primary-svg-kicker { font-size: 19px; }
+.decimal-addition-svg .primary-svg-label { font-size: 20px; }
+.decimal-addition-svg .primary-svg-small { font-size: 16px; }
+.decimal-addition-svg .primary-svg-caption { font-size: 15px; }
+.decimal-addition-digit { fill: #f2f6fa; font: 600 34px 'DM Mono', monospace; }
+.decimal-addition-point { fill: #70d8c0; font: 600 34px 'DM Mono', monospace; }
+.decimal-addition-operator { fill: #9cb0c1; font: 600 28px 'DM Mono', monospace; }
+.decimal-addition-carry { fill: #f0c66f; font: 600 15px 'Noto Sans SC', sans-serif; }
+.decimal-addition-rule { stroke: rgba(210,225,240,.58); stroke-width: 1.6; }
+.decimal-addition-pending { fill: #75899c; }
+.decimal-addition-result { fill: #70d8c0; }
 
 .detail-number--practice { border-color: rgba(240,198,111,.22); color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); }
 .practice-question { display: grid; gap: 11px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }

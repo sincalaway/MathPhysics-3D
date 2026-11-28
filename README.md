@@ -4,7 +4,7 @@
 
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前有 25 条结构化知识记录，其中小学数学 8 条、初中数学 4 条；全部仍为 `draft`，尚未经过教师或学科专家审核。新增“小数的位值与百分之一”，通过十分位、百分位滑块和百分格解释 `x=a/10+b/100`，并配有例题和练习；模型范围为 0.00–0.99，不代表全部小数内容。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。正式站点：[Cloudflare Pages](https://mathphysics-3d.pages.dev)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 26 条结构化知识记录，其中小学数学 9 条、初中数学 4 条；全部仍为 `draft`，尚未经过教师或学科专家审核。“小数的位值与百分之一”用十分位、百分位滑块和百分格解释 `x=a/10+b/100`，模型范围为 0.00–0.99；“小数加法中的数位对齐与进位”使用整数百分之一模型计算两个 0.00–0.99 加数，演示小数点对齐、逐列加法和跨位进位，结果保留两位小数。这些是边界明确的示例，并不代表已覆盖全部小数运算。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。正式站点：[Cloudflare Pages](https://mathphysics-3d.pages.dev)。
 
 详细范围和已知限制见[开发路线图](docs/ROADMAP.md)、[内容覆盖](docs/CONTENT-COVERAGE.md)、[公式审核状态](docs/FORMULA-REVIEW.md)和[动画覆盖](docs/ANIMATION-COVERAGE.md)。
 
@@ -48,7 +48,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 engineering foundations are complete; stages 2–7 continue incrementally. There are 25 structured records, including 8 primary-math and 4 junior-math topics; all remain `draft` pending teacher or subject-matter expert review. The new decimal-place-value topic uses a 100-cell grid, tenths and hundredths controls, examples and an exercise to illustrate `x=a/10+b/100` in the limited model range 0.00–0.99. Curriculum coverage, textbook mapping, real-device and screen-reader validation remain incomplete. The production site is hosted on [Cloudflare Pages](https://mathphysics-3d.pages.dev).
+Stage 1 engineering foundations are complete; stages 2–7 continue incrementally. There are 26 structured records, including 9 primary-math and 4 junior-math topics; all remain `draft` pending teacher or subject-matter expert review. The decimal place-value topic uses a 100-cell grid and tenths/hundredths controls in the limited range 0.00–0.99. The decimal-addition topic uses integer hundredths to add two operands from 0.00 to 0.99, showing aligned decimal points, column addition, carries, and a two-decimal-place result. These bounded examples do not cover general decimal arithmetic. Curriculum coverage, textbook mapping, real-device and screen-reader validation remain incomplete. The production site is hosted on [Cloudflare Pages](https://mathphysics-3d.pages.dev).
 
 See the [roadmap](docs/ROADMAP.md), [content coverage](docs/CONTENT-COVERAGE.md), [formula review status](docs/FORMULA-REVIEW.md), and [animation coverage](docs/ANIMATION-COVERAGE.md) for details and known limitations.
 

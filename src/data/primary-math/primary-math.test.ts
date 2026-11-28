@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前九条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -24,10 +24,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-parallelogram-area',
       'primary-circle-area-derivation',
       'primary-circle-circumference',
+      'primary-decimal-addition',
       'primary-decimal-number-line',
       'primary-decimal-place-value',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(8);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(9);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -49,6 +50,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-parallelogram-area': '36',
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
+      'primary-decimal-addition': '0.80',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
     });
@@ -63,6 +65,19 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalPlaceValue?.conditions.join(' ')).toContain('十个百分之一');
     expect(decimalPlaceValue?.examples.map((example) => example.answer)).toEqual(['0.34', '0.09', '0.90', '0.99']);
     expect(decimalPlaceValue?.relatedTopics).toEqual(['primary-decimal-number-line', 'primary-fraction-comparison']);
+    const decimalAddition = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-addition');
+    expect(decimalAddition?.animationType).toBe('decimal-addition-2d');
+    expect(decimalAddition?.formulaLatex).toBe('x=\\frac{a}{10}+\\frac{b}{100},\\quad y=\\frac{c}{10}+\\frac{d}{100},\\quad x+y=\\frac{10a+b+10c+d}{100}');
+    expect(decimalAddition?.parameters.map((parameter) => parameter.key)).toEqual(['tenthsA', 'hundredthsA', 'tenthsB', 'hundredthsB']);
+    expect(decimalAddition?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalAddition?.conditions.join(' ')).toContain('0.00–0.99');
+    expect(decimalAddition?.textbookVersions.join(' ')).toContain('不代表标准原句');
+    expect(decimalAddition?.examples.map((example) => example.answer)).toEqual(['0.37', '0.85', '1.25', '0.80']);
+    expect(decimalAddition?.exercises.map((exercise) => exercise.answer)).toEqual(['0.80', '1.25', '0.37']);
+    expect(decimalAddition?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
+    expect(decimalAddition?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalAddition?.reviewStatus).toBe('draft');
+    expect(decimalAddition?.lastReviewed).toBeNull();
     const circleArea = primaryMathTopics.find((topic) => topic.id === 'primary-circle-area-derivation');
     expect(circleArea?.formulaLatex).toBe('S=\\pi r^2');
     expect(circleArea?.conditions.join(' ')).toContain('极限意义');
