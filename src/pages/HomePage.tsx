@@ -14,6 +14,7 @@ type Filter = 'all' | 'math' | 'physics' | 'favorites' | 'completed';
 const icons: Record<AnimationType, typeof Box> = {
   'cuboid-3d': Box,
   'function-2d': FunctionSquare,
+  'quadratic-function-2d': FunctionSquare,
   'physics-motion': Waypoints,
   'fraction-model-2d': Circle,
   'decimal-number-line-2d': Waypoints,
@@ -40,6 +41,7 @@ const icons: Record<AnimationType, typeof Box> = {
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
   'function-2d': '2D 函数图像',
+  'quadratic-function-2d': '二次函数图像与参数',
   'physics-motion': '运动过程模拟',
   'fraction-model-2d': '分数条形模型',
   'decimal-number-line-2d': '小数数轴定位',
@@ -177,7 +179,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR MATHEMATICS · GRADES 7–9</span>
             <h2 id="junior-catalog-heading">初中数学 · 七至九年级</h2>
-            <p>依第四学段建立参考目录；本轮先交付函数、方程和几何证明三类核心模型。</p>
+            <p>依第四学段建立参考目录；本轮先交付函数、方程和几何证明四类核心模型。</p>
           </div>
           <span className="result-count">03 <small>年级</small></span>
         </div>
@@ -196,7 +198,7 @@ export function HomePage() {
             {juniorMathTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。三条首批内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
+        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。四条首批内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-catalog-section" id="senior-catalog" aria-labelledby="senior-catalog-heading">
@@ -318,7 +320,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：2 条工程演示、{primaryTopics.length} 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：2 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、2 条高中数学、3 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );

@@ -4,7 +4,7 @@
 
 - **应用层**：React + TypeScript + Vite；严格模式检查。`src/App.tsx` 使用 `HashRouter` 与参数化详情路由，知识详情页通过 `React.lazy` 和 `Suspense` 在进入时加载。
 - **页面和组件**：`src/pages/` 管理首页、学段目录与详情页；`src/components/` 管理共享导航、公式、统一动画控制器和可提交练习卡。`FormulaView` 动态导入 KaTeX JavaScript；首页列表的 `DeferredFormulaPreview` 用 `IntersectionObserver` 在距可视区 160 px 内延迟挂载公式，浏览器不支持时直接显示。
-- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 8 条草稿，包括小数数轴、小数位值、圆面积与圆周长；初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件。
+- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 8 条草稿，包括小数数轴、小数位值、圆面积与圆周长；初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
 - **数据验证**：`src/types/topic.ts` 通过 Zod 校验知识点、参数范围、来源、审核状态和基础练习字段。来源与教材适用范围独立记录；没有完成来源与学科审核的记录保持 `draft`。
 - **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；纯计算函数位于 `src/lib/physics.ts`，可独立测试。
 - **动画**：`src/animations/registry.ts` 将各知识专属动画映射到 `React.lazy` 模块；新增小数位值百分格以整数百分格计数，十分位和百分位各为 0–9，目标范围 0.00–0.99；进度驱动当前填色和读数，整个百格表示 1。组件接收统一参数、进度和画质属性，不用通用装饰效果替代。宽幅图形外层可聚焦，并通过左右方向键横向查看。
@@ -21,10 +21,10 @@
 
 ## 检查策略
 
-Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、本轮位值百分格与位值边界，以及公式预览延迟挂载回归测试。本轮 19 个测试文件、82 项通过。
+Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、本轮位值百分格与位值边界，以及公式预览延迟挂载回归测试。本轮新增二次函数计算、动画和浏览器交互边界测试；测试数量以实际运行结果为准。
 
-Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts` 和 `e2e/next-content.pw.ts`；本轮 14 项 Chromium 测试覆盖首页 320–1024 CSS px 视口、键盘交互及小数位值入口、参数、进度与练习。复现命令为 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:e2e -- --workers=1`，需以 `VITE_BASE_PATH=/` 启动生产预览。结果不等同真机、触控或读屏验收。
+Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts` 和 `e2e/next-content.pw.ts`；本轮 15 项 Chromium 测试覆盖首页 320–1024 CSS px 视口、键盘交互及小数位值入口、参数、进度与练习。复现命令为 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:e2e -- --workers=1`，需以 `VITE_BASE_PATH=/` 启动生产预览。结果不等同真机、触控或读屏验收。
 
 本轮浏览器检查确认 Hash 深链可用，修复普通 `/topic/<id>` 路径的归一化；同时保留此前修复的 Skip link 与 HashRouter 冲突处理（现为原地聚焦主要内容）和宽图区域方向键横向滚动。上述 Playwright 结果只说明桌面 Chromium 中设置 CSS 视口时这些浏览器用例通过，不是实际手机、触屏手势、屏幕阅读器或真实 GPU/低性能设备验收；也不能代替教材核验、公式学科审核或教师审核。
 
-`npm run typecheck`、`npm test`、生产预览下的 `npm run test:e2e` 和 `VITE_BASE_PATH=/ npm run build` 均通过。根路径生产入口 JS 为 461.77 KB（gzip 143.51 KB），详情路由 19.85 KB（gzip 6.02 KB），KaTeX JS 262.11 KB（gzip 77.96 KB）；长方体 3D 分块 891.07 KB（gzip 239.29 KB），仍按需加载。构建仍提示 Zod 依赖源码注释问题和超过 500 KB 的 3D 分块警告。
+`npm run typecheck`、`npm test`、生产预览下的 `npm run test:e2e` 和 `VITE_BASE_PATH=/ npm run build` 均通过。根路径生产入口 JS 为 465.42 KB（gzip 144.61 KB），详情路由 20.02 KB（gzip 6.04 KB），KaTeX JS 262.11 KB（gzip 77.96 KB）；长方体 3D 分块 891.07 KB（gzip 239.29 KB），仍按需加载。构建仍提示 Zod 依赖源码注释问题和超过 500 KB 的 3D 分块警告。

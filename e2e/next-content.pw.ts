@@ -133,3 +133,28 @@ test('小数位值与百分之一可从首页进入、调整位值进度并完�
   await page.getByRole('button', { name: '检查答案' }).click();
   await expect(page.getByText('答对了')).toBeVisible();
 });
+
+test('二次函数可调 a、b、c，显示顶点判别式并处理 a=0 退化', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /二次函数 y=ax²\+bx\+c 的图像与参数/ }).first().click();
+  await expect(page).toHaveURL(/#\/topic\/junior-quadratic-function$/);
+  await expect(page.getByRole('heading', { name: /二次函数 y=ax²\+bx\+c/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /二次函数.*两个实数零点/ })).toBeVisible();
+  await expect(page.getByText(/顶点 \(1, -4\).*对称轴 x = 1/)).toBeVisible();
+
+  const aSlider = page.locator('#parameter-a');
+  await aSlider.focus();
+  await page.keyboard.press('Home');
+  await expect(aSlider).toHaveValue('-2');
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(page.getByText(/最后判断与 x 轴的交点/)).toBeVisible();
+
+  await aSlider.fill('0');
+  await expect(page.getByText('a = 0，退化为一次函数')).toBeVisible();
+  await page.locator('#answer-junior-quadratic-function-1').fill('1');
+  await page.getByRole('button', { name: '检查答案' }).click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});

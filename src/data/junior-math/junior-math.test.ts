@@ -16,11 +16,13 @@ describe('阶段三初中数学首批内容', () => {
       'linear-function',
       'junior-linear-equation',
       'junior-pythagorean-theorem',
+      'junior-quadratic-function',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
       'linear-equation-2d',
       'pythagorean-proof-2d',
+      'quadratic-function-2d',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -41,9 +43,18 @@ describe('阶段三初中数学首批内容', () => {
       'linear-function': '5',
       'junior-linear-equation': '5',
       'junior-pythagorean-theorem': '10',
+      'junior-quadratic-function': '1',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-pythagorean-theorem')?.conditions.join(' ')).toContain('直角三角形');
+    const quadratic = juniorMathTopics.find((topic) => topic.id === 'junior-quadratic-function');
+    expect(quadratic?.conditions.join(' ')).toContain('a=0');
+    expect(quadratic?.sources.some((source) => source.url?.includes('openstax.org'))).toBe(true);
+  });
+
+  it('二次函数公式保留 LaTeX 的 quad 命令而不是把反斜杠吞掉', () => {
+    const quadratic = juniorMathTopics.find((topic) => topic.id === 'junior-quadratic-function');
+    expect(quadratic?.formulaLatex).toBe('y=ax^2+bx+c\\quad(a\\ne 0)');
   });
 });
