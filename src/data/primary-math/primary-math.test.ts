@@ -13,16 +13,20 @@ describe('阶段二小学数学首批内容', () => {
       '第三学段 · 5–6 年级', '第三学段 · 5–6 年级',
     ]);
     expect(primaryMathGrades.every((grade) => grade.focusAreas.length >= 3 && grade.plannedTopics.length >= 2)).toBe(true);
+    expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('首批包含四种不同的专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
       'primary-triangle-area',
       'primary-parallelogram-area',
+      'primary-circle-area-derivation',
+      'primary-circle-circumference',
+      'primary-decimal-number-line',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(4);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(7);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -35,16 +39,37 @@ describe('阶段二小学数学首批内容', () => {
     }
   });
 
-  it('练习答案与逐步算式相符，演示说明突出对应条件', () => {
+  it('练习答案与逐步算式相符，演示说明突出适用边界', () => {
     const answers = Object.fromEntries(primaryMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
       'primary-fraction-comparison': '7/8',
       'primary-rectangle-area': '21',
       'primary-triangle-area': '20',
       'primary-parallelogram-area': '36',
+      'primary-circle-area-derivation': '78.5',
+      'primary-circle-circumference': '31.4',
+      'primary-decimal-number-line': '1.6',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-rectangle-area')?.conditions.join(' ')).toContain('平方');
+    expect(primaryMathTopics.find((topic) => topic.id === 'primary-decimal-number-line')?.conditions.join(' ')).toContain('十分位');
+    const circleArea = primaryMathTopics.find((topic) => topic.id === 'primary-circle-area-derivation');
+    expect(circleArea?.formulaLatex).toBe('S=\\pi r^2');
+    expect(circleArea?.conditions.join(' ')).toContain('极限意义');
+    expect(circleArea?.conditions.join(' ')).toContain('圆周长另由独立草稿主题说明');
+    expect(circleArea?.parameters.map((parameter) => parameter.key)).toEqual(['radius', 'sectors']);
+    expect(circleArea?.sources.some((source) => source.url === 'https://academo.org/demos/circle-area-rearrangement-method/')).toBe(true);
+
+    const circleCircumference = primaryMathTopics.find((topic) => topic.id === 'primary-circle-circumference');
+    expect(circleCircumference?.formulaLatex).toBe('C=\\pi d=2\\pi r');
+    expect(circleCircumference?.parameters.map((parameter) => parameter.key)).toEqual(['diameter', 'readingError']);
+    expect(circleCircumference?.conditions.join(' ')).toContain('实测数据');
+    expect(circleCircumference?.conditions.join(' ')).toContain('π 是精确常数');
+    expect(circleCircumference?.sources.some((source) => source.url === 'https://www.nctm.org/Classroom-Resources/ARCs/Measures-of-Circles/Circles-Lesson-1/')).toBe(true);
+    expect(circleCircumference?.sources.find((source) => source.url?.includes('nctm.org'))?.note).toContain('不代表中国课程的年级映射');
+    expect(circleCircumference?.exercises[0]).toMatchObject({ answer: '31.4' });
+    expect(circleCircumference?.reviewStatus).toBe('draft');
+    expect(circleCircumference?.lastReviewed).toBeNull();
   });
 });

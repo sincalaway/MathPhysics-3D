@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Box, Circle, FunctionSquare, Search, Sparkles, Square, Triangle, Waypoints, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Box, Circle, CircleDot, FunctionSquare, Search, Sparkles, Square, Triangle, Waypoints, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { topics } from '../data/topics';
 import { primaryMathGrades } from '../data/primary-math/curriculum';
@@ -16,9 +16,12 @@ const icons: Record<AnimationType, typeof Box> = {
   'function-2d': FunctionSquare,
   'physics-motion': Waypoints,
   'fraction-model-2d': Circle,
+  'decimal-number-line-2d': Waypoints,
   'rectangle-measure-2d': Square,
   'triangle-area-2d': Triangle,
   'parallelogram-area-2d': Square,
+  'circle-area-rearrangement-2d': Circle,
+  'circle-circumference-unroll-2d': CircleDot,
   'linear-equation-2d': FunctionSquare,
   'pythagorean-proof-2d': Triangle,
   'unit-circle-2d': Circle,
@@ -38,9 +41,12 @@ const animationLabels: Record<AnimationType, string> = {
   'function-2d': '2D 函数图像',
   'physics-motion': '运动过程模拟',
   'fraction-model-2d': '分数条形模型',
+  'decimal-number-line-2d': '小数数轴定位',
   'rectangle-measure-2d': '面积格点演示',
   'triangle-area-2d': '三角形拼接推导',
   'parallelogram-area-2d': '剪拼面积转化',
+  'circle-area-rearrangement-2d': '圆面积扇形重排',
+  'circle-circumference-unroll-2d': '圆周长展开与直径比较',
   'linear-equation-2d': '等式变形步骤',
   'pythagorean-proof-2d': '勾股面积证明',
   'unit-circle-2d': '单位圆与正弦曲线',
@@ -156,12 +162,12 @@ export function HomePage() {
           ))}
         </div>
         <div className="primary-launches">
-          <div><span className="eyebrow">FIRST INTERACTIVE SET</span><h3>本轮首批可交互知识点</h3></div>
+          <div><span className="eyebrow">CURRENT INTERACTIVE SET</span><h3>当前可交互知识点</h3></div>
           <div className="primary-launch-links">
             {primaryTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.grade.replace('（常见编排参考）', '')}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>目录说明：</strong>年级分布仅为常见教学编排参考，不是课程标准对具体年级的统一规定；课标按学段组织要求，不同教材版本、地区与学校进度可能有差异，请以所用教材为准。当前只完成首批四个知识点，其余仍在规划中。</p>
+        <p className="curriculum-note"><strong>目录说明：</strong>年级分布仅为常见教学编排参考，不是课程标准对具体年级的统一规定；课标按学段组织要求，不同教材版本、地区与学校进度可能有差异，请以所用教材为准。当前有 7 条小学数学交互草稿：原首批 4 条，另新增小数数轴定位、圆面积推导和圆周长关系；其他主题仍待逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width junior-catalog-section" id="junior-catalog" aria-labelledby="junior-catalog-heading">
@@ -278,7 +284,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；五条记录均为草稿，自动测试不等于教师或学科专家审核。电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；六条记录均为草稿，自动测试不等于教师或学科专家审核。电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">
@@ -310,7 +316,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：2 条工程演示、4 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：2 条工程演示、{primaryTopics.length} 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );

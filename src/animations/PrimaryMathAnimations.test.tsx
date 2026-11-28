@@ -1,5 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { CircleAreaAnimation } from './CircleAreaAnimation';
+import { CircleCircumferenceAnimation } from './CircleCircumferenceAnimation';
+import { DecimalNumberLineAnimation } from './DecimalNumberLineAnimation';
 import { FractionComparisonAnimation } from './FractionComparisonAnimation';
 import { RectangleMeasureAnimation } from './RectangleMeasureAnimation';
 import { TriangleAreaAnimation } from './TriangleAreaAnimation';
@@ -33,5 +36,54 @@ describe('阶段二小学数学动画', () => {
     expect(screen.getByRole('img', { name: '底边 6 厘米、对应垂直高 4 厘米的平行四边形，剪拼成长方形，面积 24 平方厘米' })).toBeInTheDocument();
     expect(screen.getByText('24 cm²')).toBeInTheDocument();
     expect(screen.getByText('对应垂直高 h')).toBeInTheDocument();
+  });
+
+  it('数轴动画把一位小数拆为整数部分和十分位，并按进度定位', () => {
+    render(<DecimalNumberLineAnimation {...props} params={{ value: 1.4 }} progress={1} />);
+    expect(screen.getByRole('img', { name: '数轴范围 0 到 2；每个单位等分为 10 份；目标值 1.4；当前刻度 1.4' })).toBeInTheDocument();
+    expect(screen.getByText('1 + 4/10')).toBeInTheDocument();
+    expect(screen.getByText(/一小格 = 0\.1 = 1\/10/)).toBeInTheDocument();
+  });
+
+  it('圆面积动画按半径与偶数分割数更新读数，并在极限下显示 πr²', () => {
+    render(<CircleAreaAnimation {...props} params={{ radius: 4, sectors: 32 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /圆半径 4 厘米，等分为 32 个扇形.*有限分割的顶点间高度 3\.98 厘米趋近半径 4 厘米；圆面积 πr² 约为 50\.27 平方厘米/ })).toBeInTheDocument();
+    expect(screen.getByText('扇形与半径')).toBeInTheDocument();
+    expect(screen.getByText('32 份 · r = 4 cm')).toBeInTheDocument();
+    expect(screen.getByText('S = πr² ≈ 50.27 cm²')).toBeInTheDocument();
+    expect(screen.getByText(/bₙ = 12\.\d+ → πr = 12\.57 cm；hₙ = 3\.98 → r = 4 cm/)).toBeInTheDocument();
+    expect(screen.getByText(/有限扇形拼出的边缘仍呈波浪形/)).toBeInTheDocument();
+    const sectors = screen.getAllByTestId('rearranged-sector');
+    expect(sectors).toHaveLength(32);
+    expect(sectors.every((sector) => sector.getAttribute('d')?.includes(' A '))).toBe(true);
+    const topTip = Number(sectors[0].getAttribute('d')?.split(' ')[2]);
+    const bottomTip = Number(sectors[1].getAttribute('d')?.split(' ')[2]);
+    expect(bottomTip).toBeGreaterThan(topTip);
+  });
+
+  it('圆面积动画在扇形数最大值仍趋近半圆弧长，且按进度显示拼合步骤', () => {
+    render(<CircleAreaAnimation {...props} params={{ radius: 6, sectors: 64 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /等分为 64 个扇形.*扇形正在交错排列/ })).toBeInTheDocument();
+    expect(screen.getByText('第二步：扇形一正一倒交错排列')).toBeInTheDocument();
+    expect(screen.getByText(/bₙ = 18\.\d+ → πr = 18\.85 cm/)).toBeInTheDocument();
+  });
+
+  it('圆周长动画把周长展开与直径比较，并明确标记理想圆和实验示意', () => {
+    render(<CircleCircumferenceAnimation {...props} params={{ diameter: 8, readingError: 0 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /直径 8 厘米，半径 4\.00 厘米；精确圆周长 C=πd=2πr，约 25\.13 厘米/ })).toBeInTheDocument();
+    expect(screen.getByText('C = πd = 2πr')).toBeInTheDocument();
+    expect(screen.getByText('C = π × 8 ≈ 25.13 cm')).toBeInTheDocument();
+    expect(screen.getByText(/Ĉ ÷ d ≈ 3\.14/)).toBeInTheDocument();
+    expect(screen.getByText('3 个 d')).toBeInTheDocument();
+    expect(screen.getByText(/按理想圆的几何关系精确计算周长/)).toBeInTheDocument();
+    expect(screen.getByText(/ε 仅模拟读数误差/)).toBeInTheDocument();
+  });
+
+  it('圆周长动画随直径、模拟读数偏差和进度更新计算', () => {
+    render(<CircleCircumferenceAnimation {...props} params={{ diameter: 12, readingError: -0.2 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /直径 12 厘米，半径 6\.00 厘米/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /模拟测量读数 37\.50 厘米，比值约 3\.12/ })).toBeInTheDocument();
+    expect(screen.getByText('第二步：沿圆边走一整圈，周长摊成直线')).toBeInTheDocument();
+    expect(screen.getByText(/ε = -0\.2 cm/)).toBeInTheDocument();
   });
 });

@@ -21,6 +21,7 @@ describe('searchTopics', () => {
     expect(searchTopics(topics, '三至四年级').map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
+      'primary-decimal-number-line',
     ]);
   });
 });

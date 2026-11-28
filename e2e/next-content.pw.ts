@@ -1,0 +1,104 @@
+import { expect, test } from '@playwright/test';
+
+test('新增小数数轴内容可从首页进入，普通详情路径也能正确恢复', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: /小数在数轴上的位置/ }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-number-line$/);
+  await expect(page.getByRole('heading', { name: '小数在数轴上的位置', level: 1 })).toBeVisible();
+  await expect(page.getByRole('img', { name: /数轴范围 0 到 2/ })).toBeVisible();
+
+  await page.goto('/topic/primary-decimal-number-line');
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-number-line$/);
+  await expect(page.getByRole('heading', { name: '小数在数轴上的位置', level: 1 })).toBeVisible();
+
+  const formula = page.locator('.formula-card .formula');
+  await expect(formula.locator('.katex-html')).toBeVisible();
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    const fits = await formula.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const content = element.querySelector('.katex-html')?.getBoundingClientRect();
+      return !!content && content.left >= bounds.left && content.right <= bounds.right;
+    });
+    expect(fits, `公式应在 ${width}px 视口的容器内完整显示`).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const valueSlider = page.locator('#parameter-value');
+  await valueSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(valueSlider).toHaveValue('1.5');
+  await page.getByRole('button', { name: '播放动画' }).click();
+  await expect(page.getByText('演示进行中')).toBeVisible();
+  await page.getByRole('button', { name: '暂停动画' }).click();
+
+  await page.locator('#answer-decimal-number-line-1').fill('1.6');
+  await page.getByRole('button', { name: '检查答案' }).click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});
+
+test('圆面积推导可从首页进入、调节半径和分割数并完成练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: /圆面积公式动态推导/ }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-circle-area-derivation$/);
+  await expect(page.getByRole('heading', { name: '圆面积公式动态推导', level: 1 })).toBeVisible();
+  await expect(page.getByText(/当扇形数不断增加并趋于无穷时/)).toBeVisible();
+  const animation = page.getByRole('img', { name: /圆半径 4 厘米，等分为 32 个扇形/ });
+  await expect(animation).toBeVisible();
+  await expect(page.getByText('S = πr² ≈ 50.27 cm²')).toBeVisible();
+
+  const radiusSlider = page.locator('#parameter-radius');
+  await radiusSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(radiusSlider).toHaveValue('4.5');
+  await expect(page.getByRole('img', { name: /圆半径 4\.5 厘米/ })).toBeVisible();
+
+  const sectorsSlider = page.locator('#parameter-sectors');
+  await sectorsSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(sectorsSlider).toHaveValue('40');
+  await expect(page.getByRole('img', { name: /等分为 40 个扇形/ })).toBeVisible();
+
+  await page.locator('#answer-circle-area-1').fill('78.5');
+  await page.getByRole('button', { name: '检查答案' }).click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});
+
+test('圆周长与直径关系可进入详情、交互观察并完成练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: /圆周长与直径的关系/ }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-circle-circumference$/);
+  await expect(page.getByRole('heading', { name: '圆周长与直径的关系', level: 1 })).toBeVisible();
+  await expect(page.getByText('C = πd = 2πr')).toBeVisible();
+  await expect(page.getByText(/真实实验可用细绳绕圆一周/)).toBeVisible();
+  await expect(page.getByText('C = π × 8 ≈ 25.13 cm')).toBeVisible();
+
+  const diameterSlider = page.locator('#parameter-diameter');
+  await diameterSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(diameterSlider).toHaveValue('9');
+  await expect(page.getByRole('img', { name: /直径 9 厘米/ })).toBeVisible();
+
+  const errorSlider = page.locator('#parameter-readingError');
+  await errorSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(errorSlider).toHaveValue('0.1');
+  await expect(page.getByRole('img', { name: /比值约 3\.15/ })).toBeVisible();
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('img', { name: /展开的长度约等于 3\.14 个直径/ })).toBeVisible();
+  await page.locator('#answer-circle-circumference-1').fill('31.4');
+  await page.getByRole('button', { name: '检查答案' }).click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});

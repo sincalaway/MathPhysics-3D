@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 20');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 23');
     fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
 
     expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
@@ -162,12 +162,33 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 20 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 23 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');
     fireEvent.click(screen.getByRole('button', { name: '已学完' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已学完');
+  });
+
+  it('新增的小数数轴详情支持普通路径、参数调节和练习提交', async () => {
+    window.history.replaceState(null, '', '/topic/primary-decimal-number-line');
+    const { container } = render(<App />);
+    expect(window.location.hash).toBe('#/topic/primary-decimal-number-line');
+    expect(await screen.findByRole('heading', { name: '小数在数轴上的位置', level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '收藏此知识点' })).toBeInTheDocument();
+
+    const valueSlider = document.getElementById('parameter-value');
+    expect(valueSlider).not.toBeNull();
+    fireEvent.change(valueSlider as HTMLInputElement, { target: { value: '1.6' } });
+    expect(await screen.findByRole('img', { name: /目标值 1\.6/ })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('slider', { name: '动画进度' }), { target: { value: '1' } });
+    expect(await screen.findByRole('img', { name: /当前刻度 1\.6/ })).toBeInTheDocument();
+
+    const answer = container.querySelector('#answer-decimal-number-line-1');
+    expect(answer).not.toBeNull();
+    fireEvent.change(answer as HTMLInputElement, { target: { value: '1.6' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
   });
 });

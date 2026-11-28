@@ -32,7 +32,7 @@ export const primaryMathGrades: PrimaryGrade[] = [
     grade: '四年级',
     learningBand: '第二学段 · 3–4 年级',
     focusAreas: ['整数运算与小数初步', '角、平行与四边形', '平均数和数据分析'],
-    plannedTopics: ['小数意义与运算', '平行四边形等图形认识', '平均数与统计图'],
+    plannedTopics: ['小数运算与数位关系', '平行四边形等图形认识', '平均数与统计图'],
   },
   {
     grade: '五年级',
@@ -44,6 +44,6 @@ export const primaryMathGrades: PrimaryGrade[] = [
     grade: '六年级',
     learningBand: '第三学段 · 5–6 年级',
     focusAreas: ['比、百分数与比例关系', '圆及综合图形测量', '统计与简单可能性'],
-    plannedTopics: ['比和百分数', '圆的周长与面积', '比例与统计'],
+    plannedTopics: ['比和百分数', '圆周长与圆面积（已有独立草稿，教材映射待核）', '比例与统计'],
   },
 ];
