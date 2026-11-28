@@ -671,6 +671,65 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-percent-rate',
+    title: '一个数是另一个数的百分之几',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；教材年级待核',
+    chapter: '数与运算 · 百分率',
+    formulaLatex: 'p\\%=\\frac{A}{N}\\times100\\%\\quad(N>0)',
+    summary: '先把基准量 N 看作 100%，再计算比较量 A 与 N 的比值并换成百分数；A 可以大于 N，所以百分率可以超过 100%。',
+    variables: [
+      { symbol: 'A', name: '参与比较的数量', unit: '与 N 相同的单位' },
+      { symbol: 'N', name: '作为基准的数量', unit: '正数；与 A 相同的单位' },
+      { symbol: 'p%', name: 'A 是 N 的百分率', unit: '无单位比值的百分数表示' },
+    ],
+    conditions: [
+      'A 与 N 必须表示可直接比较的同类量，并统一使用相同单位；两量相除后得到无单位比值。',
+      '基准量 N 必须大于 0，才能计算 A÷N；本模型只演示非负数量 A≥0。',
+      '百分率 p%=A÷N×100%；若 A<N，结果小于 100%；A=N 时为 100%；A>N 时大于 100%，不能把百分数限定在 0%–100%。',
+      '动画把 N 限制为 50–100（步长 10），A 限制为 0–200（步长 10），因此当前交互范围为 0%–400%；参数范围仅用于观察，不限制公式。',
+      '若所得百分率是循环小数，动画保留两位小数并加“≈”；未舍入的比值 A/N 与百分率关系仍是精确的。',
+      '本条只求已知 A、N 时的百分率，不扩展到已知百分率求部分量、倒求基准量、百分比增减或比例方程。教材年级与版本待核对。',
+    ],
+    derivation: [
+      '把基准量 N 看作 100%；它本身对应百分率 100%。',
+      '用比较量 A 除以基准量 N，得到 A 相对于 N 的无单位比值 A/N。',
+      '把比值换成百分数表示，乘以 100%；因此 p%=A/N×100%，要求 N>0。',
+      '例如 40÷60=2/3，所以 40 是 60 的 2/3；2/3×100%=66.666…%，按两位小数约为 66.67%。',
+      '若 A=80、N=50，则 A/N=1.6，百分率为 160%；超过 100% 表示比较量大于基准量，并不矛盾。',
+    ],
+    parameters: [
+      { key: 'reference', label: '基准量 N', min: 50, max: 100, step: 10, initial: 60, unit: '个' },
+      { key: 'compared', label: '比较量 A', min: 0, max: 200, step: 10, initial: 40, unit: '个' },
+    ],
+    animationType: 'percent-rate-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '40 是 60 的百分之几？', answer: '约 66.67%', explanation: '40÷60=2/3；2/3×100%=66.666…%，保留两位小数约为 66.67%，所以必须用“≈”标明舍入。' },
+      { prompt: '80 是 50 的百分之几？', answer: '160%', explanation: '80÷50=1.6，1.6×100%=160%；比较量大于基准量时，百分率可以超过 100%。' },
+      { prompt: '0 是 70 的百分之几？', answer: '0%', explanation: '0÷70=0，乘以 100% 后仍为 0%；基准量 70 大于 0，除法有意义。' },
+    ],
+    exercises: [
+      { id: 'percent-rate-1', prompt: '30 是 60 的百分之几？请输入百分数。', answer: '50%', explanation: '30÷60=0.5，0.5×100%=50%。' },
+      { id: 'percent-rate-2', prompt: '80 是 50 的百分之几？请输入百分数。', answer: '160%', explanation: '80÷50=1.6，1.6×100%=160%；结果大于 100% 是因为比较量大于基准量。' },
+      { id: 'percent-rate-3', prompt: '0 是 70 的百分之几？请输入百分数。', answer: '0%', explanation: '0÷70=0，故百分率为 0×100%=0%。' },
+    ],
+    relatedTopics: ['primary-percent-meaning', 'primary-percent-of-quantity', 'primary-ratio-meaning'],
+    curriculumTags: ['数与代数', '数的运算', '百分数', '百分率', '比值'],
+    textbookVersions: ['教育部《义务教育数学课程标准（2022年版）》仅作课程内容范围参照；具体年级、教材版本与单元顺序待核对。'],
+    sources: [
+      curriculumSource,
+      {
+        label: 'OpenStax Prealgebra 2e：6.2 Solve General Applications of Percent',
+        url: 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent',
+        note: '用于核对百分数方程“比较量 = 百分率 × 基准量”及求未知百分率的变形；示例包含“144 是 96 的 150%”，据此说明百分率可以超过 100%。不用于中国课程标准、教材年级或版本映射。',
+      },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));

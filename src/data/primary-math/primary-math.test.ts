@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十二条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十四条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -31,8 +31,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-meaning',
       'primary-ratio-meaning',
       'primary-percent-of-quantity',
+      'primary-percent-rate',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(13);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(14);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -61,6 +62,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-meaning': '25%；25/100；0.25',
       'primary-ratio-meaning': '6:4',
       'primary-percent-of-quantity': '18',
+      'primary-percent-rate': '50%',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -181,5 +183,22 @@ describe('阶段二小学数学首批内容', () => {
     expect(percentOfQuantity?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
     expect(percentOfQuantity?.reviewStatus).toBe('draft');
     expect(percentOfQuantity?.lastReviewed).toBeNull();
+
+    const percentRate = primaryMathTopics.find((topic) => topic.id === 'primary-percent-rate');
+    expect(percentRate?.title).toBe('一个数是另一个数的百分之几');
+    expect(percentRate?.animationType).toBe('percent-rate-2d');
+    expect(percentRate?.formulaLatex).toBe('p\\%=\\frac{A}{N}\\times100\\%\\quad(N>0)');
+    expect(percentRate?.parameters).toEqual([
+      { key: 'reference', label: '基准量 N', min: 50, max: 100, step: 10, initial: 60, unit: '个' },
+      { key: 'compared', label: '比较量 A', min: 0, max: 200, step: 10, initial: 40, unit: '个' },
+    ]);
+    expect(percentRate?.conditions.join(' ')).toContain('A>N 时大于 100%');
+    expect(percentRate?.conditions.join(' ')).toContain('“≈”');
+    expect(percentRate?.examples.map((example) => example.answer)).toEqual(['约 66.67%', '160%', '0%']);
+    expect(percentRate?.exercises.map((exercise) => exercise.answer)).toEqual(['50%', '160%', '0%']);
+    expect(percentRate?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(percentRate?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
+    expect(percentRate?.reviewStatus).toBe('draft');
+    expect(percentRate?.lastReviewed).toBeNull();
   });
 });

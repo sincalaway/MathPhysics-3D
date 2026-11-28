@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 30');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 31');
     fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
 
     expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
@@ -162,7 +162,7 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 30 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 31 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');
@@ -255,6 +255,34 @@ describe('应用流程', () => {
     const answers = ['25%；25/100；0.25', '9%；9/100', '90%；0.90'];
     for (const [index, answer] of answers.entries()) {
       const input = container.querySelector(`#answer-percent-meaning-${index + 1}`);
+      expect(input).not.toBeNull();
+      fireEvent.change(input as HTMLInputElement, { target: { value: answer } });
+      fireEvent.click(container.querySelectorAll('.practice-submit')[index] as HTMLButtonElement);
+      expect(screen.getAllByText('答对了').length).toBe(index + 1);
+    }
+  });
+
+  it('新增的百分率主题支持约分、超过 100% 的参数和三道练习', async () => {
+    window.history.replaceState(null, '', '/topic/primary-percent-rate');
+    const { container } = render(<App />);
+    expect(window.location.hash).toBe('#/topic/primary-percent-rate');
+    expect(await screen.findByRole('heading', { name: '一个数是另一个数的百分之几', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('草稿 · 尚未学科审核')).toBeInTheDocument();
+    expect(container.textContent).toContain('A/N');
+    expect(container.textContent).toContain('百分率可以超过 100%');
+    await screen.findByRole('img', { name: /基准量 60 对应 100%.*比较量 40.*目标百分率 ≈66\.67%/ });
+
+    const reference = document.getElementById('parameter-reference');
+    const compared = document.getElementById('parameter-compared');
+    expect(reference).toHaveValue('60');
+    expect(compared).toHaveValue('40');
+    fireEvent.change(reference as HTMLInputElement, { target: { value: '50' } });
+    fireEvent.change(compared as HTMLInputElement, { target: { value: '80' } });
+    expect(await screen.findByRole('img', { name: /基准量 50 对应 100%.*比较量 80.*目标百分率 160%/ })).toBeInTheDocument();
+
+    const answers = ['50%', '160%', '0%'];
+    for (const [index, answer] of answers.entries()) {
+      const input = container.querySelector(`#answer-percent-rate-${index + 1}`);
       expect(input).not.toBeNull();
       fireEvent.change(input as HTMLInputElement, { target: { value: answer } });
       fireEvent.click(container.querySelectorAll('.practice-submit')[index] as HTMLButtonElement);
