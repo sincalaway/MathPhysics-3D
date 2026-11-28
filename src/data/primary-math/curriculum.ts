@@ -44,6 +44,6 @@ export const primaryMathGrades: PrimaryGrade[] = [
     grade: '六年级',
     learningBand: '第三学段 · 5–6 年级',
     focusAreas: ['比、百分数与比例关系', '圆及综合图形测量', '统计与简单可能性'],
-    plannedTopics: ['比和百分数', '圆周长与圆面积（已有独立草稿，教材映射待核）', '比例与统计'],
+    plannedTopics: ['比和百分数（已有百分数意义草稿）', '圆周长与圆面积（已有独立草稿，教材映射待核）', '比例与统计'],
   },
 ];

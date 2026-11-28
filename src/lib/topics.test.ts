@@ -12,6 +12,7 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   it('参数范围正确，示例条目均清晰标记为草稿', () => {
     for (const topic of topics) {
       expect(topic.reviewStatus).toBe('draft');
+      expect(topic.lastReviewed).toBeNull();
       for (const parameter of topic.parameters) {
         expect(parameter.max).toBeGreaterThan(parameter.min);
         expect(parameter.initial).toBeGreaterThanOrEqual(parameter.min);

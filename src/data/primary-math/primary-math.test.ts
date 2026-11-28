@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十二条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -28,9 +28,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-subtraction',
       'primary-decimal-number-line',
       'primary-decimal-place-value',
+      'primary-percent-meaning',
       'primary-ratio-meaning',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(11);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(12);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -56,6 +57,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-subtraction': '0.24',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
+      'primary-percent-meaning': '25%；25/100；0.25',
       'primary-ratio-meaning': '6:4',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -131,5 +133,32 @@ describe('阶段二小学数学首批内容', () => {
     expect(ratio?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions')).toBe(true);
     expect(ratio?.reviewStatus).toBe('draft');
     expect(ratio?.lastReviewed).toBeNull();
+
+    const percent = primaryMathTopics.find((topic) => topic.id === 'primary-percent-meaning');
+    expect(percent?.animationType).toBe('percent-meaning-2d');
+    expect(percent?.formulaLatex).toBe('p\\%=\\frac{p}{100}');
+    expect(percent?.parameters).toEqual([
+      { key: 'targetPercent', label: '目标百分数', min: 0, max: 100, step: 1, initial: 34, unit: '%' },
+    ]);
+    expect(percent?.conditions.join(' ')).toContain('0–100 的整数');
+    expect(percent?.conditions.join(' ')).toContain('0 格表示 0%，100 格表示 100%');
+    expect(percent?.conditions.join(' ')).toContain('34%=34/100=0.34');
+    expect(percent?.examples.map((example) => example.answer)).toEqual([
+      '34%=34/100=0.34',
+      '0%=0/100=0.00',
+      '100%=100/100=1.00',
+      '0.09=9%，0.90=90%',
+    ]);
+    expect(percent?.exercises).toHaveLength(3);
+    expect(percent?.exercises.map((exercise) => exercise.answer)).toEqual([
+      '25%；25/100；0.25',
+      '9%；9/100',
+      '90%；0.90',
+    ]);
+    expect(percent?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(percent?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent')).toBe(true);
+    expect(percent?.relatedTopics).toEqual(['primary-decimal-place-value', 'primary-fraction-comparison', 'primary-ratio-meaning']);
+    expect(percent?.reviewStatus).toBe('draft');
+    expect(percent?.lastReviewed).toBeNull();
   });
 });

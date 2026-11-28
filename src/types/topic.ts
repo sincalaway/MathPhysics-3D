@@ -11,6 +11,7 @@ export const AnimationTypeSchema = z.enum([
   'decimal-addition-2d',
   'decimal-subtraction-2d',
   'ratio-meaning-2d',
+  'percent-meaning-2d',
   'rectangle-measure-2d',
   'triangle-area-2d',
   'parallelogram-area-2d',

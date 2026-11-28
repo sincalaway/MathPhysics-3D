@@ -285,3 +285,69 @@ test('比的意义与比值可从首页进入，显示顺序/公式、默认和�
   await page.getByRole('button', { name: '检查答案' }).nth(2).click();
   await expect(page.getByText('答对了')).toHaveCount(3);
 });
+
+test('百分数的意义可从首页进入，验证公式、百分格进度、键盘边界和三道练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: '百分数的意义' }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-percent-meaning$/);
+  await expect(page.getByRole('heading', { name: '百分数的意义', level: 1 })).toBeVisible();
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  await expect(page.getByText(/34%.*34\/100.*0\.34/).first()).toBeVisible();
+
+  const formula = page.getByRole('math', { name: /公式：p\\%=\\frac\{p\}\{100\}/ });
+  await expect(formula).toBeVisible();
+  await expect(formula.locator('.katex-html')).toBeVisible();
+  await expect(formula.locator('.katex-error')).toHaveCount(0);
+
+  const animation = page.getByRole('img', { name: /目标 34%.*当前 0%/ });
+  await expect(animation).toBeVisible();
+  await expect(page.getByTestId('percent-grid-cell')).toHaveCount(100);
+  await expect(page.locator('[data-testid="percent-grid-cell"][data-filled="true"], [data-testid="percent-grid-cell"][data-filled="false"]')).toHaveCount(100);
+
+  const targetSlider = page.locator('#parameter-targetPercent');
+  await targetSlider.focus();
+  await page.keyboard.press('Home');
+  await expect(targetSlider).toHaveValue('0');
+  await expect(page.getByRole('img', { name: /目标 0%.*当前 0%/ })).toBeVisible();
+  await targetSlider.focus();
+  await page.keyboard.press('End');
+  await expect(targetSlider).toHaveValue('100');
+  await expect(page.getByRole('img', { name: /目标 100%.*当前 0%/ })).toBeVisible();
+  await targetSlider.focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  await expect(targetSlider).toHaveValue('1');
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowLeft');
+  await expect(targetSlider).toHaveValue('99');
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByTestId('percent-readout')).toContainText('当前百分数0%');
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(page.getByTestId('percent-readout')).toContainText('当前百分数99%');
+
+  await targetSlider.fill('90');
+  await expect(page.getByRole('img', { name: /目标 90%.*当前 90%/ })).toBeVisible();
+  await expect(page.getByTestId('percent-readout')).toContainText('0.90');
+  await targetSlider.fill('9');
+  await expect(page.getByRole('img', { name: /目标 9%.*当前 9%/ })).toBeVisible();
+  await expect(page.getByTestId('percent-readout')).toContainText('0.09');
+
+  const answers = ['25%；25/100；0.25', '9%；9/100', '90%；0.90'];
+  for (const [index, answer] of answers.entries()) {
+    await page.locator(`#answer-percent-meaning-${index + 1}`).fill(answer);
+    await page.getByRole('button', { name: '检查答案' }).nth(index).click();
+    await expect(page.getByText('答对了')).toHaveCount(index + 1);
+  }
+
+  await page.goto('/topic/primary-percent-meaning');
+  await expect(page).toHaveURL(/#\/topic\/primary-percent-meaning$/);
+  await expect(page.getByRole('heading', { name: '百分数的意义', level: 1 })).toBeVisible();
+  await expect(page.getByRole('img', { name: /目标 34%.*当前 0%/ })).toBeVisible();
+});
