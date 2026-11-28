@@ -23,8 +23,8 @@
 
 Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格与小数加法进位边界，以及公式预览延迟挂载回归测试。本轮新增二次函数计算、动画和浏览器交互边界测试；测试数量以实际运行结果为准。
 
-Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts` 和 `e2e/next-content.pw.ts`；本轮 16 项 Chromium 测试覆盖首页 320–1024 CSS px 视口、键盘交互及小数加法的入口、逐步进位、滑块端点和练习；本轮在 Vite 开发服务器与根路径生产预览上分别运行，均 16 项通过。默认配置以 Vite 开发服务器运行；生产预览需先占用 4173 端口，再运行相同命令。结果不等同真机、触控或读屏验收。
+Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts` 和 `e2e/next-content.pw.ts`；当前 17 项 Chromium 测试覆盖首页 320–1024 CSS px 视口、键盘交互、小数加法入口/逐步进位/滑块端点/练习以及小数减法详情/退位读数/参数变化/练习；当前在 Vite 开发服务器与根路径生产预览上分别运行，均 17 项通过。默认配置以 Vite 开发服务器运行；生产预览需先占用 4173 端口，再运行相同命令。结果不等同真机、触控或读屏验收。
 
 本轮浏览器检查确认 Hash 深链可用，修复普通 `/topic/<id>` 路径的归一化；同时保留此前修复的 Skip link 与 HashRouter 冲突处理（现为原地聚焦主要内容）和宽图区域方向键横向滚动。上述 Playwright 结果只说明桌面 Chromium 中设置 CSS 视口时这些浏览器用例通过，不是实际手机、触屏手势、屏幕阅读器或真实 GPU/低性能设备验收；也不能代替教材核验、公式学科审核或教师审核。
 
-`npm run typecheck`、`npm test`（22 个测试文件、106 项）、开发服务器和根路径生产预览各 16 项 Chromium Playwright 测试，以及 `VITE_BASE_PATH=/ npm run build` 均通过。根路径生产入口 JS 为 471.10 KB（gzip 146.48 KB），详情路由 20.18 KB（gzip 6.08 KB），KaTeX JS 262.11 KB（gzip 77.96 KB）；小数加法动画懒加载块为 7.29 KB（gzip 2.52 KB），长方体 3D 分块为 891.07 KB（gzip 239.29 KB），均按需加载。构建仍提示 Zod 依赖源码注释问题和超过 500 KB 的 3D 分块警告。
+`npm run typecheck`、`npm test`（24 个测试文件、115 项）、开发服务器和根路径生产预览各 17 项 Chromium Playwright 测试，以及 `VITE_BASE_PATH=/ npm run build` 均通过。根路径生产入口 JS 为 476.95 KB（gzip 147.72 KB），本轮新增动画懒加载块为 7.95 KB（gzip 2.78 KB）；长方体 3D 分块为 891.07 KB（gzip 239.29 KB），均按需加载。构建仍提示 Zod 依赖源码注释问题和超过 500 KB 的 3D 分块警告。以上自动化结果不等同教师或学科审核，当前记录仍为 `draft`。

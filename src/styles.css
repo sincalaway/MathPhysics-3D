@@ -303,6 +303,18 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .decimal-addition-rule { stroke: rgba(210,225,240,.58); stroke-width: 1.6; }
 .decimal-addition-pending { fill: #75899c; }
 .decimal-addition-result { fill: #70d8c0; }
+.decimal-subtraction-svg .primary-svg-kicker { font-size: 19px; }
+.decimal-subtraction-svg .primary-svg-label { font-size: 20px; }
+.decimal-subtraction-svg .primary-svg-small { font-size: 16px; }
+.decimal-subtraction-svg .primary-svg-caption { font-size: 15px; }
+.decimal-subtraction-digit { fill: #f2f6fa; font: 600 34px 'DM Mono', monospace; }
+.decimal-subtraction-point { fill: #70d8c0; font: 600 34px 'DM Mono', monospace; }
+.decimal-subtraction-operator { fill: #9cb0c1; font: 600 28px 'DM Mono', monospace; }
+.decimal-subtraction-borrow { fill: #f0c66f; font: 600 15px 'Noto Sans SC', sans-serif; }
+.decimal-subtraction-rule { stroke: rgba(210,225,240,.58); stroke-width: 1.6; }
+.decimal-subtraction-pending { fill: #75899c; }
+.decimal-subtraction-result { fill: #70d8c0; }
+.decimal-subtraction-warning { fill: #f0c66f; }
 
 .detail-number--practice { border-color: rgba(240,198,111,.22); color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); }
 .practice-question { display: grid; gap: 11px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }

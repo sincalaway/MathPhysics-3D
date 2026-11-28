@@ -192,3 +192,34 @@ test('二次函数可调 a、b、c，显示顶点判别式并处理 a=0 退化',
   await page.getByRole('button', { name: '检查答案' }).click();
   await expect(page.getByText('答对了')).toBeVisible();
 });
+
+
+test('小数减法可进入详情、逐步显示百分位退位并完成练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /小数减法中的数位对齐与退位/ }).first().click();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-subtraction$/);
+  await expect(page.getByRole('heading', { name: '小数减法中的数位对齐与退位', level: 1 })).toBeVisible();
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  await expect(page.getByRole('img', { name: /0\.42 − 0\.18 = 0\.24/ })).toBeVisible();
+  const formula = page.getByRole('math', { name: /公式：x=/ });
+  await expect(formula).toHaveAttribute('aria-busy', 'false');
+  await expect(formula.locator('.katex-error')).toHaveCount(0);
+  await expect(formula.locator('.katex-html .mfrac')).toHaveCount(5);
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(page.locator('[data-testid="decimal-borrow-hundredths"]')).toBeVisible();
+  await expect(page.locator('svg.decimal-subtraction-svg > text.primary-svg-label').first()).toHaveText('结果：0.42 − 0.18 = 0.24');
+  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('2+10−8=4 个百分之一');
+  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('4−1−1=2 个十分之一');
+
+  await page.locator('#parameter-hundredthsA').fill('9');
+  await expect(page.getByRole('img', { name: /0\.49 − 0\.18 = 0\.31.*百分位无需退位/ })).toBeVisible();
+  await expect(page.locator('[data-testid="decimal-borrow-hundredths"]')).toHaveCount(0);
+
+  await page.locator('#answer-decimal-subtraction-1').fill('0.24');
+  await page.getByRole('button', { name: '检查答案' }).first().click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});
