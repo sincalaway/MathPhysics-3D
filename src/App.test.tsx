@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 27');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 28');
     fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
 
     expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
@@ -162,7 +162,7 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 27 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 28 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');
@@ -190,5 +190,36 @@ describe('应用流程', () => {
     fireEvent.change(answer as HTMLInputElement, { target: { value: '1.6' } });
     fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
     expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('新增的比的意义与比值详情支持默认值、滑块、零前项和三道练习', async () => {
+    window.history.replaceState(null, '', '/topic/primary-ratio-meaning');
+    const { container } = render(<App />);
+    expect(window.location.hash).toBe('#/topic/primary-ratio-meaning');
+    expect(await screen.findByRole('heading', { name: '比的意义与比值', level: 1 })).toBeInTheDocument();
+    expect(container.textContent).toContain('红:蓝');
+    expect(container.textContent).toContain('6:4');
+    expect(container.textContent).toContain('3:2');
+    expect(container.textContent).toContain('1.5');
+    expect(await screen.findByRole('img', { name: /红球数 6 个，蓝球数 4 个/ })).toBeInTheDocument();
+
+    const redSlider = document.getElementById('parameter-redCount');
+    const blueSlider = document.getElementById('parameter-blueCount');
+    expect(redSlider).toHaveValue('6');
+    expect(blueSlider).toHaveValue('4');
+    fireEvent.change(redSlider as HTMLInputElement, { target: { value: '0' } });
+    expect(screen.getByRole('img', { name: /红球数 0 个，蓝球数 4 个.*0 : 4/ })).toBeInTheDocument();
+    fireEvent.change(redSlider as HTMLInputElement, { target: { value: '6' } });
+    fireEvent.change(blueSlider as HTMLInputElement, { target: { value: '5' } });
+    expect(screen.getByRole('img', { name: /红球数 6 个，蓝球数 5 个.*6 : 5/ })).toBeInTheDocument();
+
+    const answers = ['6:4', '3:2', '1.5'];
+    for (const [index, answer] of answers.entries()) {
+      const input = container.querySelector(`#answer-ratio-meaning-${index + 1}`);
+      expect(input).not.toBeNull();
+      fireEvent.change(input as HTMLInputElement, { target: { value: answer } });
+      fireEvent.click(container.querySelectorAll('.practice-submit')[index] as HTMLButtonElement);
+      expect(screen.getAllByText('答对了').length).toBe(index + 1);
+    }
   });
 });

@@ -29,4 +29,13 @@ describe('基础练习', () => {
     const { container } = render(<PracticeCard exercises={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('比题允许中文冒号，并使用支持输入冒号的文字键盘模式', () => {
+    render(<PracticeCard exercises={[{ id: 'ratio', prompt: '写出红:蓝的比', answer: '6:4', explanation: '保持顺序。' }]} />);
+    const input = screen.getByRole('textbox', { name: '练习答案' });
+    expect(input).toHaveAttribute('inputmode', 'text');
+    fireEvent.change(input, { target: { value: '6：4' } });
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
 });

@@ -36,4 +36,10 @@ describe('searchTopics', () => {
     expect(searchTopics(topics, '进位').map((topic) => topic.id)).toContain('primary-decimal-addition');
     expect(searchTopics(topics, '数位对齐').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction']);
   });
+
+  it('支持检索比的意义、比值与动画符号', () => {
+    expect(searchTopics(topics, '比的意义').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
+    expect(searchTopics(topics, '红球计数').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
+    expect(searchTopics(topics, 'a:b').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
+  });
 });

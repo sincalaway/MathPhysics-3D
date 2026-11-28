@@ -488,6 +488,70 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-ratio-meaning',
+    title: '比的意义与比值',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；同类量比较示例，教材年级待核',
+    chapter: '数与运算 · 比的意义',
+    formulaLatex: 'a:b=a\\div b=\\frac{a}{b}\\quad(b>0)',
+    summary: '用同单位物品的计数比较两个有顺序的量：红球 6 个与蓝球 4 个的比是 6:4，最简比为 3:2，比值是 6÷4=3/2=1.5。',
+    variables: [
+      { symbol: 'a', name: '前项（红球计数）', unit: '个，0–12' },
+      { symbol: 'b', name: '后项（蓝球计数）', unit: '个，1–12' },
+      { symbol: 'a:b', name: '红球与蓝球的比', unit: '无单位；有顺序' },
+      { symbol: 'a÷b', name: '比值', unit: '无单位' },
+    ],
+    conditions: [
+      '比是有顺序的两个量的比较；前项和后项交换后，6:4 与 4:6 表示不同的比较，不能混同。',
+      '比值是前项除以后项所得的商；比和比值相关但不是完全一样的表示。',
+      '比较前应把同类量统一到同一个单位；本模型使用同单位的红球和蓝球个数，结果没有单位。',
+      '后项不可为 0；本动画将蓝球数限制为 1–12。红球前项允许为 0 以观察 0:4=0 和比值 0，但这只是模型边界示例，不是所有比的泛化。',
+      '动画参数红球 redCount 范围 0–12、初始 6；蓝球 blueCount 范围 1–12、初始 4。约分只展示当前计数比的最简形式。',
+      '本条只说明比的意义、顺序、约分与比值，不扩展到比例方程或所有比的性质。',
+    ],
+    derivation: [
+      '先确认红球、蓝球属于可直接比较的同类量，并且都按“个”计数。',
+      '按题目指定顺序写前项和后项：红球 6 个在前、蓝球 4 个在后，所以红:蓝=6:4。',
+      '6 和 4 的最大公因数是 2，同时除以 2，得到最简比 3:2；交换顺序则是 4:6，不能仍写成 3:2。',
+      '用前项除以后项得到比值：6÷4=3/2=1.5；后项为 0 时除法没有意义，因此后项必须非零。',
+    ],
+    parameters: [
+      { key: 'redCount', label: '红球数（前项）', min: 0, max: 12, step: 1, initial: 6, unit: '个' },
+      { key: 'blueCount', label: '蓝球数（后项）', min: 1, max: 12, step: 1, initial: 4, unit: '个' },
+    ],
+    animationType: 'ratio-meaning-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '红球 6 个、蓝球 4 个，按红:蓝写比并求最简比。', answer: '6:4=3:2', explanation: '按红球在前、蓝球在后的顺序写 6:4；两项同除以 2，最简比为 3:2。' },
+      { prompt: '红球 6 个、蓝球 4 个，比值是多少？', answer: '1.5', explanation: '比值是前项除以后项：6÷4=3/2=1.5。' },
+      { prompt: '红球 0 个、蓝球 4 个，按红:蓝写比并求比值。', answer: '0:4，0', explanation: '允许前项为 0 的模型边界示例中，0:4 的比值为 0÷4=0；这不改变后项不可为 0 的条件。' },
+    ],
+    exercises: [
+      { id: 'ratio-meaning-1', prompt: '红球 6 个、蓝球 4 个，按“红:蓝”的顺序写出这个比。请输入比（如 6:4）。', answer: '6:4', explanation: '题目指定红球在前、蓝球在后，所以比写作 6:4；交换成 4:6 就改变了比较顺序。' },
+      { id: 'ratio-meaning-2', prompt: '把红球与蓝球的比 6:4 化成最简比。请输入最简比。', answer: '3:2', explanation: '6 和 4 的最大公因数是 2，同时除以 2，得到最简比 3:2。' },
+      { id: 'ratio-meaning-3', prompt: '红球与蓝球的比是 6:4，比值是多少？请输入小数。', answer: '1.5', explanation: '比值是前项除以后项：6÷4=3/2=1.5；它与比 6:4 是相关的两种表示，但不完全相同。' },
+    ],
+    relatedTopics: ['primary-fraction-comparison', 'primary-decimal-place-value'],
+    curriculumTags: ['数与运算', '比', '比值', '同类量', '顺序'],
+    textbookVersions: ['教育部《义务教育数学课程标准（2022年版）》仅作课程范围参照；具体年级与教材版本待核对，不据此映射 Illustrative Mathematics 或 OpenStax 的年级。'],
+    sources: [
+      curriculumSource,
+      {
+        label: 'Illustrative Mathematics：6.RP.A.1',
+        url: 'https://tasks.illustrativemathematics.org/content-standards/6/RP/A/1',
+        note: '提供理解比、用比描述两个量关系的概念方法参考；不用于中国教材年级映射。',
+      },
+      {
+        label: 'OpenStax Contemporary Mathematics：5.4 Ratios and Proportions',
+        url: 'https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions',
+        note: '提供比、约分和比值的概念方法参考；不用于中国教材年级映射，也不扩展本条范围。',
+      },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));

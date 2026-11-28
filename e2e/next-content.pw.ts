@@ -223,3 +223,65 @@ test('小数减法可进入详情、逐步显示百分位退位并完成练习',
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
 });
+
+test('比的意义与比值可从首页进入，显示顺序/公式、默认和滑块读数、零前项并完成三道练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: /比的意义与比值/ }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-ratio-meaning$/);
+  await expect(page.getByRole('heading', { name: '比的意义与比值', level: 1 })).toBeVisible();
+  await expect(page.getByText(/比是有顺序的两个量的比较/)).toBeVisible();
+  await expect(page.getByText(/比值是前项除以后项所得的商/)).toBeVisible();
+
+  const formula = page.locator('.formula-card .formula');
+  await expect(formula.locator('.katex-html')).toBeVisible();
+  await expect(page.getByRole('math', { name: /公式：a:b=a\\div b=\\frac\{a\}\{b\}/ })).toBeVisible();
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByTestId('ratio-step-count')).not.toBeVisible();
+  await expect(page.getByTestId('ratio-step-quotient')).not.toBeVisible();
+  await page.keyboard.press('End');
+  const animationReadout = page.getByRole('img', { name: /红球数 6 个，蓝球数 4 个.*6 : 4.*最简整数比为 3 : 2.*6 ÷ 4 = 3\/2 = 1\.5/ });
+  await expect(animationReadout).toBeVisible();
+  await expect(page.getByTestId('ratio-step-count')).toBeVisible();
+  await expect(page.getByTestId('ratio-step-write')).toBeVisible();
+  await expect(page.getByTestId('ratio-step-simplify')).toBeVisible();
+  await expect(page.getByTestId('ratio-step-quotient')).toBeVisible();
+
+  const redSlider = page.locator('#parameter-redCount');
+  const blueSlider = page.locator('#parameter-blueCount');
+  await expect(redSlider).toHaveValue('6');
+  await expect(blueSlider).toHaveValue('4');
+  await redSlider.focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('img', { name: /红球数 0 个，蓝球数 4 个.*0 : 4.*比值.*0/ })).toBeVisible();
+  await redSlider.focus();
+  await page.keyboard.press('End');
+  await blueSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('img', { name: /红球数 12 个，蓝球数 5 个.*12 : 5/ })).toBeVisible();
+
+  await redSlider.focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  await blueSlider.focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('img', { name: /1 ÷ 3 = 1\/3 ≈ 0\.333333/ })).toBeVisible();
+
+  await expect(page.locator('#answer-ratio-meaning-1')).toHaveAttribute('inputmode', 'text');
+  await page.locator('#answer-ratio-meaning-1').fill('6：4');
+  await page.getByRole('button', { name: '检查答案' }).nth(0).click();
+  await expect(page.getByText('答对了')).toHaveCount(1);
+  await page.locator('#answer-ratio-meaning-2').fill('3:2');
+  await page.getByRole('button', { name: '检查答案' }).nth(1).click();
+  await expect(page.getByText('答对了')).toHaveCount(2);
+  await page.locator('#answer-ratio-meaning-3').fill('1.5');
+  await page.getByRole('button', { name: '检查答案' }).nth(2).click();
+  await expect(page.getByText('答对了')).toHaveCount(3);
+});

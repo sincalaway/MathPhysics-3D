@@ -4,9 +4,9 @@
 
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前有 27 条结构化知识记录，其中小学数学 10 条、初中数学 4 条；全部仍为 `draft`，尚未经过教师或学科专家审核。“小数的位值与百分之一”用十分位、百分位滑块和百分格解释 `x=a/10+b/100`，模型范围为 0.00–0.99；“小数加法中的数位对齐与进位”使用整数百分之一模型计算两个 0.00–0.99 加数，演示小数点对齐、逐列加法和跨位进位，结果保留两位小数。“小数减法中的数位对齐与退位”把两个 0.00–0.99 的两位小数换算为整数百分之一相减，演示百分位不足时将 1 个十分之一换成 10 个百分之一；范围要求被减数不小于减数，不含负差、借整个位或非零整数部分。这些是边界明确的示例，并不代表已覆盖全部小数运算。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。正式站点：[Cloudflare Pages](https://mathphysics-3d.pages.dev)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 28 条结构化知识记录，其中小学数学 11 条、初中数学 4 条；全部仍为 `draft`，尚未经过教师或学科专家审核。“小数的位值与百分之一”用十分位、百分位滑块和百分格解释 `x=a/10+b/100`，模型范围为 0.00–0.99；“小数加法中的数位对齐与进位”使用整数百分之一模型计算两个 0.00–0.99 加数，演示小数点对齐、逐列加法和跨位进位，结果保留两位小数。“小数减法中的数位对齐与退位”把两个 0.00–0.99 的两位小数换算为整数百分之一相减，演示百分位不足时将 1 个十分之一换成 10 个百分之一；范围要求被减数不小于减数，不含负差、借整个位或非零整数部分。这些是边界明确的示例，并不代表已覆盖全部小数运算。新增“比的意义与比值”仅登记为小学数学 draft，限定红球 a=0–12、蓝球 b=1–12 的同单位整数计数，按红:蓝顺序化为最简整数比并计算 a÷b；默认 6:4=3:2、比值为 3/2=1.5，不表示一般比、比例方程或异单位比率已开发。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。正式站点：[Cloudflare Pages](https://mathphysics-3d.pages.dev)。
 
-当前自动化验证快照（2026-11-28）：24 个 Vitest 文件、115 项通过；Playwright 开发服务器和根路径生产预览各 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径生产构建入口为 476.95 KB（gzip 147.72 KB），本轮新增动画分块为 7.95 KB（gzip 2.78 KB）。构建仍有 Zod 依赖源码注释提示，以及长方体 3D 分块 891.07 KB（gzip 239.29 KB）的警告。以上均为自动化/构建结果，不是教师或学科专家审核；全部记录仍为 `draft`。
+当前批自动化验证（2026-11-28）：`npm run typecheck` 通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径生产构建入口 JS 为 481.40 kB（gzip 149.06 kB），比动画新增懒加载块为 5.82 kB（gzip 2.22 kB）。构建仍有 Zod 依赖源码注释提示，以及长方体 3D 分块 891.07 kB（gzip 239.29 kB）的体积警告。以上均为自动化/构建结果，不是教师或学科专家审核；全部记录仍为 `draft`。上一批数据属于历史快照。
 
 详细范围和已知限制见[开发路线图](docs/ROADMAP.md)、[内容覆盖](docs/CONTENT-COVERAGE.md)、[公式审核状态](docs/FORMULA-REVIEW.md)和[动画覆盖](docs/ANIMATION-COVERAGE.md)。
 
@@ -32,7 +32,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。线上已有 Cloudflare Pages 站点：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)。该域名根路径构建需要设置 `VITE_BASE_PATH=/`，例如 `VITE_BASE_PATH=/ npm run build`；默认生产基路径 `/MathPhysics-3D/` 适用于 GitHub Pages。Cloudflare 站点通过直接上传构建产物更新，不会随本地代码自动同步。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。线上已有 Cloudflare Pages 站点：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)。该域名根路径构建需要设置 `VITE_BASE_PATH=/`，例如 `VITE_BASE_PATH=/ npm run build`；默认生产基路径 `/MathPhysics-3D/` 适用于 GitHub Pages。Cloudflare 站点通过直接上传构建产物更新，不会随本地代码自动同步。本批比主题已部署并在线抽查默认值、零前项、循环小数与一道练习；该抽查不代表真实移动设备、读屏或学科审核。
 
 ## 贡献
 
@@ -50,9 +50,9 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 engineering foundations are complete; stages 2–7 continue incrementally. There are 27 structured records, including 10 primary-math and 4 junior-math topics; all remain `draft` pending teacher or subject-matter expert review. The decimal place-value topic uses a 100-cell grid and tenths/hundredths controls in the limited range 0.00–0.99. The decimal-addition topic uses integer hundredths to add two operands from 0.00 to 0.99, showing aligned decimal points, column addition, carries, and a two-decimal-place result. The decimal-subtraction topic converts two two-decimal-place values from 0.00 to 0.99 to integer hundredths, demonstrating a borrow of one tenth as ten hundredths when needed; the minuend must be at least the subtrahend. Negative results, borrowing from a whole-number place, and nonzero integer parts are outside this model. These bounded examples do not cover general decimal arithmetic. Curriculum coverage, textbook mapping, real-device and screen-reader validation remain incomplete. The production site is hosted on [Cloudflare Pages](https://mathphysics-3d.pages.dev).
+Stage 1 engineering foundations are complete; stages 2–7 continue incrementally. There are 28 structured records, including 11 primary-math and 4 junior-math topics; all remain `draft` pending teacher or subject-matter expert review. The decimal place-value topic uses a 100-cell grid and tenths/hundredths controls in the limited range 0.00–0.99. The decimal-addition topic uses integer hundredths to add two operands from 0.00 to 0.99, showing aligned decimal points, column addition, carries, and a two-decimal-place result. The decimal-subtraction topic converts two two-decimal-place values from 0.00 to 0.99 to integer hundredths, demonstrating a borrow of one tenth as ten hundredths when needed; the minuend must be at least the subtrahend. Negative results, borrowing from a whole-number place, and nonzero integer parts are outside this model. These bounded examples do not cover general decimal arithmetic. The newly registered “meaning of ratio and ratio value” topic is a primary-math draft limited to same-unit integer counts with red balls a=0–12 and blue balls b=1–12; it preserves red:blue order, reduces to lowest terms, and computes a÷b. The default is 6:4=3:2 with ratio value 3/2=1.5; it does not claim general ratios, proportion equations, or unlike-unit rates are developed. Curriculum coverage, textbook mapping, real-device and screen-reader validation remain incomplete. The production site is hosted on [Cloudflare Pages](https://mathphysics-3d.pages.dev).
 
-Current automated verification snapshot (2026-11-28): 24 Vitest files with 115 passing tests; 17 Playwright tests pass against the development server and 17 against the root-path production preview; `VITE_BASE_PATH=/ npm run build` succeeds. The root-path production build has a 476.95 KB entry (147.72 KB gzip) and a 7.95 KB newly added animation chunk (2.78 KB gzip). The build still reports the Zod dependency source-comment notice and a warning for the 891.07 KB cuboid 3D chunk (239.29 KB gzip). These are automated/build results, not teacher or subject-matter review; all records remain `draft`.
+Current-batch automated verification (2026-11-28): `npm run typecheck` passes; Vitest passes 139 tests across 26 files; Playwright passes 18 tests against the development server and 18 against the root-path production preview; `VITE_BASE_PATH=/ npm run build` succeeds. The root-path production entry is 481.40 kB (149.06 kB gzip), and the newly added ratio-animation lazy chunk is 5.82 kB (2.22 kB gzip). The build still reports the Zod dependency source-comment notice and the 891.07 kB cuboid 3D chunk (239.29 kB gzip) size warning. These are automated/build results, not teacher or subject-matter review. All records remain `draft`. The previous-batch figures are historical.
 
 See the [roadmap](docs/ROADMAP.md), [content coverage](docs/CONTENT-COVERAGE.md), [formula review status](docs/FORMULA-REVIEW.md), and [animation coverage](docs/ANIMATION-COVERAGE.md) for details and known limitations.
 
@@ -78,7 +78,7 @@ Playwright browser tests require Chromium. If it is not installed locally, run `
 
 ## Static-site deployment
 
-The app uses hash-based routes, with topic links such as `/#/topic/<id>`. The existing Cloudflare Pages site is [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev). Builds for that domain root must use `VITE_BASE_PATH=/`, for example `VITE_BASE_PATH=/ npm run build`; the default `/MathPhysics-3D/` base is for GitHub Pages. The Cloudflare site is updated by directly uploading build output and does not automatically sync local code.
+The app uses hash-based routes, with topic links such as `/#/topic/<id>`. The existing Cloudflare Pages site is [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev). Builds for that domain root must use `VITE_BASE_PATH=/`, for example `VITE_BASE_PATH=/ npm run build`; the default `/MathPhysics-3D/` base is for GitHub Pages. The current ratio topic has been deployed and spot-checked online for the default, zero antecedent, repeating decimal, and one exercise. The Cloudflare site is updated by directly uploading build output and does not automatically sync local code; spot-checking is not real-device, screen-reader, or subject-matter review.
 
 ## Contributing
 

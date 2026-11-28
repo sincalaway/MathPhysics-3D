@@ -5,7 +5,7 @@ import type { Topic } from '../types/topic';
 type Exercise = Topic['exercises'][number];
 
 function normalizeAnswer(value: string): string {
-  return value.trim().replace(/[\s，,]/g, '').toLocaleLowerCase();
+  return value.trim().replace(/[\s，,]/g, '').replace(/：/g, ':').toLocaleLowerCase();
 }
 
 export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
@@ -33,7 +33,7 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
               <input
                 id={`answer-${exercise.id}`}
                 type="text"
-                inputMode="decimal"
+                inputMode={/[/:]/.test(exercise.answer) ? 'text' : 'decimal'}
                 autoComplete="off"
                 value={answers[exercise.id] ?? ''}
                 onChange={(event) => {
@@ -43,7 +43,7 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
                 }}
                 aria-label="练习答案"
                 aria-invalid={result === false}
-                placeholder="输入数字或分数"
+                placeholder="输入比、数字或分数"
               />
               <button type="submit" className="practice-submit">检查答案</button>
             </div>

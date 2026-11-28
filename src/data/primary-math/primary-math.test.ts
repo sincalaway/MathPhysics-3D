@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -28,8 +28,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-subtraction',
       'primary-decimal-number-line',
       'primary-decimal-place-value',
+      'primary-ratio-meaning',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(10);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(11);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -55,6 +56,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-subtraction': '0.24',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
+      'primary-ratio-meaning': '6:4',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -110,5 +112,24 @@ describe('阶段二小学数学首批内容', () => {
     expect(circleCircumference?.exercises[0]).toMatchObject({ answer: '31.4' });
     expect(circleCircumference?.reviewStatus).toBe('draft');
     expect(circleCircumference?.lastReviewed).toBeNull();
+
+    const ratio = primaryMathTopics.find((topic) => topic.id === 'primary-ratio-meaning');
+    expect(ratio?.animationType).toBe('ratio-meaning-2d');
+    expect(ratio?.formulaLatex).toBe('a:b=a\\div b=\\frac{a}{b}\\quad(b>0)');
+    expect(ratio?.parameters).toEqual([
+      { key: 'redCount', label: '红球数（前项）', min: 0, max: 12, step: 1, initial: 6, unit: '个' },
+      { key: 'blueCount', label: '蓝球数（后项）', min: 1, max: 12, step: 1, initial: 4, unit: '个' },
+    ]);
+    expect(ratio?.conditions.join(' ')).toContain('有顺序');
+    expect(ratio?.conditions.join(' ')).toContain('后项不可为 0');
+    expect(ratio?.conditions.join(' ')).toContain('同类量统一');
+    expect(ratio?.conditions.join(' ')).toContain('前项允许为 0');
+    expect(ratio?.conditions.join(' ')).toContain('不扩展到比例方程');
+    expect(ratio?.examples.map((example) => example.answer)).toEqual(['6:4=3:2', '1.5', '0:4，0']);
+    expect(ratio?.exercises.map((exercise) => exercise.answer)).toEqual(['6:4', '3:2', '1.5']);
+    expect(ratio?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/6/RP/A/1')).toBe(true);
+    expect(ratio?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions')).toBe(true);
+    expect(ratio?.reviewStatus).toBe('draft');
+    expect(ratio?.lastReviewed).toBeNull();
   });
 });
