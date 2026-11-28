@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CircleAreaAnimation } from './CircleAreaAnimation';
 import { CircleCircumferenceAnimation } from './CircleCircumferenceAnimation';
 import { DecimalNumberLineAnimation } from './DecimalNumberLineAnimation';
+import { DecimalPlaceValueAnimation } from './DecimalPlaceValueAnimation';
 import { FractionComparisonAnimation } from './FractionComparisonAnimation';
 import { RectangleMeasureAnimation } from './RectangleMeasureAnimation';
 import { TriangleAreaAnimation } from './TriangleAreaAnimation';
@@ -43,6 +44,37 @@ describe('阶段二小学数学动画', () => {
     expect(screen.getByRole('img', { name: '数轴范围 0 到 2；每个单位等分为 10 份；目标值 1.4；当前刻度 1.4' })).toBeInTheDocument();
     expect(screen.getByText('1 + 4/10')).toBeInTheDocument();
     expect(screen.getByText(/一小格 = 0\.1 = 1\/10/)).toBeInTheDocument();
+  });
+
+  it('百分格动画用整列和同一后续列的小格表示 0.34，并区分目标与当前读数', () => {
+    render(<DecimalPlaceValueAnimation {...props} params={{ tenths: 3, hundredths: 4 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /百分格范围 0\.00 到 0\.99；目标值 0\.34；当前读数 0\.34/ })).toBeInTheDocument();
+    expect(screen.getByText('目标读数')).toBeInTheDocument();
+    expect(screen.getAllByText('0.34')).toHaveLength(2);
+    expect(screen.getByText('3 个十分之一 + 4 个百分之一')).toBeInTheDocument();
+    expect(screen.getAllByTestId('hundred-grid-cell')).toHaveLength(100);
+    expect(screen.getAllByTestId('hundred-grid-cell').filter((cell) => cell.getAttribute('data-current-filled') === 'true')).toHaveLength(34);
+    expect(screen.getByText('0.10')).toBeInTheDocument();
+    expect(screen.getByText('0.90')).toBeInTheDocument();
+    expect(screen.getByText('1.00')).toBeInTheDocument();
+    expect(screen.queryByText('0.1.0')).not.toBeInTheDocument();
+  });
+
+  it('百分格动画覆盖零值、最大值，并按进度显示当前值', () => {
+    const { rerender } = render(<DecimalPlaceValueAnimation {...props} params={{ tenths: 0, hundredths: 0 }} progress={0.5} />);
+    expect(screen.getByText('当前读数').parentElement).toHaveTextContent('0.00');
+    expect(screen.getAllByTestId('hundred-grid-cell').filter((cell) => cell.getAttribute('data-current-filled') === 'true')).toHaveLength(0);
+
+    rerender(<DecimalPlaceValueAnimation {...props} params={{ tenths: 9, hundredths: 9 }} progress={0.5} />);
+    expect(screen.getByText('目标读数').parentElement).toHaveTextContent('0.99');
+    expect(screen.getByText('当前读数').parentElement).toHaveTextContent('0.49');
+    expect(screen.getAllByTestId('hundred-grid-cell').filter((cell) => cell.getAttribute('data-current-filled') === 'true')).toHaveLength(49);
+  });
+
+  it('百分格动画在位值切换时保持整数百分格计算', () => {
+    render(<DecimalPlaceValueAnimation {...props} params={{ tenths: 1, hundredths: 0 }} progress={0.5} />);
+    expect(screen.getByText('当前读数').parentElement).toHaveTextContent('0.05');
+    expect(screen.getByText('位值拆分').parentElement).toHaveTextContent('0 个十分之一 + 5 个百分之一');
   });
 
   it('圆面积动画按半径与偶数分割数更新读数，并在极限下显示 πr²', () => {

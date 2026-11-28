@@ -32,7 +32,7 @@ export const primaryMathGrades: PrimaryGrade[] = [
     grade: '四年级',
     learningBand: '第二学段 · 3–4 年级',
     focusAreas: ['整数运算与小数初步', '角、平行与四边形', '平均数和数据分析'],
-    plannedTopics: ['小数运算与数位关系', '平行四边形等图形认识', '平均数与统计图'],
+    plannedTopics: ['小数运算与数位关系（含十分位、百分位）', '平行四边形等图形认识', '平均数与统计图'],
   },
   {
     grade: '五年级',

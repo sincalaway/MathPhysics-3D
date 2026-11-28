@@ -298,6 +298,52 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-decimal-place-value',
+    title: '小数的位值与百分之一',
+    subject: 'math',
+    stage: 'primary',
+    grade: '三至四年级（常见编排参考）',
+    chapter: '数与运算 · 小数',
+    formulaLatex: 'x=\\frac{a}{10}+\\frac{b}{100}',
+    summary: '用十分位和百分位的位值组成 0.00–0.99 之间的小数，理解十个百分之一等于一个十分之一。',
+    variables: [
+      { symbol: 'x', name: '表示的小数', unit: '0.00–0.99' },
+      { symbol: 'a', name: '十分位数字', unit: '0–9 的整数' },
+      { symbol: 'b', name: '百分位数字', unit: '0–9 的整数' },
+    ],
+    conditions: [
+      '模型只展示 0.00–0.99；a、b 都是 0–9 的整数，演示范围不是小数定义的全部范围。',
+      'a 是十分位数字，b 是百分位数字；它们的位值分别为 a/10 和 b/100：x=a/10+b/100。',
+      '十个百分之一等于一个十分之一；十分位和百分位各自的数字不能互换。',
+      '末尾的零也要保留位值信息：0.90 表示 9 个十分之一和 0 个百分之一，仍等于 0.9；0.09 表示 0 个十分之一和 9 个百分之一。',
+    ],
+    derivation: [
+      '先把 1 个整体平均分成 10 份，每份是一个十分之一；再把每个十分之一分成 10 份，每小份是一个百分之一。',
+      '取 a 个十分之一和 b 个百分之一，就得到 x=a/10+b/100；因此 0.34=3/10+4/100。',
+      '100 个百分之一组成 1 个整体，10 个百分之一组成 1 个十分之一；位值由所在位置决定，不能只看数字大小。',
+      '用两位小数表示时，某一位是 0 也应写出：0.09、0.90 和 0.99 的十分位与百分位组合不同；0.90 与 0.9 数值相等。',
+    ],
+    parameters: [
+      { key: 'tenths', label: '十分位数字 a', min: 0, max: 9, step: 1, initial: 3, unit: '' },
+      { key: 'hundredths', label: '百分位数字 b', min: 0, max: 9, step: 1, initial: 4, unit: '' },
+    ],
+    animationType: 'decimal-place-value-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '3 个十分之一和 4 个百分之一组成什么小数？', answer: '0.34', explanation: '0.34=3/10+4/100；3 在十分位，4 在百分位。' },
+      { prompt: '0 个十分之一和 9 个百分之一组成什么小数？', answer: '0.09', explanation: '十分位是 0、百分位是 9，所以应写作 0.09，不能省去十分位的 0。' },
+      { prompt: '9 个十分之一和 0 个百分之一组成什么小数？', answer: '0.90', explanation: '0.90=9/10+0/100；末尾的 0 记录百分位为 0，数值上等于 0.9。' },
+      { prompt: '9 个十分之一和 9 个百分之一组成什么小数？', answer: '0.99', explanation: '0.99=9/10+9/100，模型范围内最接近 1 的两位小数。' },
+    ],
+    exercises: [{ id: 'decimal-place-value-1', prompt: '9 个十分之一和 0 个百分之一组成什么小数？请保留两位小数作答。', answer: '0.90', explanation: 'x=9/10+0/100=0.90；百分位是 0，也要保留在末尾。' }],
+    relatedTopics: ['primary-decimal-number-line', 'primary-fraction-comparison'],
+    curriculumTags: ['数与代数', '数的认识', '小数', '位值', '百分之一', '分数'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；常见教材编排参考三至四年级，具体版本与年级待核对'],
+    sources: [curriculumSource],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));

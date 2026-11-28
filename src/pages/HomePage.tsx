@@ -17,6 +17,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'physics-motion': Waypoints,
   'fraction-model-2d': Circle,
   'decimal-number-line-2d': Waypoints,
+  'decimal-place-value-2d': Waypoints,
   'rectangle-measure-2d': Square,
   'triangle-area-2d': Triangle,
   'parallelogram-area-2d': Square,
@@ -42,6 +43,7 @@ const animationLabels: Record<AnimationType, string> = {
   'physics-motion': '运动过程模拟',
   'fraction-model-2d': '分数条形模型',
   'decimal-number-line-2d': '小数数轴定位',
+  'decimal-place-value-2d': '小数位值与百分之一',
   'rectangle-measure-2d': '面积格点演示',
   'triangle-area-2d': '三角形拼接推导',
   'parallelogram-area-2d': '剪拼面积转化',
@@ -167,7 +169,7 @@ export function HomePage() {
             {primaryTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.grade.replace('（常见编排参考）', '')}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>目录说明：</strong>年级分布仅为常见教学编排参考，不是课程标准对具体年级的统一规定；课标按学段组织要求，不同教材版本、地区与学校进度可能有差异，请以所用教材为准。当前有 7 条小学数学交互草稿：原首批 4 条，另新增小数数轴定位、圆面积推导和圆周长关系；其他主题仍待逐项开发。</p>
+        <p className="curriculum-note"><strong>目录说明：</strong>年级分布仅为常见教学编排参考，不是课程标准对具体年级的统一规定；课标按学段组织要求，不同教材版本、地区与学校进度可能有差异，请以所用教材为准。当前有 {primaryTopics.length} 条小学数学交互草稿；主题按阶段逐项开发，其他内容仍待逐项核对。</p>
       </section>
 
       <section className="primary-catalog-section page-width junior-catalog-section" id="junior-catalog" aria-labelledby="junior-catalog-heading">

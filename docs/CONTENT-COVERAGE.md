@@ -46,6 +46,7 @@
 | `primary-circle-area-derivation` | 圆面积公式动态推导 | 五至六年级常见编排参考；年级与教材版本待核 | `S = πr²`；极限下底趋近 `πr`、高为 `r` | 草稿 | 扇形分割与交错排列；半径/扇形数交互；1 道练习 |
 | `primary-circle-circumference` | 圆周长与直径的关系 | 五至六年级常见编排参考；年级与教材版本待核 | `C = πd = 2πr`；`π=C/d` | 草稿 | 理想圆周长展开并比较直径刻度；直径/模拟读数误差交互；1 道练习 |
 | `primary-decimal-number-line` | 小数在数轴上的位置 | 三至四年级常见编排参考 | `0.1 = 1/10`；`x = n + m/10`（`0 ≤ m < 10`） | 草稿 | 0–2 范围的一位小数十分位数轴定位；1 道可提交练习 |
+| `primary-decimal-place-value` | 小数的位值与百分之一 | 三至四年级常见编排参考；教材版本与年级待核 | `x=a/10+b/100`（a、b 为 0–9 数字） | 草稿 | 百分格整列和单格对应十分位与百分位；位值/进度交互；1 道练习 |
 | `linear-function` | 一次函数图像 | 七至九年级常见编排参考 | `y = kx + b`，`k ≠ 0` | 草稿 | 阶段三复用专属 2D 函数图像；1 道练习 |
 | `junior-linear-equation` | 一元一次方程的等式变形 | 七至九年级常见编排参考 | `ax + b = c`，`a ≠ 0` | 草稿 | 两边同减、同除的天平步骤；1 道练习 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
@@ -61,14 +62,14 @@
 | `senior-uniform-circular-motion` | 匀速圆周运动与向心加速度 | 高中物理主题；模块与教材版本待映射 | `a_c=v²/r=ω²r`；`F_c=ma_c`；`ω=v/r` | 草稿 | 圆轨迹、切向速度与向心加速度矢量；1 道练习 |
 | `senior-uniform-electric-field-particle-motion` | 匀强电场中的带电粒子运动 | 高中物理主题；模块与教材版本待映射 | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 草稿 | 平行板间带符号抛物线轨迹；只到首次碰板/右端出场；1 道练习 |
 
-当前共 23 条结构化记录：2 条阶段一工程演示、7 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理、6 条高中物理。本轮仅新增“圆周长与直径的关系”一条小学数学草稿，记录 `C=πd=2πr`、参数交互、适用条件、推导、示例、练习及 NCTM 来源；课程年级与具体教材版本仍待核。小数条目只覆盖 0–2 范围内精确到十分位的数轴定位，小数运算与百分位没有纳入本轮。原一次函数工程示例已整理为初中数学课程内容并保留原 ID 和专属图像实现。
+当前共 24 条结构化记录：2 条阶段一工程演示、8 条小学数学、3 条初中数学、2 条高中数学、3 条初中物理、6 条高中物理。本轮新增“小数的位值与百分之一”草稿；一位小数数轴条目仍只覆盖十分位定位，不代表小数运算主题已完整覆盖。
 
-此前已为普通详情路径增加 Hash 路由归一化，并分批新增小数数轴与圆面积两条小学数学草稿。本轮仅再新增圆周长主题及其专属演示。收藏和完成状态不代表内容审核结论；当前 23 条记录仍全部为 `draft`，`lastReviewed` 仍为空。
-Playwright 浏览器测试覆盖 320–1024 CSS px 多种视口、详情路由与键盘交互；新增圆周长用例在根路径生产预览中验证首页入口、详情、公式说明、直径与读数误差参数、播放进度和练习。测试检查界面行为，不验证课程覆盖或学科审核，也不等同真机、触控或读屏验收。
+此前已为普通详情路径增加 Hash 路由归一化，并分批新增小数数轴、圆面积与圆周长草稿。本轮新增独立的百分格位值演示，支持十分位与百分位参数和进度控制。收藏和完成状态不代表审核结论；当前 24 条记录均为 `draft`，`lastReviewed` 为空。
+Playwright 浏览器测试覆盖 320–1024 CSS px 多种视口、详情路由与键盘交互；本轮新增百分格位值主题的入口、参数、进度和练习检查。测试不验证课程覆盖或学科审核，也不等同真机、触控或读屏验收。
 
 ## 仍待补齐
 
-小学数学尚未完成系统覆盖。圆面积推导与圆周长关系目前各有一条仍待教材版本与教师审核的草稿；其他待开发主题包括小数四则运算与数位关系、长方体与正方体体积的课程化知识页、比和比例、百分数、速度时间路程、平均数及简单统计图。以上仅为后续计划，不计入当前覆盖数量；本轮一位小数数轴定位不代表小数主题已完整覆盖。
+小学数学尚未完成系统覆盖。数轴定位、百分格位值、圆面积与圆周长各有待教材版本与教师审核的草稿；其他待开发主题包括小数四则运算、整数部分与更高精度位值、长方体与正方体体积的课程化知识页、比和比例、百分数、速度时间路程、平均数及简单统计图。以上计划不计入当前覆盖数量。
 
 初中数学仍在首批扩展阶段。尚待逐项补充有理数与实数、整式运算和因式分解、方程组与不等式、反比例函数与二次函数、全等和相似、四边形与圆、锐角三角函数、统计与概率等；这些计划条目不计入当前覆盖。
 
@@ -76,4 +77,4 @@ Playwright 浏览器测试覆盖 320–1024 CSS px 多种视口、详情路由�
 
 ## 数据质量约定
 
-每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成相应课程映射和教师/学科专家审核的记录必须保持 `draft`；当前 23 条记录均为 `draft`，没有标记为 `checked` 或 `verified`。小学和初中课程范围参考：[教育部《义务教育课程方案和课程标准（2022年版）》PDF](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；圆面积重排直观参考 [Academo 的扇形重排演示](https://academo.org/demos/circle-area-rearrangement-method/)；高中数学课程版本参考：[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。高中物理版本提示另见[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)，该页不是标准原文；教育部 2020 年通知只证明 2017 版 2020 年修订的印发记录。高中物理关系参考 OpenStax 的[平抛运动 §3.4](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion)、[牛顿第二定律 §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)与[恒加速度运动 §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[重力势能 §7.3](https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy)和[能量守恒 §7.6](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)、[动量守恒 §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)与[一维非弹性碰撞 §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)、[向心加速度 §6.2](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)与[向心力 §6.3](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)、[电场概念 §18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)、[导体与静电平衡中的电场 §18.7](https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium)及[匀强电场中的电势 §19.2](https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field)。这些来源用于基础关系核对，不代表课程模块、具体教材或学科审核已完成。
+每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成课程映射和教师/学科专家审核的记录必须保持 `draft`；当前 24 条均为 `draft`，没有标记为 `checked` 或 `verified`。小学与初中课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；来源只作范围参照，不代表教材逐项映射或学科审核完成。高中主题的具体来源详见各知识记录与公式审核清单。

@@ -102,3 +102,34 @@ test('圆周长与直径关系可进入详情、交互观察并完成练习', as
   await page.getByRole('button', { name: '检查答案' }).click();
   await expect(page.getByText('答对了')).toBeVisible();
 });
+
+
+test('小数位值与百分之一可从首页进入、调整位值进度并完成练习', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const topicLink = page.getByRole('link', { name: /小数的位值与百分之一/ }).first();
+  await expect(topicLink).toBeVisible();
+  await topicLink.click();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-place-value$/);
+  await expect(page.getByRole('heading', { name: '小数的位值与百分之一', level: 1 })).toBeVisible();
+  await expect(page.getByText(/0\.34/).first()).toBeVisible();
+
+  const tenthsSlider = page.locator('#parameter-tenths');
+  await tenthsSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tenthsSlider).toHaveValue('4');
+  const hundredthsSlider = page.locator('#parameter-hundredths');
+  await hundredthsSlider.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(hundredthsSlider).toHaveValue('3');
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('End');
+  await expect(progress).toHaveValue('1');
+  await expect(page.getByRole('img', { name: /目标值 0\.43；当前读数 0\.43/ })).toBeVisible();
+
+  await page.locator('#answer-decimal-place-value-1').fill('0.90');
+  await page.getByRole('button', { name: '检查答案' }).click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});

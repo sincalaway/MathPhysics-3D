@@ -22,6 +22,12 @@ describe('searchTopics', () => {
       'primary-fraction-comparison',
       'primary-rectangle-area',
       'primary-decimal-number-line',
+      'primary-decimal-place-value',
     ]);
+  });
+
+  it('支持检索小数位值与百分之一主题', () => {
+    expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-place-value']);
+    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-place-value']);
   });
 });

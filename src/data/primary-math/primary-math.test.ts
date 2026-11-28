@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -25,8 +25,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-area-derivation',
       'primary-circle-circumference',
       'primary-decimal-number-line',
+      'primary-decimal-place-value',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(7);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(8);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -49,11 +50,19 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-number-line': '1.6',
+      'primary-decimal-place-value': '0.90',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-rectangle-area')?.conditions.join(' ')).toContain('平方');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-decimal-number-line')?.conditions.join(' ')).toContain('十分位');
+    const decimalPlaceValue = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-place-value');
+    expect(decimalPlaceValue?.formulaLatex).toBe('x=\\frac{a}{10}+\\frac{b}{100}');
+    expect(decimalPlaceValue?.parameters.map((parameter) => parameter.key)).toEqual(['tenths', 'hundredths']);
+    expect(decimalPlaceValue?.conditions.join(' ')).toContain('0.00–0.99');
+    expect(decimalPlaceValue?.conditions.join(' ')).toContain('十个百分之一');
+    expect(decimalPlaceValue?.examples.map((example) => example.answer)).toEqual(['0.34', '0.09', '0.90', '0.99']);
+    expect(decimalPlaceValue?.relatedTopics).toEqual(['primary-decimal-number-line', 'primary-fraction-comparison']);
     const circleArea = primaryMathTopics.find((topic) => topic.id === 'primary-circle-area-derivation');
     expect(circleArea?.formulaLatex).toBe('S=\\pi r^2');
     expect(circleArea?.conditions.join(' ')).toContain('极限意义');

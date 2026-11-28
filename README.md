@@ -4,7 +4,7 @@
 
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进，已实现若干代表性数学、物理主题以及搜索、学习状态和键盘体验改进。现有 23 条结构化知识记录，其中小学数学 7 条；全部仍为 `draft`，没有任何条目完成教师或学科专家审核。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。本轮只新增“圆周长与直径的关系”一条小学数学草稿，围绕 `C=πd=2πr` 增加参数化演示、条件说明、推导、练习和可追溯来源。新构建已更新至现有 [Cloudflare Pages 站点](https://mathphysics-3d.pages.dev)，并验证首页、圆周长详情、参数交互与练习答题反馈。GitHub `origin` 已配置，本轮未提交或推送代码。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 24 条结构化知识记录，其中小学数学 8 条；全部仍为 `draft`，尚未经过教师或学科专家审核。新增“小数的位值与百分之一”，通过十分位、百分位滑块和百分格解释 `x=a/10+b/100`，并配有例题和练习；模型范围为 0.00–0.99，不代表全部小数内容。课程覆盖、教材映射、真实移动设备与读屏验收仍不完整。正式站点：[Cloudflare Pages](https://mathphysics-3d.pages.dev)。
 
 详细范围和已知限制见[开发路线图](docs/ROADMAP.md)、[内容覆盖](docs/CONTENT-COVERAGE.md)、[公式审核状态](docs/FORMULA-REVIEW.md)和[动画覆盖](docs/ANIMATION-COVERAGE.md)。
 
@@ -48,7 +48,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 engineering foundations are complete. Stages 2–7 are progressing incrementally, with representative mathematics and physics topics plus search, local learning-state, and keyboard-accessibility improvements. There are 23 structured knowledge records, including 7 primary-math topics; all remain `draft`, and none has received teacher or subject-matter expert approval. Curriculum coverage, textbook mapping, and real-device and screen-reader validation are incomplete. This task adds only one primary-math draft, “Circle Circumference and Its Relationship to Diameter,” with a parameterized `C=πd=2πr` demonstration, conditions, derivation, exercise, and traceable source. The new build has been deployed to the existing [Cloudflare Pages site](https://mathphysics-3d.pages.dev); the homepage, circumference detail, parameter interaction, and exercise feedback have been checked online. A GitHub `origin` is configured; no code was committed or pushed in this task.
+Stage 1 engineering foundations are complete; stages 2–7 continue incrementally. There are 24 structured records, including 8 primary-math topics; all remain `draft` pending teacher or subject-matter expert review. The new decimal-place-value topic uses a 100-cell grid, tenths and hundredths controls, examples and an exercise to illustrate `x=a/10+b/100` in the limited model range 0.00–0.99. Curriculum coverage, textbook mapping, real-device and screen-reader validation remain incomplete. The production site is hosted on [Cloudflare Pages](https://mathphysics-3d.pages.dev).
 
 See the [roadmap](docs/ROADMAP.md), [content coverage](docs/CONTENT-COVERAGE.md), [formula review status](docs/FORMULA-REVIEW.md), and [animation coverage](docs/ANIMATION-COVERAGE.md) for details and known limitations.
 

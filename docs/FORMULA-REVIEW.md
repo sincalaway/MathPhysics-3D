@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前 23 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`。圆面积与本轮新增的圆周长记录均做了公式、参数边界和练习答案的代码层面复算；这不等同于教材版本核验、课程模块映射或教师/学科专家审查。所有记录的 `lastReviewed` 仍为空。
+当前 24 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`。本轮新增的“小数的位值与百分之一”已作数值和参数边界的代码层面复算；这不等同于教材版本核验、课程模块映射或教师/学科专家审查。所有记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -21,6 +21,7 @@
 | `primary-circle-area-derivation` | `S = πr²`；`bₙ = nr sin(π/n) → πr`；`hₙ=r cos(π/n) → r` | `r>0`；n 为 8–64 的偶数演示值；每侧弧长为半圆弧长 `πr`，有限 n 的弦长估值趋近 `πr`；波浪形排列只在极限下成为长方形 | 草稿 |
 | `primary-circle-circumference` | `π=C/d`；`C=πd=2πr`，其中 `d=2r` | 理想圆且 `d>0`；C、d、r 用相同长度单位。`π` 为精确常数，3.14/3.1416 和计算出的周长是近似值；真实测量的 `Ĉ/d` 受误差影响，动画的 `ε` 仅模拟误差、不是实测 | 草稿 |
 | `primary-decimal-number-line` | `0.1=1/10`；`x=n+m/10`（`0≤m<10`） | 只演示 0–2 之间精确到十分位的一位小数；每单位等分为 10 份；不涵盖百分位或小数运算，参数范围不是定义限制 | 草稿 |
+| `primary-decimal-place-value` | `x=a/10+b/100`；`10/100=1/10` | 仅展示 `0.00–0.99`，a、b 为 0–9 的位上数字；0.09 不可写成 0.9；0.90 与 0.9 数值相等；百分格全体表示 1，最大可选目标为 0.99 | 草稿 |
 | `linear-function` | `y = kx + b`，`k ≠ 0` | k、b 为常数；k=0 时退化为常值函数；图窗只显示有限范围；教材定义需按版本核对 | 草稿 |
 | `junior-linear-equation` | `ax + b = c`，`a ≠ 0` | 动画采用 a 为正整数、b/c 非负整数的简化形式；等式两边须施加相同运算；除数非零 | 草稿 |
 | `junior-pythagorean-theorem` | `a² + b² = c²` | 只适用于直角三角形；a、b 是直角边，c 是斜边；三边长度同单位、面积为平方单位 | 草稿 |
@@ -45,6 +46,7 @@
 - 圆面积：半径 `5 cm` 时精确面积 `25π cm²`；取 `π≈3.14` 得 `25×3.14=78.5 cm²`。动画中半径 `4 cm`、`n=32` 时，`bₙ=32×4×sin(π/32)≈12.55 cm`，趋近 `πr≈12.57 cm`；顶点间高度 `hₙ=4cos(π/32)≈3.98 cm` 趋近 `r=4 cm`，面积 `πr²≈50.27 cm²`。
 - 圆周长：直径 `8 cm` 时精确式为 `C=8π cm`；取 `π≈3.1416` 得 `C≈25.1328 cm≈25.13 cm`。半径 `4 cm` 代入 `2πr` 同样得到 `8π cm`。若模拟读数偏差 `ε=+0.1 cm`，则 `Ĉ≈25.2328 cm`、`Ĉ/d≈3.1541`；该偏差只展示测量值可能偏离 π，不改变理想关系 `C/d=π`。练习直径 `10 cm`、取 `π≈3.14` 时 `C≈31.4 cm`，精确式为 `10π cm`。
 - 小数数轴：0 到 1 有 10 个十分之一刻度，所以第 14 个小刻度为 `1+4/10=1.4`；练习中 1 后第 6 个小刻度为 `1+6/10=1.6`。一小格 `0.1=1/10`，量值与答案一致。
+- 小数位值：`0.34=3/10+4/100`；`0.09=9/100`；`0.90=9/10=0.9`；`0.99=9/10+9/100`；一个百分格为 `1/100`，10 个百分格为 `1/10`，全部 100 格为 1。练习要求保留两位小数，输入 `0.90`。
 - 一次函数：`y = 2x − 3`，取 `x = 4`，得到 `y = 5`。
 - 一元一次方程：`3x + 5 = 20`，两边减 5 后 `3x = 15`，再除以 3 得 `x = 5`。
 - 勾股定理：直角边 6 cm、8 cm 时，`c² = 36 + 64 = 100`，斜边正长度 `c = 10 cm`。
@@ -64,7 +66,7 @@
 
 ## 自动测试与审核流程边界
 
-- 本轮 `npm run typecheck` 与 `npm test`（19 个测试文件、78 项）通过；根路径生产预览的 13 项 Playwright 测试全部通过，覆盖圆周长详情、参数交互与练习。`VITE_BASE_PATH=/ npm run build` 成功，生产入口 JS 为 458.57 KB（gzip 142.71 KB），详情路由 19.63 KB（gzip 5.98 KB），KaTeX JS 262.11 KB（gzip 77.96 KB），圆周长动画块 4.98 KB（gzip 2.16 KB）、圆面积动画块 4.76 KB（gzip 2.19 KB）、数轴动画块 2.37 KB（gzip 1.24 KB）；长方体 3D 分块 891.07 KB（gzip 239.29 KB）。仍有超过 500 KB 的懒加载 3D 分块警告和 Zod 依赖源码注释提示，不影响构建成功。
-- 自动化测试覆盖记录 Schema 和唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由。阶段六测试检查平抛飞行时间/落地时刻/越界时间、牛顿正负力/零力/零时长、机械能守恒/边界高度、完全非弹性碰撞动量/动能关系与符号、圆周运动切向速度/向心方向/周期及静止边界，以及电场模型的 SI 换算、正负电荷方向、零电荷/零场、碰板/出场先后和同刻角点边界；阶段七新增本地学习状态持久化、首页筛选/进度、公式预览延迟挂载与键盘聚焦图形区域回归测试。13 项 Playwright 测试只覆盖 Chromium 桌面 CSS 视口和界面/键盘交互，不验证公式学科正确性、教材映射或教师审核；真实手机、触控、读屏和低性能 GPU 仍未测。
+- 本轮 `npm run typecheck`、`npm test`（19 个测试文件、82 项）通过；根路径生产预览的 14 项 Playwright 浏览器测试通过，覆盖新增位值内容的详情、滑块、进度和练习；`VITE_BASE_PATH=/ npm run build` 成功。仍有超过 500 KB 的懒加载 3D 分块警告和 Zod 依赖源码注释提示。
+- 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；新增百分格测试覆盖 0.00、0.34、0.99、位值与进度读数，以及 0.10、0.90、1.00 整列刻度。14 项 Playwright 测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，全部 23 条记录保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。阶段五概念关系参考 OpenStax《College Physics 2e》的[密度](https://openstax.org/books/college-physics-2e/pages/11-2-density)、[反射定律](https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection)和[欧姆定律与简单电路](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits)；阶段六参考[平抛运动 §3.4](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion)、[牛顿第二定律 §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)、[恒加速度 §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[重力势能 §7.3](https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy)、[能量守恒 §7.6](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)、[动量守恒 §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[一维非弹性碰撞 §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)、[向心加速度 §6.2](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)和[向心力 §6.3](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)，以及[电场概念 §18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)、[导体与静电平衡中的电场 §18.7](https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium)和[匀强电场中的电势 §19.2](https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field)。来源与自动测试都不等于教材逐项映射或教师/学科专家签核。
+- 在补齐适用教材版本、来源核验和人工审核记录前，全部 24 条记录保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。各物理公式来源记录于具体知识记录与内容覆盖清单。
