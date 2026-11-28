@@ -79,7 +79,7 @@
 - 上一阶段严格类型检查通过；当时 Vitest 为 20 个测试文件、90 项全部通过，Playwright 在根路径生产预览中 15 项全部通过。Cloudflare Pages 构建使用 `VITE_BASE_PATH=/`；本轮结果见下方质量验证。
 - 上一轮入口 454.99 KB（gzip 141.59 KB），相比阶段七修改前的入口构建基线 726.93 KB（gzip 222.82 KB），少 271.94 KB（37.41%），gzip 少 81.23 KB（36.46%）；这组比较不是本轮入口大小。仍有超过 500 KB 的长方体 3D 分块警告和 Zod 依赖源码注释提示。手工拆分 3D vendor 后仍有 709.55 KB（gzip 181.45 KB）的大块；Three、React Three Fiber 与场景组件合计从 891.07 KB（gzip 239.29 KB）增至 903.03 KB（gzip 243.41 KB），故该拆分未保留，避免增加 3D 首次加载量和请求数而未消除警告。
 - 尚未完成全量课程/公式人工审核、屏幕阅读器专项测试、真实移动设备触控与视觉验收、低性能设备和 GPU 帧率验证；阶段七整体尚未完成。
-- 阶段八已有 Git `origin` 配置和 Cloudflare Pages 线上站点；圆周长、小数位值和二次函数代码已推送至私有仓库 `main`（对应提交 `d23da11`、`4ec3f57`、`8e6625d`）。二次函数版本已部署正式站点，并在线验证首页 25 条、主题入口、a=0 退化与进度联动和练习答题。
+- 阶段八已有 Git `origin` 配置和 Cloudflare Pages 线上站点；圆周长、小数位值、二次函数和小数加法代码已推送至私有仓库 `main`（对应提交 `d23da11`、`4ec3f57`、`8e6625d`、`bd57d48`）。本轮小数加法版本已部署正式站点：在线确认首页 26 条、9 条小学数学和新主题入口；详情公式显示五个分数，默认 0.68+0.57=1.25，进度末端显示两次进位，调整加数 A 的十分位至 9 后更新为 0.98+0.57=1.55，输入练习答案 0.80 获得正确反馈。这是浏览器抽查，不等于真机、读屏或学科审核。
 
 ## 阶段八：发布材料与部署（进行中）
 
@@ -88,7 +88,7 @@
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
 - 许可证尚未添加：开发说明建议 MIT，但要求先确认代码、教育内容、引用资料和新增素材的授权。当前未找到项目 Logo、截图或演示 GIF，仍需决定是否在公开 README 中加入及其来源。
-- 当前工作副本配置了 Git `origin`：`https://github.com/sincalaway/MathPhysics-3D.git`，仓库为私有。生产站点 `https://mathphysics-3d.pages.dev` 已部署二次函数阶段；GitHub Pages 尚未启用或验证。
+- 当前工作副本配置了 Git `origin`：`https://github.com/sincalaway/MathPhysics-3D.git`，仓库为私有。生产站点 `https://mathphysics-3d.pages.dev` 已部署小数加法阶段的 `bd57d48` 构建；GitHub Pages 尚未启用或验证。
 
 ## 当前质量验证与边界
 
