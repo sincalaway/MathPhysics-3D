@@ -523,3 +523,11 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .topic-card-statuses { justify-content: flex-start; }
   .topic-card-bottom { align-items: flex-start; }
 }
+
+/* 百分比增减：紧凑画布在窄屏中保持标签可读。 */
+.percent-change-svg { width: min(100%, 500px); max-height: none; }
+.percent-change-svg .percent-change-heading { fill: #dff6ef; font-size: 15px; font-weight: 700; }
+.percent-change-svg .percent-change-label { fill: #e6f0f5; font-size: 13px; }
+.percent-change-svg .percent-change-value { fill: #f2f6fa; font-size: 14px; font-weight: 700; }
+.percent-change-svg .percent-change-caption { fill: #b1c0cd; font-size: 11px; }
+.formula-card--percent-change .formula .katex { font-size: 1em; }

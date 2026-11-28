@@ -51,7 +51,7 @@ export function TopicPage() {
         </div>
 
         <aside className="topic-side-column">
-          <section className="detail-card formula-card">
+          <section className={`detail-card formula-card${topic.id === 'primary-percent-change' ? ' formula-card--percent-change' : ''}`}>
             <div className="side-card-heading"><span className="eyebrow">CORE FORMULA</span><span className="formula-type">{topic.difficulty}</span></div>
             <FormulaView formula={topic.formulaLatex} />
             <p className="formula-summary">{topic.summary}</p>

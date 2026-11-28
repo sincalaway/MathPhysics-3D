@@ -4,9 +4,9 @@
 
 - **应用层**：React + TypeScript + Vite；严格模式检查。`src/App.tsx` 使用 `HashRouter` 与参数化详情路由，知识详情页通过 `React.lazy` 和 `Suspense` 在进入时加载。
 - **页面和组件**：`src/pages/` 管理首页、学段目录与详情页；`src/components/` 管理共享导航、公式、统一动画控制器和可提交练习卡。`FormulaView` 动态导入 KaTeX JavaScript；首页列表的 `DeferredFormulaPreview` 用 `IntersectionObserver` 在距可视区 160 px 内延迟挂载公式，浏览器不支持时直接显示。
-- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 14 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；新增百分率记录为 `primary-percent-rate`。初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
+- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 15 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；历史百分率记录为 `primary-percent-rate`；当前新增百分比增减记录为 `primary-percent-change`。初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
 - **数据验证**：`src/types/topic.ts` 通过 Zod 校验知识点、参数范围、来源、审核状态和基础练习字段。来源与教材适用范围独立记录；没有完成来源与学科审核的记录保持 `draft`。
-- **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；通用纯计算函数位于 `src/lib/physics.ts`，小数加法、比值、百分率和二次函数分别由 `src/lib/decimalAddition.ts`、`src/lib/ratio.ts`、`src/lib/percentRate.ts` 和 `src/lib/quadratic.ts` 实现，均可独立测试。小数加法用整数百分之一计算，避免十进制浮点误差，并统一输出两位小数；比模型接受红球 `0–12`、蓝球 `1–12` 的同单位整数计数，保留顺序、约为最简整数比并计算商，对终止小数精确格式化、非终止小数标记近似。百分率模型计算 `A/N×100%`，校验非负有限比较量与正有限基准量，整数比可约分，循环百分数按最多两位小数显示并标“≈”。
+- **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；通用纯计算函数位于 `src/lib/physics.ts`，小数加法、比值、百分率和二次函数分别由 `src/lib/decimalAddition.ts`、`src/lib/ratio.ts`、`src/lib/percentRate.ts` 和 `src/lib/quadratic.ts` 实现，均可独立测试。小数加法用整数百分之一计算，避免十进制浮点误差，并统一输出两位小数；比模型接受红球 `0–12`、蓝球 `1–12` 的同单位整数计数，保留顺序、约为最简整数比并计算商，对终止小数精确格式化、非终止小数标记近似。百分率模型计算 `A/N×100%`，校验非负有限比较量与正有限基准量；百分比增减模型计算 `|N−O|` 与 `|N−O|/O×100%`，校验 O>0、N≥0，整数比可约分，循环百分数按最多两位小数显示并标“≈”。
 - **动画**：`src/animations/registry.ts` 将各知识专属动画映射到 `React.lazy` 模块；小数位值百分格以整数百分格计数，十分位和百分位各为 0–9，目标范围 0.00–0.99，整个百格表示 1。小数加法动画以竖式按列显示个位、十分位、百分位，严格对齐小数点并逐步演示进位；示例计算模型只接受两个 0.00–0.99 加数，不作为通用小数计算器。比值动画独立加载，按进度依次显示同单位球数、红:蓝有序比、两项同除的约分过程和前项除以后项的比值；百分率动画独立加载，以基准量对应的 100% 刻度比较 A 与 N，并依次显示基准、比较量、约分比值与百分数换算，演示范围为 0–400%。组件接收统一参数、进度和画质属性，不用通用装饰效果替代。宽幅图形外层可聚焦，并通过左右方向键横向查看。
 - **本地状态**：`src/stores/uiStore.ts` 以 Zustand `persist` 保存主题偏好；`src/stores/learningStore.ts` 以独立的版本号 `1` 本地保存收藏 ID 与已学完 ID。二者不上传服务端，知识内容本身不随学习状态修改。
 - **样式**：`src/styles.css` 使用 CSS 变量实现亮/暗主题和响应式排版；小学和初中目录、动画与练习界面沿用同一主题系统。
@@ -23,12 +23,15 @@
 
 Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、比值精确小数格式化/穷举边界和分步显隐、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝、分数约分与近似格式化，以及公式预览延迟挂载回归测试。当前批总测试和浏览器结果以本轮质量验证记录为准。
 
-Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts` 和 `e2e/primary-percent-rate.pw.ts`；本批还检查百分率默认公式/读数、0–400% 参数端点、进度步骤、约分和三道练习。默认配置以 Vite 开发服务器运行；生产预览需使用 `VITE_BASE_PATH=/` 构建后在 4173 端口启动，再运行相同命令。结果不等同真机、触控或读屏验收。
+Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts`、`e2e/primary-percent-rate.pw.ts` 和 `e2e/primary-percent-change.pw.ts`；本批检查百分比增减默认公式/读数、参数端点、进度步骤和三道练习。默认配置以 Vite 开发服务器运行；生产预览需使用 `VITE_BASE_PATH=/` 构建后在 4173 端口启动，再运行相同命令。结果不等同真机、触控或读屏验收。
 
-本轮浏览器检查确认 Hash 深链可用，修复普通 `/topic/<id>` 路径的归一化；同时保留此前修复的 Skip link 与 HashRouter 冲突处理（现为原地聚焦主要内容）和宽图区域方向键横向滚动。上述 Playwright 结果只说明桌面 Chromium 中设置 CSS 视口时这些浏览器用例通过，不是实际手机、触屏手势、屏幕阅读器或真实 GPU/低性能设备验收；也不能代替教材核验、公式学科审核或教师审核。
+历史浏览器检查确认 Hash 深链可用，修复普通 `/topic/<id>` 路径的归一化；同时保留此前修复的 Skip link 与 HashRouter 冲突处理（现为原地聚焦主要内容）和宽图区域方向键横向滚动。上述 Playwright 结果只说明桌面 Chromium 中设置 CSS 视口时这些浏览器用例通过，不是实际手机、触屏手势、屏幕阅读器或真实 GPU/低性能设备验收；也不能代替教材核验、公式学科审核或教师审核。
 
-本批类型检查通过；Vitest 28 个文件、163 项通过；Playwright 开发服务器和根路径生产预览各 19 项通过；根路径生产构建入口 486.16 KB（gzip 150.37 KB），百分数动画分块 3.37 KB（gzip 1.55 KB）。长方体 3D 模块保持按需加载；构建提示 Zod 依赖源码注释问题和较大的 3D 分块。自动化结果不等同教师或学科审核；本批记录继续为 `draft`；构建已直接上传至 Cloudflare Pages 正式站点，线上桌面 Chromium 百分数用例通过。
+历史百分数意义批次：类型检查通过；Vitest 28 个文件、163 项通过；Playwright 开发服务器和根路径生产预览各 19 项通过；根路径生产构建入口 486.16 KB（gzip 150.37 KB），百分数动画分块 3.37 KB（gzip 1.55 KB）。长方体 3D 模块保持按需加载；构建提示 Zod 依赖源码注释问题和较大的 3D 分块。自动化结果不等同教师或学科审核；该历史批次记录继续为 `draft`；构建已直接上传至 Cloudflare Pages 正式站点，线上桌面 Chromium 百分数用例通过。
 
 上一批 `percent-meaning-2d` 为独立懒加载 SVG，`src/lib/percent.ts` 使用整数百分份数生成分数与固定两位小数。参数和 100 格示意范围为整数 0–100；一般百分数不限于此。动画目标与当前已填格数分开，统一播放进度驱动实际填充；待教师或学科专家审核。
 
-当前百分率批次：`src/lib/percentRate.ts` 与 `PercentRateAnimation` 各自分离，计算模块处理 `A/N×100%`、正基准边界、约分和舍入近似标记；专属 SVG 由注册表按需加载。本地验证为类型检查通过、Vitest 32 个文件/187 项通过、开发服务器和根路径生产预览 Playwright 各 23 项通过；根路径生产入口为 493.98 kB（gzip 152.31 kB），动画分块 5.72 kB（gzip 2.39 kB）。知识记录仍为 `draft`，自动化测试不是学科审核。
+历史百分率批次：`src/lib/percentRate.ts` 与 `PercentRateAnimation` 各自分离，计算模块处理 `A/N×100%`、正基准边界、约分和舍入近似标记；专属 SVG 由注册表按需加载。本地验证为类型检查通过、Vitest 32 个文件/187 项通过、开发服务器和根路径生产预览 Playwright 各 23 项通过；根路径生产入口为 493.98 kB（gzip 152.31 kB），动画分块 5.72 kB（gzip 2.39 kB）。知识记录仍为 `draft`，自动化测试不是学科审核。
+## 当前批数据约定
+
+`primary-percent-change` 由独立计算模型与懒加载 SVG 表达已知原量/新量：O=20–100、N=0–200（步长 10），四阶段为原量、新量、变化量、变化率，默认 60→90 增加 50%。数据条件要求同类同单位 O>0、N≥0，纯计算函数校验数值范围，不处理反求或连续变化；记录保持 `draft`，本轮类型检查通过；Vitest 34 文件、205 项通过；Playwright 开发服务器与根路径生产预览各 26 项通过，根路径生产构建成功。Cloudflare Pages 正式部署 ID `c5e58b58-c1e4-4396-aaa4-a37cd0422b50`；线上在 390px Chromium 视口核验首页 32 条/小学 15 条、草稿、默认 50%、900%/100%/0% 边界、四阶段、三道练习和深链刷新。自动化验收不代表真机、触屏、读屏或学科审核。
