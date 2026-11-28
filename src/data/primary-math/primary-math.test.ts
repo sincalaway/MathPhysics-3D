@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十五条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -33,8 +33,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-of-quantity',
       'primary-percent-change',
       'primary-percent-rate',
+      'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(15);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(16);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -65,6 +66,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-of-quantity': '18',
       'primary-percent-rate': '50%',
       'primary-percent-change': '增加 50%',
+      'primary-whole-from-percent': '60',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -202,6 +204,26 @@ describe('阶段二小学数学首批内容', () => {
     expect(percentRate?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
     expect(percentRate?.reviewStatus).toBe('draft');
     expect(percentRate?.lastReviewed).toBeNull();
+    const wholeFromPercent = primaryMathTopics.find((topic) => topic.id === 'primary-whole-from-percent');
+    expect(wholeFromPercent?.title).toBe('已知百分率与比较量求基准量');
+    expect(wholeFromPercent?.animationType).toBe('whole-from-percent-2d');
+    expect(wholeFromPercent?.formulaLatex).toBe('N=A÷(p/100)=100A/p');
+    expect(wholeFromPercent?.parameters).toEqual([
+      { key: 'part', label: '比较量 A', min: 10, max: 100, step: 10, initial: 30, unit: 'kg' },
+      { key: 'percent', label: '百分率 p', min: 10, max: 200, step: 10, initial: 50, unit: '%' },
+    ]);
+    expect(wholeFromPercent?.conditions.join(' ')).toContain('A>0、p>0');
+    expect(wholeFromPercent?.conditions.join(' ')).toContain('p=0 且 A>0 时');
+    expect(wholeFromPercent?.conditions.join(' ')).toContain('A=0、p>0');
+    expect(wholeFromPercent?.conditions.join(' ')).toContain('不讲由变化率倒求');
+    expect(wholeFromPercent?.examples.map((example) => example.answer)).toEqual(['60 kg', '50 kg', '25 kg']);
+    expect(wholeFromPercent?.exercises).toHaveLength(3);
+    expect(wholeFromPercent?.exercises.map((exercise) => exercise.answer)).toEqual(['60', '50', '25']);
+    expect(wholeFromPercent?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(wholeFromPercent?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
+    expect(wholeFromPercent?.relatedTopics).toEqual(['primary-percent-of-quantity', 'primary-percent-rate', 'primary-percent-meaning']);
+    expect(wholeFromPercent?.reviewStatus).toBe('draft');
+    expect(wholeFromPercent?.lastReviewed).toBeNull();
     const percentChange = primaryMathTopics.find((topic) => topic.id === 'primary-percent-change');
     expect(percentChange?.title).toBe('百分比增加与减少');
     expect(percentChange?.animationType).toBe('percent-change-2d');

@@ -17,6 +17,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'percent-of-quantity-2d': lazy(() => import('./PercentOfQuantityAnimation')),
   'percent-rate-2d': lazy(() => import('./PercentRateAnimation')),
   'percent-change-2d': lazy(() => import('./PercentChangeAnimation')),
+  'whole-from-percent-2d': lazy(() => import('./WholeFromPercentAnimation')),
   'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),
   'triangle-area-2d': lazy(() => import('./TriangleAreaAnimation').then((module) => ({ default: module.TriangleAreaAnimation }))),
   'parallelogram-area-2d': lazy(() => import('./ParallelogramAreaAnimation').then((module) => ({ default: module.ParallelogramAreaAnimation }))),

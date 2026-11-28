@@ -789,6 +789,65 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-whole-from-percent',
+    title: '已知百分率与比较量求基准量',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；教材年级待核',
+    chapter: '数与运算 · 百分率',
+    formulaLatex: 'N=A÷(p/100)=100A/p',
+    summary: '已知比较量 A 和它占基准量 N 的百分率 p%，可用 N=A÷(p/100)=100A/p 反求基准量；本条使用质量连续量示例。',
+    variables: [
+      { symbol: 'A', name: '比较量', unit: '与 N 相同的质量单位' },
+      { symbol: 'N', name: '基准量', unit: '与 A 相同的质量单位' },
+      { symbol: 'p%', name: 'A 占 N 的百分率', unit: '百分数；无单位' },
+    ],
+    conditions: [
+      'A 与 N 必须是同类同单位的连续量；A 表示比较量，N 表示基准量，且 A>0、p>0 时由公式得到 N>0。',
+      '基本关系是 A=N×(p/100)，移项得到 N=A÷(p/100)=100A/p；p 可以超过 100%，此时比较量 A 大于基准量 N。',
+      'p=0 且 A>0 时方程 A=0×N 无解；A=0 时方程 0=0×N 对 N 不提供唯一确定值。',
+      '虽然 A=0、p>0 在方程中得到唯一 N=0，但按 A/N 定义百分率时 N=0 不适用，因此本条范围排除 A=0，只演示 A>0、p>0。',
+      '动画参数 part（比较量 A）取 10–100、步长 10、初始 30 kg；percent（百分率 p）取 10–200、步长 10、初始 50%。连续量用 kg 表示，参数范围只服务于可视化。',
+      '本条只讲由已知比较量和百分率倒求基准量，不讲由变化率倒求、连续变化或比例方程；与已知 A、N 求百分率的主题范围区分。',
+    ],
+    derivation: [
+      '百分率 p% 表示比较量 A 是基准量 N 的 p/100，因此先写出 A=N×(p/100)。',
+      '当 p>0 时，两边同除以 p/100，得到 N=A÷(p/100)=100A/p；A 与 N 的单位相同，p/100 没有单位。',
+      '例如 30 kg 是某基准量的 50%，N=30÷(50/100)=60 kg；把 60 kg 的 50% 代回可验证得到 30 kg。',
+      '例如 80 kg 是某基准量的 160%，N=80÷1.6=50 kg；160% 大于 100% 只表示比较量大于基准量。',
+      '例如 25 kg 是某基准量的 100%，N=25÷1=25 kg；反代 25×100%=25 kg，验证原条件。',
+    ],
+    parameters: [
+      { key: 'part', label: '比较量 A', min: 10, max: 100, step: 10, initial: 30, unit: 'kg' },
+      { key: 'percent', label: '百分率 p', min: 10, max: 200, step: 10, initial: 50, unit: '%' },
+    ],
+    animationType: 'whole-from-percent-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '30 kg 是某基准量的 50%，这个基准量是多少？', answer: '60 kg', explanation: 'N=30÷(50/100)=60 kg；反代 60×50%=30 kg，得到原比较量。' },
+      { prompt: '80 kg 是某基准量的 160%，这个基准量是多少？', answer: '50 kg', explanation: 'N=80÷(160/100)=80÷1.6=50 kg；反代 50×160%=80 kg，160% 可超过 100%。' },
+      { prompt: '25 kg 是某基准量的 100%，这个基准量是多少？', answer: '25 kg', explanation: 'N=25÷(100/100)=25 kg；反代 25×100%=25 kg，验证原条件。' },
+    ],
+    exercises: [
+      { id: 'whole-from-percent-1', prompt: '30 kg 是某基准量的 50%，这个基准量是多少？请输入数值（kg）。', answer: '60', explanation: 'N=30÷(50/100)=60 kg；反代 60×50%=30 kg。' },
+      { id: 'whole-from-percent-2', prompt: '80 kg 是某基准量的 160%，这个基准量是多少？请输入数值（kg）。', answer: '50', explanation: 'N=80÷(160/100)=80÷1.6=50 kg；反代 50×160%=80 kg。' },
+      { id: 'whole-from-percent-3', prompt: '25 kg 是某基准量的 100%，这个基准量是多少？请输入数值（kg）。', answer: '25', explanation: 'N=25÷(100/100)=25 kg；反代 25×100%=25 kg。' },
+    ],
+    relatedTopics: ['primary-percent-of-quantity', 'primary-percent-rate', 'primary-percent-meaning'],
+    curriculumTags: ['数与代数', '数的运算', '百分数', '百分率', '数量关系', '同类量'],
+    textbookVersions: ['教育部《义务教育数学课程标准（2022年版）》仅作课程内容范围参照；具体年级、教材版本与单元顺序待核对。'],
+    sources: [
+      curriculumSource,
+      {
+        label: 'OpenStax Prealgebra 2e：6.2 Solve General Applications of Percent',
+        url: 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent',
+        note: '仅作百分数应用中由比较量和百分率建立方程、反解基准量的方法参考，不用于中国课程标准或教材年级映射。',
+      },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));
