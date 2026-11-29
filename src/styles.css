@@ -288,6 +288,12 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-svg-caption { fill: #9aabba; font-size: 11px; }
 .primary-dimension-line { stroke: #98bac5; stroke-width: 1.2; marker-start: url(#dimension-start); marker-end: url(#dimension-end); }
 .primary-height-line { stroke: #f0c66f; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.average-svg .primary-svg-kicker { font-size: 16px; }
+.average-svg .primary-svg-label { font-size: 15px; }
+.average-svg .primary-svg-small { font-size: 12px; }
+.average-bar { fill: #79bfe6; stroke: #bfeaff; stroke-width: 1; }
+.average-bar--leveling { fill: #70d8c0; stroke: #b9f2e5; }
+.average-mean-line { stroke: #f0c66f; stroke-width: 1.8; stroke-dasharray: 6 4; }
 .primary-animation-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 .primary-animation-readout span { display: grid; gap: 5px; min-width: 0; padding: 9px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; color: #91a5b5; background: rgba(255,255,255,.025); font-size: 9px; }
 .primary-animation-readout strong { color: #dff6ef; font: 11px 'DM Mono', 'Noto Sans SC', monospace; overflow-wrap: anywhere; }

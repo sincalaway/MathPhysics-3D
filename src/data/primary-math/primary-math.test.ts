@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十九条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -35,9 +35,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-change',
       'primary-successive-percent-change',
       'primary-percent-rate',
+      'primary-average-meaning',
       'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(18);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(19);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -71,6 +72,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-change': '增加 50%',
       'primary-successive-percent-change': '96',
       'primary-whole-from-percent': '60',
+      'primary-average-meaning': '5',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -291,5 +293,28 @@ describe('阶段二小学数学首批内容', () => {
     expect(successivePercentChange?.sources.find((source) => source.url?.includes('openstax.org'))?.note).toContain('不声称直接证明连续多次变化');
     expect(successivePercentChange?.reviewStatus).toBe('draft');
     expect(successivePercentChange?.lastReviewed).toBeNull();
+    const average = primaryMathTopics.find((topic) => topic.id === 'primary-average-meaning');
+    expect(average).toMatchObject({
+      title: '平均数的意义与求平均数',
+      stage: 'primary',
+      animationType: 'average-2d',
+      formulaLatex: '\\bar{x}=\\frac{x_1+x_2+\\cdots+x_n}{n}=\\frac{T}{n}\\quad(n>0)',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(average?.parameters).toEqual([
+      { key: 'value1', label: '第 1 个数据 x₁', min: 0, max: 20, step: 1, initial: 2, unit: '分' },
+      { key: 'value2', label: '第 2 个数据 x₂', min: 0, max: 20, step: 1, initial: 4, unit: '分' },
+      { key: 'value3', label: '第 3 个数据 x₃', min: 0, max: 20, step: 1, initial: 6, unit: '分' },
+      { key: 'value4', label: '第 4 个数据 x₄', min: 0, max: 20, step: 1, initial: 8, unit: '分' },
+    ]);
+    expect(average?.conditions.join(' ')).toContain('相同单位');
+    expect(average?.conditions.join(' ')).toContain('小数');
+    expect(average?.conditions.join(' ')).toContain('不等同于中位数、众数');
+    expect(average?.examples.map((example) => example.answer)).toEqual(['7 分', '7.5 分', '5 分']);
+    expect(average?.exercises.map((exercise) => exercise.answer)).toEqual(['5', '6', '7.5']);
+    expect(average?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability')).toBe(true);
+    expect(average?.sources.some((source) => source.url === 'https://education.ti.com/en/building-concepts/activities/statistics/sequence1/mean-as-fair-share')).toBe(true);
+    expect(average?.relatedTopics).toEqual([]);
   });
 });
