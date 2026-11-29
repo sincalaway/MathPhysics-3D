@@ -112,21 +112,40 @@ export function AnimationController({ topic }: { topic: Topic }) {
         <div className="parameter-heading"><SlidersHorizontal size={16} /><span>调整参数</span><small>画面与计算同步变化</small></div>
         <div className="parameter-grid">
           {topic.parameters.map((parameter) => (
-            <label className="parameter-control" key={parameter.key} htmlFor={`parameter-${parameter.key}`}>
-              <span className="parameter-label">{parameter.label}</span>
-              <span className="parameter-value">{numberText(params[parameter.key] ?? parameter.initial)} <small>{parameter.unit}</small></span>
-              <input
-                id={`parameter-${parameter.key}`}
-                type="range"
-                min={parameter.min}
-                max={parameter.max}
-                step={parameter.step}
-                value={params[parameter.key] ?? parameter.initial}
-                onChange={(event) => setParams((current) => ({ ...current, [parameter.key]: Number(event.target.value) }))}
-                style={{ '--range-progress': `${(((params[parameter.key] ?? parameter.initial) - parameter.min) / (parameter.max - parameter.min)) * 100}%` } as React.CSSProperties}
-              />
-              <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
-            </label>
+            <div className="parameter-control" key={parameter.key}>
+              <span className="parameter-label" id={`parameter-label-${parameter.key}`}>{parameter.label}</span>
+              <span className="parameter-value">{parameter.choices?.find((choice) => choice.value === (params[parameter.key] ?? parameter.initial))?.label ?? numberText(params[parameter.key] ?? parameter.initial)} {parameter.unit && <small>{parameter.unit}</small>}</span>
+              {parameter.choices ? (
+                <div className="parameter-choice-group" role="group" aria-labelledby={`parameter-label-${parameter.key}`}>
+                  {parameter.choices.map((choice) => (
+                    <button
+                      key={choice.value}
+                      type="button"
+                      className={`parameter-choice-button${(params[parameter.key] ?? parameter.initial) === choice.value ? ' is-active' : ''}`}
+                      aria-pressed={(params[parameter.key] ?? parameter.initial) === choice.value}
+                      onClick={() => setParams((current) => ({ ...current, [parameter.key]: choice.value }))}
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <input
+                    id={`parameter-${parameter.key}`}
+                    aria-label={parameter.label}
+                    type="range"
+                    min={parameter.min}
+                    max={parameter.max}
+                    step={parameter.step}
+                    value={params[parameter.key] ?? parameter.initial}
+                    onChange={(event) => setParams((current) => ({ ...current, [parameter.key]: Number(event.target.value) }))}
+                    style={{ '--range-progress': `${(((params[parameter.key] ?? parameter.initial) - parameter.min) / (parameter.max - parameter.min)) * 100}%` } as React.CSSProperties}
+                  />
+                  <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
+                </>
+              )}
+            </div>
           ))}
         </div>
       </div>

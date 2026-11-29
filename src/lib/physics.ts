@@ -303,3 +303,63 @@ export function uniformElectricFieldState(
     endpoint,
   };
 }
+
+
+export type SeriesParallelCircuitMode = 'series' | 'parallel';
+
+export type SeriesParallelCircuitState = {
+  equivalentResistance: number;
+  sourceCurrent: number;
+  current1: number;
+  current2: number;
+  voltage1: number;
+  voltage2: number;
+};
+
+/**
+ * Ideal two-resistor DC circuit. Source voltage may be zero; both resistances
+ * must be positive. Wire resistance and source internal resistance are ignored.
+ */
+export function seriesParallelCircuitState(
+  mode: SeriesParallelCircuitMode,
+  voltage: number,
+  resistance1: number,
+  resistance2: number,
+): SeriesParallelCircuitState {
+  if ((mode !== 'series' && mode !== 'parallel')
+    || ![voltage, resistance1, resistance2].every(Number.isFinite)
+    || voltage < 0 || resistance1 <= 0 || resistance2 <= 0) {
+    throw new RangeError('连接方式必须为串联或并联；电压须为非负有限数值，两个电阻须为正的有限数值');
+  }
+
+  let equivalentResistance: number;
+  let sourceCurrent: number;
+  let current1: number;
+  let current2: number;
+  let voltage1: number;
+  let voltage2: number;
+
+  if (mode === 'series') {
+    equivalentResistance = resistance1 + resistance2;
+    sourceCurrent = voltage / equivalentResistance;
+    current1 = sourceCurrent;
+    current2 = sourceCurrent;
+    voltage1 = current1 * resistance1;
+    voltage2 = current2 * resistance2;
+  } else {
+    const conductance = 1 / resistance1 + 1 / resistance2;
+    equivalentResistance = 1 / conductance;
+    voltage1 = voltage;
+    voltage2 = voltage;
+    current1 = voltage1 / resistance1;
+    current2 = voltage2 / resistance2;
+    sourceCurrent = current1 + current2;
+  }
+
+  const results = [equivalentResistance, sourceCurrent, current1, current2, voltage1, voltage2];
+  if (equivalentResistance <= 0 || !results.every(Number.isFinite)) {
+    throw new RangeError('串并联电路模型计算结果超出有限数值范围');
+  }
+
+  return { equivalentResistance, sourceCurrent, current1, current2, voltage1, voltage2 };
+}

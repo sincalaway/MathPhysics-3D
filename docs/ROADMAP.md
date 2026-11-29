@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：首批 3 个代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：4 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 38 条草稿、其中 23 条小学数学、工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 39 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 4、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 38 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、3 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 39 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、4 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -163,7 +163,7 @@
 - [OpenStax Introductory Statistics 2e §2.2](https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs) 仅作时间序列图方法参考，不推断中国教材年级映射。示例不是实测，连线不证明中间时点实测或线性变化，也不能据此预测未来。记录保持 `draft`、`lastReviewed=null`，学科审核待完成。
 - 本地类型检查通过；Vitest 44 个文件、254 项通过；Chromium 开发服务器和根路径生产预览各 44 项通过。`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 525.41 kB（gzip 160.70 kB），折线图懒加载块 4.78 kB（gzip 2.15 kB）；仍有 Zod 注释和超过 500 kB 分块警告。Cloudflare Pages Production 部署 ID `f6b12691-67b7-40cf-9b13-bc1a16aa883b`，正式站 https://mathphysics-3d.pages.dev 的 3 项 Chromium 验收通过，覆盖首页 37/21、草稿、公式、默认读数、参数端点、动画控制、三道练习和 Hash 刷新；320/390 px 为桌面视口模拟，不等于真机、触屏、读屏或学科审核。
 
-## 当前批次：路程、速度与时间：匀速直线运动
+## 历史批次：路程、速度与时间：匀速直线运动
 
 - 将既有 `uniform-motion` 工程示例迁入小学数学目录，保留原 ID；当前总数仍为 38 条，小学数学由 22 条变为 23 条，工程演示由 1 条变为 0 条，其他学段不变。
 - 标题为“路程、速度与时间：匀速直线运动”。仅覆盖同方向匀速直线运动：`s=vt`；`t>0` 时 `v=s/t`；`v>0` 时 `t=s/v`。速度为零时路程为 0；`s=0、v=0` 的 `0/0` 不能唯一反求时间；零时间的 `0/0` 不能反求速率。示例使用 m/s、s、m 且要求同单位，练习分别求路程、速度、时间；具体数值以实现为准。若 v 表示总路程/总时间的平均速率，该关系可用于总路程，但演示限恒速，不含变速/转弯。
@@ -171,9 +171,19 @@
 - 类型检查通过；Vitest 48 个文件、271 项通过；Playwright Chromium 开发服务器和根路径生产预览各 49 项通过。`VITE_BASE_PATH=/ npm run build` 成功；入口 JS 533.65 kB（gzip 163.01 kB）、匀速动画块 2.87 kB（gzip 1.21 kB）、3D 块 891.51 kB（gzip 239.44 kB）；Zod 依赖注释提示及超过 500 kB 分块警告仍在。
 - Cloudflare Pages Production 部署 ID `0fb84f20-ae6c-4bd9-b0d0-57792481dfc7`；正式站 https://mathphysics-3d.pages.dev 的 3 项 Chromium 验收通过，覆盖首页 38/23/0、草稿、公式、参数、零速边界、播放/暂停/重置、三题及错答反馈和 Hash 深链刷新。320/390 px 为桌面视口模拟，不等于真机触屏、读屏或学科审核。
 
+
+## 当前批次：串联与并联电路中的电流、电压关系
+
+- 新增初中物理草稿 `junior-series-parallel-circuit`，阶段五由 3 项增至 4 项；结构化记录总数为 39（小学数学 23、初中数学 4、高中数学 2、初中物理 4、高中物理 6），工程演示 0 项。
+- 只研究理想直流电源与两只条件不变的欧姆电阻，且仅能选纯串联或纯并联。串联使用 `Rₛ=R₁+R₂`、`I=I₁=I₂`、`U=U₁+U₂`；并联使用 `1/Rₚ=1/R₁+1/R₂`、`U=U₁=U₂`、`I=I₁+I₂`。动画可切换连接方式并调节电源电压及两个电阻，显示等效电阻、总电流、支路电压和电流；不含混联、非欧姆元件或电源/导线内阻。
+- 默认 6 V、20 Ω 与 30 Ω：串联为 50 Ω、0.12 A、2.4 V 与 3.6 V；并联为 12 Ω、0.50 A，两支路各 6 V，电流分别为 0.30 A 和 0.20 A。含三道练习，全部记录仍为 `draft`、`lastReviewed=null`。
+- 方法参考 [OpenStax College Physics 2e §21.1](https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel) 与 [§21.3](https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules)；义务教育课程标准仅作范围背景，未据此声称已核定教材年级或完成学科审核。
+- 本批验收：`npm run typecheck` 通过；Vitest 50 个文件、282 项通过；Chromium 开发服务器及根路径生产预览各 52 项通过；`VITE_BASE_PATH=/ npm run build` 成功。构建入口 JS 539.49 kB（gzip 164.85 kB），串并联懒加载块 6.78 kB（gzip 1.98 kB）；3D 分块 891.51 kB（gzip 239.44 kB），仍有 Zod 源码注释提示和超过 500 kB 分块警告。
+- 已部署 Cloudflare Pages Production 正式站 https://mathphysics-3d.pages.dev，deployment ID `071f1320-925d-4fe7-ae6e-8ad4912f2bfd`。线上 Playwright Chromium 3 项通过：首页 39/23、初中物理四项及新主题入口；草稿提示、公式、串并联切换、参数联动和计算读数；三道练习、320 px 桌面视口模拟及 Hash 深链刷新。CSS 视口模拟不代表真机触控或读屏；内容仍为 `draft`、`lastReviewed=null`，未完成人工学科审核。
+
 ## 历史批次：小数乘整数
 
 - 新增小学数学草稿 `primary-decimal-times-integer`，将 `x=(10a+b)/100` 化为整数个百分之一，计算 `P=nx=n(10a+b)/100` 后按位值重组。动画仅选择 `x=0.00–0.99`、`n=0–9`；默认 `0.24×3=0.72`，最大示例 `0.99×9=8.91`，含零乘数与保留末尾零示例。三道练习答案 `0.72、1.52、0.45`。这些动画端点不限制一般公式；负数、带非零整数部分的因数、更高精度及小数乘小数均不在本演示范围。
 - [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 与 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 仅供运算与位值图示方法参考；中国年级、教材映射待核。记录 `reviewStatus=draft`，`lastReviewed=null`，尚未学科审核。
 - 本地验证：严格类型检查通过；Vitest 46 个文件、263 项通过；Chromium 开发服务器及根路径生产预览各 46 项通过。新增浏览器检查涵盖首页 38/22、草稿、公式渲染、默认值、最大值、零乘数、进度、播放/暂停/重置、三道练习和 Hash 刷新；320/390 px 是桌面视口模拟，并非真机触屏或读屏验收。根路径 `VITE_BASE_PATH=/ npm run build` 成功，入口 JS 531.48 kB（gzip 162.35 kB），动画懒加载块 5.96 kB（gzip 2.13 kB）；仍有 Zod 注释与超过 500 kB 分块警告。
-- 本批原记录“正式部署与线上核验待完成，尚未推送”已过时：该历史批次已正式部署并已推送，提交 `fd9b83c`；线上通过，部署 ID 未记录。当前匀速直线运动批次的部署结果见其独立记录。
+- 本批原记录“正式部署与线上核验待完成，尚未推送”已过时：该历史批次已正式部署并已推送，提交 `fd9b83c`；线上通过，部署 ID 未记录。匀速直线运动批次的部署结果见其历史记录。

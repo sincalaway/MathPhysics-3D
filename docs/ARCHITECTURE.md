@@ -48,6 +48,13 @@ Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.
 `cuboid-volume` 保留原 ID，从阶段一工程示例迁入 `src/data/primary-math/topics.ts`，仍用 `cuboid-3d` 注册表按需加载。计算继续使用 `cuboidVolume`；动画展示 `V=lwh=Bh`、`B=l×w`，正方体通过相等尺寸条件提示 `V=a³`。新增三道练习和对应数值测试；公开方法来源只用于公式方法核对，不确定中国教材年级。主题保持 `draft`。
 
 
-## 当前批次：匀速直线运动内容边界
+## 历史批次：匀速直线运动内容边界
 
 `uniform-motion` 现归入小学数学目录而非阶段一工程演示统计。数据关系为 `s=vt`，反求速度限定 `t>0`，反求时间限定 `v>0`；同方向、恒速、直线运动且使用相容单位（示例 m/s、s、m）。速度为零时路程为 0；`0/0` 不用于唯一反求时间，也不用于零时间反求速率。平均速率可表达总路程/总时间，但演示不覆盖变速或转弯。该条目含三道分别求路程、速度、时间的练习，保持 `draft`、`lastReviewed=null`。
+
+
+## 当前批次：两电阻串并联电路
+
+初中物理数据位于 `src/data/junior-physics/topics.ts`，新增 `junior-series-parallel-circuit`，经 `TopicSchema` 校验，并通过 `series-parallel-circuit-2d` 注册为独立懒加载 SVG。`src/lib/physics.ts` 中的 `seriesParallelCircuitState(mode, voltage, resistance1, resistance2)` 是纯计算模型，负责校验有限输入并返回等效电阻、源电流、支路电流与电压；`src/lib/seriesParallelCircuit.test.ts` 覆盖串并联数值关系、零源电压、非法输入及溢出拒绝。
+
+参数 Schema 增加可选 `choices` 离散选项，保持数值参数、范围与步长的既有校验；`AnimationController` 对此类参数渲染带 `role=group`、`aria-pressed` 的按钮组，其他参数仍使用滑块。串并联动画调用同一模型并更新 SVG 读数。新增 Playwright 用例位于 `e2e/junior-series-parallel-circuit.pw.ts`，检查首页入口、模式切换、参数联动、练习、Hash 深链与窄屏桌面视口。

@@ -33,6 +33,7 @@ export const AnimationTypeSchema = z.enum([
   'density-measure-2d',
   'reflection-2d',
   'ohms-law-2d',
+  'series-parallel-circuit-2d',
   'projectile-motion-2d',
   'newtons-second-law-2d',
   'mechanical-energy-2d',
@@ -57,12 +58,27 @@ export const ParameterSchema = z.object({
   step: z.number().positive(),
   initial: z.number(),
   unit: z.string(),
+  choices: z.array(z.object({ value: z.number(), label: z.string().min(1) })).min(2).optional(),
 }).superRefine((parameter, context) => {
   if (parameter.max <= parameter.min) {
     context.addIssue({ code: z.ZodIssueCode.custom, message: '参数最大值必须大于最小值', path: ['max'] });
   }
   if (parameter.initial < parameter.min || parameter.initial > parameter.max) {
     context.addIssue({ code: z.ZodIssueCode.custom, message: '参数初始值必须位于范围内', path: ['initial'] });
+  }
+  if (parameter.choices) {
+    const values = parameter.choices.map((choice) => choice.value);
+    if (new Set(values).size !== values.length) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '离散参数选项值不能重复', path: ['choices'] });
+    }
+    if (parameter.choices.some((choice) => !Number.isFinite(choice.value)
+      || choice.value < parameter.min || choice.value > parameter.max
+      || Math.abs((choice.value - parameter.min) / parameter.step - Math.round((choice.value - parameter.min) / parameter.step)) > 1e-9)) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '离散参数选项必须位于范围内并符合步长', path: ['choices'] });
+    }
+    if (!values.includes(parameter.initial)) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '离散参数初始值必须对应一个选项', path: ['initial'] });
+    }
   }
 });
 
