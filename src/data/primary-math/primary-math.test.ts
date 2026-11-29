@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十九条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -36,9 +36,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-successive-percent-change',
       'primary-percent-rate',
       'primary-average-meaning',
+      'primary-simple-bar-chart',
       'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(19);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(20);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -73,6 +74,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-successive-percent-change': '96',
       'primary-whole-from-percent': '60',
       'primary-average-meaning': '5',
+      'primary-simple-bar-chart': '8',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -316,5 +318,21 @@ describe('阶段二小学数学首批内容', () => {
     expect(average?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability')).toBe(true);
     expect(average?.sources.some((source) => source.url === 'https://education.ti.com/en/building-concepts/activities/statistics/sequence1/mean-as-fair-share')).toBe(true);
     expect(average?.relatedTopics).toEqual([]);
+
+    const simpleBarChart = primaryMathTopics.find((topic) => topic.id === 'primary-simple-bar-chart');
+    expect(simpleBarChart).toMatchObject({
+      title: '简单条形统计图：分类数据的数量比较',
+      animationType: 'simple-bar-chart-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(simpleBarChart?.formulaLatex).toBe('h_i=kf_i\\quad(f_i\\ge0,\\;k>0)');
+    expect(simpleBarChart?.parameters.map((parameter) => parameter.key)).toEqual(['appleCount', 'bananaCount', 'orangeCount', 'pearCount']);
+    expect(simpleBarChart?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 20 && parameter.step === 1)).toBe(true);
+    expect(simpleBarChart?.conditions.join(' ')).toContain('纵轴从 0 起');
+    expect(simpleBarChart?.conditions.join(' ')).toContain('数量为 0 时仍保留类别标签');
+    expect(simpleBarChart?.exercises.map((exercise) => exercise.answer)).toEqual(['8', '橙子', '6']);
+    expect(simpleBarChart?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data')).toBe(true);
+    expect(simpleBarChart?.relatedTopics).toEqual(['primary-average-meaning']);
   });
 });

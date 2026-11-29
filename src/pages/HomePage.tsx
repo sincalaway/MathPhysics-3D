@@ -14,6 +14,7 @@ type Filter = 'all' | 'math' | 'physics' | 'favorites' | 'completed';
 const icons: Record<AnimationType, typeof Box> = {
   'cuboid-3d': Box,
   'average-2d': Square,
+  'simple-bar-chart-2d': Square,
   'function-2d': FunctionSquare,
   'quadratic-function-2d': FunctionSquare,
   'physics-motion': Waypoints,
@@ -51,6 +52,7 @@ const icons: Record<AnimationType, typeof Box> = {
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
   'average-2d': '算术平均数均分示意图',
+  'simple-bar-chart-2d': '分类数据条形统计图',
   'function-2d': '2D 函数图像',
   'quadratic-function-2d': '二次函数图像与参数',
   'physics-motion': '运动过程模拟',

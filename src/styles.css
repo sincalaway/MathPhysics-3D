@@ -537,3 +537,20 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .percent-change-svg .percent-change-value { fill: #f2f6fa; font-size: 14px; font-weight: 700; }
 .percent-change-svg .percent-change-caption { fill: #b1c0cd; font-size: 11px; }
 .formula-card--percent-change .formula .katex { font-size: 1em; }
+
+
+/* Focused primary-math batch: categorical bar chart. */
+.simple-bar-chart-svg { max-height: 360px; }
+.simple-bar-chart-svg .primary-svg-kicker { font-size: 18px; }
+.simple-bar-chart-svg .primary-svg-label { font-size: 19px; }
+.simple-bar-chart-svg .primary-svg-small { font-size: 18px; }
+.simple-bar-chart-value { font-weight: 700; }
+.simple-bar-chart-axis { stroke: #a7bac8; stroke-width: 1.5; }
+.simple-bar-chart-grid { stroke: rgba(143,171,205,.24); stroke-width: 1; stroke-dasharray: 3 4; }
+.simple-bar-chart-bar { fill: #79bfe6; stroke: #d1f0ff; stroke-width: 1.2; }
+.simple-bar-chart-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.simple-bar-chart-readout small { color: #91a5b5; font-size: 9px; }
+
+@media (max-width: 470px) {
+  .simple-bar-chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
