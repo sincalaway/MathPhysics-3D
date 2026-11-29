@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：16 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：17 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 51 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 16、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 52 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 17、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 51 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、16 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 52 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、17 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -280,11 +280,18 @@
 - 默认 `ρ=1000 kg/m³、h=2 m、g=9.8 m/s²`，表压增量 `19,600 Pa`；动画参数 `ρ=500–1500 kg/m³、h=0.5–4 m`。三道练习答案为 `1.5、23520、不能`。本批确切本地验收：`npm run typecheck` 通过；Vitest 68 个文件、378 项测试通过；Chromium 开发版及根路径生产预览各 85 项通过；`VITE_BASE_PATH=/ npm run build` 成功。构建入口 JS 为 597.94 kB（gzip 180.80 kB），连通器动画懒加载块为 6.94 kB（gzip 2.50 kB），3D 分块为 891.51 kB（gzip 239.44 kB）；仍有 Zod 源注释提示及大分块警告。Cloudflare Pages 项目 `mathphysics-3d` 已在 `main` 的 Production 环境部署，deployment ID `be571124-8c6c-4ab1-9f52-7bb0377f9217`，正式站地址为 https://mathphysics-3d.pages.dev。正式域名 3 项 Chromium Playwright 验收通过：首页显示 50 条总记录与 15 条初中物理，检查新主题草稿和公式、密度/深度参数联动、320 px 桌面视口模拟、三题练习以及 Hash 深链刷新。在线验收不等同真机触控、读屏或学科审核。
 - 物理关系参考 [OpenStax §11.4](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid)、[Chapter 11 Conceptual Questions Q25](https://openstax.org/books/college-physics-2e/pages/11-conceptual-questions) 和 [UCSC Equilibrium Tubes](https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/equilibrium-tubes/)，不代表中国教材映射或学科审核。
 
-## 当前批次：直流电路中的电功率与电能
+## 上一批：直流电路中的电功率与电能
 
-- 新增初中物理草稿 `junior-electric-power-energy`；阶段五增至 16 项，结构化记录共 51 项（小学数学 23、初中数学 4、高中数学 2、初中物理 16、高中物理 6），工程演示 0 项。记录为 `draft`，`lastReviewed=null`。
+- 新增初中物理草稿 `junior-electric-power-energy`；阶段五增至 16 项，结构化记录共 51 项（小学数学 23、初中数学 4、高中数学 2、初中物理 17、高中物理 6），工程演示 0 项。记录为 `draft`，`lastReviewed=null`。
 - 范围限定理想直流电源驱动一个稳态、阻值恒定的欧姆电阻：`I=U/R`、`P=UI`；只有在该欧姆电阻条件下，才可改写为 `P=I²R=U²/R`。恒定功率持续 `Δt` 时 `E=PΔt`；若功率随时间变化需积分，本演示不处理。时间滑块以分钟输入并换算为秒；`1 W=1 J/s`、`1 Wh=3600 J`、`1 kWh=3,600,000 J`。忽略导线/电源内阻、瞬态和温升，不把电阻发热结论推广到电动机等负载。
 - 默认 `U=6 V、R=20 Ω、Δt=1 min=60 s`，得 `I=0.30 A、P=1.80 W、E=108 J=0.0300 Wh=0.0000300 kWh`。交互范围为 `U=1–12 V、R=10–60 Ω`（步长 5 Ω）、`Δt=1–10 min`；三道练习结果为 `0.40 A；4.80 W；576 J；0.160 Wh`、`7200 J；2.00 Wh；0.00200 kWh`、`0.30 A；1.80 W；1080 J；0.300 Wh；不能`。
 - 关系参考 [OpenStax《College Physics 2e》§20.2 欧姆定律](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits)、[§20.3 电阻与电阻率](https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity)、[§20.4 电功率与电能](https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy) 和 [《University Physics Volume 2》§9.5](https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power)。教育部课标仅作范围背景，不据此确定固定年级/教材单元，也不代表学科审核。
 - 本地验收：类型检查通过；Vitest 70 个文件、393 项通过；Playwright Chromium 开发服务器及根路径生产预览各 88 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 604.53 kB（gzip 182.72 kB），电功率动画懒加载块 5.66 kB（gzip 2.25 kB）；仍有 Zod 注释提示及 Three.js 3D 分块 891.51 kB（gzip 239.44 kB）体积警告。所有知识记录继续为草稿；自动化检查不等同真机触控、读屏或学科审核。
 - Cloudflare Pages `mathphysics-3d` 正式生产环境（`main`）部署 ID `d7a7993f-e485-40df-a036-b9545d5320e6`；部署上传时工作区未提交，显示的旧提交号是上传元数据而非构建内容版本。正式域名 3 项 Chromium Playwright 验收通过：覆盖首页 51/16 计数、草稿及公式、默认值与参数联动、320 px 视口、三道练习和 Hash 深链刷新。自动化不等同真实设备、读屏或学科审核。
+
+## 当前批次：光的折射
+
+- 新增初中物理草稿 `junior-refraction`“光的折射”，当前结构化记录共 52 条：小学数学 23、初中数学 4、高中数学 2、初中物理 17、高中物理 6，工程演示 0。记录为 `draft`，`lastReviewed=null`；Cloudflare Pages Production 部署 ID `033178a0-ab9c-425c-911f-18402719eb28`。正式域名 `https://mathphysics-3d.pages.dev` 3 项 Chromium 测试通过，覆盖首页 52/17 计数、草稿、公式、默认计算、参数更新、全反射边界、320 px 窄屏与三道练习。
+- 范围限定为单平面、二维介质界面；折射率 `n1、n2=1–1.7`、步长 `0.001`，入射角交互范围 `0–89°`。角度均从法线量起，遵循 `n1 sinθ1=n2 sinθ2`。默认 `n1=1、n2=1.333、θ1=45°`，折射角约 `32.04°`。非零入射时高折射率介质靠近法线、低折射率介质远离法线。
+- 从高折射率侧 `n1` 射向低折射率侧 `n2` 时，`sinθc=n2/n1`，即 `θc=arcsin(n2/n1)`；临界时是折射角 `θ2=90°`，不是临界角 `θc=90°`。玻璃 `1.5` 射向空气 `1.0` 的临界角约 `41.81°`。仅在 `n1 sinθ1/n2` 严格大于 1 时全反射；二维示意不画反射光，浮点判断使用小容差。模型不模拟透镜、色散或反射强度；进度表示讲解步骤，不表示真实时间。三道练习答案为 `22.03、48.59、0`，前两题按两位小数精确输入。
+- 验收通过：严格类型检查；Vitest 72 个文件、403 项；完整 Playwright Chromium 开发版 91 项及根路径生产预览 91 项；折射主题线上定向测试 3 项。根路径构建入口 JS 608.94 kB（gzip 184.40 kB)，折射 SVG 懒加载块 5.21 kB（gzip 2.01 kB）；保留既有 Zod 注释提示及 3D 大分块警告。

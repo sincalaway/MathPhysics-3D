@@ -103,7 +103,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       </div>
 
       <label className="timeline-control">
-          <span>{topic.animationType === 'mechanical-work-2d' ? '位移进度' : topic.animationType === 'mechanical-power-2d' || topic.animationType === 'mechanical-efficiency-2d' || topic.animationType === 'object-buoyancy-condition-2d' || topic.animationType === 'electric-power-energy-2d' ? '讲解进度' : '时间进度'}</span>
+          <span>{topic.animationType === 'mechanical-work-2d' ? '位移进度' : topic.animationType === 'mechanical-power-2d' || topic.animationType === 'mechanical-efficiency-2d' || topic.animationType === 'object-buoyancy-condition-2d' || topic.animationType === 'electric-power-energy-2d' || topic.animationType === 'refraction-2d' ? '讲解进度' : '时间进度'}</span>
         <input aria-label="动画进度" type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
       </label>

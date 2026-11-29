@@ -6,6 +6,7 @@ import { juniorObjectBuoyancyConditionTopic } from './object-buoyancy-condition.
 import { juniorFloatingEquilibriumTopic } from './floating-equilibrium.topic';
 import { juniorCommunicatingVesselsTopic } from './communicating-vessels.topic';
 import { juniorElectricPowerEnergyTopic } from './electric-power-energy.topic';
+import { juniorRefractionTopic } from './refraction.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
@@ -461,5 +462,5 @@ const juniorPhysicsRecords = [
   },
 ] satisfies Topic[];
 
-export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic]
+export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic]
   .map((topic) => TopicSchema.parse(topic));

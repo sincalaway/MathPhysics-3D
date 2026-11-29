@@ -791,6 +791,24 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 
 /* Junior physics: steady-state electric power and energy in one ohmic load. */
 .electric-power-energy-stage { gap: 9px; }
+.refraction-stage { gap: 9px; }
+.refraction-visual { max-height: 270px; }
+.refraction-medium { fill: rgba(74, 142, 190, .16); }
+.refraction-medium--two { fill: rgba(38, 102, 137, .22); }
+.refraction-interface { stroke: #f0c66f; stroke-width: 3; }
+.refraction-normal { stroke: #a9b8c8; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.refraction-ray { stroke: #70d8c0; stroke-width: 3; fill: none; }
+.refraction-ray--out { stroke: #f0c66f; }
+.refraction-angle { stroke: #70d8c0; stroke-width: 2; fill: none; }
+.refraction-angle--out { stroke: #f0c66f; }
+.refraction-label { fill: #d7e4ee; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.refraction-equation { fill: #70d8c0; font: 11px 'DM Mono','Noto Sans SC',monospace; }
+.refraction-readouts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.refraction-readouts > div { display: grid; gap: 5px; min-width: 0; padding: 9px 10px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.refraction-readouts span { color: #92a4b6; font-size: 9px; }.refraction-readouts strong { color: #70d8c0; font: 12px 'DM Mono',monospace; }
+.refraction-condition,.refraction-step { margin: 0; color: #b1c0cd; font-size: 10px; line-height: 1.55; }.refraction-step { padding: 7px 9px; border: 1px solid rgba(112,216,192,.22); border-radius: 5px; color: #70d8c0; background: rgba(112,216,192,.05); }
+@media (max-width: 760px) { .refraction-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
+@media (max-width: 470px) { .refraction-stage { gap: 7px; }.refraction-visual { max-height: 205px; }.refraction-readouts { gap: 5px; }.refraction-readouts > div { padding: 7px 5px; }.refraction-readouts span { font-size: 8px; }.refraction-readouts strong,.refraction-condition,.refraction-step { font-size: 8px; } }
 .electric-power-energy-visual { max-height: 236px; }
 .electric-power-energy-wire { fill: none; stroke: #98aabd; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .electric-power-energy-resistor { fill: none; stroke: #edc879; stroke-width: 4; stroke-linejoin: round; }

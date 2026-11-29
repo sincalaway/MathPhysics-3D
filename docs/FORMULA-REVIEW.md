@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 51 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 16 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 52 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 17 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -112,7 +112,7 @@
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：Vitest 为 24 个测试文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行 17 项，均通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径构建入口为 476.95 KB（gzip 147.72 KB），上一批新增动画分块为 7.95 KB（gzip 2.78 KB）；构建仍提示 Zod 依赖源码注释位置以及长方体 3D 懒加载分块 891.07 KB（gzip 239.29 KB）的警告。以上不是教师或学科专家审核。
 - 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；小数加法单元测试覆盖无进位、连续进位、末尾零和范围；小数减法测试覆盖借位、不借位、零差、负差提示、参数边界和非法数字。浏览器测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，当前 51 条记录全部保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 在补齐适用教材版本、来源核验和人工审核记录前，当前 52 条记录全部保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 
@@ -223,7 +223,7 @@
 
 默认复算：`ρ=1000 kg/m³、g=9.8 m/s²、h=2 m`，`Δp=1000×9.8×2=19,600 Pa`。参数为 `ρ=500–1500 kg/m³、h=0.5–4 m`，仅为动画示例范围。练习答案为 `1.5`、`23520`、`不能`；第三题明确外压不同不能直接推出等高。模型不模拟液体流动、毛细效应、不同液体或不同外压。来源：[OpenStax §11.4](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid)、[Chapter 11 Conceptual Questions Q25](https://openstax.org/books/college-physics-2e/pages/11-conceptual-questions)、[UCSC Equilibrium Tubes](https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/equilibrium-tubes/)，仅作物理关系参考；记录为 `draft`、`lastReviewed=null`，尚未学科审核。
 
-## 当前批次公式核对：直流电路中的电功率与电能
+## 上一批公式核对：直流电路中的电功率与电能
 
 模型对象为理想直流电源连接一个处于稳态、阻值不变的欧姆电阻，所有 `U、I、R、P` 都对应同一负载。欧姆定律给出 `I=U/R`；负载吸收功率为 `P=UI`。代入 `U=IR` 或 `I=U/R` 可得 `P=I²R=U²/R`，但这两式依赖欧姆电阻条件，不能泛化到电动机、电池或发光元件。若以负载吸收方向为正，`P` 显示其吸收功率大小；动画只显示非负标量，不讨论电源端口的被动符号约定。
 
@@ -232,3 +232,9 @@
 默认复算：`U=6 V、R=20 Ω、Δt=60 s`，`I=6/20=0.30 A`、`P=6×0.30=1.80 W`、`E=1.80×60=108 J=108/3600=0.0300 Wh=0.0000300 kWh`。10 min 时 `Δt=600 s`，故 `E=1080 J=0.300 Wh`。练习一：`12/30=0.40 A`、`12×0.40=4.80 W`、`4.80×120=576 J=0.160 Wh`。练习二：`24×300=7200 J=2.00 Wh=0.00200 kWh`。练习三复核与三种欧姆电阻功率式均一致，且不能将 `I²R` 用于任意电器。
 
 OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits) 支持欧姆条件并非所有元件通用；[§20.3 电阻与电阻率](https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity) 讨论电阻与温度；[§20.4 电功率与电能](https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy) 支持 `P=UI`、恒功率能量关系、单位换算及欧姆电阻特定改写；《University Physics Volume 2》[§9.5](https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power) 用于区分一般器件的端口功率与电阻耗散功率。教育部《义务教育课程方案和课程标准（2022年版）》仅作物理课程范围参照，不据此声称已确定具体教材、年级或单元。记录保持 `draft`、`lastReviewed=null`；来源核对与自动化不等于学科审核。
+
+## 当前批次：光的折射
+
+`junior-refraction` 保持 `draft`、`lastReviewed=null`。在单平面二维界面上使用斯涅尔定律 `n1 sinθ1=n2 sinθ2`，且 `θ1、θ2` 均从法线量起。默认 `n1=1、n2=1.333、θ1=45°`，计算 `θ2≈32.04°`。非零入射时，光线进入高折射率介质后更靠近法线，进入低折射率介质后远离法线。折射率交互范围为 `1–1.7`、步长 `0.001`；入射角为 `0–89°`。
+
+当从高折射率侧（`n1`）射向低折射率侧（`n2`）时，临界角满足 `sinθc=n2/n1`，即 `θc=arcsin(n2/n1)`；临界状态的折射角 `θ2=90°`，这不表示临界角本身为 90°。例如玻璃 `n1=1.5` 射向空气 `n2=1.0`，`θc≈41.81°`。等价判据为 `n1 sinθ1/n2=1`；严格大于 1 才是全反射。浮点比较使用小容差，避免把边界附近的数值误判为全反射。模型不涉及透镜、色散和反射强度。练习复算答案为 `22.03、48.59、0`，前两题要求两位小数精确输入。方法来源为 [OpenStax §25.3](https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction)、[Physics §16.2](https://openstax.org/books/physics/pages/16-2-refraction) 和 [§25.4](https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection)。 自动化验收：Vitest 72 个文件/403 项、完整开发版与根路径生产预览各 91 项、正式站定向 3 项均通过；Cloudflare Pages Production deployment ID `033178a0-ab9c-425c-911f-18402719eb28`。

@@ -4,7 +4,7 @@ import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
   it('只录入十六个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(16);
+    expect(juniorPhysicsTopics).toHaveLength(17);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -22,6 +22,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-floating-equilibrium',
       'junior-communicating-vessels',
       'junior-electric-power-energy',
+      'junior-refraction',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -53,6 +54,7 @@ describe('阶段五初中物理首批内容', () => {
     const floatingEquilibrium = juniorPhysicsTopics[13];
     const communicatingVessels = juniorPhysicsTopics[14];
     const electricPowerEnergy = juniorPhysicsTopics[15];
+    const refraction = juniorPhysicsTopics[16];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -235,6 +237,15 @@ describe('阶段五初中物理首批内容', () => {
       && source.url.includes('/9-5-electrical-energy-and-power'))).toBe(true);
     expect(electricPowerEnergy.reviewStatus).toBe('draft');
     expect(electricPowerEnergy.lastReviewed).toBeNull();
+    expect(refraction.animationType).toBe('refraction-2d');
+    expect(refraction.formulaLatex).toBe('n_1\\sin\\theta_1=n_2\\sin\\theta_2');
+    expect(refraction.conditions.join(' ')).toContain('严格大于');
+    expect(refraction.conditions.join(' ')).toContain('不伪造折射角');
+    expect(refraction.exercises).toHaveLength(3);
+    expect(refraction.sources.some((source) => source.url?.includes('/25-3-the-law-of-refraction'))).toBe(true);
+    expect(refraction.sources.some((source) => source.url?.includes('/16-2-refraction'))).toBe(true);
+    expect(refraction.reviewStatus).toBe('draft');
+    expect(refraction.lastReviewed).toBeNull();
     expect(floatingEquilibrium.reviewStatus).toBe('draft');
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
