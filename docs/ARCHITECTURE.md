@@ -4,10 +4,10 @@
 
 - **应用层**：React + TypeScript + Vite；严格模式检查。`src/App.tsx` 使用 `HashRouter` 与参数化详情路由，知识详情页通过 `React.lazy` 和 `Suspense` 在进入时加载。
 - **页面和组件**：`src/pages/` 管理首页、学段目录与详情页；`src/components/` 管理共享导航、公式、统一动画控制器和可提交练习卡。`FormulaView` 动态导入 KaTeX JavaScript；首页列表的 `DeferredFormulaPreview` 用 `IntersectionObserver` 在距可视区 160 px 内延迟挂载公式，浏览器不支持时直接显示。
-- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 17 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；历史百分率记录为 `primary-percent-rate`；历史百分比增减记录为 `primary-percent-change`；上一批基准量反求记录为 `primary-whole-from-percent`；当前新增连续变化记录为 `primary-successive-percent-change`。初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
+- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 18 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；历史百分率记录为 `primary-percent-rate`；历史百分比增减记录为 `primary-percent-change`；上一批基准量反求记录为 `primary-whole-from-percent`；上一批连续变化记录为 `primary-successive-percent-change`；当前 `cuboid-volume` 沿用阶段一 `CuboidVolumeAnimation`，读数显示底面积、累积高度、目标体积和正方体特例。初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
 - **数据验证**：`src/types/topic.ts` 通过 Zod 校验知识点、参数范围、来源、审核状态和基础练习字段。来源与教材适用范围独立记录；没有完成来源与学科审核的记录保持 `draft`。
 - **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；通用纯计算函数位于 `src/lib/physics.ts`，小数加法、比值、百分率和二次函数分别由 `src/lib/decimalAddition.ts`、`src/lib/ratio.ts`、`src/lib/percentRate.ts` 和 `src/lib/quadratic.ts` 实现，均可独立测试。小数加法用整数百分之一计算，避免十进制浮点误差，并统一输出两位小数；比模型接受红球 `0–12`、蓝球 `1–12` 的同单位整数计数，保留顺序、约为最简整数比并计算商，对终止小数精确格式化、非终止小数标记近似。百分率模型计算 `A/N×100%`，校验非负有限比较量与正有限基准量；历史百分比增减模型计算 `|N−O|` 与 `|N−O|/O×100%`，校验 O>0、N≥0；基准量反求模型计算 `N=A/(p/100)=100A/p`，校验 A>0、p>0、N>0，非整除结果标“≈”；连续变化模型计算 `M=O(1+r1/100)`、`N=M(1+r2/100)`及百分数数值 `((N−O)/O)×100 = r1+r2+r1*r2/100`，实际总体变化率为 `(r1+r2+r1*r2/100)%`，校验 O>0、r1>-100、r2≥-100。
-- **动画**：`src/animations/registry.ts` 将各知识专属动画映射到 `React.lazy` 模块；小数位值百分格以整数百分格计数，十分位和百分位各为 0–9，目标范围 0.00–0.99，整个百格表示 1。小数加法动画以竖式按列显示个位、十分位、百分位，严格对齐小数点并逐步演示进位；示例计算模型只接受两个 0.00–0.99 加数，不作为通用小数计算器。比值动画独立加载，按进度依次显示同单位球数、红:蓝有序比、两项同除的约分过程和前项除以后项的比值；百分率动画独立加载，以基准量对应的 100% 刻度比较 A 与 N，并依次显示基准、比较量、约分比值与百分数换算，演示范围为 0–400%；基准量反求动画使用同一数量刻度的 kg 条形图，依次显示 A、p 与 N；连续变化动画依次显示 O、M、N，并以 M 作为第二次变化基准。组件接收统一参数、进度和画质属性，不用通用装饰效果替代。宽幅图形外层可聚焦，并通过左右方向键横向查看。
+- **动画**：`src/animations/registry.ts` 将各知识专属动画映射到 `React.lazy` 模块；小数位值百分格以整数百分格计数，十分位和百分位各为 0–9，目标范围 0.00–0.99，整个百格表示 1。小数加法动画以竖式按列显示个位、十分位、百分位，严格对齐小数点并逐步演示进位；示例计算模型只接受两个 0.00–0.99 加数，不作为通用小数计算器。比值动画独立加载，按进度依次显示同单位球数、红:蓝有序比、两项同除的约分过程和前项除以后项的比值；百分率动画独立加载，以基准量对应的 100% 刻度比较 A 与 N，并依次显示基准、比较量、约分比值与百分数换算，演示范围为 0–400%；基准量反求动画使用同一数量刻度的 kg 条形图，依次显示 A、p 与 N；连续变化动画依次显示 O、M、N，并以 M 作为第二次变化基准；长方体体积 3D 动画按进度计算 `l×w×h(t)`，尺寸相等时注明 `a³` 特例。组件接收统一参数、进度和画质属性，不用通用装饰效果替代。宽幅图形外层可聚焦，并通过左右方向键横向查看。
 - **本地状态**：`src/stores/uiStore.ts` 以 Zustand `persist` 保存主题偏好；`src/stores/learningStore.ts` 以独立的版本号 `1` 本地保存收藏 ID 与已学完 ID。二者不上传服务端，知识内容本身不随学习状态修改。
 - **样式**：`src/styles.css` 使用 CSS 变量实现亮/暗主题和响应式排版；小学和初中目录、动画与练习界面沿用同一主题系统。
 
@@ -21,9 +21,9 @@
 
 ## 检查策略
 
-Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、比值精确小数格式化/穷举边界和分步显隐、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝；新基准量反求模型的边界由历史批次测试覆盖；连续变化模型覆盖两次变化、-100% 边界、总变化率和练习；分数约分与近似格式化，以及公式预览延迟挂载回归测试。当前批总测试和浏览器结果以本轮质量验证记录为准。
+Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、比值精确小数格式化/穷举边界和分步显隐、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝；新基准量反求模型的边界由历史批次测试覆盖；连续变化模型覆盖两次变化、-100% 边界、总变化率和练习；分数约分与近似格式化、长方体/正方体体积公式与单位/练习数据，以及公式预览延迟挂载回归测试。当前批总测试和浏览器结果以本轮质量验证记录为准。
 
-Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts`、`e2e/primary-percent-rate.pw.ts` 和 `e2e/primary-percent-change.pw.ts` 和 `e2e/primary-whole-from-percent.pw.ts`；新基准量用例覆盖默认读数、参数端点、进度、近似、三道练习和深链刷新；连续变化用例覆盖 `O→M→N`、两次基准、端点、总体变化率、三道练习和深链刷新。默认配置以 Vite 开发服务器运行；生产预览需使用 `VITE_BASE_PATH=/` 构建后在 4173 端口启动，再运行相同命令。结果不等同真机、触控或读屏验收。
+Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts`、`e2e/primary-percent-rate.pw.ts` 和 `e2e/primary-percent-change.pw.ts` 和 `e2e/primary-whole-from-percent.pw.ts`、`e2e/primary-cuboid-volume.pw.ts`；新基准量用例覆盖默认读数、参数端点、进度、近似、三道练习和深链刷新；连续变化用例覆盖 `O→M→N`、两次基准、端点、总体变化率、三道练习和深链刷新。默认配置以 Vite 开发服务器运行；生产预览需使用 `VITE_BASE_PATH=/` 构建后在 4173 端口启动，再运行相同命令。结果不等同真机、触控或读屏验收。
 
 历史浏览器检查确认 Hash 深链可用，修复普通 `/topic/<id>` 路径的归一化；同时保留此前修复的 Skip link 与 HashRouter 冲突处理（现为原地聚焦主要内容）和宽图区域方向键横向滚动。上述 Playwright 结果只说明桌面 Chromium 中设置 CSS 视口时这些浏览器用例通过，不是实际手机、触屏手势、屏幕阅读器或真实 GPU/低性能设备验收；也不能代替教材核验、公式学科审核或教师审核。
 
@@ -39,6 +39,10 @@ Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.
 当前 `primary-whole-from-percent` 由独立计算模型与懒加载 SVG 表达 `N=100A/p`：A=10–100、p=10–200（步长 10），默认 30kg÷50%=60kg；要求 A>0、p>0，记录保持 `draft`、`lastReviewed=null`。该历史批次测试与线上核验结果见[路线图](ROADMAP.md#历史批次已知百分率与比较量求基准量)。
 
 
-## 当前 `primary-successive-percent-change`
+## 上一批 `primary-successive-percent-change`
 
-当前批新增独立计算模型与懒加载 SVG：输入 O=20–100、r1=-90–100、r2=-100–100（步长均为 10），按 `O→M→N` 展示两次变化；默认 `100→120→96`，总体变化率 -4%，第二次以 M 为基准。模型边界为 `O>0、r1>-100、r2≥-100`，仅支持两次变化，不含连续更多次、倒求或真实利税。该记录保持 `draft`、`lastReviewed=null`；本批验证已完成：严格类型检查通过；Vitest 38 个文件、235 项通过；Playwright Chromium 开发服务器和根路径生产预览各 32 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 507.04 kB（gzip 155.23 kB）、新动画块 6.16 kB（gzip 2.25 kB），存在 Zod 注释和超过 500 kB 代码块警告；Cloudflare Production 发布 ID 为 `53453f50-345c-4d87-97aa-111de476702d`，正式站 3 项 Playwright Chromium 验收通过，覆盖首页 34/17、草稿、公式、默认值与端点、三道练习、Hash 深链刷新和 320/390 px 桌面模拟。不表示真机触屏、读屏或学科审核。
+上一批新增独立计算模型与懒加载 SVG：输入 O=20–100、r1=-90–100、r2=-100–100（步长均为 10），按 `O→M→N` 展示两次变化；默认 `100→120→96`，总体变化率 -4%，第二次以 M 为基准。模型边界为 `O>0、r1>-100、r2≥-100`，仅支持两次变化，不含连续更多次、倒求或真实利税。该记录保持 `draft`、`lastReviewed=null`；上一批验证已完成：严格类型检查通过；Vitest 38 个文件、235 项通过；Playwright Chromium 开发服务器和根路径生产预览各 32 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 507.04 kB（gzip 155.23 kB）、新动画块 6.16 kB（gzip 2.25 kB），存在 Zod 注释和超过 500 kB 代码块警告；Cloudflare Production 发布 ID 为 `53453f50-345c-4d87-97aa-111de476702d`，正式站 3 项 Playwright Chromium 验收通过，覆盖首页 34/17、草稿、公式、默认值与端点、三道练习、Hash 深链刷新和 320/390 px 桌面模拟。不表示真机触屏、读屏或学科审核。
+
+## 当前 `cuboid-volume`
+
+`cuboid-volume` 保留原 ID，从阶段一工程示例迁入 `src/data/primary-math/topics.ts`，仍用 `cuboid-3d` 注册表按需加载。计算继续使用 `cuboidVolume`；动画展示 `V=lwh=Bh`、`B=l×w`，正方体通过相等尺寸条件提示 `V=a³`。新增三道练习和对应数值测试；公开方法来源只用于公式方法核对，不确定中国教材年级。主题保持 `draft`。

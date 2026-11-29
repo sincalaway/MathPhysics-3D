@@ -55,10 +55,13 @@ export default function CuboidVolumeAnimation({ params, progress, quality }: Ani
   const currentHeight = height * normalizedProgress;
   const currentVolume = cuboidVolume(length, width, currentHeight);
   const targetVolume = cuboidVolume(length, width, height);
+  const baseArea = cuboidVolume(length, width, 1);
+  const isCube = length === width && width === height;
+  const solidName = isCube ? '正方体' : '长方体';
   const dpr: [number, number] = quality === 'low' ? [1, 1] : quality === 'medium' ? [1, 1.4] : [1, 2];
 
   return (
-    <div className="cuboid-stage" aria-label="可交互的长方体三维模型">
+    <div className="cuboid-stage" role="group" aria-label={`可交互的${solidName}三维模型`}>
       <Canvas
         dpr={dpr}
         frameloop={quality === 'low' ? 'demand' : 'always'}
@@ -73,11 +76,13 @@ export default function CuboidVolumeAnimation({ params, progress, quality }: Ani
         <gridHelper args={[14, 14, '#42536b', '#2c3b50']} position={[0, -height / 2 - 0.04, 0]} />
         <CameraControls />
       </Canvas>
-      <span className="scene-label scene-label-overlay">长 × 高 × 宽</span>
-      <div className="scene-readout" aria-live="polite">
-        <span>已累积高度 · {currentHeight.toFixed(1)} / {height.toFixed(1)} m</span>
-        <strong>V(t) = {currentVolume.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} m³</strong>
-        <small>目标体积 {targetVolume.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} m³</small>
+      <span className="scene-label scene-label-overlay">底面：长 × 宽</span>
+      <div className="scene-readout" aria-live="polite" data-testid="cuboid-volume-readout">
+        <span data-testid="cuboid-solid-name">{solidName} · 底面积 {baseArea.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} cm²</span>
+        <span>已累积高度 · {currentHeight.toFixed(1)} / {height.toFixed(1)} cm</span>
+        <strong>V(t) = {currentVolume.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} cm³</strong>
+        <small>目标体积 V=l×w×h = {targetVolume.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} cm³</small>
+        {isCube && <small data-testid="cube-volume-special-case">正方体特例：a={length.toFixed(1)} cm，V=a³={targetVolume.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} cm³</small>}
       </div>
       <p className="scene-hint">拖动旋转 · 滚轮缩放</p>
     </div>

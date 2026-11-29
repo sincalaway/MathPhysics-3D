@@ -6,13 +6,15 @@
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
+体积公式方法核对：[OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 明确给出长方体 `V=lwh=Bh`，并用立方单位和分层理解体积；[Open Up Resources Grade 7 Lesson 14](https://access.openupresources.org/curricula/our6-8math-v3/en/acc/grade-7/unit-6/section-d/lesson-14/student.html) 也以底面积乘高解释棱柱体积。两项仅作数学方法参考，不证明中国教材年级映射；正方体式由令 `l=w=h=a` 代入长方体式直接得到。
+
 圆面积扇形重排的几何直观参考：[Academo 的圆面积重排演示](https://academo.org/demos/circle-area-rearrangement-method/)。该来源用于演示方法核对，不构成课程年级或教材版本确认。
 
 ## 已录入公式与关键条件
 
 | ID | 表达式/关系 | 当前记录的核验边界 | 状态 |
 |---|---|---|---|
-| `cuboid-volume` | `V = l × w × h` | 长宽高使用相同长度单位；连续几何长方体模型 | 草稿 |
+| `cuboid-volume` | `V=lwh=Bh`；正方体特例 `V=a³` | 长宽高使用相同长度单位；体积单位为该长度单位的三次方；只含长方体及三边相等的正方体；演示滑块范围不是公式限制 | 草稿 |
 | `uniform-motion` | `s = vt` | 匀速直线且 v、t 非负；表示沿选定正向的路程大小，不含加速度和误差 | 草稿 |
 | `primary-fraction-comparison` | 同整体、同正整数分母时比较分子 | 条形演示固定分母 8；两份必须是同一个整体且平均分；不外推到不同分母 | 草稿 |
 | `primary-rectangle-area` | `S = ab`；`P = 2(a+b)` | 长宽为整数厘米以对应单位格；面积单位 cm²，周长单位 cm，不能混用 | 草稿 |
@@ -52,6 +54,7 @@
 - 长方形：`7 cm × 3 cm = 21 cm²`；周长 `2 × (7+3) = 20 cm`。
 - 三角形：`8 cm × 5 cm ÷ 2 = 20 cm²`。
 - 平行四边形：`9 cm × 4 cm = 36 cm²`。
+- 长方体：`B=4×3=12 cm²`，`V=Bh=12×2=24 cm³`；正方体：`a=3 cm` 时 `V=a³=27 cm³`；`6×2×1.5=18 cm³`。
 - 圆面积：半径 `5 cm` 时精确面积 `25π cm²`；取 `π≈3.14` 得 `25×3.14=78.5 cm²`。动画中半径 `4 cm`、`n=32` 时，`bₙ=32×4×sin(π/32)≈12.55 cm`，趋近 `πr≈12.57 cm`；顶点间高度 `hₙ=4cos(π/32)≈3.98 cm` 趋近 `r=4 cm`，面积 `πr²≈50.27 cm²`。
 - 圆周长：直径 `8 cm` 时精确式为 `C=8π cm`；取 `π≈3.1416` 得 `C≈25.1328 cm≈25.13 cm`。半径 `4 cm` 代入 `2πr` 同样得到 `8π cm`。若模拟读数偏差 `ε=+0.1 cm`，则 `Ĉ≈25.2328 cm`、`Ĉ/d≈3.1541`；该偏差只展示测量值可能偏离 π，不改变理想关系 `C/d=π`。练习直径 `10 cm`、取 `π≈3.14` 时 `C≈31.4 cm`，精确式为 `10π cm`。
 - 小数数轴：0 到 1 有 10 个十分之一刻度，所以第 14 个小刻度为 `1+4/10=1.4`；练习中 1 后第 6 个小刻度为 `1+6/10=1.6`。一小格 `0.1=1/10`，量值与答案一致。
@@ -90,8 +93,15 @@
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 
-## 当前批：连续两次百分比变化
+## 上一批：连续两次百分比变化
 
 - `primary-successive-percent-change` 的数学定义为：`O>0`、`r1>-100`、`r2≥-100`，`M=O(1+r1/100)`，`N=M(1+r2/100)`，总体变化率的百分数数值 `r1+r2+r1*r2/100`（实际变化率为 `(r1+r2+r1*r2/100)%`）；第二次百分比变化以第一次结果 `M` 为基准。
 - 动画 O=20–100、r1=-90–100、r2=-100–100，步长均为 10；默认 `100→120→96`，总体 -4%；三道练习答案为 96、96、121。范围仅为两次变化，不含连续更多次、倒求或真实利税。OpenStax §6.2 仅作单次百分数方法参考，不能作为连续变化证明。
-- 该主题为 `draft`，`lastReviewed=null`；具体年级教材未映射，尚未人工审核。本批验证已完成：严格类型检查通过；Vitest 38 个文件、235 项通过；Playwright Chromium 开发服务器和根路径生产预览各 32 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 507.04 kB（gzip 155.23 kB）、新动画块 6.16 kB（gzip 2.25 kB），存在 Zod 注释和超过 500 kB 代码块警告；Cloudflare Production 发布 ID 为 `53453f50-345c-4d87-97aa-111de476702d`，正式站 3 项 Playwright Chromium 验收通过，覆盖首页 34/17、草稿、公式、默认值与端点、三道练习、Hash 深链刷新和 320/390 px 桌面模拟。不表示真机触屏、读屏或学科审核。
+- 该主题为 `draft`，`lastReviewed=null`；具体年级教材未映射，尚未人工审核。上一批验证已完成：严格类型检查通过；Vitest 38 个文件、235 项通过；Playwright Chromium 开发服务器和根路径生产预览各 32 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 507.04 kB（gzip 155.23 kB）、新动画块 6.16 kB（gzip 2.25 kB），存在 Zod 注释和超过 500 kB 代码块警告；Cloudflare Production 发布 ID 为 `53453f50-345c-4d87-97aa-111de476702d`，正式站 3 项 Playwright Chromium 验收通过，覆盖首页 34/17、草稿、公式、默认值与端点、三道练习、Hash 深链刷新和 320/390 px 桌面模拟。不表示真机触屏、读屏或学科审核。
+
+## 当前批：长方体与正方体的体积
+
+- 长方体公式为 `V=lwh=Bh`，其中 `B=l×w` 是底面积；长、宽、高必须同单位，体积使用立方单位。正方体满足 `l=w=h=a`，所以 `V=a³`。
+- 参数范围为 1–6 cm、步长 0.5 cm，仅是交互演示范围。默认值 `4×3×2` 得 `24 cm³`；正方体棱长 3 cm 得 `27 cm³`；`6×2×1.5` 得 `18 cm³`。练习答案为 `24、27、18`。
+- 数学方法参考 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 和 [Open Up Resources Grade 7 Lesson 14](https://access.openupresources.org/curricula/our6-8math-v3/en/acc/grade-7/unit-6/section-d/lesson-14/student.html)；仅作公式/分层方法核对，不用于中国教材年级映射。具体年级、版本与单元顺序未核，范围不含单位换算、表面积或其他立体图形。
+- 主题继续保持 `draft`，`lastReviewed=null`；自动化验证不等于教材映射或学科审核。

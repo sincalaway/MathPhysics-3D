@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { cuboidVolume, densityGramsPerCubicCentimeter, linearValue, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
 
 describe('阶段一数值模型', () => {
-  it('计算长方体体积，并拒绝负数或非有限参数', () => {
+  it('计算长方体体积，且正方体是三条棱相等的特例', () => {
     expect(cuboidVolume(4, 3, 2)).toBe(24);
+    expect(cuboidVolume(3, 3, 3)).toBe(27);
+    expect(cuboidVolume(6, 2, 1.5)).toBe(18);
     expect(cuboidVolume(0, 3, 2)).toBe(0);
     expect(() => cuboidVolume(-1, 2, 3)).toThrow(RangeError);
     expect(() => cuboidVolume(Number.NaN, 2, 3)).toThrow(RangeError);

@@ -16,10 +16,11 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
+      'cuboid-volume',
       'primary-triangle-area',
       'primary-parallelogram-area',
       'primary-circle-area-derivation',
@@ -36,7 +37,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-rate',
       'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(17);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(18);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -54,6 +55,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(answers).toEqual({
       'primary-fraction-comparison': '7/8',
       'primary-rectangle-area': '21',
+      'cuboid-volume': '24',
       'primary-triangle-area': '20',
       'primary-parallelogram-area': '36',
       'primary-circle-area-derivation': '78.5',
@@ -226,6 +228,28 @@ describe('阶段二小学数学首批内容', () => {
     expect(wholeFromPercent?.relatedTopics).toEqual(['primary-percent-of-quantity', 'primary-percent-rate', 'primary-percent-meaning']);
     expect(wholeFromPercent?.reviewStatus).toBe('draft');
     expect(wholeFromPercent?.lastReviewed).toBeNull();
+    const cuboidVolume = primaryMathTopics.find((topic) => topic.id === 'cuboid-volume');
+    expect(cuboidVolume).toMatchObject({
+      title: '长方体与正方体的体积',
+      stage: 'primary',
+      animationType: 'cuboid-3d',
+      formulaLatex: 'V=lwh=Bh,\\quad V_{\\mathrm{cube}}=a^3',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(cuboidVolume?.parameters).toEqual([
+      { key: 'length', label: '长 l', min: 1, max: 6, step: 0.5, initial: 4, unit: 'cm' },
+      { key: 'width', label: '宽 w', min: 1, max: 6, step: 0.5, initial: 3, unit: 'cm' },
+      { key: 'height', label: '高 h', min: 1, max: 6, step: 0.5, initial: 2, unit: 'cm' },
+    ]);
+    expect(cuboidVolume?.examples.map((example) => example.answer)).toEqual(['24 cm³', '27 cm³', '30 cm³']);
+    expect(cuboidVolume?.exercises.map((exercise) => exercise.answer)).toEqual(['24', '27', '18']);
+    expect(cuboidVolume?.conditions.join(' ')).toContain('长度单位的三次方');
+    expect(cuboidVolume?.conditions.join(' ')).toContain('具体年级');
+    expect(cuboidVolume?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area')).toBe(true);
+    expect(cuboidVolume?.sources.some((source) => source.url === 'https://access.openupresources.org/curricula/our6-8math-v3/en/acc/grade-7/unit-6/section-d/lesson-14/student.html')).toBe(true);
+    expect(cuboidVolume?.relatedTopics).toEqual(['primary-rectangle-area']);
+    expect(cuboidVolume?.textbookVersions.join(' ')).toContain('具体年级');
     const percentChange = primaryMathTopics.find((topic) => topic.id === 'primary-percent-change');
     expect(percentChange?.title).toBe('百分比增加与减少');
     expect(percentChange?.animationType).toBe('percent-change-2d');
