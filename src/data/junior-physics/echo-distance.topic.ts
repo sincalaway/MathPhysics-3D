@@ -45,7 +45,7 @@ export const juniorEchoDistanceTopic: Topic = {
     { id: 'junior-echo-distance-2', prompt: '声源到反射面的距离 d=51.45 m，声音速度 v=343 m/s。回声往返时间 tₑ 是多少秒？', answer: '0.30', explanation: 'tₑ=2d/v=2×51.45/343=0.30 s。' },
     { id: 'junior-echo-distance-3', prompt: '声源到反射面的距离 d=68.6 m，测得回声往返时间 tₑ=0.40 s。声音速度 v 是多少米每秒？', answer: '343', explanation: '由 vtₑ=2d，v=2d/tₑ=2×68.6/0.40=343 m/s。' },
   ],
-  relatedTopics: [],
+  relatedTopics: ['junior-sound-wave-speed-frequency-wavelength'],
   curriculumTags: ['声现象', '声音的传播', '回声', '测距', '速度与路程时间关系'],
   textbookVersions: ['年级与教材对应关系待核；本主题仅提供初中物理声现象中的回声测距模型背景，不宣称具体教材或年级对齐。'],
   sources: [

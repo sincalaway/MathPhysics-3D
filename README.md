@@ -1,6 +1,6 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 65 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 30、高中物理 6；工程演示 0 条。当前批次新增初中物理草稿 `junior-echo-distance`“回声测距：声音往返时间与距离”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 66 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 31、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-sound-wave-speed-frequency-wavelength`“声音的波速、频率与波长”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
 较早批次线膨胀主题验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。该批已推送公开 `main` 并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`）。自动化不等同真实设备触控、读屏、教材映射或学科审核。
 
@@ -12,11 +12,17 @@
 
 本批本地验收通过：严格 TypeScript 检查；Vitest 99 个文件、623 项；根路径生产预览 Chromium E2E 128/128 项全部通过，含本主题压缩/伸长对称性、功与势能符号关系、三道练习和 320 px 无横向溢出检查。构建入口 JS 为 676.33 kB（gzip 203.59 kB），弹簧势能懒加载块为 6.72 kB（gzip 2.47 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。已推送公开 `main`（提交 `ca70388b79223b438a7463ea34f79ec858981eb7`）并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`；[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)）。正式域名与部署别名均通过线上 Chromium 专项验收：64 条首页计数、草稿状态、默认功/势能读数、三道练习及 320 px 无横向溢出。
 
-## 当前批次：回声测距——声音往返时间与距离
+## 上一批：回声测距——声音往返时间与距离
 
 `junior-echo-distance` 用固定反射面回声的往返时间计算单程距离：`vtₑ=2d`、`d=vtₑ/2`、`tₑ=2d/v`。默认取空气中约 20°C 的近似声速 `343 m/s`、往返 `0.40 s`，得到单程 `68.6 m`、总路程 `137.2 m`。假设声源静止、反射面固定、声速已知且恒定，并忽略反射/接收延迟；动画进度只是教学步骤，不是真实时间。声速随介质和温度变化，343 m/s 不是普适常数。来源：[OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) 与 [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound)。记录保持 `draft`、`lastReviewed=null`，年级、教材映射和学科审核待核。
 
 本批本地验收通过：严格 TypeScript 检查；Vitest 101 个文件、639 项；根路径生产预览 Chromium E2E 131/131 项通过，含往返路径/单程距离联动、三道练习、Hash 深链刷新及 320 px 无横向溢出检查。根入口 JS 为 681.34 kB（gzip 205.28 kB），回声动画懒加载块为 4.74 kB（gzip 1.89 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。Cloudflare Pages Production 已部署至 `main`，部署 ID `14fe3863-724e-4f6b-916f-404c487cb798`，源提交 `fcf78f8a8b0147996ce419581f66cffbb3a008ec`（[部署别名](https://14fe3863.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-echo-distance)）。正式域名与部署别名的线上 Chromium 专项验收各 3/3 通过，覆盖首页 65/30 计数、草稿状态、默认 68.6 m/137.2 m 读数、三道练习、320 px 无横向溢出及 Hash 深链刷新。
+
+## 当前批次：声音的波速、频率与波长
+
+`junior-sound-wave-speed-frequency-wavelength` 用 `v=fλ` 联结波速、声源频率与波长，并由 `v=λ/T`、`f=1/T` 推导。空气约 20°C 取示例波速 `343 m/s`，默认 `f=500 Hz` 得 `λ=0.686 m`；在约 20°C 淡水代表值 `1480 m/s` 下，同一频率对应 `λ=2.960 m`。动画以疏密点阵表示纵波压缩与疏松，不画成上下振动曲线；进度是讲解步骤，不是实际传播时间。频率范围 `200–1000 Hz` 仅为交互示例；未模拟频散、声强、衰减、反射或完整介质边界过程。来源：[OpenStax College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)、[§16.9](https://openstax.org/books/college-physics-2e/pages/16-9-waves) 与 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)。年级、教材映射和学科审核待核，记录保持 `draft`、`lastReviewed=null`。
+
+本批本地验收通过：严格 TypeScript 检查；Vitest 103 个文件、658 项；根路径生产预览 Chromium 专项 E2E 3/3 通过，覆盖两种介质和频率联动、三道练习、320 px 无横向溢出及 Hash 深链刷新。根入口 JS 为 686.64 kB（gzip 206.92 kB），声波动画懒加载块为 4.92 kB（gzip 2.03 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。
 
 ## 上一批：弹簧弹力与伸长量——胡克定律
 
@@ -111,7 +117,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 65 structured records: 23 primary math, 4 junior math, 2 senior math, 30 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-echo-distance`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 66 structured records: 23 primary math, 4 junior math, 2 senior math, 31 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-sound-wave-speed-frequency-wavelength`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
 
 Earlier linear-expansion batch acceptance: strict TypeScript checking passed; 592 Vitest tests in 96 files and 122 Chromium E2E tests on both the development server and root-path production preview passed. That batch is on public `main` and live in Cloudflare Pages Production (deployment `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`, source commit `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`). Automated checks do not replace real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
 
@@ -123,11 +129,17 @@ Earlier linear-expansion batch acceptance: strict TypeScript checking passed; 59
 
 Local acceptance passed: strict TypeScript checking; 623 Vitest tests in 99 files; and all 128 Chromium E2E tests against the root-path production preview, including spring-energy symmetry, work/potential-energy signs, three exercises, and no page overflow at 320 px. The root entry bundle is 676.33 kB (gzip 203.59 kB), and the lazy spring-energy chunk is 6.72 kB (gzip 2.47 kB); Zod comment and large Three.js chunk warnings remain. Commit `ca70388b79223b438a7463ea34f79ec858981eb7` is on public `main`; Cloudflare Pages Production deployment `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` is live ([deployment alias](https://c8f60edb.mathphysics-3d.pages.dev), [official topic page](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)). The official domain and alias both passed focused live Chromium checks for the 64-record home count, draft status, default work/energy readouts, all three exercises, and no overflow at 320 px.
 
-## Current batch: Echo ranging — round-trip sound time and distance
+## Previous batch: Echo ranging — round-trip sound time and distance
 
 `junior-echo-distance` uses the echo’s round-trip time to calculate one-way distance to a fixed reflector: `vtₑ=2d`, `d=vtₑ/2`, and `tₑ=2d/v`. At approximately 20°C in air, the illustrative speed `343 m/s` and echo time `0.40 s` give `d=68.6 m` and a total path of `137.2 m`. The model assumes a stationary source and reflector, known constant sound speed, and negligible reflection/receiver latency; animation progress represents explanation steps, not real time. Sound speed depends on medium and temperature, so 343 m/s is not universal. Sources: [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength), [College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength), and [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound). The record remains a draft; grade/textbook mapping and subject review are pending.
 
 Local acceptance passed: strict TypeScript checking; 639 Vitest tests in 101 files; and all 131 Chromium E2E tests against the root-path production preview, including round-trip versus one-way distance, three exercises, hash-link refresh, and no overflow at 320 px. The root entry bundle is 681.34 kB (gzip 205.28 kB), and the lazy echo animation chunk is 4.74 kB (gzip 1.89 kB); Zod comment and large Three.js chunk warnings remain. Cloudflare Pages Production is deployed from `main` at deployment `14fe3863-724e-4f6b-916f-404c487cb798`, source commit `fcf78f8a8b0147996ce419581f66cffbb3a008ec` ([deployment alias](https://14fe3863.mathphysics-3d.pages.dev), [official topic page](https://mathphysics-3d.pages.dev/#/topic/junior-echo-distance)). The official domain and alias each passed all three focused live Chromium checks, covering homepage counts 65/30, draft status, default 68.6 m/137.2 m readouts, three exercises, no overflow at 320 px, and hash-link refresh.
+
+## Current batch: Sound-wave speed, frequency, and wavelength
+
+`junior-sound-wave-speed-frequency-wavelength` teaches `v=fλ`, derived from `v=λ/T` and `f=1/T`. In air near 20°C, the illustrative speed `343 m/s` and default source frequency `500 Hz` give `λ=0.686 m`; in fresh water near 20°C, the representative `1480 m/s` gives `λ=2.960 m` at the same frequency. A dedicated SVG uses compression/rarefaction spacing to show a longitudinal wave, not a transverse up-and-down curve; progress selects explanation steps rather than propagation time. The `200–1000 Hz` range is illustrative. Dispersion, intensity, attenuation, reflection, and a full medium-boundary process are excluded. Sources: [OpenStax College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength), [§16.9](https://openstax.org/books/college-physics-2e/pages/16-9-waves), and [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength). Grade/textbook mapping and subject review remain pending; the record stays `draft` with `lastReviewed=null`.
+
+Local acceptance passed: strict TypeScript checking; 658 Vitest tests in 103 files; and all three focused Chromium E2E checks against the root-path production preview, covering medium and frequency updates, three exercises, hash-link refresh, and no overflow at 320 px. The root entry bundle is 686.64 kB (gzip 206.92 kB), and the lazy sound-wave animation chunk is 4.92 kB (gzip 2.03 kB); Zod comment and large Three.js chunk warnings remain.
 
 ## Previous batch: Hooke’s law — spring force and extension
 

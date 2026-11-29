@@ -54,6 +54,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'hookes-law-2d': lazy(() => import('./HookesLawAnimation')),
   'spring-elastic-potential-energy-2d': lazy(() => import('./SpringElasticPotentialEnergyAnimation')),
   'echo-distance-2d': lazy(() => import('./EchoDistanceAnimation')),
+  'sound-wave-relation-2d': lazy(() => import('./SoundWaveRelationAnimation')),
   'refraction-2d': lazy(() => import('./RefractionAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'solid-pressure-2d': lazy(() => import('./SolidPressureAnimation')),

@@ -1148,6 +1148,44 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .spring-energy-equation,.spring-energy-work-note,.spring-energy-note { font-size: 8px; }
 }
 
+/* Sound-wave speed, frequency and wavelength animation */
+.sound-wave-stage { min-height: 330px; display: flex; flex-direction: column; gap: 10px; padding: 14px; color: #e7edf4; background: #111d2c; }
+.sound-wave-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.sound-wave-heading { fill: #e6f0f5; font-size: 13px; font-weight: 600; }
+.sound-wave-caption { fill: #91a5b7; font-size: 9px; }
+.sound-wave-small-label { fill: #c5d2dc; font-size: 9px; }
+.sound-wave-speaker { fill: #2b8f88; stroke: #9aeee0; stroke-width: 1.2; }
+.sound-wave-speaker-cone { fill: #70d8c0; stroke: #c0fff2; stroke-width: 1; }
+.sound-wave-medium { fill: rgba(112,216,192,.045); stroke: rgba(112,216,192,.22); stroke-width: 1; }
+.sound-wave-medium-label { fill: #a8c0cd; font: 9px 'DM Mono', monospace; }
+.sound-wave-direction { stroke: #91a5b7; stroke-width: 1.2; }
+.sound-wave-direction-arrow { fill: none; stroke: #91a5b7; stroke-width: 1.2; }
+.sound-wave-axis { stroke: rgba(190,213,239,.25); stroke-width: 1; stroke-dasharray: 4 4; }
+.sound-wave-particle { fill: #70d8c0; stroke: #c6fff3; stroke-width: .45; }
+.sound-wave-compression-mark { stroke: rgba(237,200,121,.38); stroke-width: 1; stroke-dasharray: 2 3; }
+.sound-wave-compression-core { fill: #edc879; stroke: #fff1ba; stroke-width: 1; }
+.sound-wave-dimension { stroke: #70d8c0; stroke-width: 1.6; }
+.sound-wave-dimension-tick { stroke: #70d8c0; stroke-width: 1.4; }
+.sound-wave-wavelength { fill: #c5eee5; font: 9px 'DM Mono', monospace; }
+.sound-wave-formula { fill: #f0c66f; font: 16px Georgia, serif; }
+.sound-wave-focused { filter: drop-shadow(0 0 4px rgba(237,200,121,.78)); }
+.sound-wave-readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.sound-wave-readouts div { display: grid; gap: 4px; min-width: 0; padding: 8px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.sound-wave-readouts span { color: #91a5b7; font-size: 9px; }
+.sound-wave-readouts strong { color: #e6f3f2; font: 12px 'DM Mono', monospace; white-space: nowrap; }
+.sound-wave-readouts div:last-child strong { color: #70d8c0; }
+.sound-wave-note { margin: 0; color: #8293a3; font-size: 9px; line-height: 1.65; }
+@media (max-width: 470px) {
+  .sound-wave-stage { min-height: 280px; padding: 8px; gap: 7px; }
+  .sound-wave-caption, .sound-wave-small-label, .sound-wave-medium-label, .sound-wave-wavelength { font-size: 8px; }
+  .sound-wave-formula { font-size: 14px; }
+  .sound-wave-readouts { gap: 5px; }
+  .sound-wave-readouts div { padding: 6px; }
+  .sound-wave-readouts span { font-size: 8px; }
+  .sound-wave-readouts strong { font-size: 10px; }
+  .sound-wave-note { font-size: 8px; }
+}
+
 /* Echo distance animation */
 .echo-distance-stage { min-height: 350px; display: flex; flex-direction: column; gap: 12px; padding: 14px; color: #e7edf4; background: #111d2c; }
 .echo-distance-svg { display: block; width: 100%; height: auto; max-height: 310px; margin: auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }

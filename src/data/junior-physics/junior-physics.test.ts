@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 30 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(30);
+  it('只录入边界清楚的代表主题，且共 31 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(31);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -36,6 +36,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-hookes-law',
       'junior-spring-elastic-potential-energy',
       'junior-echo-distance',
+      'junior-sound-wave-speed-frequency-wavelength',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -408,6 +409,35 @@ describe('阶段五初中物理首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['85.75', '0.30', '343']);
     expect(topic?.sources.some((source) => source.url?.includes('/14-1-speed-of-sound-frequency-and-wavelength'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('/17-2-speed-of-sound-frequency-and-wavelength'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('声波关系主题限定介质和源频率假设，核对波长计算与草稿状态', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-sound-wave-speed-frequency-wavelength');
+    const echoDistance = juniorPhysicsTopics.find((entry) => entry.id === 'junior-echo-distance');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('声音的波速、频率与波长');
+    expect(topic?.animationType).toBe('sound-wave-relation-2d');
+    expect(topic?.formulaLatex).toContain('v=f\\lambda');
+    expect(topic?.conditions.join(' ')).toContain('f 表示声源频率');
+    expect(topic?.conditions.join(' ')).toContain('343 m/s');
+    expect(topic?.conditions.join(' ')).toContain('1480 m/s');
+    expect(topic?.conditions.join(' ')).toContain('不模拟界面反射与透射');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'soundSpeedMPerS', initial: 343, choices: expect.arrayContaining([
+        expect.objectContaining({ value: 343, label: '空气' }),
+        expect.objectContaining({ value: 1480, label: '淡水' }),
+      ]) }),
+      expect.objectContaining({ key: 'frequencyHz', min: 200, max: 1000, step: 100, initial: 500, unit: 'Hz' }),
+    ]));
+    expect(topic?.examples[0]?.answer).toContain('2.96 m');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1.715', '700', '1.480']);
+    expect(topic?.relatedTopics).toEqual(['junior-echo-distance']);
+    expect(echoDistance?.relatedTopics).toContain(topic?.id);
+    expect(topic?.sources.some((source) => source.url?.includes('/17-2-speed-of-sound-frequency-and-wavelength'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/16-9-waves'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/14-1-speed-of-sound-frequency-and-wavelength'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

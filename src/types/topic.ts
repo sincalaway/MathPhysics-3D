@@ -52,6 +52,7 @@ export const AnimationTypeSchema = z.enum([
   'hookes-law-2d',
   'spring-elastic-potential-energy-2d',
   'echo-distance-2d',
+  'sound-wave-relation-2d',
   'refraction-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',

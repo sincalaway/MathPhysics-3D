@@ -9,12 +9,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页计数更新为 65 条和初中物理三十项，可进入动滑轮草稿', async ({ page }) => {
+test('首页计数更新为 66 条和初中物理三十一项，可进入动滑轮草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('65');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('66');
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('30');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有30项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有31项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-movable-pulley$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
