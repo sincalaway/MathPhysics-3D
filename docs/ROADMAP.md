@@ -372,4 +372,4 @@
 - 新增初中物理草稿 `junior-hookes-law`，阶段五由 27 项增至 28 项，结构化记录由 62 条增至 63 条；初中物理共 28 项。记录保持 `draft`、`lastReviewed=null`，年级/教材映射和学科审核待核。
 - 使用 `Fₛ=−kx`，向右为正；仅研究单根理想弹簧的一维静态恢复力及小形变线性弹性区。默认 `k=40 N/m、x=+0.050 m`，恢复力 `−2.0 N`。进度只逐步显示位移，不代表振荡时间；不模拟速度、加速度、阻尼、弹性势能、非线性响应或永久形变。
 - 方法来源：[OpenStax《College Physics 2e》§5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) 用于线性弹性范围，[OpenStax《Physics》§5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion) 用于弹簧恢复力符号 `F=−kx`。来源只作概念核对，不表示中国教材映射或学科审核。
-- 本批本地验收通过：严格 TypeScript 检查，Vitest 97 个文件/606 项，根路径生产预览 Chromium E2E 125/125；根路径构建入口 670.06 kB（gzip 201.92 kB），胡克定律懒加载块 6.19 kB（gzip 2.31 kB）。构建仅有 Zod 注释位置及超过 500 kB 分块警告；公开 main 推送和 Production 部署/线上验收结果待补记。新主题仍为草稿。
+- 本批本地验收通过：严格 TypeScript 检查，Vitest 97 个文件/606 项，根路径生产预览 Chromium E2E 125/125；根路径构建入口 670.06 kB（gzip 201.92 kB），胡克定律懒加载块 6.19 kB（gzip 2.31 kB）。构建仅有 Zod 注释位置及超过 500 kB 分块警告；实现提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送至公开 main；Cloudflare Pages Production 部署 ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265`（分支 main）。正式域名与部署别名上的专属 Chromium E2E 各 3/3 通过。新主题仍为草稿。

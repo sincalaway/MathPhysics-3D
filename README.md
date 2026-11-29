@@ -8,7 +8,7 @@
 
 `junior-hookes-law` 只描述单根理想弹簧在一维小形变线性弹性范围内的静态恢复力，向右为正，使用 `Fₛ=−kx`。默认 `k=40 N/m、x=+0.050 m`，弹簧力为 `−2.0 N`，方向与伸长相反。进度只逐步显示所选位移，不代表真实时间；不模拟振荡、速度、加速度、阻尼、弹性势能或非线性形变。来源：[OpenStax《College Physics 2e》§5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain)说明线弹性适用范围，[OpenStax《Physics》§5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion)核对弹簧恢复力 `F=−kx`。具体年级、教材映射和学科审核待核。
 
-本批本地验收通过：严格 TypeScript 检查；Vitest 97 个文件、606 项；根路径生产预览 Chromium E2E 125 项全部通过。构建入口 JS 为 670.06 kB（gzip 201.92 kB），胡克定律懒加载块为 6.19 kB（gzip 2.31 kB）；仅有依赖注释与大分块警告。公开 main 推送及 Production 部署/线上核验结果待补记；本主题仍为草稿，教材映射与学科审核未完成。
+本批本地验收通过：严格 TypeScript 检查；Vitest 97 个文件、606 项；根路径生产预览 Chromium E2E 125 项全部通过。构建入口 JS 为 670.06 kB（gzip 201.92 kB），胡克定律懒加载块为 6.19 kB（gzip 2.31 kB）；仅有依赖注释与大分块警告。提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送公开 main；Cloudflare Pages Production 部署 ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265`，部署别名为 https://5f05fe81.mathphysics-3d.pages.dev 。正式域名 https://mathphysics-3d.pages.dev 与部署别名上的胡克定律专项 Chromium E2E 各 3/3 通过。本主题仍为草稿，教材映射与学科审核未完成。
 
 ## 较早批次：冰在熔点熔化时的潜热
 
@@ -105,7 +105,7 @@ Previous linear-expansion batch acceptance: strict TypeScript checking passed; 5
 
 `junior-hookes-law` models only the static restoring force of one ideal spring in a one-dimensional, small-deformation linear-elastic range, with right positive: `Fₛ=−kx`. The default `k=40 N/m` and `x=+0.050 m` give a restoring force of `−2.0 N`, opposite the extension. Progress reveals the selected displacement; it is not time. Oscillation, velocity, acceleration, damping, elastic potential energy, and nonlinear deformation are excluded. Sources: [OpenStax College Physics 2e §5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) for the linear-elastic range and [OpenStax Physics §5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion) for `F=−kx`. Grade/textbook mapping and subject review remain pending.
 
-Local acceptance passed: strict TypeScript checking; 606 Vitest tests in 97 files; and all 125 Chromium E2E tests against the root-path production preview. The root entry bundle is 670.06 kB (gzip 201.92 kB), and the lazy Hooke’s-law chunk is 6.19 kB (gzip 2.31 kB); only dependency-comment and large-chunk warnings remain. Public-main push, Production deployment, and live-check details will be added after completion. The topic remains a draft; grade/textbook mapping and subject review are pending.
+Local acceptance passed: strict TypeScript checking; 606 Vitest tests in 97 files; and all 125 Chromium E2E tests against the root-path production preview. The root entry bundle is 670.06 kB (gzip 201.92 kB), and the lazy Hooke’s-law chunk is 6.19 kB (gzip 2.31 kB); only dependency-comment and large-chunk warnings remain. Commit `a5f52d39787bd8fd4934a5963d9d6521df585537` is on public `main`. Cloudflare Pages Production deployment ID: `5f05fe81-3a5a-4b4a-9e04-7d7723565265`; deployment alias: https://5f05fe81.mathphysics-3d.pages.dev . The three topic-specific Chromium E2E checks passed on both the official domain, https://mathphysics-3d.pages.dev, and the deployment alias. The topic remains a draft; grade/textbook mapping and subject review are pending.
 
 ## Previous batch: thermal-equilibrium mixing
 
