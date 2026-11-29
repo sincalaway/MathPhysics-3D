@@ -320,4 +320,4 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 ## 当前批次：冰在熔点熔化时的潜热
 
-一般物理关系经 [OpenStax Physics §11.3](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat)、[University Physics Volume 2 §1.5](https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes) 和 [College Physics 2e §14.3](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat) 交叉核对：相变潜热按已熔化质量计算，熔化过程中温度保持在熔点。水的熔化潜热取约 334 kJ/kg。实现仅为固定初始 0°C、标准大气压纯冰熔化模型；引用不构成中国教材映射或学科签核，主题继续保持 `draft`。
+一般物理关系经 [OpenStax Physics §11.3](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat)、[University Physics Volume 2 §1.5](https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes) 和 [College Physics 2e §14.3](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat) 交叉核对：相变潜热按已熔化质量计算，熔化过程中温度保持在熔点。水的熔化潜热取约 334 kJ/kg。实现仅为固定初始 0°C、标准大气压纯冰熔化模型；引用不构成中国教材映射或学科签核，主题继续保持 `draft`。Cloudflare Pages Production 部署 `6b4bd867-be00-4705-9f8d-6bffb01cf0ef` 已完成；线上定向验收于正式域名与部署别名各 3 项通过，自动化仅核验代码/界面，不构成公式学科签核。

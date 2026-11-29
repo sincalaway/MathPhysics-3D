@@ -126,3 +126,5 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 ## 当前批次：潜热模型与交互动画
 
 数据主题位于 `src/data/junior-physics/latent-heat-of-fusion.topic.ts`，数值模型位于 `src/lib/latentHeatOfFusion.ts`，专属 SVG 动画由 `latent-heat-of-fusion-2d` 注册并按需加载。模型输出熔化质量、剩余冰质量、吸收潜热及完全熔化热量；动画进度仅映射熔化分数。主题、纯模型、SVG 端点状态和端到端页面均有单独测试；源文献与教学模型范围不混同，记录仍为 `draft`、`lastReviewed=null`。
+
+- 本批部署记录：Cloudflare Pages Production ID `6b4bd867-be00-4705-9f8d-6bffb01cf0ef`，正式域名与部署别名各 3 项定向 Chromium E2E 通过，双方首页与入口 JS 均为 HTTP 200。实现提交 `ed29e2d78af8788a51ce2ac461aa4099e8ca004b` 已推送至公开仓库 `sincalforge/MathPhysics-3D` 的 `main`；部署验收不替代学科审核。
