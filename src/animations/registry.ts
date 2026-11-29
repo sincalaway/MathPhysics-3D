@@ -72,4 +72,5 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'uniform-electric-field-2d': lazy(() => import('./UniformElectricFieldAnimation')),
   'movable-pulley-2d': lazy(() => import('./MovablePulleyAnimation')),
   'fixed-pulley-2d': lazy(() => import('./FixedPulleyAnimation')),
+  'pulley-system-2d': lazy(() => import('./PulleySystemAnimation')),
 };

@@ -728,6 +728,17 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 @media (max-width: 760px) { .fixed-pulley-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 470px) { .fixed-pulley-scroll .fixed-pulley-visual { width: 700px; } }
 
+.pulley-system-stage { gap: 8px; padding: 0; background: transparent; }
+.pulley-system-scroll { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: rgba(115,200,255,.45) rgba(190,213,239,.08); }
+.pulley-system-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pulley-system-scroll .pulley-system-visual { width: 900px; max-width: none; max-height: none; margin: 0 auto; }
+.pulley-system-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.pulley-system-strand-number { fill: #70d8c0; font: 8px 'DM Mono','Noto Sans SC',monospace; font-weight: 700; }
+.pulley-system-tension-label { fill: #70d8c0; font: 8px 'DM Mono','Noto Sans SC',monospace; font-weight: 600; }
+.pulley-system-count-note { fill: #edc879; font: 8px 'DM Mono','Noto Sans SC',monospace; }
+@media (max-width: 760px) { .pulley-system-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 470px) { .pulley-system-scroll .pulley-system-visual { width: 900px; } }
+
 
 /* Stage 05: fully submerged buoyancy comparison, limited to the initial force balance. */
 .buoyancy-condition-stage { min-height: 0; gap: 8px; padding: 0; background: transparent; }

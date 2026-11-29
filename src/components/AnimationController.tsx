@@ -5,6 +5,11 @@ import type { Quality } from '../animations/types';
 import type { Topic } from '../types/topic';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
+const explanationAnimationTypes = new Set<string>([
+  'mechanical-power-2d', 'mechanical-efficiency-2d', 'object-buoyancy-condition-2d',
+  'electric-power-energy-2d', 'sound-wave-relation-2d', 'sound-intensity-level-2d',
+  'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d',
+]);
 
 function numberText(value: number, step = 1): string {
   const precision = step < 1 ? Math.min(6, (String(step).split('.')[1] ?? '').length) : 0;
@@ -35,6 +40,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const [speed, setSpeed] = useState(1);
   const [quality, setQuality] = useState<Quality>('medium');
   const Animation = animationRegistry[topic.animationType];
+  const isExplanationAnimation = explanationAnimationTypes.has(topic.animationType);
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -94,8 +100,8 @@ export function AnimationController({ topic }: { topic: Topic }) {
           <span className="playback-label">{playing ? '演示进行中' : '准备就绪'}</span>
         </div>
         <label className="speed-control">
-          <span>{topic.animationType === 'hookes-law-2d' ? '播放速度' : topic.animationType === 'mechanical-power-2d' || topic.animationType === 'mechanical-efficiency-2d' || topic.animationType === 'object-buoyancy-condition-2d' || topic.animationType === 'electric-power-energy-2d' || topic.animationType === 'sound-wave-relation-2d' || topic.animationType === 'sound-intensity-level-2d' || topic.animationType === 'atmospheric-pressure-2d' || topic.animationType === 'fixed-pulley-2d' ? '讲解速度' : topic.animationType === 'mechanical-work-2d' ? '播放速度' : '速度'}</span>
-          <select aria-label={topic.animationType === 'hookes-law-2d' ? '播放速度' : topic.animationType === 'mechanical-power-2d' || topic.animationType === 'mechanical-efficiency-2d' || topic.animationType === 'object-buoyancy-condition-2d' || topic.animationType === 'electric-power-energy-2d' || topic.animationType === 'sound-wave-relation-2d' || topic.animationType === 'sound-intensity-level-2d' || topic.animationType === 'atmospheric-pressure-2d' || topic.animationType === 'fixed-pulley-2d' ? '讲解速度' : '播放速度'} value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
+          <span>{topic.animationType === 'hookes-law-2d' || topic.animationType === 'mechanical-work-2d' ? '播放速度' : isExplanationAnimation ? '讲解速度' : '速度'}</span>
+          <select aria-label={isExplanationAnimation ? '讲解速度' : '播放速度'} value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
             <option value={0.5}>0.5×</option>
             <option value={1}>1×</option>
             <option value={1.5}>1.5×</option>
@@ -105,7 +111,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       </div>
 
       <label className="timeline-control">
-          <span>{topic.animationType === 'mechanical-work-2d' || topic.animationType === 'hookes-law-2d' ? '位移进度' : topic.animationType === 'mechanical-power-2d' || topic.animationType === 'mechanical-efficiency-2d' || topic.animationType === 'object-buoyancy-condition-2d' || topic.animationType === 'electric-power-energy-2d' || topic.animationType === 'refraction-2d' || topic.animationType === 'sound-wave-relation-2d' || topic.animationType === 'sound-intensity-level-2d' || topic.animationType === 'atmospheric-pressure-2d' || topic.animationType === 'fixed-pulley-2d' ? '讲解进度' : '时间进度'}</span>
+          <span>{topic.animationType === 'mechanical-work-2d' || topic.animationType === 'hookes-law-2d' ? '位移进度' : isExplanationAnimation || topic.animationType === 'refraction-2d' ? '讲解进度' : '时间进度'}</span>
         <input aria-label="动画进度" type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
       </label>
