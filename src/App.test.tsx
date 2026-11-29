@@ -20,15 +20,17 @@ describe('应用流程', () => {
 
     fireEvent.change(search, { target: { value: 's=vt' } });
     expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 38');
-    fireEvent.click(screen.getByRole('link', { name: /匀速直线运动/ }));
+    const topicLink = container.querySelector('.library-section a[href="#/topic/uniform-motion"]');
+    expect(topicLink).not.toBeNull();
+    fireEvent.click(topicLink as HTMLAnchorElement);
 
-    expect(await screen.findByRole('heading', { name: '匀速直线运动', level: 1 })).toBeInTheDocument();
-    expect(await screen.findByText('6.0 m/s')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '路程、速度与时间：匀速直线运动', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByText('6 m/s')).toBeInTheDocument();
 
     const speedSlider = document.getElementById('parameter-speed');
     expect(speedSlider).not.toBeNull();
     fireEvent.change(speedSlider as HTMLInputElement, { target: { value: '8' } });
-    expect(screen.getByText('8.0 m/s')).toBeInTheDocument();
+    expect(screen.getByText('8 m/s')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '播放动画' }));
     expect(screen.getByText('演示进行中')).toBeInTheDocument();

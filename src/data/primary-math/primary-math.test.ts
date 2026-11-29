@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十二条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十三条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -40,8 +40,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
+      'uniform-motion',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(22);
+    expect(primaryMathTopics).toHaveLength(23);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(23);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -79,6 +81,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart': '8',
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
+      'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -376,5 +379,24 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalTimesInteger?.exercises.map((exercise) => exercise.answer)).toEqual(['0.72', '1.52', '0.45']);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
+  });
+
+  it('迁移后的匀速直线运动位于小学目录末尾并提供三道练习', () => {
+    const uniformMotion = primaryMathTopics.at(-1);
+    expect(uniformMotion).toMatchObject({
+      id: 'uniform-motion',
+      title: '路程、速度与时间：匀速直线运动',
+      stage: 'primary',
+      animationType: 'physics-motion',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(uniformMotion?.parameters.map((parameter) => parameter.key)).toEqual(['speed', 'duration']);
+    expect(uniformMotion?.parameters).toEqual([
+      { key: 'speed', label: expect.any(String), min: 0, max: 12, step: expect.any(Number), initial: 6, unit: expect.any(String) },
+      { key: 'duration', label: expect.any(String), min: 1, max: 10, step: expect.any(Number), initial: 6, unit: expect.any(String) },
+    ]);
+    expect(uniformMotion?.exercises).toHaveLength(3);
+    expect(uniformMotion?.exercises.map((exercise) => exercise.answer)).toEqual(['36', '5', '6']);
   });
 });

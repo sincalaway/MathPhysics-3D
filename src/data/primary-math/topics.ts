@@ -1241,6 +1241,61 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'uniform-motion',
+    title: '路程、速度与时间：匀速直线运动',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；年级与教材版本待核，不作固定年级断言',
+    chapter: '数与运算 · 常见量与数量关系',
+    formulaLatex: 's=vt,\\quad v=\\frac{s}{t}\\;(t>0),\\quad t=\\frac{s}{v}\\;(v>0)',
+    summary: '在同一直线、同一方向上按恒定非负速率运动，用按秒等分的轨迹理解 s=vt，并练习由路程和时间反求速度或时间。',
+    variables: [
+      { symbol: 's', name: '路程', unit: 'm' },
+      { symbol: 'v', name: '恒定非负速率', unit: 'm/s' },
+      { symbol: 't', name: '经过时间', unit: 's' },
+    ],
+    conditions: [
+      '模型只表示沿同一直线、同一方向的匀速直线运动；v≥0（m/s），t≥0（s），且 s=vt（m）。',
+      '当 v 代表平均速率时，s=vt 可用于由平均速率求一段时间内的总路程；本图只模拟匀速直线运动，不含加速、变向或往返。',
+      'v=s/t 只在 t>0 时可求；t=s/v 只在 v>0 时可求。v=0 时路程为 0；0/0 不能求唯一时间，t=0 时 0/0 也无法反求速率。',
+      '参数 v 取 0–12 m/s、总时间取 1–10 s，整数步长便于按每秒刻度读数；范围只服务于演示，不限制公式的一般性。',
+    ],
+    derivation: [
+      '把总时间平均分成相等的 1 秒段；恒定速率意味着每个相邻时间段通过相同路程 v 米。',
+      '经过 t 秒就是累积 t 个“每秒 v 米”，所以总路程 s=v×t，单位为 (m/s)×s=m。',
+      '已知路程和正时间时，用 v=s÷t；已知路程和正速率时，用 t=s÷v。除数为 0 时不进行除法，而按边界条件说明无唯一解或无法反求。',
+    ],
+    parameters: [
+      { key: 'speed', label: '速率 v', min: 0, max: 12, step: 1, initial: 6, unit: 'm/s' },
+      { key: 'duration', label: '总时间', min: 1, max: 10, step: 1, initial: 6, unit: 's' },
+    ],
+    animationType: 'physics-motion',
+    difficulty: '基础',
+    examples: [
+      { prompt: '物体以 6 m/s 匀速运动 6 s，通过的路程是多少？', answer: '36 m', explanation: 's=vt=6×6=36 m。每秒走 6 m，6 秒共走 6 个 6 m。' },
+      { prompt: '物体 4 s 通过 20 m，速度是多少？', answer: '5 m/s', explanation: 't>0，所以 v=s/t=20÷4=5 m/s。' },
+      { prompt: '以 3 m/s 匀速走完 18 m，需要多长时间？', answer: '6 s', explanation: 'v>0，所以 t=s/v=18÷3=6 s。' },
+    ],
+    exercises: [
+      { id: 'uniform-motion-distance-1', prompt: '物体以 6 m/s 匀速运动 6 s，通过的路程是多少？请输入数值（m）。', answer: '36', explanation: 's=vt=6×6=36 m。' },
+      { id: 'uniform-motion-speed-1', prompt: '物体 4 s 通过 20 m，速度是多少？请输入数值（m/s）。', answer: '5', explanation: 'v=s/t=20÷4=5 m/s，时间为正。' },
+      { id: 'uniform-motion-time-1', prompt: '以 3 m/s 匀速走完 18 m，需要多长时间？请输入数值（s）。', answer: '6', explanation: 't=s/v=18÷3=6 s，速度为正。' },
+    ],
+    relatedTopics: ['primary-ratio-meaning', 'primary-average-meaning'],
+    curriculumTags: ['数与运算', '常见的量', '数量关系', '路程速度时间', '机械运动'],
+    textbookVersions: ['教育部《义务教育数学课程标准（2022年版）》仅作课程内容背景参考；本条不据此断言固定年级、教材版本或单元顺序。'],
+    sources: [
+      {
+        label: 'OpenStax Physics §2.2 Speed and Velocity（已核对）',
+        url: 'https://openstax.org/books/physics/pages/2-2-speed-and-velocity',
+        note: '核对速率、速度与路程/时间关系；本主题另行限定为同一直线同方向的匀速直线模型。',
+      },
+      curriculumSource,
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));
