@@ -84,6 +84,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'momentum-conservation-2d': Waypoints,
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
+  'newtons-third-law-2d': Waypoints,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -158,6 +159,7 @@ const animationLabels: Record<AnimationType, string> = {
   'momentum-conservation-2d': '碰撞过程与动量/动能对照',
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
+  'newtons-third-law-2d': '两物体相互作用力与单体受力图',
 };
 
 function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {

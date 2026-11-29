@@ -4,10 +4,10 @@ const path = '/#/topic/junior-diverging-lens-virtual-image';
 const title = '理想凹透镜成像：正立、缩小的虚像';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('初中物理目录显示 37 项并可进入凹透镜虚像草稿', async ({ page }) => {
+test('初中物理目录显示 38 项并可进入凹透镜虚像草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有37项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有38项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-diverging-lens-virtual-image$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
