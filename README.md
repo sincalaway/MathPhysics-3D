@@ -1,8 +1,10 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 48 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 13、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-object-buoyancy-condition`“物体的浮沉条件”：仅讨论均匀不可渗液实体完全浸没于均匀静止液体后，从静止且不接触容器处释放的瞬间，比较浮力、物重、净力和初始加速度方向；`F合=(ρ液−ρ物)gV`，不模拟后续运动或最终平衡。默认 `1000/800 kg/m³、2 L` 得 `19.60 N、15.68 N、+3.92 N`；含专属懒加载 SVG、边界检查模型、推导、示例和三道练习。所有记录仍为 `draft`，`lastReviewed=null`；教材映射与学科审核未完成。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 49 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 14、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-floating-equilibrium`“物体漂浮与悬浮的平衡条件”，承接上一批“物体的浮沉条件”：静态漂浮时 `F浮=G`、`V排/V物=ρ物/ρ液`；默认 `1000/600 kg/m³、2 L` 得浸没 60%、排开 1.20 L、浮力与物重均为 11.76 N。密度相等时显示完全浸没的中性浮力；物体更密时仅比较完全浸没受力，不模拟下沉、沉底或平衡稳定性。含专属懒加载 SVG、计算模型、推导、示例和三道练习。所有记录仍为 `draft`，`lastReviewed=null`；教材映射与学科审核未完成。
 
-本批验收：类型检查通过；Vitest 64 个文件、356 项通过；Chromium 开发版与根路径生产预览各 79 项通过；根路径构建成功。入口 JS 586.48 kB（gzip 178.18 kB），浮沉动画块 6.80 kB（gzip 2.53 kB）；仍有 Zod 注释及 3D 大分块警告。首次上线发现公式卡裁切，精简公式卡并增加 320、390、1024 px 本地回归后，修正版已部署 Cloudflare Pages Production（`064848b9-7807-4f74-91ac-76173780a451`）；正式站浏览器抽查了公式、草稿、默认值、参数联动、三道练习和 Hash 深链重新载入。终端访问正式域名间歇超时，未完成全量线上 79 项测试；桌面视口模拟不等于真机触控、读屏或学科审核。
+本批验收：`npm run typecheck` 通过；Vitest 66 个文件、365 项通过；Chromium 开发版与根路径生产预览各 82 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 592.37 kB（gzip 179.40 kB），新动画懒加载块 7.91 kB（gzip 2.90 kB）；仍有 Zod 注释提示和 3D 分块 891.51 kB 体积警告。已部署 Cloudflare Pages Production（`c7023749-6a93-471d-a542-8cbca572e7b2`），正式域名浏览器抽查了深链、公式、草稿提示、默认值和密度变化下三种状态；未执行全量线上测试。自动化与浏览器模拟不等于真机触控、读屏或学科审核。
+
+上一批验收：类型检查通过；Vitest 64 个文件、356 项通过；Chromium 开发版与根路径生产预览各 79 项通过；根路径构建成功。入口 JS 586.48 kB（gzip 178.18 kB），浮沉动画块 6.80 kB（gzip 2.53 kB）；仍有 Zod 注释及 3D 大分块警告。首次上线发现公式卡裁切，精简公式卡并增加 320、390、1024 px 本地回归后，修正版已部署 Cloudflare Pages Production（`064848b9-7807-4f74-91ac-76173780a451`）；正式站浏览器抽查了公式、草稿、默认值、参数联动、三道练习和 Hash 深链重新载入。终端访问正式域名间歇超时，未完成全量线上 79 项测试；桌面视口模拟不等于真机触控、读屏或学科审核。
 
 上一批新增初中物理草稿 `junior-movable-pulley`“动滑轮的省力与距离关系”：限定一个理想动滑轮由两段绳支撑负载，上方定滑轮仅改变拉绳方向。公式为 `F=G/2`、`s_rope=2h`、`W_in=F(2h)=Gh`，理想模型效率为 100%；摩擦和部件质量未建模，记录保持 `draft`、`lastReviewed=null`。
 
@@ -50,7 +52,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；本批浮沉条件主题部署与线上验收状态见开发路线图。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；本批漂浮与悬浮主题部署与线上验收状态见开发路线图。
 
 ## 贡献
 
@@ -68,7 +70,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 48 structured records: 23 primary math, 4 junior math, 2 senior math, 13 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current addition is the junior-physics draft `junior-object-buoyancy-condition`, limited to an initially stationary, fully submerged homogeneous impermeable object in a uniform static liquid. It compares buoyancy, weight, net force, and initial acceleration at release only; later motion and final equilibrium are outside scope. The default `1000/800 kg/m³` densities and `2 L` volume give `19.60 N`, `15.68 N`, and `+3.92 N`. All records remain `draft`; textbook mapping and subject-matter review remain pending.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 49 structured records: 23 primary math, 4 junior math, 2 senior math, 14 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft `junior-floating-equilibrium` adds static floating and neutral-buoyancy equilibrium. In the default `1000/600 kg/m³`, `2 L` case, the object is 60% submerged, displaces `1.20 L`, and buoyancy equals weight at `11.76 N`. Equal densities show fully submerged neutral buoyancy; denser objects are limited to a fully submerged force comparison, not a motion or bottom-contact simulation. All records remain `draft`; textbook mapping and subject-matter review remain pending.
 
 The previous batch added `junior-movable-pulley`, an ideal single movable pulley supported by two rope segments, with a fixed pulley only redirecting the free end. It teaches `F=G/2`, `s_rope=2h`, and equal ideal input/output work; real friction and component mass are not modeled. The record remains `draft` with `lastReviewed=null`.
 

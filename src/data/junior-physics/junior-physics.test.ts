@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十三个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(13);
+  it('只录入十四个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(14);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -19,6 +19,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-movable-pulley',
       'junior-solid-pressure',
       'junior-object-buoyancy-condition',
+      'junior-floating-equilibrium',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -47,6 +48,7 @@ describe('阶段五初中物理首批内容', () => {
     const movablePulley = juniorPhysicsTopics[10];
     const solidPressure = juniorPhysicsTopics[11];
     const objectBuoyancyCondition = juniorPhysicsTopics[12];
+    const floatingEquilibrium = juniorPhysicsTopics[13];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -172,9 +174,25 @@ describe('阶段五初中物理首批内容', () => {
       && source.url.includes('/11-7-archimedes-principle'))).toBe(true);
     expect(objectBuoyancyCondition.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/14-4-archimedes-principle-and-buoyancy'))).toBe(true);
+    expect(floatingEquilibrium.animationType).toBe('floating-equilibrium-2d');
+    expect(floatingEquilibrium.formulaLatex).toContain('V_{\\text{排}}');
+    expect(floatingEquilibrium.conditions.join(' ')).toContain('不判断平衡稳定性');
+    expect(floatingEquilibrium.conditions.join(' ')).toContain('不模拟下沉过程');
+    expect(floatingEquilibrium.parameters).toHaveLength(3);
+    expect(floatingEquilibrium.examples[0]?.answer).toContain('60%');
+    expect(floatingEquilibrium.exercises.map((exercise) => exercise.answer)).toEqual([
+      '60%；1.50 L',
+      '浮力等于物重，均为11.76 N',
+      '不能；7.84 N；11.76 N',
+    ]);
+    expect(floatingEquilibrium.relatedTopics).toEqual(['junior-object-buoyancy-condition', 'junior-archimedes-buoyancy', 'junior-density']);
+    expect(floatingEquilibrium.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/14-4-archimedes-principle-and-buoyancy'))).toBe(true);
+    expect(floatingEquilibrium.reviewStatus).toBe('draft');
+    expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('十三个主题都可从全局知识库按 ID 查到', () => {
+  it('十四个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

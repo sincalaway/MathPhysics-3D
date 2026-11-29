@@ -749,3 +749,16 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .buoyancy-condition-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media (max-width: 760px) { .buoyancy-condition-scroll { padding-inline: 7px; }.buoyancy-condition-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }.buoyancy-condition-step { font-size: 8px; } }
 @media (max-width: 470px) { .buoyancy-condition-scroll { padding: 6px 4px; }.buoyancy-condition-step { padding: 4px 5px; }.buoyancy-condition-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Stage 05: static floating and neutral-buoyancy equilibrium, not a motion simulation. */
+.floating-equilibrium-stage { min-height: 0; gap: 8px; padding: 0; background: transparent; }
+.floating-equilibrium-scroll { min-height: 0; width: 100%; padding: 12px 14px 10px; }
+.floating-equilibrium-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.floating-equilibrium-svg { width: 760px; min-width: 760px; max-height: none; margin: auto; }
+.floating-equilibrium-body { fill: rgba(112,216,192,.24); stroke: #70d8c0; stroke-width: 2; }
+.floating-equilibrium-result { fill: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; font-weight: 700; }
+.floating-equilibrium-warning { fill: #edc879; font: 19px 'DM Mono',monospace; font-weight: 700; }
+.floating-equilibrium-steps { gap: 6px; }
+.floating-equilibrium-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 760px) { .floating-equilibrium-scroll { padding-inline: 7px; }.floating-equilibrium-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }.floating-equilibrium-steps .buoyancy-condition-step { font-size: 8px; } }
+@media (max-width: 470px) { .floating-equilibrium-scroll { padding: 6px 4px; }.floating-equilibrium-steps .buoyancy-condition-step { padding: 4px 5px; }.floating-equilibrium-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }

@@ -1,0 +1,62 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorFloatingEquilibriumTopic = {
+  id: 'junior-floating-equilibrium',
+  title: '物体漂浮与悬浮的平衡条件',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 浮力 · 漂浮与悬浮',
+  formulaLatex: 'F_{\\text{浮}}=G,\\quad \\frac{V_{\\text{排}}}{V_{\\text{物}}}=\\frac{\\rho_{\\text{物}}}{\\rho_{\\text{液}}}',
+  summary: '在均匀静止液体中比较物体平均密度与液体密度，观察部分浸没的漂浮平衡和完全浸没的中性浮力；不模拟运动或容器支撑。',
+  variables: [
+    { symbol: 'F浮', name: '液体对物体的浮力，竖直向上', unit: 'N' },
+    { symbol: 'G', name: '物体所受重力，竖直向下', unit: 'N' },
+    { symbol: 'ρ液', name: '均匀静止液体的密度', unit: 'kg/m³' },
+    { symbol: 'ρ物', name: '物体的平均密度（m/V物）', unit: 'kg/m³' },
+    { symbol: 'V排', name: '物体排开液体的体积', unit: 'm³；动画读数为 L' },
+    { symbol: 'V物', name: '物体外部总体积', unit: 'm³；动画读数为 L' },
+    { symbol: 'g', name: '重力加速度（本模型固定取值）', unit: 'm/s²；取 9.8' },
+  ],
+  conditions: [
+    '只研究形状固定、密度均匀的物体在密度均匀、静止液体中的静态竖直受力；物体不接触容器，也没有绳索、手或其他外力提供支撑。',
+    '平衡时竖直方向合力为零，故 F浮=G。由阿基米德原理 F浮=ρ液gV排，物重 G=ρ物gV物。',
+    '当 0<ρ物<ρ液 时，物体部分浸没并自由漂浮，V排/V物=ρ物/ρ液；这是物体平均密度，不是组成材料的局部密度。',
+    '当 ρ物=ρ液 时，完全浸没的物体可处于中性悬浮，V排=V物 且 F浮=G。这里仅说明理想静态受力平衡，不判断平衡稳定性。',
+    '当 ρ物>ρ液 时，物体没有无外力支撑的自由漂浮静态平衡；图示只比较完全浸没时的浮力与物重，不模拟下沉过程，也不讨论沉底后的支持力。',
+    '适用条件为 g=9.8 m/s²、密度单位 kg/m³、体积换算为 m³、力单位 N。动画的密度和体积范围仅为交互演示选值，不限制公式本身。',
+  ],
+  derivation: [
+    '阿基米德原理给出 F浮=ρ液gV排；物体质量 m=ρ物V物，所以 G=mg=ρ物gV物。',
+    '静态且无其他竖直支撑时，平衡条件为 F浮=G，因此 ρ液gV排=ρ物gV物。',
+    '约去相同且非零的 g，得到 V排/V物=ρ物/ρ液。',
+    '密度比小于 1 时物体部分浸没漂浮；等于 1 时可完全浸没中性悬浮；大于 1 时该模型不提供自由漂浮平衡。',
+  ],
+  parameters: [
+    { key: 'fluidDensity', label: '液体密度 ρ液', min: 500, max: 1500, step: 100, initial: 1000, unit: 'kg/m³' },
+    { key: 'objectDensity', label: '物体平均密度 ρ物', min: 500, max: 1500, step: 100, initial: 600, unit: 'kg/m³' },
+    { key: 'volumeLiters', label: '物体总体积 V物', min: 0.5, max: 5, step: 0.5, initial: 2, unit: 'L' },
+  ],
+  animationType: 'floating-equilibrium-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '液体密度为 1000 kg/m³，物体平均密度为 600 kg/m³、总体积为 2.0 L。求漂浮时的浸没比例、排开液体体积和浮力。',
+    answer: '浸没 60%；V排=1.20 L；F浮=G=11.76 N',
+    explanation: 'V排/V物=ρ物/ρ液=600/1000=0.60，因此 V排=0.60×2.0=1.20 L。换算 V排=0.00120 m³ 后，F浮=ρ液gV排=1000×9.8×0.00120=11.76 N。物重 G=ρ物gV物=600×9.8×0.0020=11.76 N，符合静态平衡。',
+  }],
+  exercises: [
+    { id: 'junior-floating-equilibrium-1', prompt: '液体密度为 1000 kg/m³，物体平均密度为 600 kg/m³，总体积为 2.5 L。自由漂浮时浸没比例和排开体积分别是多少？', answer: '60%；1.50 L', explanation: 'V排/V物=ρ物/ρ液=600/1000=0.60；V排=0.60×2.5=1.50 L。' },
+    { id: 'junior-floating-equilibrium-2', prompt: '物体和液体密度都为 1000 kg/m³，物体完全浸没且体积为 1.2 L。中性悬浮时浮力与物重有何关系？', answer: '浮力等于物重，均为11.76 N', explanation: '等密度时 V排=V物=0.0012 m³。F浮=G=1000×9.8×0.0012=11.76 N；这是中性静态平衡，不据此判断稳定性。' },
+    { id: 'junior-floating-equilibrium-3', prompt: '液体密度为 800 kg/m³，物体平均密度为 1200 kg/m³、体积为 1.0 L。它能否自由漂浮平衡？若完全浸没且不接触容器，浮力和物重各是多少？', answer: '不能；7.84 N；11.76 N', explanation: '物体平均密度大于液体密度，因此没有无外力支撑的自由漂浮平衡。完全浸没时 V排=0.001 m³，F浮=800×9.8×0.001=7.84 N；G=1200×9.8×0.001=11.76 N。这里只作静态受力比较，不模拟运动或沉底。' },
+  ],
+  relatedTopics: ['junior-object-buoyancy-condition', 'junior-archimedes-buoyancy', 'junior-density'],
+  curriculumTags: ['力学', '浮力', '漂浮', '悬浮', '静态平衡', '平均密度'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体知识点的教材版本、年级与单元仍待核对。' },
+    { label: 'OpenStax《College Physics 2e》§11.7 Archimedes’ Principle', url: 'https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle', note: '核对阿基米德原理和浮力、重力相等时可悬浮或漂浮的力学条件；不用于声称中国教材映射或学科审核。' },
+    { label: 'OpenStax《University Physics Volume 1》§14.4 Archimedes’ Principle and Buoyancy', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy', note: '交叉核对漂浮时浸没体积分数等于物体平均密度与液体密度之比，以及等密度时的中性浮力；不据此判断稳定性。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;
