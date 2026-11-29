@@ -127,6 +127,7 @@
 - 使用明确施力者/受力者的向量关系 `F⃗_A→B=−F⃗_B→A`。力对等大反向、同时产生且分别作用于不同物体；不能当作同一物体上的平衡力，也不能据此推出两物体加速度相同。单体受力图分别绘制，A+B 合系统受力图不把这对内力列为外力。
 - 独立懒加载 SVG 和纯计算模型演示 `F=0–50 N`、默认 20 N；进度只推进讲解步骤，不模拟运动、碰撞、形变或时间过程；含三道练习。概念参考 [OpenStax University Physics Volume 1 §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 与 [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html)；教育部义务教育课程标准只作范围参照，不据此宣称教材映射。
 - 本地验证通过：严格 TypeScript 检查；Vitest 121 个文件/746 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 156/156。入口 JS 731.47 kB（gzip 219.48 kB），第三定律懒加载块 7.36 kB（gzip 2.36 kB）。构建保留 Zod 依赖源码注释提示与超过 500 kB 的长方体 3D 分块警告；桌面 Chromium 自动化不等同真机、触控或读屏验收。
+- 提交 `27ceed6` 已推送公开 `main`，并部署 Cloudflare Pages Production，部署 ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`（[部署别名](https://127a2305.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-third-law)）。正式域名与部署别名各 3/3 项线上 Chromium 验收通过：首页 73/38 统计、草稿、默认及 0–50 N 端点力值/矢量、三道练习、320 px 无横向溢出、Hash 深链和刷新恢复 20 N 默认值。
 
 ## 历史批次：求一个数量的百分之几
 
