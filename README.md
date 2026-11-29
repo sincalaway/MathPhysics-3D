@@ -1,6 +1,12 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 67 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 32、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-sound-intensity-level`“声音强度与分贝：距离平方反比”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 68 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 33、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-atmospheric-pressure`“大气压与托里拆利水银气压计”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+
+## 当前批次：大气压与托里拆利水银气压计
+
+理想气压计采用 `p_atm=p_top+ρgh≈ρgh`，其中 `h` 是槽内自由液面与管内液面的垂直高度差；管顶压强近似为零时，测得的是大气绝对压强，而不是把 `ρgh` 当作大气压表压。标准大气压 `101325 Pa`、代表水银密度 `13600 kg/m³`、`g=9.81 m/s²` 对应约 `759.47 mm` 水银柱和 `10.33 m` 等效水柱。专属懒加载 SVG 联动压强和液体选择，并明确理想化边界；不模拟天气、海拔、汞蒸气压、毛细效应或读数误差。来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)、[University Physics Volume 1 §14.2](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure)与[Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure)。记录保持草稿，年级教材映射和学科审核待核。
+
+本地验收通过：严格 TypeScript 检查；Vitest 107 个文件、687 项；根路径 Production 构建；Chromium 根路径生产预览 E2E 141/141。构建保留依赖源码提示和超过 500 kB 的分块警告。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
 
 较早批次线膨胀主题验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。该批已推送公开 `main` 并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`）。自动化不等同真实设备触控、读屏、教材映射或学科审核。
 
@@ -25,7 +31,7 @@
 本批本地验收通过：严格 TypeScript 检查；Vitest 103 个文件、658 项；根路径生产预览 Chromium 专项 E2E 3/3 通过，覆盖两种介质和频率联动、三道练习、320 px 无横向溢出及 Hash 深链刷新。根入口 JS 为 686.64 kB（gzip 206.92 kB），声波动画懒加载块为 4.92 kB（gzip 2.03 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。
 
 
-## 当前批次：声音强度与分贝——距离平方反比
+## 上一批：声音强度与分贝——距离平方反比
 
 `junior-sound-intensity-level` 在稳定、恒功率、各向同性理想点声源的自由场条件下，结合 `I=P/(4πr²)` 与 `β=10log₁₀(I/I₀)` 说明距离平方反比和分贝变化。默认 1 m 处 60.0 dB、强度 `1.00×10⁻⁶ W/m²`；距离加倍后强度为 `2.50×10⁻⁷ W/m²`、声强级为 53.98 dB（下降约 6.02 dB）。声强级不等同声压级或主观响度；反射、吸收、混响、噪声和多声源不在本模型内。来源：[OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)、[章节总结](https://openstax.org/books/college-physics/pages/17-section-summary)和[练习](https://openstax.org/books/college-physics/pages/17-problems-exercises)。记录保持 `draft`、`lastReviewed=null`，课程映射与学科审核待核。
 
@@ -125,7 +131,13 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 67 structured records: 23 primary math, 4 junior math, 2 senior math, 32 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-sound-intensity-level`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 68 structured records: 23 primary math, 4 junior math, 2 senior math, 33 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-atmospheric-pressure`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
+
+## Current batch: Atmospheric pressure and Torricelli’s mercury barometer
+
+The ideal barometer model uses `p_atm=p_top+ρgh≈ρgh`, with `h` defined as the vertical difference between the reservoir surface and the liquid surface in the tube. When the tube-top pressure is approximately zero, the column balances atmospheric **absolute** pressure; `ρgh` is not mislabeled as atmospheric gauge pressure. At `101,325 Pa`, representative mercury density `13,600 kg/m³`, and `g=9.81 m/s²`, the model gives about `759.47 mm` of mercury or an equivalent `10.33 m` water column. The lazy SVG links pressure and liquid selection and states its idealized limits; it does not model weather, altitude, mercury vapor pressure, capillarity, or reading error. Sources: [College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement), [University Physics Volume 1 §14.2](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure), and [Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure). This topic remains a draft; grade/textbook mapping and subject review are pending.
+
+Local acceptance passed: strict TypeScript checking; 687 Vitest tests in 107 files; a root-path production build; and 141/141 Chromium E2E tests against the root-path production preview. The build retains a dependency-source notice and a chunk-size warning for chunks over 500 kB. Automation is not a substitute for real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
 
 Earlier linear-expansion batch acceptance: strict TypeScript checking passed; 592 Vitest tests in 96 files and 122 Chromium E2E tests on both the development server and root-path production preview passed. That batch is on public `main` and live in Cloudflare Pages Production (deployment `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`, source commit `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`). Automated checks do not replace real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
 
@@ -150,7 +162,7 @@ Local acceptance passed: strict TypeScript checking; 639 Vitest tests in 101 fil
 Local acceptance passed: strict TypeScript checking; 658 Vitest tests in 103 files; and all three focused Chromium E2E checks against the root-path production preview, covering medium and frequency updates, three exercises, hash-link refresh, and no overflow at 320 px. The root entry bundle is 686.64 kB (gzip 206.92 kB), and the lazy sound-wave animation chunk is 4.92 kB (gzip 2.03 kB); Zod comment and large Three.js chunk warnings remain.
 
 
-## Current batch: Sound intensity and decibels — inverse-square distance relationship
+## Previous batch: Sound intensity and decibels — inverse-square distance relationship
 
 `junior-sound-intensity-level` models a steady, constant-power, isotropic ideal point source in a free field, using `I=P/(4πr²)` and `β=10log₁₀(I/I₀)`. At the default 1 m reference distance, 60.0 dB corresponds to `1.00×10⁻⁶ W/m²`; doubling the distance gives `2.50×10⁻⁷ W/m²` and 53.98 dB, a drop of about 6.02 dB. Sound intensity level is not sound-pressure level or perceived loudness. Reflection, absorption, reverberation, background noise, and multiple sources are excluded. Sources: [OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level), [chapter summary](https://openstax.org/books/college-physics/pages/17-section-summary), and [exercises](https://openstax.org/books/college-physics/pages/17-problems-exercises). This record remains a draft; grade/textbook mapping and subject review are pending.
 

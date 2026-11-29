@@ -5,12 +5,12 @@ const title = '杠杆平衡条件与力臂';
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('lever-balance-readout');
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示66条知识点和初中物理三十一项，可进入杠杆主题', async ({ page }) => {
+test('首页显示68 条知识点和初中物理三十三项，可进入杠杆主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('66');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('30');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有31项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('68');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('33');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有33项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-lever-balance$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

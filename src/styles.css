@@ -331,12 +331,13 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .practice-answer-row input::placeholder { color: var(--faint); }
 .practice-submit { padding: 0 13px; border: 1px solid rgba(112,216,192,.3); border-radius: 5px; color: var(--accent); background: rgba(112,216,192,.08); font-size: 10px; cursor: pointer; }
 .practice-submit:hover { background: rgba(112,216,192,.15); }
-.practice-feedback { display: grid; grid-template-columns: 18px 1fr 28px; align-items: start; gap: 8px; padding: 11px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
+.practice-feedback { display: grid; grid-template-columns: 18px minmax(0, 1fr) 28px; align-items: start; gap: 8px; min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
 .practice-feedback.is-correct { border-color: rgba(112,216,192,.25); color: var(--accent); background: rgba(112,216,192,.05); }
 .practice-feedback.is-incorrect { border-color: rgba(255,144,124,.25); color: var(--danger); background: rgba(255,144,124,.045); }
 .practice-feedback > svg { margin-top: 1px; }
 .practice-feedback strong { font-size: 10px; }
-.practice-feedback p { margin: 5px 0 0; color: var(--muted); line-height: 1.65; }
+.practice-feedback > div { min-width: 0; overflow-wrap: anywhere; }
+.practice-feedback p { margin: 5px 0 0; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
 .practice-feedback small { display: block; margin-top: 6px; color: var(--faint); line-height: 1.5; }
 .practice-reset { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: transparent; cursor: pointer; }
 .practice-reset:hover { color: var(--accent); }
@@ -1250,4 +1251,49 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .echo-distance-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .echo-distance-readouts div { padding: 7px; }
   .echo-distance-note { font-size: 8px; }
+}
+
+/* Atmospheric-pressure barometer animation */
+.atmospheric-pressure-stage { min-height: 360px; display: flex; flex-direction: column; gap: 10px; padding: 12px; color: #e7edf4; background: #111d2c; }
+.atmospheric-pressure-svg { display: block; width: 100%; height: auto; max-height: 320px; margin: auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.atmospheric-pressure-title { fill: #e6f0f5; font-size: 14px; font-weight: 600; }
+.atmospheric-pressure-label { fill: #c5d2dc; font: 10px 'DM Mono', monospace; }
+.atmospheric-pressure-small-note { fill: #8293a3; font-size: 8px; }
+.atmospheric-pressure-tube { fill: rgba(180,204,224,.08); stroke: #d0dfeb; stroke-width: 2; }
+.atmospheric-pressure-reservoir { fill: #18293a; stroke: #d0dfeb; stroke-width: 2; }
+.atmospheric-pressure-mercury { fill: url(#atmospheric-pressure-mercury-fill); }
+.atmospheric-pressure-water { fill: url(#atmospheric-pressure-water-fill); }
+.atmospheric-pressure-free-surface,.atmospheric-pressure-column-surface { stroke: #f1cf83; stroke-width: 2; }
+.atmospheric-pressure-height-line { stroke: #f1cf83; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.atmospheric-pressure-height-tick { stroke: #f1cf83; stroke-width: 1.5; }
+.atmospheric-pressure-height-symbol { fill: #f1cf83; font: italic 17px Georgia, serif; }
+.atmospheric-pressure-liquid-label { fill: #fff; font-size: 9px; font-weight: 600; }
+.atmospheric-pressure-air-arrow { fill: none; stroke: #70d8c0; stroke-width: 1.5; }
+.atmospheric-pressure-divider { stroke: rgba(190,213,239,.2); stroke-width: 1; }
+.atmospheric-pressure-equation { fill: #f0c66f; font: 17px Georgia, serif; }
+.atmospheric-pressure-result { fill: #70d8c0; font: 17px 'DM Mono', monospace; font-weight: 600; }
+.atmospheric-pressure-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.atmospheric-pressure-step { min-width: 0; padding: 5px 7px; border-radius: 4px; color: #91a5b7; background: rgba(255,255,255,.025); font-size: 9px; line-height: 1.4; }
+.atmospheric-pressure-step.is-active { color: #111d2c; background: #70d8c0; font-weight: 600; }
+.atmospheric-pressure-readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.atmospheric-pressure-readout div { display: grid; gap: 4px; min-width: 0; padding: 8px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.atmospheric-pressure-readout span { color: #91a5b7; font-size: 9px; }
+.atmospheric-pressure-readout strong { color: #e6f3f2; font: 11px 'DM Mono', monospace; overflow-wrap: anywhere; }
+.atmospheric-pressure-readout div:first-child strong { color: #70d8c0; }
+.atmospheric-pressure-stage .physics-caption { margin: 0; color: #8293a3; font-size: 9px; line-height: 1.65; }
+@media (max-width: 520px) {
+  .atmospheric-pressure-stage { min-height: 300px; padding: 7px; gap: 7px; }
+  .atmospheric-pressure-svg { max-height: none; }
+  .atmospheric-pressure-title { font-size: 11px; }
+  .atmospheric-pressure-label { font-size: 8px; }
+  .atmospheric-pressure-small-note { font-size: 7px; }
+  .atmospheric-pressure-equation { font-size: 13px; }
+  .atmospheric-pressure-result { font-size: 13px; }
+  .atmospheric-pressure-steps { gap: 4px; }
+  .atmospheric-pressure-step { padding: 4px; font-size: 8px; }
+  .atmospheric-pressure-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .atmospheric-pressure-readout div { padding: 6px; }
+  .atmospheric-pressure-readout span { font-size: 8px; }
+  .atmospheric-pressure-readout strong { font-size: 9px; }
+  .atmospheric-pressure-stage .physics-caption { font-size: 8px; }
 }

@@ -13,7 +13,7 @@ test('首页计数更新，并可进入平均数草稿主题', async ({ page }) 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('66');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('68');
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('23');
   const topicLink = page.getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();

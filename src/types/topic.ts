@@ -54,6 +54,7 @@ export const AnimationTypeSchema = z.enum([
   'echo-distance-2d',
   'sound-wave-relation-2d',
   'sound-intensity-level-2d',
+  'atmospheric-pressure-2d',
   'refraction-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',

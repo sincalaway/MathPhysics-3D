@@ -56,6 +56,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'echo-distance-2d': lazy(() => import('./EchoDistanceAnimation')),
   'sound-wave-relation-2d': lazy(() => import('./SoundWaveRelationAnimation')),
   'sound-intensity-level-2d': lazy(() => import('./SoundIntensityLevelAnimation')),
+  'atmospheric-pressure-2d': lazy(() => import('./AtmosphericPressureAnimation')),
   'refraction-2d': lazy(() => import('./RefractionAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'solid-pressure-2d': lazy(() => import('./SolidPressureAnimation')),

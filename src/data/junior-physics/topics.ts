@@ -22,7 +22,7 @@ import { juniorSpringElasticPotentialEnergyTopic } from './spring-elastic-potent
 import { juniorEchoDistanceTopic } from './echo-distance.topic';
 import { juniorSoundWaveRelationTopic } from './sound-wave-relation.topic';
 import { juniorSoundIntensityLevelTopic } from './sound-intensity-level.topic';
-
+import { juniorAtmosphericPressureTopic } from './atmospheric-pressure.topic';
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
   url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf',
@@ -479,4 +479,4 @@ const juniorPhysicsRecords = [
 
 export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic, juniorPlaneMirrorImageTopic, juniorConvergingLensRealImageTopic, juniorConvergingLensVirtualImageTopic, juniorDivergingLensVirtualImageTopic, juniorMixedSeriesParallelCircuitTopic, juniorJouleHeatingTopic, juniorSpecificHeatTemperatureChangeTopic, juniorThermalEquilibriumMixingTopic, juniorLatentHeatOfFusionTopic, juniorLinearThermalExpansionTopic]
   .map((topic) => TopicSchema.parse(topic))
-  .concat(TopicSchema.parse(juniorHookesLawTopic), TopicSchema.parse(juniorSpringElasticPotentialEnergyTopic), TopicSchema.parse(juniorEchoDistanceTopic), TopicSchema.parse(juniorSoundWaveRelationTopic), TopicSchema.parse(juniorSoundIntensityLevelTopic));
+  .concat(TopicSchema.parse(juniorHookesLawTopic), TopicSchema.parse(juniorSpringElasticPotentialEnergyTopic), TopicSchema.parse(juniorEchoDistanceTopic), TopicSchema.parse(juniorSoundWaveRelationTopic), TopicSchema.parse(juniorSoundIntensityLevelTopic), TopicSchema.parse(juniorAtmosphericPressureTopic));

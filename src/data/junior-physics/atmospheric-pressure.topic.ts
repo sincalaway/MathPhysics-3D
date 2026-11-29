@@ -1,0 +1,61 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorAtmosphericPressureTopic: Topic = {
+  id: 'junior-atmospheric-pressure',
+  title: '大气压与托里拆利水银气压计',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '年级与教材待核',
+  chapter: '压强 · 大气压强',
+  formulaLatex: 'p_{\\mathrm{atm}}=p_{\\mathrm{top}}+\\rho gh\\approx\\rho gh;\\qquad h=\\frac{p_{\\mathrm{atm}}}{\\rho g}',
+  summary: '理想静止液柱中，托里拆利管顶压强近似为零，因此大气绝对压强由液柱静压平衡：p_atm≈ρgh。标准大气压对应约 760 mm 水银柱；若用水则需约 10.3 m 高的水柱。',
+  variables: [
+    { symbol: 'p_atm', name: '大气绝对压强', unit: 'Pa；1 Pa = 1 N/m²' },
+    { symbol: 'p_top', name: '管内液柱上方的压强（近似真空时近似为零）', unit: 'Pa' },
+    { symbol: 'ρ', name: '气压计液体的均匀密度', unit: 'kg/m³；水银约 13,600，水约 1,000' },
+    { symbol: 'g', name: '重力加速度（本模型取常量）', unit: 'm/s²；取 9.81' },
+    { symbol: 'h', name: '槽内自由液面与管内液面之间的垂直高度差', unit: 'm；也可换算为 mm Hg' },
+  ],
+  conditions: [
+    '只研究液体静止、密度均匀、气压计管竖直且液柱连续的理想模型；液柱上下端压强关系为 p_bottom=p_top+ρgh。',
+    '托里拆利水银气压计中，水银槽自由液面受大气压，封闭管顶近似真空，所以 p_atm=p_top+ρ_Hggh≈ρ_Hgg h。这里测得的是大气绝对压强；不能把 ρgh 称作“大气压的表压”。',
+    'h 是水银槽自由液面与玻璃管内水银液面之间的垂直高度差，不是玻璃管总长或沿管长度；管顶近似真空是理想化，忽略水银蒸气压。',
+    '标准大气压取 101,325 Pa，水银密度取 13,600 kg/m³，水密度取 1,000 kg/m³，g 取 9.81 m/s²；这些是模型代表值。计算得水银柱 0.75947 m（约 759.47 mm，常说约 760 mm），等效水柱 10.32875 m（约 10.3 m）。',
+    '在管顶压强近似为零时，可将气压计关系写作 p_atm≈ρgh；更一般的静止液体关系须保留表面压强 p_bottom=p_surface+ρgΔh。若两端都与大气相通，比较压强时大气压会抵消。',
+    '大气压参数 80–110 kPa 仅为交互范围，不代表天气或海拔模型；液体选项为水银或水。模型不模拟当地重力、天气、海拔、温度导致的密度变化、毛细效应、液面读数误差或管径影响。',
+    '动画图示为概念剖面，液柱高度不按水银与水之间的真实比例绘制；讲解进度不表示真实实验时间。真实仪器还会受汞蒸气压、毛细管效应、温度和读数误差影响。',
+  ],
+  derivation: [
+    '取气压计管内静止液柱的上端和下端。静止、密度均匀液体中，向下深度差 h 对应压强增量 ρgh，因此 p_bottom=p_top+ρgh。',
+    '下端与水银槽自由液面处在同一水平面且属于同一静止水银，压强相同；槽面受大气压，所以 p_bottom=p_atm。',
+    '托里拆利装置的管顶近似真空，p_top≈0，代入得 p_atm≈ρ_Hggh，故 h≈p_atm/(ρ_Hgg)。这是以液柱静压测量大气绝对压强。',
+    '标准大气压下，用水银 ρ_Hg=13,600 kg/m³ 和 g=9.81 m/s² 得 h≈101,325/(13,600×9.81)=0.75947 m≈760 mm；用水 ρ_water=1,000 kg/m³ 则需 h≈10.32875 m≈10.3 m。',
+    '水银密度约为水的 13.6 倍，因此同一压强下水银柱高度约为水柱高度的 1/13.6。实际水柱气压计还需处理水蒸气压等因素，不在本理想模型中。',
+  ],
+  parameters: [
+    { key: 'atmosphericPressureKPa', label: '大气压强 p_atm', min: 80, max: 110, step: 0.001, initial: 101.325, unit: 'kPa' },
+    { key: 'liquidMode', label: '气压计液体', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '水银' }, { value: 1, label: '水（等效比较）' }] },
+  ],
+  animationType: 'atmospheric-pressure-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '若大气压为 101,325 Pa，水银密度取 13,600 kg/m³，g=9.81 m/s²，理想气压计中的水银柱高度约是多少？',
+    answer: '0.75947 m，约 759.47 mm（约 760 mm）',
+    explanation: '管顶近似真空，p_atm≈ρ_Hgg h，所以 h≈101,325÷(13,600×9.81)=0.75947 m。垂直高度是槽内自由液面到管内液面的高度差。',
+  }],
+  exercises: [
+    { id: 'junior-atmospheric-pressure-1', prompt: '大气压为 101,325 Pa，水银密度取 13,600 kg/m³，g=9.81 m/s²。理想托里拆利气压计的水银柱高约多少毫米？按 0.01 mm 取值。', answer: '759.47', explanation: 'h=p_atm/(ρg)=101325/(13600×9.81)=0.7594666 m=759.47 mm。' },
+    { id: 'junior-atmospheric-pressure-2', prompt: '在 101,325 Pa 的大气压下，用水（ρ=1,000 kg/m³）代替水银，取 g=9.81 m/s²，理想平衡水柱约需多高？按 0.01 m 取值。', answer: '10.33', explanation: 'h=p_atm/(ρg)=101325/(1000×9.81)=10.32875 m，约 10.33 m；这说明普通水柱需要很长的管。' },
+    { id: 'junior-atmospheric-pressure-3', prompt: '水银密度取 13,600 kg/m³、g=9.81 m/s²。若气压计水银柱垂直高度为 0.760 m，管顶压强近似为零，则对应大气压约多少帕？取到整数。', answer: '101396', explanation: 'p_atm≈ρgh=13,600×9.81×0.760=101,396 Pa，约 101.4 kPa；这与标准大气压 101,325 Pa 的差异约为 0.07%，源于把高度取整为 760 mm。' },
+  ],
+  relatedTopics: ['junior-liquid-pressure', 'junior-communicating-vessels'],
+  curriculumTags: ['力学', '压强', '大气压强', '托里拆利实验', '气压计', '液柱压强'],
+  textbookVersions: ['义务教育课程标准（2022年版）仅作课程范围参考；具体知识点的教材版本、年级与章节待核对'],
+  sources: [
+    { label: 'OpenStax《College Physics 2e》§11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement', url: 'https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement', note: '核对绝对压强/表压定义和液柱气压计以液柱静压测大气压的关系；来源仅作一般物理概念参考。' },
+    { label: 'OpenStax《University Physics Volume 1》§14.2 Measuring Pressure', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure', note: '交叉核对静止流体压强、托里拆利水银气压计、管顶近真空及约 760 mm Hg 的关系；仅作一般物理概念参考。' },
+    { label: 'OpenStax《Chemistry 2e》§9.1 Gas Pressure', url: 'https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure', note: '核对托里拆利水银气压计及约 760 mm Hg 的标准大气压示例；不据此推断中国教材映射。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

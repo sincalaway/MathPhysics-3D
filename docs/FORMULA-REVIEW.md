@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 67 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 32 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系与声强分贝主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 68 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 33 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系、声强分贝与托里拆利气压计主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -343,3 +343,16 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 默认复算：`k=40 N/m、x=+0.050 m` 时 `Uₛ=½×40×0.050²=0.050 J`；`x=−0.050 m` 因平方相同也为 `0.050 J`；`x=0` 时 `Uₛ=0`。主题练习答案为 `0.05 J、0.04 J、0.05 m`，分别由 `½×40×0.050²`、`½×50×(−0.040)²` 和 `|x|=√(2×0.10/80)` 得到。来源：[OpenStax College Physics 2e §7.4 Conservative Forces and Potential Energy](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [University Physics Volume 1 §8.1 Potential Energy of a System](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)，仅作一般关系参考，不声称中国教材映射或学科审核。
 
 本批仍为 `draft`、`lastReviewed=null`；本地验证：严格 TypeScript 检查通过，Vitest 99 个文件/623 项通过，根路径生产预览 E2E 128/128 通过。实现提交 `ca70388b79223b438a7463ea34f79ec858981eb7` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`）。正式域名和部署别名均通过线上专项检查；自动化验证不等同教材版本核验或教师/学科专家审核。
+
+
+## 当前批次公式核对：大气压与托里拆利水银气压计
+
+### 工程自动化验收
+
+严格 TypeScript 检查通过；Vitest 107 个文件、687 项通过；根路径生产预览 Chromium E2E 141/141 通过。该验收仅说明代码和交互自动化结果，不代表来源、教材映射或学科审核。
+
+理想静止液柱满足 `p_bottom=p_top+ρgh`，其中 `h` 沿重力方向所对应的垂直高度差，不是玻璃管总长或沿管长度。托里拆利装置中，管内液柱下端与槽面同高、同一静止液体压强相等；槽面承受大气压，管顶在理想模型中近似真空，所以 `p_atm≈ρ_Hggh`，更一般的边界需保留 `p_top`。这里得到的是大气**绝对压强**；不要把 `ρgh` 称作大气压的表压。若比较两个都受同一大气压作用的自由液面，该共同外压会抵消。
+
+代表值复算：`101325/(13600×9.81)=0.7594666307 m≈759.47 mm`；以 `ρ_water=1000 kg/m³` 代入，等效水柱为 `10.3287461774 m≈10.33 m`。`760 mm` 是对约 `759.47 mm` 的常用近似。模型忽略管顶汞蒸气压、毛细效应、温度依赖密度、当地重力、天气/海拔变化及读数误差；这些值和边界只支持本草稿的理想演示。
+
+来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement) 用于核对绝对压强/表压及液柱测压概念；[University Physics Volume 1 §14.2 Measuring Pressure](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure) 用于核对静止流体深度压强、托里拆利气压计及管顶近真空；[OpenStax Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure) 用于交叉核对托里拆利气压计与约 760 mm Hg 的标准示例。来源不表示中国教材映射、年级确认或学科审签；主题保持 `draft`、`lastReviewed=null`。
