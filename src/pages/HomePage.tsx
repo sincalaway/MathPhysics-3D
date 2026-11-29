@@ -59,6 +59,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'joule-heating-2d': Gauge,
   'specific-heat-2d': Gauge,
   'thermal-equilibrium-mixing-2d': Thermometer,
+  'latent-heat-of-fusion-2d': Thermometer,
   'liquid-pressure-2d': Gauge,
   'solid-pressure-2d': Gauge,
   'lever-balance-2d': Scale,
@@ -121,6 +122,7 @@ const animationLabels: Record<AnimationType, string> = {
   'joule-heating-2d': '焦耳定律与电流的热效应',
   'specific-heat-2d': '比热容与温度变化',
   'thermal-equilibrium-mixing-2d': '同种液体混合后的热平衡',
+  'latent-heat-of-fusion-2d': '冰在熔点熔化时的潜热',
   'liquid-pressure-2d': '液柱压强与深度关系',
   'solid-pressure-2d': '固体接触面平均压强',
   'lever-balance-2d': '杠杆力臂与力矩平衡',
@@ -307,7 +309,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
             <h2 id="junior-physics-catalog-heading">初中物理 · 已有{juniorPhysicsTopics.length}项</h2>
-            <p>密度、光的反射、电路、浮力与浮沉初始判据、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率、理想动滑轮，以及焦耳热和比热容升温各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
+            <p>密度、光的反射、电路、浮力与浮沉初始判据、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率、理想动滑轮，以及焦耳热、比热容升温和冰在熔点熔化的潜热各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
@@ -329,7 +331,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-      <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联仅覆盖指定的 R₁+(R₂∥R₃) 理想稳态电阻网络；动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模。比热容只示范无相变且 c 近似恒定的吸热升温；热平衡只示范同种水的理想绝热混合；瞬时功率、变力或非同向功率、焦耳热仅覆盖恒定欧姆电阻的稳态能量转化；其他压强情形及更广泛的热学、电磁、力学主题仍待后续逐项开发。</p>
+      <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联仅覆盖指定的 R₁+(R₂∥R₃) 理想稳态电阻网络；动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模。比热容只示范无相变且 c 近似恒定的吸热升温；热平衡只示范同种水的理想绝热混合；熔化潜热只示范 0°C 纯冰在标准大气压下的冰水相变；瞬时功率、变力或非同向功率、焦耳热仅覆盖恒定欧姆电阻的稳态能量转化；其他压强情形及更广泛的热学、电磁、力学主题仍待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">

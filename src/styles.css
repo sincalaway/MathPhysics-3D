@@ -1027,3 +1027,13 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .thermal-equilibrium-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
   .thermal-equilibrium-readouts > div { padding: 0.55rem; }
 }
+
+
+/* Latent heat of fusion animation */
+.latent-fusion-stage { min-height: 350px; padding: 12px 14px 14px; color: #e7edf4; background: #111d2c; }
+.latent-fusion-visual { display: block; width: min(100%, 720px); height: auto; max-height: 285px; margin: auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.latent-fusion-heading { fill: #e6f0f5; font-size: 17px; font-weight: 600; }.latent-fusion-temperature { fill: #f0c66f; font-size: 12px; }.latent-fusion-ice-tray,.latent-fusion-water-tray { stroke: rgba(190,213,239,.18); stroke-width: 1; fill: rgba(255,255,255,.025); }.latent-fusion-water-tray { fill: rgba(115,200,255,.045); }
+.latent-fusion-ice { fill: #d9f4ff; stroke: #9cd9ee; stroke-width: 1; opacity: .95; transition: y .2s, height .2s; }.latent-fusion-water { fill: #4aaed0; stroke: #8bdcf2; stroke-width: 1; opacity: .78; transition: y .2s, height .2s; }.latent-fusion-label { fill: #e6f0f5; font-size: 13px; font-weight: 600; }.latent-fusion-caption { fill: #9aabba; font-size: 10px; }.latent-fusion-arrow { fill: #70d8c0; font-size: 31px; }.latent-fusion-fraction { fill: #f2f6fa; font: 18px 'DM Mono', monospace; }
+.latent-fusion-readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 5px; }.latent-fusion-readouts div { display: grid; gap: 4px; padding: 9px 10px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }.latent-fusion-readouts span { color: #92a4b6; font-size: 9px; }.latent-fusion-readouts strong { color: #e6f3f2; font: 12px 'DM Mono', monospace; }
+.latent-fusion-step,.latent-fusion-equation { margin: 11px 0 0; color: #a9bbc9; font-size: 10px; line-height: 1.6; }.latent-fusion-equation { color: #70d8c0; font-family: 'DM Mono', monospace; }.latent-fusion-note { margin: 7px 0 0; color: #8293a3; font-size: 9px; line-height: 1.6; }
+@media (max-width: 470px) { .latent-fusion-stage { min-height: 280px; padding: 8px 8px 12px; }.latent-fusion-heading { font-size: 14px; }.latent-fusion-readouts { grid-template-columns: repeat(2, 1fr); gap: 5px; }.latent-fusion-readouts div { padding: 7px 6px; }.latent-fusion-readouts strong { font-size: 10px; }.latent-fusion-step,.latent-fusion-equation { font-size: 9px; } }
