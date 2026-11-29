@@ -1,0 +1,63 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorDivergingLensVirtualImageTopic: Topic = {
+  id: 'junior-diverging-lens-virtual-image',
+  title: '理想凹透镜成像：正立、缩小的虚像',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级常见编排参考',
+  chapter: '光现象 · 透镜成像',
+  formulaLatex: '\\frac{1}{f}=\\frac{1}{d_{\\mathrm{o}}}+\\frac{1}{d_{\\mathrm{i}}},\\qquad m=\\frac{h_{\\mathrm{i}}}{h_{\\mathrm{o}}}=-\\frac{d_{\\mathrm{i}}}{d_{\\mathrm{o}}}',
+  summary: '空气中的理想薄凹透镜是发散透镜，带符号焦距 f<0。直立实物发出的折射光离开透镜后彼此发散，其物侧反向延长线相交于正立、缩小的虚像。',
+  variables: [
+    { symbol: 'f', name: '发散透镜的带符号焦距（负值）', unit: 'm' },
+    { symbol: 'dₒ', name: '实物到透镜中心的距离（取正）', unit: 'm' },
+    { symbol: 'dᵢ', name: '有符号像距（虚像为负，位于物体同侧）', unit: 'm' },
+    { symbol: 'hₒ', name: '直立物体高度（光轴上方取正）', unit: 'm' },
+    { symbol: 'hᵢ', name: '带符号像高（正立像为正）', unit: 'm' },
+    { symbol: 'm', name: '带符号线放大率 hᵢ/hₒ', unit: '无量纲' },
+  ],
+  conditions: [
+    '只讨论空气中的理想薄凹透镜（发散透镜）和直立实物；采用实物为正的薄透镜符号约定：f<0、dₒ>0、hₒ>0。交互范围 f=−1.0 至 −0.5 m、dₒ=0.8–4.0 m、hₒ=0.5–2.0 m；所有有限正物距组合均有效。',
+    '薄透镜公式为 1/f=1/dₒ+1/dᵢ；负像距 dᵢ<0 表示虚像位于透镜与物体同侧。对任意有限 dₒ>0，dₒ−f=dₒ+|f|>0，不会出现像距发散的焦点奇点。',
+    '放大率 m=hᵢ/hₒ=−dᵢ/dₒ=|f|/(dₒ+|f|)，因此 0<m<1；正号表示正立，绝对值小于 1 表示缩小，hᵢ=mhₒ>0。像还位于物侧焦点与透镜之间，且 |dᵢ|<dₒ。',
+    '透镜后的实际折射光线彼此发散；虚线反向延长线不是传播中的实际光线，它们在物体同侧交于虚像位置。虚像不能由这些光线直接投射到屏幕。',
+    '当 dₒ→∞ 时，dᵢ→f（从负侧趋近）、m→0；当 dₒ→0⁺ 时，dᵢ→0⁻、m→1⁻。这些是理想极限，不是有限正物距处的焦点边界。',
+    '动画用三条近轴主光线作二维示意：平行入射光折射后看似来自物侧焦点；通过光心的光线近似不偏折；指向像侧焦点的入射光折射后平行光轴。图形不模拟厚度、像差、色散、孔径、光强或真实清晰度。',
+  ],
+  derivation: [
+    '采用 1/f=1/dₒ+1/dᵢ，整理得 dᵢ=fdₒ/(dₒ−f)。由于 f<0、dₒ>0，分子小于零而分母 dₒ−f=dₒ+|f| 大于零，所以 dᵢ<0，像在物体同侧且是虚像。',
+    '写成绝对值可得 dᵢ=−|f|dₒ/(dₒ+|f|)。对正的有限物距，|dᵢ|<|f| 且 |dᵢ|<dₒ，因此虚像位于物侧焦点与透镜之间，也比物体更靠近透镜。',
+    '由物像相似三角形，m=hᵢ/hₒ=−dᵢ/dₒ=|f|/(dₒ+|f|)。分母大于分子，故 0<m<1；正放大率表示像正立，放大率小于 1 表示像缩小。',
+    '物体顶端发出的平行光经凹透镜折射后向外发散，反向延长线指向物侧焦点；另一条通过光心的主光线近似不偏折。它们的物侧延长线交于同一个像点，确定正立虚像。',
+    '第三条指向像侧焦点的入射光折射后平行于光轴；其反向延长线也经过同一虚像位置。三条真实折射光线并未在像点相交，因此像不能直接投屏。',
+  ],
+  parameters: [
+    { key: 'focalLength', label: '有符号焦距 f', min: -1, max: -0.5, step: 0.1, initial: -1, unit: 'm' },
+    { key: 'objectDistance', label: '物距 dₒ', min: 0.8, max: 4, step: 0.2, initial: 2, unit: 'm' },
+    { key: 'objectHeight', label: '物高 hₒ', min: 0.5, max: 2, step: 0.5, initial: 1, unit: 'm' },
+  ],
+  animationType: 'diverging-lens-image-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '理想薄凹透镜的带符号焦距为 −1.0 m，直立物体高 1.0 m，物距为 2.0 m。求有符号像距、放大率和像高，并判断像的性质。',
+    answer: '像距约 −0.67 m；m≈0.33；像高约 0.33 m；虚像、正立、缩小',
+    explanation: 'dᵢ=fdₒ/(dₒ−f)=(−1.0×2.0)/(2.0−(−1.0))=−2/3 m≈−0.67 m。m=−dᵢ/dₒ=1/3≈0.33，hᵢ=mhₒ≈0.33 m。负像距表示像在物体同侧；正放大率表示正立，且 m<1 表示缩小。',
+  }],
+  exercises: [
+    { id: 'junior-diverging-lens-virtual-image-1', prompt: '薄凹透镜焦距 f=−10 cm，实物距 dₒ=10 cm。有符号像距是多少厘米？请输入数值。', answer: '-5', explanation: 'dᵢ=fdₒ/(dₒ−f)=(−10×10)/(10−(−10))=−5 cm；负号表示虚像在物体同侧。' },
+    { id: 'junior-diverging-lens-virtual-image-2', prompt: '薄凹透镜焦距 f=−12 cm，实物距 dₒ=12 cm。带符号放大率 m 是多少？请输入数值。', answer: '0.5', explanation: 'dᵢ=(−12×12)/(12−(−12))=−6 cm；m=−dᵢ/dₒ=−(−6)/12=0.5，像正立且缩小。' },
+    { id: 'junior-diverging-lens-virtual-image-3', prompt: '薄凹透镜焦距 f=−8 cm，实物距 dₒ=8 cm，物高 hₒ=3 cm。带符号像高是多少厘米？请输入数值。', answer: '1.5', explanation: 'dᵢ=(−8×8)/(8−(−8))=−4 cm；m=−dᵢ/dₒ=0.5，所以 hᵢ=mhₒ=0.5×3=1.5 cm，正号表示正立。' },
+  ],
+  relatedTopics: ['junior-converging-lens-real-image', 'junior-converging-lens-virtual-image'],
+  curriculumTags: ['光现象', '透镜成像', '凹透镜', '发散透镜', '薄透镜', '虚像', '放大率'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体教材版本、年级和单元仍待核。' },
+    { label: 'OpenStax《University Physics Volume 3》§2.4 Thin Lenses', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses', note: '核对薄透镜符号约定、三条主光线，以及发散透镜对正物距形成同侧正立虚像；仅作通用物理方法参考。' },
+    { label: 'OpenStax《College Physics 2e》§25.6 Image Formation by Lenses', url: 'https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses', note: '核对凹/发散透镜形成同侧正立缩小虚像、负像距和正且小于 1 的放大率；不代表中国教材映射或人工学科审核。' },
+    { label: 'Richard Fitzpatrick（University of Texas at Austin），Image Formation by Thin Lenses', url: 'https://farside.ph.utexas.edu/teaching/316/lectures/node141.html', note: '交叉核对发散透镜 f<0、dᵢ<0、m=−dᵢ/dₒ，以及像始终虚、正立、缩小和焦点极限；仅作方法参考。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

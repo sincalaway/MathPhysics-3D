@@ -37,6 +37,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),
   'converging-lens-real-image-2d': lazy(() => import('./ConvergingLensRealImageAnimation')),
   'converging-lens-virtual-image-2d': lazy(() => import('./ConvergingLensVirtualImageAnimation')),
+  'diverging-lens-image-2d': lazy(() => import('./DivergingLensImageAnimation')),
   'ohms-law-2d': lazy(() => import('./OhmsLawAnimation')),
   'series-parallel-circuit-2d': lazy(() => import('./SeriesParallelCircuitAnimation')),
   'archimedes-buoyancy-2d': lazy(() => import('./ArchimedesBuoyancyAnimation')),

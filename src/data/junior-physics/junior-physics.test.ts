@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(20);
+  it('只录入二十一个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(21);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -26,6 +26,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-plane-mirror-image',
       'junior-converging-lens-real-image',
       'junior-converging-lens-virtual-image',
+      'junior-diverging-lens-virtual-image',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -287,7 +288,28 @@ describe('阶段五初中物理首批内容', () => {
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('二十个主题都可从全局知识库按 ID 查到', () => {
+  it('凹透镜主题明确负焦距约定、像的性质和来源', () => {
+    const divergingLens = juniorPhysicsTopics.find((topic) => topic.id === 'junior-diverging-lens-virtual-image');
+    expect(divergingLens).toBeDefined();
+    expect(divergingLens?.animationType).toBe('diverging-lens-image-2d');
+    expect(divergingLens?.formulaLatex).toContain('d_{\\mathrm{i}}');
+    expect(divergingLens?.conditions.join(' ')).toContain('f<0');
+    expect(divergingLens?.conditions.join(' ')).toContain('0<m<1');
+    expect(divergingLens?.conditions.join(' ')).toContain('不能由这些光线直接投射到屏幕');
+    expect(divergingLens?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'focalLength', min: -1, max: -0.5, initial: -1 }),
+      expect.objectContaining({ key: 'objectDistance', min: 0.8, max: 4, initial: 2 }),
+      expect.objectContaining({ key: 'objectHeight', min: 0.5, max: 2, initial: 1 }),
+    ]));
+    expect(divergingLens?.examples[0]?.answer).toContain('−0.67 m');
+    expect(divergingLens?.exercises.map((exercise) => exercise.answer)).toEqual(['-5', '0.5', '1.5']);
+    expect(divergingLens?.sources.some((source) => source.url?.includes('/25-6-image-formation-by-lenses'))).toBe(true);
+    expect(divergingLens?.sources.some((source) => source.url?.includes('farside.ph.utexas.edu/teaching/316/lectures/node141.html'))).toBe(true);
+    expect(divergingLens?.reviewStatus).toBe('draft');
+    expect(divergingLens?.lastReviewed).toBeNull();
+  });
+
+  it('二十一个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

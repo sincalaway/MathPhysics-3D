@@ -870,6 +870,35 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 @media (max-width: 760px) { .converging-lens-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
 @media (max-width: 470px) { .converging-lens-stage { gap: 7px; }.converging-lens-visual { max-height: 205px; }.converging-lens-virtual-visual { max-height: 205px; }.converging-lens-readouts { gap: 5px; }.converging-lens-readouts > div { padding: 7px 5px; }.converging-lens-readouts span { font-size: 8px; }.converging-lens-readouts strong,.converging-lens-classification,.converging-lens-step { font-size: 8px; }.converging-lens-ray-label { font-size: 8px; } }
 
+/* Junior physics: ideal diverging-lens rays and same-side virtual image. */
+.diverging-lens-stage { gap: 9px; }
+.diverging-lens-visual { width: 100%; max-height: 320px; }
+.diverging-lens-object-side { fill: rgba(112,216,192,.018); }
+.diverging-lens-image-side { fill: rgba(182,170,255,.025); }
+.diverging-lens-axis { stroke: rgba(190,213,239,.34); stroke-width: 1; }
+.diverging-lens-element { fill: rgba(194,186,255,.07); stroke: #c2baff; stroke-width: 2.2; }
+.diverging-lens-focus { stroke: rgba(255,208,112,.74); stroke-width: 1.4; }
+.diverging-lens-focus-dot { fill: #ffd070; }
+.diverging-lens-object { stroke: #73c8ff; stroke-width: 4; stroke-linecap: round; }
+.diverging-lens-object-arrow { fill: none; stroke: #73c8ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.diverging-lens-virtual-image { stroke: #c2baff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 4; }
+.diverging-lens-virtual-image-arrow { fill: none; stroke: #c2baff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.diverging-lens-ray { stroke: #70d8c0; stroke-width: 2.2; stroke-linecap: round; }
+.diverging-lens-ray--central { stroke: #ffd070; }
+.diverging-lens-extension { stroke: #c2baff; stroke-width: 1.8; stroke-dasharray: 7 5; opacity: .82; }
+.diverging-lens-label { fill: #d7e4ee; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.diverging-lens-heading { fill: #92a4b6; font: 10px 'Noto Sans SC',sans-serif; }
+.diverging-lens-ray-label { fill: #a9c0d2; font: 9px 'Noto Sans SC',sans-serif; }
+.diverging-lens-readouts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.diverging-lens-readouts > div { display: grid; gap: 5px; min-width: 0; padding: 9px 10px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.diverging-lens-readouts span { color: #92a4b6; font-size: 9px; }
+.diverging-lens-readouts strong { color: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; overflow-wrap: anywhere; }
+.diverging-lens-readouts > div:nth-child(5) strong,.diverging-lens-readouts > div:nth-child(6) strong { color: #c2baff; }
+.diverging-lens-classification { margin: 0; padding: 8px 10px; border: 1px solid rgba(182,170,255,.2); border-radius: 5px; color: #d2cbff; background: rgba(182,170,255,.045); font-size: 10px; line-height: 1.55; }
+.diverging-lens-step { margin: 0; padding: 7px 9px; border: 1px solid rgba(112,216,192,.22); border-radius: 5px; color: #70d8c0; background: rgba(112,216,192,.05); font-size: 10px; line-height: 1.55; }
+@media (max-width: 760px) { .diverging-lens-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
+@media (max-width: 470px) { .diverging-lens-stage { gap: 7px; }.diverging-lens-visual { max-height: 205px; }.diverging-lens-readouts { gap: 5px; }.diverging-lens-readouts > div { padding: 7px 5px; }.diverging-lens-readouts span { font-size: 8px; }.diverging-lens-readouts strong,.diverging-lens-classification,.diverging-lens-step { font-size: 8px; }.diverging-lens-ray-label { font-size: 8px; } }
+
 /* Junior physics: plane-mirror image geometry, with real reflected rays kept in front of the mirror. */
 .plane-mirror-image-stage { gap: 9px; }
 .plane-mirror-image-visual { width: 100%; max-height: 270px; }

@@ -35,6 +35,7 @@ export const AnimationTypeSchema = z.enum([
   'plane-mirror-image-2d',
   'converging-lens-real-image-2d',
   'converging-lens-virtual-image-2d',
+  'diverging-lens-image-2d',
   'ohms-law-2d',
   'series-parallel-circuit-2d',
   'archimedes-buoyancy-2d',
