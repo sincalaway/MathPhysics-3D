@@ -27,6 +27,9 @@ test('机械功默认公式、参数变化、进度累计、零值/上界与播�
   await page.goto(topicPath);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   await expect(page.getByRole('math').first()).toBeVisible();
+  await expect(page.getByText('位移进度', { exact: true })).toBeVisible();
+  await expect(page.getByText('时间进度', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('播放速度', { exact: true })).toBeVisible();
   await expect(page.locator('.formula-card .katex-error')).toHaveCount(0);
   await expect(parameter(page, 'force')).toHaveAttribute('min', '0');
   await expect(parameter(page, 'force')).toHaveAttribute('max', '50');

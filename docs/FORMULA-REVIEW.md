@@ -161,4 +161,4 @@
 
 `junior-mechanical-work` 使用机械功定义 `W=Fs`，适用范围为单个恒力、`F≥0`、`s≥0`，且力与直线位移同向（非零时）。零力或零位移均给出 `0 J`。这里的功是该力的功，不自动等同于净功或动能变化；`1 J=1 N·m`，但力矩同样使用 `N·m`，必须区分物理量。方法参考 [OpenStax College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition)，仅用于通用方法核对。非同向力、变力、功率和净功不在本批范围。
 
-专属 SVG 参数为 `F=0–50 N`（步长 5）和目标位移 `0–10 m`（步长 1），默认 `20 N、5 m`，得 `W=100 J`；进度是位移百分比，不表示时间或动力学，零目标位移时起终点重合，图示按总位移归一化。三道练习答案为 `48、0、500`。记录为 `reviewStatus=draft`、`lastReviewed=null`；课程年级教材及学科审核未完成。严格类型检查、301 项单测及开发服务器、根路径预览和正式站各 64 项 Chromium 测试通过；Production 部署 ID `da2f32c3-b82c-4d8b-af6c-d072e1468836`。自动化核对不等于学科审核。
+专属 SVG 参数为 `F=0–50 N`（步长 5）和目标位移 `0–10 m`（步长 1），默认 `20 N、5 m`，得 `W=100 J`；进度是位移百分比，不表示时间或动力学，零目标位移时起终点重合，图示按总位移归一化。三道练习答案为 `48、0、500`。记录为 `reviewStatus=draft`、`lastReviewed=null`；课程年级教材及学科审核未完成。严格类型检查、301 项单测及开发服务器、根路径预览和正式站各 64 项 Chromium 测试通过；Production 部署 ID `ca93f084-de50-4cda-8d22-44c07ef2b2e9`。自动化核对不等于学科审核。
