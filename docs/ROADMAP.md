@@ -54,7 +54,7 @@
 
 ## 阶段五：初中物理首批交付
 
-- 只先实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
+- 阶段五首批实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；后续按小批次扩展至当前 34 个代表性知识点。首批主题分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
 - 新增 3 条初中物理结构化记录、参数控制、推导、示例、练习及来源。课程标准仅作义务教育范围参照；年级与教材册次仍待逐项核对，不能据此声称完成课程映射。
 - 重点边界：密度模型区分 g/cm³ 与 kg/m³，体积用排水前后量筒读数差且要求物体可完整浸没；反射角从法线量起；欧姆模型明确电阻条件不变、理想单回路假设，并显示外电路常规电流从正极到负极。
 - 自动测试覆盖数值函数、Schema/覆盖、动画读数和详情/练习流程。所有记录仍为 `draft`；自动检查不等于教师或学科专家审核。
@@ -88,7 +88,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 68 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 33、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 69 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -100,9 +100,10 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 68 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、33 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 69 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、34 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
+- 当前定滑轮批次（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。
 
 ## 历史批次：求一个数量的百分之几
 
@@ -417,4 +418,4 @@
 - 新增初中物理草稿 `junior-fixed-pulley`；阶段五达到 34 项，结构化记录共 69 条：小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6，工程演示 0 项。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；具体年级、教材映射和学科审核待核。
 - 固定轴理想滑轮仅改变施力方向：`F=T=G=mg`、`s_rope=h`、机械优势为 1、`W_in=Fh=mgh=W_useful`。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m`，得 `F=49 N`、绳端移动 `0.50 m`、输入/有用功均为 `24.5 J`。假设绳轻且不可伸长、滑轮无质量无摩擦、无打滑且匀速/准静态提升；不模拟实际摩擦、转动惯量、起停或加速度。
 - 配有专属懒加载 SVG、纯计算边界检查和三道练习。来源：[OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines) 关于支撑负载绳段数和理想输入/输出功，[Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html) 关于无质量无摩擦理想滑轮，以及 [UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html) 对固定滑轮 1:1 力、等距离和改向的说明；只作物理关系核对，不表示中国教材映射或学科审核。
-- 本批本地验收通过：严格 TypeScript 检查；Vitest 110 个文件、694 项；根路径 Production 构建；根路径生产预览 Chromium E2E 144/144。入口 JS 705.70 kB（gzip 212.66 kB），定滑轮懒加载块 7.94 kB（gzip 3.09 kB）；保留 Zod 注释位置及超过 500 kB 的 Three.js 分块警告。自动化不等同真机、触控、读屏或学科审核；线上部署与核验待完成。
+- 本批本地验收通过：严格 TypeScript 检查；Vitest 110 个文件、694 项；根路径 Production 构建；根路径生产预览 Chromium E2E 144/144。入口 JS 705.70 kB（gzip 212.66 kB），定滑轮懒加载块 7.94 kB（gzip 3.09 kB）；保留 Zod 注释位置及超过 500 kB 的 Three.js 分块警告。提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已推送公开 `main`，并部署 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`；[部署别名](https://49fd35c2.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名和部署别名的线上 Chromium 专项验收各 3/3 通过，覆盖首页 69/34 计数、草稿、默认/调整读数、三道练习、Hash 深链、320 px 窄屏和刷新恢复。自动化不等同真机、触控、读屏或学科审核。
