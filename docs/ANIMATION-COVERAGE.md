@@ -242,4 +242,4 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 
 `SpringElasticPotentialEnergyAnimation` 经 `spring-elastic-potential-energy-2d` 独立懒加载 SVG；控制参数为 `k=10–100 N/m`（步长 10）和带符号形变量 `x`，伸长与压缩分别取正负值。交互联动弹簧形变、`Uₛ=½kx²` 的势能—形变量抛物线、弹簧功与势能读数；默认 `k=40 N/m、x=±0.050 m` 均显示 `Uₛ=0.050 J`，并显示从 `x=0` 出发的 `Wₛ=−ΔUₛ`。进度是形变、曲线和功—势能关系的讲解步骤，不表示时间。外力功等于势能增加的条件明确限定为从未形变位置到目标形变的准静态、无耗散过程且动能变化可忽略；不外推至非线性响应、振荡、阻尼或永久形变。三道练习、主题仍为 `draft`。来源：[OpenStax College Physics 2e §7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [OpenStax University Physics Volume 1 §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)。
 
-当前批次本地验收：严格类型检查通过；Vitest 99 个文件、623 项通过；根路径生产预览 Playwright 128 项通过；动画懒加载块 6.72 kB（gzip 2.47 kB）。以上桌面浏览器自动化不等同真机触控、读屏或学科审核。
+当前批次本地验收：严格类型检查通过；Vitest 99 个文件、623 项通过；根路径生产预览 Playwright 128 项通过；动画懒加载块 6.72 kB（gzip 2.47 kB）。Cloudflare Pages Production `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` 已部署在公开 `main`；正式域名和[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)均通过线上主题专项检查。以上桌面浏览器自动化不等同真机触控、读屏或学科审核。

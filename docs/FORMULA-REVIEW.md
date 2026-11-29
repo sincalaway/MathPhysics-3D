@@ -336,4 +336,4 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 默认复算：`k=40 N/m、x=+0.050 m` 时 `Uₛ=½×40×0.050²=0.050 J`；`x=−0.050 m` 因平方相同也为 `0.050 J`；`x=0` 时 `Uₛ=0`。主题练习答案为 `0.05 J、0.04 J、0.05 m`，分别由 `½×40×0.050²`、`½×50×(−0.040)²` 和 `|x|=√(2×0.10/80)` 得到。来源：[OpenStax College Physics 2e §7.4 Conservative Forces and Potential Energy](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [University Physics Volume 1 §8.1 Potential Energy of a System](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)，仅作一般关系参考，不声称中国教材映射或学科审核。
 
-本批仍为 `draft`、`lastReviewed=null`；最新本地验证：严格 TypeScript 检查通过，Vitest 99 个文件/623 项通过，根路径生产预览 E2E 128/128 通过。自动化验证不等同教材版本核验或教师/学科专家审核。
+本批仍为 `draft`、`lastReviewed=null`；本地验证：严格 TypeScript 检查通过，Vitest 99 个文件/623 项通过，根路径生产预览 E2E 128/128 通过。实现提交 `ca70388b79223b438a7463ea34f79ec858981eb7` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`）。正式域名和部署别名均通过线上专项检查；自动化验证不等同教材版本核验或教师/学科专家审核。
