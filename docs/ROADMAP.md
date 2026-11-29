@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：33 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：34 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -403,10 +403,18 @@
 - 本批本地验收通过：严格 TypeScript 检查；Vitest 101 个文件、639 项；根路径生产预览 Chromium E2E 131/131，包括 320 px 无横向溢出。根路径构建入口 JS 681.34 kB（gzip 205.28 kB），回声动画懒加载块 4.74 kB（gzip 1.89 kB）；保留 Zod 注释提示及 Three.js 大分块警告。Cloudflare Pages Production 已部署到 `main`，部署 ID `14fe3863-724e-4f6b-916f-404c487cb798`，源提交 `fcf78f8a8b0147996ce419581f66cffbb3a008ec`（[部署别名](https://14fe3863.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-echo-distance)）。正式域名和部署别名的线上 Chromium 专项验收各 3/3 通过，覆盖首页 65/30 计数、草稿状态、默认 68.6 m/137.2 m 读数、三道练习、320 px 无横向溢出及 Hash 深链刷新。
 
 
-## 当前批次：大气压与托里拆利水银气压计
+## 上一批：大气压与托里拆利水银气压计
 
 - 新增初中物理草稿 `junior-atmospheric-pressure`；阶段五由 32 项增至 33 项，结构化记录总数由 67 条增至 68 条：小学数学 23、初中数学 4、高中数学 2、初中物理 33、高中物理 6，工程演示 0。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；具体年级、教材映射和学科审核待核。
 - 本地验收与发布通过：严格 TypeScript 检查；Vitest 107 个文件、687 项；根路径 Production 构建；Chromium 根路径生产预览 E2E 141/141，包括 320 px 窄屏和 Hash 深链。提交 `076473ec02cad4e6badcffae933a9328cddaceed` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `b00d8178-70c4-4e47-bd61-3b3f50256bf3`，部署别名为 https://b00d8178.mathphysics-3d.pages.dev；正式域名与部署别名的专项 Chromium 核验均通过，覆盖 Hash 深链、草稿、标准及联动读数、水银/水柱选择、320 px 窄屏和刷新恢复。构建保留 Zod 注释位置提示及超过 500 kB 的分块警告；桌面视口模拟不等于真机、触控或读屏，自动化也不等同学科审核。
 - 仅描述液体静止、密度均匀、管竖直且管顶压强近似为零的理想托里拆利气压计：`p_atm=p_top+ρgh≈ρgh`，`h≈p_atm/(ρg)`。`h` 是槽内自由液面与管内液面的垂直高度差；明确区分大气绝对压强与表压，并说明实际仪器的汞蒸气压、毛细效应、温度和读数误差未建模。
 - 取 `p_atm=101325 Pa、ρ_Hg=13600 kg/m³、ρ_water=1000 kg/m³、g=9.81 m/s²`，得到理想水银柱 `0.75947 m≈759.47 mm`（常说约 760 mm），等效水柱 `10.32875 m≈10.33 m`。参数范围 80–110 kPa 只是交互示例，不表示天气或海拔模拟；水柱图形不按实际高度比例绘制。
 - 方法与一般概念来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)、[University Physics Volume 1 §14.2 Measuring Pressure](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure) 与 [Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure)；仅作物理关系核对，不声称中国教材年级映射或学科审核完成。
+
+
+## 当前批次：理想定滑轮改变施力方向
+
+- 新增初中物理草稿 `junior-fixed-pulley`；阶段五达到 34 项，结构化记录共 69 条：小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6，工程演示 0 项。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；具体年级、教材映射和学科审核待核。
+- 固定轴理想滑轮仅改变施力方向：`F=T=G=mg`、`s_rope=h`、机械优势为 1、`W_in=Fh=mgh=W_useful`。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m`，得 `F=49 N`、绳端移动 `0.50 m`、输入/有用功均为 `24.5 J`。假设绳轻且不可伸长、滑轮无质量无摩擦、无打滑且匀速/准静态提升；不模拟实际摩擦、转动惯量、起停或加速度。
+- 配有专属懒加载 SVG、纯计算边界检查和三道练习。来源：[OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines) 关于支撑负载绳段数和理想输入/输出功，[Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html) 关于无质量无摩擦理想滑轮，以及 [UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html) 对固定滑轮 1:1 力、等距离和改向的说明；只作物理关系核对，不表示中国教材映射或学科审核。
+- 本批本地验收通过：严格 TypeScript 检查；Vitest 110 个文件、694 项；根路径 Production 构建；根路径生产预览 Chromium E2E 144/144。入口 JS 705.70 kB（gzip 212.66 kB），定滑轮懒加载块 7.94 kB（gzip 3.09 kB）；保留 Zod 注释位置及超过 500 kB 的 Three.js 分块警告。自动化不等同真机、触控、读屏或学科审核；线上部署与核验待完成。

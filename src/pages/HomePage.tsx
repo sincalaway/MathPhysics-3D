@@ -74,6 +74,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'mechanical-power-2d': Gauge,
   'mechanical-efficiency-2d': Gauge,
   'movable-pulley-2d': Waypoints,
+  'fixed-pulley-2d': Waypoints,
   'projectile-motion-2d': Waypoints,
   'newtons-second-law-2d': Zap,
   'mechanical-energy-2d': Circle,
@@ -144,6 +145,7 @@ const animationLabels: Record<AnimationType, string> = {
   'mechanical-power-2d': '恒力做功的区间平均功率',
   'mechanical-efficiency-2d': '斜面提升中的机械效率',
   'movable-pulley-2d': '动滑轮省力与绳端距离',
+  'fixed-pulley-2d': '定滑轮改变施力方向',
   'projectile-motion-2d': '平抛运动分解与轨迹',
   'newtons-second-law-2d': '一维合力与加速度',
   'mechanical-energy-2d': '重力势能与动能转化',
@@ -323,7 +325,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
             <h2 id="junior-physics-catalog-heading">初中物理 · 已有{juniorPhysicsTopics.length}项</h2>
-            <p>密度、光的反射、电路、浮力与浮沉、液体压强、托里拆利气压计、固体压强、杠杆与简单机械、弹簧、热学和声学各有边界清晰的代表模型；课程映射与学科审核仍待逐项完成。</p>
+            <p>密度、光的反射、电路、浮力与浮沉、液体压强、托里拆利气压计、固体压强、杠杆、定滑轮与动滑轮、弹簧、热学和声学各有边界清晰的代表模型；课程映射与学科审核仍待逐项完成。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
@@ -331,11 +333,11 @@ export function HomePage() {
           <article className="grade-card">
               <div className="grade-card-heading"><strong>当前{juniorPhysicsTopics.length}项</strong><span>各有专属交互</span></div>
               <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
-              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路包括两电阻纯串/并联及指定的 R₁+(R₂∥R₃) 三电阻混联拓扑，混联支路电流按节点关系分配；阿基米德主题只计算排液重量，浮沉主题限不可渗液实体完全浸没、从静止释放时的初始加速度，不推演运动和最终平衡；液体压强只演示静止、均匀液体中的液柱压强增量；大气压主题是管顶近似真空、液体静止且密度均匀的理想托里拆利气压计，液柱高度为两液面垂直差，不模拟天气、海拔或仪器误差；固体压强使用垂直接触力除以实际接触面积；热学、声学、机械主题各受其记录中的理想边界约束。</p></div>
+              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路包括两电阻纯串/并联及指定的 R₁+(R₂∥R₃) 三电阻混联拓扑，混联支路电流按节点关系分配；阿基米德主题只计算排液重量，浮沉主题限不可渗液实体完全浸没、从静止释放时的初始加速度，不推演运动和最终平衡；液体压强只演示静止、均匀液体中的液柱压强增量；大气压主题是管顶近似真空、液体静止且密度均匀的理想托里拆利气压计，液柱高度为两液面垂直差，不模拟天气、海拔或仪器误差；定滑轮只改变施力方向且限匀速/准静态提升，动滑轮仅限所列理想绳段拓扑；固体压强使用垂直接触力除以实际接触面积；热学、声学、机械主题各受其记录中的理想边界约束。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
-              <ul><li>固体/气体压强、力与运动和其他简单机械</li><li>其余热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
+              <ul><li>固体/气体压强、力与运动和其他尚未覆盖的简单机械</li><li>其余热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
             <div className="grade-planned"><span>范围说明</span><p>仅作路线提示；本轮不生成这些知识点或动画。</p></div>
           </article>
         </div>

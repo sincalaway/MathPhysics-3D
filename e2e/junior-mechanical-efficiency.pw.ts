@@ -9,12 +9,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页计数更新为 68 条和初中物理三十三项，可进入斜面机械效率草稿', async ({ page }) => {
+test('首页计数更新为 69 条和初中物理三十四项，可进入斜面机械效率草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('68');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('33');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有33项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('69');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('34');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有34项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-mechanical-efficiency$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

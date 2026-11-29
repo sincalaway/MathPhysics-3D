@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 33 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(33);
+  it('只录入边界清楚的代表主题，且共 34 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(34);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -39,6 +39,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-sound-wave-speed-frequency-wavelength',
       'junior-sound-intensity-level',
       'junior-atmospheric-pressure',
+      'junior-fixed-pulley',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -65,6 +66,7 @@ describe('阶段五初中物理首批内容', () => {
     const mechanicalPower = juniorPhysicsTopics[8];
     const mechanicalEfficiency = juniorPhysicsTopics[9];
     const movablePulley = juniorPhysicsTopics[10];
+    const fixedPulley = juniorPhysicsTopics.find((topic) => topic.id === 'junior-fixed-pulley');
     const solidPressure = juniorPhysicsTopics[11];
     const objectBuoyancyCondition = juniorPhysicsTopics[12];
     const floatingEquilibrium = juniorPhysicsTopics[13];
@@ -175,6 +177,22 @@ describe('阶段五初中物理首批内容', () => {
       && source.url.includes('/9-3-simple-machines'))).toBe(true);
     expect(movablePulley.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/9-5-simple-machines'))).toBe(true);
+    expect(fixedPulley).toBeDefined();
+    expect(fixedPulley?.animationType).toBe('fixed-pulley-2d');
+    expect(fixedPulley?.formulaLatex).toContain('F=T=G=mg');
+    expect(fixedPulley?.formulaLatex).toContain('s_{\\mathrm{rope}}=h');
+    expect(fixedPulley?.conditions.join(' ')).toContain('定滑轮只改变施力方向，不减少所需拉力');
+    expect(fixedPulley?.conditions.join(' ')).toContain('加速，拉力一般不等于重力');
+    expect(fixedPulley?.parameters).toHaveLength(2);
+    expect(fixedPulley?.examples[0]?.answer).toContain('24.5 J');
+    expect(fixedPulley?.exercises.map((exercise) => exercise.answer)).toEqual(['29.4', '0.4', '19.6']);
+    expect(fixedPulley?.relatedTopics).toEqual(['junior-movable-pulley', 'junior-mechanical-work', 'junior-mechanical-efficiency']);
+    expect(fixedPulley?.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/9-3-simple-machines'))).toBe(true);
+    expect(fixedPulley?.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html'))).toBe(true);
+    expect(fixedPulley?.reviewStatus).toBe('draft');
+    expect(fixedPulley?.lastReviewed).toBeNull();
     expect(solidPressure.animationType).toBe('solid-pressure-2d');
     expect(solidPressure.formulaLatex).toBe('p=\\frac{F_{\\perp}}{S}');
     expect(solidPressure.conditions.join(' ')).toContain('实际接触的面积');

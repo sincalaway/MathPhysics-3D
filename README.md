@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 68 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 33、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-atmospheric-pressure`“大气压与托里拆利水银气压计”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 69 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-fixed-pulley`“理想定滑轮改变施力方向”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：大气压与托里拆利水银气压计
+## 当前批次：理想定滑轮改变施力方向
+
+新增初中物理草稿 `junior-fixed-pulley`，阶段五达到 34 项，结构化知识记录达到 69 条（小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6；工程演示 0）。理想定滑轮只改变施力方向，不改变力的大小：`F=T=G=mg`、绳端位移 `s_rope=h`、理想机械优势为 1，且 `W_in=Fh=mgh=W_useful`。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m`，得到 `F=49 N`、绳端移动 `0.50 m`、功 `24.5 J`。模型假设固定轴、轻且不可伸长的绳、无质量无摩擦滑轮，以及匀速/准静态提升；不模拟实际摩擦、转动惯量、起停或加速度。主题有独立懒加载 SVG、边界检查计算模型和三道练习，仍为 `draft`、`lastReviewed=null`，年级教材映射与学科审核待核。来源：[OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines)、[Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html) 和 [UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html)。
+
+本批本地验收通过：`npm run typecheck`；Vitest 110 个文件、694 项；`VITE_BASE_PATH=/ npm run build`；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 144/144。入口 JS 705.70 kB（gzip 212.66 kB），定滑轮懒加载块 7.94 kB（gzip 3.09 kB）。构建仍提示 Zod 依赖注释位置以及超过 500 kB 的 Three.js 分块；自动化不等同真机、触控、读屏或学科审核。线上部署与核验待完成。
+
+## 上一批：大气压与托里拆利水银气压计
 
 理想气压计采用 `p_atm=p_top+ρgh≈ρgh`，其中 `h` 是槽内自由液面与管内液面的垂直高度差；管顶压强近似为零时，测得的是大气绝对压强，而不是把 `ρgh` 当作大气压表压。标准大气压 `101325 Pa`、代表水银密度 `13600 kg/m³`、`g=9.81 m/s²` 对应约 `759.47 mm` 水银柱和 `10.33 m` 等效水柱。专属懒加载 SVG 联动压强和液体选择，并明确理想化边界；不模拟天气、海拔、汞蒸气压、毛细效应或读数误差。来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)、[University Physics Volume 1 §14.2](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure)与[Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure)。记录保持草稿，年级教材映射和学科审核待核。
 
@@ -131,9 +137,15 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 68 structured records: 23 primary math, 4 junior math, 2 senior math, 33 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-atmospheric-pressure`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 69 structured records: 23 primary math, 4 junior math, 2 senior math, 34 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-fixed-pulley`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
 
-## Current batch: Atmospheric pressure and Torricelli’s mercury barometer
+## Current batch: Ideal fixed pulley — changing the direction of effort
+
+Added the junior-physics draft `junior-fixed-pulley`. Phase 5 now has 34 topics and the project has 69 structured records (23 primary math, 4 junior math, 2 senior math, 34 junior physics, 6 senior physics, and no separate engineering-demo records). An ideal fixed pulley changes the effort direction, not its magnitude: `F=T=G=mg`, rope-end travel `s_rope=h`, ideal mechanical advantage 1, and `W_in=Fh=mgh=W_useful`. The default `m=5 kg`, `g=9.8 m/s²`, and `h=0.50 m` give `F=49 N`, `0.50 m` of rope travel, and `24.5 J` of work. The model assumes a fixed axle, a light inextensible rope, a massless frictionless pulley, and constant-speed/quasistatic lifting; friction, rotational inertia, starting/stopping, and acceleration are not simulated. The topic has its own lazy SVG, boundary-checked calculation model, and three exercises; it remains `draft` with `lastReviewed=null`, pending grade/textbook mapping and subject review. Sources: [OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines), [Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html), and [UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html).
+
+Local acceptance passed: `npm run typecheck`; 694 Vitest tests in 110 files; `VITE_BASE_PATH=/ npm run build`; and 144/144 Chromium E2E tests against the root-path production preview using `PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e`. The root entry bundle is 705.70 kB (gzip 212.66 kB); the lazy fixed-pulley chunk is 7.94 kB (gzip 3.09 kB). Existing Zod annotation-position and over-500-kB Three.js chunk warnings remain. Automation is not a substitute for real-device, touch, screen-reader, or subject review. Online deployment and verification are pending.
+
+## Previous batch: Atmospheric pressure and Torricelli’s mercury barometer
 
 The ideal barometer model uses `p_atm=p_top+ρgh≈ρgh`, with `h` defined as the vertical difference between the reservoir surface and the liquid surface in the tube. When the tube-top pressure is approximately zero, the column balances atmospheric **absolute** pressure; `ρgh` is not mislabeled as atmospheric gauge pressure. At `101,325 Pa`, representative mercury density `13,600 kg/m³`, and `g=9.81 m/s²`, the model gives about `759.47 mm` of mercury or an equivalent `10.33 m` water column. The lazy SVG links pressure and liquid selection and states its idealized limits; it does not model weather, altitude, mercury vapor pressure, capillarity, or reading error. Sources: [College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement), [University Physics Volume 1 §14.2](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure), and [Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure). This topic remains a draft; grade/textbook mapping and subject review are pending.
 
