@@ -1,0 +1,60 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorCommunicatingVesselsTopic = {
+  id: 'junior-communicating-vessels',
+  title: '连通器中的液面平衡',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 液体压强 · 连通器',
+  formulaLatex: '\\Delta p=\\rho gh',
+  summary: '底部连通的容器装有同种静止液体，且各自由液面承受相同外压时，平衡液面等高；管路形状和宽窄不决定液面高度。',
+  variables: [
+    { symbol: 'pA、pB', name: '同一水平面上 A、B 两点的静液压强', unit: 'Pa' },
+    { symbol: 'p₀', name: '各支管自由液面处相同的外部压强', unit: 'Pa' },
+    { symbol: 'ρ', name: '均匀静止液体的密度', unit: 'kg/m³' },
+    { symbol: 'g', name: '重力加速度（本模型固定取值）', unit: 'm/s²；取 9.8' },
+    { symbol: 'hA、hB', name: '从各自由液面竖直向下到同一水平基准面的深度', unit: 'm' },
+    { symbol: 'Δp', name: '液柱造成的压强增量（表压）', unit: 'Pa' },
+  ],
+  conditions: [
+    '只讨论底部连通、装有同一种均匀液体且达到静止平衡的连通容器；模型不描述液体流动过程。',
+    '每一自由液面都承受相同外部压强 p₀；动画中各支管均与同一大气相通。若外压不同，不能由本结论断言液面等高。',
+    '同种静止液体内，同一水平面处静液压强相等。由 p=p₀+ρgh，若 ρ、g 和 p₀ 相同，则 hA=hB；形状和横截面宽窄不进入此关系。',
+    'Δp=ρgh 表示相对于自由液面压强的液柱压强增量；总压强为 p=p₀+Δp，不将二者混为一谈。',
+    '本模型不扩展到不同液体、不同液面外压、分层液体、毛细效应、容器加速或液体流动；图示管路轮廓不按实际尺寸比例绘制。',
+  ],
+  derivation: [
+    '在两支管中选取同一水平面的 A、B 两点。连通处的同种静止液体处于平衡时，pA=pB。',
+    '分别从各自由液面向下用静液压强关系：pA=p₀+ρghA，pB=p₀+ρghB。',
+    '两侧具有相同的 p₀、ρ 和 g，代入 pA=pB 后约去相同项，得到 hA=hB，即平衡液面等高。',
+    '该推导依赖液体种类相同、静止且自由液面外压相同；容器横截面形状或宽度不会改变同一高度处的静液压强关系。',
+  ],
+  parameters: [
+    { key: 'liquidDensity', label: '液体密度 ρ', min: 500, max: 1500, step: 100, initial: 1000, unit: 'kg/m³' },
+    { key: 'depth', label: '液面至基准面深度 h', min: 0.5, max: 4, step: 0.5, initial: 2, unit: 'm' },
+  ],
+  animationType: 'communicating-vessels-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '两支管形状和宽度不同，底部连通，装有同种静止液体且都通大气。若液面到同一水平基准面的深度为 2.0 m，取 ρ=1000 kg/m³、g=9.8 m/s²，比较两侧液面及基准面处的表压增量。',
+    answer: '液面等高；Δp=19,600 Pa',
+    explanation: '两侧的 p₀、ρ 和 g 相同，同一水平面处 pA=pB，因此 ρghA=ρghB，得 hA=hB。表压增量 Δp=ρgh=1000×9.8×2.0=19,600 Pa；总压强还须加上大气压 p₀。',
+  }],
+  exercises: [
+    { id: 'junior-communicating-vessels-1', prompt: '同一种静止液体在底部连通的两支管内平衡，且两侧液面都通大气。左侧液面到同一水平面的深度为 1.5 m，右侧深度是多少？', answer: '1.5', explanation: '两侧外压相同，同一水平面静液压强相等，且液体密度相同，故 hA=hB=1.5 m。' },
+    { id: 'junior-communicating-vessels-2', prompt: '密度为 800 kg/m³ 的静止液体中，液面到基准面的深度为 3.0 m，取 g=9.8 m/s²。基准面处的表压增量是多少帕？请输入数值。', answer: '23520', explanation: 'Δp=ρgh=800×9.8×3.0=23,520 Pa。该值不含自由液面处的大气压。' },
+    { id: 'junior-communicating-vessels-3', prompt: '两支管装有同一种静止液体，但其中一侧自由液面受到的外压不同于另一侧。能否直接使用“液面必定等高”的结论？', answer: '不能', explanation: '等高结论还要求各自由液面处外压相同。外压不同时需保留 p₀ 项，不能直接推出液面等高。' },
+  ],
+  relatedTopics: ['junior-liquid-pressure', 'junior-density'],
+  curriculumTags: ['力学', '液体压强', '连通器', '静液压强', '平衡条件'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体知识点的教材版本、年级与单元仍待核对。' },
+    { label: 'OpenStax《College Physics 2e》§11.4 Variation of Pressure with Depth in a Fluid', url: 'https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid', note: '核对静液压强增量 ρgh 及同一液体同一深度压强关系；作为物理关系参考，不代表中国教材映射。' },
+    { label: 'OpenStax《College Physics 2e》Chapter 11 Conceptual Questions, Q25', url: 'https://openstax.org/books/college-physics-2e/pages/11-conceptual-questions', note: '核对两侧均通大气、管径不同的连通管液面等高概念题；不代表中国教材映射或学科审核。' },
+    { label: 'UCSC Physics Demonstration Room, Equilibrium Tubes', url: 'https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/equilibrium-tubes/', note: '演示不同形状连通管中同种液体在相同大气压下达到静止平衡时液面等高；仅作概念核对。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;

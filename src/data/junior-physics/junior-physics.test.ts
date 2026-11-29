@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十四个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(14);
+  it('只录入十五个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(15);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -20,6 +20,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-solid-pressure',
       'junior-object-buoyancy-condition',
       'junior-floating-equilibrium',
+      'junior-communicating-vessels',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -49,6 +50,7 @@ describe('阶段五初中物理首批内容', () => {
     const solidPressure = juniorPhysicsTopics[11];
     const objectBuoyancyCondition = juniorPhysicsTopics[12];
     const floatingEquilibrium = juniorPhysicsTopics[13];
+    const communicatingVessels = juniorPhysicsTopics[14];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -188,11 +190,27 @@ describe('阶段五初中物理首批内容', () => {
     expect(floatingEquilibrium.relatedTopics).toEqual(['junior-object-buoyancy-condition', 'junior-archimedes-buoyancy', 'junior-density']);
     expect(floatingEquilibrium.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/14-4-archimedes-principle-and-buoyancy'))).toBe(true);
+    expect(communicatingVessels.animationType).toBe('communicating-vessels-2d');
+    expect(communicatingVessels.formulaLatex).toContain('\\Delta p=\\rho gh');
+    expect(communicatingVessels.conditions.join(' ')).toContain('相同外部压强');
+    expect(communicatingVessels.conditions.join(' ')).toContain('若外压不同');
+    expect(communicatingVessels.conditions.join(' ')).toContain('同一水平面处静液压强相等');
+    expect(communicatingVessels.derivation.join(' ')).toContain('hA=hB');
+    expect(communicatingVessels.parameters).toHaveLength(2);
+    expect(communicatingVessels.examples[0]?.answer).toContain('19,600 Pa');
+    expect(communicatingVessels.exercises.map((exercise) => exercise.answer)).toEqual(['1.5', '23520', '不能']);
+    expect(communicatingVessels.relatedTopics).toEqual(['junior-liquid-pressure', 'junior-density']);
+    expect(communicatingVessels.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/11-conceptual-questions'))).toBe(true);
+    expect(communicatingVessels.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/equilibrium-tubes/'))).toBe(true);
+    expect(communicatingVessels.reviewStatus).toBe('draft');
+    expect(communicatingVessels.lastReviewed).toBeNull();
     expect(floatingEquilibrium.reviewStatus).toBe('draft');
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('十四个主题都可从全局知识库按 ID 查到', () => {
+  it('十五个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

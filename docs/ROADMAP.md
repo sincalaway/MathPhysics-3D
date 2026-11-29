@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：14 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：15 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 48 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 13、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 50 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 15、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 49 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、14 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 50 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、15 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -264,10 +264,18 @@
 - 首次上线后发现核心公式卡片裁切，已精简卡片公式、保留完整推导，并补充 320、390、1024 px 本地浏览器防裁切断言；修正版重新通过上述本地验收并发布至 Cloudflare Pages Production，部署 ID `064848b9-7807-4f74-91ac-76173780a451`。正式站浏览器实际抽查已确认修正后的公式卡、草稿提示、默认读数、参数联动、三道练习与 Hash 深链重新载入；终端访问正式域名间歇超时，不能认定全量线上 79 项通过。桌面视口模拟不等同真机触控、读屏或学科审核。
 
 
-## 当前批次：物体漂浮与悬浮的平衡条件
+## 上一批：物体漂浮与悬浮的平衡条件
 
 - 新增初中物理草稿 `junior-floating-equilibrium`，阶段五增至 14 项，结构化记录共 49 项（小学数学 23、初中数学 4、高中数学 2、初中物理 14、高中物理 6），工程演示 0 项。记录保持 `reviewStatus: 'draft'`、`lastReviewed: null`。
 - 主题限均匀静止液体中无其他支撑的静态竖直受力；较轻物体展示部分浸没漂浮，等密度展示完全浸没中性浮力，物体更密时只作完全浸没受力比较，不模拟下沉、沉底或稳定性。使用 `F浮=G` 与 `V排/V物=ρ物/ρ液`。默认密度 `1000/600 kg/m³`、总体积 `2 L`，浸没 `60%`、排液 `1.20 L`、浮力和物重均为 `11.76 N`。含独立懒加载 SVG、纯计算模型、推导、示例与三道练习。
 - 方法交叉核对来源：[OpenStax College Physics 2e §11.7](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle) 与 [OpenStax University Physics Volume 1 §14.4](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)。教育部课程标准只作范围背景；来源不代表具体教材映射或学科审核。
 - 本批验收：`npm run typecheck` 通过；Vitest 66 个文件、365 项通过；Chromium 开发服务器与根路径生产预览各 82 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 592.37 kB（gzip 179.40 kB），漂浮平衡动画懒加载块 7.91 kB（gzip 2.90 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB（gzip 239.44 kB）的体积警告。
 - 已部署 Cloudflare Pages Production（`c7023749-6a93-471d-a542-8cbca572e7b2`）；正式域名浏览器抽查确认 Hash 深链、公式、草稿提示、默认值及密度变化下漂浮、中性悬浮、无自由漂浮平衡三种状态。未执行全量线上测试；自动化不等同真机触控、读屏或学科审核。
+
+
+## 当前批次：连通器中的液面平衡
+
+- 新增初中物理草稿 `junior-communicating-vessels`；阶段五增至 15 项，当前结构化记录共 50 项（小学数学 23、初中数学 4、高中数学 2、初中物理 15、高中物理 6），工程演示 0 项。记录为 `draft`，`lastReviewed=null`。
+- 限定底部连通、同种静止均匀液体，且各自由面承受相同外压。使用 `Δp=ρgh`、`p=p₀+ρgh`；同一水平面 `pA=pB` 且相同 `p₀、ρ、g` 时推出 `hA=hB`。不模拟液体流动、毛细效应、不同液体或不同外压。
+- 默认 `ρ=1000 kg/m³、h=2 m、g=9.8 m/s²`，表压增量 `19,600 Pa`；动画参数 `ρ=500–1500 kg/m³、h=0.5–4 m`。三道练习答案为 `1.5、23520、不能`。本批确切本地验收：`npm run typecheck` 通过；Vitest 68 个文件、378 项测试通过；Chromium 开发版及根路径生产预览各 85 项通过；`VITE_BASE_PATH=/ npm run build` 成功。构建入口 JS 为 597.94 kB（gzip 180.80 kB），连通器动画懒加载块为 6.94 kB（gzip 2.50 kB），3D 分块为 891.51 kB（gzip 239.44 kB）；仍有 Zod 源注释提示及大分块警告。Cloudflare Pages 项目 `mathphysics-3d` 已在 `main` 的 Production 环境部署，deployment ID `be571124-8c6c-4ab1-9f52-7bb0377f9217`，正式站地址为 https://mathphysics-3d.pages.dev。正式域名 3 项 Chromium Playwright 验收通过：首页显示 50 条总记录与 15 条初中物理，检查新主题草稿和公式、密度/深度参数联动、320 px 桌面视口模拟、三题练习以及 Hash 深链刷新。在线验收不等同真机触控、读屏或学科审核。
+- 物理关系参考 [OpenStax §11.4](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid)、[Chapter 11 Conceptual Questions Q25](https://openstax.org/books/college-physics-2e/pages/11-conceptual-questions) 和 [UCSC Equilibrium Tubes](https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/equilibrium-tubes/)，不代表中国教材映射或学科审核。

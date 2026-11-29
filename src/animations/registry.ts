@@ -39,6 +39,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'archimedes-buoyancy-2d': lazy(() => import('./ArchimedesBuoyancyAnimation')),
   'object-buoyancy-condition-2d': lazy(() => import('./ObjectBuoyancyConditionAnimation')),
   'floating-equilibrium-2d': lazy(() => import('./FloatingEquilibriumAnimation')),
+  'communicating-vessels-2d': lazy(() => import('./CommunicatingVesselsAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'solid-pressure-2d': lazy(() => import('./SolidPressureAnimation')),
   'lever-balance-2d': lazy(() => import('./LeverBalanceAnimation')),

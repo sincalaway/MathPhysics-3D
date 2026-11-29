@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 49 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 14 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。本批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 50 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 15 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -111,7 +111,7 @@
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：Vitest 为 24 个测试文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行 17 项，均通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径构建入口为 476.95 KB（gzip 147.72 KB），上一批新增动画分块为 7.95 KB（gzip 2.78 KB）；构建仍提示 Zod 依赖源码注释位置以及长方体 3D 懒加载分块 891.07 KB（gzip 239.29 KB）的警告。以上不是教师或学科专家审核。
 - 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；小数加法单元测试覆盖无进位、连续进位、末尾零和范围；小数减法测试覆盖借位、不借位、零差、负差提示、参数边界和非法数字。浏览器测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，当前最新批次全部 49 条记录保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 在补齐适用教材版本、来源核验和人工审核记录前，当前 50 条记录全部保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 
@@ -170,9 +170,9 @@
 专属 SVG 参数为 `F=0–50 N`（步长 5）和目标位移 `0–10 m`（步长 1），默认 `20 N、5 m`，得 `W=100 J`；进度是位移百分比，不表示时间或动力学，零目标位移时起终点重合，图示按总位移归一化。三道练习答案为 `48、0、500`。记录为 `reviewStatus=draft`、`lastReviewed=null`；课程年级教材及学科审核未完成。严格类型检查、301 项单测及开发服务器、根路径预览和正式站各 64 项 Chromium 测试通过；Production 部署 ID `ca93f084-de50-4cda-8d22-44c07ef2b2e9`。自动化核对不等于学科审核。
 
 
-## 当前批次公式核对：恒力与直线位移同向时的区间平均机械功率
+## 历史批次公式核对：恒力与直线位移同向时的区间平均机械功率
 
-`junior-mechanical-power` 使用 `W=Fs`、`P_avg=W/Δt=Fs/Δt`。适用条件为单个恒力、非零且同向的直线位移、`Δt>0`；`F=0` 或 `s=0` 时功及功率为 0，方向未定义。这里的平均功率只针对所选力，不自动等于净功率或动能变化率。默认 `20 N、5 m、10 s` 得 `100 J、10 W`；练习答案 `6、40、250 W`。来源为 [OpenStax College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition)、[§7.7](https://openstax.org/books/college-physics-2e/pages/7-7-power) 与 [University Physics Volume 1 §7.4](https://openstax.org/books/university-physics-volume-1/pages/7-4-power)，仅作通用方法核对；课程教材与学科审核尚未完成。当前本地类型检查、314 项单测、根路径构建及开发版/生产预览各 67 项浏览器测试通过；正式部署和线上验收尚未完成。
+`junior-mechanical-power` 使用 `W=Fs`、`P_avg=W/Δt=Fs/Δt`。适用条件为单个恒力、非零且同向的直线位移、`Δt>0`；`F=0` 或 `s=0` 时功及功率为 0，方向未定义。这里的平均功率只针对所选力，不自动等于净功率或动能变化率。默认 `20 N、5 m、10 s` 得 `100 J、10 W`；练习答案 `6、40、250 W`。来源为 [OpenStax College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition)、[§7.7](https://openstax.org/books/college-physics-2e/pages/7-7-power) 与 [University Physics Volume 1 §7.4](https://openstax.org/books/university-physics-volume-1/pages/7-4-power)，仅作通用方法核对；课程教材与学科审核尚未完成。历史批次本地类型检查、314 项单测、根路径构建及开发版/生产预览各 67 项浏览器测试通过；正式部署和线上验收尚未完成。
 
 
 ## 上一批公式核对：斜面提升中的机械效率
@@ -209,8 +209,15 @@
 概念方法交叉核对来源：[OpenStax College Physics 2e §11.7 Archimedes’ Principle](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle) 与 [OpenStax University Physics Volume 1 §14.4](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)。教育部《义务教育课程方案和课程标准（2022年版）》只作课程范围背景，不声称具体教材映射已完成。条目保持 `reviewStatus: draft`、`lastReviewed: null`；自动化与来源核对不等于教师/学科专家审签。
 
 
-## 当前批次公式核对：物体漂浮与悬浮的平衡条件
+## 上一批公式核对：物体漂浮与悬浮的平衡条件
 
 静止液体对物体的浮力为 `F浮=ρ液gV排`；物体重力为 `G=mg=ρ物gV物`。当没有其他竖直支撑且处于静态平衡时，`F浮=G`，因此 `ρ液gV排=ρ物gV物`。在 `g>0` 时约去重力加速度，得 `V排/V物=ρ物/ρ液`。此比例作为部分浸没漂浮比例的条件是 `0<ρ物<ρ液`；当两种平均密度相等时，完全浸没物体可呈中性浮力；若物体更密，模型不给出无支撑的自由漂浮平衡。不能把材料密度误当成空腔物体的平均密度，也不在此推断平衡稳定性。
 
 默认复算：`V物=2.0 L=0.0020 m³`，`V排/V物=600/1000=0.60`，`V排=1.20 L=0.00120 m³`；`F浮=1000×9.8×0.00120=11.76 N`，`G=600×9.8×0.0020=11.76 N`。中性例 `ρ液=ρ物=1000 kg/m³、V物=1.2 L` 得 `F浮=G=11.76 N`；较密例 `ρ液/ρ物=800/1200 kg/m³、V物=1.0 L` 完全浸没时得 `F浮=7.84 N<G=11.76 N`，只作力比较。数值模型拒绝非正、非有限输入及溢出结果；动画范围 `500–1500 kg/m³、0.5–5 L` 仅为示例。方法交叉核对：[OpenStax College Physics 2e §11.7](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle) 与 [OpenStax University Physics Volume 1 §14.4](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)。课程标准仅作课程范围背景；内容保持 `draft`、`lastReviewed=null`，来源核对和自动测试不等于学科审核。
+
+
+## 当前批次公式核对：连通器中的液面平衡
+
+限定底部连通、同种静止均匀液体，且各自由面承受相同外压 `p₀`。同一水平面处静液压强相等：`pA=pB`。由 `pA=p₀+ρghA`、`pB=p₀+ρghB`，在 `ρ、g、p₀` 相同时约去相同项，得到 `hA=hB`。`Δp=ρgh` 仅表示相对于自由面的表压增量；深度处总压强为 `p=p₀+ρgh`。
+
+默认复算：`ρ=1000 kg/m³、g=9.8 m/s²、h=2 m`，`Δp=1000×9.8×2=19,600 Pa`。参数为 `ρ=500–1500 kg/m³、h=0.5–4 m`，仅为动画示例范围。练习答案为 `1.5`、`23520`、`不能`；第三题明确外压不同不能直接推出等高。模型不模拟液体流动、毛细效应、不同液体或不同外压。来源：[OpenStax §11.4](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid)、[Chapter 11 Conceptual Questions Q25](https://openstax.org/books/college-physics-2e/pages/11-conceptual-questions)、[UCSC Equilibrium Tubes](https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/equilibrium-tubes/)，仅作物理关系参考；记录为 `draft`、`lastReviewed=null`，尚未学科审核。

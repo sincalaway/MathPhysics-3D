@@ -762,3 +762,28 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .floating-equilibrium-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media (max-width: 760px) { .floating-equilibrium-scroll { padding-inline: 7px; }.floating-equilibrium-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }.floating-equilibrium-steps .buoyancy-condition-step { font-size: 8px; } }
 @media (max-width: 470px) { .floating-equilibrium-scroll { padding: 6px 4px; }.floating-equilibrium-steps .buoyancy-condition-step { padding: 4px 5px; }.floating-equilibrium-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+
+/* 连通器：静态液面平衡与同一水平面压强比较 */
+.communicating-vessels-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.communicating-vessels-svg { width: 760px; min-width: 760px; max-width: none; max-height: none; }
+.communicating-vessels-level { stroke: rgba(240,198,111,.52); stroke-width: 1; stroke-dasharray: 4 5; }
+.communicating-vessels-dimension { stroke: #edc879; stroke-width: 1.4; }
+.communicating-vessels-dimension-label { fill: #edc879; font: 12px 'DM Mono',monospace; }
+.communicating-vessels-liquid { fill: rgba(82,177,191,.48); stroke: none; }
+.communicating-vessels-pipe-liquid { fill: rgba(82,177,191,.58); }
+.communicating-vessels-outline { fill: none; stroke: #a7bac6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.communicating-vessels-waterline { fill: none; stroke: #70d8c0; stroke-width: 2.3; }
+.communicating-vessels-label { fill: #f0c66f; font: 10px 'Noto Sans SC',sans-serif; }
+.communicating-vessels-small { fill: #93a7b7; font: 9px 'Noto Sans SC',sans-serif; }
+.communicating-vessels-pressure-line { stroke: rgba(237,200,121,.38); stroke-width: 1; stroke-dasharray: 3 5; }
+.communicating-vessels-pressure-point { fill: #f0c66f; stroke: #111d2c; stroke-width: 2; }
+.communicating-vessels-point-label { fill: #f0c66f; font: 9px 'DM Mono',monospace; }
+.communicating-vessels-equation { fill: #70d8c0; font: 16px 'DM Mono','Noto Sans SC',monospace; }
+.communicating-vessels-result { fill: #e8f4f1; font: 17px 'DM Mono',monospace; }
+.communicating-vessels-divider { stroke: rgba(190,213,239,.16); stroke-width: 1; }
+.communicating-vessels-result-small { fill: #f0c66f; font: 12px 'DM Mono','Noto Sans SC',monospace; }
+.communicating-vessels-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 760px) {
+  .communicating-vessels-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -37,6 +37,7 @@ export const AnimationTypeSchema = z.enum([
   'archimedes-buoyancy-2d',
   'object-buoyancy-condition-2d',
   'floating-equilibrium-2d',
+  'communicating-vessels-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',
   'lever-balance-2d',

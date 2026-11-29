@@ -13,9 +13,9 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
 test('首页显示 48 条知识点和初中物理十三项，可进入平均机械功率主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('49');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('14');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有14项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('50');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('15');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有15项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-mechanical-power$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

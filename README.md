@@ -1,8 +1,8 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 49 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 14、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-floating-equilibrium`“物体漂浮与悬浮的平衡条件”，承接上一批“物体的浮沉条件”：静态漂浮时 `F浮=G`、`V排/V物=ρ物/ρ液`；默认 `1000/600 kg/m³、2 L` 得浸没 60%、排开 1.20 L、浮力与物重均为 11.76 N。密度相等时显示完全浸没的中性浮力；物体更密时仅比较完全浸没受力，不模拟下沉、沉底或平衡稳定性。含专属懒加载 SVG、计算模型、推导、示例和三道练习。所有记录仍为 `draft`，`lastReviewed=null`；教材映射与学科审核未完成。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 50 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 15、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-communicating-vessels`“连通器中的液面平衡”：限定底部连通、同种静止均匀液体、各自由面相同外压；由 `Δp=ρgh`、`p=p₀+ρgh` 和 `pA=pB` 推出 `hA=hB`。默认 `ρ=1000 kg/m³、h=2 m、g=9.8 m/s²`，表压 19,600 Pa；参数 `ρ=500–1500 kg/m³、h=0.5–4 m`；三题答案为 `1.5、23520、不能`。不模拟流动、毛细效应或不同液体/外压；含专属懒加载 SVG、计算模型、推导、示例和三道练习。上一批漂浮与悬浮主题改列历史。所有记录仍为 `draft`，`lastReviewed=null`；教材映射与学科审核未完成。
 
-本批验收：`npm run typecheck` 通过；Vitest 66 个文件、365 项通过；Chromium 开发版与根路径生产预览各 82 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 592.37 kB（gzip 179.40 kB），新动画懒加载块 7.91 kB（gzip 2.90 kB）；仍有 Zod 注释提示和 3D 分块 891.51 kB 体积警告。已部署 Cloudflare Pages Production（`c7023749-6a93-471d-a542-8cbca572e7b2`），正式域名浏览器抽查了深链、公式、草稿提示、默认值和密度变化下三种状态；未执行全量线上测试。自动化与浏览器模拟不等于真机触控、读屏或学科审核。
+本批验收：`npm run typecheck` 通过；Vitest 68 个文件、378 项通过；Chromium 开发版与根路径生产预览各 85 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 597.94 kB（gzip 180.80 kB），连通器动画懒加载块 6.94 kB（gzip 2.50 kB）；仍有 Zod 注释提示和 3D 分块 891.51 kB 体积警告。Cloudflare Pages Production 部署 ID `be571124-8c6c-4ab1-9f52-7bb0377f9217`；正式域名 3 项 Chromium Playwright 验收通过，检查首页 50/15 计数、草稿与公式、密度/深度联动、320 px 模拟视口、三题练习和 Hash 深链刷新。自动化与桌面视口模拟不等于真机触控、读屏或学科审核。
 
 上一批验收：类型检查通过；Vitest 64 个文件、356 项通过；Chromium 开发版与根路径生产预览各 79 项通过；根路径构建成功。入口 JS 586.48 kB（gzip 178.18 kB），浮沉动画块 6.80 kB（gzip 2.53 kB）；仍有 Zod 注释及 3D 大分块警告。首次上线发现公式卡裁切，精简公式卡并增加 320、390、1024 px 本地回归后，修正版已部署 Cloudflare Pages Production（`064848b9-7807-4f74-91ac-76173780a451`）；正式站浏览器抽查了公式、草稿、默认值、参数联动、三道练习和 Hash 深链重新载入。终端访问正式域名间歇超时，未完成全量线上 79 项测试；桌面视口模拟不等于真机触控、读屏或学科审核。
 
@@ -52,7 +52,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；本批漂浮与悬浮主题部署与线上验收状态见开发路线图。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；连通器主题已部署至 Production，deployment ID 和 3 项线上验收结果见[开发路线图](docs/ROADMAP.md#当前批次连通器中的液面平衡)。
 
 ## 贡献
 
@@ -70,7 +70,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 49 structured records: 23 primary math, 4 junior math, 2 senior math, 14 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft `junior-floating-equilibrium` adds static floating and neutral-buoyancy equilibrium. In the default `1000/600 kg/m³`, `2 L` case, the object is 60% submerged, displaces `1.20 L`, and buoyancy equals weight at `11.76 N`. Equal densities show fully submerged neutral buoyancy; denser objects are limited to a fully submerged force comparison, not a motion or bottom-contact simulation. All records remain `draft`; textbook mapping and subject-matter review remain pending.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 50 structured records: 23 primary math, 4 junior math, 2 senior math, 15 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft `junior-communicating-vessels` covers bottom-connected vessels with the same still uniform liquid and equal external pressure at each free surface. From `Δp=ρgh`, `p=p₀+ρgh`, and `pA=pB`, it derives equal liquid-surface heights. Defaults are `ρ=1000 kg/m³`, `h=2 m`, `g=9.8 m/s²`, giving 19,600 Pa gauge pressure; ranges are `ρ=500–1500 kg/m³`, `h=0.5–4 m`; exercise answers are `1.5`, `23520`, and `cannot`. Flow, capillarity, different liquids, and unequal external pressures are outside scope. The floating/neutral-buoyancy topic is historical. All records remain `draft`; textbook mapping and subject-matter review remain pending.
 
 The previous batch added `junior-movable-pulley`, an ideal single movable pulley supported by two rope segments, with a fixed pulley only redirecting the free end. It teaches `F=G/2`, `s_rope=2h`, and equal ideal input/output work; real friction and component mass are not modeled. The record remains `draft` with `lastReviewed=null`.
 
@@ -111,7 +111,7 @@ The previous `junior-movable-pulley` topic remains `draft` with `lastReviewed=nu
 
 ## Current batch status
 
-The new `junior-object-buoyancy-condition` topic remains `draft` with `lastReviewed=null`. It uses `F浮=ρ液gV`, `G=ρ物gV`, and upward-positive `F合=(ρ液−ρ物)gV` for a fully submerged object released from rest. It does not simulate later motion or final equilibrium. Local acceptance, deployment, and online verification will be recorded in the roadmap after this batch completes.
+The current `junior-communicating-vessels` topic remains `draft` with `lastReviewed=null`. For the same still, uniform liquid in bottom-connected vessels under equal external pressure, `Δp=ρgh` and equal pressure at a common level imply equal surface heights. Flow, capillarity, different liquids, and unequal external pressures are outside the model. Type checking, 378 Vitest tests in 68 files, 85 Chromium development tests, 85 root-path preview tests, and the root-path production build passed; this does not constitute subject-matter or real-device review. Deployment and online checks are recorded in the roadmap.
 
 ## Static-site deployment
 
