@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：29 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：30 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -88,7 +88,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 64 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 29、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 65 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 30、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -100,7 +100,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 64 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、29 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 65 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、30 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -374,9 +374,16 @@
 - 方法来源：[OpenStax《College Physics 2e》§5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) 用于线性弹性范围，[OpenStax《Physics》§5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion) 用于弹簧恢复力符号 `F=−kx`。来源只作概念核对，不表示中国教材映射或学科审核。
 - 上一批本地验收通过：严格 TypeScript 检查，Vitest 97 个文件/606 项，根路径生产预览 Chromium E2E 125/125；根路径构建入口 670.06 kB（gzip 201.92 kB），胡克定律懒加载块 6.19 kB（gzip 2.31 kB）。构建仅有 Zod 注释位置及超过 500 kB 分块警告；实现提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送至公开 main；Cloudflare Pages Production 部署 ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265`（分支 main）。正式域名与部署别名上的专属 Chromium E2E 各 3/3 通过。新主题仍为草稿。
 
-## 当前批次：弹簧弹性势能
+## 上一批：弹簧弹性势能
 
 - 新增初中物理草稿 `junior-spring-elastic-potential-energy`；阶段五由 28 项增至 29 项，结构化记录由 63 条增至 64 条：小学数学 23、初中数学 4、高中数学 2、初中物理 29、高中物理 6，工程演示 0 项。记录保持 `draft`、`lastReviewed=null`，教材年级映射和学科审核待核。
 - 主题边界为弹簧弹性势能 `Uₛ=½kx²`，以及 `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`；未形变处为势能零点。默认 `k=40 N/m、x=+0.050 m` 时 `Uₛ=0.050 J`；`x=−0.050 m` 时同样为 `0.050 J`。外力功等于势能增加仅在准静态、无耗散且动能变化可忽略时成立，不扩展到振荡动力学、阻尼、非线性弹簧或永久形变。
 - 配有专属懒加载 SVG、公式推导、数值示例和三道练习。一般关系参考 [OpenStax《College Physics 2e》§7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [《University Physics Volume 1》§8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)，仅作物理关系核对，不代表中国教材年级映射或学科审核。
 - 本批本地验收通过：`npm run typecheck`；Vitest 99 个文件/623 项；根路径生产预览 Chromium E2E 128/128。构建入口 676.33 kB（gzip 203.59 kB），动画块 6.72 kB（gzip 2.47 kB）；保留 Zod/Three.js 既有警告。提交 `ca70388b79223b438a7463ea34f79ec858981eb7` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`；[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)）。正式域名和部署别名均通过线上 Chromium 专项验收，覆盖首页 64 条计数、草稿状态、默认功/势能读数、三道练习和 320 px 无横向溢出。
+
+## 当前批次：回声测距——声音往返时间与距离
+
+- 新增初中物理草稿 `junior-echo-distance`；阶段五由 29 项增至 30 项，结构化记录由 64 条增至 65 条：小学数学 23、初中数学 4、高中数学 2、初中物理 30、高中物理 6，工程演示 0 项。记录保持 `draft`、`lastReviewed=null`，年级与教材映射、学科审核待核。
+- 使用 `vtₑ=2d`、`d=vtₑ/2`、`tₑ=2d/v`；`d` 为声源至固定反射面的单程距离，`tₑ` 是去回往返时间。默认约 20°C 空气近似 `v=343 m/s、tₑ=0.40 s`，得 `d=68.6 m`、总声程 `137.2 m`。假设声源静止、反射面固定、同介质已知恒定声速，并忽略反射/接收延迟；343 m/s 非普适常数。交互声速范围 `331–343 m/s`、往返时间 `0.10–0.60 s` 仅为示例。
+- 专属懒加载 SVG 显示脉冲出发、到达固定反射面并返回；播放进度是解释步骤，不表示真实时间。三道练习答案 `85.75 m、0.30 s、343 m/s`。来源：[OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) 与 [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound)，只作声速和回声测距关系核对，不代表中国教材年级映射或学科审核。
+- 本批本地验收通过：严格 TypeScript 检查；Vitest 101 个文件、639 项；根路径生产预览 Chromium E2E 131/131，包括 320 px 无横向溢出。根路径构建入口 JS 681.34 kB（gzip 205.28 kB），回声动画懒加载块 4.74 kB（gzip 1.89 kB）；保留 Zod 注释提示及 Three.js 大分块警告。Production 部署与线上定向验收信息待确认后补记。

@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 29 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(29);
+  it('只录入边界清楚的代表主题，且共 30 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(30);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -35,6 +35,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-linear-thermal-expansion',
       'junior-hookes-law',
       'junior-spring-elastic-potential-energy',
+      'junior-echo-distance',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -387,6 +388,26 @@ describe('阶段五初中物理首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['0.05', '0.04', '0.05']);
     expect(topic?.sources.some((source) => source.url?.includes('/7-4-conservative-forces-and-potential-energy'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('/8-1-potential-energy-of-a-system'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('回声测距主题将往返时间、声速条件和单程距离定义清楚', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-echo-distance');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('回声测距：声音往返时间与距离');
+    expect(topic?.animationType).toBe('echo-distance-2d');
+    expect(topic?.formulaLatex).toContain('\\frac{vt_e}{2}');
+    expect(topic?.conditions.join(' ')).toContain('包含去程和回程');
+    expect(topic?.conditions.join(' ')).toContain('343 m/s');
+    expect(topic?.conditions.join(' ')).toContain('不是普适常数');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'speedOfSoundMPerS', min: 331, max: 343, initial: 343, unit: 'm/s' }),
+      expect.objectContaining({ key: 'echoTimeS', min: 0.1, max: 0.6, initial: 0.4, unit: 's' }),
+    ]));
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['85.75', '0.30', '343']);
+    expect(topic?.sources.some((source) => source.url?.includes('/14-1-speed-of-sound-frequency-and-wavelength'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/17-2-speed-of-sound-frequency-and-wavelength'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

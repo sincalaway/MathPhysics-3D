@@ -1147,3 +1147,35 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .spring-energy-readouts strong { font-size: 9px; }
   .spring-energy-equation,.spring-energy-work-note,.spring-energy-note { font-size: 8px; }
 }
+
+/* Echo distance animation */
+.echo-distance-stage { min-height: 350px; display: flex; flex-direction: column; gap: 12px; padding: 14px; color: #e7edf4; background: #111d2c; }
+.echo-distance-svg { display: block; width: 100%; height: auto; max-height: 310px; margin: auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.echo-distance-heading { fill: #e6f0f5; font-size: 16px; font-weight: 600; }
+.echo-distance-caption { fill: #91a5b7; font-size: 10px; }
+.echo-distance-label { fill: #c5d2dc; font: 11px 'DM Mono', monospace; }
+.echo-distance-track { stroke: rgba(190,213,239,.2); stroke-width: 2; stroke-dasharray: 5 6; }
+.echo-distance-dimension { stroke: #70d8c0; stroke-width: 1.5; marker-start: url(#echo-distance-arrow-start); marker-end: url(#echo-distance-arrow-end); }
+.echo-distance-round-trip { stroke: #a299ff; stroke-width: 1.5; stroke-dasharray: 7 5; marker-start: url(#echo-distance-arrow-start); marker-end: url(#echo-distance-arrow-end); }
+.echo-distance-source rect, .echo-distance-source path:not(.echo-distance-wave) { fill: #2b8f88; stroke: #9aeee0; stroke-width: 1.2; }
+.echo-distance-source .echo-distance-wave { fill: none; stroke: #70d8c0; stroke-width: 1.4; opacity: .8; }
+.echo-distance-reflector rect { fill: #3c4b63; stroke: #b5c5d6; stroke-width: 1.2; }
+.echo-distance-reflector path { fill: none; stroke: #8c9bad; stroke-width: 1.2; }
+.echo-distance-pulse { fill: #edc879; stroke: #fff1ba; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(237,200,121,.7)); }
+.echo-distance-formula { fill: #f0c66f; font: 18px Georgia, serif; }
+.echo-distance-readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.echo-distance-readouts div { display: grid; gap: 4px; min-width: 0; padding: 9px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.echo-distance-readouts span { color: #91a5b7; font-size: 9px; }
+.echo-distance-readouts strong { color: #e6f3f2; font: 12px 'DM Mono', monospace; white-space: nowrap; }
+.echo-distance-readouts div:first-child strong { color: #70d8c0; }
+.echo-distance-readouts div:nth-child(2) strong { color: #a299ff; }
+.echo-distance-note { margin: 0; color: #8293a3; font-size: 9px; line-height: 1.65; }
+@media (max-width: 470px) {
+  .echo-distance-stage { min-height: 280px; padding: 8px; }
+  .echo-distance-heading { font-size: 13px; }
+  .echo-distance-caption, .echo-distance-label { font-size: 9px; }
+  .echo-distance-formula { font-size: 15px; }
+  .echo-distance-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .echo-distance-readouts div { padding: 7px; }
+  .echo-distance-note { font-size: 8px; }
+}

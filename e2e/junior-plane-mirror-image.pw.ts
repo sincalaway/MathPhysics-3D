@@ -4,10 +4,10 @@ const path = '/#/topic/junior-plane-mirror-image';
 const title = '平面镜成像的物像关系';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 29 项初中物理并可进入平面镜成像草稿', async ({ page }) => {
+test('首页显示 30 项初中物理并可进入平面镜成像草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有29项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有30项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-plane-mirror-image$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

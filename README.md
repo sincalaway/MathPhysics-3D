@@ -1,16 +1,22 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 64 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 29、高中物理 6；工程演示 0 条。当前批次新增初中物理草稿 `junior-spring-elastic-potential-energy`“弹簧的弹性势能与形变量”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 65 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 30、高中物理 6；工程演示 0 条。当前批次新增初中物理草稿 `junior-echo-distance`“回声测距：声音往返时间与距离”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
 较早批次线膨胀主题验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。该批已推送公开 `main` 并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`）。自动化不等同真实设备触控、读屏、教材映射或学科审核。
 
 ## 上一批：弹簧弹力与伸长量——胡克定律
 
-## 当前批次：弹簧的弹性势能与形变量
+## 上一批：弹簧的弹性势能与形变量
 
 `junior-spring-elastic-potential-energy` 仅研究理想单根线性弹簧的小形变弹性势能，以未形变位置为零点：`Uₛ=½kx²`，且 `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`。默认 `k=40 N/m、x=±0.050 m` 均得 `0.050 J`；无耗散、准静态且动能变化可忽略时，从未形变位置到目标形变的外力功等于势能增加。不外推至非线性、振动、阻尼或永久形变。来源：[OpenStax《College Physics 2e》§7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy)与[OpenStax《University Physics Volume 1》§8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)。具体年级、教材映射和学科审核待核，主题保持草稿。
 
 本批本地验收通过：严格 TypeScript 检查；Vitest 99 个文件、623 项；根路径生产预览 Chromium E2E 128/128 项全部通过，含本主题压缩/伸长对称性、功与势能符号关系、三道练习和 320 px 无横向溢出检查。构建入口 JS 为 676.33 kB（gzip 203.59 kB），弹簧势能懒加载块为 6.72 kB（gzip 2.47 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。已推送公开 `main`（提交 `ca70388b79223b438a7463ea34f79ec858981eb7`）并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`；[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)）。正式域名与部署别名均通过线上 Chromium 专项验收：64 条首页计数、草稿状态、默认功/势能读数、三道练习及 320 px 无横向溢出。
+
+## 当前批次：回声测距——声音往返时间与距离
+
+`junior-echo-distance` 用固定反射面回声的往返时间计算单程距离：`vtₑ=2d`、`d=vtₑ/2`、`tₑ=2d/v`。默认取空气中约 20°C 的近似声速 `343 m/s`、往返 `0.40 s`，得到单程 `68.6 m`、总路程 `137.2 m`。假设声源静止、反射面固定、声速已知且恒定，并忽略反射/接收延迟；动画进度只是教学步骤，不是真实时间。声速随介质和温度变化，343 m/s 不是普适常数。来源：[OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) 与 [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound)。记录保持 `draft`、`lastReviewed=null`，年级、教材映射和学科审核待核。
+
+本批本地验收通过：严格 TypeScript 检查；Vitest 101 个文件、639 项；根路径生产预览 Chromium E2E 131/131 项通过，含往返路径/单程距离联动、三道练习、Hash 深链刷新及 320 px 无横向溢出检查。根入口 JS 为 681.34 kB（gzip 205.28 kB），回声动画懒加载块为 4.74 kB（gzip 1.89 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。Production 发布信息将在部署确认后补记。
 
 ## 上一批：弹簧弹力与伸长量——胡克定律
 
@@ -105,17 +111,23 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 64 structured records: 23 primary math, 4 junior math, 2 senior math, 29 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-spring-elastic-potential-energy`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 65 structured records: 23 primary math, 4 junior math, 2 senior math, 30 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-echo-distance`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
 
 Earlier linear-expansion batch acceptance: strict TypeScript checking passed; 592 Vitest tests in 96 files and 122 Chromium E2E tests on both the development server and root-path production preview passed. That batch is on public `main` and live in Cloudflare Pages Production (deployment `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`, source commit `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`). Automated checks do not replace real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
 
 ## Previous batch: Hooke’s law — spring force and extension
 
-## Current batch: Spring elastic potential energy and deformation
+## Previous batch: Spring elastic potential energy and deformation
 
 `junior-spring-elastic-potential-energy` covers elastic potential energy for one ideal linear spring under small deformation, with the undeformed position chosen as zero: `Uₛ=½kx²` and `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`. The default `k=40 N/m` and either `x=+0.050 m` or `x=−0.050 m` give `0.050 J`. External work equals the potential-energy increase only for the modeled quasistatic, lossless change with negligible kinetic-energy change. Nonlinear response, oscillation, damping, and permanent deformation are excluded. Sources: [OpenStax College Physics 2e §7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) and [OpenStax University Physics Volume 1 §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system). Grade/textbook mapping and subject review remain pending; the record stays a draft.
 
 Local acceptance passed: strict TypeScript checking; 623 Vitest tests in 99 files; and all 128 Chromium E2E tests against the root-path production preview, including spring-energy symmetry, work/potential-energy signs, three exercises, and no page overflow at 320 px. The root entry bundle is 676.33 kB (gzip 203.59 kB), and the lazy spring-energy chunk is 6.72 kB (gzip 2.47 kB); Zod comment and large Three.js chunk warnings remain. Commit `ca70388b79223b438a7463ea34f79ec858981eb7` is on public `main`; Cloudflare Pages Production deployment `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` is live ([deployment alias](https://c8f60edb.mathphysics-3d.pages.dev), [official topic page](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)). The official domain and alias both passed focused live Chromium checks for the 64-record home count, draft status, default work/energy readouts, all three exercises, and no overflow at 320 px.
+
+## Current batch: Echo ranging — round-trip sound time and distance
+
+`junior-echo-distance` uses the echo’s round-trip time to calculate one-way distance to a fixed reflector: `vtₑ=2d`, `d=vtₑ/2`, and `tₑ=2d/v`. At approximately 20°C in air, the illustrative speed `343 m/s` and echo time `0.40 s` give `d=68.6 m` and a total path of `137.2 m`. The model assumes a stationary source and reflector, known constant sound speed, and negligible reflection/receiver latency; animation progress represents explanation steps, not real time. Sound speed depends on medium and temperature, so 343 m/s is not universal. Sources: [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength), [College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength), and [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound). The record remains a draft; grade/textbook mapping and subject review are pending.
+
+Local acceptance passed: strict TypeScript checking; 639 Vitest tests in 101 files; and all 131 Chromium E2E tests against the root-path production preview, including round-trip versus one-way distance, three exercises, hash-link refresh, and no overflow at 320 px. The root entry bundle is 681.34 kB (gzip 205.28 kB), and the lazy echo animation chunk is 4.74 kB (gzip 1.89 kB); Zod comment and large Three.js chunk warnings remain. Production publication details will be added after deployment is verified.
 
 ## Previous batch: Hooke’s law — spring force and extension
 

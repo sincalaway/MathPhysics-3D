@@ -7,7 +7,7 @@ const parameter = (page: import('@playwright/test').Page, key: string) => page.l
 test('初中物理目录显示 28 项并可进入凹透镜虚像草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有29项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有30项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-diverging-lens-virtual-image$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

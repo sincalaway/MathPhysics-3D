@@ -19,6 +19,7 @@ import { juniorLatentHeatOfFusionTopic } from './latent-heat-of-fusion.topic';
 import { juniorLinearThermalExpansionTopic } from './linear-thermal-expansion.topic';
 import { juniorHookesLawTopic } from './hookes-law.topic';
 import { juniorSpringElasticPotentialEnergyTopic } from './spring-elastic-potential-energy.topic';
+import { juniorEchoDistanceTopic } from './echo-distance.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
@@ -476,4 +477,4 @@ const juniorPhysicsRecords = [
 
 export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic, juniorPlaneMirrorImageTopic, juniorConvergingLensRealImageTopic, juniorConvergingLensVirtualImageTopic, juniorDivergingLensVirtualImageTopic, juniorMixedSeriesParallelCircuitTopic, juniorJouleHeatingTopic, juniorSpecificHeatTemperatureChangeTopic, juniorThermalEquilibriumMixingTopic, juniorLatentHeatOfFusionTopic, juniorLinearThermalExpansionTopic]
   .map((topic) => TopicSchema.parse(topic))
-  .concat(TopicSchema.parse(juniorHookesLawTopic), TopicSchema.parse(juniorSpringElasticPotentialEnergyTopic));
+  .concat(TopicSchema.parse(juniorHookesLawTopic), TopicSchema.parse(juniorSpringElasticPotentialEnergyTopic), TopicSchema.parse(juniorEchoDistanceTopic));
