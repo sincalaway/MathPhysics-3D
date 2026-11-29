@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -37,9 +37,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-rate',
       'primary-average-meaning',
       'primary-simple-bar-chart',
+      'primary-simple-line-chart',
       'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(20);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(21);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -75,6 +76,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-whole-from-percent': '60',
       'primary-average-meaning': '5',
       'primary-simple-bar-chart': '8',
+      'primary-simple-line-chart': '22',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -334,5 +336,24 @@ describe('阶段二小学数学首批内容', () => {
     expect(simpleBarChart?.exercises.map((exercise) => exercise.answer)).toEqual(['8', '橙子', '6']);
     expect(simpleBarChart?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data')).toBe(true);
     expect(simpleBarChart?.relatedTopics).toEqual(['primary-average-meaning']);
+
+    const simpleLineChart = primaryMathTopics.find((topic) => topic.id === 'primary-simple-line-chart');
+    expect(simpleLineChart).toMatchObject({
+      title: '简单折线统计图：按时间观察变化',
+      animationType: 'simple-line-chart-2d',
+      formulaLatex: 'P_i=(t_i,y_i),\\quad \\Delta_i=y_{i+1}-y_i',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(simpleLineChart?.parameters.map((parameter) => parameter.key)).toEqual([
+      'mondayValue', 'tuesdayValue', 'wednesdayValue', 'thursdayValue', 'fridayValue',
+    ]);
+    expect(simpleLineChart?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 30 && parameter.step === 1)).toBe(true);
+    expect(simpleLineChart?.conditions.join(' ')).toContain('不表示中间每一刻都测量过');
+    expect(simpleLineChart?.conditions.join(' ')).toContain('不能仅凭已画线段预测');
+    expect(simpleLineChart?.examples.map((example) => example.answer)).toEqual(['周四，22°C', '上升 8°C', '8°C']);
+    expect(simpleLineChart?.exercises.map((exercise) => exercise.answer)).toEqual(['22', '8', '8']);
+    expect(simpleLineChart?.sources.some((source) => source.url === 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs')).toBe(true);
+    expect(simpleLineChart?.relatedTopics).toEqual(['primary-simple-bar-chart', 'primary-average-meaning']);
   });
 });

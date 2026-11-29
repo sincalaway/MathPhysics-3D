@@ -551,6 +551,20 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .simple-bar-chart-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .simple-bar-chart-readout small { color: #91a5b5; font-size: 9px; }
 
+/* Focused primary-math batch: time-ordered line chart. */
+.simple-line-chart-stage { overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
+.simple-line-chart-svg { width: min(100%, 560px); min-width: 520px; max-height: 360px; }
+.simple-line-chart-svg .primary-svg-kicker { font-size: 16px; }
+.simple-line-chart-svg .primary-svg-label { font-size: 17px; }
+.simple-line-chart-svg .primary-svg-small { font-size: 14px; }
+.simple-line-chart-axis { stroke: #a7bac8; stroke-width: 1.5; }
+.simple-line-chart-grid { stroke: rgba(143,171,205,.24); stroke-width: 1; stroke-dasharray: 3 4; }
+.simple-line-chart-line { stroke: #79bfe6; stroke-width: 3; stroke-linecap: round; }
+.simple-line-chart-dot { fill: #f0c66f; stroke: #fff2ca; stroke-width: 2; }
+.simple-line-chart-value { font-weight: 700; }
+.simple-line-chart-readout { min-width: 520px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.simple-line-chart-readout small { color: #91a5b5; font-size: 10px; }
+
 @media (max-width: 470px) {
   .simple-bar-chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
