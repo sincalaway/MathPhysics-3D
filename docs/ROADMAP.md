@@ -142,7 +142,8 @@
 - 新增初中物理草稿 `junior-newtons-second-law`；阶段五增至 40 项、项目共 75 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 40、高中物理 6），`reviewStatus='draft'`、`lastReviewed=null`。课程内容层级、教材版本、年级/单元映射及教师或学科专家审核待核实。
 - 限定惯性参考系中的一维水平、恒质量平动；向右为正，`F_net=F_R−F_L`、`a=F_net/m`。`F_R/F_L` 分别汇总同一物体受到的向右/向左水平外力分量，其他方向不展开；合力为零时 `a=0`，但物体不一定静止。默认 `m=2 kg、F_R=20 N、F_L=10 N`，读数为 `F_net=+10 N、a=+5 m/s²`。
 - 配有独立懒加载 SVG、有限输入检查模型、方向切换与三道练习；不计算速度、位移、时间过程、变质量或非惯性参考系。概念参考 [OpenStax University Physics Volume 1 §5.3](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law) 与 [OpenStax College Physics 2e §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)，仅核对物理关系，不代表中国教材映射。
-- 本地验证通过：严格 TypeScript 检查；Vitest 127 个文件/774 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 162/162。入口 JS 742.65 kB（gzip 222.13 kB），牛顿第二定律懒加载块 6.25 kB（gzip 2.34 kB）；构建仍有 Zod 注释位置提示及超过 500 kB 的长方体 3D 分块警告。自动化不等同真机、触控、读屏、教材映射或学科审核。Production 部署与线上验收待补录。
+- 本地验证通过：严格 TypeScript 检查；Vitest 127 个文件/774 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 162/162。入口 JS 742.65 kB（gzip 222.13 kB），牛顿第二定律懒加载块 6.25 kB（gzip 2.34 kB）；构建仍有 Zod 注释位置提示及超过 500 kB 的长方体 3D 分块警告。自动化不等同真机、触控、读屏、教材映射或学科审核。
+- 已推送公开 `main` 提交 `7949e6e29dcef91f6121726241612e5fa57e88ff`，部署 Cloudflare Pages Production（ID `84d0a38d-3816-4963-af26-fc1a939f99a7`；[部署别名主题页](https://84d0a38d.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)）。正式域名与部署别名均通过线上 Chromium 验收：首页 75/40 统计、草稿、默认与修改后读数、零合力边界、三题、320 px 窄屏、Hash 深链刷新恢复和无页面错误。
 
 ## 历史批次：求一个数量的百分之几
 
