@@ -1,0 +1,63 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorConvergingLensRealImageTopic: Topic = {
+  id: 'junior-converging-lens-real-image',
+  title: '理想凸透镜成像：物体位于焦距外',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级常见编排参考',
+  chapter: '光现象 · 透镜成像',
+  formulaLatex: '\\frac{1}{f}=\\frac{1}{d_{\\mathrm{o}}}+\\frac{1}{d_{\\mathrm{i}}},\\qquad m=\\frac{h_{\\mathrm{i}}}{h_{\\mathrm{o}}}=-\\frac{d_{\\mathrm{i}}}{d_{\\mathrm{o}}}',
+  summary: '理想薄凸透镜在空气中会聚光；物体位于焦点外时，折射光在透镜另一侧实际相交，形成倒立实像。',
+  variables: [
+    { symbol: 'f', name: '会聚透镜焦距（正值）', unit: 'm' },
+    { symbol: 'dₒ', name: '物体到透镜中心的距离', unit: 'm' },
+    { symbol: 'dᵢ', name: '实像到透镜中心的距离（在物体另一侧）', unit: 'm' },
+    { symbol: 'hₒ', name: '物体高度（光轴上方取正）', unit: 'm' },
+    { symbol: 'hᵢ', name: '带符号的像高（倒立像为负）', unit: 'm' },
+    { symbol: 'm', name: '带符号的线放大率 hᵢ/hₒ', unit: '无量纲' },
+  ],
+  conditions: [
+    '只讨论空气中的理想薄凸透镜（会聚透镜），焦距 f>0，物体直立且位于透镜前；物距必须严格满足 dₒ>f。交互范围 f=0.5–1.0 m、dₒ=1.5–4.0 m，保证所有控件组合均在焦距外。',
+    '薄透镜公式为 1/f=1/dₒ+1/dᵢ；当 dₒ>f 时 dᵢ>0，像在透镜另一侧且真实光线相交，可投射到屏幕。',
+    '线放大率 m=hᵢ/hₒ=−dᵢ/dₒ；负号表示像倒立，|m|>1 表示放大，|m|=1 表示等大，|m|<1 表示缩小。hᵢ以带符号高度表示，倒立像取负。',
+    '物体在 f 与 2f 之间时，实像在 2f 以外且放大；物体在 2f 处时像也在 2f 处且等大；物体在 2f 以外时，像在 f 与 2f 之间且缩小。',
+    'dₒ=f 时出射光平行、像在无穷远，不属于有限位置实像；dₒ<f 时会形成正立虚像，本主题不模拟。发散透镜也不在范围内。',
+    '动画使用三条近轴主光线：平行光轴的光线经像方焦点、通过光心的光线近似不偏折、经过物方焦点的光线折射后平行光轴。图形是二维理想光路示意，不模拟透镜厚度、色差、像差、有限孔径、光强或实际成像清晰度。',
+  ],
+  derivation: [
+    '薄凸透镜会聚光线。对焦距外的物体，从物体顶端画一条平行光轴的光线，折射后经过透镜另一侧焦点；另画一条经过透镜光心、近似不偏折的光线。',
+    '折射后的实际光线在透镜另一侧相交于像点，因此该像为实像；相交位置位于光轴下方，故像倒立。',
+    '由薄透镜几何关系，1/f=1/dₒ+1/dᵢ；整理为 dᵢ=f dₒ/(dₒ−f)。当 dₒ>f 时分母为正，像距为正且有限。',
+    '物体与像的相似三角形给出 m=hᵢ/hₒ=−dᵢ/dₒ；负号表示像相对物体倒立，像高为 hᵢ=m hₒ。',
+    '比较 dₒ 与 2f 可判断像的大小：f<dₒ<2f 时 |m|>1；dₒ=2f 时 |m|=1；dₒ>2f 时 |m|<1。',
+  ],
+  parameters: [
+    { key: 'focalLength', label: '焦距 f', min: 0.5, max: 1, step: 0.1, initial: 1, unit: 'm' },
+    { key: 'objectDistance', label: '物距 dₒ', min: 1.5, max: 4, step: 0.1, initial: 2, unit: 'm' },
+    { key: 'objectHeight', label: '物高 hₒ', min: 0.5, max: 2, step: 0.5, initial: 1, unit: 'm' },
+  ],
+  animationType: 'converging-lens-real-image-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '理想薄凸透镜焦距为 1.0 m，物体高 1.0 m，置于透镜前 2.0 m。求像距和带符号像高，并说明像的性质。',
+    answer: '像距 2.0 m；像高 −1.0 m；倒立、等大的实像',
+    explanation: '1/dᵢ=1/f−1/dₒ=1/1.0−1/2.0=0.5 m⁻¹，所以 dᵢ=2.0 m。m=−dᵢ/dₒ=−1，hᵢ=m hₒ=−1.0 m；dᵢ为正表示实像，像高为负表示倒立。',
+  }],
+  exercises: [
+    { id: 'junior-converging-lens-real-image-1', prompt: '薄凸透镜焦距为 10 cm，物距为 30 cm。实像距透镜多少厘米？请输入数值。', answer: '15', explanation: '1/dᵢ=1/f−1/dₒ=1/10−1/30=1/15 cm⁻¹，因此 dᵢ=15 cm。' },
+    { id: 'junior-converging-lens-real-image-2', prompt: '薄凸透镜焦距为 12 cm，物距为 24 cm。带符号放大率 m 是多少？请输入数值。', answer: '-1', explanation: '物距为 2f，故像距也为 2f=24 cm。m=−dᵢ/dₒ=−24/24=−1，表示像倒立且与物等大。' },
+    { id: 'junior-converging-lens-real-image-3', prompt: '薄凸透镜焦距为 10 cm，物距为 15 cm，物高为 2 cm。带符号像高是多少厘米？请输入数值。', answer: '-4', explanation: 'dᵢ=f dₒ/(dₒ−f)=10×15/(15−10)=30 cm；m=−30/15=−2，故 hᵢ=m hₒ=−2×2=−4 cm，像倒立且放大。' },
+  ],
+  relatedTopics: ['junior-refraction', 'junior-plane-mirror-image'],
+  curriculumTags: ['光现象', '透镜成像', '凸透镜', '薄透镜', '实像', '放大率'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体教材版本、年级和单元仍待核。' },
+    { label: 'OpenStax《College Physics 2e》§25.6 Image Formation by Lenses', url: 'https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses', note: '核对物体位于会聚透镜焦距外时形成倒立实像、薄透镜方程、带符号放大率和三条作图主光线；不代表中国教材映射或人工学科审核。' },
+    { label: 'OpenStax《Physics》§16.3 Lenses', url: 'https://openstax.org/books/physics/pages/16-3-lenses', note: '交叉核对凸透镜焦距外成实像、像距正负与实虚像、像高符号与倒立关系及薄透镜方程。' },
+    { label: 'OpenStax《University Physics Volume 3》§2.4 Thin Lenses', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses', note: '交叉核对 dₒ>f 时会聚透镜像距为正且像倒立，并核对放大率的几何解释；仅作方法参考。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

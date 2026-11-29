@@ -10,12 +10,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页显示 53 条知识点和初中物理十八项，可进入机械功主题', async ({ page }) => {
+test('首页显示 54 条知识点和初中物理十九项，可进入机械功主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('53');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('18');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有18项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('54');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('19');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有19项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-mechanical-work$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

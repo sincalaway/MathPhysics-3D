@@ -832,6 +832,35 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 @media (max-width: 470px) { .electric-power-energy-stage { gap: 7px; }.electric-power-energy-visual { max-height: 190px; }.electric-power-energy-readouts { gap: 5px; }.electric-power-energy-readouts > div { padding: 7px 5px; }.electric-power-energy-readouts span { font-size: 8px; }.electric-power-energy-readouts strong { font-size: 10px; }.electric-power-energy-conversion,.electric-power-energy-step { font-size: 8px; } }
 
 
+/* Junior physics: ideal converging lens with three principal rays meeting at the real image. */
+.converging-lens-stage { gap: 9px; }
+.converging-lens-visual { width: 100%; max-height: 320px; }
+.converging-lens-object-side { fill: rgba(112,216,192,.018); }
+.converging-lens-image-side { fill: rgba(182,170,255,.025); }
+.converging-lens-axis { stroke: rgba(190,213,239,.34); stroke-width: 1; }
+.converging-lens-lens { fill: rgba(112,216,192,.09); stroke: #70d8c0; stroke-width: 2.2; }
+.converging-lens-focus { stroke: rgba(255,208,112,.74); stroke-width: 1.4; }
+.converging-lens-focus-dot { fill: #ffd070; }
+.converging-lens-object { stroke: #73c8ff; stroke-width: 4; stroke-linecap: round; }
+.converging-lens-object-arrow { fill: none; stroke: #73c8ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.converging-lens-image { stroke: #b6aaff; stroke-width: 4; stroke-linecap: round; }
+.converging-lens-image-arrow { fill: none; stroke: #b6aaff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.converging-lens-ray { stroke: #70d8c0; stroke-width: 2.1; stroke-linecap: round; }
+.converging-lens-ray--refracted { stroke: #73c8ff; }
+.converging-lens-ray--central { stroke: #ffd070; stroke-dasharray: 5 3; }
+.converging-lens-label { fill: #d7e4ee; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.converging-lens-heading { fill: #92a4b6; font: 10px 'Noto Sans SC',sans-serif; }
+.converging-lens-ray-label { fill: #a9c0d2; font: 9px 'Noto Sans SC',sans-serif; }
+.converging-lens-readouts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.converging-lens-readouts > div { display: grid; gap: 5px; min-width: 0; padding: 9px 10px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.converging-lens-readouts span { color: #92a4b6; font-size: 9px; }
+.converging-lens-readouts strong { color: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; overflow-wrap: anywhere; }
+.converging-lens-readouts > div:nth-child(5) strong,.converging-lens-readouts > div:nth-child(6) strong { color: #c2baff; }
+.converging-lens-classification { margin: 0; padding: 8px 10px; border: 1px solid rgba(182,170,255,.2); border-radius: 5px; color: #d2cbff; background: rgba(182,170,255,.045); font-size: 10px; line-height: 1.55; }
+.converging-lens-step { margin: 0; padding: 7px 9px; border: 1px solid rgba(112,216,192,.22); border-radius: 5px; color: #70d8c0; background: rgba(112,216,192,.05); font-size: 10px; line-height: 1.55; }
+@media (max-width: 760px) { .converging-lens-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
+@media (max-width: 470px) { .converging-lens-stage { gap: 7px; }.converging-lens-visual { max-height: 205px; }.converging-lens-readouts { gap: 5px; }.converging-lens-readouts > div { padding: 7px 5px; }.converging-lens-readouts span { font-size: 8px; }.converging-lens-readouts strong,.converging-lens-classification,.converging-lens-step { font-size: 8px; }.converging-lens-ray-label { font-size: 8px; } }
+
 /* Junior physics: plane-mirror image geometry, with real reflected rays kept in front of the mirror. */
 .plane-mirror-image-stage { gap: 9px; }
 .plane-mirror-image-visual { width: 100%; max-height: 270px; }

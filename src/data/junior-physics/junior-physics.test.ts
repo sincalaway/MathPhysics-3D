@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十八个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(18);
+  it('只录入十九个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(19);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -24,6 +24,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-electric-power-energy',
       'junior-refraction',
       'junior-plane-mirror-image',
+      'junior-converging-lens-real-image',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -57,6 +58,7 @@ describe('阶段五初中物理首批内容', () => {
     const electricPowerEnergy = juniorPhysicsTopics[15];
     const refraction = juniorPhysicsTopics[16];
     const planeMirrorImage = juniorPhysicsTopics[17];
+    const convergingLens = juniorPhysicsTopics[18];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -262,11 +264,19 @@ describe('阶段五初中物理首批内容', () => {
     expect(planeMirrorImage.sources.some((source) => source.url?.includes('/25-7-image-formation-by-mirrors'))).toBe(true);
     expect(planeMirrorImage.reviewStatus).toBe('draft');
     expect(planeMirrorImage.lastReviewed).toBeNull();
+    expect(convergingLens.animationType).toBe('converging-lens-real-image-2d');
+    expect(convergingLens.formulaLatex).toContain('d_{\\mathrm{i}}');
+    expect(convergingLens.conditions.join(' ')).toContain('dₒ>f');
+    expect(convergingLens.conditions.join(' ')).toContain('倒立');
+    expect(convergingLens.exercises).toHaveLength(3);
+    expect(convergingLens.sources.some((source) => source.url?.includes('/25-6-image-formation-by-lenses'))).toBe(true);
+    expect(convergingLens.reviewStatus).toBe('draft');
+    expect(convergingLens.lastReviewed).toBeNull();
     expect(floatingEquilibrium.reviewStatus).toBe('draft');
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('十八个主题都可从全局知识库按 ID 查到', () => {
+  it('十九个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

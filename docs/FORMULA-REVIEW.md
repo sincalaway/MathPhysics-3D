@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 53 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 18 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 54 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 19 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -240,7 +240,7 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 当从高折射率侧（`n1`）射向低折射率侧（`n2`）时，临界角满足 `sinθc=n2/n1`，即 `θc=arcsin(n2/n1)`；临界状态的折射角 `θ2=90°`，这不表示临界角本身为 90°。例如玻璃 `n1=1.5` 射向空气 `n2=1.0`，`θc≈41.81°`。等价判据为 `n1 sinθ1/n2=1`；严格大于 1 才是全反射。浮点比较使用小容差，避免把边界附近的数值误判为全反射。模型不涉及透镜、色散和反射强度。练习复算答案为 `22.03、48.59、0`，前两题要求两位小数精确输入。方法来源为 [OpenStax §25.3](https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction)、[Physics §16.2](https://openstax.org/books/physics/pages/16-2-refraction) 和 [§25.4](https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection)。 自动化验收：Vitest 72 个文件/403 项、完整开发版与根路径生产预览各 91 项、正式站定向 3 项均通过；Cloudflare Pages Production deployment ID `033178a0-ab9c-425c-911f-18402719eb28`。
 
-## 当前批次：平面镜成像的物像关系
+## 上一批：平面镜成像的物像关系
 
 理想平面镜可视作物体关于镜面的几何对称。若物体在镜前距离为 `dₒ`，则像点在镜后相同的垂直距离 `dᵢ=dₒ`；对镜面上任一点作垂线，物点和像点关于镜面对称，所以像高 `hᵢ=hₒ`，物体竖直方向不反转，像为正立、等大。以反射定律 `θᵢ=θᵣ` 作光线追迹，真实反射光线留在镜前；其镜后反向延长线相交于像点，因此像是虚像，不能投射到屏幕。距离均沿垂直镜面的方向测量，不把观察者看到的左右对应关系误作“像左右颠倒”。
 
@@ -248,4 +248,12 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 方法核对来源：[OpenStax College Physics 2e §25.7 Image Formation by Mirrors](https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors) 说明平面镜像与物同大、位于镜后、镜后距离等于镜前物距，反射光线的反向延长线定位虚像且不能投屏；[OpenStax Physics §16.1 Reflection](https://openstax.org/books/physics/pages/16-1-reflection) 核对反射角以法线为基准以及像距等于物距。像高相等和正立由镜面对称几何推出。来源仅作关系核对，不代表中国教材映射或人工学科审核。当前条目保持 `draft`、`lastReviewed=null`。
 
-验证：严格类型检查通过；Vitest 74 个文件、417 项；开发版与根路径生产预览各 94 项 Chromium 测试通过；正式站主题定向 3 项通过。Cloudflare Pages Production deployment ID `0fd9535a-427c-4898-915c-73a064729f44`。自动化和来源交叉核对不等于教师/学科专家审核。
+验证：严格类型检查通过；Vitest 74 个文件、421 项；开发版与根路径生产预览各 94 项 Chromium 测试通过；正式站主题定向 3 项通过。Cloudflare Pages Production deployment ID `33f70a37-cb32-46b0-aae3-bb4fb7d4d78e`。自动化和来源交叉核对不等于教师/学科专家审核。
+
+## 当前批次：理想凸透镜焦距外成实像
+
+`junior-converging-lens-real-image` 保持 `draft`、`lastReviewed=null`。范围仅为空气中的理想薄凸透镜、正焦距及 `dₒ>f`；交互滑块取 `f=0.5–1.0 m`、`dₒ=1.5–4.0 m`、`hₒ=0.5–2.0 m`，故所有组合都处于焦距外。薄透镜方程 `1/f=1/dₒ+1/dᵢ` 得 `dᵢ=f dₒ/(dₒ−f)>0`；正像距表示透镜另一侧的真实交点。由物像相似三角形，`m=hᵢ/hₒ=−dᵢ/dₒ`，`hᵢ=m hₒ`；负号表示倒立，`|m|` 的大小区分放大、等大和缩小。默认 `f=1 m、dₒ=2 m、hₒ=1 m`，结果 `dᵢ=2 m、hᵢ=−1 m、m=−1`。当 `f<dₒ<2f` 时实像放大，当 `dₒ=2f` 时等大，当 `dₒ>2f` 时缩小；`dₒ=f` 的平行出射/无穷远像、`dₒ<f` 的正立虚像及发散透镜均不在本主题范围。动画只作二维近轴主光线示意，不模拟厚透镜、像差、色散、有限孔径、光强或真实清晰度。
+
+方法来源：[OpenStax College Physics 2e §25.6 Image Formation by Lenses](https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses)、[OpenStax Physics §16.3 Lenses](https://openstax.org/books/physics/pages/16-3-lenses)、[OpenStax University Physics Volume 3 §2.4 Thin Lenses](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses)。教育部课程标准仅作课程范围参照，不据此声称教材版本、年级或单元映射已经确认。
+
+验收：严格类型检查；Vitest 76 个文件、444 项；全量开发版及根路径生产预览各 97 项；正式域名与部署别名各 3 项线上 Chromium 主题测试通过。Cloudflare Pages Production deployment ID `c27d8ceb-d4cc-4f0e-a2c9-43522e51e229`。来源核对和自动化结果不等于人工学科审核。
