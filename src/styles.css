@@ -717,3 +717,35 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .lever-balance-scroll .lever-balance-visual { width: 700px; }
   .lever-balance-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Stage 05: fully submerged buoyancy comparison, limited to the initial force balance. */
+.buoyancy-condition-stage { min-height: 0; gap: 8px; padding: 0; background: transparent; }
+.buoyancy-condition-scroll { min-height: 0; width: 100%; padding: 12px 14px 10px; }
+.buoyancy-condition-svg { width: 760px; min-width: 760px; max-height: none; margin: auto; }
+.object-buoyancy-tank { fill: rgba(255,255,255,.015); stroke: #9aafc0; stroke-width: 2; }
+.object-buoyancy-water { fill: rgba(115,200,255,.15); stroke: rgba(115,200,255,.28); stroke-width: 1; }
+.object-buoyancy-waterline { fill: none; stroke: #73c8ff; stroke-width: 1.8; }
+.object-buoyancy-body { fill: rgba(162,153,255,.28); stroke: #c3bdff; stroke-width: 2; }
+.object-buoyancy-body-label { fill: #eeeaff; font: italic 16px 'DM Mono',monospace; }
+.object-buoyancy-body-small { fill: #c1bdd9; font-size: 9px; }
+.object-buoyancy-force line { stroke-width: 3; stroke-linecap: round; }
+.object-buoyancy-force--up line { stroke: #70d8c0; }
+.object-buoyancy-force--down line { stroke: #edc879; }
+.object-buoyancy-force-label { font: 11px 'DM Mono','Noto Sans SC',monospace; font-weight: 700; }
+.object-buoyancy-force--up text { fill: #70d8c0; }
+.object-buoyancy-force--down text { fill: #edc879; }
+.object-buoyancy-panel { fill: rgba(255,255,255,.025); stroke: rgba(190,213,239,.14); stroke-width: 1; }
+.object-buoyancy-track { fill: rgba(190,213,239,.12); }
+.object-buoyancy-bar { transition: width .2s ease; }
+.object-buoyancy-bar--buoyancy { fill: #70d8c0; }
+.object-buoyancy-bar--weight { fill: #edc879; }
+.object-buoyancy-result { fill: #e3f2ed; font: 12px 'DM Mono','Noto Sans SC',monospace; font-weight: 700; }
+.object-buoyancy-result-small { fill: #aab9c8; font-size: 9px; }
+.object-buoyancy-check { fill: none; stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.buoyancy-condition-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.buoyancy-condition-step { padding: 5px 7px; border: 1px solid rgba(190,213,239,.12); border-radius: 4px; color: #8293a3; font-size: 9px; }
+.buoyancy-condition-step.is-active { border-color: rgba(112,216,192,.4); color: #70d8c0; background: rgba(112,216,192,.07); }
+.buoyancy-condition-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 760px) { .buoyancy-condition-scroll { padding-inline: 7px; }.buoyancy-condition-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }.buoyancy-condition-step { font-size: 8px; } }
+@media (max-width: 470px) { .buoyancy-condition-scroll { padding: 6px 4px; }.buoyancy-condition-step { padding: 4px 5px; }.buoyancy-condition-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }

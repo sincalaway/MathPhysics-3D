@@ -3,7 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十二个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入十三个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(13);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -17,6 +18,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-mechanical-efficiency',
       'junior-movable-pulley',
       'junior-solid-pressure',
+      'junior-object-buoyancy-condition',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -44,6 +46,7 @@ describe('阶段五初中物理首批内容', () => {
     const mechanicalEfficiency = juniorPhysicsTopics[9];
     const movablePulley = juniorPhysicsTopics[10];
     const solidPressure = juniorPhysicsTopics[11];
+    const objectBuoyancyCondition = juniorPhysicsTopics[12];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -158,9 +161,20 @@ describe('阶段五初中物理首批内容', () => {
     expect(solidPressure.relatedTopics).toEqual(['junior-liquid-pressure']);
     expect(solidPressure.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/11-3-pressure'))).toBe(true);
+    expect(objectBuoyancyCondition.animationType).toBe('object-buoyancy-condition-2d');
+    expect(objectBuoyancyCondition.formulaLatex).toBe('F_{\\text{合}}=F_{\\text{浮}}-G');
+    expect(objectBuoyancyCondition.conditions.join(' ')).toContain('释放前物体静止');
+    expect(objectBuoyancyCondition.conditions.join(' ')).toContain('不模拟速度、阻力、运动过程、漂浮体积或最终平衡位置');
+    expect(objectBuoyancyCondition.parameters).toHaveLength(3);
+    expect(objectBuoyancyCondition.exercises.map((exercise) => exercise.answer)).toEqual(['上浮趋势', '中性（无初始加速度）', '下沉趋势']);
+    expect(objectBuoyancyCondition.relatedTopics).toEqual(['junior-archimedes-buoyancy', 'junior-density']);
+    expect(objectBuoyancyCondition.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/11-7-archimedes-principle'))).toBe(true);
+    expect(objectBuoyancyCondition.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/14-4-archimedes-principle-and-buoyancy'))).toBe(true);
   });
 
-  it('十二个主题都可从全局知识库按 ID 查到', () => {
+  it('十三个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

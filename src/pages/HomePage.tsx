@@ -46,6 +46,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'ohms-law-2d': Zap,
   'series-parallel-circuit-2d': Zap,
   'archimedes-buoyancy-2d': Box,
+  'object-buoyancy-condition-2d': Scale,
   'liquid-pressure-2d': Gauge,
   'solid-pressure-2d': Gauge,
   'lever-balance-2d': Scale,
@@ -95,6 +96,7 @@ const animationLabels: Record<AnimationType, string> = {
   'ohms-law-2d': '简单电路与电流计算',
   'series-parallel-circuit-2d': '串联与并联电路关系',
   'archimedes-buoyancy-2d': '排开液体重量与浮力',
+  'object-buoyancy-condition-2d': '完全浸没物体的浮沉初始判据',
   'liquid-pressure-2d': '液柱压强与深度关系',
   'solid-pressure-2d': '固体接触面平均压强',
   'lever-balance-2d': '杠杆力臂与力矩平衡',
@@ -280,16 +282,16 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
-            <h2 id="junior-physics-catalog-heading">初中物理 · 已有十二项</h2>
-            <p>密度、光的反射、电路、浮力、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率与理想动滑轮各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
+            <h2 id="junior-physics-catalog-heading">初中物理 · 已有{juniorPhysicsTopics.length}项</h2>
+            <p>密度、光的反射、电路、浮力与浮沉初始判据、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率和理想动滑轮各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-              <div className="grade-card-heading"><strong>当前十二项</strong><span>各有专属交互</span></div>
+              <div className="grade-card-heading"><strong>当前{juniorPhysicsTopics.length}项</strong><span>各有专属交互</span></div>
               <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
-              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；浮力只计算排液重量，不判断浮沉平衡；液体压强只演示静止、均匀液体中的液柱压强增量；固体压强使用垂直接触力除以实际接触面积，仅在静止水平支承且无其他竖直外力时支持力大小等于重力；杠杆限无质量水平杠杆两侧竖直向下力；机械功与功率限单个恒力对直线同向位移；斜面效率限负载匀速上升，等效阻力不是摩擦系数。</p></div>
+              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；阿基米德主题只计算排液重量，浮沉主题限不可渗液实体完全浸没、从静止释放时的初始加速度，不推演运动和最终平衡；液体压强只演示静止、均匀液体中的液柱压强增量；固体压强使用垂直接触力除以实际接触面积，仅在静止水平支承且无其他竖直外力时支持力大小等于重力；杠杆限无质量水平杠杆两侧竖直向下力；机械功与功率限单个恒力对直线同向位移；斜面效率限负载匀速上升，等效阻力不是摩擦系数。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
@@ -303,7 +305,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；十一条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模；混联、瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模；混联、瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">

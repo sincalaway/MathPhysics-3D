@@ -1,12 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前有 47 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 12、高中物理 6；工程演示 0 条。较早批次新增初中物理草稿 `junior-mechanical-efficiency`“斜面提升中的机械效率”：限定负载沿固定直斜面匀速上升，使用 `F=Gh/s+R`、`W_in=Fs`、`W_useful=Gh`、`W_loss=Rs` 和 `η=W_useful/W_in×100%`。示例 `G=30 N、h=2 m、s=5 m、R=5 N` 得 `F=17 N、W_in=85 J、W_useful=60 J、W_loss=25 J、η≈70.59%`；`R=0` 的 100% 仅作为理想无损边界，`R` 是等效沿斜面阻力而非摩擦系数，损耗不推断为单一能量形式。含独立懒加载 SVG、边界检查模型、推导、示例及三道练习；所有记录仍为 `draft`，新记录 `lastReviewed=null`，教材映射与学科审核未完成。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 48 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 13、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-object-buoyancy-condition`“物体的浮沉条件”：仅讨论均匀不可渗液实体完全浸没于均匀静止液体后，从静止且不接触容器处释放的瞬间，比较浮力、物重、净力和初始加速度方向；`F合=(ρ液−ρ物)gV`，不模拟后续运动或最终平衡。默认 `1000/800 kg/m³、2 L` 得 `19.60 N、15.68 N、+3.92 N`；含专属懒加载 SVG、边界检查模型、推导、示例和三道练习。所有记录仍为 `draft`，`lastReviewed=null`；教材映射与学科审核未完成。
+
+本批验收：类型检查通过；Vitest 64 个文件、356 项通过；Chromium 开发版与根路径生产预览各 79 项通过；根路径构建成功。入口 JS 586.48 kB（gzip 178.18 kB），浮沉动画块 6.80 kB（gzip 2.53 kB）；仍有 Zod 注释及 3D 大分块警告。首次上线发现公式卡裁切，精简公式卡并增加 320、390、1024 px 本地回归后，修正版已部署 Cloudflare Pages Production（`064848b9-7807-4f74-91ac-76173780a451`）；正式站浏览器抽查了公式、草稿、默认值、参数联动、三道练习和 Hash 深链重新载入。终端访问正式域名间歇超时，未完成全量线上 79 项测试；桌面视口模拟不等于真机触控、读屏或学科审核。
 
 上一批新增初中物理草稿 `junior-movable-pulley`“动滑轮的省力与距离关系”：限定一个理想动滑轮由两段绳支撑负载，上方定滑轮仅改变拉绳方向。公式为 `F=G/2`、`s_rope=2h`、`W_in=F(2h)=Gh`，理想模型效率为 100%；摩擦和部件质量未建模，记录保持 `draft`、`lastReviewed=null`。
 
 上一批本地验收：严格类型检查通过；Vitest 60 个文件、330 项通过；Chromium 开发服务器及根路径生产预览各 73 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 575.32 kB（gzip 175.43 kB），动滑轮懒加载块 7.97 kB（gzip 2.98 kB）；构建仍有 Zod 依赖注释提示及 3D 分块 891.51 kB 的体积警告。Cloudflare Pages Production 部署 ID `6f46fc41-ae4d-4fb6-b867-67a3b650e1c0`，正式域名 73 项 Chromium 测试通过；自动化不等同真机触控、读屏或学科审核。
 
-本批新增初中物理草稿 `junior-solid-pressure`“固体压强与受力面积”：`p=F⊥/S`，`F⊥` 为接触面法向合压力大小，`S` 为实际接触面积；将 `cm²` 换算成 `m²` 后以 Pa 输出。默认 `60 N、20 cm²` 得 `30,000 Pa`，同一压力作用于 `40 cm²` 时为 `15,000 Pa`。只有静止于水平支承面且没有其他竖直外力或加速度时，支持力大小才等于重力；局部压强分布不模拟。含专属 SVG、边界检查模型、推导、示例和三道练习，来源见[公式审核](docs/FORMULA-REVIEW.md)；记录保持 `draft`、`lastReviewed=null`。本批本地验收：类型检查通过，Vitest 62 个文件/337 项通过，开发版和根路径生产预览各 76 项 Chromium 测试通过，根路径生产构建成功；入口 JS 580.10 kB（gzip 176.66 kB）、动画块 6.10 kB（gzip 2.35 kB），仍有 Zod 注释及 3D 大分块警告。已部署 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过。
+上一批新增初中物理草稿 `junior-solid-pressure`“固体压强与受力面积”：`p=F⊥/S`，`F⊥` 为接触面法向合压力大小，`S` 为实际接触面积；将 `cm²` 换算成 `m²` 后以 Pa 输出。默认 `60 N、20 cm²` 得 `30,000 Pa`，同一压力作用于 `40 cm²` 时为 `15,000 Pa`。只有静止于水平支承面且没有其他竖直外力或加速度时，支持力大小才等于重力；局部压强分布不模拟。含专属 SVG、边界检查模型、推导、示例和三道练习，来源见[公式审核](docs/FORMULA-REVIEW.md)；记录保持 `draft`、`lastReviewed=null`。本批本地验收：类型检查通过，Vitest 62 个文件/337 项通过，开发版和根路径生产预览各 76 项 Chromium 测试通过，根路径生产构建成功；入口 JS 580.10 kB（gzip 176.66 kB）、动画块 6.10 kB（gzip 2.35 kB），仍有 Zod 注释及 3D 大分块警告。已部署 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过。
 
 较早批次本地验收：严格类型检查通过；Vitest 57 个文件、321 项通过；Chromium 开发服务器与根路径生产预览各 70 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 569.42 kB（gzip 173.90 kB），新动画块 7.50 kB（gzip 3.02 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。Cloudflare Pages Production 已部署（ID `8679ef0b-a7e6-466f-bae3-face113059c9`）；正式域名 Chromium 浏览器验收 70 项通过。自动化不等同真机触控、读屏或学科审核。
 
@@ -48,7 +50,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；本批固体压强主题部署与线上验收状态见开发路线图。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；本批浮沉条件主题部署与线上验收状态见开发路线图。
 
 ## 贡献
 
@@ -66,7 +68,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 47 structured records: 23 primary math, 4 junior math, 2 senior math, 12 junior physics, and 6 senior physics; there are no separate engineering-demo records. An earlier batch added `junior-mechanical-efficiency`, “Mechanical Efficiency of Lifting on an Inclined Plane,” with a dedicated lazy-loaded SVG, bounded calculation model, derivation, example, and three exercises. All records remain `draft`; that topic has `lastReviewed=null`, and textbook mapping and subject-matter review remain pending.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 48 structured records: 23 primary math, 4 junior math, 2 senior math, 13 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current addition is the junior-physics draft `junior-object-buoyancy-condition`, limited to an initially stationary, fully submerged homogeneous impermeable object in a uniform static liquid. It compares buoyancy, weight, net force, and initial acceleration at release only; later motion and final equilibrium are outside scope. The default `1000/800 kg/m³` densities and `2 L` volume give `19.60 N`, `15.68 N`, and `+3.92 N`. All records remain `draft`; textbook mapping and subject-matter review remain pending.
 
 The previous batch added `junior-movable-pulley`, an ideal single movable pulley supported by two rope segments, with a fixed pulley only redirecting the free end. It teaches `F=G/2`, `s_rope=2h`, and equal ideal input/output work; real friction and component mass are not modeled. The record remains `draft` with `lastReviewed=null`.
 
@@ -107,7 +109,7 @@ The previous `junior-movable-pulley` topic remains `draft` with `lastReviewed=nu
 
 ## Current batch status
 
-The new `junior-solid-pressure` draft uses average pressure `p=F⊥/S`, where `F⊥` is the magnitude of the normal contact force and `S` is actual contact area. It converts `cm²` to `m²` before reporting Pa. The default `60 N` over `20 cm²` gives `30,000 Pa`; at the same force over `40 cm²`, the average pressure is `15,000 Pa`. Support force equals weight only for a stationary object on a horizontal support with no other vertical force or acceleration. Local pressure distribution is not modeled. The record remains `draft` with `lastReviewed=null`. Local acceptance passed strict type checking, 337 Vitest tests in 62 files, 76 Chromium tests each on the development server and root-path production preview, and the root-path production build. The entry bundle is 580.10 kB (gzip 176.66 kB), with a 6.10 kB (gzip 2.35 kB) lazy animation chunk; Zod annotation and large 3D chunk warnings remain. Deployed to Cloudflare Pages Production (`262fadb1`); all 76 Chromium checks passed on the production site.
+The new `junior-object-buoyancy-condition` topic remains `draft` with `lastReviewed=null`. It uses `F浮=ρ液gV`, `G=ρ物gV`, and upward-positive `F合=(ρ液−ρ物)gV` for a fully submerged object released from rest. It does not simulate later motion or final equilibrium. Local acceptance, deployment, and online verification will be recorded in the roadmap after this batch completes.
 
 ## Static-site deployment
 

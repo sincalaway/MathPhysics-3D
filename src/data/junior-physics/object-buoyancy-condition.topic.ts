@@ -1,0 +1,75 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorObjectBuoyancyConditionTopic = {
+  id: 'junior-object-buoyancy-condition',
+  title: '物体的浮沉条件',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 浮力 · 浮沉条件',
+  formulaLatex: 'F_{\\text{合}}=F_{\\text{浮}}-G',
+  summary: '对完全浸没、从静止释放且不接触容器的均匀实体，比较浮力与物重，判断合力和初始加速度方向；不模拟后续运动或水面平衡。',
+  variables: [
+    { symbol: 'F浮', name: '液体对物体的浮力，竖直向上', unit: 'N' },
+    { symbol: 'G', name: '物体所受重力，竖直向下', unit: 'N' },
+    { symbol: 'F合', name: '竖直方向合力；约定向上为正', unit: 'N' },
+    { symbol: 'ρ液', name: '均匀静止液体的密度', unit: 'kg/m³' },
+    { symbol: 'ρ物', name: '均匀实体的密度（m/V）', unit: 'kg/m³' },
+    { symbol: 'V排=V', name: '完全浸没实体排开液体的体积；V 为实体外部总体积', unit: 'm³；动画用 L 并换算' },
+    { symbol: 'g', name: '重力加速度（本模型固定取值）', unit: 'm/s²；取 9.8' },
+  ],
+  conditions: [
+    '只讨论密度均匀、不可渗液的实体完全浸没在密度均匀、静止的液体中；物体不接触容器底或侧壁。此时 V排=V，V 是实体外部总体积，不是空腔体积。',
+    '释放前物体静止；比较释放瞬间浮力 F浮 与物重 G，判断合力及初始加速度方向。若物体已有速度，合力决定加速度方向，不一定决定当时速度方向。',
+    '按竖直向上为正，F合=F浮−G=(ρ液−ρ物)gV；g=9.8 m/s²，密度用 kg/m³、体积用 m³，力用 N。',
+    'ρ液>ρ物 时 F合>0，有向上的初始加速度（简称“上浮趋势”）；ρ液<ρ物 时 F合<0，有向下的初始加速度（简称“下沉趋势”）；相等时 F合=0、初始加速度为零（中性）。',
+    '结论只限释放瞬间的受力和初始加速度，不表示已经运动到水面或容器底，也不模拟速度、阻力、运动过程、漂浮体积或最终平衡位置；中性不等于判断任意运动后的平衡状态。',
+    '动画中的液体密度、物体密度为 500–1500 kg/m³、体积为 0.5–5 L，g 固定为 9.8 m/s²；范围仅供演示，公式适用范围由上述物理条件决定。',
+  ],
+  derivation: [
+    '物体完全浸没且不渗液时，排开液体的体积等于实体外部体积，即 V排=V。',
+    '由阿基米德原理，浮力等于排开液体的重力：F浮=ρ液gV排=ρ液gV。',
+    '均匀实体的质量 m=ρ物V，因此物重 G=mg=ρ物gV。',
+    '取竖直向上为正，F合=F浮−G=(ρ液−ρ物)gV；因为 g>0 且 V>0，合力符号由两种密度的大小关系决定。',
+    '从静止释放时，合力向上、向下或为零，分别对应向上、向下或零的初始加速度；这一步不推演后续运动。',
+  ],
+  parameters: [
+    { key: 'fluidDensity', label: '液体密度 ρ液', min: 500, max: 1500, step: 100, initial: 1000, unit: 'kg/m³' },
+    { key: 'objectDensity', label: '物体密度 ρ物', min: 500, max: 1500, step: 100, initial: 800, unit: 'kg/m³' },
+    { key: 'volumeLiters', label: '完全浸没体积 V', min: 0.5, max: 5, step: 0.5, initial: 2, unit: 'L' },
+  ],
+  animationType: 'object-buoyancy-condition-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '密度 1000 kg/m³ 的静止液体中有一个密度 800 kg/m³、体积 2.0 L 的均匀实体，完全浸没且静止释放。取 g=9.8 m/s²，判断浮力、物重和初始趋势。',
+    answer: 'F浮=19.6 N；G=15.68 N；上浮趋势',
+    explanation: '2.0 L=0.0020 m³。F浮=ρ液gV=1000×9.8×0.0020=19.6 N；G=ρ物gV=800×9.8×0.0020=15.68 N。F合=+3.92 N，方向向上，因此释放瞬间有向上的初始加速度。',
+  }],
+  exercises: [
+    { id: 'junior-object-buoyancy-condition-1', prompt: '液体密度为 1000 kg/m³，均匀实体密度为 800 kg/m³，完全浸没体积为 1.5 L，静止释放。浮力和物重谁较大，初始趋势是什么？请简答。', answer: '上浮趋势', explanation: 'V=0.0015 m³。F浮=1000×9.8×0.0015=14.7 N；G=800×9.8×0.0015=11.76 N，合力向上，所以释放瞬间有向上的初始加速度（上浮趋势）。' },
+    { id: 'junior-object-buoyancy-condition-2', prompt: '液体和完全浸没的均匀实体密度都为 1000 kg/m³，物体静止释放。浮力与物重的关系是什么，初始加速度如何？请简答。', answer: '中性（无初始加速度）', explanation: 'ρ液=ρ物，所以 F浮=G，F合=0，释放瞬间初始加速度为零。这里只判断初始受力，不推演运动后的状态。' },
+    { id: 'junior-object-buoyancy-condition-3', prompt: '液体密度为 800 kg/m³，均匀实体密度为 1200 kg/m³，完全浸没体积为 0.5 L，静止释放。初始趋势是什么？请简答。', answer: '下沉趋势', explanation: 'V=0.0005 m³。F浮=800×9.8×0.0005=3.92 N；G=1200×9.8×0.0005=5.88 N，合力向下，所以释放瞬间有向下的初始加速度（下沉趋势）。' },
+  ],
+  relatedTopics: ['junior-archimedes-buoyancy', 'junior-density'],
+  curriculumTags: ['力学', '浮力', '物体浮沉', '密度比较', '合力', '初始加速度'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    {
+      label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
+      url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf',
+      note: '仅作义务教育物理课程范围参照；具体知识点的教材版本、年级与单元顺序仍待核对。',
+    },
+    {
+      label: 'OpenStax《College Physics 2e》§11.7 Archimedes’ Principle',
+      url: 'https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle',
+      note: '核对浮力等于排开流体重量，以及浮力大于或小于物重对应的初始上升/下沉趋势；本主题限定完全浸没、从静止释放，不讨论最终平衡。',
+    },
+    {
+      label: 'OpenStax《University Physics Volume 1》§14.4 Archimedes’ Principle and Buoyancy',
+      url: 'https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy',
+      note: '交叉核对阿基米德原理、浮力与重力的比较及释放时净力方向；不用于声称中国教材映射或学科审核。',
+    },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;
