@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArchimedesBuoyancyAnimation from './ArchimedesBuoyancyAnimation';
 import DensityMeasurementAnimation from './DensityMeasurementAnimation';
+import LeverBalanceAnimation from './LeverBalanceAnimation';
 import LiquidPressureAnimation from './LiquidPressureAnimation';
 import OhmsLawAnimation from './OhmsLawAnimation';
 import PlaneMirrorReflectionAnimation from './PlaneMirrorReflectionAnimation';
@@ -53,5 +54,21 @@ describe('阶段五初中物理专属动画', () => {
     rerender(<LiquidPressureAnimation {...baseProps} progress={1} params={{ liquidDensity: 1200, depth: 2 }} />);
     expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('2.00 m');
     expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('23,520 Pa');
+  });
+
+  it('杠杆动画显示力臂和力矩，净力矩符号说明转动趋势并支持键盘横向查看', () => {
+    const { rerender } = render(<LeverBalanceAnimation {...baseProps} params={{ leftForce: 20, leftArm: 1.5, rightForce: 30, rightArm: 1 }} />);
+    expect(screen.getByRole('img', { name: /左侧逆时针力矩 30 牛米.*右侧顺时针力矩 30 牛米.*净力矩 0 N·m，转动平衡/ })).toBeInTheDocument();
+    expect(screen.getByTestId('lever-balance-readout')).toHaveTextContent('30 N·m');
+    expect(screen.getByTestId('lever-balance-readout')).toHaveTextContent('0 N·m');
+    const scrollRegion = screen.getByRole('region', { name: '杠杆平衡示意图，可横向滚动查看；聚焦后使用左右方向键' });
+    expect(scrollRegion).toHaveAttribute('tabindex', '0');
+    scrollRegion.focus();
+    scrollRegion.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(scrollRegion.scrollLeft).toBe(48);
+
+    rerender(<LeverBalanceAnimation {...baseProps} params={{ leftForce: 15, leftArm: 2, rightForce: 30, rightArm: 0.5 }} />);
+    expect(screen.getByRole('img', { name: /左侧逆时针力矩 30 牛米.*右侧顺时针力矩 15 牛米.*净力矩 \+15 N·m，逆时针转动趋势/ })).toBeInTheDocument();
+    expect(screen.getByTestId('lever-balance-readout')).toHaveTextContent('+15 N·m');
   });
 });

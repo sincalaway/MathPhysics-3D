@@ -408,3 +408,44 @@ export function seriesParallelCircuitState(
 
   return { equivalentResistance, sourceCurrent, current1, current2, voltage1, voltage2 };
 }
+
+
+export type LeverBalanceState = {
+  leftTorqueNm: number;
+  rightTorqueNm: number;
+  netTorqueNm: number;
+  pivotReactionN: number;
+  isBalanced: boolean;
+};
+
+/**
+ * Ideal horizontal, massless lever with vertical downward forces on opposite
+ * sides of one pivot. Counterclockwise torque (left-side load) is positive.
+ */
+export function leverBalanceState(
+  leftForceN: number,
+  leftArmM: number,
+  rightForceN: number,
+  rightArmM: number,
+): LeverBalanceState {
+  if (![leftForceN, leftArmM, rightForceN, rightArmM].every(Number.isFinite)
+    || leftForceN < 0 || rightForceN < 0 || leftArmM <= 0 || rightArmM <= 0) {
+    throw new RangeError('两侧竖直向下的力必须为非负有限数值，力臂必须为正的有限数值');
+  }
+
+  const leftTorqueNm = leftForceN * leftArmM;
+  const rightTorqueNm = rightForceN * rightArmM;
+  const netTorqueNm = leftTorqueNm - rightTorqueNm;
+  const pivotReactionN = leftForceN + rightForceN;
+  const results = [leftTorqueNm, rightTorqueNm, netTorqueNm, pivotReactionN];
+  if (!results.every(Number.isFinite)) throw new RangeError('杠杆平衡计算结果超出有限数值范围');
+
+  const toleranceNm = 1e-9 * Math.max(1, leftTorqueNm, rightTorqueNm);
+  return {
+    leftTorqueNm,
+    rightTorqueNm,
+    netTorqueNm,
+    pivotReactionN,
+    isBalanced: Math.abs(netTorqueNm) <= toleranceNm,
+  };
+}

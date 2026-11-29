@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, linearValue, liquidPressureState, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
+import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, leverBalanceState, linearValue, liquidPressureState, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
 
 describe('阶段一数值模型', () => {
   it('计算长方体体积，且正方体是三条棱相等的特例', () => {
@@ -74,5 +74,39 @@ describe('阶段一数值模型', () => {
     expect(() => ohmicCurrent(-1, 20)).toThrow(RangeError);
     expect(() => ohmicCurrent(6, 0)).toThrow(RangeError);
     expect(() => ohmicCurrent(Number.NaN, 20)).toThrow(RangeError);
+  });
+});
+
+
+describe('杠杆平衡条件数值模型', () => {
+  it('按支点到竖直作用线的力臂计算两侧力矩，并判断平衡', () => {
+    expect(leverBalanceState(20, 1.5, 30, 1)).toEqual({
+      leftTorqueNm: 30,
+      rightTorqueNm: 30,
+      netTorqueNm: 0,
+      pivotReactionN: 50,
+      isBalanced: true,
+    });
+  });
+
+  it('净力矩保留符号：左侧力矩为逆时针正，右侧为顺时针负', () => {
+    const leftDominant = leverBalanceState(15, 2, 30, 0.5);
+    expect(leftDominant.leftTorqueNm).toBe(30);
+    expect(leftDominant.rightTorqueNm).toBe(15);
+    expect(leftDominant.netTorqueNm).toBe(15);
+    expect(leftDominant.isBalanced).toBe(false);
+
+    const rightDominant = leverBalanceState(10, 0.5, 20, 1.5);
+    expect(rightDominant.netTorqueNm).toBe(-25);
+    expect(rightDominant.isBalanced).toBe(false);
+  });
+
+  it('接受零力但要求正力臂，并拒绝非法或溢出输入', () => {
+    expect(leverBalanceState(0, 1, 0, 2)).toMatchObject({ netTorqueNm: 0, isBalanced: true, pivotReactionN: 0 });
+    expect(leverBalanceState(0, 1, 10, 2)).toMatchObject({ netTorqueNm: -20, isBalanced: false });
+    expect(() => leverBalanceState(-1, 1, 2, 1)).toThrow(RangeError);
+    expect(() => leverBalanceState(1, 0, 2, 1)).toThrow(RangeError);
+    expect(() => leverBalanceState(Number.NaN, 1, 2, 1)).toThrow(RangeError);
+    expect(() => leverBalanceState(Number.MAX_VALUE, 2, 1, 1)).toThrow(RangeError);
   });
 });

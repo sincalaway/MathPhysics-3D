@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入六个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入七个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -11,6 +11,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-series-parallel-circuit',
       'junior-archimedes-buoyancy',
       'junior-liquid-pressure',
+      'junior-lever-balance',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -25,13 +26,14 @@ describe('阶段五初中物理首批内容', () => {
     }
   });
 
-  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联、浮力和液体压强模型', () => {
+  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联、浮力、液体压强和杠杆模型', () => {
     const density = juniorPhysicsTopics[0];
     const reflection = juniorPhysicsTopics[1];
     const ohms = juniorPhysicsTopics[2];
     const circuits = juniorPhysicsTopics[3];
     const buoyancy = juniorPhysicsTopics[4];
     const liquidPressure = juniorPhysicsTopics[5];
+    const lever = juniorPhysicsTopics[6];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -62,9 +64,18 @@ describe('阶段五初中物理首批内容', () => {
     expect(liquidPressure.relatedTopics).toEqual(['junior-density', 'junior-archimedes-buoyancy']);
     expect(liquidPressure.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/11-4-variation-of-pressure-with-depth'))).toBe(true);
+    expect(lever.animationType).toBe('lever-balance-2d');
+    expect(lever.formulaLatex).toContain('F_1l_1=F_2l_2');
+    expect(lever.conditions.join(' ')).toContain('竖直向下');
+    expect(lever.conditions.join(' ')).toContain('垂直距离');
+    expect(lever.conditions.join(' ')).toContain('不模拟');
+    expect(lever.parameters).toHaveLength(4);
+    expect(lever.exercises).toHaveLength(3);
+    expect(lever.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/9-2-the-second-condition-for-equilibrium'))).toBe(true);
   });
 
-  it('六个主题都可从全局知识库按 ID 查到', () => {
+  it('七个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

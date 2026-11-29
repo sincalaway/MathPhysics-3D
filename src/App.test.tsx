@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 41');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 42');
     const topicLink = container.querySelector('.library-section a[href="#/topic/uniform-motion"]');
     expect(topicLink).not.toBeNull();
     fireEvent.click(topicLink as HTMLAnchorElement);
@@ -91,7 +91,7 @@ describe('应用流程', () => {
 
   it('从阶段五初中物理目录进入密度详情并提交练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#junior-physics-catalog-heading')?.textContent).toBe('初中物理 · 已有六项');
+    expect(container.querySelector('#junior-physics-catalog-heading')?.textContent).toBe('初中物理 · 已有七项');
     expect(container.textContent).toContain('后续阶段五范围');
 
     const topicLink = container.querySelector('a[href*="junior-density"]');
@@ -132,6 +132,32 @@ describe('应用流程', () => {
     fireEvent.change(answer as HTMLInputElement, { target: { value: '39200' } });
     fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
     expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
+  it('初中物理杠杆主题显示力臂定义和净力矩，可调参并提交三道练习', async () => {
+    window.history.replaceState(null, '', '/topic/junior-lever-balance');
+    const { container } = render(<App />);
+    expect(window.location.hash).toBe('#/topic/junior-lever-balance');
+    expect(await screen.findByRole('heading', { name: '杠杆平衡条件与力臂', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('草稿 · 尚未学科审核')).toBeInTheDocument();
+    expect(container.textContent).toContain('力矩大小为 τ=rFsinθ');
+    expect(container.textContent).toContain('净力矩 τ净=F₁l₁−F₂l₂');
+    expect(await screen.findByTestId('lever-balance-readout')).toHaveTextContent('30 N·m');
+    expect(screen.getByRole('img', { name: /净力矩 0 N·m，转动平衡/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '杠杆平衡示意图，可横向滚动查看；聚焦后使用左右方向键' })).toHaveAttribute('tabindex', '0');
+
+    fireEvent.change(document.getElementById('parameter-rightForce') as HTMLInputElement, { target: { value: '25' } });
+    expect(screen.getByTestId('lever-balance-readout')).toHaveTextContent('+5 N·m');
+    expect(screen.getByRole('img', { name: /逆时针转动趋势/ })).toBeInTheDocument();
+
+    const answers = ['0', '15', '12'];
+    for (const [index, value] of answers.entries()) {
+      const input = container.querySelector(`#answer-junior-lever-balance-${index + 1}`);
+      expect(input).not.toBeNull();
+      fireEvent.change(input as HTMLInputElement, { target: { value } });
+      fireEvent.click(container.querySelectorAll('.practice-submit')[index] as HTMLButtonElement);
+      expect(screen.getAllByText('答对了').length).toBe(index + 1);
+    }
   });
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
@@ -190,7 +216,7 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 41 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 42 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');

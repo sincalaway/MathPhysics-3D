@@ -678,3 +678,35 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .liquid-pressure-result { font-size: 9px; }
   .liquid-pressure-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+
+/* Stage 05: lever balance with perpendicular arms and signed pivot torques. */
+.lever-balance-stage { gap: 9px; }
+.lever-balance-scroll { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: rgba(115,200,255,.45) rgba(190,213,239,.08); }
+.lever-balance-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lever-balance-scroll .lever-balance-visual { width: 700px; max-width: none; max-height: none; margin: 0 auto; }
+.lever-beam { stroke: #c2d0dc; stroke-width: 8; stroke-linecap: round; }
+.lever-pivot { fill: #edc879; stroke: #fff0c8; stroke-width: 2; }
+.lever-support { fill: rgba(237,200,121,.17); stroke: #edc879; stroke-width: 2; }
+.lever-support-base { stroke: #8193a6; stroke-width: 3; stroke-linecap: round; }
+.lever-force-arrow { stroke: #73c8ff; stroke-width: 3; }
+.lever-force-label { fill: #73c8ff; font: 11px 'DM Mono','Noto Sans SC',monospace; }
+.lever-arm-line { stroke: #edc879; stroke-width: 1.5; }
+.lever-arm-extension { stroke: rgba(237,200,121,.52); stroke-dasharray: 4 4; stroke-width: 1; }
+.lever-arm-label { fill: #edc879; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.lever-small-label { fill: #92a4b6; font: 8px 'DM Mono','Noto Sans SC',monospace; }
+.lever-divider { stroke: rgba(190,213,239,.16); stroke-dasharray: 4 5; }
+.lever-equation,.lever-net-label { fill: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; }
+.lever-torque-label { fill: #c4d2df; font: 9px 'DM Mono','Noto Sans SC',monospace; }
+.lever-bar-track { fill: rgba(190,213,239,.13); }
+.lever-left-bar { fill: #73c8ff; }
+.lever-right-bar { fill: #a299ff; }
+.lever-status { font: 10px 'DM Mono','Noto Sans SC',monospace; font-weight: 600; }
+.lever-balance-readouts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.lever-balance-readouts > div:nth-child(3) strong { color: #edc879; }
+@media (max-width: 760px) { .lever-balance-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 470px) {
+  .lever-balance-stage { gap: 7px; }
+  .lever-balance-scroll .lever-balance-visual { width: 700px; }
+  .lever-balance-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

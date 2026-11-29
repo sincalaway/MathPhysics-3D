@@ -38,6 +38,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'series-parallel-circuit-2d': lazy(() => import('./SeriesParallelCircuitAnimation')),
   'archimedes-buoyancy-2d': lazy(() => import('./ArchimedesBuoyancyAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
+  'lever-balance-2d': lazy(() => import('./LeverBalanceAnimation')),
   'projectile-motion-2d': lazy(() => import('./HorizontalProjectileAnimation')),
   'newtons-second-law-2d': lazy(() => import('./NewtonsSecondLawAnimation')),
   'mechanical-energy-2d': lazy(() => import('./MechanicalEnergyAnimation')),

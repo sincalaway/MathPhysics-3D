@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：6 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：7 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -189,7 +189,7 @@
 - 方法依据 [OpenStax College Physics 2e §11.7](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle) 与 [University Physics Volume 1 §14.4](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)，仅作概念/方法参考，不代表中国教材年级映射或专家审签。
 - 本批本地验收：`npm run typecheck` 通过；Vitest 50 个文件、284 项通过；Chromium 开发服务器及根路径生产预览各 55 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 544.01 kB（gzip 166.30 kB），浮力懒加载块 4.93 kB（gzip 1.86 kB）；仍有 Zod 注释及大分块警告。随后该主题已随前序批次部署至 Cloudflare Pages 正式站并推送到公开 `main`，线上 55 项浏览器验收通过；本地自动化和桌面窄屏模拟不替代真机触控、读屏或学科审核。
 
-## 当前批次：液体内部压强与深度关系
+## 上一批：液体内部压强与深度关系
 
 - 新增初中物理草稿 `junior-liquid-pressure`，阶段五增至 6 项；当前共 41 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 6、高中物理 6），工程演示 0 项。
 - 明确区分 `Δp=ρgh`（相对自由液面由液柱产生的压强增量/表压）与 `p=p₀+ρgh`（含液面处外部压强的总压强）；仅适用于静止、密度均匀液体和恒定近地重力。深度从自由液面竖直向下量取；同种静止液体同一水平深度压强相同，与容器形状无关。
@@ -203,3 +203,11 @@
 - [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 与 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 仅供运算与位值图示方法参考；中国年级、教材映射待核。记录 `reviewStatus=draft`，`lastReviewed=null`，尚未学科审核。
 - 本地验证：严格类型检查通过；Vitest 46 个文件、263 项通过；Chromium 开发服务器及根路径生产预览各 46 项通过。新增浏览器检查涵盖首页 38/22、草稿、公式渲染、默认值、最大值、零乘数、进度、播放/暂停/重置、三道练习和 Hash 刷新；320/390 px 是桌面视口模拟，并非真机触屏或读屏验收。根路径 `VITE_BASE_PATH=/ npm run build` 成功，入口 JS 531.48 kB（gzip 162.35 kB），动画懒加载块 5.96 kB（gzip 2.13 kB）；仍有 Zod 注释与超过 500 kB 分块警告。
 - 本批原记录“正式部署与线上核验待完成，尚未推送”已过时：该历史批次已正式部署并已推送，提交 `fd9b83c`；线上通过，部署 ID 未记录。匀速直线运动批次的部署结果见其历史记录。
+
+## 当前批次：杠杆平衡条件与力臂
+
+- 新增初中物理草稿 `junior-lever-balance`；阶段五由 6 项增至 7 项，结构化记录总数由 41 增至 42：小学数学 23、初中数学 4、高中数学 2、初中物理 7、高中物理 6；工程演示 0 项。
+- 范围限定为水平刚性无质量杠杆、固定支点和支点两侧竖直向下的力。力臂是支点到力作用线的最短垂直距离；逆时针取正，`τ净=F₁l₁−F₂l₂`，转动平衡时 `τ净=0`，即 `F₁l₁=F₂l₂`。理想支点支持力 `R=F₁+F₂`；不模拟杠杆质量、摩擦、斜向力或真实转动动力学，非平衡只显示趋势。
+- 独立懒加载 SVG 使用左右力 0–50 N（步长 5 N）及力臂 0.5–2.5 m（步长 0.5 m）；默认两侧力矩均为 30 N·m、净力矩为 0，支点支持力为 50 N。配有公式推导、一个示例和三道练习，所有记录继续保持 `draft`、`lastReviewed=null`。
+- 公式方法参考 [OpenStax College Physics 2e §9.2](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium)；仅作力矩和转动平衡关系核对，不代表中国教材映射或学科专家审核。
+- 本批本地验证：严格类型检查通过；Vitest 51 个文件、295 项通过；Chromium 开发服务器及根路径生产预览各 61 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 554.39 kB（gzip 169.39 kB），杠杆动画懒加载块 6.88 kB（gzip 2.44 kB）；Zod 源码注释提示和长方体 3D 懒加载分块 891.51 kB（gzip 239.44 kB）警告仍存在。正式部署、线上验收与推送待完成。
