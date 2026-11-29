@@ -349,6 +349,54 @@ const juniorPhysicsRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-mechanical-work',
+    title: '恒力与直线位移同向时的机械功',
+    subject: 'physics',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '力学 · 功与机械能 · 机械功',
+    formulaLatex: 'W=Fs',
+    summary: '在恒力方向与直线位移同向的限定模型中，机械功等于力与位移的乘积。',
+    variables: [
+      { symbol: 'W', name: '从起点累积的机械功', unit: 'J；1 N·m=1 J' },
+      { symbol: 'F', name: '与位移同向的恒力', unit: 'N；本演示 0–50 N' },
+      { symbol: 's', name: '直线位移', unit: 'm；本演示 0–10 m' },
+    ],
+    conditions: [
+      '仅讨论恒力大小 F≥0 和直线位移大小 s≥0；当二者非零时方向相同，使用 W=Fs。零力不指定方向；F=0 或 s=0 时 W=0 J。',
+      '本页动画控件把 F 限定为 0–50 N、s 限定为 0–10 m；这些是示例参数边界，不限制公式在相同物理条件下的其他数值使用。',
+      '1 N·m=1 J；这里的 N·m 是该力做功的单位，虽与力矩使用相同量纲，不能把功与力矩、力或长度混淆。',
+      '不讨论非平行力、变力、功率与净功；这些情形需要不同的模型或进一步定义。',
+      '播放进度只表示物体当前位置和从起点累积的功，不表示力或功随时间保持运动规律；图中箭头长度也不是力的严格比例尺。',
+    ],
+    derivation: [
+      '在恒力与位移同向时，力在位移方向上的有效分量就是 F。',
+      '把位移分成许多小段，每段由同一个恒力完成的功累加，得到 W=F(s₁+s₂+…)=Fs。',
+      '因此当前位置为 s_current 时，从起点累积的功为 W_current=F s_current；进度只用来定位 s_current。',
+    ],
+    parameters: [
+      { key: 'force', label: '同向恒力 F', min: 0, max: 50, step: 5, initial: 20, unit: 'N' },
+      { key: 'displacement', label: '目标位移 s', min: 0, max: 10, step: 1, initial: 5, unit: 'm' },
+    ],
+    animationType: 'mechanical-work-2d',
+    difficulty: '基础',
+    examples: [{ prompt: '用 20 N 的恒力沿直线同向推动物体 5 m，机械功是多少？', answer: '100 J', explanation: '力与位移同向，W=Fs=20 N×5 m=100 N·m=100 J。' }],
+    exercises: [
+      { id: 'junior-mechanical-work-1', prompt: '沿直线同向用 12 N 恒力推动物体 4 m，机械功是多少焦耳？请输入数值。', answer: '48', explanation: 'W=Fs=12×4=48 N·m=48 J。' },
+      { id: 'junior-mechanical-work-2', prompt: '某个恒力为 0 N，物体沿直线位移 8 m。该力做功是多少焦耳？请输入数值。', answer: '0', explanation: 'W=Fs=0×8=0 J；零力没有方向，也不会做功。' },
+      { id: 'junior-mechanical-work-3', prompt: '用 50 N 的同向恒力推动物体 10 m，机械功是多少焦耳？请输入数值。', answer: '500', explanation: 'W=Fs=50×10=500 N·m=500 J。' },
+    ],
+    relatedTopics: ['senior-mechanical-energy-conservation'],
+    curriculumTags: ['力学', '功', '机械功', '恒力', '直线运动', '单位换算'],
+    textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax《College Physics 2e》§7.1 Work: The Scientific Definition', url: 'https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition', note: '作为恒力做功定义和方向条件的物理方法参考；本条内容为独立表述，不复制原文。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorPhysicsTopics: Topic[] = juniorPhysicsRecords.map((topic) => TopicSchema.parse(topic));

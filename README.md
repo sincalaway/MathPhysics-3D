@@ -1,8 +1,8 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前有 42 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 7、高中物理 6；工程演示 0 条。当前批次新增“杠杆平衡条件与力臂”，以水平、无质量刚性杠杆及两侧竖直向下力为限，说明垂直力臂、带符号净力矩与 `F₁l₁=F₂l₂` 平衡条件，含参数化 SVG、推导、示例和三道练习。所有记录仍为 `draft`，新增记录 `lastReviewed=null`；教材映射及教师/学科审核未完成。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 43 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 8、高中物理 6；工程演示 0 条。当前批次新增 `junior-mechanical-work`，标题为“恒力与直线位移同向时的机械功”，限定单个恒力、`F≥0`、`s≥0`，二者非零时力与直线位移同向，使用 `W=Fs`；含参数化 SVG、推导、示例和三道练习。所有记录仍为 `draft`，新增记录 `lastReviewed=null`；教材映射及教师/学科审核未完成。
 
-本批本地验证：严格类型检查通过；Vitest 51 个文件、295 项通过；Chromium 开发服务器和根路径生产预览各 61 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 554.39 kB（gzip 169.39 kB），杠杆动画懒加载块 6.88 kB（gzip 2.44 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。正式部署和线上验收待完成。
+本批验证：严格类型检查通过；Vitest 53 个文件、301 项通过；Chromium 开发服务器、根路径生产预览及正式域名各 64 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 557.76 kB（gzip 170.45 kB），机械功动画懒加载块 3.87 kB（gzip 1.87 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。正式站 Production 部署 ID `da2f32c3-b82c-4d8b-af6c-d072e1468836`；桌面视口模拟不等同真机触屏或读屏验收。
 
 上一批（液体压强）本地验证：严格类型检查通过；Vitest 51 个文件、290 项通过；Chromium 开发服务器和根路径生产预览各 58 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 548.82 kB（gzip 167.59 kB），压强动画懒加载块 5.35 kB（gzip 1.89 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。已部署 Cloudflare Pages 正式站（部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`），正式域名 Chromium 浏览器验收 58 项通过；桌面窄屏模拟不等于真机触控或读屏，记录保持 `draft`、`lastReviewed=null`。
 
@@ -42,7 +42,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；当前杠杆批次部署与线上验收状态见开发路线图。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；当前机械功批次部署与线上验收状态见开发路线图。
 
 ## 贡献
 
@@ -60,7 +60,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 42 structured records: 23 primary math, 4 junior math, 2 senior math, 7 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current batch adds “Lever Balance and the Perpendicular Lever Arm,” limited to a horizontal, massless rigid lever with downward forces on opposite sides. It teaches the perpendicular lever arm, signed net torque, and the balance condition `F₁l₁=F₂l₂`, with an interactive SVG, derivation, example, and three exercises. All records remain `draft`; the new record has `lastReviewed=null`, and textbook mapping and subject-matter review remain pending.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 43 structured records: 23 primary math, 4 junior math, 2 senior math, 8 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current batch adds `junior-mechanical-work`, “Mechanical Work When a Constant Force Is Along the Straight-Line Displacement,” limited to one constant force with `F≥0` and `s≥0`; when both are nonzero, force and displacement point in the same direction, and `W=Fs`. It includes an interactive SVG, derivation, example, and three exercises. All records remain `draft`; the new record has `lastReviewed=null`, and textbook mapping and subject-matter review remain pending.
 
 
 Historical-batch testing and publication (cuboid and cube volume, not the current batch): strict type checking passed; Vitest passed 38 files and 235 tests; Playwright Chromium passed 35 development-server tests and 35 root-path production-preview tests. `VITE_BASE_PATH=/ npm run build` succeeded with entry JS 509.91 kB (gzip 156.02 kB) and a lazy-loaded 3D chunk of 891.51 kB (gzip 239.44 kB). Warnings remain for a Zod dependency source comment and chunks over 500 kB. Cloudflare Pages Production deployment ID is `eaf9edfc-6d88-407c-bf09-8ff978c420ef`; three production-site Chromium tests passed, covering homepage counts 34/18/1, draft state, formulas, parameter and progress updates, the cube special case, three exercises, hash-link refresh and 320/390 px desktop viewport simulations. These checks are not real-device touch, screen-reader, or subject-matter review; all records remain `draft` with `lastReviewed=null`.
@@ -89,7 +89,7 @@ Playwright browser tests require Chromium. If it is not installed locally, run `
 
 ## Current batch status
 
-The current `junior-lever-balance` topic remains `draft` with `lastReviewed=null`. It models a fixed pivot and downward forces on opposite sides of a horizontal, massless rigid lever; the lever arm is the shortest perpendicular distance from the pivot to the force line. With counterclockwise positive, `τnet=F₁l₁−F₂l₂`, and rotational balance requires `τnet=0`, so `F₁l₁=F₂l₂`. The animation ranges are 0–50 N for force and 0.5–2.5 m for lever arm; its default gives equal 30 N·m torques and 50 N pivot reaction. OpenStax [College Physics 2e §9.2](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium) is a method reference, not China-specific grade mapping or expert approval. Strict type checking, 295 unit tests, the root-path build, and 61 Chromium checks each on development and root-path production preview passed. Production deployment, live checks, and push are pending.
+The current `junior-mechanical-work` topic remains `draft` with `lastReviewed=null`. It models one constant force with `F≥0` and a straight-line displacement `s≥0`; when both are nonzero, the force and displacement point in the same direction, so `W=Fs`. A zero force or zero displacement gives `0 J`. The animation ranges are `F=0–50 N` in 5 N steps and target displacement `0–10 m` in 1 m steps; the default is `20 N` and `5 m`, giving `100 J`. Progress is displacement percentage, not time or dynamics; zero target displacement has coincident start/end points; the drawing is normalized by total displacement rather than a common scale. The three exercise answers are `48`, `0`, and `500`. `1 J=1 N·m`, but this unit notation must not be confused with torque; the batch does not extend to non-collinear forces, variable force, power, or net work. OpenStax [College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition) is a method reference, not China-specific grade mapping or expert approval. Strict type checking and 301 unit tests passed; Chromium development, root-path production preview, and production-site suites each passed 64 tests. Production deployment ID: `da2f32c3-b82c-4d8b-af6c-d072e1468836`. Desktop viewport simulations do not replace real-device, touch, or screen-reader checks.
 
 ## Static-site deployment
 

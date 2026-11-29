@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入七个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入八个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -12,6 +12,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-archimedes-buoyancy',
       'junior-liquid-pressure',
       'junior-lever-balance',
+      'junior-mechanical-work',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -26,7 +27,7 @@ describe('阶段五初中物理首批内容', () => {
     }
   });
 
-  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联、浮力、液体压强和杠杆模型', () => {
+  it('关键条件与动画类别分别明确了已有物理模型和同向恒力做功模型', () => {
     const density = juniorPhysicsTopics[0];
     const reflection = juniorPhysicsTopics[1];
     const ohms = juniorPhysicsTopics[2];
@@ -34,6 +35,7 @@ describe('阶段五初中物理首批内容', () => {
     const buoyancy = juniorPhysicsTopics[4];
     const liquidPressure = juniorPhysicsTopics[5];
     const lever = juniorPhysicsTopics[6];
+    const mechanicalWork = juniorPhysicsTopics[7];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -73,9 +75,22 @@ describe('阶段五初中物理首批内容', () => {
     expect(lever.exercises).toHaveLength(3);
     expect(lever.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/9-2-the-second-condition-for-equilibrium'))).toBe(true);
+    expect(mechanicalWork.animationType).toBe('mechanical-work-2d');
+    expect(mechanicalWork.formulaLatex).toBe('W=Fs');
+    expect(mechanicalWork.conditions.join(' ')).toContain('当二者非零时方向相同');
+    expect(mechanicalWork.conditions.join(' ')).toContain('零力不指定方向');
+    expect(mechanicalWork.conditions.join(' ')).toContain('非平行力、变力、功率与净功');
+    expect(mechanicalWork.conditions.join(' ')).toContain('进度只表示物体当前位置');
+    expect(mechanicalWork.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'force', min: 0, max: 50 }),
+      expect.objectContaining({ key: 'displacement', min: 0, max: 10 }),
+    ]));
+    expect(mechanicalWork.exercises).toHaveLength(3);
+    expect(mechanicalWork.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/7-1-work-the-scientific-definition'))).toBe(true);
   });
 
-  it('七个主题都可从全局知识库按 ID 查到', () => {
+  it('八个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

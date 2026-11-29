@@ -48,6 +48,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'archimedes-buoyancy-2d': Box,
   'liquid-pressure-2d': Gauge,
   'lever-balance-2d': Scale,
+  'mechanical-work-2d': Scale,
   'projectile-motion-2d': Waypoints,
   'newtons-second-law-2d': Zap,
   'mechanical-energy-2d': Circle,
@@ -92,6 +93,7 @@ const animationLabels: Record<AnimationType, string> = {
   'archimedes-buoyancy-2d': '排开液体重量与浮力',
   'liquid-pressure-2d': '液柱压强与深度关系',
   'lever-balance-2d': '杠杆力臂与力矩平衡',
+  'mechanical-work-2d': '同向恒力与直线位移做功',
   'projectile-motion-2d': '平抛运动分解与轨迹',
   'newtons-second-law-2d': '一维合力与加速度',
   'mechanical-energy-2d': '重力势能与动能转化',
@@ -270,14 +272,14 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
-            <h2 id="junior-physics-catalog-heading">初中物理 · 已有七项</h2>
+            <h2 id="junior-physics-catalog-heading">初中物理 · 已有八项</h2>
             <p>密度、光的反射、电路、浮力、液体压强与杠杆各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-              <div className="grade-card-heading"><strong>当前七项</strong><span>各有专属交互</span></div>
+              <div className="grade-card-heading"><strong>当前八项</strong><span>各有专属交互</span></div>
               <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
               <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；浮力只计算排液重量，不判断浮沉平衡；液体压强只演示静止、均匀液体中的液柱压强增量；杠杆限无质量水平杠杆两侧竖直向下力。</p></div>
           </article>
@@ -293,7 +295,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；七条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。混联、功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；八条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。混联、功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">
