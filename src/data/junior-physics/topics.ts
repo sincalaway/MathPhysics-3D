@@ -1,4 +1,5 @@
 import { TopicSchema, type Topic } from '../../types/topic';
+import { juniorMechanicalEfficiencyTopic } from './mechanical-efficiency.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
@@ -454,4 +455,5 @@ const juniorPhysicsRecords = [
   },
 ] satisfies Topic[];
 
-export const juniorPhysicsTopics: Topic[] = juniorPhysicsRecords.map((topic) => TopicSchema.parse(topic));
+export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic]
+  .map((topic) => TopicSchema.parse(topic));

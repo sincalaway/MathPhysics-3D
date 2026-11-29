@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 44 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 9 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。当前杠杆平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 45 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 10 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。当前斜面机械效率主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -52,6 +52,7 @@
 | `junior-liquid-pressure` | `Δp=ρgh`；`p=p₀+ρgh` | 仅静止、密度均匀液体和恒定近地重力；`h` 是从自由液面竖直向下的深度。前式仅为相对液面压强增量（表压），后式才包含液面处压强 `p₀`；同种静止液体同一水平深度压强相同；参数范围只是动画示例 | 草稿 |
 | `junior-lever-balance` | `τ左=F₁l₁`；`τ右=F₂l₂`；`τ净=F₁l₁−F₂l₂`；平衡时 `F₁l₁=F₂l₂` | 水平、无质量刚性杠杆，固定支点，两侧竖直向下力；逆时针为正；力臂为支点至作用线的最短垂直距离；支点反力通过支点且力矩为零；不涵盖杠杆自重、摩擦、斜向力或转动动力学 | 草稿 |
 | `junior-mechanical-power` | `W=Fs`；`P_avg=W/Δt=Fs/Δt` | 单个恒力与直线位移非零同向，`Δt>0`；`F=0` 或 `s=0` 时功及功率为 0、方向未定义；所选力平均功率不自动等于净功率或动能变化率 | 草稿 |
+| `junior-mechanical-efficiency` | `F=G sinθ+R=Gh/s+R`；`W_in=Fs=Gh+Rs`；`W_useful=Gh`；`W_loss=Rs`；`η=W_useful/W_in×100%=Gh/(Gh+Rs)×100%` | 固定直斜面、负载向上匀速；`sinθ=h/s`、`G>0、h>0、s>h、R≥0`，`R` 是恒定等效沿斜面阻力，不是摩擦系数；输入功不小于有用输出功；`R=0` 的 100% 为理想无损边界，未断言损耗全为热 | 草稿 |
 | `senior-horizontal-projectile` | `x=v₀t`；`y=h₀−gt²/2`；`vᵧ=−gt` | 水平抛出、竖直初速度为 0；+y 向上；忽略空气阻力且 `g` 恒定；只允许 `0≤t≤T=√(2h₀/g)`，落地后不模拟 | 草稿 |
 | `senior-newton-second-law` | `Fₙₑₜ=ma`；`a=Fₙₑₜ/m`；初静止时 `v=at`、`Δx=at²/2` | 一维惯性系，质量正且恒定、合力恒定、初速度为零；+x 向右，合力及运动量保留符号；SI：`N=kg·m/s²` | 草稿 |
 | `senior-mechanical-energy-conservation` | `Eₚ=mgh`；`Eₖ=mv²/2`；`Eₚ+Eₖ=mgh₀`；`v=√(2g(h₀−h))` | 从静止释放、地面为势能零点、近地面恒定 g；忽略空气阻力/摩擦/转动能；向上为正时 `vᵧ=−v`；不模拟碰撞 | 草稿 |
@@ -168,3 +169,10 @@
 ## 当前批次公式核对：恒力与直线位移同向时的区间平均机械功率
 
 `junior-mechanical-power` 使用 `W=Fs`、`P_avg=W/Δt=Fs/Δt`。适用条件为单个恒力、非零且同向的直线位移、`Δt>0`；`F=0` 或 `s=0` 时功及功率为 0，方向未定义。这里的平均功率只针对所选力，不自动等于净功率或动能变化率。默认 `20 N、5 m、10 s` 得 `100 J、10 W`；练习答案 `6、40、250 W`。来源为 [OpenStax College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition)、[§7.7](https://openstax.org/books/college-physics-2e/pages/7-7-power) 与 [University Physics Volume 1 §7.4](https://openstax.org/books/university-physics-volume-1/pages/7-4-power)，仅作通用方法核对；课程教材与学科审核尚未完成。当前本地类型检查、314 项单测、根路径构建及开发版/生产预览各 67 项浏览器测试通过；正式部署和线上验收尚未完成。
+
+
+## 当前批次公式核对：斜面提升中的机械效率
+
+限定负载在固定直斜面向上匀速移动，斜面长度 `s>h>0`。几何关系 `sinθ=h/s`；沿斜面合力为零，所以外力 `F=G sinθ+R=Gh/s+R`，其中 `R≥0` 是沿斜面的恒定等效阻力，不直接推出摩擦系数。输入功 `W_in=Fs=(Gh/s+R)s=Gh+Rs`，有用输出功取负载重力势能增加 `W_useful=Gh`，在此简化模型中 `W_loss=W_in−W_useful=Rs`；效率为 `η=W_useful/W_in×100%=Gh/(Gh+Rs)×100%`，因而 `0<η≤100%`。`R=0` 是理想无损边界；没有进一步宣称现实的未计入有用输出功全部变成热。默认 `30 N、2 m、5 m、5 N` 得 `17 N、85 J、60 J、25 J、70.59%`；练习复算 `80%、100%、66.67%`。
+
+关系核对来源：[OpenStax Physics §9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines) 说明效率是输出功/输入功，通常用百分数表示；[OpenStax College Physics 2e §9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines) 用于斜面与简单机械概念；[§7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy) 用于有用输出与能量转换方法参考。教育部[义务教育课程方案和课程标准（2022年版）](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作为课程范围背景，不声称具体教材、年级、单元映射已核定。以上来源不构成学科审核；记录保持 `draft`、`lastReviewed=null`。

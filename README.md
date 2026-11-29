@@ -1,8 +1,8 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前有 44 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 9、高中物理 6；工程演示 0 条。当前批次新增 `junior-mechanical-power`，标题为“恒力与直线位移同向时的平均机械功率”（讨论区间平均值），限定单个恒力，非零 `F`、`s` 同向且 `Δt>0`，使用 `W=Fs`、`P_avg=W/Δt=Fs/Δt`；含专属懒加载 SVG、计算模型、推导、示例和三道练习。`F=0` 或 `s=0` 时功及功率为 0、方向未定义；所选力平均功率不自动等于净功率或动能变化率。所有记录仍为 `draft`，新增记录 `lastReviewed=null`；教材映射及教师/学科审核未完成。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 45 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 10、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-mechanical-efficiency`“斜面提升中的机械效率”：限定负载沿固定直斜面匀速上升，使用 `F=Gh/s+R`、`W_in=Fs`、`W_useful=Gh`、`W_loss=Rs` 和 `η=W_useful/W_in×100%`。示例 `G=30 N、h=2 m、s=5 m、R=5 N` 得 `F=17 N、W_in=85 J、W_useful=60 J、W_loss=25 J、η≈70.59%`；`R=0` 的 100% 仅作为理想无损边界，`R` 是等效沿斜面阻力而非摩擦系数，损耗不推断为单一能量形式。含独立懒加载 SVG、边界检查模型、推导、示例及三道练习；所有记录仍为 `draft`，新记录 `lastReviewed=null`，教材映射与学科审核未完成。
 
-当前机械功率批次本地类型检查、314 项单测、根路径构建，以及开发版和生产预览各 67 项浏览器测试均通过；正式部署、线上验收和推送尚未完成。构建存在依赖注释及大分块提示；真机触屏、读屏和学科审核仍未完成。
+本批本地验收：严格类型检查通过；Vitest 57 个文件、321 项通过；Chromium 开发服务器与根路径生产预览各 70 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 569.42 kB（gzip 173.90 kB），新动画块 7.50 kB（gzip 3.02 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。Cloudflare Pages Production 已部署（ID `8679ef0b-a7e6-466f-bae3-face113059c9`）；正式域名 Chromium 浏览器验收 70 项通过。自动化不等同真机触控、读屏或学科审核。
 
 上一批（液体压强）本地验证：严格类型检查通过；Vitest 51 个文件、290 项通过；Chromium 开发服务器和根路径生产预览各 58 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 548.82 kB（gzip 167.59 kB），压强动画懒加载块 5.35 kB（gzip 1.89 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。已部署 Cloudflare Pages 正式站（部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`），正式域名 Chromium 浏览器验收 58 项通过；桌面窄屏模拟不等于真机触控或读屏，记录保持 `draft`、`lastReviewed=null`。
 
@@ -42,7 +42,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；当前机械功率批次部署与线上验收状态见开发路线图。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步；当前机械效率批次部署与线上验收状态见开发路线图。
 
 ## 贡献
 
@@ -60,7 +60,7 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 44 structured records: 23 primary math, 4 junior math, 2 senior math, 9 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current batch adds `junior-mechanical-power`, “Interval Average Mechanical Power for a Constant Force Along the Straight-Line Displacement,” using `W=Fs` and `P_avg=W/Δt=Fs/Δt` for one constant force with nonzero, same-direction `F` and `s`, and `Δt>0`. Zero force or zero displacement gives zero work and power with undefined direction; the selected force power is not automatically net power or the rate of kinetic-energy change. It includes a dedicated lazy-loaded SVG, calculation model, derivation, example, and three exercises. All records remain `draft`; the new record has `lastReviewed=null`, and textbook mapping and subject-matter review remain pending.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project now has 45 structured records: 23 primary math, 4 junior math, 2 senior math, 10 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current batch adds `junior-mechanical-efficiency`, “Mechanical Efficiency of Lifting on an Inclined Plane,” with a dedicated lazy-loaded SVG, bounded calculation model, derivation, example, and three exercises. All records remain `draft`; the new record has `lastReviewed=null`, and textbook mapping and subject-matter review remain pending.
 
 
 Historical-batch testing and publication (cuboid and cube volume, not the current batch): strict type checking passed; Vitest passed 38 files and 235 tests; Playwright Chromium passed 35 development-server tests and 35 root-path production-preview tests. `VITE_BASE_PATH=/ npm run build` succeeded with entry JS 509.91 kB (gzip 156.02 kB) and a lazy-loaded 3D chunk of 891.51 kB (gzip 239.44 kB). Warnings remain for a Zod dependency source comment and chunks over 500 kB. Cloudflare Pages Production deployment ID is `eaf9edfc-6d88-407c-bf09-8ff978c420ef`; three production-site Chromium tests passed, covering homepage counts 34/18/1, draft state, formulas, parameter and progress updates, the cube special case, three exercises, hash-link refresh and 320/390 px desktop viewport simulations. These checks are not real-device touch, screen-reader, or subject-matter review; all records remain `draft` with `lastReviewed=null`.
@@ -89,7 +89,7 @@ Playwright browser tests require Chromium. If it is not installed locally, run `
 
 ## Current batch status
 
-The current `junior-mechanical-power` topic remains `draft` with `lastReviewed=null`. It models `W=Fs` and `P_avg=W/Δt=Fs/Δt` for one constant force and a straight-line displacement, with nonzero `F` and `s` parallel and same-direction and `Δt>0`. If `F=0` or `s=0`, work and power are `0`; direction is undefined. The dedicated lazy-loaded SVG and calculation model use `F=0–50 N`, `s=0–10 m`, and `Δt=1–10 s`; the default `20 N`, `5 m`, `10 s` gives `100 J` and `10 W`. Progress is explanatory step progress, not physical time. Exercise answers are `6`, `40`, and `250 W`. Method references are [OpenStax College Physics 2e §7.1](https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition), [§7.7](https://openstax.org/books/college-physics-2e/pages/7-7-power), and [University Physics Volume 1 §7.4](https://openstax.org/books/university-physics-volume-1/pages/7-4-power). These are method references, not course-textbook or subject-matter approval. Current checks, deployment, and online acceptance have not been run; status is pending acceptance.
+The current `junior-mechanical-efficiency` topic remains `draft` with `lastReviewed=null`. For a load moving at constant speed up a fixed straight inclined plane, `F=Gh/s+R`, `W_in=Fs`, `W_useful=Gh`, `W_loss=Rs`, and `η=W_useful/W_in×100%`. The default `G=30 N`, `h=2 m`, `s=5 m`, `R=5 N` gives `F=17 N`, `W_in=85 J`, `W_useful=60 J`, `W_loss=25 J`, and `η≈70.59%`; `R=0` is the ideal lossless boundary. `R` is a constant equivalent resistance, not a friction coefficient; loss is not assigned to a single energy form. Exercise answers are `80`, `100`, and `66.67` percent. Strict type checking, 321 Vitest tests in 57 files, 70 Chromium development tests, 70 root-path production-preview tests, and the root-path production build passed. The Zod comment notice and large 3D chunk warning remain. Cloudflare Pages Production deployment `8679ef0b-a7e6-466f-bae3-face113059c9` succeeded; all 70 Chromium checks passed on the production domain. Automated checks do not replace real-device, screen-reader, or subject-matter review.
 
 ## Static-site deployment
 
