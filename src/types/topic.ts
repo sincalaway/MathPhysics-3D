@@ -48,6 +48,7 @@ export const AnimationTypeSchema = z.enum([
   'specific-heat-2d',
   'thermal-equilibrium-mixing-2d',
   'latent-heat-of-fusion-2d',
+  'linear-thermal-expansion-2d',
   'refraction-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',

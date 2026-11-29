@@ -50,6 +50,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'specific-heat-2d': lazy(() => import('./SpecificHeatAnimation')),
   'thermal-equilibrium-mixing-2d': lazy(() => import('./ThermalEquilibriumMixingAnimation')),
   'latent-heat-of-fusion-2d': lazy(() => import('./LatentHeatOfFusionAnimation')),
+  'linear-thermal-expansion-2d': lazy(() => import('./LinearThermalExpansionAnimation')),
   'refraction-2d': lazy(() => import('./RefractionAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'solid-pressure-2d': lazy(() => import('./SolidPressureAnimation')),

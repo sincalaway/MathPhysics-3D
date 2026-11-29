@@ -9,7 +9,7 @@ test('首页计数更新，并可进入单条形图草稿主题', async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('61');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('62');
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('23');
   const topicLink = page.getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();

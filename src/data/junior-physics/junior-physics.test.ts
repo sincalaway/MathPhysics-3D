@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十六个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(26);
+  it('只录入二十七个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(27);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -32,6 +32,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-specific-heat-temperature-change',
       'junior-thermal-equilibrium-mixing',
       'junior-latent-heat-of-fusion',
+      'junior-linear-thermal-expansion',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -314,7 +315,30 @@ describe('阶段五初中物理首批内容', () => {
     expect(divergingLens?.lastReviewed).toBeNull();
   });
 
-  it('二十四个主题都可从全局知识库按 ID 查到', () => {
+  it('线膨胀主题标明小温差近似、代表系数和模型边界', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-linear-thermal-expansion');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('固体的线膨胀与温度变化');
+    expect(topic?.formulaLatex).toContain('\\Delta L=\\alpha L_0\\Delta T');
+    expect(topic?.animationType).toBe('linear-thermal-expansion-2d');
+    expect(topic?.conditions.join(' ')).toContain('小温差线性近似');
+    expect(topic?.conditions.join(' ')).toContain('视觉夸大');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'alphaMicroPerC', initial: 25, choices: expect.arrayContaining([
+        expect.objectContaining({ value: 12 }),
+        expect.objectContaining({ value: 17 }),
+        expect.objectContaining({ value: 25 }),
+      ]) }),
+      expect.objectContaining({ key: 'temperatureChangeC', min: -50, max: 50, initial: 40 }),
+    ]));
+    expect(topic?.examples[0]?.answer).toContain('2.000 mm');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['2.55', '-0.48', '0']);
+    expect(topic?.sources.some((source) => source.url?.includes('/1-3-thermal-expansion'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('全部初中物理主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

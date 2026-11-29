@@ -1,0 +1,60 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorLinearThermalExpansionTopic: Topic = {
+  id: 'junior-linear-thermal-expansion',
+  title: '固体的线膨胀与温度变化',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '年级待核',
+  chapter: '热学 · 热膨胀',
+  formulaLatex: '\\Delta L=\\alpha L_0\\Delta T;\\qquad L=L_0+\\Delta L',
+  summary: '在小温差、固体可自由伸缩的近似模型中，长度改变量随材料系数、原长和温差成正比；升温伸长，降温收缩。',
+  variables: [
+    { symbol: 'ΔL', name: '长度变化量；正值表示伸长，负值表示收缩', unit: 'm 或 mm' },
+    { symbol: 'α', name: '材料的线膨胀系数；示例材料使用代表近似值', unit: '1/°C 或 1/K；界面以 ×10⁻⁶/°C 表示' },
+    { symbol: 'L₀', name: '温度变化前的初始长度', unit: 'm' },
+    { symbol: 'ΔT', name: '温度变化量 T末−T初（不是绝对温度）', unit: '°C 或 K；温差数值相同' },
+    { symbol: 'L', name: '温度变化后的长度 L₀+ΔL', unit: 'm' },
+  ],
+  conditions: [
+    '采用 ΔL=αL₀ΔT 的小温差线性近似；α 会随温度略变，较大温差下不能默认 α 完全恒定。',
+    '只讨论均匀、近似各向同性且不受外界约束的固体一维自由伸缩；不计算受约束热应力、非均匀温度、相变、永久形变或体积膨胀。',
+    'ΔT=T末−T初；升温时 ΔT>0 得伸长，降温时 ΔT<0 得收缩，ΔT=0 时长度不变。摄氏温差与开尔文温差数值相同。',
+    '铝 25、铜 17、铁 12 是 OpenStax 表中的代表系数，单位 ×10⁻⁶/°C，不是对所有合金/样品的精确常数；其他表格会有小幅差异。',
+    '动画示例范围为 L₀=1–5 m、ΔT=−50–50°C；画面长度变化为视觉夸大，不按实际比例，也不表示真实伸缩时间。',
+  ],
+  derivation: [
+    '在有限温度区间内，把材料线膨胀系数 α 视为近似常量；初始长度 L₀ 上各段的长度变化与原长近似成正比。',
+    '温度变化量 ΔT 引起的相对长度变化近似为 ΔL/L₀=αΔT，因此 ΔL=αL₀ΔT。',
+    '最终长度为 L=L₀+ΔL。若 ΔT 为负，ΔL 也为负，表示冷却收缩；温度差的数值用 °C 或 K 相同。',
+    '默认铝示例：α=25×10⁻⁶/°C、L₀=2.000 m、ΔT=40°C，ΔL=0.002000 m=2.000 mm，故 L=2.002000 m。',
+  ],
+  parameters: [
+    { key: 'alphaMicroPerC', label: '材料线膨胀系数 α', min: 12, max: 25, step: 1, initial: 25, unit: '×10⁻⁶/°C', choices: [
+      { value: 12, label: '铁（代表值）· 12' },
+      { value: 17, label: '铜（代表值）· 17' },
+      { value: 25, label: '铝（代表值）· 25' },
+    ] },
+    { key: 'initialLengthM', label: '初始长度 L₀', min: 1, max: 5, step: 0.5, initial: 2, unit: 'm' },
+    { key: 'temperatureChangeC', label: '温度变化 ΔT', min: -50, max: 50, step: 5, initial: 40, unit: '°C' },
+  ],
+  animationType: 'linear-thermal-expansion-2d',
+  difficulty: '基础',
+  examples: [{ prompt: '一根 2.000 m 的铝杆升温 40°C，取线膨胀系数 25×10⁻⁶/°C。长度约增加多少？末长约为多少？', answer: '增加 2.000 mm；末长 2.002000 m', explanation: 'ΔL=αL₀ΔT=25×10⁻⁶/°C×2.000 m×40°C=0.002000 m=2.000 mm；L=L₀+ΔL=2.002000 m。系数按小温差近似取常数。' }],
+  exercises: [
+    { id: 'junior-linear-thermal-expansion-1', prompt: '3.0 m 铜杆升温 50°C，取 α=17×10⁻⁶/°C。长度约增加多少毫米？请输入数值。', answer: '2.55', explanation: 'ΔL=17×10⁻⁶×3.0×50 m=0.00255 m=2.55 mm。' },
+    { id: 'junior-linear-thermal-expansion-2', prompt: '2.0 m 铁杆降温 20°C，取 α=12×10⁻⁶/°C。ΔL 为多少毫米？收缩请用负数表示。', answer: '-0.48', explanation: 'ΔT=−20°C，因此 ΔL=12×10⁻⁶×2.0×(−20) m=−0.00048 m=−0.48 mm；负号表示收缩。' },
+    { id: 'junior-linear-thermal-expansion-3', prompt: '一根 1.0 m 的铝杆温度不变。线膨胀模型中的长度变化量是多少毫米？', answer: '0', explanation: 'ΔT=0°C，所以 ΔL=αL₀ΔT=0 mm；末长仍为 1.0 m。' },
+  ],
+  relatedTopics: ['junior-specific-heat-temperature-change', 'junior-thermal-equilibrium-mixing'],
+  curriculumTags: ['热学', '热膨胀', '线膨胀', '长度变化', '温度变化'],
+  textbookVersions: ['义务教育课程标准（2022年版）仅作学段背景；具体教材版本、年级与单元映射待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围背景；不据此宣称本主题对应具体年级、教材或单元。' },
+    { label: 'OpenStax《University Physics Volume 2》§1.3 Thermal Expansion', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion', note: '核对自由固体的线膨胀关系 ΔL=αL₀ΔT、小温差常系数近似、温差单位及系数表；本条独立中文表述。' },
+    { label: 'OpenStax University Physics 2 §1.3（可读取系数表的章节镜像）', url: 'https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/thermal-expansion/', note: '表中铝、铜、铁或钢的代表线膨胀系数分别约为 25、17、12 ×10⁻⁶/°C；不是所有样品的精确常数。' },
+    { label: 'HyperPhysics：线膨胀系数表（约 20°C）', url: 'https://hyperphysics.phy-astr.gsu.edu/hbase/Tables/thexp.html', note: '交叉核对铝约 24、铜 17、铁 12、钢 13 ×10⁻⁶/°C；与教材表的细微差异提示代表值受材料成分及参考条件影响。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

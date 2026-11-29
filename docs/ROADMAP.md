@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：26 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：27 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -59,6 +59,7 @@
 - 重点边界：密度模型区分 g/cm³ 与 kg/m³，体积用排水前后量筒读数差且要求物体可完整浸没；反射角从法线量起；欧姆模型明确电阻条件不变、理想单回路假设，并显示外电路常规电流从正极到负极。
 - 自动测试覆盖数值函数、Schema/覆盖、动画读数和详情/练习流程。所有记录仍为 `draft`；自动检查不等于教师或学科专家审核。
 - 概念关系参考 OpenStax《College Physics 2e》的[密度](https://openstax.org/books/college-physics-2e/pages/11-2-density)、[反射定律](https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection)与[欧姆定律和简单电路](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits)；课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)。
+- 当前线膨胀主题新增专属计算模型与 SVG 动画，使用小温差近似 `ΔL=αL₀ΔT`，材料系数标为代表值；明确限定自由、均匀、近似各向同性固体，不模拟受约束热应力或体积膨胀。主题保持 `draft`、`lastReviewed=null`，年级/教材映射和学科审核待核；方法来源为 OpenStax《University Physics Volume 2》§1.3，并用 HyperPhysics 表交叉检查数值差异。
 
 ## 阶段六：高中物理代表主题分批交付
 
@@ -86,7 +87,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 61 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 26、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 62 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 27、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +99,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 61 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、26 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 62 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、27 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -352,8 +353,15 @@
 - Cloudflare Pages `mathphysics-3d` Production 已部署，deployment ID `23cb732c-8a10-4aa6-b4a8-c2f2536ba5dc`，branch `main`、Source `2977e4e`；实现提交 `2977e4e75bf4ee2ac282349dada3ecfe7a90e317` 已推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。正式域名 [热平衡主题](https://mathphysics-3d.pages.dev/#/topic/junior-thermal-equilibrium-mixing) 与[部署别名](https://23cb732c.mathphysics-3d.pages.dev/#/topic/junior-thermal-equilibrium-mixing)均返回 HTTP 200，入口 JS 与本地生产构建一致；两处各 3 项 Chromium 专项测试通过，覆盖首页 60/25、草稿、公式、默认值、质量联动、320 px 桌面视口、三道练习和 Hash 深链刷新。上述自动化不等同真机触控、读屏、教材映射或学科审核。
 
 
-## 当前批次：冰在熔点熔化时的潜热
+## 上一批：冰在熔点熔化时的潜热
 
-新增初中物理草稿 `junior-latent-heat-of-fusion`，阶段五由 25 项增至 26 项；当前共有 61 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 26、高中物理 6），工程演示 0 项。模型仅描述标准大气压下初始 0°C 纯冰熔化：`Q=m_melt L_f`、`L_f=334000 J/kg`，默认 `m=0.50 kg`，全熔 167,000 J；冰水共存与刚好全熔时温度均为 0°C。播放进度表示熔化分数而非时间，不覆盖低温升温、全熔后升温、混合、热损耗或真实熔化速率。来源：[OpenStax Physics §11.3](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat)、[University Physics Volume 2 §1.5](https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes)、[College Physics 2e §14.3](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat)。教材映射和学科审核待核，记录继续为 `draft`、`lastReviewed=null`。
+新增初中物理草稿 `junior-latent-heat-of-fusion`，阶段五由 25 项增至 26 项；该批完成时共有 61 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 26、高中物理 6），工程演示 0 项。模型仅描述标准大气压下初始 0°C 纯冰熔化：`Q=m_melt L_f`、`L_f=334000 J/kg`，默认 `m=0.50 kg`，全熔 167,000 J；冰水共存与刚好全熔时温度均为 0°C。播放进度表示熔化分数而非时间，不覆盖低温升温、全熔后升温、混合、热损耗或真实熔化速率。来源：[OpenStax Physics §11.3](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat)、[University Physics Volume 2 §1.5](https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes)、[College Physics 2e §14.3](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat)。教材映射和学科审核待核，记录继续为 `draft`、`lastReviewed=null`。
 
 验收：严格类型检查通过；Vitest 94 个文件/571 项通过；Chromium 开发服务器和根路径生产预览各 119 项通过；根路径构建入口 JS 659.74 kB（gzip 198.50 kB），潜热动画块 4.84 kB（gzip 1.75 kB）。仍有 Zod 依赖注释提示及 Three.js 大分块警告。Cloudflare Pages Production 部署 ID `6b4bd867-be00-4705-9f8d-6bffb01cf0ef`，正式站与部署别名各 3 项主题 Chromium E2E 通过，首页与入口 JS 均为 HTTP 200；部署别名为 https://6b4bd867.mathphysics-3d.pages.dev。实现提交 `ed29e2d78af8788a51ce2ac461aa4099e8ca004b` 已推送公开 `main`。
+
+
+## 当前批次：固体的线膨胀与温度变化
+
+- 新增初中物理草稿 `junior-linear-thermal-expansion`，阶段五由 26 项增至 27 项，结构化记录由 61 条增至 62 条；初中物理 27 项。记录保持 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待完成。
+- 使用小温差近似 `ΔL=αL₀ΔT` 和 `L=L₀+ΔL`，仅覆盖均匀、近似各向同性、未受约束的固体一维自由伸缩。铁、铜、铝系数 12、17、25 ×10⁻⁶/°C 标为代表值；默认 2.000 m 铝杆升温 40°C，伸长约 2.000 mm。动画夸大长度变化并说明不按比例，进度不代表真实时间；不模拟约束热应力、非均匀温度、相变、永久形变或体积膨胀。方法来源：[OpenStax University Physics Volume 2 §1.3](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion)、[UCF 可读表格镜像](https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/thermal-expansion/)和[HyperPhysics 系数表](https://hyperphysics.phy-astr.gsu.edu/hbase/Tables/thexp.html)。
+- 本批验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。根路径构建入口 JS 665.19 kB（gzip 200.40 kB），线膨胀动画懒加载块 5.30 kB（gzip 2.02 kB）；仍有 Zod 依赖源码注释提示与 Three.js 大分块警告。自动化和桌面视口模拟不替代真机触控、读屏或学科审核。
