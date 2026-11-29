@@ -60,6 +60,7 @@
 - 自动测试覆盖数值函数、Schema/覆盖、动画读数和详情/练习流程。所有记录仍为 `draft`；自动检查不等于教师或学科专家审核。
 - 概念关系参考 OpenStax《College Physics 2e》的[密度](https://openstax.org/books/college-physics-2e/pages/11-2-density)、[反射定律](https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection)与[欧姆定律和简单电路](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits)；课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)。
 - 当前线膨胀主题新增专属计算模型与 SVG 动画，使用小温差近似 `ΔL=αL₀ΔT`，材料系数标为代表值；明确限定自由、均匀、近似各向同性固体，不模拟受约束热应力或体积膨胀。主题保持 `draft`、`lastReviewed=null`，年级/教材映射和学科审核待核；方法来源为 OpenStax《University Physics Volume 2》§1.3，并用 HyperPhysics 表交叉检查数值差异。
+- 线膨胀批次已通过严格 TypeScript 检查、Vitest 96 个文件/592 项、Chromium 开发服务器与根路径生产预览各 122 项；正式域名与部署别名各 3 项线上 E2E 通过。2026-11-29，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206` 已推送公开 `main`，并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`；[部署别名](https://2667b8f4.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-linear-thermal-expansion)）。记录继续为 `draft`，教材映射与学科审核未完成。
 
 ## 阶段六：高中物理代表主题分批交付
 
