@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -32,10 +32,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-ratio-meaning',
       'primary-percent-of-quantity',
       'primary-percent-change',
+      'primary-successive-percent-change',
       'primary-percent-rate',
       'primary-whole-from-percent',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(16);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(17);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -66,6 +67,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-percent-of-quantity': '18',
       'primary-percent-rate': '50%',
       'primary-percent-change': '增加 50%',
+      'primary-successive-percent-change': '96',
       'primary-whole-from-percent': '60',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -238,5 +240,32 @@ describe('阶段二小学数学首批内容', () => {
     expect(percentChange?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
     expect(percentChange?.reviewStatus).toBe('draft');
     expect(percentChange?.lastReviewed).toBeNull();
+
+    const successivePercentChange = primaryMathTopics.find((topic) => topic.id === 'primary-successive-percent-change');
+    expect(successivePercentChange?.title).toBe('连续两次百分比变化');
+    expect(successivePercentChange?.animationType).toBe('successive-percent-change-2d');
+    expect(successivePercentChange?.formulaLatex).toBe('M=O(1+\\frac{r_1}{100}),\\quad N=M(1+\\frac{r_2}{100}),\\quad \\frac{N-O}{O}\\times100=r_1+r_2+\\frac{r_1r_2}{100}\\quad(O>0)');
+    expect(successivePercentChange?.parameters).toEqual([
+      { key: 'original', label: '原量 O', min: 20, max: 100, step: 10, initial: 100, unit: '元' },
+      { key: 'firstRate', label: '第一次变化率 r₁', min: -90, max: 100, step: 10, initial: 20, unit: '%' },
+      { key: 'secondRate', label: '第二次变化率 r₂', min: -100, max: 100, step: 10, initial: -20, unit: '%' },
+    ]);
+    expect(successivePercentChange?.conditions.join(' ')).toContain('带符号');
+    expect(successivePercentChange?.conditions.join(' ')).toContain('简单相加');
+    expect(successivePercentChange?.conditions.join(' ')).toContain('第 1 步取 −100%');
+    expect(successivePercentChange?.conditions.join(' ')).toContain('r₁>−100');
+    expect(successivePercentChange?.conditions.join(' ')).toContain('不覆盖倒求');
+    expect(successivePercentChange?.examples.map((example) => example.answer)).toEqual([
+      '96 元，总体减少 4%',
+      '96 元，总体减少 4%',
+      '121 元，总体增加 21%',
+    ]);
+    expect(successivePercentChange?.exercises).toHaveLength(3);
+    expect(successivePercentChange?.exercises.map((exercise) => exercise.answer)).toEqual(['96', '96', '121']);
+    expect(successivePercentChange?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(successivePercentChange?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent')).toBe(true);
+    expect(successivePercentChange?.sources.find((source) => source.url?.includes('openstax.org'))?.note).toContain('不声称直接证明连续多次变化');
+    expect(successivePercentChange?.reviewStatus).toBe('draft');
+    expect(successivePercentChange?.lastReviewed).toBeNull();
   });
 });
