@@ -116,3 +116,7 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 `junior-plane-mirror-image` 位于初中物理草稿数据中，使用纯计算模型 `src/lib/planeMirrorImage.ts` 返回与物距、物高相同的像距和像高，并拒绝非有限或非正输入。`PlaneMirrorImageAnimation` 通过 `plane-mirror-image-2d` 懒加载；SVG 将镜前真实反射光线与镜后虚线反向延长线分开绘制，控件变化会更新物像几何。主题数据、模型、动画组件和浏览器流程分别由单元测试与 Playwright 覆盖；记录仍为 `draft`、`lastReviewed=null`，等待学科审核。
 
 - **当前混联电路主题**：`src/data/junior-physics/mixed-series-parallel-circuit.topic.ts` 定义 `junior-mixed-series-parallel-circuit`；纯计算模型位于 `src/lib/mixedSeriesParallelCircuit.ts`，专门校验理想稳态直流 `R₁+(R₂∥R₃)` 输入、等效电阻与输出溢出；`MixedSeriesParallelCircuitAnimation` 经 `mixed-series-parallel-circuit-2d` 懒加载，渲染并联支路、极性、常规电流方向与六项读数。模型、主题、动画组件和 `e2e/junior-mixed-series-parallel-circuit.pw.ts` 分别覆盖数值、边界、拓扑、参数联动、练习和窄屏。
+
+## 当前批次：比热容与温度变化
+
+`junior-specific-heat-temperature-change` 使用纯计算模型和独立懒加载 SVG；本批严格 TypeScript 检查、Vitest 88 个文件/525 项、Chromium 开发版及根路径生产预览各 113 项通过。根路径构建入口 JS 649.48 kB（gzip 195.64 kB），动画块 5.80 kB（gzip 2.20 kB），Three.js 3D 分块警告仍在。Cloudflare Pages Production deployment `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`，正式域名与部署别名各 3 项线上 E2E 通过；部署 Source `6434614` 对应公开仓库 `main` 提交 `64346145fe2752230b3891a96fa33c2bd8427756`。主题保持 `draft`；自动化不等于教材映射、学科审核或真实设备验收。

@@ -62,7 +62,7 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 
 ## 静态站点部署
 
-应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步。焦耳热主题已部署至 Production，部署 ID 为 `6a050d42-da24-40cc-861c-a7a602eb3388`；正式域名和部署别名各 3 项定向 Chromium 验收通过。[焦耳定律与电流的热效应](https://mathphysics-3d.pages.dev/#/topic/junior-joule-heating) 为正式主题入口。
+应用使用 Hash 路由，详情链接形如 `/#/topic/<id>`。Cloudflare Pages 正式站为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，该域名根路径构建和预览都需设置 `VITE_BASE_PATH=/`；默认 `/MathPhysics-3D/` 基路径适用于 GitHub Pages。站点通过直接上传构建产物更新，不会随本地代码自动同步。当前比热容主题已部署至 Production（deployment ID `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`，部署别名 [7d848235.mathphysics-3d.pages.dev](https://7d848235.mathphysics-3d.pages.dev)）；正式域名与部署别名各 3 项定向 Chromium E2E 通过，首页主题入口、草稿提示、默认/铜样例读数、参数联动、三道练习、320px 桌面视口模拟及 Hash 深链刷新均已覆盖，两处 HTTP 均为 200。[比热容与温度变化](https://mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change) 为当前主题入口。
 
 ## 贡献
 
@@ -133,7 +133,7 @@ The previous `junior-plane-mirror-image` topic remains `draft` with `lastReviewe
 The batch passed strict typecheck, 421 Vitest tests in 74 files, 94 Chromium end-to-end checks in both development and root-path production preview, and three focused production-site checks. The root-path build succeeded with a 612.95 kB entry bundle (185.63 kB gzip) and a 5.44 kB plane-mirror animation chunk (1.96 kB gzip). Cloudflare Pages Production deployment `33f70a37-cb32-46b0-aae3-bb4fb7d4d78e` is live at [the topic page](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-image). Automated checks do not replace real-device, screen-reader, or subject-matter review.
 ## Static-site deployment
 
-The app uses hash routes such as `/#/topic/<id>`. The production site is [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev). Build for the domain root with `VITE_BASE_PATH=/ npm run build`; the default `/MathPhysics-3D/` base is for GitHub Pages. The site is updated by direct upload, not automatically from local code. Joule heating is live in Production under deployment `6a050d42-da24-40cc-861c-a7a602eb3388`; three focused Chromium checks passed on both the production domain and deployment alias. See the [topic page](https://mathphysics-3d.pages.dev/#/topic/junior-joule-heating).
+The app uses hash routes such as `/#/topic/<id>`. The production site is [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev). Build for the domain root with `VITE_BASE_PATH=/ npm run build`; the default `/MathPhysics-3D/` base is for GitHub Pages. The site is updated by direct upload, not automatically from local code. The current specific-heat topic is live in Production under deployment `7d848235-3a8f-41c8-9fcf-1e33c2aa473e` ([deployment alias](https://7d848235.mathphysics-3d.pages.dev)). Three focused Chromium E2E checks passed on both the production domain and alias, covering the homepage entry, draft notice, water/copper readings, parameter updates, three exercises, a 320px desktop viewport simulation, and hash-route refresh; both endpoints returned HTTP 200. See the [specific-heat and temperature-change topic](https://mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change).
 
 ## Contributing
 
