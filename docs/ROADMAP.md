@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：36 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：37 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -88,7 +88,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 71 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 36、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 72 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 37、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -100,19 +100,26 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 71 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、36 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 72 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、37 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 - 上一批理想定滑轮（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。
 
 - 上一批滑轮组（2026-11-30）：`junior-pulley-system` 保持 `draft`/`lastReviewed=null`；`N=2–6`，默认 `N=4、G=120 N、h=0.50 m` 得 `F=T=30 N`、绳端距离 `2.0 m`、理想输入/有用功 `60 J`。严格类型检查、Vitest 113 个文件/701 项、根路径生产构建和 Chromium E2E 147/147 已通过。提交 `759bebd13d6c8da1af7e74c2a9ddc0c888f64516` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `a3819dff-7166-47c0-83d7-f8bf6c651e42`，源提交 `759bebd`（[部署别名](https://a3819dff.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-pulley-system)）。正式域名与部署别名线上 Chromium 专项验收各 3/3 通过，覆盖首页 70/35 计数、草稿、默认/调整读数、三道练习、320 px 窄屏、图形键盘横移及 Hash 深链刷新；自动化不等于真机、触控、读屏或学科审核。
 
-## 当前批次：水平面上滑动物体的动摩擦力
+## 上一批：水平面上滑动物体的动摩擦力
 
 - 新增 `junior-kinetic-friction` 初中物理草稿，将阶段五扩展至 36 项、全项目 71 条结构化记录；课程年级、教材映射与学科审核仍待核实，`reviewStatus` 保持 `draft`、`lastReviewed=null`。
 - 主题仅研究物体已相对静止水平面发生滑动的阶段；仅在竖直方向无加速度且只有重力与支持力时应用 `N=mg`。摩擦大小按接触面组合相关的经验近似 `fₖ≈μₖN` 估算，方向与相对滑动相反；不把近似写成普适精确规律，也不要求 `μₖ<1`。默认 `m=2 kg、g=9.8 m/s²、μₖ=0.30`，得 `N=19.6 N、fₖ≈5.88 N`。
 - 配有独立懒加载 SVG、有限输入/输出检查的纯计算模型、方向选择、零摩擦状态及三道练习；不模拟静摩擦、起滑条件、完整减速过程、斜面、润滑或速度依赖。来源为 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [OpenStax College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)，仅作概念/关系核对。
 - 本批严格 TypeScript 检查通过；Vitest 116 个文件/718 项、根路径 Production 构建、根路径生产预览 Chromium E2E 150/150 均通过。入口 JS 719.26 kB（gzip 216.46 kB），动摩擦懒加载块 7.04 kB（gzip 2.59 kB）；保留 Zod 注释位置提示及超过 500 kB 的 Three.js 分块警告。提交 `b02dde64262b370210b49ad47dfc7f787e688f71` 已推送公开 `main`。Cloudflare Pages Production 部署 ID `73ecb44b-f866-41c0-9b38-993d7cc27051`，源提交 `b02dde6`（[别名](https://73ecb44b.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-kinetic-friction)）。正式域名和部署别名线上 Chromium 均通过：71/36 首页计数、HTTP 200、草稿、默认读数、摩擦方向反转、三道练习、320 px 无横向溢出、Hash 深链刷新恢复默认参数；未见页面异常。
+
+## 当前批次：水平面上静止物体的静摩擦力
+
+- 新增 `junior-static-friction` 初中物理草稿，阶段五扩展为 37 项、全项目 72 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 37、高中物理 6）；课程年级、教材映射和学科审核仍待核对，`reviewStatus='draft'`、`lastReviewed=null`。
+- 仅限物体相对静止水平面保持静止、受到一个水平外力的模型；仅在竖直方向无加速度且只有重力与支持力时用 `N=mg`。静摩擦按平衡需要变化，`0≤fₛ≤fₛ,max=μₛN`，`μₛN` 是接触面相关经验上限；默认 `m=2 kg、μₛ=0.50、F∥=4 N`，得到 `N=19.6 N、fₛ,max=9.8 N、实际 fₛ=4 N`。外力可调 `0–60 N`、步长 `0.1 N`，因此可到达 `9.8 N` 临界状态；超过上限不输出虚构的实际摩擦力，也不模拟起滑后过程。
+- 包含独立懒加载 SVG、输入/溢出检查模型、方向选择、临界与超限反馈和三道练习；来源 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [OpenStax College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)，仅作概念/关系参考，不代表课程或教材映射。
+- 本地验证通过：`npm run typecheck`；Vitest 118 个文件/736 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 153/153。入口 JS 726.07 kB（gzip 217.87 kB），静摩擦懒加载块 8.25 kB（gzip 2.83 kB）；构建保留 Zod 注释位置提示与超过 500 kB 的长方体 3D 分块警告。公开 `main` 推送、Cloudflare Pages Production 部署及正式域名线上验收待完成。
 
 ## 历史批次：求一个数量的百分之几
 

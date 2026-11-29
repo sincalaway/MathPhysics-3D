@@ -6,11 +6,11 @@ const readout = (page: import('@playwright/test').Page) => page.getByTestId('buo
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '动画进度' });
 
-test('首页显示 71 条知识点，初中物理三十六项中可进入浮力主题', async ({ page }) => {
+test('首页显示 72 条知识点，初中物理三十七项中可进入浮力主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('71');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有36项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('72');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有37项' })).toBeVisible();
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-archimedes-buoyancy$/);
