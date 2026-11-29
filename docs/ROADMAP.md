@@ -135,7 +135,7 @@
 - 仅在惯性参考系中说明合外力为零时速度矢量保持不变；静止是零速度特例，惯性不是一种力。模型限定同一物体受到两个水平外力，向右为正，`F_net=F_R−F_L`。默认左右力各 20 N、初速度向右 2 m/s；非零合力时只报告零合力条件不成立，不计算加速度或后续速度。
 - 配有独立懒加载 SVG、输入边界检查模型与三道练习。概念参考 [OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 与 [Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)。教育部课程标准仅作范围参照，不据此宣称教材映射。
 - 本地验证通过：严格 TypeScript 检查、Vitest 124 个文件/762 项、`VITE_BASE_PATH=/ npm run build` 根路径生产构建、根路径生产预览 Chromium E2E 159/159。入口 JS 737.34 kB（gzip 220.98 kB），第一定律懒加载块 6.33 kB（gzip 2.39 kB）；构建仍有 Zod 注释位置提示及超过 500 kB 的长方体 3D 分块警告。自动化不等同真机、触控、读屏、教材映射或学科审核。
-- 正式站部署与线上验收待完成。
+- 已推送公开 `main` 提交 `7157a68`，部署 Cloudflare Pages Production（ID `6f2f1d01-3ce4-4988-85fd-51ccafa79fde`，源提交 `7157a68`；[部署别名主题页](https://6f2f1d01.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)）。正式域名与部署别名各 3/3 项线上 Chromium 验收通过，覆盖首页 74/39 计数、草稿、默认力值与 50 N 非零合力边界、三道练习、320 px 窄屏及 Hash 深链刷新恢复。
 
 ## 历史批次：求一个数量的百分之几
 

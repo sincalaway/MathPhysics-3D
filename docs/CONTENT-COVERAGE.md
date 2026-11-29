@@ -134,7 +134,7 @@
 
 `junior-newtons-first-law` 在惯性参考系中表达：合外力为零时速度矢量保持不变；静止是零速度特例，惯性不是一种力。交互模型限定同一物体所受的两个水平外力，向右为正，`F_net=F_R−F_L`；默认两侧各 20 N、初速度向右 2 m/s，因此合力为零且速度保持不变。非零合力时只说明该条件不成立，不推算加速度或之后速度。独立懒加载 SVG 展示受力、速度读数与讲解步骤，动画步骤不表示时间或真实运动；含三道练习。来源：[OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)与[Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)。课程层级、教材/年级映射和学科审核仍待核，记录保持 `draft`、`lastReviewed=null`。
 
-本地验收：严格 TypeScript 检查通过；Vitest 124 个文件、762 项通过；根路径 Production 构建成功；根路径生产预览 Chromium E2E 159/159 通过。入口 JS 737.34 kB（gzip 220.98 kB），第一定律懒加载块 6.33 kB（gzip 2.39 kB）；构建仍提示 Zod 依赖注释位置和超过 500 kB 的长方体 3D 分块。自动化不等同真实设备、触控、读屏、课程映射或学科审核。正式站部署与线上验收待完成。
+本地验收：严格 TypeScript 检查通过；Vitest 124 个文件、762 项通过；根路径 Production 构建成功；根路径生产预览 Chromium E2E 159/159 通过。入口 JS 737.34 kB（gzip 220.98 kB），第一定律懒加载块 6.33 kB（gzip 2.39 kB）；构建仍提示 Zod 依赖注释位置和超过 500 kB 的长方体 3D 分块。Cloudflare Pages Production 已部署公开 `main` 提交 `7157a68`（部署 ID `6f2f1d01-3ce4-4988-85fd-51ccafa79fde`；[部署别名](https://6f2f1d01.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)）。正式域名与部署别名各 3/3 项线上 Chromium 验收通过，覆盖首页 74/39、草稿、默认读数和非零合力边界、三道练习、320 px 窄屏及 Hash 深链刷新。自动化不等同真实设备、触控、读屏、课程映射或学科审核。
 
 ## 上一批：平面镜成像的物像关系
 

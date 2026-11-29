@@ -97,7 +97,7 @@
 
 上一批牛顿第三定律已随公开 `main` 提交 `27ceed6` 部署到 Cloudflare Pages Production（部署 ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`）。正式域名和部署别名各通过 3/3 线上 Chromium 专项测试，覆盖当时的 73/38 首页统计、草稿状态、默认与端点受力矢量、三道练习、320 px 窄屏和 Hash 深链刷新。
 
-当前牛顿第一定律根路径生产预览 E2E 159/159 通过；Production 部署与正式域名线上验收待完成。
+当前牛顿第一定律已部署 Production：公开 `main` 提交 `7157a68`，部署 ID `6f2f1d01-3ce4-4988-85fd-51ccafa79fde`（[部署别名](https://6f2f1d01.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)）。根路径生产预览 E2E 159/159 通过；正式域名与部署别名各 3/3 项线上 Chromium 验收通过，覆盖 74/39 首页统计、草稿、默认力值与非零合力边界、三道练习、320 px 窄屏及 Hash 深链刷新恢复。主题仍为 `draft`、`lastReviewed=null`；课程映射和学科审核待完成。
 
 
 ## 阶段六：高中物理首批代表动画
