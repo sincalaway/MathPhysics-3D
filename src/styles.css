@@ -685,6 +685,13 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .lever-balance-scroll { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: rgba(115,200,255,.45) rgba(190,213,239,.08); }
 .lever-balance-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lever-balance-scroll .lever-balance-visual { width: 700px; max-width: none; max-height: none; margin: 0 auto; }
+.solid-pressure-scroll { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: rgba(115,200,255,.45) rgba(190,213,239,.08); }
+.solid-pressure-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.solid-pressure-scroll .solid-pressure-visual { width: 760px; max-width: none; max-height: none; margin: 0 auto; }
+.solid-pressure-contact-patch { fill: rgba(112,216,192,.75); stroke: #70d8c0; stroke-width: 1.5; }
+.solid-pressure-area-label { fill: #edc879; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.solid-pressure-equation { fill: #a9b8c8; font: 11px 'DM Mono','Noto Sans SC',monospace; }
+.solid-pressure-result { fill: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; }
 .lever-beam { stroke: #c2d0dc; stroke-width: 8; stroke-linecap: round; }
 .lever-pivot { fill: #edc879; stroke: #fff0c8; stroke-width: 2; }
 .lever-support { fill: rgba(237,200,121,.17); stroke: #edc879; stroke-width: 2; }

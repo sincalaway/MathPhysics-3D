@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：11 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：12 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 46 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 11、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 47 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 12、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 46 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、11 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 47 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、12 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -238,10 +238,18 @@
 - 本地验收：严格类型检查通过；Vitest 57 个文件、321 项通过；Chromium 开发服务器及根路径生产预览各 70 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 569.42 kB（gzip 173.90 kB），新动画块 7.50 kB（gzip 3.02 kB）；仍有 Zod 注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）警告。自动化不等同真机触控、读屏或学科审核。
 - 已部署 Cloudflare Pages Production 正式站 https://mathphysics-3d.pages.dev，部署 ID `8679ef0b-a7e6-466f-bae3-face113059c9`；正式域名 Chromium 浏览器验收 70 项通过，包括首页 45 条、初中物理十项、草稿标记、公式、默认读数、参数边界、讲解进度和三道练习。320/390 px 是桌面视口模拟，不代表真机触控或读屏验收。
 
-## 当前批次：动滑轮的省力与距离关系
+## 上一批：动滑轮的省力与距离关系
 
-- 新增初中物理草稿 `junior-movable-pulley`；初中物理增至 11 项，结构化记录共 46 项（小学数学 23、初中数学 4、高中数学 2、初中物理 11、高中物理 6），工程演示 0 项。记录保持 `reviewStatus: 'draft'`、`lastReviewed: null`。
+- 上一批新增初中物理草稿 `junior-movable-pulley`；初中物理增至 11 项，结构化记录共 46 项（小学数学 23、初中数学 4、高中数学 2、初中物理 11、高中物理 6），工程演示 0 项。记录保持 `reviewStatus: 'draft'`、`lastReviewed: null`。
 - 范围限定为一个理想动滑轮由两段近似竖直、平行的绳支撑负载；示意中的定滑轮只改变自由端方向。假设轻且不可伸长的绳、无质量无摩擦滑轮、负载匀速提升，不含起停过程、滑轮自重和真实损耗。由 `2T=G` 得 `F=T=G/2`；绳长不变给出 `s_rope=2h`；`W_in=F(2h)=Gh=W_useful`，所以理想效率为 100%。
 - 专属懒加载 SVG 与独立边界检查模型实时联动负载重力和提升高度；默认 `G=40 N、h=0.6 m`，读数 `F=20 N、s_rope=1.2 m、W_in=W_useful=24 J、η=100%`。播放进度仅表示讲解/目标提升比例，不代表物理时间或实测轨迹；力箭头仅示方向。三道练习覆盖拉力、绳端距离和理想效率。
 - OpenStax [Physics §9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines) 与 [College Physics 2e §9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines) 仅作支撑绳段数、理想机械优势和力—距离交换的通用方法参考；不作中国教材映射或学科审核。
-- 本批本地验收：严格类型检查通过；Vitest 60 个文件、330 项通过；Chromium 开发服务器及根路径生产预览各 73 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 575.32 kB（gzip 175.43 kB），动滑轮懒加载块 7.97 kB（gzip 2.98 kB）。构建仍有 Zod 依赖注释提示及 3D 分块 891.51 kB 的体积警告。Cloudflare Pages Production 部署 ID `6f46fc41-ae4d-4fb6-b867-67a3b650e1c0`；正式域名全部 73 项 Chromium 浏览器验收通过，涵盖首页计数、新主题交互、参数边界、公式、三道练习、键盘横向查看与 Hash 刷新。自动化及桌面视口模拟不等同真机触控、读屏或学科审核。
+- 上一批本地验收：严格类型检查通过；Vitest 60 个文件、330 项通过；Chromium 开发服务器及根路径生产预览各 73 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 575.32 kB（gzip 175.43 kB），动滑轮懒加载块 7.97 kB（gzip 2.98 kB）。构建仍有 Zod 依赖注释提示及 3D 分块 891.51 kB 的体积警告。Cloudflare Pages Production 部署 ID `6f46fc41-ae4d-4fb6-b867-67a3b650e1c0`；正式域名全部 73 项 Chromium 浏览器验收通过，涵盖首页计数、新主题交互、参数边界、公式、三道练习、键盘横向查看与 Hash 刷新。自动化及桌面视口模拟不等同真机触控、读屏或学科审核。
+
+## 当前批次：固体压强与受力面积
+
+- 新增初中物理草稿 `junior-solid-pressure`；初中物理增至 12 项，结构化记录共 47 项（小学数学 23、初中数学 4、高中数学 2、初中物理 12、高中物理 6），工程演示 0 项。记录为 `reviewStatus: 'draft'`、`lastReviewed: null`。
+- 范围限定平均压强 `p=F⊥/S`，其中 `F⊥` 为接触面法向合压力大小、`S` 为实际接触面积；`1 cm²=10⁻⁴ m²`，`1 Pa=1 N/m²`。仅在静止水平支承且无其他竖直外力/加速度时，支持力大小等于重力；不推广为一般受力等式，也不模拟局部压强分布。
+- 专属懒加载 SVG 与 `src/lib/solidPressure.ts` 纯计算模型联动；参数 `F⊥=20–100 N`、`S=10–100 cm²`，默认 `60 N、20 cm²→30,000 Pa`，并比较同力下面积加倍时压强减半。含推导、示例、三道练习及固体压强/液体压强关联。
+- 公式方法来源已核对：[OpenStax College Physics 2e §11.3](https://openstax.org/books/college-physics-2e/pages/11-3-pressure) 与 [University Physics Volume 1 §14.1](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure)；教育部课程标准仅作范围背景。来源不代表中国教材映射或学科审核。
+- 本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.14 kB（gzip 176.68 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。

@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十一个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入十二个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -16,6 +16,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-mechanical-power',
       'junior-mechanical-efficiency',
       'junior-movable-pulley',
+      'junior-solid-pressure',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -42,6 +43,7 @@ describe('阶段五初中物理首批内容', () => {
     const mechanicalPower = juniorPhysicsTopics[8];
     const mechanicalEfficiency = juniorPhysicsTopics[9];
     const movablePulley = juniorPhysicsTopics[10];
+    const solidPressure = juniorPhysicsTopics[11];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -143,9 +145,22 @@ describe('阶段五初中物理首批内容', () => {
       && source.url.includes('/9-3-simple-machines'))).toBe(true);
     expect(movablePulley.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/9-5-simple-machines'))).toBe(true);
+    expect(solidPressure.animationType).toBe('solid-pressure-2d');
+    expect(solidPressure.formulaLatex).toContain('F_{\\perp}');
+    expect(solidPressure.conditions.join(' ')).toContain('实际接触的面积');
+    expect(solidPressure.conditions.join(' ')).toContain('没有其他竖直外力或竖直加速度');
+    expect(solidPressure.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'normalForce', min: 20, max: 100, initial: 60 }),
+      expect.objectContaining({ key: 'contactArea', min: 10, max: 100, initial: 20 }),
+    ]));
+    expect(solidPressure.examples[0]?.answer).toBe('30,000 Pa');
+    expect(solidPressure.exercises.map((exercise) => exercise.answer)).toEqual(['20000', '30000', '15000']);
+    expect(solidPressure.relatedTopics).toEqual(['junior-liquid-pressure']);
+    expect(solidPressure.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/11-3-pressure'))).toBe(true);
   });
 
-  it('十一个主题都可从全局知识库按 ID 查到', () => {
+  it('十二个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });

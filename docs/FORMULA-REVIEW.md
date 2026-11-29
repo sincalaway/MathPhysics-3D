@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 46 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 11 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。当前动滑轮主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 47 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 12 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。当前固体压强主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -54,6 +54,7 @@
 | `junior-mechanical-power` | `W=Fs`；`P_avg=W/Δt=Fs/Δt` | 单个恒力与直线位移非零同向，`Δt>0`；`F=0` 或 `s=0` 时功及功率为 0、方向未定义；所选力平均功率不自动等于净功率或动能变化率 | 草稿 |
 | `junior-mechanical-efficiency` | `F=G sinθ+R=Gh/s+R`；`W_in=Fs=Gh+Rs`；`W_useful=Gh`；`W_loss=Rs`；`η=W_useful/W_in×100%=Gh/(Gh+Rs)×100%` | 固定直斜面、负载向上匀速；`sinθ=h/s`、`G>0、h>0、s>h、R≥0`，`R` 是恒定等效沿斜面阻力，不是摩擦系数；输入功不小于有用输出功；`R=0` 的 100% 为理想无损边界，未断言损耗全为热 | 草稿 |
 | `junior-movable-pulley` | `2T=G`；`F=T=G/2`；`s_rope=2h`；`W_in=F(2h)=Gh=W_useful`；理想 `η=100%` | 单个理想动滑轮由两段等张力支撑负载；定滑轮只改变拉力方向。绳轻且不可伸长、滑轮无质量无摩擦、匀速提升；真实损耗、滑轮自重与加速度不在模型内 | 草稿 |
+| `junior-solid-pressure` | `p=F⊥/S`；`1 Pa=1 N/m²`；`1 cm²=10⁻⁴ m²` | 平均压强为标量，`F⊥` 是法向合压力大小、`S` 是实际接触面积；仅当物体静止在水平刚性支承面且无其他竖直外力/加速度时，支持力大小等于重力；局部压强分布不模拟 | 草稿 |
 | `senior-horizontal-projectile` | `x=v₀t`；`y=h₀−gt²/2`；`vᵧ=−gt` | 水平抛出、竖直初速度为 0；+y 向上；忽略空气阻力且 `g` 恒定；只允许 `0≤t≤T=√(2h₀/g)`，落地后不模拟 | 草稿 |
 | `senior-newton-second-law` | `Fₙₑₜ=ma`；`a=Fₙₑₜ/m`；初静止时 `v=at`、`Δx=at²/2` | 一维惯性系，质量正且恒定、合力恒定、初速度为零；+x 向右，合力及运动量保留符号；SI：`N=kg·m/s²` | 草稿 |
 | `senior-mechanical-energy-conservation` | `Eₚ=mgh`；`Eₖ=mv²/2`；`Eₚ+Eₖ=mgh₀`；`v=√(2g(h₀−h))` | 从静止释放、地面为势能零点、近地面恒定 g；忽略空气阻力/摩擦/转动能；向上为正时 `vᵧ=−v`；不模拟碰撞 | 草稿 |
@@ -108,7 +109,7 @@
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：Vitest 为 24 个测试文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行 17 项，均通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径构建入口为 476.95 KB（gzip 147.72 KB），上一批新增动画分块为 7.95 KB（gzip 2.78 KB）；构建仍提示 Zod 依赖源码注释位置以及长方体 3D 懒加载分块 891.07 KB（gzip 239.29 KB）的警告。以上不是教师或学科专家审核。
 - 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；小数加法单元测试覆盖无进位、连续进位、末尾零和范围；小数减法测试覆盖借位、不借位、零差、负差提示、参数边界和非法数字。浏览器测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，当前最新批次全部 43 条记录保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 在补齐适用教材版本、来源核验和人工审核记录前，当前最新批次全部 47 条记录保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 
@@ -178,9 +179,21 @@
 
 关系核对来源：[OpenStax Physics §9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines) 说明效率是输出功/输入功，通常用百分数表示；[OpenStax College Physics 2e §9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines) 用于斜面与简单机械概念；[§7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy) 用于有用输出与能量转换方法参考。教育部[义务教育课程方案和课程标准（2022年版）](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作为课程范围背景，不声称具体教材、年级、单元映射已核定。以上来源不构成学科审核；记录保持 `draft`、`lastReviewed=null`。
 
-## 当前批次公式核对：动滑轮的省力与距离关系
+## 上一批公式核对：动滑轮的省力与距离关系
 
 限定单个理想动滑轮由两段近似平行、竖直的绳支撑负载。绳轻且不可伸长、滑轮无质量且转轴无摩擦；只讨论匀速提升时的受力平衡，不包含起动/停止、加速度、动滑轮自重或其他外力。两段绳张力相等为 `T`，故 `2T=G`，自由端拉力 `F=T=G/2`。负载上升 `h` 时，两段支撑绳各缩短 `h`，自由端必须移动 `s_rope=2h`。于是 `W_in=F·s_rope=(G/2)(2h)=Gh`；负载重力势能增加 `W_useful=Gh`，理想效率 `η=W_useful/W_in×100%=100%`。此效率只针对明确的理想模型，不表示现实装置效率为 100%。
 
 默认复算：`G=40 N、h=0.6 m`，`T=F=20 N`、`s_rope=1.2 m`、`W_in=20×1.2=24 J`、`W_useful=40×0.6=24 J`。练习答案 `40、0.8、100`。方法核对来源：[OpenStax Physics §9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines)（支撑负载的绳段数与输入距离）及 [College Physics 2e §9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines)（单个动滑轮的力—距离交换）。教育部课程标准仅作范围背景，不据此宣称年级、教材映射或学科审核已完成；记录仍为 `draft`、`lastReviewed=null`。
-本批本地验收：严格类型检查通过；Vitest 60 个文件、330 项通过；Chromium 开发服务器及根路径生产预览各 73 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 575.32 kB（gzip 175.43 kB），动滑轮懒加载块 7.97 kB（gzip 2.98 kB）；构建仍有 Zod 依赖注释提示及 3D 分块 891.51 kB 的体积警告。Cloudflare Pages Production 部署 ID `6f46fc41-ae4d-4fb6-b867-67a3b650e1c0`，正式域名 73 项 Chromium 测试通过；自动化不改变 `draft`、`lastReviewed=null`，也不代表学科审核。
+上一批本地验收：严格类型检查通过；Vitest 60 个文件、330 项通过；Chromium 开发服务器及根路径生产预览各 73 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 575.32 kB（gzip 175.43 kB），动滑轮懒加载块 7.97 kB（gzip 2.98 kB）；构建仍有 Zod 依赖注释提示及 3D 分块 891.51 kB 的体积警告。Cloudflare Pages Production 部署 ID `6f46fc41-ae4d-4fb6-b867-67a3b650e1c0`，正式域名 73 项 Chromium 测试通过；自动化不改变 `draft`、`lastReviewed=null`，也不代表学科审核。
+
+## 当前批次公式核对：固体压强与受力面积
+
+定义 `p=F⊥/S` 中，`F⊥` 是垂直于所选接触面的合压力大小、`S` 是实际接触面积；不使用物体全部表面积，也不把沿面切向力放入分子。将 `S` 从 cm² 转成 m²：`S(m²)=S(cm²)×10⁻⁴`，则 `N/m²=Pa`。模型只给出接触面的平均压强，不表示局部压强处处均匀。
+
+重力边界单独限定：只有在物体静止于水平刚性支承面、竖直加速度为零且没有其他竖直外力时，竖直受力平衡才给出支持力大小等于重力；这不意味着任意情况下 `F⊥=G`。
+
+默认值复算：`S=20 cm²=0.002 m²`，所以 `p=60 N/0.002 m²=30,000 Pa`；若同一垂直压力作用在 `40 cm²=0.004 m²`，`p=60/0.004=15,000 Pa`。练习复算依次为 `40/0.002=20,000 Pa`、`60/0.002=30,000 Pa`、`60/0.004=15,000 Pa`。
+
+方法核对来源：[OpenStax College Physics 2e §11.3 Pressure](https://openstax.org/books/college-physics-2e/pages/11-3-pressure) 给出垂直力除以受力面积的定义、帕斯卡单位和相同力作用于较大面积时压强减小；[OpenStax University Physics Volume 1 §14.1](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure) 交叉核对法向力/单位面积定义、压强为标量及面积对压强的影响。教育部《义务教育课程方案和课程标准（2022年版）》仅为课程范围背景，不声称教材年级映射已完成。主题保持 `draft`、`lastReviewed=null`。
+
+本批类型检查、单元测试、开发/生产预览浏览器验收及根路径生产构建均通过，结果详见[路线图](ROADMAP.md#当前批次固体压强与受力面积)。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化结果不等同教材或学科审核。
