@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十六个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(17);
+  it('只录入十八个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(18);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -23,6 +23,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-communicating-vessels',
       'junior-electric-power-energy',
       'junior-refraction',
+      'junior-plane-mirror-image',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -55,6 +56,7 @@ describe('阶段五初中物理首批内容', () => {
     const communicatingVessels = juniorPhysicsTopics[14];
     const electricPowerEnergy = juniorPhysicsTopics[15];
     const refraction = juniorPhysicsTopics[16];
+    const planeMirrorImage = juniorPhysicsTopics[17];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -246,11 +248,25 @@ describe('阶段五初中物理首批内容', () => {
     expect(refraction.sources.some((source) => source.url?.includes('/16-2-refraction'))).toBe(true);
     expect(refraction.reviewStatus).toBe('draft');
     expect(refraction.lastReviewed).toBeNull();
+    expect(planeMirrorImage.animationType).toBe('plane-mirror-image-2d');
+    expect(planeMirrorImage.formulaLatex).toContain('d_{\\mathrm{i}}=d_{\\mathrm{o}}');
+    expect(planeMirrorImage.formulaLatex).toContain('h_{\\mathrm{i}}=h_{\\mathrm{o}}');
+    expect(planeMirrorImage.conditions.join(' ')).toContain('虚像');
+    expect(planeMirrorImage.conditions.join(' ')).toContain('不能投射到屏幕');
+    expect(planeMirrorImage.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'objectDistance', initial: 1.5 }),
+      expect.objectContaining({ key: 'objectHeight', initial: 1 }),
+    ]));
+    expect(planeMirrorImage.exercises.map((exercise) => exercise.answer)).toEqual(['2', '1.2', '0.75']);
+    expect(planeMirrorImage.relatedTopics).toEqual(['junior-plane-mirror-reflection']);
+    expect(planeMirrorImage.sources.some((source) => source.url?.includes('/25-7-image-formation-by-mirrors'))).toBe(true);
+    expect(planeMirrorImage.reviewStatus).toBe('draft');
+    expect(planeMirrorImage.lastReviewed).toBeNull();
     expect(floatingEquilibrium.reviewStatus).toBe('draft');
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('十六个主题都可从全局知识库按 ID 查到', () => {
+  it('十八个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
