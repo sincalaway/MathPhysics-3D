@@ -40,6 +40,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'lever-balance-2d': lazy(() => import('./LeverBalanceAnimation')),
   'mechanical-work-2d': lazy(() => import('./MechanicalWorkAnimation')),
+  'mechanical-power-2d': lazy(() => import('./MechanicalPowerAnimation')),
   'projectile-motion-2d': lazy(() => import('./HorizontalProjectileAnimation')),
   'newtons-second-law-2d': lazy(() => import('./NewtonsSecondLawAnimation')),
   'mechanical-energy-2d': lazy(() => import('./MechanicalEnergyAnimation')),

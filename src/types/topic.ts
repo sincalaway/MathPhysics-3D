@@ -38,6 +38,7 @@ export const AnimationTypeSchema = z.enum([
   'liquid-pressure-2d',
   'lever-balance-2d',
   'mechanical-work-2d',
+  'mechanical-power-2d',
   'projectile-motion-2d',
   'newtons-second-law-2d',
   'mechanical-energy-2d',

@@ -44,6 +44,7 @@ test('首页支持键盘跳转、搜索和进入知识详情', async ({ page }) 
 
   const initialUrl = page.url();
   const skipLink = page.getByRole('link', { name: '跳到主要内容' });
+  await expect(skipLink).toBeAttached();
   await page.keyboard.press('Tab');
   await expect(skipLink).toBeFocused();
   const skipLinkTop = await skipLink.evaluate((element) => element.getBoundingClientRect().top);

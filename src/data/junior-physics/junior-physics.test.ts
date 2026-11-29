@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入八个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入九个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -13,6 +13,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-liquid-pressure',
       'junior-lever-balance',
       'junior-mechanical-work',
+      'junior-mechanical-power',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -27,7 +28,7 @@ describe('阶段五初中物理首批内容', () => {
     }
   });
 
-  it('关键条件与动画类别分别明确了已有物理模型和同向恒力做功模型', () => {
+  it('关键条件与动画类别分别明确了已有物理模型、同向恒力做功和平均功率模型', () => {
     const density = juniorPhysicsTopics[0];
     const reflection = juniorPhysicsTopics[1];
     const ohms = juniorPhysicsTopics[2];
@@ -36,6 +37,7 @@ describe('阶段五初中物理首批内容', () => {
     const liquidPressure = juniorPhysicsTopics[5];
     const lever = juniorPhysicsTopics[6];
     const mechanicalWork = juniorPhysicsTopics[7];
+    const mechanicalPower = juniorPhysicsTopics[8];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -88,9 +90,32 @@ describe('阶段五初中物理首批内容', () => {
     expect(mechanicalWork.exercises).toHaveLength(3);
     expect(mechanicalWork.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/7-1-work-the-scientific-definition'))).toBe(true);
+    expect(mechanicalPower.animationType).toBe('mechanical-power-2d');
+    expect(mechanicalPower.formulaLatex).toBe('P_{\\mathrm{avg}}=\\frac{W}{\\Delta t}=\\frac{Fs}{\\Delta t}');
+    expect(mechanicalPower.conditions.join(' ')).toContain('平行同向（夹角为 0°）');
+    expect(mechanicalPower.conditions.join(' ')).toContain('Δt>0');
+    expect(mechanicalPower.conditions.join(' ')).toContain('F=0 或 s=0');
+    expect(mechanicalPower.conditions.join(' ')).toContain('不自动等于系统净功率');
+    expect(mechanicalPower.conditions.join(' ')).toContain('公式讲解步骤');
+    expect(mechanicalPower.conditions.join(' ')).toContain('瞬时功率、P=Fv');
+    expect(mechanicalPower.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'force', min: 0, max: 50, initial: 20 }),
+      expect.objectContaining({ key: 'displacement', min: 0, max: 10, initial: 5 }),
+      expect.objectContaining({ key: 'duration', min: 1, max: 10, initial: 10 }),
+    ]));
+    expect(mechanicalPower.examples[0]?.answer).toContain('10 W');
+    expect(mechanicalPower.exercises).toHaveLength(3);
+    expect(mechanicalPower.exercises.map((exercise) => exercise.answer)).toEqual(['6', '40', '250']);
+    expect(mechanicalPower.relatedTopics).toEqual(['junior-mechanical-work']);
+    expect(mechanicalPower.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/7-1-work-the-scientific-definition'))).toBe(true);
+    expect(mechanicalPower.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/7-7-power'))).toBe(true);
+    expect(mechanicalPower.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/7-4-power'))).toBe(true);
   });
 
-  it('八个主题都可从全局知识库按 ID 查到', () => {
+  it('九个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
