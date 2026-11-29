@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：34 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：35 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -105,7 +105,7 @@
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 - 上一批理想定滑轮（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。
 
-- 当前滑轮组批次（2026-11-30）：`junior-pulley-system` 保持 `draft`/`lastReviewed=null`；`N=2–6`，默认 `N=4、G=120 N、h=0.50 m` 得 `F=T=30 N`、绳端距离 `2.0 m`、理想输入/有用功 `60 J`。严格类型检查、Vitest 113 个文件/701 项、`VITE_BASE_PATH=/ npm run build` 和根路径生产预览 Chromium E2E 147/147 已通过；正式推送、Production 部署与线上检查待完成。
+- 当前滑轮组批次（2026-11-30）：`junior-pulley-system` 保持 `draft`/`lastReviewed=null`；`N=2–6`，默认 `N=4、G=120 N、h=0.50 m` 得 `F=T=30 N`、绳端距离 `2.0 m`、理想输入/有用功 `60 J`。严格类型检查、Vitest 113 个文件/701 项、`VITE_BASE_PATH=/ npm run build` 和根路径生产预览 Chromium E2E 147/147 已通过。提交 `759bebd13d6c8da1af7e74c2a9ddc0c888f64516` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `a3819dff-7166-47c0-83d7-f8bf6c651e42`，源提交 `759bebd`（[部署别名](https://a3819dff.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-pulley-system)）。正式域名与部署别名线上 Chromium 专项验收各 3/3 通过，覆盖首页 70/35 计数、草稿、默认/调整读数、三道练习、320 px 窄屏、图形键盘横移及 Hash 深链刷新；自动化不等于真机、触控、读屏或学科审核。
 
 ## 历史批次：求一个数量的百分之几
 
