@@ -6,12 +6,12 @@ const readout = (page: import('@playwright/test').Page) => page.getByTestId('liq
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '动画进度' });
 
-test('首页显示 48 条知识点，初中物理十三项中可进入液体压强主题', async ({ page }) => {
+test('首页显示 51 条知识点，初中物理十六项中可进入液体压强主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('50');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('15');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有15项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('51');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('16');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有16项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-liquid-pressure$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

@@ -787,3 +787,28 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 @media (max-width: 760px) {
   .communicating-vessels-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Junior physics: steady-state electric power and energy in one ohmic load. */
+.electric-power-energy-stage { gap: 9px; }
+.electric-power-energy-visual { max-height: 236px; }
+.electric-power-energy-wire { fill: none; stroke: #98aabd; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.electric-power-energy-resistor { fill: none; stroke: #edc879; stroke-width: 4; stroke-linejoin: round; }
+.electric-power-energy-battery { stroke: #e7edf4; stroke-width: 3; }
+.electric-power-energy-battery--positive { stroke-width: 5; }
+.electric-power-energy-polarity { fill: #70d8c0; font: 15px 'DM Mono',monospace; }
+.electric-power-energy-direction { stroke: #70d8c0; stroke-width: 2; }
+.electric-power-energy-load-label { fill: #f0c66f; font: 11px 'DM Mono','Noto Sans SC',monospace; }
+.electric-power-energy-current { fill: #92a4b6; font-size: 10px; }
+.electric-power-energy-divider { stroke: rgba(190,213,239,.16); stroke-width: 1; }
+.electric-power-energy-equation { fill: #70d8c0; font: 11px 'DM Mono','Noto Sans SC',monospace; }
+.electric-power-energy-small { fill: #92a4b6; font-size: 9px; }
+.electric-power-energy-readouts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.electric-power-energy-readouts > div { display: grid; gap: 5px; min-width: 0; padding: 9px 10px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; background: rgba(255,255,255,.025); }
+.electric-power-energy-readouts span { color: #92a4b6; font-size: 9px; }
+.electric-power-energy-readouts strong { color: #e6f3f2; font: 12px 'DM Mono',monospace; overflow-wrap: anywhere; }
+.electric-power-energy-readouts > div:nth-child(4) strong,.electric-power-energy-readouts > div:nth-child(6) strong { color: #70d8c0; }
+.electric-power-energy-conversion { margin: 0; color: #b1c0cd; font: 10px 'DM Mono','Noto Sans SC',monospace; line-height: 1.55; overflow-wrap: anywhere; }
+.electric-power-energy-step { margin: 0; padding: 7px 9px; border: 1px solid rgba(112,216,192,.22); border-radius: 5px; color: #70d8c0; background: rgba(112,216,192,.05); font-size: 10px; line-height: 1.55; }
+@media (max-width: 760px) { .electric-power-energy-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
+@media (max-width: 470px) { .electric-power-energy-stage { gap: 7px; }.electric-power-energy-visual { max-height: 190px; }.electric-power-energy-readouts { gap: 5px; }.electric-power-energy-readouts > div { padding: 7px 5px; }.electric-power-energy-readouts span { font-size: 8px; }.electric-power-energy-readouts strong { font-size: 10px; }.electric-power-energy-conversion,.electric-power-energy-step { font-size: 8px; } }

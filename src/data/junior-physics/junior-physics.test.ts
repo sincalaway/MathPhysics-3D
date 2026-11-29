@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十五个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(15);
+  it('只录入十六个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(16);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -21,6 +21,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-object-buoyancy-condition',
       'junior-floating-equilibrium',
       'junior-communicating-vessels',
+      'junior-electric-power-energy',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -51,6 +52,7 @@ describe('阶段五初中物理首批内容', () => {
     const objectBuoyancyCondition = juniorPhysicsTopics[12];
     const floatingEquilibrium = juniorPhysicsTopics[13];
     const communicatingVessels = juniorPhysicsTopics[14];
+    const electricPowerEnergy = juniorPhysicsTopics[15];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -206,11 +208,38 @@ describe('阶段五初中物理首批内容', () => {
       && source.url.includes('/equilibrium-tubes/'))).toBe(true);
     expect(communicatingVessels.reviewStatus).toBe('draft');
     expect(communicatingVessels.lastReviewed).toBeNull();
+    expect(electricPowerEnergy.animationType).toBe('electric-power-energy-2d');
+    expect(electricPowerEnergy.formulaLatex).toContain('P=UI');
+    expect(electricPowerEnergy.conditions.join(' ')).toContain('不能套用于任意电器');
+    expect(electricPowerEnergy.conditions.join(' ')).toContain('功率恒定');
+    expect(electricPowerEnergy.conditions.join(' ')).toContain('温升');
+    expect(electricPowerEnergy.conditions.join(' ')).toContain('不把这一结论推广');
+    expect(electricPowerEnergy.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'voltage', min: 1, max: 12, initial: 6 }),
+      expect.objectContaining({ key: 'resistance', min: 10, max: 60, step: 5, initial: 20 }),
+      expect.objectContaining({ key: 'durationMinutes', min: 1, max: 10, initial: 1, unit: 'min' }),
+    ]));
+    expect(electricPowerEnergy.examples[0]?.answer).toContain('108 J');
+    expect(electricPowerEnergy.exercises).toHaveLength(3);
+    expect(electricPowerEnergy.exercises.map((exercise) => exercise.answer)).toEqual([
+      '0.40 A；4.80 W；576 J；0.160 Wh',
+      '7200 J；2.00 Wh；0.00200 kWh',
+      '0.30 A；1.80 W；1080 J；0.300 Wh；不能',
+    ]);
+    expect(electricPowerEnergy.relatedTopics).toEqual(['junior-ohms-law', 'junior-series-parallel-circuit', 'junior-mechanical-power']);
+    expect(electricPowerEnergy.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/20-4-electric-power-and-energy'))).toBe(true);
+    expect(electricPowerEnergy.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/20-2-ohms-law-resistance-and-simple-circuits'))).toBe(true);
+    expect(electricPowerEnergy.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/9-5-electrical-energy-and-power'))).toBe(true);
+    expect(electricPowerEnergy.reviewStatus).toBe('draft');
+    expect(electricPowerEnergy.lastReviewed).toBeNull();
     expect(floatingEquilibrium.reviewStatus).toBe('draft');
     expect(floatingEquilibrium.lastReviewed).toBeNull();
   });
 
-  it('十五个主题都可从全局知识库按 ID 查到', () => {
+  it('十六个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
