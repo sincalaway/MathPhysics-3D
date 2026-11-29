@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 39 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(39);
+  it('只录入边界清楚的代表主题，且共 40 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(40);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -16,6 +16,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-mechanical-work',
       'junior-mechanical-power',
       'junior-newtons-first-law',
+      'junior-newtons-second-law',
       'junior-mechanical-efficiency',
       'junior-movable-pulley',
       'junior-solid-pressure',
@@ -69,18 +70,29 @@ describe('阶段五初中物理首批内容', () => {
     const lever = juniorPhysicsTopics[6];
     const mechanicalWork = juniorPhysicsTopics[7];
     const mechanicalPower = juniorPhysicsTopics[8];
-    const mechanicalEfficiency = juniorPhysicsTopics[10];
-    const movablePulley = juniorPhysicsTopics[11];
+    const newtonsSecondLaw = juniorPhysicsTopics[10];
+    const mechanicalEfficiency = juniorPhysicsTopics[11];
+    const movablePulley = juniorPhysicsTopics[12];
     const fixedPulley = juniorPhysicsTopics.find((topic) => topic.id === 'junior-fixed-pulley');
-    const solidPressure = juniorPhysicsTopics[12];
-    const objectBuoyancyCondition = juniorPhysicsTopics[13];
-    const floatingEquilibrium = juniorPhysicsTopics[14];
-    const communicatingVessels = juniorPhysicsTopics[15];
-    const electricPowerEnergy = juniorPhysicsTopics[16];
-    const refraction = juniorPhysicsTopics[17];
-    const planeMirrorImage = juniorPhysicsTopics[18];
-    const convergingLens = juniorPhysicsTopics[19];
-    const virtualLens = juniorPhysicsTopics[20];
+    const solidPressure = juniorPhysicsTopics[13];
+    const objectBuoyancyCondition = juniorPhysicsTopics[14];
+    const floatingEquilibrium = juniorPhysicsTopics[15];
+    const communicatingVessels = juniorPhysicsTopics[16];
+    const electricPowerEnergy = juniorPhysicsTopics[17];
+    const refraction = juniorPhysicsTopics[18];
+    const planeMirrorImage = juniorPhysicsTopics[19];
+    const convergingLens = juniorPhysicsTopics[20];
+    const virtualLens = juniorPhysicsTopics[21];
+    expect(newtonsSecondLaw.animationType).toBe('junior-newtons-second-law-2d');
+    expect(newtonsSecondLaw.formulaLatex).toContain('F_{\\mathrm{net}}=F_R-F_L');
+    expect(newtonsSecondLaw.conditions.join(' ')).toContain('惯性参考系');
+    expect(newtonsSecondLaw.conditions.join(' ')).toContain('质量 m 保持不变');
+    expect(newtonsSecondLaw.conditions.join(' ')).toContain('物体一定静止');
+    expect(newtonsSecondLaw.conditions.join(' ')).toContain('不计算速度、位移');
+    expect(newtonsSecondLaw.exercises).toHaveLength(3);
+    expect(newtonsSecondLaw.relatedTopics).toEqual(['junior-newtons-first-law', 'junior-newtons-third-law']);
+    expect(newtonsSecondLaw.sources.some((source) => source.url?.includes('/5-3-newtons-second-law'))).toBe(true);
+    expect(newtonsSecondLaw.sources.some((source) => source.url?.includes('/4-3-newtons-second-law-of-motion-concept-of-a-system'))).toBe(true);
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');

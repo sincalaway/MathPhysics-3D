@@ -76,5 +76,6 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'kinetic-friction-2d': lazy(() => import('./KineticFrictionAnimation')),
   'static-friction-2d': lazy(() => import('./StaticFrictionAnimation')),
   'newtons-first-law-2d': lazy(() => import('./NewtonsFirstLawAnimation')),
+  'junior-newtons-second-law-2d': lazy(() => import('./JuniorNewtonsSecondLawAnimation')),
   'newtons-third-law-2d': lazy(() => import('./NewtonsThirdLawAnimation')),
 };

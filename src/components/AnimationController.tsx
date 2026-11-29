@@ -11,6 +11,7 @@ const explanationAnimationTypes = new Set<string>([
   'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d', 'kinetic-friction-2d',
   'newtons-third-law-2d',
   'newtons-first-law-2d',
+  'junior-newtons-second-law-2d',
 ]);
 
 function numberText(value: number, step = 1): string {

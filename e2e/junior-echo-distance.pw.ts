@@ -14,11 +14,11 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页计数为 74 条和初中物理 39 项，能进入回声测距草稿', async ({ page }) => {
+test('首页计数为 75 条和初中物理 40 项，能进入回声测距草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('74');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有39项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('75');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有40项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-echo-distance$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

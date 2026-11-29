@@ -74,6 +74,7 @@ export const AnimationTypeSchema = z.enum([
   'kinetic-friction-2d',
   'static-friction-2d',
   'newtons-first-law-2d',
+  'junior-newtons-second-law-2d',
   'newtons-third-law-2d',
 ]);
 export type AnimationType = z.infer<typeof AnimationTypeSchema>;

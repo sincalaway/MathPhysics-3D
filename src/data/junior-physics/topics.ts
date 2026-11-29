@@ -29,6 +29,7 @@ import { juniorKineticFrictionTopic } from './kinetic-friction.topic';
 import { juniorStaticFrictionTopic } from './static-friction.topic';
 import { juniorNewtonsThirdLawTopic } from './newtons-third-law.topic';
 import { juniorNewtonsFirstLawTopic } from './newtons-first-law.topic';
+import { juniorNewtonsSecondLawTopic } from './newtons-second-law.topic';
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
   url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf',
@@ -482,6 +483,7 @@ const juniorPhysicsRecords = [
     lastReviewed: null,
   },
   juniorNewtonsFirstLawTopic,
+  juniorNewtonsSecondLawTopic,
 ] satisfies Topic[];
 
 export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic, juniorPlaneMirrorImageTopic, juniorConvergingLensRealImageTopic, juniorConvergingLensVirtualImageTopic, juniorDivergingLensVirtualImageTopic, juniorMixedSeriesParallelCircuitTopic, juniorJouleHeatingTopic, juniorSpecificHeatTemperatureChangeTopic, juniorThermalEquilibriumMixingTopic, juniorLatentHeatOfFusionTopic, juniorLinearThermalExpansionTopic]
