@@ -25,7 +25,8 @@ test('公式、默认值、参数联动、面积反比比较与讲解步骤一�
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto(topicPath);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
-  await expect(page.getByRole('math').first()).toBeVisible();
+  await expect(page.getByRole('math', { name: '公式：p=\\frac{F_{\\perp}}{S}' })).toBeVisible();
+  await expect(page.locator('.formula-card .katex-mathml mfrac')).toHaveCount(1);
   await expect(page.locator('.formula-card .katex-error')).toHaveCount(0);
   await expect(parameter(page, 'normalForce')).toHaveValue('60');
   await expect(parameter(page, 'contactArea')).toHaveValue('20');

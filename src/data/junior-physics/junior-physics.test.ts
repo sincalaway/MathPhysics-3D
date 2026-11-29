@@ -146,7 +146,7 @@ describe('阶段五初中物理首批内容', () => {
     expect(movablePulley.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/9-5-simple-machines'))).toBe(true);
     expect(solidPressure.animationType).toBe('solid-pressure-2d');
-    expect(solidPressure.formulaLatex).toContain('F_{\\perp}');
+    expect(solidPressure.formulaLatex).toBe('p=\\frac{F_{\\perp}}{S}');
     expect(solidPressure.conditions.join(' ')).toContain('实际接触的面积');
     expect(solidPressure.conditions.join(' ')).toContain('没有其他竖直外力或竖直加速度');
     expect(solidPressure.parameters).toEqual(expect.arrayContaining([

@@ -110,7 +110,7 @@
 
 `junior-solid-pressure` 使用平均压强定义 `p=F⊥/S`；法向力取非负有限值，实际接触面积必须为正有限值。模型将 `S(cm²)` 乘以 `10⁻⁴` 换算成 m² 后输出 Pa，并拒绝面积换算或压强计算溢出。默认 `60 N、20 cm²=0.002 m²` 得 `30,000 Pa`；同力下 `40 cm²` 得 `15,000 Pa`。练习复算：`40/0.002=20,000 Pa`、`60/0.002=30,000 Pa`、`60/0.004=15,000 Pa`。仅讨论静止物体置于水平刚性支承面且无其他竖直外力或竖直加速度时，支持力大小才等于重力；一般情况下不把垂直压力直接写成重力。局部压强分布、材料形变和切向力不在模型范围内。方法参考 [OpenStax College Physics 2e §11.3](https://openstax.org/books/college-physics-2e/pages/11-3-pressure) 与 [University Physics Volume 1 §14.1](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure)；教育部课标仅作课程范围背景。记录为 `draft`、`lastReviewed=null`。
 
-本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.14 kB（gzip 176.68 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。
+本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.10 kB（gzip 176.66 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。
 
 ## 仍待补齐
 

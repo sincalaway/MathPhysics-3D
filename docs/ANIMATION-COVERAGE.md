@@ -156,4 +156,4 @@
 
 `SolidPressureAnimation` 通过 `solid-pressure-2d` 独立懒加载；纯函数 `src/lib/solidPressure.ts` 将 cm² 转成 m² 后计算 `p=F⊥/S`。默认垂直压力 60 N、实际面积 20 cm²，显示 0.0020 m² 与 30,000 Pa；保持受力不变时展示面积加倍、压强减半。控制参数只覆盖面积和法向受力。动画的讲解进度不表示时间，压力箭头只示方向，接触图形不是实际比例尺，SVG 替代文本与可见说明均明确支持力等于重力的水平静止受力条件，并声明局部压强分布未模拟。键盘方向键可横向查看宽图；组件测试与 Playwright 用例覆盖默认/边界读数、换算、面积加倍、练习、草稿、窄屏和 Hash 深链。
 
-本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.14 kB（gzip 176.68 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。
+本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.10 kB（gzip 176.66 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。

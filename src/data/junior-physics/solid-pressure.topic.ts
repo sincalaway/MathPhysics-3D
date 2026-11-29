@@ -7,7 +7,7 @@ export const juniorSolidPressureTopic = {
   stage: 'junior',
   grade: '七至九年级（常见编排参考）',
   chapter: '力学 · 压强 · 固体压强',
-  formulaLatex: 'p=\\frac{F_{\\perp}}{S},\\qquad 1\\ \mathrm{Pa}=1\\ \mathrm{N/m^2}',
+  formulaLatex: 'p=\\frac{F_{\\perp}}{S}',
   summary: '比较垂直作用力与实际接触面积，观察平均压强如何随力增大或面积增大而变化。',
   variables: [
     { symbol: 'p', name: '接触面上的平均压强（标量）', unit: 'Pa；1 Pa=1 N/m²' },

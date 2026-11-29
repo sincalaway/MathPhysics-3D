@@ -84,4 +84,4 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 
 `src/data/junior-physics/solid-pressure.topic.ts` 定义 `junior-solid-pressure` 结构化草稿，加入初中物理目录并汇入全局记录；`solid-pressure-2d` 经动画注册表独立懒加载 `SolidPressureAnimation`。纯函数 `src/lib/solidPressure.ts` 统一校验法向力、实际接触面积、cm²→m² 换算及压强结果有限性，返回 Pa 读数；组件另计算相同法向力、面积加倍后的对照值。主题数据、纯模型、动画组件和浏览器验收分别有测试；SVG 替代文本与可见说明明确平均压强、局部压强未模拟，以及只有水平静止且无其他竖直外力/加速度时支持力才等于重力。新主题保持 `draft`、`lastReviewed=null`。
 
-本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.14 kB（gzip 176.68 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。
+本批本地验收：`npm run typecheck` 通过；Vitest 62 个文件、337 项通过；Chromium 开发服务器和根路径生产预览各 76 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 580.10 kB（gzip 176.66 kB），固体压强懒加载块 6.10 kB（gzip 2.35 kB）；构建仍提示 Zod 依赖注释及 3D 分块 891.51 kB 的体积警告。已部署至 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过；自动化不等同真机触控、读屏或学科审核。

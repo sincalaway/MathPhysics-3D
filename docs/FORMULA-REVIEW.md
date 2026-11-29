@@ -196,4 +196,4 @@
 
 方法核对来源：[OpenStax College Physics 2e §11.3 Pressure](https://openstax.org/books/college-physics-2e/pages/11-3-pressure) 给出垂直力除以受力面积的定义、帕斯卡单位和相同力作用于较大面积时压强减小；[OpenStax University Physics Volume 1 §14.1](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure) 交叉核对法向力/单位面积定义、压强为标量及面积对压强的影响。教育部《义务教育课程方案和课程标准（2022年版）》仅为课程范围背景，不声称教材年级映射已完成。主题保持 `draft`、`lastReviewed=null`。
 
-本批类型检查、单元测试、开发/生产预览浏览器验收及根路径生产构建均通过，结果详见[路线图](ROADMAP.md#当前批次固体压强与受力面积)。已部署至 Cloudflare Pages Production（`916583eb`），正式站 Chromium 线上验收 76 项通过；自动化结果不等同教材或学科审核。
+本批类型检查、单元测试、开发/生产预览浏览器验收及根路径生产构建均通过，结果详见[路线图](ROADMAP.md#当前批次固体压强与受力面积)。已部署至 Cloudflare Pages Production（`262fadb1`），正式站 Chromium 线上验收 76 项通过；自动化结果不等同教材或学科审核。
