@@ -61,6 +61,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'thermal-equilibrium-mixing-2d': Thermometer,
   'latent-heat-of-fusion-2d': Thermometer,
   'linear-thermal-expansion-2d': Thermometer,
+  'hookes-law-2d': Waypoints,
   'liquid-pressure-2d': Gauge,
   'solid-pressure-2d': Gauge,
   'lever-balance-2d': Scale,
@@ -125,6 +126,7 @@ const animationLabels: Record<AnimationType, string> = {
   'thermal-equilibrium-mixing-2d': '同种液体混合后的热平衡',
   'latent-heat-of-fusion-2d': '冰在熔点熔化时的潜热',
   'linear-thermal-expansion-2d': '固体长度随温度变化的线膨胀示意',
+  'hookes-law-2d': '弹簧位移、恢复力方向与力—位移直线图',
   'liquid-pressure-2d': '液柱压强与深度关系',
   'solid-pressure-2d': '固体接触面平均压强',
   'lever-balance-2d': '杠杆力臂与力矩平衡',
@@ -311,7 +313,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
             <h2 id="junior-physics-catalog-heading">初中物理 · 已有{juniorPhysicsTopics.length}项</h2>
-            <p>密度、光的反射、电路、浮力与浮沉初始判据、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率、理想动滑轮，以及焦耳热、比热容升温和冰在熔点熔化的潜热各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
+            <p>密度、光的反射、电路、浮力与浮沉初始判据、液体与固体压强、杠杆、机械功、区间平均功率、斜面机械效率、理想动滑轮、弹簧胡克定律，以及焦耳热、比热容升温和冰在熔点熔化的潜热各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>

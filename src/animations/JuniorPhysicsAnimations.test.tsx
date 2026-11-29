@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArchimedesBuoyancyAnimation from './ArchimedesBuoyancyAnimation';
 import DensityMeasurementAnimation from './DensityMeasurementAnimation';
+import HookesLawAnimation from './HookesLawAnimation';
 import LeverBalanceAnimation from './LeverBalanceAnimation';
 import LiquidPressureAnimation from './LiquidPressureAnimation';
 import OhmsLawAnimation from './OhmsLawAnimation';
@@ -87,5 +88,24 @@ describe('阶段五初中物理专属动画', () => {
     expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('2 m');
     expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('100 J');
     expect(screen.getByTestId('movable-pulley-step')).toHaveTextContent('讲解步骤 4/4');
+  });
+
+  it('胡克定律动画联动位移、恢复力符号、方向箭头与线性图像', () => {
+    const { rerender } = render(<HookesLawAnimation {...baseProps} progress={1} params={{ springConstantNPerM: 40, displacementM: 0.05 }} />);
+    expect(screen.getByRole('img', { name: /劲度系数 40 牛每米，当前位移 \+0\.050 米，弹簧恢复力 −2\.0 牛，方向向左/ })).toBeInTheDocument();
+    expect(screen.getByTestId('hookes-law-readout')).toHaveTextContent('−2.0 N · 向左');
+    expect(screen.getByTestId('hookes-law-equation')).toHaveTextContent('Fₛ = −kx = −40 N/m × +0.050 m = −2.0 N');
+    expect(screen.getByTestId('hookes-law-graph-line')).toBeInTheDocument();
+    const leftArrow = screen.getByTestId('hookes-law-force-arrow');
+    expect(Number(leftArrow.getAttribute('x2'))).toBeLessThan(Number(leftArrow.getAttribute('x1')));
+
+    rerender(<HookesLawAnimation {...baseProps} progress={1} params={{ springConstantNPerM: 60, displacementM: -0.05 }} />);
+    expect(screen.getByTestId('hookes-law-readout')).toHaveTextContent('+3.0 N · 向右');
+    const rightArrow = screen.getByTestId('hookes-law-force-arrow');
+    expect(Number(rightArrow.getAttribute('x2'))).toBeGreaterThan(Number(rightArrow.getAttribute('x1')));
+
+    rerender(<HookesLawAnimation {...baseProps} progress={1} params={{ springConstantNPerM: 60, displacementM: 0 }} />);
+    expect(screen.getByTestId('hookes-law-readout')).toHaveTextContent('0.0 N · 为零');
+    expect(screen.queryByTestId('hookes-law-force-arrow')).not.toBeInTheDocument();
   });
 });

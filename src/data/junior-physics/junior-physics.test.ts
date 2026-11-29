@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十七个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(27);
+  it('只录入二十八个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(28);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -33,6 +33,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-thermal-equilibrium-mixing',
       'junior-latent-heat-of-fusion',
       'junior-linear-thermal-expansion',
+      'junior-hookes-law',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -341,6 +342,26 @@ describe('阶段五初中物理首批内容', () => {
   it('全部初中物理主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
+  });
+
+  it('胡克定律主题限定小形变线性弹性区域并明确恢复力方向与来源', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-hookes-law');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('弹簧弹力与伸长量：胡克定律');
+    expect(topic?.formulaLatex).toContain('F_s=-kx');
+    expect(topic?.animationType).toBe('hookes-law-2d');
+    expect(topic?.conditions.join(' ')).toContain('小形变线性弹性区域');
+    expect(topic?.conditions.join(' ')).toContain('恢复力方向与位移相反');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'springConstantNPerM', min: 10, max: 100, step: 10, initial: 40, unit: 'N/m' }),
+      expect.objectContaining({ key: 'displacementM', min: -0.1, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' }),
+    ]));
+    expect(topic?.examples[0]?.answer).toContain('−2.0 N');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['-1.2', '2', '-0.05']);
+    expect(topic?.sources.some((source) => source.url?.includes('/5-3-elasticity-stress-and-strain'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/5-5-simple-harmonic-motion'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 
   it('比热容主题明确无相变的升温模型、能量定义和近似物性来源', () => {

@@ -1058,6 +1058,43 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .linear-expansion-readouts strong { overflow-wrap: anywhere; color: #dce8f1; font-size: 12px; font-weight: 700; }
 .linear-expansion-equation,.linear-expansion-note { margin: 10px 0 0; color: #70d8c0; font-size: 10px; line-height: 1.6; font-family: 'DM Mono', monospace; }
 .linear-expansion-note { color: #91a5b6; font-family: inherit; }
+.hookes-law-stage { min-height: 0; padding: 10px; }
+.hookes-law-visual { display: block; width: 100%; height: auto; overflow: visible; }
+.hookes-law-heading { fill: #e7edf4; font-size: 16px; font-weight: 700; }
+.hookes-law-caption { fill: #91a5b6; font-size: 10px; }
+.hookes-law-wall { fill: rgba(112,169,232,.16); stroke: #70a9e8; stroke-width: 2; }
+.hookes-law-hatch { fill: none; stroke: #70a9e8; stroke-width: 1.5; }
+.hookes-law-spring { fill: none; stroke: #70d8c0; stroke-width: 3; stroke-linejoin: round; }
+.hookes-law-equilibrium-cart { fill: rgba(112,169,232,.12); stroke: #70a9e8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.hookes-law-cart { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 2; }
+.hookes-law-wheel { fill: #1b2833; stroke: #a8bac9; stroke-width: 1.5; }
+.hookes-law-track { stroke: #718497; stroke-width: 1.2; }
+.hookes-law-equilibrium-mark { stroke: #70a9e8; stroke-width: 2; }
+.hookes-law-force-arrow { stroke: #f28080; stroke-width: 3; }
+.hookes-law-displacement-arrow { stroke: #edb861; stroke-width: 2; stroke-dasharray: 3 2; }
+.hookes-law-arrowhead { fill: #f28080; }
+.hookes-law-force-label { fill: #f28080; font-size: 11px; font-weight: 700; }
+.hookes-law-graph-title { fill: #dce8f1; font-size: 12px; font-weight: 600; }
+.hookes-law-grid { stroke: rgba(128,154,180,.2); stroke-width: 1; }
+.hookes-law-axis { stroke: #91a5b6; stroke-width: 1.4; }
+.hookes-law-graph-line { stroke: #70d8c0; stroke-width: 2; }
+.hookes-law-graph-point { fill: #edb861; stroke: #fff; stroke-width: 1.3; }
+.hookes-law-axis-label { fill: #91a5b6; font-size: 9px; font-family: 'DM Mono', monospace; }
+.hookes-law-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+.hookes-law-readouts div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 9px 10px; border: 1px solid rgba(128,154,180,.17); border-radius: 9px; background: rgba(255,255,255,.025); }
+.hookes-law-readouts span { color: #91a5b6; font-size: 10px; }
+.hookes-law-readouts strong { overflow-wrap: anywhere; color: #dce8f1; font-size: 12px; font-weight: 700; }
+.hookes-law-equation,.hookes-law-note { margin: 10px 0 0; color: #70d8c0; font-size: 10px; line-height: 1.6; font-family: 'DM Mono', monospace; overflow-wrap: anywhere; }
+.hookes-law-note { color: #91a5b6; font-family: inherit; }
+@media (max-width: 470px) {
+  .hookes-law-stage { padding: 4px; }
+  .hookes-law-heading { font-size: 14px; }
+  .hookes-law-caption { font-size: 9px; }
+  .hookes-law-readouts { gap: 5px; }
+  .hookes-law-readouts div { padding: 7px 6px; }
+  .hookes-law-readouts strong { font-size: 10px; }
+  .hookes-law-equation,.hookes-law-note { font-size: 9px; }
+}
 @media (max-width: 470px) {
   .linear-expansion-stage { min-height: 290px; padding: 8px 8px 12px; }
   .linear-expansion-heading { font-size: 14px; }
