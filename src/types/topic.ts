@@ -50,6 +50,7 @@ export const AnimationTypeSchema = z.enum([
   'latent-heat-of-fusion-2d',
   'linear-thermal-expansion-2d',
   'hookes-law-2d',
+  'spring-elastic-potential-energy-2d',
   'refraction-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',

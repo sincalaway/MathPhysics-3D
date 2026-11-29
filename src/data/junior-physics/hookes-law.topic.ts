@@ -40,7 +40,7 @@ export const juniorHookesLawTopic: Topic = {
     { id: 'junior-hookes-law-2', prompt: '劲度系数 k=40 N/m，位移 x=−0.050 m。弹簧恢复力 Fₛ 是多少牛？请输入带符号数值。', answer: '2', explanation: 'Fₛ=−kx=−40×(−0.050)=+2.0 N；正号表示向右，指向平衡位置。' },
     { id: 'junior-hookes-law-3', prompt: '弹簧劲度系数 k=60 N/m，带符号恢复力 Fₛ=+3.0 N。按 Fₛ=−kx，位移 x 是多少米？', answer: '-0.05', explanation: 'x=−Fₛ/k=−3.0/60=−0.050 m；位移向左，恢复力向右。' },
   ],
-  relatedTopics: [],
+  relatedTopics: ['junior-spring-elastic-potential-energy'],
   curriculumTags: ['力学', '弹力', '弹簧', '胡克定律', '线性弹性'],
   textbookVersions: ['义务教育课程标准（2022年版）仅作学段背景；具体课程内容、教材版本、年级与单元映射待核对'],
   sources: [

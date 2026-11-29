@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十八个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(28);
+  it('只录入边界清楚的代表主题，且共 29 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(29);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -34,6 +34,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-latent-heat-of-fusion',
       'junior-linear-thermal-expansion',
       'junior-hookes-law',
+      'junior-spring-elastic-potential-energy',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -360,6 +361,32 @@ describe('阶段五初中物理首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['-1.2', '2', '-0.05']);
     expect(topic?.sources.some((source) => source.url?.includes('/5-3-elasticity-stress-and-strain'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('/5-5-simple-harmonic-motion'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('弹性势能主题限定线性弹性、势能零点和两种功的符号并保留草稿状态', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-spring-elastic-potential-energy');
+    const hookesLaw = juniorPhysicsTopics.find((entry) => entry.id === 'junior-hookes-law');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('弹簧的弹性势能与形变量');
+    expect(topic?.formulaLatex).toContain('U_s=');
+    expect(topic?.formulaLatex).toContain('W_s');
+    expect(topic?.animationType).toBe('spring-elastic-potential-energy-2d');
+    expect(topic?.conditions.join(' ')).toContain('线性弹性区域');
+    expect(topic?.conditions.join(' ')).toContain('势能零点');
+    expect(topic?.conditions.join(' ')).toContain('外力功');
+    expect(topic?.conditions.join(' ')).toContain('一般运动');
+    expect(topic?.relatedTopics).toEqual(['junior-hookes-law']);
+    expect(hookesLaw?.relatedTopics).toContain('junior-spring-elastic-potential-energy');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'springConstantNPerM', min: 10, max: 100, step: 10, initial: 40, unit: 'N/m' }),
+      expect.objectContaining({ key: 'displacementM', min: -0.1, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' }),
+    ]));
+    expect(topic?.examples[0]?.answer).toContain('Wₛ=−0.050 J');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['0.05', '0.04', '0.05']);
+    expect(topic?.sources.some((source) => source.url?.includes('/7-4-conservative-forces-and-potential-energy'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/8-1-potential-energy-of-a-system'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

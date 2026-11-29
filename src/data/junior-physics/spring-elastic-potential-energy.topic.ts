@@ -1,0 +1,61 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorSpringElasticPotentialEnergyTopic: Topic = {
+  id: 'junior-spring-elastic-potential-energy',
+  title: '弹簧的弹性势能与形变量',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '年级与教材待核',
+  chapter: '力学 · 功与机械能 · 弹性势能',
+  formulaLatex: 'U_s=\\frac{1}{2}kx^2;\\qquad \\Delta U_s=\\frac{1}{2}k(x_f^2-x_i^2)=-W_s',
+  summary: '对满足胡克定律的理想弹簧，以未形变位置为势能零点时，压缩或伸长都会储存弹性势能；从零形变准静态变到目标形变，外力功为正，弹簧力做功为负。',
+  variables: [
+    { symbol: 'Uₛ', name: '以未形变位置为零点的弹簧弹性势能', unit: 'J' },
+    { symbol: 'k', name: '弹簧劲度系数（线弹性范围内为正）', unit: 'N/m' },
+    { symbol: 'x', name: '相对未形变位置的带符号形变量；伸长为正、压缩为负', unit: 'm' },
+    { symbol: 'ΔUₛ', name: '从初态到末态的弹性势能变化 Uₛ,f−Uₛ,i', unit: 'J' },
+    { symbol: 'Wₛ', name: '弹簧力在形变过程中的功', unit: 'J' },
+    { symbol: 'W_ext', name: '准静态改变形变的外力所做的功', unit: 'J' },
+  ],
+  conditions: [
+    '仅研究单根理想弹簧沿一维方向的小形变线性弹性区域，劲度系数 k>0 且在过程中保持不变；超出线性区或发生永久形变时不能外推本关系。',
+    'x 从未形变位置量起，伸长为正、压缩为负；本主题以未形变位置为势能零点，选 Uₛ(0)=0，因此 Uₛ=½kx²≥0，等幅压缩和伸长的弹性势能相同。势能数值依赖零点选择，势能变化不依赖零点。',
+    'ΔUₛ=−Wₛ 对理想保守弹簧力成立；从 x=0 准静态变到 x 时，只有在无耗散、动能变化可忽略且外力平衡弹簧力的条件下，所施外力功才等于 ΔUₛ。一般运动中外力功还可能改变动能或转入其他能量。',
+    'k 用 N/m、x 用 m 代入，输出单位为 J；N·m=J。动画控件 k=10–100 N/m、x=−0.10–0.10 m 仅为演示范围。',
+    '动画进度只表示从零形变逐步到目标形变的示意进度，不表示真实时间、速度或振荡；弹簧、滑块位移和力箭头不按物理比例绘制。',
+    '不包含非线性弹簧、弹簧振动、阻尼、系统动能与重力势能、弹簧串并联或真实材料弹性极限计算。',
+  ],
+  derivation: [
+    '以弹簧未形变状态 x=0 为弹性势能零点；沿弹簧轴规定伸长方向为正。在线性弹性区，弹簧对物体的恢复力为 Fₛ=−kx。',
+    '保守力的势能变化等于该力所做功的相反数：ΔUₛ=−∫(xᵢ到x_f)Fₛ dx=∫(xᵢ到x_f)kx dx=½k(x_f²−xᵢ²)。',
+    '令初态 xᵢ=0 且 Uₛ(0)=0，得到 Uₛ(x)=½kx²；平方使压缩和等幅伸长具有相同的正势能。',
+    '从 x=0 准静态移到 x 时，平衡外力与弹簧力方向相反；无耗散且动能不变时 W_ext=ΔUₛ=½kx²，而弹簧力做功 Wₛ=−ΔUₛ。',
+    '量纲检查：k x²=(N/m)·m²=N·m=J。默认 k=40 N/m、x=+0.050 m 时 Uₛ=½×40×0.050²=0.050 J；x=−0.050 m 也为 0.050 J。',
+  ],
+  parameters: [
+    { key: 'springConstantNPerM', label: '劲度系数 k', min: 10, max: 100, step: 10, initial: 40, unit: 'N/m' },
+    { key: 'displacementM', label: '目标形变量 x', min: -0.1, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' },
+  ],
+  animationType: 'spring-elastic-potential-energy-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '一根理想弹簧的劲度系数为 40 N/m，物体从未形变位置准静态地向右移动 0.050 m。取未形变位置的弹性势能为零，弹簧势能、外力功和弹簧力做功分别是多少？',
+    answer: 'Uₛ=0.050 J；W_ext=+0.050 J；Wₛ=−0.050 J',
+    explanation: 'Uₛ=½kx²=½×40×0.050²=0.050 J。无耗散且准静态时，外力功等于势能增加；弹簧力做功等于势能变化的相反数。若改为向左压缩 0.050 m，势能仍为 0.050 J，但从 x=0 到该状态的准静态外力功与弹簧力功仍分别为 +0.050 J 和 −0.050 J。',
+  }],
+  exercises: [
+    { id: 'junior-spring-elastic-potential-energy-1', prompt: '劲度系数 k=40 N/m，弹簧从未形变位置伸长 0.050 m。以未形变位置为势能零点，弹性势能是多少焦耳？', answer: '0.05', explanation: 'Uₛ=½kx²=½×40×(0.050)²=0.050 J。' },
+    { id: 'junior-spring-elastic-potential-energy-2', prompt: '劲度系数 k=50 N/m，弹簧从未形变位置压缩 0.040 m。以未形变位置为势能零点，弹性势能是多少焦耳？', answer: '0.04', explanation: '压缩的带符号形变量为 x=−0.040 m；Uₛ=½×50×(−0.040)²=0.040 J，平方后势能为正。' },
+    { id: 'junior-spring-elastic-potential-energy-3', prompt: '以未形变位置为势能零点，劲度系数 k=80 N/m 的弹簧具有 0.10 J 弹性势能。形变量大小是多少米？', answer: '0.05', explanation: '由 Uₛ=½kx² 得 |x|=√(2Uₛ/k)=√(0.20/80)=0.050 m；若问带符号位移，则伸长或压缩都可能，分别为 +0.050 m 或 −0.050 m。' },
+  ],
+  relatedTopics: ['junior-hookes-law'],
+  curriculumTags: ['力学', '功与机械能', '弹簧', '弹性势能', '保守力'],
+  textbookVersions: ['义务教育课程标准（2022年版）仅作学段背景；具体课程内容、教材版本、年级与单元映射待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围背景；不据此宣称本主题对应具体年级、教材或单元。' },
+    { label: 'OpenStax《College Physics 2e》§7.4 Conservative Forces and Potential Energy', url: 'https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy', note: '核对理想胡克弹簧的势能 Uₛ=½kx²、势能等于对弹簧做功的储能解释、以及保守力做功和势能变化的负号关系。' },
+    { label: 'OpenStax《University Physics Volume 1》§8.1 Potential Energy of a System', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system', note: '核对势能零点可任意选择、弹簧势能以未形变位置为零点的方便约定，以及压缩和等幅伸长因 x² 而有相同势能。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

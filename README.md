@@ -1,14 +1,22 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 63 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 28、高中物理 6；工程演示 0 条。当前批次新增初中物理草稿 `junior-hookes-law`“弹簧弹力与伸长量：胡克定律”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 64 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 29、高中物理 6；工程演示 0 条。当前批次新增初中物理草稿 `junior-spring-elastic-potential-energy`“弹簧的弹性势能与形变量”。所有新主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-上一批线膨胀主题验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。该批已推送公开 `main` 并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`）。自动化不等同真实设备触控、读屏、教材映射或学科审核。
+较早批次线膨胀主题验收：严格 TypeScript 检查通过；Vitest 96 个文件、592 项通过；Chromium 开发服务器与根路径生产预览各 122 项通过。该批已推送公开 `main` 并部署 Cloudflare Pages Production（ID `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`，提交 `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`）。自动化不等同真实设备触控、读屏、教材映射或学科审核。
 
-## 当前批次：弹簧弹力与伸长量——胡克定律
+## 上一批：弹簧弹力与伸长量——胡克定律
+
+## 当前批次：弹簧的弹性势能与形变量
+
+`junior-spring-elastic-potential-energy` 仅研究理想单根线性弹簧的小形变弹性势能，以未形变位置为零点：`Uₛ=½kx²`，且 `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`。默认 `k=40 N/m、x=±0.050 m` 均得 `0.050 J`；无耗散、准静态且动能变化可忽略时，从未形变位置到目标形变的外力功等于势能增加。不外推至非线性、振动、阻尼或永久形变。来源：[OpenStax《College Physics 2e》§7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy)与[OpenStax《University Physics Volume 1》§8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)。具体年级、教材映射和学科审核待核，主题保持草稿。
+
+本批本地验收通过：严格 TypeScript 检查；Vitest 99 个文件、623 项；根路径生产预览 Chromium E2E 128/128 项全部通过，含本主题压缩/伸长对称性、功与势能符号关系、三道练习和 320 px 无横向溢出检查。构建入口 JS 为 676.33 kB（gzip 203.59 kB），弹簧势能懒加载块为 6.72 kB（gzip 2.47 kB）；构建仍有 Zod 注释及超过 500 kB 的 Three.js 分块警告。
+
+## 上一批：弹簧弹力与伸长量——胡克定律
 
 `junior-hookes-law` 只描述单根理想弹簧在一维小形变线性弹性范围内的静态恢复力，向右为正，使用 `Fₛ=−kx`。默认 `k=40 N/m、x=+0.050 m`，弹簧力为 `−2.0 N`，方向与伸长相反。进度只逐步显示所选位移，不代表真实时间；不模拟振荡、速度、加速度、阻尼、弹性势能或非线性形变。来源：[OpenStax《College Physics 2e》§5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain)说明线弹性适用范围，[OpenStax《Physics》§5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion)核对弹簧恢复力 `F=−kx`。具体年级、教材映射和学科审核待核。
 
-本批本地验收通过：严格 TypeScript 检查；Vitest 97 个文件、606 项；根路径生产预览 Chromium E2E 125 项全部通过。构建入口 JS 为 670.06 kB（gzip 201.92 kB），胡克定律懒加载块为 6.19 kB（gzip 2.31 kB）；仅有依赖注释与大分块警告。提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送公开 main；Cloudflare Pages Production 部署 ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265`，部署别名为 https://5f05fe81.mathphysics-3d.pages.dev 。正式域名 https://mathphysics-3d.pages.dev 与部署别名上的胡克定律专项 Chromium E2E 各 3/3 通过。本主题仍为草稿，教材映射与学科审核未完成。
+上一批验收通过：严格 TypeScript 检查；Vitest 97 个文件、606 项；根路径生产预览 Chromium E2E 125 项全部通过。构建入口 JS 为 670.06 kB（gzip 201.92 kB），胡克定律懒加载块为 6.19 kB（gzip 2.31 kB）；仅有依赖注释与大分块警告。提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送公开 main；Cloudflare Pages Production 部署 ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265`，部署别名为 https://5f05fe81.mathphysics-3d.pages.dev 。正式域名 https://mathphysics-3d.pages.dev 与部署别名上的胡克定律专项 Chromium E2E 各 3/3 通过。该主题仍为草稿，教材映射与学科审核未完成。
 
 ## 较早批次：冰在熔点熔化时的潜热
 
@@ -97,15 +105,23 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 63 structured records: 23 primary math, 4 junior math, 2 senior math, 28 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft `junior-hookes-law` models the static restoring force of one ideal spring in the one-dimensional, small-deformation linear-elastic range using `Fₛ=−kx`. Grade/textbook mapping and subject review remain pending; the record stays `draft` with `lastReviewed=null`.
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 64 structured records: 23 primary math, 4 junior math, 2 senior math, 29 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-spring-elastic-potential-energy`; grade/textbook mapping and subject review remain pending, and it stays `draft` with `lastReviewed=null`.
 
-Previous linear-expansion batch acceptance: strict TypeScript checking passed; 592 Vitest tests in 96 files and 122 Chromium E2E tests on both the development server and root-path production preview passed. That batch is on public `main` and live in Cloudflare Pages Production (deployment `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`, source commit `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`). Automated checks do not replace real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
+Earlier linear-expansion batch acceptance: strict TypeScript checking passed; 592 Vitest tests in 96 files and 122 Chromium E2E tests on both the development server and root-path production preview passed. That batch is on public `main` and live in Cloudflare Pages Production (deployment `2667b8f4-5369-4df4-bca0-f02f65cd6e3a`, source commit `2b8fa672d1da59f9e29c234de0ec4fc4a8da2206`). Automated checks do not replace real-device, touch, screen-reader, curriculum-mapping, or subject-matter review.
 
-## Current batch: Hooke’s law — spring force and extension
+## Previous batch: Hooke’s law — spring force and extension
+
+## Current batch: Spring elastic potential energy and deformation
+
+`junior-spring-elastic-potential-energy` covers elastic potential energy for one ideal linear spring under small deformation, with the undeformed position chosen as zero: `Uₛ=½kx²` and `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`. The default `k=40 N/m` and either `x=+0.050 m` or `x=−0.050 m` give `0.050 J`. External work equals the potential-energy increase only for the modeled quasistatic, lossless change with negligible kinetic-energy change. Nonlinear response, oscillation, damping, and permanent deformation are excluded. Sources: [OpenStax College Physics 2e §7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) and [OpenStax University Physics Volume 1 §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system). Grade/textbook mapping and subject review remain pending; the record stays a draft.
+
+Local acceptance passed: strict TypeScript checking; 623 Vitest tests in 99 files; and all 128 Chromium E2E tests against the root-path production preview, including spring-energy symmetry, work/potential-energy signs, three exercises, and no page overflow at 320 px. The root entry bundle is 676.33 kB (gzip 203.59 kB), and the lazy spring-energy chunk is 6.72 kB (gzip 2.47 kB); Zod comment and large Three.js chunk warnings remain.
+
+## Previous batch: Hooke’s law — spring force and extension
 
 `junior-hookes-law` models only the static restoring force of one ideal spring in a one-dimensional, small-deformation linear-elastic range, with right positive: `Fₛ=−kx`. The default `k=40 N/m` and `x=+0.050 m` give a restoring force of `−2.0 N`, opposite the extension. Progress reveals the selected displacement; it is not time. Oscillation, velocity, acceleration, damping, elastic potential energy, and nonlinear deformation are excluded. Sources: [OpenStax College Physics 2e §5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) for the linear-elastic range and [OpenStax Physics §5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion) for `F=−kx`. Grade/textbook mapping and subject review remain pending.
 
-Local acceptance passed: strict TypeScript checking; 606 Vitest tests in 97 files; and all 125 Chromium E2E tests against the root-path production preview. The root entry bundle is 670.06 kB (gzip 201.92 kB), and the lazy Hooke’s-law chunk is 6.19 kB (gzip 2.31 kB); only dependency-comment and large-chunk warnings remain. Commit `a5f52d39787bd8fd4934a5963d9d6521df585537` is on public `main`. Cloudflare Pages Production deployment ID: `5f05fe81-3a5a-4b4a-9e04-7d7723565265`; deployment alias: https://5f05fe81.mathphysics-3d.pages.dev . The three topic-specific Chromium E2E checks passed on both the official domain, https://mathphysics-3d.pages.dev, and the deployment alias. The topic remains a draft; grade/textbook mapping and subject review are pending.
+Previous-batch acceptance passed: strict TypeScript checking, 606 Vitest tests in 97 files, and all 125 Chromium E2E tests against the root-path production preview. Commit `a5f52d39787bd8fd4934a5963d9d6521df585537` is on public `main`; Cloudflare Pages Production deployment ID `5f05fe81-3a5a-4b4a-9e04-7d7723565265` is live. Three focused Chromium E2E checks passed on both the official domain and deployment alias. This topic remains a draft; grade/textbook mapping and subject review are pending.
 
 ## Previous batch: thermal-equilibrium mixing
 
