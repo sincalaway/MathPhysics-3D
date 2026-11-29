@@ -349,7 +349,7 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 ### 工程自动化验收
 
-严格 TypeScript 检查通过；Vitest 107 个文件、687 项通过；根路径生产预览 Chromium E2E 141/141 通过。该验收仅说明代码和交互自动化结果，不代表来源、教材映射或学科审核。
+严格 TypeScript 检查通过；Vitest 107 个文件、687 项通过；根路径生产预览 Chromium E2E 141/141 通过；根路径 Production 构建成功。提交 `076473ec02cad4e6badcffae933a9328cddaceed` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `b00d8178-70c4-4e47-bd61-3b3f50256bf3`。正式域名与部署别名均通过线上专项 Chromium 核验。该验收仅说明代码和交互自动化结果，不代表来源、教材映射或学科审核。
 
 理想静止液柱满足 `p_bottom=p_top+ρgh`，其中 `h` 沿重力方向所对应的垂直高度差，不是玻璃管总长或沿管长度。托里拆利装置中，管内液柱下端与槽面同高、同一静止液体压强相等；槽面承受大气压，管顶在理想模型中近似真空，所以 `p_atm≈ρ_Hggh`，更一般的边界需保留 `p_top`。这里得到的是大气**绝对压强**；不要把 `ρgh` 称作大气压的表压。若比较两个都受同一大气压作用的自由液面，该共同外压会抵消。
 

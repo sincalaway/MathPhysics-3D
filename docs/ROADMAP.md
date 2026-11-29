@@ -406,7 +406,7 @@
 ## 当前批次：大气压与托里拆利水银气压计
 
 - 新增初中物理草稿 `junior-atmospheric-pressure`；阶段五由 32 项增至 33 项，结构化记录总数由 67 条增至 68 条：小学数学 23、初中数学 4、高中数学 2、初中物理 33、高中物理 6，工程演示 0。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；具体年级、教材映射和学科审核待核。
-- 本地验收通过：严格 TypeScript 检查；Vitest 107 个文件、687 项；根路径 Production 构建；Chromium 根路径生产预览 E2E 141/141，包括 320 px 窄屏和 Hash 深链。构建保留依赖源码提示及超过 500 kB 的分块警告；桌面视口模拟不等于真机、触控或读屏，自动化也不等同学科审核。
+- 本地验收与发布通过：严格 TypeScript 检查；Vitest 107 个文件、687 项；根路径 Production 构建；Chromium 根路径生产预览 E2E 141/141，包括 320 px 窄屏和 Hash 深链。提交 `076473ec02cad4e6badcffae933a9328cddaceed` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `b00d8178-70c4-4e47-bd61-3b3f50256bf3`，部署别名为 https://b00d8178.mathphysics-3d.pages.dev；正式域名与部署别名的专项 Chromium 核验均通过，覆盖 Hash 深链、草稿、标准及联动读数、水银/水柱选择、320 px 窄屏和刷新恢复。构建保留 Zod 注释位置提示及超过 500 kB 的分块警告；桌面视口模拟不等于真机、触控或读屏，自动化也不等同学科审核。
 - 仅描述液体静止、密度均匀、管竖直且管顶压强近似为零的理想托里拆利气压计：`p_atm=p_top+ρgh≈ρgh`，`h≈p_atm/(ρg)`。`h` 是槽内自由液面与管内液面的垂直高度差；明确区分大气绝对压强与表压，并说明实际仪器的汞蒸气压、毛细效应、温度和读数误差未建模。
 - 取 `p_atm=101325 Pa、ρ_Hg=13600 kg/m³、ρ_water=1000 kg/m³、g=9.81 m/s²`，得到理想水银柱 `0.75947 m≈759.47 mm`（常说约 760 mm），等效水柱 `10.32875 m≈10.33 m`。参数范围 80–110 kPa 只是交互示例，不表示天气或海拔模拟；水柱图形不按实际高度比例绘制。
 - 方法与一般概念来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)、[University Physics Volume 1 §14.2 Measuring Pressure](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure) 与 [Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure)；仅作物理关系核对，不声称中国教材年级映射或学科审核完成。
