@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：23 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：24 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 58 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 23、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 59 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 24、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 58 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、23 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 59 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、24 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -328,10 +328,17 @@
 - 本地验收通过：严格 TypeScript 检查；Vitest 83 个文件、493 项；Chromium Playwright 开发服务器与根路径生产预览各 107 项；根路径构建入口 JS 639.18 kB（gzip 192.27 kB），混联动画懒加载块 6.58 kB（gzip 2.30 kB）。构建仍有 Three.js 3D 分块 891.51 kB 的体积警告。
 - Cloudflare Pages Production 已部署，deployment ID `9d613b3f-52fa-487d-aa7d-0366c74615e4`，Source `6da3dc5`、branch `main`；实现提交 `6da3dc5` 已推送并核验于公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；[部署别名](https://9d613b3f.mathphysics-3d.pages.dev/#/topic/junior-mixed-series-parallel-circuit)；[混联电路主题](https://mathphysics-3d.pages.dev/#/topic/junior-mixed-series-parallel-circuit) 已上线。正式域名和部署别名各 4 项主题定向 Chromium 检查通过，覆盖首页 57/22、入口、草稿、默认读数、参数联动、320 px、三道练习和 Hash 深链刷新。自动化不等于真机触控、读屏或学科审核。
 
-## 当前批次：焦耳定律与电流的热效应
+## 上一批：焦耳定律与电流的热效应
 
 - 新增初中物理草稿 `junior-joule-heating`；阶段五由 22 项增至 23 项，结构化记录由 57 条增至 58 条：小学数学 23、初中数学 4、高中数学 2、初中物理 23、高中物理 6，工程演示 0。记录保持 `draft`、`lastReviewed=null`，教材版本、年级映射及学科审核待完成。
 - 模型只处理理想稳态直流通过一只恒定欧姆电阻。`P=I²R` 适用于该电阻；当 `I、R` 在区间内恒定时，由 `Q=PΔt` 得 `Q=I²RΔt`。若电流或电阻随时间变化，一般关系为 `Q=∫I(t)²R(t)dt`，但时变情形不在动画范围。默认 `I=0.50 A、R=20 Ω、Δt=60 s` 得 `P=5.00 W、Q=300 J=0.0833 Wh`。温升、热容量、散热、交流、开关暂态及一般电器均不模拟。
 - 方法来源为 [OpenStax College Physics 2e §20.4](https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy)、[§20.3](https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity) 与[第 20 章总结](https://openstax.org/books/college-physics-2e/pages/20-section-summary)。§20.4 的电阻功率和恒功率能量关系用于推导本模型公式；不把 `Q=I²RΔt` 扩展到任意负载。
 - 本地验收通过：严格 TypeScript 检查；Vitest 86 个文件、508 项；Chromium Playwright 开发服务器和根路径生产预览各 110 项；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 644.34 kB（gzip 193.90 kB），焦耳热动画懒加载块 5.75 kB（gzip 2.31 kB）。仍有 Three.js 3D 分块 891.51 kB 的体积警告。
 - Cloudflare Pages `mathphysics-3d` Production 已部署，deployment ID `6a050d42-da24-40cc-861c-a7a602eb3388`，分支 `main`；正式域名为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名为 [6a050d42.mathphysics-3d.pages.dev](https://6a050d42.mathphysics-3d.pages.dev)。正式域名与部署别名各 3 项主题定向 Chromium 验收通过，涵盖首页 58/23 计数、草稿入口、默认与联动读数、320 px 窄屏、零值、三道练习及 Hash 深链刷新。自动化不代表真实设备触控、读屏、教材映射或学科审核。
+
+## 当前批次：比热容与温度变化
+
+- 新增初中物理草稿 `junior-specific-heat-temperature-change`；阶段五由 23 项增至 24 项，结构化记录由 58 条增至 59 条：小学数学 23、初中数学 4、高中数学 2、初中物理 24、高中物理 6，工程演示 0。记录保持 `draft`、`lastReviewed=null`；具体年级、教材版本和学科审核待核。
+- 模型采用 `Q=mcΔT`，仅讨论单一均匀物质、固定物态、`c` 在所选范围内近似恒定、吸热升温 (`ΔT≥0`) 且无其他能量交换；`Q` 表示传入物体的能量。默认 `0.50 kg` 水升高 `50°C`，取 `c≈4184 J/(kg·°C)`，得 `104,600 J=104.6 kJ`；铜示例取 `c≈385 J/(kg·°C)`。不模拟相变/潜热、做功、混合与量热、散热或温度分布。
+- 方法与近似物性值来源为 [USGS：Specific Heat Capacity and Water](https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water) 和 [SUNY Physics §14.2：Temperature Change and Heat Capacity](https://courses.lumenlearning.com/suny-physics/chapter/14-2-temperature-change-and-heat-capacity/)。来源仅作方法与材料数值核对，不证明中国教材年级映射或学科审核。
+- 本地验收通过：严格 TypeScript 检查；Vitest 88 个文件、525 项；Chromium Playwright 开发服务器与根路径生产预览各 113 项；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 649.48 kB（gzip 195.64 kB），比热容动画懒加载块 5.80 kB（gzip 2.20 kB）。Three.js 3D 分块 891.51 kB 警告仍在。Production 部署与 `main` 推送状态在发布后核实补记。

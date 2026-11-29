@@ -9,11 +9,11 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页显示 58 条知识点、初中物理 23 项并可进入焦耳定律草稿', async ({ page }) => {
+test('首页显示 59 条知识点、初中物理 24 项并可进入焦耳定律草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('58');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有23项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('59');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有24项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-joule-heating$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

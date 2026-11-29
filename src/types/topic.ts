@@ -45,6 +45,7 @@ export const AnimationTypeSchema = z.enum([
   'communicating-vessels-2d',
   'electric-power-energy-2d',
   'joule-heating-2d',
+  'specific-heat-2d',
   'refraction-2d',
   'liquid-pressure-2d',
   'solid-pressure-2d',

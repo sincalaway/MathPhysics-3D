@@ -1,0 +1,73 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorSpecificHeatTemperatureChangeTopic: Topic = {
+  id: 'junior-specific-heat-temperature-change',
+  title: '比热容与温度变化',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '年级待核',
+  chapter: '热学 · 热量与比热容',
+  formulaLatex: 'Q=mc\\Delta T',
+  summary: '在没有物态变化且比热容近似不变时，物体吸收的热量等于质量、比热容与升高温度的乘积。',
+  variables: [
+    { symbol: 'Q', name: '传递给物体并使其升温的能量', unit: 'J；不是物体储存的“热量”' },
+    { symbol: 'm', name: '物体质量', unit: 'kg' },
+    { symbol: 'c', name: '该物质在所选状态下的比热容', unit: 'J/(kg·°C)' },
+    { symbol: 'ΔT', name: '温度升高值 T_f−T_i', unit: '°C；温差数值也可用 K' },
+  ],
+  conditions: [
+    '只讨论单一均匀物质在固定物态下吸热升温；质量 m>0、比热容 c>0，且本模型取温度升高值 ΔT≥0。',
+    'Q 表示传入物体的能量，不是物体储存的“热量”；模型假定传入能量只导致温度变化，不包含对外做功或其他能量交换。',
+    '使用 Q=mcΔT 要求所选温度范围内 c 可视为常量；比热容通常与物质及其状态有关，也可能随温度变化。',
+    '不包含熔化、沸腾等物态变化、潜热、蒸发、混合物、量热器、环境散热或温度分布不均匀。',
+    '水约 4184 J/(kg·°C)、铜约 385 J/(kg·°C) 仅为来源给出的近似材料示例；具体数值会随温度、状态和材料组成变化。',
+    '质量 0.1–1.0 kg、升温 0–80°C 与材料选项仅用于本交互探索，不是公式限制或完整物性数据表。动画进度只切换讲解步骤；温度计和物体图形均为示意，不表示真实过程时间或严格比例。',
+  ],
+  derivation: [
+    '先明确系统为一块质量不变、物态不变的均匀物质，且在本次温度范围内可把比热容 c 视为常量。',
+    '温度变化定义为 ΔT=T_f−T_i；本演示只考虑 ΔT≥0 的吸热升温过程。',
+    '比热容 c 表示单位质量物质升高单位温度所需的能量，因此质量为 m、升温 ΔT 时，传入能量 Q=mcΔT。',
+    '单位检查：kg×J/(kg·°C)×°C=J。相同 m 和 ΔT 下，c 越大，升温所需传入的能量越多。',
+    '例如 0.50 kg 水升高 50°C：Q=0.50×4184×50=104,600 J=104.6 kJ。',
+  ],
+  parameters: [
+    {
+      key: 'materialSpecificHeat',
+      label: '材料（比热容 c）',
+      min: 385,
+      max: 4184,
+      step: 1,
+      initial: 4184,
+      unit: '',
+      choices: [
+        { value: 4184, label: '水 · 4184 J/(kg·°C)' },
+        { value: 385, label: '铜 · 385 J/(kg·°C)' },
+      ],
+    },
+    { key: 'massKg', label: '物体质量 m', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'kg' },
+    { key: 'temperatureChangeC', label: '升高温度 ΔT', min: 0, max: 80, step: 5, initial: 50, unit: '°C' },
+  ],
+  animationType: 'specific-heat-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '0.50 kg 的水从 20°C 升高到 70°C，取 c≈4184 J/(kg·°C)，需要传入多少能量？',
+    answer: '104,600 J（104.6 kJ）',
+    explanation: 'ΔT=70−20=50°C。Q=mcΔT=0.50×4184×50=104,600 J=104.6 kJ。这里只考虑固定物态、c 近似恒定且无其他能量交换的理想模型。',
+  }],
+  exercises: [
+    { id: 'junior-specific-heat-1', prompt: '0.20 kg 的水升高 20°C，取 c=4184 J/(kg·°C)。传入能量 Q 是多少焦耳？请输入数值。', answer: '16736', explanation: 'Q=mcΔT=0.20×4184×20=16,736 J。' },
+    { id: 'junior-specific-heat-2', prompt: '1.00 kg 的铜升高 50°C，取 c=385 J/(kg·°C)。传入能量 Q 是多少焦耳？请输入数值。', answer: '19250', explanation: 'Q=mcΔT=1.00×385×50=19,250 J。' },
+    { id: 'junior-specific-heat-3', prompt: '0.10 kg 的水升高 80°C，取 c=4184 J/(kg·°C)。传入能量 Q 是多少焦耳？请输入数值。', answer: '33472', explanation: 'Q=mcΔT=0.10×4184×80=33,472 J；80°C 是温差，不是把水加热到 80°C。',
+    },
+  ],
+  relatedTopics: ['junior-joule-heating'],
+  curriculumTags: ['热学', '比热容', '温度变化', '热量', '热传递'],
+  textbookVersions: ['义务教育课程标准（2022年版）仅作学段背景；具体教材版本、年级与单元映射待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围背景；不据此宣称该主题对应具体年级或教材单元。' },
+    { label: 'U.S. Geological Survey：Specific Heat Capacity and Water', url: 'https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water', note: '核对水约 4184 J/(kg·°C) 与铜约 385 J/(kg·°C) 的近似比热数据；数值不作为完整物性表。' },
+    { label: 'SUNY Physics §14.2：Temperature Change and Heat Capacity', url: 'https://courses.lumenlearning.com/suny-physics/chapter/14-2-temperature-change-and-heat-capacity/', note: '核对 Q=mcΔT 及简单温度变化模型不包含物态变化的条件；本条为独立中文表述。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

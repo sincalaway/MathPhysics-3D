@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十三个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(23);
+  it('只录入二十四个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(24);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -29,6 +29,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-diverging-lens-virtual-image',
       'junior-mixed-series-parallel-circuit',
       'junior-joule-heating',
+      'junior-specific-heat-temperature-change',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -311,8 +312,29 @@ describe('阶段五初中物理首批内容', () => {
     expect(divergingLens?.lastReviewed).toBeNull();
   });
 
-  it('二十一个主题都可从全局知识库按 ID 查到', () => {
+  it('二十四个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
+  });
+
+  it('比热容主题明确无相变的升温模型、能量定义和近似物性来源', () => {
+    const specificHeat = juniorPhysicsTopics.find((topic) => topic.id === 'junior-specific-heat-temperature-change');
+    expect(specificHeat).toBeDefined();
+    expect(specificHeat?.title).toBe('比热容与温度变化');
+    expect(specificHeat?.formulaLatex).toBe('Q=mc\\Delta T');
+    expect(specificHeat?.conditions.join(' ')).toContain('固定物态');
+    expect(specificHeat?.conditions.join(' ')).toContain('不是物体储存的“热量”');
+    expect(specificHeat?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'materialSpecificHeat', initial: 4184 }),
+      expect.objectContaining({ key: 'massKg', initial: 0.5 }),
+      expect.objectContaining({ key: 'temperatureChangeC', initial: 50 }),
+    ]));
+    expect(specificHeat?.examples[0]?.answer).toContain('104,600 J');
+    expect(specificHeat?.exercises.map((exercise) => exercise.answer)).toEqual(['16736', '19250', '33472']);
+    expect(specificHeat?.relatedTopics).toEqual(['junior-joule-heating']);
+    expect(specificHeat?.sources.some((source) => source.url?.includes('usgs.gov/water-science-school/science/specific-heat-capacity-and-water'))).toBe(true);
+    expect(specificHeat?.sources.some((source) => source.url?.includes('courses.lumenlearning.com/suny-physics/chapter/14-2-temperature-change-and-heat-capacity'))).toBe(true);
+    expect(specificHeat?.reviewStatus).toBe('draft');
+    expect(specificHeat?.lastReviewed).toBeNull();
   });
 });
