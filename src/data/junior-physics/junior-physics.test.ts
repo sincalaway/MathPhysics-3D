@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入二十四个边界清楚的代表主题，且全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(24);
+  it('只录入二十五个边界清楚的代表主题，且全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(25);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -30,6 +30,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-mixed-series-parallel-circuit',
       'junior-joule-heating',
       'junior-specific-heat-temperature-change',
+      'junior-thermal-equilibrium-mixing',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');

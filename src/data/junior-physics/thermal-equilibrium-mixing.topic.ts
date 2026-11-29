@@ -1,0 +1,61 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorThermalEquilibriumMixingTopic: Topic = {
+  id: 'junior-thermal-equilibrium-mixing',
+  title: '同种液体混合后的热平衡温度',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '年级待核',
+  chapter: '热学 · 热平衡与热量守恒',
+  formulaLatex: 'm_{\\mathrm{h}}c(T_{\\mathrm{h}}-T_f)=m_{\\mathrm{c}}c(T_f-T_{\\mathrm{c}});\\qquad T_f=\\frac{m_{\\mathrm{h}}T_{\\mathrm{h}}+m_{\\mathrm{c}}T_{\\mathrm{c}}}{m_{\\mathrm{h}}+m_{\\mathrm{c}}}',
+  summary: '将两份初温不同的同种液态水放入理想绝热系统；热水放出的能量等于冷水吸收的能量，最终达到同一平衡温度。',
+  variables: [
+    { symbol: 'm_h、m_c', name: '热水与冷水的质量', unit: 'kg' },
+    { symbol: 'T_h、T_c', name: '热水与冷水的初始温度，T_h>T_c', unit: '°C；温差也可用 K' },
+    { symbol: 'T_f', name: '两份水达到热平衡后的共同温度', unit: '°C' },
+    { symbol: 'c', name: '同种水共同采用的近似比热容', unit: 'J/(kg·°C)，本模型约取 4184' },
+    { symbol: 'Q_h、Q_c', name: '热水放热量与冷水吸热量的大小', unit: 'J；理想绝热时相等' },
+  ],
+  conditions: [
+    '只演示两份同种液态水在理想绝热条件下混合；热水初温高于冷水初温，最终二者达到共同温度。',
+    '两份水使用相同且近似恒定的比热容 c≈4184 J/(kg·°C)，质量不变；因此 c 在求 T_f 时抵消，T_f 是按质量加权的初温平均值。',
+    '假设热水放出的能量全部被冷水吸收；忽略杯壁/量热器热容、环境散热、蒸发、外界做功和测量误差。',
+    '交互温度限定在 10–90°C，作为普通气压下液态水、无相变的演示选值；不处理冻结、沸腾、潜热、不同物质或比热容随温度显著变化。',
+    '热水质量和冷水质量各为 0.2–1.0 kg；器皿、液面、颜色和箭头均为示意，不按真实体积、温度或传热速度缩放；进度只切换讲解步骤。',
+  ],
+  derivation: [
+    '令热水质量为 m_h、初温为 T_h，冷水质量为 m_c、初温为 T_c，且 T_h>T_c；混合后的平衡温度为 T_f。',
+    '在无外界热交换且忽略容器吸热时，热水放热量的大小等于冷水吸热量的大小：Q_h=Q_c。',
+    '两份水为同种物质，采用相同比热容 c；分别应用 Q=mcΔT，得到 m_h c(T_h−T_f)=m_c c(T_f−T_c)。',
+    '约去相同的 c 并整理，得到 T_f=(m_hT_h+m_cT_c)/(m_h+m_c)。因此 T_f 位于两个初温之间；质量较大的一份水对最终温度影响更大。',
+    '默认示例：0.20 kg、80°C 的水与 0.40 kg、20°C 的水混合，T_f=(0.20×80+0.40×20)/0.60=40°C；两侧能量均为 33,472 J。',
+  ],
+  parameters: [
+    { key: 'hotMassKg', label: '热水质量 m_h', min: 0.2, max: 1, step: 0.1, initial: 0.2, unit: 'kg' },
+    { key: 'coldMassKg', label: '冷水质量 m_c', min: 0.2, max: 1, step: 0.1, initial: 0.4, unit: 'kg' },
+    { key: 'hotTemperatureC', label: '热水初温 T_h', min: 50, max: 90, step: 10, initial: 80, unit: '°C' },
+    { key: 'coldTemperatureC', label: '冷水初温 T_c', min: 10, max: 40, step: 10, initial: 20, unit: '°C' },
+  ],
+  animationType: 'thermal-equilibrium-mixing-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '0.20 kg 的 80°C 温水与 0.40 kg 的 20°C 温水在理想绝热条件下混合，最终平衡温度是多少？',
+    answer: '40°C',
+    explanation: '两份水比热容相同并抵消：T_f=(0.20×80+0.40×20)/(0.20+0.40)=40°C。放热与吸热均为 0.20×4184×(80−40)=33,472 J；忽略杯壁和环境热交换。',
+  }],
+  exercises: [
+    { id: 'junior-thermal-equilibrium-mixing-1', prompt: '0.40 kg 的 80°C 水与 0.20 kg 的 20°C 水绝热混合，最终平衡温度是多少摄氏度？请输入数值。', answer: '60', explanation: 'T_f=(0.40×80+0.20×20)/(0.40+0.20)=60°C；两份水质量不同，不能取两个初温的简单算术平均。' },
+    { id: 'junior-thermal-equilibrium-mixing-2', prompt: '0.30 kg 的 70°C 水与 0.30 kg 的 30°C 水绝热混合，最终平衡温度是多少摄氏度？请输入数值。', answer: '50', explanation: '两份水质量相等、比热容相同，T_f=(70+30)/2=50°C。' },
+    { id: 'junior-thermal-equilibrium-mixing-3', prompt: '0.40 kg 的 90°C 水与 0.20 kg 的 30°C 水绝热混合，最终平衡温度是多少摄氏度？请输入数值。', answer: '70', explanation: 'T_f=(0.40×90+0.20×30)/(0.40+0.20)=70°C；结果在 30°C 与 90°C 之间。' },
+  ],
+  relatedTopics: ['junior-specific-heat-temperature-change'],
+  curriculumTags: ['热学', '热平衡', '热量守恒', '比热容', '绝热混合'],
+  textbookVersions: ['义务教育课程标准（2022年版）仅作学段背景；具体教材版本、年级与单元映射待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围背景；不据此宣称对应具体年级、教材或单元。' },
+    { label: 'OpenStax《University Physics Volume 2》§1.4 Heat Transfer, Specific Heat, and Calorimetry', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry', note: '核对热隔离系统中较冷物体吸热量等于较热物体放热量，以及达到共同平衡温度的量热模型；本条公式推导为独立表述。' },
+    { label: 'OpenStax《Chemistry 2e》§5.2 Calorimetry', url: 'https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry', note: '交叉核对热量符号与能量收支、热平衡共同温度及忽略环境热交换的假设；不照录教材示例。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

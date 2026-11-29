@@ -1002,9 +1002,28 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .specific-heat-step { margin: 0; color: var(--text); font-weight: 650; }
 .specific-heat-note { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
 
+.thermal-equilibrium-stage { display: flex; flex-direction: column; gap: 0.8rem; }
+.thermal-equilibrium-visual { display: block; width: 100%; max-width: 720px; margin-inline: auto; border: 1px solid var(--line); border-radius: 1rem; background: radial-gradient(ellipse at 50% 14%, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 72%); font-family: inherit; }
+.thermal-equilibrium-title { fill: var(--text); font-size: 15px; font-weight: 700; }
+.thermal-equilibrium-small, .thermal-equilibrium-caption { fill: var(--muted); font-size: 10px; }
+.thermal-equilibrium-label { fill: var(--text); font-size: 11px; font-weight: 700; }
+.thermal-equilibrium-liquid-text { fill: #fff; font-size: 10px; font-weight: 700; }
+.thermal-equilibrium-vessel { fill: var(--surface); fill-opacity: 0.45; stroke: var(--line-strong); stroke-width: 2; }
+.thermal-equilibrium-heat-arrow { stroke: #edb861; stroke-width: 3; stroke-linecap: round; }
+.thermal-equilibrium-process-arrow { stroke: #edb861; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 5; }
+.thermal-equilibrium-equation { fill: var(--text); font-size: 12px; font-weight: 700; }
+.thermal-equilibrium-readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+.thermal-equilibrium-readouts > div { display: flex; min-width: 0; flex-direction: column; gap: 0.25rem; padding: 0.65rem 0.7rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); }
+.thermal-equilibrium-readouts span { color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+.thermal-equilibrium-readouts strong { color: var(--text); font-size: 0.9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.thermal-equilibrium-step { margin: 0; color: var(--text); font-weight: 650; }
+.thermal-equilibrium-note { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+
 @media (max-width: 420px) {
   .joule-heating-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
   .joule-heating-readouts > div { padding: 0.55rem; }
   .specific-heat-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
   .specific-heat-readouts > div { padding: 0.55rem; }
+  .thermal-equilibrium-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .thermal-equilibrium-readouts > div { padding: 0.55rem; }
 }
