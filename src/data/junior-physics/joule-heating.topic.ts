@@ -1,0 +1,61 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorJouleHeatingTopic: Topic = {
+  id: 'junior-joule-heating',
+  title: '焦耳定律与电流的热效应',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '电学 · 电能与电流的热效应',
+  formulaLatex: 'Q=I^2R\\Delta t,\\quad P=I^2R,\\quad Q=P\\Delta t',
+  summary: '在理想稳态直流中，恒定电流通过阻值不变的欧姆电阻时，电能转化为电阻内能；按焦耳定律计算一段时间内产生的热量。',
+  variables: [
+    { symbol: 'Q', name: '电阻中由电流产生的热量（不是电荷量）', unit: 'J；也可换算为 Wh' },
+    { symbol: 'I', name: '通过恒定电阻的稳态电流大小', unit: 'A' },
+    { symbol: 'R', name: '工作期间视为不变的欧姆电阻', unit: 'Ω' },
+    { symbol: 'Δt', name: '电流和电阻保持稳定的时间间隔', unit: 's；控件输入 min 并换算' },
+    { symbol: 'P', name: '该电阻将电能转化为内能的功率', unit: 'W；P=I²R' },
+  ],
+  conditions: [
+    '只研究一个理想欧姆电阻在稳定直流下的电流热效应；I 为该电阻中的恒定电流大小，R 在所选时间间隔内保持不变，Δt≥0。',
+    '焦耳定律 Q=I²RΔt 可由电阻耗散功率 P=I²R 与恒功率下能量 Q=PΔt 得到；这里 Q 指产生的热量/转化的能量，不是电荷量。',
+    '对时变欧姆电阻，一般关系需写为 Q=∫I(t)²R(t) dt；电流或电阻随时间变化时，本演示均不计算这些过程。',
+    '电阻会受温度影响；本模型将 R 视为常量，不预测电阻温度、热容量、散热、升温曲线或环境温度。图中橙色仅代表能量转化示意。',
+    'P=I²R 仅适用于此恒定欧姆电阻；不把任意电器的输入电能都视为焦耳热，也不模拟电动机、电池、灯具、交流电或开关暂态。',
+    '电流 0–2 A、电阻 10–60 Ω、持续时间 0–10 min 是交互演示范围，不限制公式的数学适用范围；动画进度只切换讲解步骤，不表示真实通电时间。',
+  ],
+  derivation: [
+    '焦耳定律讨论电流通过电阻时的电能转化为内能；先限定同一只恒定欧姆电阻和稳定直流工作状态。',
+    '该电阻吸收功率 P=UI。对恒定欧姆电阻，U=IR，因而 P=UI=I²R。',
+    '若 I、R 在持续时间 Δt 内保持不变，恒功率能量关系给出 Q=PΔt=I²RΔt。',
+    '单位检查：A²·Ω·s=(A·V)·s=W·s=J；换算为瓦时需除以 3600。',
+    '默认 I=0.50 A、R=20 Ω、Δt=60 s：P=I²R=5.00 W，Q=5.00×60=300 J=0.0833 Wh。',
+  ],
+  parameters: [
+    { key: 'currentA', label: '稳态电流 I', min: 0, max: 2, step: 0.1, initial: 0.5, unit: 'A' },
+    { key: 'resistanceOhm', label: '恒定电阻 R', min: 10, max: 60, step: 5, initial: 20, unit: 'Ω' },
+    { key: 'durationMinutes', label: '持续时间 Δt', min: 0, max: 10, step: 1, initial: 1, unit: 'min' },
+  ],
+  animationType: 'joule-heating-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '0.50 A 的稳定电流通过 20 Ω 恒定电阻 60 s。求电阻的功率和产生的热量。',
+    answer: 'P=5.00 W；Q=300 J（0.0833 Wh）',
+    explanation: 'P=I²R=(0.50)²×20=5.00 W；Q=PΔt=5.00×60=300 J。此处阻值和电流均视为恒定。',
+  }],
+  exercises: [
+    { id: 'junior-joule-heating-1', prompt: '1.00 A 稳定电流通过 30 Ω 恒定电阻 2 min。求功率 P 和热量 Q（J）。', answer: 'P=30 W；Q=3600 J', explanation: 'P=I²R=1²×30=30 W；2 min=120 s，Q=PΔt=30×120=3600 J。' },
+    { id: 'junior-joule-heating-2', prompt: '0.20 A 稳定电流通过 50 Ω 恒定电阻 5 min。产生多少热量？并求功率。', answer: 'P=2 W；Q=600 J', explanation: 'P=I²R=0.20²×50=2 W；5 min=300 s，Q=2×300=600 J。' },
+    { id: 'junior-joule-heating-3', prompt: '在 R=20 Ω、Δt=60 s 不变时，将稳定电流从 0.50 A 加倍为 1.00 A，热量变为原来的几倍？新热量是多少？', answer: '4 倍；1200 J', explanation: 'Q 与 I² 成正比；电流加倍使热量变为 2²=4 倍。原热量 300 J，因此新热量为 1200 J。' },
+  ],
+  relatedTopics: ['junior-electric-power-energy', 'junior-ohms-law'],
+  curriculumTags: ['电学', '焦耳定律', '电流热效应', '电能转化', '欧姆电阻'],
+  textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；不据此确定该知识点的固定年级、教材版本或单元。' },
+    { label: 'OpenStax《College Physics 2e》§20.4 Electric Power and Energy', url: 'https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy', note: '核对电阻耗散功率 P=I²R 以及能量等于恒功率乘持续时间；Q=I²RΔt 在本主题中由这两个关系推得，不将其扩展到任意电器。' },
+    { label: 'OpenStax《College Physics 2e》§20.3 Resistance and Resistivity', url: 'https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity', note: '核对电阻会受温度影响；本演示明确把阻值视为常量，不预测温升。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

@@ -12,6 +12,7 @@ import { juniorConvergingLensRealImageTopic } from './converging-lens-real-image
 import { juniorConvergingLensVirtualImageTopic } from './converging-lens-virtual-image.topic';
 import { juniorDivergingLensVirtualImageTopic } from './diverging-lens-virtual-image.topic';
 import { juniorMixedSeriesParallelCircuitTopic } from './mixed-series-parallel-circuit.topic';
+import { juniorJouleHeatingTopic } from './joule-heating.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准',
@@ -467,5 +468,5 @@ const juniorPhysicsRecords = [
   },
 ] satisfies Topic[];
 
-export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic, juniorPlaneMirrorImageTopic, juniorConvergingLensRealImageTopic, juniorConvergingLensVirtualImageTopic, juniorDivergingLensVirtualImageTopic, juniorMixedSeriesParallelCircuitTopic]
+export const juniorPhysicsTopics: Topic[] = [...juniorPhysicsRecords, juniorMechanicalEfficiencyTopic, juniorMovablePulleyTopic, juniorSolidPressureTopic, juniorObjectBuoyancyConditionTopic, juniorFloatingEquilibriumTopic, juniorCommunicatingVesselsTopic, juniorElectricPowerEnergyTopic, juniorRefractionTopic, juniorPlaneMirrorImageTopic, juniorConvergingLensRealImageTopic, juniorConvergingLensVirtualImageTopic, juniorDivergingLensVirtualImageTopic, juniorMixedSeriesParallelCircuitTopic, juniorJouleHeatingTopic]
   .map((topic) => TopicSchema.parse(topic));

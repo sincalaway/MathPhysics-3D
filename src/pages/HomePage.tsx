@@ -56,6 +56,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'floating-equilibrium-2d': Scale,
   'communicating-vessels-2d': Gauge,
   'electric-power-energy-2d': Gauge,
+  'joule-heating-2d': Gauge,
   'liquid-pressure-2d': Gauge,
   'solid-pressure-2d': Gauge,
   'lever-balance-2d': Scale,
@@ -115,6 +116,7 @@ const animationLabels: Record<AnimationType, string> = {
   'floating-equilibrium-2d': '漂浮与悬浮的静态平衡条件',
   'communicating-vessels-2d': '连通器液面平衡与静液压强',
   'electric-power-energy-2d': '电功率、电能与恒定欧姆负载',
+  'joule-heating-2d': '焦耳定律与电流的热效应',
   'liquid-pressure-2d': '液柱压强与深度关系',
   'solid-pressure-2d': '固体接触面平均压强',
   'lever-balance-2d': '杠杆力臂与力矩平衡',
@@ -323,7 +325,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联仅覆盖指定的 R₁+(R₂∥R₃) 理想稳态电阻网络；动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模。瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联仅覆盖指定的 R₁+(R₂∥R₃) 理想稳态电阻网络；动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模。瞬时功率、变力或非同向功率、焦耳热仅覆盖恒定欧姆电阻的稳态能量转化；其他压强情形及更广泛的热学、电磁、力学主题仍待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">

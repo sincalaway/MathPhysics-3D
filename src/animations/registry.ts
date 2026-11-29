@@ -46,6 +46,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'floating-equilibrium-2d': lazy(() => import('./FloatingEquilibriumAnimation')),
   'communicating-vessels-2d': lazy(() => import('./CommunicatingVesselsAnimation')),
   'electric-power-energy-2d': lazy(() => import('./ElectricPowerEnergyAnimation')),
+  'joule-heating-2d': lazy(() => import('./JouleHeatingAnimation')),
   'refraction-2d': lazy(() => import('./RefractionAnimation')),
   'liquid-pressure-2d': lazy(() => import('./LiquidPressureAnimation')),
   'solid-pressure-2d': lazy(() => import('./SolidPressureAnimation')),
