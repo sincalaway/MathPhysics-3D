@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 38 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(38);
+  it('只录入边界清楚的代表主题，且共 39 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(39);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -15,6 +15,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-lever-balance',
       'junior-mechanical-work',
       'junior-mechanical-power',
+      'junior-newtons-first-law',
       'junior-mechanical-efficiency',
       'junior-movable-pulley',
       'junior-solid-pressure',
@@ -68,18 +69,18 @@ describe('阶段五初中物理首批内容', () => {
     const lever = juniorPhysicsTopics[6];
     const mechanicalWork = juniorPhysicsTopics[7];
     const mechanicalPower = juniorPhysicsTopics[8];
-    const mechanicalEfficiency = juniorPhysicsTopics[9];
-    const movablePulley = juniorPhysicsTopics[10];
+    const mechanicalEfficiency = juniorPhysicsTopics[10];
+    const movablePulley = juniorPhysicsTopics[11];
     const fixedPulley = juniorPhysicsTopics.find((topic) => topic.id === 'junior-fixed-pulley');
-    const solidPressure = juniorPhysicsTopics[11];
-    const objectBuoyancyCondition = juniorPhysicsTopics[12];
-    const floatingEquilibrium = juniorPhysicsTopics[13];
-    const communicatingVessels = juniorPhysicsTopics[14];
-    const electricPowerEnergy = juniorPhysicsTopics[15];
-    const refraction = juniorPhysicsTopics[16];
-    const planeMirrorImage = juniorPhysicsTopics[17];
-    const convergingLens = juniorPhysicsTopics[18];
-    const virtualLens = juniorPhysicsTopics[19];
+    const solidPressure = juniorPhysicsTopics[12];
+    const objectBuoyancyCondition = juniorPhysicsTopics[13];
+    const floatingEquilibrium = juniorPhysicsTopics[14];
+    const communicatingVessels = juniorPhysicsTopics[15];
+    const electricPowerEnergy = juniorPhysicsTopics[16];
+    const refraction = juniorPhysicsTopics[17];
+    const planeMirrorImage = juniorPhysicsTopics[18];
+    const convergingLens = juniorPhysicsTopics[19];
+    const virtualLens = juniorPhysicsTopics[20];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');

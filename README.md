@@ -1,14 +1,20 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 73 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 38、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-newtons-third-law`“牛顿第三定律：相互作用中的一对力”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 74 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 39、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-newtons-first-law`“牛顿第一定律：合外力为零与惯性”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：牛顿第三定律——相互作用中的一对力
+## 当前批次：牛顿第一定律——合外力为零与惯性
 
-新增初中物理草稿 `junior-newtons-third-law`，阶段五达到 38 项、全项目共 73 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 38、高中物理 6；工程演示 0）。主题用施力者和受力者标注力对：若 A 对 B 的力向右为 `+20 N`，B 对 A 同时为 `−20 N`，满足 `F⃗_A→B=−F⃗_B→A`。两力分别作用在不同物体上，不能在单体受力图中相消；并入 A+B 系统时它们是内力，不画作系统外力；等大力也不代表相同加速度。本主题有独立懒加载 SVG、带符号力模型和三道练习；仅用 0–50 N 作示例，讲解进度不表示运动、碰撞或时间过程。保持 `draft`、`lastReviewed=null`；年级、教材映射和学科审核待核。概念来源：[OpenStax《University Physics Volume 1》§5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)与 [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html)。
+新增初中物理草稿 `junior-newtons-first-law`，阶段五达到 39 项、全项目共 74 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 39、高中物理 6；工程演示 0）。主题在惯性参考系中说明合外力为零时速度矢量保持不变，静止只是零速度特例，惯性不是一种力。专属模型和 SVG 动画仅讨论同一物体受到的两个水平力，向右为正，`F_net=F_R−F_L`；默认左右各 20 N、初速度向右 2 m/s，合力为零，因此速度保持不变。非零合力时只提示零合力条件不成立，不推算加速度或之后速度；动画步骤不表示真实运动或时间。配有三道练习，仍为 `draft`、`lastReviewed=null`；年级、教材映射和学科审核待核。概念来源：[OpenStax《University Physics Volume 1》§5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)与 [Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)。
 
-本地验证通过：严格 TypeScript 检查；Vitest 121 个文件、746 项；根路径 Production 构建；生产预览 Chromium E2E 156/156。入口 JS 731.47 kB（gzip 219.48 kB），牛顿第三定律懒加载块 7.36 kB（gzip 2.36 kB）；构建仍提示 Zod 依赖注释位置及超过 500 kB 的长方体 3D 分块警告。桌面 Chromium 自动化不替代真实设备、触控、读屏、课程映射或学科审核。
+本地验证通过：严格 TypeScript 检查；Vitest 124 个文件、762 项；根路径 Production 构建；根路径生产预览 Chromium E2E 159/159。入口 JS 737.34 kB（gzip 220.98 kB），牛顿第一定律懒加载块 6.33 kB（gzip 2.39 kB）；构建仍提示 Zod 依赖注释位置及超过 500 kB 的长方体 3D 分块警告。桌面 Chromium 自动化不替代真实设备、触控、读屏、课程映射或学科审核。
 
-已推送公开 `main` 提交 `27ceed6`，并部署 Cloudflare Pages Production，部署 ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`（[部署别名](https://127a2305.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-third-law)）。正式域名和部署别名各 3/3 项线上 Chromium 检查通过：73/38 首页统计、草稿标记、默认及 0–50 N 端点读数/矢量、三道练习、320 px 无横向溢出、Hash 深链和刷新后恢复 20 N 默认值；正式域名、主题页与别名均返回 HTTP 200。
+生产部署与正式站线上验收待完成。
+
+## 上一批：牛顿第三定律——相互作用中的一对力
+
+上一批新增 `junior-newtons-third-law` 草稿，阶段五达到 38 项、项目共有 73 条结构化记录。A 对 B 的力和 B 对 A 的力等大反向、作用于不同物体；单体受力图不将其相消，合并系统时这对力是内力。主题含独立懒加载 SVG、带符号力模型及三道练习，演示范围 0–50 N，不模拟运动、碰撞或时间过程；来源见[OpenStax §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)与 [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html)。
+
+该批本地验证为严格 TypeScript 检查、Vitest 121 个文件/746 项、根路径构建和 156/156 生产预览 Chromium E2E。提交 `27ceed6` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`）。正式域名与部署别名各 3/3 线上 Chromium 检查通过，覆盖首页 73/38 统计、草稿、端点读数、练习、320 px 布局和深链刷新。
 
 ## 上一批：水平面上静止物体的静摩擦力
 
@@ -157,15 +163,21 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 73 structured records: 23 primary math, 4 junior math, 2 senior math, 38 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-newtons-third-law`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 74 structured records: 23 primary math, 4 junior math, 2 senior math, 39 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-newtons-first-law`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Newton’s third law — an interaction pair of forces
+## Current batch: Newton’s first law — zero net force and inertia
 
-Added the junior-physics draft `junior-newtons-third-law`, bringing Phase 5 to 38 topics and the project to 73 structured records (23 primary math, 4 junior math, 2 senior math, 38 junior physics, and 6 senior physics; no separate engineering-demo records). The interaction pair is labeled by agent and recipient: if A exerts `+20 N` on B to the right, B simultaneously exerts `−20 N` on A, so `F⃗_A→B=−F⃗_B→A`. The forces act on different bodies and do not cancel in either single-body free-body diagram; when A+B is selected as a system, the pair is internal rather than external. Equal pair forces do not imply equal accelerations. The topic includes its own lazy SVG, signed-force model, and three exercises; 0–50 N is an illustrative range, and the teaching steps do not simulate motion, collisions, or elapsed time. It remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law), [NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/), and [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html).
+Added the junior-physics draft `junior-newtons-first-law`, bringing Phase 5 to 39 topics and the project to 74 structured records (23 primary math, 4 junior math, 2 senior math, 39 junior physics, and 6 senior physics; no separate engineering-demo records). In an inertial frame, zero net external force means constant velocity; rest is the zero-velocity case, and inertia is not a force. The dedicated model and SVG consider two horizontal forces on one object, with right positive and `F_net=F_R−F_L`. Defaults are 20 N in each direction and an initial velocity of +2 m/s, so the velocity remains unchanged. For nonzero net force, the model only reports that the zero-net-force condition fails; it does not calculate acceleration or later velocity. Three exercises are included; the teaching steps do not represent real motion or elapsed time. The topic remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law), [NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/), and [Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3).
 
-Local verification passed: strict TypeScript checking, 746 Vitest tests in 121 files, a root-path Production build, and 156/156 Chromium E2E tests against the root-path production preview. The root entry bundle is 731.47 kB (gzip 219.48 kB); the lazy Newton’s-third-law chunk is 7.36 kB (gzip 2.36 kB). The build retains a Zod dependency-comment notice and the existing over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
+Local verification passed: strict TypeScript checking, 762 Vitest tests in 124 files, a root-path Production build, and 159/159 Chromium E2E tests against the root-path production preview. The root entry bundle is 737.34 kB (gzip 220.98 kB); the lazy Newton’s-first-law chunk is 6.33 kB (gzip 2.39 kB). The build retains a Zod dependency-comment notice and the existing over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
 
-Commit `27ceed6` was pushed to public `main` and deployed to Cloudflare Pages Production as deployment `127a2305-f4d3-45ac-b03d-ce415bb34e15` ([deployment alias](https://127a2305.mathphysics-3d.pages.dev), [official topic page](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-third-law)). Each of the official domain and deployment alias passed 3/3 live Chromium checks for the 73/38 homepage counts, draft status, default and 0–50 N endpoint readings/vectors, three exercises, no horizontal overflow at 320 px, Hash deep links, and restoration of the 20 N default after reload. The official domain, topic page, and alias returned HTTP 200.
+Production deployment and live-site verification are pending.
+
+## Previous batch: Newton’s third law — an interaction pair of forces
+
+The previous batch added the junior-physics draft `junior-newtons-third-law`, bringing Phase 5 to 38 topics and the project to 73 structured records at that time. The two equal and opposite forces act on different bodies; they do not cancel in a single-body free-body diagram and are internal forces for the combined system. The topic includes a dedicated lazy SVG, signed-force model, and three exercises over an illustrative 0–50 N range; it does not simulate motion, collisions, or elapsed time. Sources: [OpenStax §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law), [NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/), and [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html).
+
+Local verification for that batch included strict TypeScript checking, 746 Vitest tests in 121 files, a root-path build, and 156/156 production-preview Chromium E2E tests. Commit `27ceed6` was pushed to public `main` and deployed to Cloudflare Pages Production (ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`). The official domain and deployment alias each passed 3/3 live Chromium checks for homepage counts, draft status, endpoint readings, exercises, 320 px layout, and deep-link refresh.
 
 ## Previous batch: Static friction on an object at rest on a horizontal surface
 

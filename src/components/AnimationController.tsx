@@ -10,6 +10,7 @@ const explanationAnimationTypes = new Set<string>([
   'electric-power-energy-2d', 'sound-wave-relation-2d', 'sound-intensity-level-2d',
   'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d', 'kinetic-friction-2d',
   'newtons-third-law-2d',
+  'newtons-first-law-2d',
 ]);
 
 function numberText(value: number, step = 1): string {

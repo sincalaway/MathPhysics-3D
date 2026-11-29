@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：38 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：39 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -54,7 +54,7 @@
 
 ## 阶段五：初中物理首批交付
 
-- 阶段五首批实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；后续按小批次扩展至当前 37 个代表性知识点。首批主题分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
+- 阶段五首批实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；后续按小批次扩展至当前 39 个代表性知识点。首批主题分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
 - 新增 3 条初中物理结构化记录、参数控制、推导、示例、练习及来源。课程标准仅作义务教育范围参照；年级与教材册次仍待逐项核对，不能据此声称完成课程映射。
 - 重点边界：密度模型区分 g/cm³ 与 kg/m³，体积用排水前后量筒读数差且要求物体可完整浸没；反射角从法线量起；欧姆模型明确电阻条件不变、理想单回路假设，并显示外电路常规电流从正极到负极。
 - 自动测试覆盖数值函数、Schema/覆盖、动画读数和详情/练习流程。所有记录仍为 `draft`；自动检查不等于教师或学科专家审核。
@@ -88,7 +88,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 73 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 38、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 74 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 39、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -100,7 +100,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 73 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、38 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 74 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、39 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 - 上一批理想定滑轮（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。
@@ -121,13 +121,21 @@
 - 包含独立懒加载 SVG、输入/溢出检查模型、方向选择、临界与超限反馈和三道练习；来源 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [OpenStax College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)，仅作概念/关系参考，不代表课程或教材映射。
 - 本地验证通过：`npm run typecheck`；Vitest 118 个文件/736 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 153/153。入口 JS 726.07 kB（gzip 217.87 kB），静摩擦懒加载块 8.25 kB（gzip 2.83 kB）；构建保留 Zod 注释位置提示与超过 500 kB 的长方体 3D 分块警告。提交 `53b85b5` 已推送公开 `main`。Cloudflare Pages Production 部署 ID `cf60252f-8559-4180-96b0-571b83e8d781`，源提交 `53b85b5`（[部署别名](https://cf60252f.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-static-friction)）。正式域名与部署别名线上 Chromium 专项验收各 3/3 通过，覆盖首页 72/37 计数、草稿、默认/方向/临界 9.8 N/超限 10 N 状态、三道练习、320 px 无横向溢出及 Hash 深链刷新恢复。桌面自动化不等同真机触控、读屏、教材映射或学科审核。
 
-## 当前批次：牛顿第三定律——相互作用中的一对力
+## 上一批：牛顿第三定律——相互作用中的一对力
 
 - 新增初中物理草稿 `junior-newtons-third-law`；阶段五增至 38 项、项目共 73 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 38、高中物理 6），`reviewStatus='draft'`、`lastReviewed=null`。具体课程内容层级、教材版本、年级/单元映射及教师或学科专家审核待核实。
 - 使用明确施力者/受力者的向量关系 `F⃗_A→B=−F⃗_B→A`。力对等大反向、同时产生且分别作用于不同物体；不能当作同一物体上的平衡力，也不能据此推出两物体加速度相同。单体受力图分别绘制，A+B 合系统受力图不把这对内力列为外力。
 - 独立懒加载 SVG 和纯计算模型演示 `F=0–50 N`、默认 20 N；进度只推进讲解步骤，不模拟运动、碰撞、形变或时间过程；含三道练习。概念参考 [OpenStax University Physics Volume 1 §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 与 [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html)；教育部义务教育课程标准只作范围参照，不据此宣称教材映射。
 - 本地验证通过：严格 TypeScript 检查；Vitest 121 个文件/746 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 156/156。入口 JS 731.47 kB（gzip 219.48 kB），第三定律懒加载块 7.36 kB（gzip 2.36 kB）。构建保留 Zod 依赖源码注释提示与超过 500 kB 的长方体 3D 分块警告；桌面 Chromium 自动化不等同真机、触控或读屏验收。
 - 提交 `27ceed6` 已推送公开 `main`，并部署 Cloudflare Pages Production，部署 ID `127a2305-f4d3-45ac-b03d-ce415bb34e15`（[部署别名](https://127a2305.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-third-law)）。正式域名与部署别名各 3/3 项线上 Chromium 验收通过：首页 73/38 统计、草稿、默认及 0–50 N 端点力值/矢量、三道练习、320 px 无横向溢出、Hash 深链和刷新恢复 20 N 默认值。
+
+## 当前批次：牛顿第一定律——合外力为零与惯性
+
+- 新增初中物理草稿 `junior-newtons-first-law`；阶段五增至 39 项、项目共 74 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 39、高中物理 6），`reviewStatus='draft'`、`lastReviewed=null`。课程内容层级、教材版本、年级/单元映射及教师或学科专家审核待核实。
+- 仅在惯性参考系中说明合外力为零时速度矢量保持不变；静止是零速度特例，惯性不是一种力。模型限定同一物体受到两个水平外力，向右为正，`F_net=F_R−F_L`。默认左右力各 20 N、初速度向右 2 m/s；非零合力时只报告零合力条件不成立，不计算加速度或后续速度。
+- 配有独立懒加载 SVG、输入边界检查模型与三道练习。概念参考 [OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 与 [Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)。教育部课程标准仅作范围参照，不据此宣称教材映射。
+- 本地验证通过：严格 TypeScript 检查、Vitest 124 个文件/762 项、`VITE_BASE_PATH=/ npm run build` 根路径生产构建、根路径生产预览 Chromium E2E 159/159。入口 JS 737.34 kB（gzip 220.98 kB），第一定律懒加载块 6.33 kB（gzip 2.39 kB）；构建仍有 Zod 注释位置提示及超过 500 kB 的长方体 3D 分块警告。自动化不等同真机、触控、读屏、教材映射或学科审核。
+- 正式站部署与线上验收待完成。
 
 ## 历史批次：求一个数量的百分之几
 

@@ -9,12 +9,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页显示 73 条知识点和 38 项初中物理，可进入动摩擦草稿', async ({ page }) => {
+test('首页显示 74 条知识点和 39 项初中物理，可进入动摩擦草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('73');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('38');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有38项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('74');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('39');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有39项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-kinetic-friction$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

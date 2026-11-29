@@ -84,6 +84,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'momentum-conservation-2d': Waypoints,
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
+  'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
 };
 const animationLabels: Record<AnimationType, string> = {
@@ -159,6 +160,7 @@ const animationLabels: Record<AnimationType, string> = {
   'momentum-conservation-2d': '碰撞过程与动量/动能对照',
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
+  'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
 };
 
@@ -333,7 +335,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
             <h2 id="junior-physics-catalog-heading">初中物理 · 已有{juniorPhysicsTopics.length}项</h2>
-            <p>密度、光的反射、电路、浮力与浮沉、液体压强、托里拆利气压计、固体压强、杠杆、定滑轮、动滑轮与滑轮组、弹簧、热学和声学各有边界清晰的代表模型；课程映射与学科审核仍待逐项完成。</p>
+            <p>密度、光学、电路、浮力、压强、简单机械、热学、声学与力学各有边界清晰的代表模型；牛顿第一定律只展示惯性系中合外力为零时速度保持不变，课程映射与学科审核仍待逐项完成。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>

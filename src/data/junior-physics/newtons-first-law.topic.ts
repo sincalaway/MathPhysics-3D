@@ -1,0 +1,63 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorNewtonsFirstLawTopic: Topic = {
+  id: 'junior-newtons-first-law',
+  title: '牛顿第一定律：合外力为零与惯性',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 力与运动 · 惯性与平衡',
+  formulaLatex: '\\sum \\vec F_{\\mathrm{ext}}=\\vec 0 \\implies \\vec v=\\mathrm{constant};\\quad \\vec a=\\vec 0',
+  summary: '在惯性参考系中，物体所受合外力为零时，速度保持不变；静止是速度为零的特例。惯性是物体抵抗运动状态改变的性质，不是一种力。',
+  variables: [
+    { symbol: 'F_L', name: '物体受到的向左水平外力大小', unit: 'N；动画 0–50 N' },
+    { symbol: 'F_R', name: '物体受到的向右水平外力大小', unit: 'N；动画 0–50 N' },
+    { symbol: 'F_net', name: '水平方向合外力（向右为正）', unit: 'N' },
+    { symbol: 'v₀', name: '选定时刻的初速度（向右为正）', unit: 'm/s；动画 −5–5 m/s' },
+  ],
+  conditions: [
+    '牛顿第一定律适用于惯性参考系；本主题默认地面附近参考系可近似视为惯性系，不分析加速或旋转参考系。',
+    '动画只列出同一物体受到的两个水平外力，规定向右为 +x，F_net=F_R−F_L；其他方向的合力假设为零或不在图中展开。',
+    '当合外力为零时，速度矢量保持不变：若 v₀=0，物体保持静止；若 v₀≠0，物体沿原方向保持匀速直线运动。',
+    '动画力值 0–50 N、初速度 −5–5 m/s 只是演示选值，不限制定律本身；力箭头和速度箭头分别示意，长度不能跨物理量比较。',
+    '若当前合外力不为零，本页只指出零合力条件不成立，不计算加速度或之后的速度；定量分析需结合其他运动规律，例如牛顿第二定律。',
+    '惯性不是额外作用在物体上的力；质量与惯性有关，本主题不设质量滑块或推算质量对加速度的影响。',
+    '播放进度只切换概念讲解步骤，不表示物体经历的时间或真实运动过程。',
+  ],
+  derivation: [
+    '选定一个惯性参考系，并把研究对象限定为一个物体；图中只比较其水平方向的两个外力。',
+    '向右取正，向右力为 +F_R，向左力为 −F_L，所以水平方向合外力 F_net=F_R−F_L。',
+    '当 F_R=F_L 时，F_net=0；牛顿第一定律说明速度保持恒定，而不是要求物体必须静止。',
+    '若初速度 v₀=0，物体保持静止；若 v₀ 向左或向右，则保持原方向、原速度大小做匀速直线运动。',
+    '当两力不平衡时，零合力条件不成立；本主题不从不平衡力大小直接给出加速度或后续速度。',
+  ],
+  parameters: [
+    { key: 'forceLeftN', label: '向左的水平力 F_L', min: 0, max: 50, step: 1, initial: 20, unit: 'N' },
+    { key: 'forceRightN', label: '向右的水平力 F_R', min: 0, max: 50, step: 1, initial: 20, unit: 'N' },
+    { key: 'initialVelocityMS', label: '初速度 v₀', min: -5, max: 5, step: 0.5, initial: 2, unit: 'm/s' },
+  ],
+  animationType: 'newtons-first-law-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '物体受到向左 20 N 与向右 20 N 的水平外力。若它此刻以 2 m/s 向右运动，合外力是多少？之后的速度状态如何？',
+    answer: '合外力为 0 N；保持向右 2 m/s 匀速直线运动',
+    explanation: '向右取正，F_net=20−20=0 N。惯性参考系中合外力为零时速度不变，因此它不会仅因“没有不平衡力”而自行停下；仍以 2 m/s 向右做匀速直线运动。',
+  }],
+  exercises: [
+    { id: 'junior-newtons-first-law-1', prompt: '物体受到向左 25 N 与向右 25 N 的水平力，初速度为 0。它将保持什么状态？', answer: '保持静止', explanation: '两力大小相等、方向相反，合外力为 0；初速度为 0 的物体保持静止。' },
+    { id: 'junior-newtons-first-law-2', prompt: '物体以 3 m/s 向左运动，水平方向合外力为 0。它将如何运动？', answer: '向左匀速直线运动', explanation: '合外力为零时速度矢量保持不变，因此它继续以 3 m/s 向左做匀速直线运动。' },
+    { id: 'junior-newtons-first-law-3', prompt: '物体以 2 m/s 向右运动且合外力为 0。要维持这一匀速运动，是否需要持续施加一个同向合力？', answer: '不需要', explanation: '不需要。惯性参考系中，合外力为零即可保持原有速度；合力不是维持匀速运动的持续“推动力”。',
+    },
+  ],
+  relatedTopics: ['junior-newtons-third-law', 'senior-newton-second-law'],
+  curriculumTags: ['力学', '力与运动', '牛顿第一定律', '惯性', '平衡状态', '惯性参考系'],
+  textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体课程条目层级、教材版本与年级映射仍待核对。' },
+    { label: 'OpenStax《University Physics Volume 1》§5.2 Newton’s First Law', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law', note: '核对惯性参考系、合外力为零时速度矢量不变、静止是零速度特例，以及质量与惯性的关系；不作中国教材映射。' },
+    { label: 'NASA Glenn Research Center：Newton’s Laws of Motion', url: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/', note: '交叉核对无不平衡外力时静止保持静止、运动保持直线匀速及惯性概念；仅作概念参考。' },
+    { label: 'Yale Open Courses：PHYS 200, Lecture 3 — Newton’s Laws of Motion', url: 'https://oyc.yale.edu/physics/phys-200/lecture-3', note: '交叉核对不需要持续合力来维持匀速直线运动及第一定律与惯性参考系的关系；不表示课程层级映射。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};
