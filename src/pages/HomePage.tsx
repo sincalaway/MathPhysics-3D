@@ -45,6 +45,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'reflection-2d': Waypoints,
   'ohms-law-2d': Zap,
   'series-parallel-circuit-2d': Zap,
+  'archimedes-buoyancy-2d': Box,
   'projectile-motion-2d': Waypoints,
   'newtons-second-law-2d': Zap,
   'mechanical-energy-2d': Circle,
@@ -86,6 +87,7 @@ const animationLabels: Record<AnimationType, string> = {
   'reflection-2d': '平面镜光路与法线',
   'ohms-law-2d': '简单电路与电流计算',
   'series-parallel-circuit-2d': '串联与并联电路关系',
+  'archimedes-buoyancy-2d': '排开液体重量与浮力',
   'projectile-motion-2d': '平抛运动分解与轨迹',
   'newtons-second-law-2d': '一维合力与加速度',
   'mechanical-energy-2d': '重力势能与动能转化',
@@ -264,20 +266,20 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
-            <h2 id="junior-physics-catalog-heading">初中物理 · 已有四项</h2>
-            <p>密度、光的反射、欧姆定律与串并联电路各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
+            <h2 id="junior-physics-catalog-heading">初中物理 · 已有五项</h2>
+            <p>密度、光的反射、电路与浮力各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>当前四项</strong><span>各有专属交互</span></div>
+              <div className="grade-card-heading"><strong>当前五项</strong><span>各有专属交互</span></div>
             <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
-            <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两个电阻的纯串联或纯并联。</p></div>
+            <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；浮力只计算排液重量，不判断浮沉平衡。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
-            <ul><li>力与运动、压强、浮力和简单机械</li><li>热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
+            <ul><li>力与运动、压强和简单机械</li><li>热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
             <div className="grade-planned"><span>范围说明</span><p>仅作路线提示；本轮不生成这些知识点或动画。</p></div>
           </article>
         </div>
@@ -287,7 +289,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；四条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。混联、功率及热学、电磁、力学其他主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；五条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。混联、功率及热学、电磁、力学其他主题继续留待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">

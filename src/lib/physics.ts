@@ -28,6 +28,32 @@ export function densityGramsPerCubicCentimeter(massGram: number, volumeCm3: numb
   return density;
 }
 
+export type ArchimedesBuoyancyState = {
+  displacedVolumeM3: number;
+  displacedFluidMassKg: number;
+  displacedFluidWeightN: number;
+  buoyantForceN: number;
+};
+
+/** Computes the Archimedes buoyant force; the supplied displaced volume is in litres. */
+export function archimedesBuoyancyState(
+  fluidDensityKgPerM3: number,
+  displacedVolumeLiters: number,
+  gravityMPerS2 = 9.8,
+): ArchimedesBuoyancyState {
+  if (![fluidDensityKgPerM3, displacedVolumeLiters, gravityMPerS2].every(Number.isFinite)
+    || fluidDensityKgPerM3 <= 0 || displacedVolumeLiters < 0 || gravityMPerS2 <= 0) {
+    throw new RangeError('液体密度和重力加速度必须为正，排开液体体积须为非负有限数值');
+  }
+  const displacedVolumeM3 = displacedVolumeLiters / 1000;
+  const displacedFluidMassKg = fluidDensityKgPerM3 * displacedVolumeM3;
+  const displacedFluidWeightN = displacedFluidMassKg * gravityMPerS2;
+  const buoyantForceN = fluidDensityKgPerM3 * gravityMPerS2 * displacedVolumeM3;
+  const results = [displacedVolumeM3, displacedFluidMassKg, displacedFluidWeightN, buoyantForceN];
+  if (!results.every(Number.isFinite)) throw new RangeError('浮力模型计算结果超出有限数值范围');
+  return { displacedVolumeM3, displacedFluidMassKg, displacedFluidWeightN, buoyantForceN };
+}
+
 export function reflectionAngle(incidentAngleDegrees: number): number {
   if (!Number.isFinite(incidentAngleDegrees) || incidentAngleDegrees < 0 || incidentAngleDegrees > 90) {
     throw new RangeError('入射角必须是 0° 到 90° 之间的有限角度，并以法线为基准');

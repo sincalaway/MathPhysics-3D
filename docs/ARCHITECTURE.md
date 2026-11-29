@@ -4,9 +4,9 @@
 
 - **应用层**：React + TypeScript + Vite；严格模式检查。`src/App.tsx` 使用 `HashRouter` 与参数化详情路由，知识详情页通过 `React.lazy` 和 `Suspense` 在进入时加载。
 - **页面和组件**：`src/pages/` 管理首页、学段目录与详情页；`src/components/` 管理共享导航、公式、统一动画控制器和可提交练习卡。`FormulaView` 动态导入 KaTeX JavaScript；首页列表的 `DeferredFormulaPreview` 用 `IntersectionObserver` 在距可视区 160 px 内延迟挂载公式，浏览器不支持时直接显示。
-- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；既有 `uniform-motion` 已迁入 `src/data/primary-math/`，作为小学数学草稿保留原 ID；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 23 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；平均数记录为 `primary-average-meaning`，使用非空同单位数据的总和除以数据个数；简单条形统计图记录为 `primary-simple-bar-chart`，由 `src/lib/barChart.ts` 计算分类计数、零频数及并列最大值；历史百分率记录为 `primary-percent-rate`；历史百分比增减记录为 `primary-percent-change`；上一批基准量反求记录为 `primary-whole-from-percent`；上一批连续变化记录为 `primary-successive-percent-change`；历史 `cuboid-volume` 沿用阶段一 `CuboidVolumeAnimation`，读数显示底面积、累积高度、目标体积和正方体特例。初中数学内容及参考目录位于 `src/data/junior-math/`。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
+- **知识数据**：阶段一保留的工程示例位于 `src/data/topics.ts`；既有 `uniform-motion` 已迁入 `src/data/primary-math/`，作为小学数学草稿保留原 ID；小学数学内容及参考目录位于 `src/data/primary-math/`，现有 23 条小学数学草稿，包括小数数轴、小数位值、小数加减法、圆面积、圆周长、比与百分数相关主题。比主题数据接入 `ratio-meaning-2d` 懒加载 SVG 动画，并配套 `src/lib/ratio.ts` 计算模型；平均数记录为 `primary-average-meaning`，使用非空同单位数据的总和除以数据个数；简单条形统计图记录为 `primary-simple-bar-chart`，由 `src/lib/barChart.ts` 计算分类计数、零频数及并列最大值；历史百分率记录为 `primary-percent-rate`；历史百分比增减记录为 `primary-percent-change`；上一批基准量反求记录为 `primary-whole-from-percent`；上一批连续变化记录为 `primary-successive-percent-change`；历史 `cuboid-volume` 沿用阶段一 `CuboidVolumeAnimation`，读数显示底面积、累积高度、目标体积和正方体特例。初中数学内容及参考目录位于 `src/data/junior-math/`；初中物理内容及参考目录位于 `src/data/junior-physics/`，当前共 5 条初中物理草稿（总结构化记录 40 条；小学数学 23、初中数学 4、高中数学 2、高中物理 6，工程演示 0）。一次函数条目保留原 ID 和图像组件；二次函数条目使用独立的 `QuadraticFunctionAnimation` 懒加载 SVG 组件与 `src/lib/quadratic.ts` 纯计算模型，`a=0` 分流为一次/常值函数。
 - **数据验证**：`src/types/topic.ts` 通过 Zod 校验知识点、参数范围、来源、审核状态和基础练习字段。来源与教材适用范围独立记录；没有完成来源与学科审核的记录保持 `draft`。
-- **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；通用纯计算函数位于 `src/lib/physics.ts`，小数加法、比值、百分率、条形图和二次函数分别由 `src/lib/decimalAddition.ts`、`src/lib/ratio.ts`、`src/lib/percentRate.ts` 和 `src/lib/quadratic.ts` 实现，均可独立测试。小数加法用整数百分之一计算，避免十进制浮点误差，并统一输出两位小数；比模型接受红球 `0–12`、蓝球 `1–12` 的同单位整数计数，保留顺序、约为最简整数比并计算商，对终止小数精确格式化、非终止小数标记近似。百分率模型计算 `A/N×100%`，校验非负有限比较量与正有限基准量；历史百分比增减模型计算 `|N−O|` 与 `|N−O|/O×100%`，校验 O>0、N≥0；基准量反求模型计算 `N=A/(p/100)=100A/p`，校验 A>0、p>0、N>0，非整除结果标“≈”；连续变化模型计算 `M=O(1+r1/100)`、`N=M(1+r2/100)`及百分数数值 `((N−O)/O)×100 = r1+r2+r1*r2/100`，实际总体变化率为 `(r1+r2+r1*r2/100)%`，校验 O>0、r1>-100、r2≥-100。
+- **搜索与计算**：搜索位于 `src/lib/search.ts`，支持标题、章节、年级、公式、变量和课程标签；通用纯计算函数位于 `src/lib/physics.ts`，小数加法、比值、百分率、条形图和二次函数分别由 `src/lib/decimalAddition.ts`、`src/lib/ratio.ts`、`src/lib/percentRate.ts` 和 `src/lib/quadratic.ts` 实现，均可独立测试。小数加法用整数百分之一计算，避免十进制浮点误差，并统一输出两位小数；比模型接受红球 `0–12`、蓝球 `1–12` 的同单位整数计数，保留顺序、约为最简整数比并计算商，对终止小数精确格式化、非终止小数标记近似。百分率模型计算 `A/N×100%`，校验非负有限比较量与正有限基准量；历史百分比增减模型计算 `|N−O|` 与 `|N−O|/O×100%`，校验 O>0、N≥0；基准量反求模型计算 `N=A/(p/100)=100A/p`，校验 A>0、p>0、N>0，非整除结果标“≈”；连续变化模型计算 `M=O(1+r1/100)`、`N=M(1+r2/100)`及百分数数值 `((N−O)/O)×100 = r1+r2+r1*r2/100`，实际总体变化率为 `(r1+r2+r1*r2/100)%`，校验 O>0、r1>-100、r2≥-100。初中物理浮力模型 `archimedesBuoyancyState` 计算 `F浮=G排=m排g=ρ液gV排`，校验浸入比例、液体密度、排开体积和 SI 换算边界，固定 `g=9.8 m/s²`。
 - **动画**：`src/animations/registry.ts` 将各知识专属动画映射到 `React.lazy` 模块；小数位值百分格以整数百分格计数，十分位和百分位各为 0–9，目标范围 0.00–0.99，整个百格表示 1。小数加法动画以竖式按列显示个位、十分位、百分位，严格对齐小数点并逐步演示进位；示例计算模型只接受两个 0.00–0.99 加数，不作为通用小数计算器。比值动画独立加载，按进度依次显示同单位球数、红:蓝有序比、两项同除的约分过程和前项除以后项的比值；百分率动画独立加载，以基准量对应的 100% 刻度比较 A 与 N，并依次显示基准、比较量、约分比值与百分数换算，演示范围为 0–400%；基准量反求动画使用同一数量刻度的 kg 条形图，依次显示 A、p 与 N；简单统计图动画以独立 SVG 和 0 起点统一刻度比较四类整数频数，保留零频数类别；连续变化动画依次显示 O、M、N，并以 M 作为第二次变化基准；长方体体积 3D 动画按进度计算 `l×w×h(t)`，尺寸相等时注明 `a³` 特例。组件接收统一参数、进度和画质属性，不用通用装饰效果替代。宽幅图形外层可聚焦，并通过左右方向键横向查看。
 - **本地状态**：`src/stores/uiStore.ts` 以 Zustand `persist` 保存主题偏好；`src/stores/learningStore.ts` 以独立的版本号 `1` 本地保存收藏 ID 与已学完 ID。二者不上传服务端，知识内容本身不随学习状态修改。
 - **样式**：`src/styles.css` 使用 CSS 变量实现亮/暗主题和响应式排版；小学和初中目录、动画与练习界面沿用同一主题系统。
@@ -53,8 +53,15 @@ Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.
 `uniform-motion` 现归入小学数学目录而非阶段一工程演示统计。数据关系为 `s=vt`，反求速度限定 `t>0`，反求时间限定 `v>0`；同方向、恒速、直线运动且使用相容单位（示例 m/s、s、m）。速度为零时路程为 0；`0/0` 不用于唯一反求时间，也不用于零时间反求速率。平均速率可表达总路程/总时间，但演示不覆盖变速或转弯。该条目含三道分别求路程、速度、时间的练习，保持 `draft`、`lastReviewed=null`。
 
 
-## 当前批次：两电阻串并联电路
+## 上一批：两电阻串并联电路
 
-初中物理数据位于 `src/data/junior-physics/topics.ts`，新增 `junior-series-parallel-circuit`，经 `TopicSchema` 校验，并通过 `series-parallel-circuit-2d` 注册为独立懒加载 SVG。`src/lib/physics.ts` 中的 `seriesParallelCircuitState(mode, voltage, resistance1, resistance2)` 是纯计算模型，负责校验有限输入并返回等效电阻、源电流、支路电流与电压；`src/lib/seriesParallelCircuit.test.ts` 覆盖串并联数值关系、零源电压、非法输入及溢出拒绝。
+初中物理数据位于 `src/data/junior-physics/topics.ts`，新增 `junior-series-parallel-circuit`，经 `TopicSchema` 校验，并通过 `series-parallel-circuit-2d` 注册为独立懒加载 SVG。`src/lib/physics.ts` 中的 `seriesParallelCircuitState(mode, voltage, resistance1, resistance2)` 是上一批纯计算模型，负责校验有限输入并返回等效电阻、源电流、支路电流与电压；`src/lib/seriesParallelCircuit.test.ts` 覆盖串并联数值关系、零源电压、非法输入及溢出拒绝。
 
 参数 Schema 增加可选 `choices` 离散选项，保持数值参数、范围与步长的既有校验；`AnimationController` 对此类参数渲染带 `role=group`、`aria-pressed` 的按钮组，其他参数仍使用滑块。串并联动画调用同一模型并更新 SVG 读数。新增 Playwright 用例位于 `e2e/junior-series-parallel-circuit.pw.ts`，检查首页入口、模式切换、参数联动、练习、Hash 深链与窄屏桌面视口。
+
+
+## 当前批次：浮力与阿基米德原理
+
+初中物理新增 `junior-archimedes-buoyancy`，由 `TopicSchema` 校验并通过动画注册表按需加载专属 SVG。`src/lib/physics.ts` 中的 `archimedesBuoyancyState` 为纯计算模型，负责按浸入比例、液体密度、排开体积与固定 `g=9.8 m/s²` 计算 `F浮=G排=m排g=ρ液gV排`；体积控件的 L 输入先换算为 m³，显示使用 SI 单位。模型与动画边界只覆盖排开液体体积和浮力，不模拟自由落体、不判断浮沉平衡、不扩展液体压强整章。
+
+动画注册表新增浮力专属懒加载注册项；三道练习已设计，本地动画及浏览器自动化通过，正式部署与线上验收尚未完成。当前记录保持 `draft`、`lastReviewed=null`，本地测试不等于学科审核。

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cuboidVolume, densityGramsPerCubicCentimeter, linearValue, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
+import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, linearValue, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
 
 describe('阶段一数值模型', () => {
   it('计算长方体体积，且正方体是三条棱相等的特例', () => {
@@ -30,6 +30,20 @@ describe('阶段一数值模型', () => {
     expect(() => densityGramsPerCubicCentimeter(1, 0)).toThrow(RangeError);
     expect(() => densityGramsPerCubicCentimeter(-1, 10)).toThrow(RangeError);
     expect(() => densityGramsPerCubicCentimeter(1, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+  });
+
+  it('按阿基米德原理计算排液质量与浮力，并把升换算为立方米', () => {
+    const freshwater = archimedesBuoyancyState(1000, 2);
+    expect(freshwater.displacedVolumeM3).toBe(0.002);
+    expect(freshwater.displacedFluidMassKg).toBe(2);
+    expect(freshwater.displacedFluidWeightN).toBeCloseTo(19.6);
+    expect(freshwater.buoyantForceN).toBeCloseTo(19.6);
+    expect(archimedesBuoyancyState(800, 2.5).buoyantForceN).toBeCloseTo(19.6);
+    expect(archimedesBuoyancyState(1000, 0).buoyantForceN).toBe(0);
+    expect(() => archimedesBuoyancyState(0, 1)).toThrow(RangeError);
+    expect(() => archimedesBuoyancyState(1000, -1)).toThrow(RangeError);
+    expect(() => archimedesBuoyancyState(1000, 1, 0)).toThrow(RangeError);
+    expect(() => archimedesBuoyancyState(Number.NaN, 1)).toThrow(RangeError);
   });
 
   it('平面镜反射角等于相对法线测量的入射角，并限制有效角度', () => {

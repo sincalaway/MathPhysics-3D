@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import ArchimedesBuoyancyAnimation from './ArchimedesBuoyancyAnimation';
 import DensityMeasurementAnimation from './DensityMeasurementAnimation';
 import OhmsLawAnimation from './OhmsLawAnimation';
 import PlaneMirrorReflectionAnimation from './PlaneMirrorReflectionAnimation';
@@ -28,5 +29,14 @@ describe('阶段五初中物理专属动画', () => {
     expect(screen.getAllByText('0.20 A')).toHaveLength(2);
     expect(screen.getByText('4.0 V')).toBeInTheDocument();
     expect(screen.getByText('20 Ω')).toBeInTheDocument();
+  });
+
+  it('阿基米德原理动画随浸入进度增加排液体积并保持浮力等于排液重量', () => {
+    render(<ArchimedesBuoyancyAnimation {...baseProps} progress={0.5} params={{ fluidDensity: 1000, objectVolumeLiters: 2 }} />);
+    expect(screen.getByRole('img', { name: /浸入 50%，排开液体体积 1\.00 升，浮力 9\.80 牛，排开液体重量 9\.80 牛/ })).toBeInTheDocument();
+    expect(screen.getByTestId('buoyancy-readout')).toHaveTextContent('1.00 L');
+    expect(screen.getByTestId('buoyancy-readout')).toHaveTextContent('1.00 kg');
+    expect(screen.getByTestId('buoyancy-readout')).toHaveTextContent('9.80 N');
+    expect(screen.getByText(/1 L = 0\.001 m³/)).toBeInTheDocument();
   });
 });

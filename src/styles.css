@@ -621,3 +621,30 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .parameter-choice-button.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); font-weight: 650; }
 .parameter-choice-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 760px) { .series-parallel-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+
+/* Stage 05: Archimedes model links displaced-liquid volume to buoyant force. */
+.buoyancy-stage { gap: 9px; }
+.buoyancy-visual { max-height: 235px; }
+.buoyancy-tank { fill: rgba(255,255,255,.025); stroke: #9db4c4; stroke-width: 2; }
+.buoyancy-water { fill: url(#buoyancy-water); }
+.buoyancy-waterline { stroke: #73c8ff; stroke-width: 2; }
+.buoyancy-object { fill: url(#buoyancy-object); stroke: #c4c0ff; stroke-width: 1.5; }
+.buoyancy-object-label { fill: #f2f0ff; font-size: 10px; font-weight: 600; }
+.buoyancy-label { fill: #a9b8c8; font-size: 9px; }
+.buoyancy-note { fill: #92a4b6; font: 8px 'DM Mono',monospace; }
+.buoyancy-divider { stroke: rgba(190,213,239,.16); stroke-dasharray: 4 5; }
+.buoyancy-displaced-fluid { stroke: rgba(115,200,255,.8); stroke-width: 1; }
+.buoyancy-measure-outline { fill: none; stroke: rgba(190,213,239,.3); stroke-dasharray: 4 4; }
+.buoyancy-force-arrow { stroke: #70d8c0; stroke-width: 2.2; }
+.buoyancy-weight-arrow { stroke: #edc879; stroke-width: 2.2; }
+.buoyancy-force-label { fill: #70d8c0; font: 9px 'DM Mono',monospace; }
+.buoyancy-weight-label { fill: #edc879; font: 9px 'DM Mono',monospace; }
+.buoyancy-equation { fill: #70d8c0; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.buoyancy-readouts > div:last-child strong { color: #70d8c0; }
+@media (max-width: 470px) {
+  .buoyancy-stage { gap: 7px; }
+  .buoyancy-visual { max-height: 175px; }
+  .buoyancy-equation { font-size: 8px; }
+  .buoyancy-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

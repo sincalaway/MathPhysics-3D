@@ -3,12 +3,13 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入四个边界清楚的代表主题，且全部仍是草稿', () => {
+	it('只录入五个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
       'junior-ohms-law',
       'junior-series-parallel-circuit',
+      'junior-archimedes-buoyancy',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -23,11 +24,12 @@ describe('阶段五初中物理首批内容', () => {
     }
   });
 
-  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体和串并联模型', () => {
+  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联和浮力模型', () => {
     const density = juniorPhysicsTopics[0];
     const reflection = juniorPhysicsTopics[1];
     const ohms = juniorPhysicsTopics[2];
     const circuits = juniorPhysicsTopics[3];
+    const buoyancy = juniorPhysicsTopics[4];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -42,9 +44,14 @@ describe('阶段五初中物理首批内容', () => {
     expect(circuits.formulaLatex).toContain('R_1');
     expect(circuits.exercises).toHaveLength(3);
     expect(circuits.relatedTopics).toEqual(['junior-ohms-law']);
+    expect(buoyancy.animationType).toBe('archimedes-buoyancy-2d');
+    expect(buoyancy.formulaLatex).toContain('V_{\\text{排}}');
+    expect(buoyancy.conditions.join(' ')).toContain('不判断上浮/下沉');
+    expect(buoyancy.exercises).toHaveLength(3);
+    expect(buoyancy.relatedTopics).toEqual(['junior-density']);
   });
 
-  it('四个主题都可从全局知识库按 ID 查到', () => {
+  it('五个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
