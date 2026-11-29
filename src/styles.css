@@ -648,3 +648,33 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .buoyancy-equation { font-size: 8px; }
   .buoyancy-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+/* Stage 05: liquid-column pressure increases with vertical depth. */
+.liquid-pressure-stage { gap: 9px; }
+.liquid-pressure-visual { max-height: 235px; }
+.liquid-pressure-vessel { fill: rgba(255,255,255,.025); stroke: #9db4c4; stroke-width: 2; }
+.liquid-pressure-surface { stroke: #73c8ff; stroke-width: 2; }
+.liquid-pressure-label,
+.liquid-pressure-vessel-label { fill: #a9b8c8; font-size: 9px; }
+.liquid-pressure-depth-line,
+.liquid-pressure-same-depth { stroke: rgba(190,213,239,.48); stroke-dasharray: 4 4; }
+.liquid-pressure-depth-tick { stroke: #edc879; stroke-width: 1.5; }
+.liquid-pressure-depth-label,
+.liquid-pressure-point-label { fill: #edc879; font: 10px 'DM Mono','Noto Sans SC',monospace; }
+.liquid-pressure-probe { fill: #10212c; stroke: #70d8c0; stroke-width: 2; }
+.liquid-pressure-probe-core { fill: #70d8c0; }
+.liquid-pressure-divider { stroke: rgba(190,213,239,.16); stroke-dasharray: 4 5; }
+.liquid-pressure-equation,
+.liquid-pressure-result { fill: #70d8c0; font: 12px 'DM Mono','Noto Sans SC',monospace; }
+.liquid-pressure-value-label,
+.liquid-pressure-note { fill: #92a4b6; font: 8px 'DM Mono','Noto Sans SC',monospace; }
+.liquid-pressure-bar-track { fill: rgba(190,213,239,.13); }
+.liquid-pressure-bar-fill { fill: #70d8c0; }
+.liquid-pressure-readouts > div:last-child strong { color: #70d8c0; }
+@media (max-width: 470px) {
+  .liquid-pressure-stage { gap: 7px; }
+  .liquid-pressure-visual { max-height: 175px; }
+  .liquid-pressure-equation,
+  .liquid-pressure-result { font-size: 9px; }
+  .liquid-pressure-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

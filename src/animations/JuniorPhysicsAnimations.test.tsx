@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArchimedesBuoyancyAnimation from './ArchimedesBuoyancyAnimation';
 import DensityMeasurementAnimation from './DensityMeasurementAnimation';
+import LiquidPressureAnimation from './LiquidPressureAnimation';
 import OhmsLawAnimation from './OhmsLawAnimation';
 import PlaneMirrorReflectionAnimation from './PlaneMirrorReflectionAnimation';
 import type { AnimationProps } from './types';
@@ -38,5 +39,19 @@ describe('阶段五初中物理专属动画', () => {
     expect(screen.getByTestId('buoyancy-readout')).toHaveTextContent('1.00 kg');
     expect(screen.getByTestId('buoyancy-readout')).toHaveTextContent('9.80 N');
     expect(screen.getByText(/1 L = 0\.001 m³/)).toBeInTheDocument();
+  });
+
+  it('液体压强动画让深度进度、密度参数和液柱压强增量实时联动', () => {
+    const { rerender } = render(<LiquidPressureAnimation {...baseProps} progress={0.5} params={{ liquidDensity: 1000, depth: 5 }} />);
+    expect(screen.getByRole('img', { name: /目标深度 5\.0 米，当前深度 2\.50 米，液柱压强增量 24500 帕/ })).toBeInTheDocument();
+    expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('2.50 m');
+    expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('24,500 Pa');
+    expect(screen.getByText('Δp = ρgh')).toBeInTheDocument();
+    expect(screen.getByText('液面以下同深处：pA = pB')).toBeInTheDocument();
+    expect(screen.getByText(/p总=p₀\+Δp/)).toBeInTheDocument();
+
+    rerender(<LiquidPressureAnimation {...baseProps} progress={1} params={{ liquidDensity: 1200, depth: 2 }} />);
+    expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('2.00 m');
+    expect(screen.getByTestId('liquid-pressure-readout')).toHaveTextContent('23,520 Pa');
   });
 });

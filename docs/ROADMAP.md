@@ -8,7 +8,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：23 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：5 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：6 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 40 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 5、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 41 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 6、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 40 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、5 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 41 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、6 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -181,13 +181,21 @@
 - 本批验收：`npm run typecheck` 通过；Vitest 50 个文件、282 项通过；Chromium 开发服务器及根路径生产预览各 52 项通过；`VITE_BASE_PATH=/ npm run build` 成功。构建入口 JS 539.49 kB（gzip 164.85 kB），串并联懒加载块 6.78 kB（gzip 1.98 kB）；3D 分块 891.51 kB（gzip 239.44 kB），仍有 Zod 源码注释提示和超过 500 kB 分块警告。
 - 已部署 Cloudflare Pages Production 正式站 https://mathphysics-3d.pages.dev，deployment ID `071f1320-925d-4fe7-ae6e-8ad4912f2bfd`。线上 Playwright Chromium 3 项通过：首页 39/23、初中物理四项及新主题入口；草稿提示、公式、串并联切换、参数联动和计算读数；三道练习、320 px 桌面视口模拟及 Hash 深链刷新。CSS 视口模拟不代表真机触控或读屏；内容仍为 `draft`、`lastReviewed=null`，未完成人工学科审核。
 
-## 当前批次：浮力与阿基米德原理
+## 上一批：浮力与阿基米德原理
 
-- 新增初中物理草稿 `junior-archimedes-buoyancy`，阶段五由 4 项增至 5 项；当前结构化记录总数为 40（小学数学 23、初中数学 4、高中数学 2、初中物理 5、高中物理 6），工程演示 0 项。
+- 新增初中物理草稿 `junior-archimedes-buoyancy`，本批阶段五由 4 项增至 5 项；该批验收时结构化记录总数为 40（小学数学 23、初中数学 4、高中数学 2、初中物理 5、高中物理 6），工程演示 0 项。
 - 公式为 `F浮=G排=m排g=ρ液gV排`；记录使用 SI 单位，动画体积控件以 L 输入并换算为 m³，固定 `g=9.8 m/s²`。动画只展示随浸入比例变化的排开液体体积和浮力，不模拟自由落体、不判断浮沉平衡、不扩展液体压强整章。
 - 动画参数为液体密度 `500–1500 kg/m³`（步长 100，初值 1000）和完全浸没体积 `0.5–5 L`（步长 0.5，初值 2）；示例为 `ρ液=1000 kg/m³、V排=2.0 L=0.0020 m³`，得到 `F浮=19.6 N`。三道练习答案为 `29.4 N、19.6 N、5.88 N`。记录保持 `reviewStatus: draft`、`lastReviewed: null`，尚未完成学科审核。
 - 方法依据 [OpenStax College Physics 2e §11.7](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle) 与 [University Physics Volume 1 §14.4](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)，仅作概念/方法参考，不代表中国教材年级映射或专家审签。
-- 本地验收：`npm run typecheck` 通过；Vitest 50 个文件、284 项通过；Chromium 开发服务器及根路径生产预览各 55 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 544.01 kB（gzip 166.30 kB），浮力懒加载块 4.93 kB（gzip 1.86 kB）；仍有 Zod 注释及大分块警告。正式部署、线上验收和推送尚未完成；桌面窄屏模拟不能替代真机触控、读屏或学科审核。
+- 本批本地验收：`npm run typecheck` 通过；Vitest 50 个文件、284 项通过；Chromium 开发服务器及根路径生产预览各 55 项通过；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 544.01 kB（gzip 166.30 kB），浮力懒加载块 4.93 kB（gzip 1.86 kB）；仍有 Zod 注释及大分块警告。随后该主题已随前序批次部署至 Cloudflare Pages 正式站并推送到公开 `main`，线上 55 项浏览器验收通过；本地自动化和桌面窄屏模拟不替代真机触控、读屏或学科审核。
+
+## 当前批次：液体内部压强与深度关系
+
+- 新增初中物理草稿 `junior-liquid-pressure`，阶段五增至 6 项；当前共 41 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 6、高中物理 6），工程演示 0 项。
+- 明确区分 `Δp=ρgh`（相对自由液面由液柱产生的压强增量/表压）与 `p=p₀+ρgh`（含液面处外部压强的总压强）；仅适用于静止、密度均匀液体和恒定近地重力。深度从自由液面竖直向下量取；同种静止液体同一水平深度压强相同，与容器形状无关。
+- 专属懒加载 SVG 参数：密度 `500–1500 kg/m³`（步长 100，默认 1000）、深度 `0–10 m`（步长 0.5，默认 5），固定 `g=9.8 m/s²`。默认液柱压强增量为 `49,000 Pa`；三道练习答案为 `39,200 Pa、23,520 Pa、29,400 Pa`。示意容器和压力条不表示实际容器尺寸或绝对压强比例。
+- 方法来源：[OpenStax College Physics 2e §11.4](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid) 与 [University Physics Volume 1 §14.1](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure)，仅作物理关系参考，不代表中国教材映射或学科专家审签；记录保持 `reviewStatus: draft`、`lastReviewed: null`。
+- 本地验收：严格类型检查通过；Vitest 51 个文件、290 项通过；Chromium 开发服务器与根路径生产预览各 58 项通过。`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 548.82 kB（gzip 167.59 kB），压强动画懒加载块 5.35 kB（gzip 1.89 kB）；仍有 Zod 依赖注释提示和长方体 3D 分块 891.51 kB（gzip 239.44 kB）的体积警告。生产预览命令亦显式设置 `VITE_BASE_PATH=/`，以避免仓库子路径重定向导致的资源 404。Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过；桌面 Chromium 视口模拟不等同真机触屏、读屏或学科审核。
 
 ## 历史批次：小数乘整数
 

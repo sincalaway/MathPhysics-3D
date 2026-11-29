@@ -54,6 +54,25 @@ export function archimedesBuoyancyState(
   return { displacedVolumeM3, displacedFluidMassKg, displacedFluidWeightN, buoyantForceN };
 }
 
+export type LiquidPressureState = {
+  pressurePa: number;
+};
+
+/** Computes the pressure increase caused by a uniform-density liquid column below its free surface. */
+export function liquidPressureState(
+  densityKgPerM3: number,
+  depthM: number,
+  gravityMPerS2 = 9.8,
+): LiquidPressureState {
+  if (![densityKgPerM3, depthM, gravityMPerS2].every(Number.isFinite)
+    || densityKgPerM3 <= 0 || depthM < 0 || gravityMPerS2 <= 0) {
+    throw new RangeError('液体密度和重力加速度必须为正，深度必须为非负有限数值');
+  }
+  const pressurePa = densityKgPerM3 * gravityMPerS2 * depthM;
+  if (!Number.isFinite(pressurePa)) throw new RangeError('液柱压强计算结果超出有限数值范围');
+  return { pressurePa };
+}
+
 export function reflectionAngle(incidentAngleDegrees: number): number {
   if (!Number.isFinite(incidentAngleDegrees) || incidentAngleDegrees < 0 || incidentAngleDegrees > 90) {
     throw new RangeError('入射角必须是 0° 到 90° 之间的有限角度，并以法线为基准');

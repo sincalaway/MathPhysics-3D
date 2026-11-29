@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, linearValue, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
+import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, linearValue, liquidPressureState, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
 
 describe('阶段一数值模型', () => {
   it('计算长方体体积，且正方体是三条棱相等的特例', () => {
@@ -44,6 +44,20 @@ describe('阶段一数值模型', () => {
     expect(() => archimedesBuoyancyState(1000, -1)).toThrow(RangeError);
     expect(() => archimedesBuoyancyState(1000, 1, 0)).toThrow(RangeError);
     expect(() => archimedesBuoyancyState(Number.NaN, 1)).toThrow(RangeError);
+  });
+
+  it('按液柱关系计算相对自由液面的压强增量并校验边界', () => {
+    expect(liquidPressureState(1000, 5).pressurePa).toBe(49000);
+    expect(liquidPressureState(800, 5).pressurePa).toBeCloseTo(39200, 8);
+    expect(liquidPressureState(1200, 2).pressurePa).toBeCloseTo(23520, 8);
+    expect(liquidPressureState(1000, 0).pressurePa).toBe(0);
+    expect(liquidPressureState(1000, 5, 10).pressurePa).toBe(50000);
+    expect(() => liquidPressureState(0, 5)).toThrow(RangeError);
+    expect(() => liquidPressureState(1000, -1)).toThrow(RangeError);
+    expect(() => liquidPressureState(1000, 5, 0)).toThrow(RangeError);
+    expect(() => liquidPressureState(Number.NaN, 5)).toThrow(RangeError);
+    expect(() => liquidPressureState(1000, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+    expect(() => liquidPressureState(Number.MAX_VALUE, Number.MAX_VALUE)).toThrow(RangeError);
   });
 
   it('平面镜反射角等于相对法线测量的入射角，并限制有效角度', () => {

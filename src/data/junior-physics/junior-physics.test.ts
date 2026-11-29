@@ -3,13 +3,14 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-	it('只录入五个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入六个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
       'junior-ohms-law',
       'junior-series-parallel-circuit',
       'junior-archimedes-buoyancy',
+      'junior-liquid-pressure',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -24,12 +25,13 @@ describe('阶段五初中物理首批内容', () => {
     }
   });
 
-  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联和浮力模型', () => {
+  it('关键条件与动画类别分别明确了密度排水、法线角、欧姆导体、串并联、浮力和液体压强模型', () => {
     const density = juniorPhysicsTopics[0];
     const reflection = juniorPhysicsTopics[1];
     const ohms = juniorPhysicsTopics[2];
     const circuits = juniorPhysicsTopics[3];
     const buoyancy = juniorPhysicsTopics[4];
+    const liquidPressure = juniorPhysicsTopics[5];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -48,10 +50,21 @@ describe('阶段五初中物理首批内容', () => {
     expect(buoyancy.formulaLatex).toContain('V_{\\text{排}}');
     expect(buoyancy.conditions.join(' ')).toContain('不判断上浮/下沉');
     expect(buoyancy.exercises).toHaveLength(3);
-    expect(buoyancy.relatedTopics).toEqual(['junior-density']);
+    expect(buoyancy.relatedTopics).toEqual(['junior-density', 'junior-liquid-pressure']);
+    expect(liquidPressure.animationType).toBe('liquid-pressure-2d');
+    expect(liquidPressure.formulaLatex).toContain('\\Delta p=\\rho gh');
+    expect(liquidPressure.formulaLatex).toContain('p=p_0+\\rho gh');
+    expect(liquidPressure.conditions.join(' ')).toContain('表压');
+    expect(liquidPressure.conditions.join(' ')).toContain('同一水平深度');
+    expect(liquidPressure.derivation.join(' ')).toContain('Δp=G/A');
+    expect(liquidPressure.parameters).toHaveLength(2);
+    expect(liquidPressure.exercises).toHaveLength(3);
+    expect(liquidPressure.relatedTopics).toEqual(['junior-density', 'junior-archimedes-buoyancy']);
+    expect(liquidPressure.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/11-4-variation-of-pressure-with-depth'))).toBe(true);
   });
 
-  it('五个主题都可从全局知识库按 ID 查到', () => {
+  it('六个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
