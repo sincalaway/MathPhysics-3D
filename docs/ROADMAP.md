@@ -112,7 +112,7 @@
 - 新增 `junior-kinetic-friction` 初中物理草稿，将阶段五扩展至 36 项、全项目 71 条结构化记录；课程年级、教材映射与学科审核仍待核实，`reviewStatus` 保持 `draft`、`lastReviewed=null`。
 - 主题仅研究物体已相对静止水平面发生滑动的阶段；仅在竖直方向无加速度且只有重力与支持力时应用 `N=mg`。摩擦大小按接触面组合相关的经验近似 `fₖ≈μₖN` 估算，方向与相对滑动相反；不把近似写成普适精确规律，也不要求 `μₖ<1`。默认 `m=2 kg、g=9.8 m/s²、μₖ=0.30`，得 `N=19.6 N、fₖ≈5.88 N`。
 - 配有独立懒加载 SVG、有限输入/输出检查的纯计算模型、方向选择、零摩擦状态及三道练习；不模拟静摩擦、起滑条件、完整减速过程、斜面、润滑或速度依赖。来源为 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [OpenStax College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)，仅作概念/关系核对。
-- 本批严格 TypeScript 检查通过；Vitest 116 个文件/718 项、根路径 Production 构建、根路径生产预览 Chromium E2E 150/150 均通过。入口 JS 719.26 kB（gzip 216.46 kB），动摩擦懒加载块 7.04 kB（gzip 2.59 kB）；保留 Zod 注释位置提示及超过 500 kB 的 Three.js 分块警告。公开 `main` 推送、Cloudflare Pages Production 部署及线上验收信息待补。
+- 本批严格 TypeScript 检查通过；Vitest 116 个文件/718 项、根路径 Production 构建、根路径生产预览 Chromium E2E 150/150 均通过。入口 JS 719.26 kB（gzip 216.46 kB），动摩擦懒加载块 7.04 kB（gzip 2.59 kB）；保留 Zod 注释位置提示及超过 500 kB 的 Three.js 分块警告。提交 `b02dde64262b370210b49ad47dfc7f787e688f71` 已推送公开 `main`。Cloudflare Pages Production 部署 ID `73ecb44b-f866-41c0-9b38-993d7cc27051`，源提交 `b02dde6`（[别名](https://73ecb44b.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-kinetic-friction)）。正式域名和部署别名线上 Chromium 均通过：71/36 首页计数、HTTP 200、草稿、默认读数、摩擦方向反转、三道练习、320 px 无横向溢出、Hash 深链刷新恢复默认参数；未见页面异常。
 
 ## 历史批次：求一个数量的百分之几
 

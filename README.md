@@ -8,7 +8,7 @@
 
 本批本地验收通过：严格 TypeScript 检查；Vitest 116 个文件、718 项；根路径生产构建；根路径生产预览 Chromium E2E 150/150。入口 JS 719.26 kB（gzip 216.46 kB），动摩擦懒加载块 7.04 kB（gzip 2.59 kB）。构建仍有 Zod 注释位置提示和超过 500 kB 的 Three.js 分块警告；自动化不等同真实设备、触控、读屏、教材映射或学科审核。
 
-本批正式部署及线上验收信息待 Production 发布后补记。
+本批已推送至公开 [GitHub `main`](https://github.com/sincalaway/MathPhysics-3D/commit/b02dde64262b370210b49ad47dfc7f787e688f71)。Cloudflare Pages Production 部署 ID `73ecb44b-f866-41c0-9b38-993d7cc27051`，分支 `main`、源提交 `b02dde6`（[部署别名](https://73ecb44b.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-kinetic-friction)）。正式域名和部署别名的线上 Chromium 均通过：首页 71/36 计数、主题 HTTP 200、草稿状态、默认读数、摩擦方向反转、三道练习、320 px 无横向溢出、Hash 深链刷新恢复默认参数，且无页面异常。
 
 ## 上一批：理想定滑轮改变施力方向
 
