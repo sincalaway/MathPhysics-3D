@@ -38,6 +38,7 @@ export const AnimationTypeSchema = z.enum([
   'diverging-lens-image-2d',
   'ohms-law-2d',
   'series-parallel-circuit-2d',
+  'mixed-series-parallel-circuit-2d',
   'archimedes-buoyancy-2d',
   'object-buoyancy-condition-2d',
   'floating-equilibrium-2d',

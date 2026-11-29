@@ -40,6 +40,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'diverging-lens-image-2d': lazy(() => import('./DivergingLensImageAnimation')),
   'ohms-law-2d': lazy(() => import('./OhmsLawAnimation')),
   'series-parallel-circuit-2d': lazy(() => import('./SeriesParallelCircuitAnimation')),
+  'mixed-series-parallel-circuit-2d': lazy(() => import('./MixedSeriesParallelCircuitAnimation')),
   'archimedes-buoyancy-2d': lazy(() => import('./ArchimedesBuoyancyAnimation')),
   'object-buoyancy-condition-2d': lazy(() => import('./ObjectBuoyancyConditionAnimation')),
   'floating-equilibrium-2d': lazy(() => import('./FloatingEquilibriumAnimation')),

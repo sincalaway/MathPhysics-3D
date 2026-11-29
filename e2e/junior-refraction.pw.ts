@@ -4,10 +4,10 @@ const path = '/#/topic/junior-refraction';
 const title = '光的折射：入射角与折射角';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 21 项初中物理并可进入折射草稿', async ({ page }) => {
+test('首页显示 22 项初中物理并可进入折射草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有21项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有22项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-refraction$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

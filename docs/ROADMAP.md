@@ -86,7 +86,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已整理为中英双语，当前说明 56 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 21、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已整理为中英双语，当前说明 57 条草稿（小学数学 23、初中数学 4、高中数学 2、初中物理 22、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -98,7 +98,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 56 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、21 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 57 条结构化知识记录：23 条小学数学、4 条初中数学、2 条高中数学、22 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 
@@ -313,9 +313,17 @@
 - 本批验收：严格类型检查通过；Vitest 78 个文件、468 项通过；Chromium Playwright 开发服务器和根路径生产预览各 100 项通过；根路径构建入口 625.20 kB（gzip 188.57 kB），新增虚像动画块 7.63 kB（gzip 2.46 kB）。构建仍有 Zod 源码注释提示和 Three.js 大分块警告。
 - Cloudflare Pages Production 已发布至 `https://mathphysics-3d.pages.dev`，部署 ID `96f30075-1509-4795-85e7-7739ad095a61`，分支 `main`。正式域名及部署别名的主题定向 Chromium 验收均通过，检查初中物理 20 项入口、草稿、焦内默认读数、真实光线/延长线几何、参数联动、320 px 布局及三道练习。自动化不代表真实设备、触控、读屏或学科审核。
 
-## 当前批次：理想凹透镜成虚像
+## 上一批：理想凹透镜成虚像
 
 - 新增初中物理草稿 `junior-diverging-lens-virtual-image`，阶段五由 20 项增至 21 项；结构化记录由 55 条增至 56 条：小学数学 23、初中数学 4、高中数学 2、初中物理 21、高中物理 6，工程演示 0。记录保持 `draft`、`lastReviewed=null`，课程年级映射与学科审核待完成。
 - 只处理空气中的理想薄凹透镜：`f<0、dₒ>0、hₒ>0`；`dᵢ=fdₒ/(dₒ−f)<0`、`m=−dᵢ/dₒ=|f|/(dₒ+|f|)` 且 `0<m<1`，`hᵢ=mhₒ>0`。像位于物体同侧、透镜与物侧焦点之间，正立、缩小且不能直接投屏。有限正物距不可能满足 `dₒ=f`，因此没有该奇点。默认 `f=−1 m、dₒ=2 m、hₒ=1 m` 得 `dᵢ≈−0.67 m、m≈0.33、hᵢ≈0.33 m`；练习答案 `−5、0.5、1.5`。
 - 独立懒加载 SVG 把透镜后真实发散光线与虚线反向延长线区分；控制范围 `f=−1.0…−0.5 m、dₒ=0.8…4.0 m、hₒ=0.5…2.0 m`，每组输入保持物理条件。方法与符号来源为 [OpenStax College Physics 2e §25.6](https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses)、[University Physics Volume 3 §2.4](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses) 和 [UT Austin 薄透镜讲义](https://farside.ph.utexas.edu/teaching/316/lectures/node141.html)，仅作物理关系参考，不作中国教材映射或专家审签。
 - 本批验收：严格类型检查通过；Vitest 80 个文件、478 项通过；Chromium Playwright 开发服务器与根路径生产预览各 103 项通过；根路径构建入口 JS 631.96 kB（gzip 190.21 kB），凹透镜懒加载块 7.23 kB（gzip 2.56 kB）。Zod 依赖注释和 Three.js 大分块警告仍在。Cloudflare Pages Production 已部署，deployment ID `08c44af1-3827-4cc4-94ba-867258a975e0`；正式域名浏览器抽检确认首页 56/21、主题入口、草稿、默认读数和 320 px 无横向溢出。代码随后推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；测试与来源核对不等同真机、读屏或学科审核。
+
+
+## 当前批次：串联与并联组合的混联电路
+
+- 新增初中物理草稿 `junior-mixed-series-parallel-circuit`；阶段五由 21 项增至 22 项，结构化记录由 56 条增至 57 条：小学数学 23、初中数学 4、高中数学 2、初中物理 22、高中物理 6，工程演示 0。记录保持 `draft`、`lastReviewed=null`，教材版本、年级映射及学科审核待完成。
+- 范围严格限定为理想稳态直流 `R₁+(R₂∥R₃)`：`R₂、R₃` 共用一对节点，`R₁` 与该并联组合串联。先求 `R₂₃=(1/R₂+1/R₃)⁻¹`，再求 `R_eq=R₁+R₂₃` 和 `I=U/R_eq`；`I=I₁=I₂+I₃`、`U=U₁+U₂₃`。默认 `12 V、20 Ω、30 Ω、60 Ω` 得 `20 Ω、40 Ω、0.30 A、6 V、0.20 A、0.10 A`。不扩展到任意网状/桥式网络、非欧姆元件、内阻、温升或开关暂态。参考 [OpenStax College Physics 2e §21.1](https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel) 与[第 21 章总结](https://openstax.org/books/college-physics-2e/pages/21-section-summary)，仅作通用关系与方法核对。
+- 本地验收通过：严格 TypeScript 检查；Vitest 83 个文件、493 项；Chromium Playwright 开发服务器与根路径生产预览各 107 项；根路径构建入口 JS 639.18 kB（gzip 192.27 kB），混联动画懒加载块 6.58 kB（gzip 2.30 kB）。构建仍有 Zod 依赖注释提示及 Three.js 3D 分块 891.51 kB 的体积警告。
+- Cloudflare Pages Production 已部署，deployment ID `77abf10e-7b8e-4518-9c1e-0ddde79c919c`；[混联电路主题](https://mathphysics-3d.pages.dev/#/topic/junior-mixed-series-parallel-circuit) 已上线。正式域名和部署别名各 4 项主题定向 Chromium 检查通过，覆盖首页 57/22、入口、草稿、默认读数、参数联动、320 px、三道练习和 Hash 深链刷新。自动化不等于真机触控、读屏或学科审核。

@@ -50,6 +50,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'refraction-2d': Waypoints,
   'ohms-law-2d': Zap,
   'series-parallel-circuit-2d': Zap,
+  'mixed-series-parallel-circuit-2d': Zap,
   'archimedes-buoyancy-2d': Box,
   'object-buoyancy-condition-2d': Scale,
   'floating-equilibrium-2d': Scale,
@@ -108,6 +109,7 @@ const animationLabels: Record<AnimationType, string> = {
   'refraction-2d': '折射光路、法线与斯涅尔定律',
   'ohms-law-2d': '简单电路与电流计算',
   'series-parallel-circuit-2d': '串联与并联电路关系',
+  'mixed-series-parallel-circuit-2d': '串联与并联组合的混联电路',
   'archimedes-buoyancy-2d': '排开液体重量与浮力',
   'object-buoyancy-condition-2d': '完全浸没物体的浮沉初始判据',
   'floating-equilibrium-2d': '漂浮与悬浮的静态平衡条件',
@@ -307,7 +309,7 @@ export function HomePage() {
           <article className="grade-card">
               <div className="grade-card-heading"><strong>当前{juniorPhysicsTopics.length}项</strong><span>各有专属交互</span></div>
               <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
-              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；阿基米德主题只计算排液重量，浮沉主题限不可渗液实体完全浸没、从静止释放时的初始加速度，不推演运动和最终平衡；液体压强只演示静止、均匀液体中的液柱压强增量；固体压强使用垂直接触力除以实际接触面积，仅在静止水平支承且无其他竖直外力时支持力大小等于重力；杠杆限无质量水平杠杆两侧竖直向下力；机械功与功率限单个恒力对直线同向位移；斜面效率限负载匀速上升，等效阻力不是摩擦系数。</p></div>
+              <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路包括两电阻纯串/并联及指定的 R₁+(R₂∥R₃) 三电阻混联拓扑，混联支路电流按节点关系分配；阿基米德主题只计算排液重量，浮沉主题限不可渗液实体完全浸没、从静止释放时的初始加速度，不推演运动和最终平衡；液体压强只演示静止、均匀液体中的液柱压强增量；固体压强使用垂直接触力除以实际接触面积，仅在静止水平支承且无其他竖直外力时支持力大小等于重力；杠杆限无质量水平杠杆两侧竖直向下力；机械功与功率限单个恒力对直线同向位移；斜面效率限负载匀速上升，等效阻力不是摩擦系数。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
@@ -321,7 +323,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模；混联、瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联仅覆盖指定的 R₁+(R₂∥R₃) 理想稳态电阻网络；动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模。瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">
