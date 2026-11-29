@@ -6,6 +6,7 @@ import LeverBalanceAnimation from './LeverBalanceAnimation';
 import LiquidPressureAnimation from './LiquidPressureAnimation';
 import OhmsLawAnimation from './OhmsLawAnimation';
 import PlaneMirrorReflectionAnimation from './PlaneMirrorReflectionAnimation';
+import MovablePulleyAnimation from './MovablePulleyAnimation';
 import type { AnimationProps } from './types';
 
 const baseProps: AnimationProps = { params: {}, progress: 1, quality: 'medium' };
@@ -70,5 +71,21 @@ describe('阶段五初中物理专属动画', () => {
     rerender(<LeverBalanceAnimation {...baseProps} params={{ leftForce: 15, leftArm: 2, rightForce: 30, rightArm: 0.5 }} />);
     expect(screen.getByRole('img', { name: /左侧逆时针力矩 30 牛米.*右侧顺时针力矩 15 牛米.*净力矩 \+15 N·m，逆时针转动趋势/ })).toBeInTheDocument();
     expect(screen.getByTestId('lever-balance-readout')).toHaveTextContent('+15 N·m');
+  });
+
+  it('动滑轮动画联动拉力、双倍绳长和理想功，并用进度展示讲解步骤', () => {
+    const { rerender } = render(<MovablePulleyAnimation {...baseProps} progress={0} params={{ weight: 40, height: 0.6 }} />);
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('20 N');
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('1.2 m');
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('24 J');
+    expect(screen.getByRole('img', { name: /拉力 F=20 牛，绳端需向下拉 1.2 米.*理想效率 100%/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '动滑轮图形，可用左右方向键横向查看' })).toHaveAttribute('tabindex', '0');
+    expect(screen.getByTestId('movable-pulley-step')).toHaveTextContent('讲解步骤 1/4');
+
+    rerender(<MovablePulleyAnimation {...baseProps} progress={1} params={{ weight: 100, height: 1 }} />);
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('50 N');
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('2 m');
+    expect(screen.getByTestId('movable-pulley-readout')).toHaveTextContent('100 J');
+    expect(screen.getByTestId('movable-pulley-step')).toHaveTextContent('讲解步骤 4/4');
   });
 });

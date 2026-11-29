@@ -46,6 +46,7 @@ export const AnimationTypeSchema = z.enum([
   'momentum-conservation-2d',
   'uniform-circular-motion-2d',
   'uniform-electric-field-2d',
+  'movable-pulley-2d',
 ]);
 export type AnimationType = z.infer<typeof AnimationTypeSchema>;
 

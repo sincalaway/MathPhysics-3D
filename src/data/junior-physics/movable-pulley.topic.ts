@@ -1,0 +1,62 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorMovablePulleyTopic = {
+  id: 'junior-movable-pulley',
+  title: '动滑轮的省力与距离关系',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 功与机械能 · 简单机械',
+  formulaLatex: '2T=G,\\quad F=T=\\frac{G}{2},\\quad s_{\\mathrm{rope}}=2h,\\quad W_{\\mathrm{in}}=F(2h)=Gh,\\quad \\eta=\\frac{W_{\\mathrm{useful}}}{W_{\\mathrm{in}}}\\times100\\%=100\\%',
+  summary: '观察单个理想动滑轮如何用两段绳子支撑负载：提升力减半，但需拉动两倍的绳长；输入功与负载重力势能增加相等。',
+  variables: [
+    { symbol: 'G', name: '负载所受重力（不含滑轮自重）', unit: 'N；本演示 20–100 N' },
+    { symbol: 'T', name: '每段支撑绳中的张力', unit: 'N；两段绳张力相等' },
+    { symbol: 'F', name: '沿自由绳端施加的拉力大小', unit: 'N；本演示为 G/2' },
+    { symbol: 'h', name: '负载上升的竖直高度', unit: 'm；本演示 0.2–1.0 m' },
+    { symbol: 's_rope', name: '自由绳端向下拉过的距离', unit: 'm；s_rope=2h' },
+    { symbol: 'W_in', name: '理想情况下的输入功', unit: 'J；W_in=F·s_rope' },
+    { symbol: 'W_useful', name: '负载重力势能增加（有用输出功）', unit: 'J；W_useful=Gh' },
+    { symbol: 'η', name: '机械效率', unit: '%；本理想模型为 100%' },
+  ],
+  conditions: [
+    '只研究一只与负载连接的动滑轮；负载由两段近似平行、竖直的绳子支撑。示意中另有一只定滑轮，仅改变自由端拉动方向，不增加支撑负载的绳段数。',
+    '理想化假设：绳轻且不可伸长，滑轮无质量、转轴无摩擦；不计负载与滑轮之外的其他力，也不计起动和停止过程。负载匀速提升时竖直方向合力为零。',
+    '每段支撑绳张力均为 T，故 2T=G；自由端拉力 F=T=G/2。G>0；本演示参数 G=20–100 N（步长 10 N）。',
+    '由绳长不变，负载上升 h 时，动滑轮两侧的支撑绳各缩短 h，自由端必须向下移动 s_rope=2h；动画高度 h=0.2–1.0 m（步长 0.2 m）仅为演示选值。',
+    '比较位移大小计算功：W_in=F·s_rope，W_useful=Gh，因此理想模型 W_in=W_useful，η=100%。这不表示真实滑轮装置也达到 100%；真实装置的摩擦和部件质量未纳入本模型，实际效率不保证为 100%。',
+    '播放进度表示本示例提升过程的比例，不表示物理时间、速度或实测轨迹；力箭头只示方向，不按力的量值缩放。',
+  ],
+  derivation: [
+    '动滑轮和负载由两段绳子支撑。理想绳中张力处处相同，记作 T；负载匀速时竖直方向合力为零，所以 2T=G。',
+    '自由绳端拉力大小 F=T，整理得 F=G/2。省下的力不是能量增益：绳端拉动距离更长。',
+    '绳子总长度不变。负载上升 h 后，连接动滑轮的两段绳各缩短 h，于是自由绳端需向下移动 s_rope=2h。',
+    '输入功 W_in=F·s_rope=(G/2)(2h)=Gh；负载重力势能增加 W_useful=Gh。故理想效率 η=W_useful/W_in×100%=100%。实际装置的损耗不在本模型中。',
+  ],
+  parameters: [
+    { key: 'weight', label: '负载重力 G', min: 20, max: 100, step: 10, initial: 40, unit: 'N' },
+    { key: 'height', label: '负载上升高度 h', min: 0.2, max: 1, step: 0.2, initial: 0.6, unit: 'm' },
+  ],
+  animationType: 'movable-pulley-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '理想动滑轮提升重力 G=40 N 的负载，负载上升 h=0.6 m。求自由端拉力、拉绳距离、输入功和机械效率。',
+    answer: 'F=20 N；s_rope=1.2 m；W_in=24 J；η=100%',
+    explanation: '两段绳共同支撑负载，2T=G，所以 F=T=20 N。绳端移动距离为 2h=1.2 m；输入功为 20×1.2=24 J，有用输出功为 Gh=40×0.6=24 J。因此理想模型的效率为 100%。',
+  }],
+  exercises: [
+    { id: 'junior-movable-pulley-1', prompt: '理想动滑轮提升重力为 80 N 的负载，绳端需要多大的拉力？请输入牛顿数值。', answer: '40', explanation: '两段相同张力的绳共同支撑负载，2T=G=80 N；自由端拉力 F=T=40 N。' },
+    { id: 'junior-movable-pulley-2', prompt: '负载通过理想动滑轮上升 0.4 m，绳端需向下拉过多少米？请输入数值。', answer: '0.8', explanation: '负载上升 h 时，两段支撑绳各缩短 h，所以绳端移动距离 s_rope=2h=2×0.4=0.8 m。' },
+    { id: 'junior-movable-pulley-3', prompt: '理想动滑轮提升重力为 60 N 的负载 0.3 m。输入功与有用输出功相等，效率是多少百分数？', answer: '100', explanation: 'F=G/2=30 N，绳端移动 2h=0.6 m，输入功 30×0.6=18 J；有用输出功 Gh=60×0.3=18 J，所以效率为 100%。这是理想无损模型的结果，不代表真实装置。' },
+  ],
+  relatedTopics: ['junior-mechanical-work', 'junior-mechanical-efficiency'],
+  curriculumTags: ['力学', '功与机械能', '简单机械', '动滑轮', '机械优势', '机械效率'],
+  textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围背景，不据此声称具体年级、教材或课程映射已经核定。' },
+    { label: 'OpenStax《Physics》§9.3 Simple Machines', url: 'https://openstax.org/books/physics/pages/9-3-simple-machines', note: '核对理想滑轮中支撑负载的绳段数与机械优势，以及效率为有用输出功与输入功之比；本中文内容为独立表述。' },
+    { label: 'OpenStax《College Physics 2e》§9.5 Simple Machines', url: 'https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines', note: '核对单个动滑轮由两段绳支撑、理想情况下以较长输入距离换取较小输入力的力学关系；不使用其插图或原文。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;

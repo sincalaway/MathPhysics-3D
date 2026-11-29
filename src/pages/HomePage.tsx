@@ -51,6 +51,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'mechanical-work-2d': Scale,
   'mechanical-power-2d': Gauge,
   'mechanical-efficiency-2d': Gauge,
+  'movable-pulley-2d': Waypoints,
   'projectile-motion-2d': Waypoints,
   'newtons-second-law-2d': Zap,
   'mechanical-energy-2d': Circle,
@@ -98,6 +99,7 @@ const animationLabels: Record<AnimationType, string> = {
   'mechanical-work-2d': '同向恒力与直线位移做功',
   'mechanical-power-2d': '恒力做功的区间平均功率',
   'mechanical-efficiency-2d': '斜面提升中的机械效率',
+  'movable-pulley-2d': '动滑轮省力与绳端距离',
   'projectile-motion-2d': '平抛运动分解与轨迹',
   'newtons-second-law-2d': '一维合力与加速度',
   'mechanical-energy-2d': '重力势能与动能转化',
@@ -276,20 +278,20 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR PHYSICS · STAGE 05</span>
-            <h2 id="junior-physics-catalog-heading">初中物理 · 已有十项</h2>
-            <p>密度、光的反射、电路、浮力、液体压强、杠杆、机械功、区间平均功率与斜面机械效率各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
+            <h2 id="junior-physics-catalog-heading">初中物理 · 已有十一项</h2>
+            <p>密度、光的反射、电路、浮力、液体压强、杠杆、机械功、区间平均功率、斜面机械效率与理想动滑轮各有边界清晰的代表模型，继续逐项核对单位、方向、适用条件与数值关系。</p>
           </div>
           <span className="result-count">{String(juniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-              <div className="grade-card-heading"><strong>当前十项</strong><span>各有专属交互</span></div>
+              <div className="grade-card-heading"><strong>当前十一项</strong><span>各有专属交互</span></div>
               <ul>{juniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
               <div className="grade-planned"><span>边界说明</span><p>密度用排水前后读数差；反射角相对法线；欧姆模型限条件不变的欧姆导体；电路仅含两电阻纯串/并联；浮力只计算排液重量，不判断浮沉平衡；液体压强只演示静止、均匀液体中的液柱压强增量；杠杆限无质量水平杠杆两侧竖直向下力；机械功与功率限单个恒力对直线同向位移；斜面效率限负载匀速上升，等效阻力不是摩擦系数。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段五范围</strong><span>未计入已覆盖</span></div>
-            <ul><li>固体/气体压强、力与运动和简单机械</li><li>热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
+              <ul><li>固体/气体压强、力与运动和其他简单机械</li><li>热学与物态变化</li><li>电路拓展与电磁基础</li></ul>
             <div className="grade-planned"><span>范围说明</span><p>仅作路线提示；本轮不生成这些知识点或动画。</p></div>
           </article>
         </div>
@@ -299,7 +301,7 @@ export function HomePage() {
             {juniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；十条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。混联、瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；十一条记录仍为草稿，测试通过不等于教材映射或教师/学科审核。动滑轮仅按理想轻绳、无质量无摩擦滑轮和匀速提升建模；混联、瞬时功率、变力或非同向功率、其他压强情形及热学、电磁、力学主题继续留待后续逐项开发。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">

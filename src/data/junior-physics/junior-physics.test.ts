@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入十个边界清楚的代表主题，且全部仍是草稿', () => {
+  it('只录入十一个边界清楚的代表主题，且全部仍是草稿', () => {
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -15,6 +15,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-mechanical-work',
       'junior-mechanical-power',
       'junior-mechanical-efficiency',
+      'junior-movable-pulley',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -40,6 +41,7 @@ describe('阶段五初中物理首批内容', () => {
     const mechanicalWork = juniorPhysicsTopics[7];
     const mechanicalPower = juniorPhysicsTopics[8];
     const mechanicalEfficiency = juniorPhysicsTopics[9];
+    const movablePulley = juniorPhysicsTopics[10];
     expect(density.animationType).toBe('density-measure-2d');
     expect(density.conditions.join(' ')).toContain('V=V₁−V₀');
     expect(density.conditions.join(' ')).toContain('1 g/cm³ = 1000 kg/m³');
@@ -127,9 +129,23 @@ describe('阶段五初中物理首批内容', () => {
     expect(mechanicalEfficiency.relatedTopics).toEqual(['junior-mechanical-work', 'junior-mechanical-power', 'junior-lever-balance']);
     expect(mechanicalEfficiency.sources.some((source) => typeof source.url === 'string'
       && source.url.includes('/9-3-simple-machines'))).toBe(true);
+    expect(movablePulley.animationType).toBe('movable-pulley-2d');
+    expect(movablePulley.formulaLatex).toContain('F=T=\\frac{G}{2}');
+    expect(movablePulley.formulaLatex).toContain('s_{\\mathrm{rope}}=2h');
+    expect(movablePulley.formulaLatex).toContain('\\times100\\%=100\\%');
+    expect(movablePulley.conditions.join(' ')).toContain('两段近似平行、竖直的绳子支撑');
+    expect(movablePulley.conditions.join(' ')).toContain('不表示真实滑轮装置也达到 100%');
+    expect(movablePulley.parameters).toHaveLength(2);
+    expect(movablePulley.examples[0]?.answer).toContain('s_rope=1.2 m');
+    expect(movablePulley.exercises.map((exercise) => exercise.answer)).toEqual(['40', '0.8', '100']);
+    expect(movablePulley.relatedTopics).toEqual(['junior-mechanical-work', 'junior-mechanical-efficiency']);
+    expect(movablePulley.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/9-3-simple-machines'))).toBe(true);
+    expect(movablePulley.sources.some((source) => typeof source.url === 'string'
+      && source.url.includes('/9-5-simple-machines'))).toBe(true);
   });
 
-  it('十个主题都可从全局知识库按 ID 查到', () => {
+  it('十一个主题都可从全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of juniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
   });
