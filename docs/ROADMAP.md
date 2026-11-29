@@ -394,7 +394,7 @@
 - 在稳定、恒功率、各向同性理想点声源自由场的假设下，使用 `I=P/(4πr²)` 和 `β=10log₁₀(I/I₀)`，其中 `I₀=1.0×10⁻¹² W/m²`。默认 1.00 m 处 60.0 dB 对应 `1.00×10⁻⁶ W/m²`；距离加倍后为 `2.50×10⁻⁷ W/m²`、53.98 dB，声强级下降约 6.02 dB。声强级不等同声压级或主观响度。
 - 独立懒加载 SVG 展示理想球面扩散和联动读数，纯计算模型有边界与非法输入检查；三道练习答案与 OpenStax 来源、明确的非模拟范围记在[内容覆盖](docs/CONTENT-COVERAGE.md)及[公式审查](docs/FORMULA-REVIEW.md)。
 
-- 本地验收通过：TypeScript 构建检查、Vitest 105 个文件/674 项、根路径 Vite Production 构建和根路径生产预览 Chromium E2E 3/3；首页 67/32 计数、默认读数、距离加倍关系、三道练习、Hash 深链和 320 px 无溢出均通过。入口 JS 692.92 kB（gzip 208.92 kB），声强动画块 5.26 kB（gzip 2.25 kB）；仍有依赖注释和 Three.js 大分块警告。此处为本地结果，尚未包含 Production 部署。
+- 本地验收通过：TypeScript 构建检查、Vitest 105 个文件/674 项、根路径 Vite Production 构建和根路径生产预览 Chromium E2E 3/3；首页 67/32 计数、默认读数、距离加倍关系、三道练习、Hash 深链和 320 px 无溢出均通过。入口 JS 692.92 kB（gzip 208.92 kB），声强动画块 5.26 kB（gzip 2.25 kB）；仍有依赖注释和 Three.js 大分块警告。Cloudflare Pages Production 部署 ID `5b641eb7-54f6-4330-a516-f4f9a5b0bf85`，源提交 `7f47d358`；[部署别名](https://5b641eb7.mathphysics-3d.pages.dev)与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-sound-intensity-level)线上 Chromium 专项验收各 3/3。
 ## 上一批：回声测距——声音往返时间与距离
 
 - 新增初中物理草稿 `junior-echo-distance`；阶段五由 29 项增至 30 项，结构化记录由 64 条增至 65 条：小学数学 23、初中数学 4、高中数学 2、初中物理 30、高中物理 6，工程演示 0 项。记录保持 `draft`、`lastReviewed=null`，年级与教材映射、学科审核待核。
