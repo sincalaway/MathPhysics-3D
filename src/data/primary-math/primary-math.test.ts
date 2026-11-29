@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十二条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -39,8 +39,9 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart',
       'primary-simple-line-chart',
       'primary-whole-from-percent',
+      'primary-decimal-times-integer',
     ]);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(21);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(22);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -77,6 +78,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-average-meaning': '5',
       'primary-simple-bar-chart': '8',
       'primary-simple-line-chart': '22',
+      'primary-decimal-times-integer': '0.72',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
@@ -355,5 +357,24 @@ describe('阶段二小学数学首批内容', () => {
     expect(simpleLineChart?.exercises.map((exercise) => exercise.answer)).toEqual(['22', '8', '8']);
     expect(simpleLineChart?.sources.some((source) => source.url === 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs')).toBe(true);
     expect(simpleLineChart?.relatedTopics).toEqual(['primary-simple-bar-chart', 'primary-average-meaning']);
+  });
+
+  it('小数乘整数草稿按百分之一精确换算并保留明确演示边界', () => {
+    const decimalTimesInteger = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-times-integer');
+    expect(decimalTimesInteger).toMatchObject({
+      title: '小数乘整数：把小数转化为整数计算',
+      animationType: 'decimal-integer-multiplication-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(decimalTimesInteger?.formulaLatex).toBe('x=\\frac{10a+b}{100},\\quad P=nx=\\frac{n(10a+b)}{100}\\quad(n\\in\\mathbb{Z}_{\\ge0})');
+    expect(decimalTimesInteger?.parameters.map((parameter) => parameter.key)).toEqual(['tenths', 'hundredths', 'multiplier']);
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('0.00–0.99');
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('n=0');
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('不限制小数乘整数公式');
+    expect(decimalTimesInteger?.examples.map((example) => example.answer)).toEqual(['0.72', '1.52', '8.91', '0.30']);
+    expect(decimalTimesInteger?.exercises.map((exercise) => exercise.answer)).toEqual(['0.72', '1.52', '0.45']);
+    expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
   });
 });

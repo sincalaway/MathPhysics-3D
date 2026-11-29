@@ -568,3 +568,24 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 @media (max-width: 470px) {
   .simple-bar-chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Focused primary-math batch: decimal multiplied by a whole number. */
+.decimal-integer-multiplication-stage { align-items: stretch; }
+.decimal-integer-multiplication-svg { width: min(100%, 560px); max-height: 360px; }
+.decimal-integer-multiplication-svg .primary-svg-kicker { font-size: 17px; }
+.decimal-integer-multiplication-svg .primary-svg-label { font-size: 17px; }
+.decimal-integer-multiplication-svg .primary-svg-small { font-size: 13px; }
+.decimal-integer-multiplication-equation { font-size: 23px !important; font-weight: 700; }
+.decimal-integer-calculation { font-weight: 700; }
+.decimal-integer-group-chip { fill: rgba(121,191,230,.2); stroke: #79bfe6; stroke-width: 1.2; }
+.decimal-integer-plus { fill: #f0c66f; font-weight: 700; }
+.decimal-integer-whole-tile { fill: rgba(121,191,230,.34); stroke: #79bfe6; stroke-width: 1.2; }
+.decimal-integer-hundredth { fill: rgba(143,171,205,.08); stroke: rgba(143,171,205,.32); stroke-width: .6; }
+.decimal-integer-hundredth.is-filled { fill: #79bfe6; stroke: #d1f0ff; }
+.decimal-integer-multiplication-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.decimal-integer-multiplication-readout small { color: #91a5b5; font-size: 9px; }
+
+@media (max-width: 470px) {
+  .decimal-integer-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

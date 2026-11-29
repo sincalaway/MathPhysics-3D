@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Box, Circle, CircleDot, FunctionSquare, LineChart, Search, Sparkles, Square, Triangle, Waypoints, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Box, Calculator, Circle, CircleDot, FunctionSquare, LineChart, Search, Sparkles, Square, Triangle, Waypoints, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { topics } from '../data/topics';
 import { primaryMathGrades } from '../data/primary-math/curriculum';
@@ -24,6 +24,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'decimal-place-value-2d': Waypoints,
   'decimal-addition-2d': FunctionSquare,
   'decimal-subtraction-2d': FunctionSquare,
+  'decimal-integer-multiplication-2d': Calculator,
   'ratio-meaning-2d': Circle,
   'percent-meaning-2d': Circle,
   'percent-of-quantity-2d': Circle,
@@ -63,6 +64,7 @@ const animationLabels: Record<AnimationType, string> = {
   'decimal-place-value-2d': '小数位值与百分之一',
   'decimal-addition-2d': '小数加法数位对齐与进位',
   'decimal-subtraction-2d': '小数减法数位对齐与退位',
+  'decimal-integer-multiplication-2d': '小数转化为整数乘法模型',
   'ratio-meaning-2d': '比的意义与比值',
   'percent-meaning-2d': '百分数的意义与百分格模型',
   'percent-of-quantity-2d': '整体的百分之几',

@@ -1,0 +1,66 @@
+import { expect, test } from '@playwright/test';
+
+const topicPath = '/#/topic/primary-decimal-times-integer';
+const title = '小数乘整数：把小数转化为整数计算';
+const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
+
+test('小数乘整数可从首页进入，逐步展示百分之一换算和最大端点', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('38');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('22');
+  await page.getByRole('link', { name: title }).first().click();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-times-integer$/);
+  await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  await expect(page.getByRole('img', { name: /0\.24 × 3 = 0\.72/ })).toBeVisible();
+  const formula = page.getByRole('math', { name: /公式：x=/ });
+  await expect(formula).toHaveAttribute('aria-busy', 'false');
+  await expect(formula.locator('.katex-error')).toHaveCount(0);
+
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.press('Home');
+  await expect(page.getByTestId('decimal-integer-multiplication-stage')).toContainText('第 1 步');
+  await progress.press('End');
+  await expect(page.getByTestId('decimal-integer-multiplication-stage')).toContainText('第 4 步');
+  await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('72/100 = 0.72');
+  await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '72');
+
+  await parameter(page, 'tenths').fill('9');
+  await parameter(page, 'hundredths').fill('9');
+  await parameter(page, 'multiplier').fill('9');
+  await expect(page.getByRole('img', { name: /0\.99 × 9 = 8\.91/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '8');
+  await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '91');
+  await parameter(page, 'multiplier').fill('0');
+  await expect(page.getByText('乘数为 0，没有重复组，积为 0.00。')).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '0');
+
+  await page.getByRole('button', { name: '播放动画' }).click();
+  await expect(page.getByText('演示进行中')).toBeVisible();
+  await page.getByRole('button', { name: '暂停动画' }).click();
+  await page.getByRole('button', { name: '重置动画和参数' }).click();
+  await expect(progress).toHaveValue('0');
+  await expect(parameter(page, 'tenths')).toHaveValue('2');
+  await expect(parameter(page, 'hundredths')).toHaveValue('4');
+  await expect(parameter(page, 'multiplier')).toHaveValue('3');
+});
+
+test('320px 窄屏可提交三道练习，Hash 深链刷新保留草稿及默认参数', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(topicPath);
+  await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+  expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
+  const answers = page.getByRole('textbox', { name: '练习答案' });
+  await expect(answers).toHaveCount(3);
+  for (const [index, answer] of ['0.72', '1.52', '0.45'].entries()) {
+    await answers.nth(index).fill(answer);
+    await page.getByRole('button', { name: '检查答案' }).nth(index).click();
+  }
+  await expect(page.getByText('答对了')).toHaveCount(3);
+  await page.reload();
+  await expect(page).toHaveURL(/#\/topic\/primary-decimal-times-integer$/);
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  await expect(parameter(page, 'multiplier')).toHaveValue('3');
+  expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
+});

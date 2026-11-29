@@ -9,12 +9,12 @@ const readout = (page: import('@playwright/test').Page) =>
 const parameter = (page: import('@playwright/test').Page, key: string) =>
   page.locator(`#parameter-${key}`);
 
-test('首页显示 37 条/21 条并可进入连续百分比变化详情', async ({ page }) => {
+test('首页显示 38 条/22 条并可进入连续百分比变化详情', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('37');
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('21');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('38');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('22');
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-successive-percent-change$/);
