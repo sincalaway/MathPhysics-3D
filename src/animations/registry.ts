@@ -73,4 +73,5 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'movable-pulley-2d': lazy(() => import('./MovablePulleyAnimation')),
   'fixed-pulley-2d': lazy(() => import('./FixedPulleyAnimation')),
   'pulley-system-2d': lazy(() => import('./PulleySystemAnimation')),
+  'kinetic-friction-2d': lazy(() => import('./KineticFrictionAnimation')),
 };

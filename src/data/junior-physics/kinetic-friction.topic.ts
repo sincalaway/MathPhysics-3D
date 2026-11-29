@@ -1,0 +1,62 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorKineticFrictionTopic = {
+  id: 'junior-kinetic-friction',
+  title: '水平面上滑动物体的动摩擦力',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（常见编排参考）',
+  chapter: '力学 · 摩擦力 · 动摩擦',
+  formulaLatex: 'N=mg,\\qquad f_k\\approx\\mu_kN',
+  summary: '只研究物体已相对静止水平面滑动的阶段：在竖直方向无加速度且只有重力与支持力时，N=mg；以经验近似 fₖ≈μₖN 估算动摩擦力大小，方向与相对滑动相反。',
+  variables: [
+    { symbol: 'm', name: '滑动物体的质量', unit: 'kg；本演示 0.5–5 kg' },
+    { symbol: 'g', name: '近地重力加速度（固定取值）', unit: 'm/s²；取 9.8' },
+    { symbol: 'N', name: '水平面作用于物体的支持力大小', unit: 'N；本模型 N=mg' },
+    { symbol: 'μₖ', name: '这对接触表面的动摩擦因数', unit: '无量纲；本演示 0–1.2' },
+    { symbol: 'fₖ', name: '水平面作用于物体的动摩擦力大小', unit: 'N；经验近似 fₖ≈μₖN' },
+    { symbol: 'v_rel', name: '物体相对静止水平面的滑动方向', unit: '方向量；本演示只选向左或向右' },
+  ],
+  conditions: [
+    '仅讨论物体与静止、水平接触面之间已经发生相对滑动的阶段；不讨论物体尚未滑动时的静摩擦力，也不判断何时开始滑动。',
+    '竖直方向无加速度，且竖直方向只有重力和水平面的支持力时，N=mg；若存在额外竖直力或竖直加速度，不能直接用此关系。模型固定取 g=9.8 m/s²。',
+    '动摩擦力大小用 fₖ≈μₖN 作为常见经验近似；μₖ取决于接触表面组合，是无量纲量。公式不是所有材料、表面状态和速度下都精确成立；μₖ不被定义为必须小于 1。',
+    '摩擦力平行于接触面，方向与物体相对接触面的滑动方向相反。这里的方向不单独决定加速度；加速度须由所有外力的合力决定，本主题不计算。',
+    '动画质量 0.5–5 kg、动摩擦因数 0–1.2 是交互示例范围，不限制物理量的其他应用；箭头只示方向、不按力值缩放。讲解进度不表示真实时间、速度变化、位移或减速过程。',
+    '不模拟斜面、静摩擦、润滑/流体阻力、表面形变、速度依赖、摩擦生热、物体起停或完整运动过程。',
+  ],
+  derivation: [
+    '确认物体已经相对静止水平面滑动，因此研究的是动摩擦而不是静摩擦；先给出物体相对水平面的滑动方向。',
+    '水平面保持水平，物体竖直方向无加速度，且只有重力 mg 与支持力 N 作用于竖直方向。由竖直方向受力平衡，N=mg。',
+    '为这对接触表面选取动摩擦因数 μₖ；用常见的经验模型估算动摩擦力大小：fₖ≈μₖN。该关系是近似规律，不是对任意表面状态的精确普遍定律。',
+    '动摩擦力沿接触面，方向与相对滑动方向相反。若物体相对水平面向右滑，水平面对物体的摩擦力向左；反向滑动时方向也反转。',
+    '默认例取 m=2 kg、g=9.8 m/s²、μₖ=0.30，先得 N=mg=19.6 N，再估算 fₖ≈0.30×19.6 N=5.88 N。',
+  ],
+  parameters: [
+    { key: 'massKg', label: '滑动物体质量 m', min: 0.5, max: 5, step: 0.5, initial: 2, unit: 'kg' },
+    { key: 'kineticCoefficient', label: '动摩擦因数 μₖ', min: 0, max: 1.2, step: 0.05, initial: 0.3, unit: '' },
+    { key: 'slidingDirection', label: '物体相对水平面的滑动方向', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: -1, label: '向左' }, { value: 1, label: '向右' }] },
+  ],
+  animationType: 'kinetic-friction-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '质量为 2 kg 的物体在静止水平面上向右滑动，取 g=9.8 m/s²，接触面的动摩擦因数为 0.30。求支持力和动摩擦力的大小、方向。',
+    answer: 'N=19.6 N；fₖ≈5.88 N，方向向左',
+    explanation: '竖直方向无加速度且只有重力与支持力，所以 N=mg=2×9.8=19.6 N。动摩擦力大小按经验近似 fₖ≈μₖN=0.30×19.6=5.88 N。物体相对水平面向右滑，摩擦力方向向左。',
+  }],
+  exercises: [
+    { id: 'junior-kinetic-friction-1', prompt: '质量为 2 kg 的物体向右滑动，水平面的 μₖ=0.30，取 g=9.8 m/s²。动摩擦力大小约为多少牛？只输入数值。', answer: '5.88', explanation: 'N=mg=2×9.8=19.6 N；fₖ≈μₖN=0.30×19.6=5.88 N。方向向左，但本题只要求大小。' },
+    { id: 'junior-kinetic-friction-2', prompt: '质量为 5 kg 的物体已在水平面上滑动，μₖ=0.20，取 g=9.8 m/s²。动摩擦力大小约为多少牛？只输入数值。', answer: '9.8', explanation: 'N=mg=5×9.8=49 N；fₖ≈μₖN=0.20×49=9.8 N。' },
+    { id: 'junior-kinetic-friction-3', prompt: '质量为 1.5 kg 的物体向左滑动，μₖ=0.40，取 g=9.8 m/s²。动摩擦力的大小约为多少牛？只输入数值。', answer: '5.88', explanation: 'N=1.5×9.8=14.7 N；fₖ≈0.40×14.7=5.88 N。力的方向与向左的相对滑动相反，即向右；本题只要求大小。' },
+  ],
+  relatedTopics: ['junior-solid-pressure'],
+  curriculumTags: ['力学', '摩擦力', '动摩擦', '支持力', '受力分析'],
+  textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育课程范围参照，不据此声称本条已映射到具体年级或教材章节。' },
+    { label: 'OpenStax《University Physics Volume 1》§6.2 Friction', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-2-friction', note: '核对动摩擦定义为接触系统间相对运动时的摩擦、摩擦方向与相对运动相反，以及 fₖ=μₖN 的经验近似；教材指出该模型有适用例外。' },
+    { label: 'OpenStax《College Physics 2e》§5.1 Friction', url: 'https://openstax.org/books/college-physics-2e/pages/5-1-friction', note: '交叉核对已发生相对滑动时属于动摩擦、摩擦方向沿接触面且反向，并以水平面示例说明无竖直加速度时支持力等于物重；仅作关系参考。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;
