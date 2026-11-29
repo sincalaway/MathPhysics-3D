@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 31 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(31);
+  it('只录入边界清楚的代表主题，且共 32 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(32);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -37,6 +37,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-spring-elastic-potential-energy',
       'junior-echo-distance',
       'junior-sound-wave-speed-frequency-wavelength',
+      'junior-sound-intensity-level',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -433,7 +434,7 @@ describe('阶段五初中物理首批内容', () => {
     ]));
     expect(topic?.examples[0]?.answer).toContain('2.96 m');
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1.715', '700', '1.480']);
-    expect(topic?.relatedTopics).toEqual(['junior-echo-distance']);
+    expect(topic?.relatedTopics).toEqual(['junior-echo-distance', 'junior-sound-intensity-level']);
     expect(echoDistance?.relatedTopics).toContain(topic?.id);
     expect(topic?.sources.some((source) => source.url?.includes('/17-2-speed-of-sound-frequency-and-wavelength'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('/16-9-waves'))).toBe(true);
@@ -461,5 +462,32 @@ describe('阶段五初中物理首批内容', () => {
     expect(specificHeat?.sources.some((source) => source.url?.includes('courses.lumenlearning.com/suny-physics/chapter/14-2-temperature-change-and-heat-capacity'))).toBe(true);
     expect(specificHeat?.reviewStatus).toBe('draft');
     expect(specificHeat?.lastReviewed).toBeNull();
+  });
+
+  it('声强与分贝主题限定理想自由场点声源，核验平方反比和草稿状态', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-sound-intensity-level');
+    const soundWave = juniorPhysicsTopics.find((entry) => entry.id === 'junior-sound-wave-speed-frequency-wavelength');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('声音强度与分贝：距离平方反比');
+    expect(topic?.animationType).toBe('sound-intensity-level-2d');
+    expect(topic?.formulaLatex).toContain('\\frac{P}{A}');
+    expect(topic?.formulaLatex).toContain('\\log_{10}');
+    expect(topic?.conditions.join(' ')).toContain('各向同性理想点声源在自由场');
+    expect(topic?.conditions.join(' ')).toContain('I₀=1.0×10⁻¹² W/m²');
+    expect(topic?.conditions.join(' ')).toContain('不等同于声压级');
+    expect(topic?.conditions.join(' ')).toContain('忽略墙面反射、混响');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'referenceLevelDb', min: 40, max: 80, step: 5, initial: 60, unit: 'dB' }),
+      expect.objectContaining({ key: 'distanceM', min: 0.5, max: 8, step: 0.5, initial: 1, unit: 'm' }),
+    ]));
+    expect(topic?.examples[0]?.answer).toContain('2.50×10⁻⁷ W/m²');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['53.98', '3.01', '40']);
+    expect(topic?.relatedTopics).toEqual(['junior-echo-distance', 'junior-sound-wave-speed-frequency-wavelength']);
+    expect(soundWave?.relatedTopics).toContain(topic?.id);
+    expect(topic?.sources.some((source) => source.url?.includes('/17-3-sound-intensity-and-sound-level'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.endsWith('/17-section-summary'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.endsWith('/17-problems-exercises'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 });

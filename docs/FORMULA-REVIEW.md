@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 66 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 31 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距与声波关系主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 67 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 32 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系与声强分贝主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -78,6 +78,7 @@
 | `senior-uniform-electric-field-particle-motion` | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 电场沿 +y，`E≥0` 为场强大小、`q` 带符号；SI 分别为 C、N/C、kg；输入显示 nC、mg 并换算；忽略重力/磁场/阻力/边缘效应；只算到首次碰板或右端出场，角点归碰板；`q=0` 或 `E=0` 时水平直线 | 草稿 |
 | `junior-echo-distance` | `vtₑ=2d`；`d=vtₑ/2`；`tₑ=2d/v` | `d` 是声源到固定反射面的单程距离，`tₑ` 包含去程与回程；假设声源静止、反射面固定、同一介质内声速已知且恒定，忽略反射/接收延迟。声速随介质、温度等条件变化；`343 m/s` 仅为空气约 20°C 的近似示例。默认 `343×0.40/2=68.6 m`、总路程 `137.2 m`；方法与速度边界参考 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) 和 [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound) | 草稿 |
 | `junior-sound-wave-speed-frequency-wavelength` | `v=fλ`；`λ=v/f`；`f=v/λ`；由 `v=λ/T`、`f=1/T` 得到 | 研究周期性纵向声波；`f` 是声源频率，`λ` 是相邻同相位置（如相邻压缩区）间距，不是介质质点的运动路程。固定介质/温度下把 `v` 近似视为常量；约 20°C 空气 `343 m/s`、淡水 `1480 m/s` 均为代表值。默认 `f=500 Hz` 分别得 `λ=0.686 m`、`2.960 m`；频率范围 `200–1000 Hz` 仅为演示范围，不模拟频散、声强、衰减、反射或完整介质边界过程。来源：[OpenStax College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)、[§16.9](https://openstax.org/books/college-physics-2e/pages/16-9-waves) 与 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength) | 草稿 |
+| `junior-sound-intensity-level` | `I=P/A`；理想各向同性点声源自由场 `A=4πr²`，因此 `I=P/(4πr²)`、`I₂/I₁=(r₁/r₂)²`；`β=10log₁₀(I/I₀)`；`β₂−β₁=20log₁₀(r₁/r₂)` | `I₀=1.0×10⁻¹² W/m²`；参考声强级 `β₁` 用于反算 1.00 m 处参考强度。仅限恒定声功率、稳定各向同性理想点源及自由场；默认 `60.0 dB→1.00×10⁻⁶ W/m²`，距离加倍后为 `2.50×10⁻⁷ W/m²`、`53.98 dB`，差值 `−6.0206 dB`。强度级不是声压级或主观响度；不推及反射房间、吸收、背景噪声或多声源。通用关系参考 [OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)，平方反比在所列几何和能量假设下推导；记录为草稿，不代表课程/教材映射或学科审签 | 草稿 |
 
 ## 练习与关键数值复算
 
@@ -130,7 +131,8 @@
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：Vitest 为 24 个测试文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行 17 项，均通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径构建入口为 476.95 KB（gzip 147.72 KB），上一批新增动画分块为 7.95 KB（gzip 2.78 KB）；构建仍提示 Zod 依赖源码注释位置以及长方体 3D 懒加载分块 891.07 KB（gzip 239.29 KB）的警告。以上不是教师或学科专家审核。
 - 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；小数加法单元测试覆盖无进位、连续进位、末尾零和范围；小数减法测试覆盖借位、不借位、零差、负差提示、参数边界和非法数字。浏览器测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，当前 66 条记录全部保持 `draft`，其中初中物理 31 条；没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 在补齐适用教材版本、来源核验和人工审核记录前，当前 67 条记录全部保持 `draft`，其中初中物理 32 条；没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 当前声强分贝主题的本地 TypeScript 检查、全套 674 项 Vitest、根路径 Production 构建和主题专项 Chromium E2E 3/3 均通过；默认值与距离加倍结果已在模型、SVG 和浏览器中交叉验证。该自动化验证不等同课程/教材映射或学科审签。Production 部署与正式域名验收完成后另记。
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 

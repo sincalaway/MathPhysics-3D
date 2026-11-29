@@ -46,7 +46,7 @@ export const juniorSoundWaveRelationTopic: Topic = {
     { id: 'junior-sound-wave-relation-2', prompt: '空气中声速取 343 m/s，测得波长为 0.490 m。声源频率是多少赫兹？请输入数值。', answer: '700', explanation: 'f=v/λ=343/0.490=700 Hz。' },
     { id: 'junior-sound-wave-relation-3', prompt: '约 20°C 的淡水中声速取 1480 m/s，声源频率为 1000 Hz。波长是多少米？请输入数值。', answer: '1.480', explanation: 'λ=v/f=1480/1000=1.480 m。' },
   ],
-  relatedTopics: ['junior-echo-distance'],
+  relatedTopics: ['junior-echo-distance', 'junior-sound-intensity-level'],
   curriculumTags: ['声现象', '声音的传播', '波速', '频率', '波长', '纵波'],
   textbookVersions: ['年级、教材版本和课程单元对应关系待核；OpenStax 来源只用于核对物理关系，不代表中国教材映射。'],
   sources: [
