@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-当前最新批次 54 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 19 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+当前最新批次 55 条结构化知识记录均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 20 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。历史自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。上一批漂浮与悬浮平衡主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -47,6 +47,8 @@
 | `junior-density` | `ρ=m/V`；排水法 `V=V₁−V₀` | m 用 g、V 用 cm³ 时结果为 g/cm³；SI 换算 `1 g/cm³=1000 kg/m³`；V 必须大于 0；排水法限定不溶、不吸水且可完全浸没固体 | 草稿 |
 | `junior-plane-mirror-reflection` | `θᵢ=θᵣ` | 入射角、反射角都相对入射点法线测量；动画控制范围 0°–75°；公式针对理想光滑平面镜的镜面反射 | 草稿 |
 | `junior-plane-mirror-image` | `dᵢ=dₒ`；`hᵢ=hₒ` | 理想平面镜、镜前直立物体；距离沿垂直镜面的方向测量；像正立、等大、镜后虚像，不能投屏；真实反射光线未在镜后汇聚；动画范围不是公式限制 | 草稿 |
+| `junior-converging-lens-real-image` | `1/f=1/dₒ+1/dᵢ`；`dᵢ=fdₒ/(dₒ−f)`；`m=hᵢ/hₒ=−dᵢ/dₒ`；`hᵢ=mhₒ` | 仅为空气中的理想薄凸透镜且 `dₒ>f`；因此 `dᵢ>0`、`m<0`，实像在透镜另一侧且倒立；`dₒ=f` 时像在无穷远，不是有限像距；控件范围不是公式限制 | 草稿 |
+| `junior-converging-lens-virtual-image` | `1/f=1/dₒ+1/dᵢ`；`dᵢ=fdₒ/(dₒ−f)`；`m=hᵢ/hₒ=−dᵢ/dₒ`；`hᵢ=mhₒ` | 仅为空气中的理想薄凸透镜且 `0<dₒ<f`；因此 `dᵢ<0`、`m>1`、`hᵢ>0`，像为物体同侧正立放大虚像、不能投屏；`dₒ=f` 时像在无穷远，不是有限像距；控件范围不是公式限制；真实折射光线与反向延长线须区分 | 草稿 |
 | `junior-ohms-law` | `U=IR`；`I=U/R` | U 用 V、R 用 Ω、I 用 A；要求欧姆导体且工作条件（特别是温度）使 R 可视为常数；理想单回路忽略导线电阻和电源内阻 | 草稿 |
 | `junior-series-parallel-circuit`（上一批） | 串联：`Rₛ=R₁+R₂`、`I=I₁=I₂`、`U=U₁+U₂`、`Uᵢ=IRᵢ`；并联：`1/Rₚ=1/R₁+1/R₂`、`U=U₁=U₂`、`I=I₁+I₂`、`Iᵢ=U/Rᵢ` | 两只正电阻、条件不变的欧姆元件和理想直流电源；仅纯串联或纯并联；忽略导线电阻与电源内阻。动画范围 U=1–12 V、R₁/R₂=10–60 Ω（步长 5 Ω）不是公式限制 | 草稿 |
 | `junior-electric-power-energy` | `I=U/R`；`P=UI`；欧姆电阻中 `P=I²R=U²/R`；恒功率 `E=PΔt`；`1 Wh=3600 J`、`1 kWh=3.6×10⁶ J` | 理想直流源与单个稳态、阻值恒定的欧姆电阻；`P=UI` 为该负载吸收功率，后两种电阻改写式不能推广到任意器件；`E=PΔt` 仅在功率恒定区间适用；min 必须换算为 s；忽略内外电阻、瞬态和温升 | 草稿 |
@@ -113,7 +115,7 @@
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：Vitest 为 24 个测试文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行 17 项，均通过；`VITE_BASE_PATH=/ npm run build` 成功。根路径构建入口为 476.95 KB（gzip 147.72 KB），上一批新增动画分块为 7.95 KB（gzip 2.78 KB）；构建仍提示 Zod 依赖源码注释位置以及长方体 3D 懒加载分块 891.07 KB（gzip 239.29 KB）的警告。以上不是教师或学科专家审核。
 - 自动化测试覆盖记录 Schema、唯一 ID、学段目录、课程来源、关联知识、搜索、关键计算、动画读数、练习提交和应用路由；小数加法单元测试覆盖无进位、连续进位、末尾零和范围；小数减法测试覆盖借位、不借位、零差、负差提示、参数边界和非法数字。浏览器测试只覆盖桌面 Chromium CSS 视口和界面/键盘交互，不能替代课程映射、教师审核或真实移动设备、触控及读屏验收。
 - 测试能发现代码、数值和数据字段不一致，不能代替教材核对、课程模块映射、定义边界审查、教学适切性判断或教师/学科专家审核。
-- 在补齐适用教材版本、来源核验和人工审核记录前，当前 53 条记录全部保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
+- 在补齐适用教材版本、来源核验和人工审核记录前，当前 55 条记录全部保持 `draft`；当前没有任何条目标记为 `checked` 或 `verified`，各条 `lastReviewed` 仍为 `null`。上一批液体压强的本地自动化、开发与根路径生产预览验收通过，Cloudflare Pages 正式部署 ID `4fcdf514-3e9d-4670-adf0-4a8d88cd961c`，正式域名 Chromium 浏览器验收 58 项通过。上一批已完成的自动化验证和生产构建不等同学科、教材、真实移动设备触控或读屏审核。二次函数、小数加法、小数减法、比值和百分数主题的公开方法来源与自动测试均未替代人工学科审核。各物理公式来源记录于具体知识记录与内容覆盖清单。
 - **历史 `primary-percent-change`**：`Δ=|N−O|`，`r=Δ/O×100%`，要求同类同单位 `O>0、N≥0`；`N>O` 标注增加，`N<O` 标注减少，`N=O` 为 0%，`N=0` 时减少为 100%，`O=0` 不适用。动画范围 `O=20–100、N=0–200`，默认 `60→90` 为 50%，端点 `20→200` 为 900%。方法参考 [OpenStax §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射；`draft`、`lastReviewed=null`。
 
 
@@ -250,10 +252,17 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 验证：严格类型检查通过；Vitest 74 个文件、421 项；开发版与根路径生产预览各 94 项 Chromium 测试通过；正式站主题定向 3 项通过。Cloudflare Pages Production deployment ID `33f70a37-cb32-46b0-aae3-bb4fb7d4d78e`。自动化和来源交叉核对不等于教师/学科专家审核。
 
-## 当前批次：理想凸透镜焦距外成实像
+## 上一批：理想凸透镜焦距外成实像
 
 `junior-converging-lens-real-image` 保持 `draft`、`lastReviewed=null`。范围仅为空气中的理想薄凸透镜、正焦距及 `dₒ>f`；交互滑块取 `f=0.5–1.0 m`、`dₒ=1.5–4.0 m`、`hₒ=0.5–2.0 m`，故所有组合都处于焦距外。薄透镜方程 `1/f=1/dₒ+1/dᵢ` 得 `dᵢ=f dₒ/(dₒ−f)>0`；正像距表示透镜另一侧的真实交点。由物像相似三角形，`m=hᵢ/hₒ=−dᵢ/dₒ`，`hᵢ=m hₒ`；负号表示倒立，`|m|` 的大小区分放大、等大和缩小。默认 `f=1 m、dₒ=2 m、hₒ=1 m`，结果 `dᵢ=2 m、hᵢ=−1 m、m=−1`。当 `f<dₒ<2f` 时实像放大，当 `dₒ=2f` 时等大，当 `dₒ>2f` 时缩小；`dₒ=f` 的平行出射/无穷远像、`dₒ<f` 的正立虚像及发散透镜均不在本主题范围。动画只作二维近轴主光线示意，不模拟厚透镜、像差、色散、有限孔径、光强或真实清晰度。
 
 方法来源：[OpenStax College Physics 2e §25.6 Image Formation by Lenses](https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses)、[OpenStax Physics §16.3 Lenses](https://openstax.org/books/physics/pages/16-3-lenses)、[OpenStax University Physics Volume 3 §2.4 Thin Lenses](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses)。教育部课程标准仅作课程范围参照，不据此声称教材版本、年级或单元映射已经确认。
 
 验收：严格类型检查；Vitest 76 个文件、444 项；全量开发版及根路径生产预览各 97 项；正式域名与部署别名各 3 项线上 Chromium 主题测试通过。Cloudflare Pages Production deployment ID `c27d8ceb-d4cc-4f0e-a2c9-43522e51e229`。来源核对和自动化结果不等于人工学科审核。
+
+
+## 当前批次公式核对：凸透镜焦距内虚像
+
+`junior-converging-lens-virtual-image` 从 `1/f=1/dₒ+1/dᵢ` 整理得到 `dᵢ=fdₒ/(dₒ−f)`。对会聚透镜 `f>0` 且 `0<dₒ<f`，分母为负，所以 `dᵢ<0`；带符号放大率 `m=−dᵢ/dₒ=f/(f−dₒ)>1`，像高 `hᵢ=mhₒ>0`（直立物体 `hₒ>0`），对应物体同侧正立放大的虚像。默认值复算：`dᵢ=1×0.20/(0.20−1)=−0.25 m`，`m=−(−0.25)/0.20=1.25`，`hᵢ=1.25×1=1.25 m`。练习复算：`10 cm、5 cm→−10 cm`；`12 cm、4 cm→m=1.5`；物高 `2 cm` 时像高 `4 cm`。`dₒ=f` 使分母为零，代表平行出射、像在无穷远，必须排除有限虚像结果。方法参考 [OpenStax College Physics 2e §25.6](https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses)、[OpenStax Physics §16.3](https://openstax.org/books/physics/pages/16-3-lenses) 和 [University Physics Volume 3 §2.4](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses)；它们只作通用公式/符号约定参考，不代表中国教材映射或学科专家审签。记录仍为 `draft`、`lastReviewed=null`。
+
+本批自动化验收：严格类型检查通过；Vitest 78 个文件、468 项通过；Chromium 开发和根路径生产预览各 100 项通过。Production 部署 ID `96f30075-1509-4795-85e7-7739ad095a61`；正式站与部署别名的主题定向浏览器检查通过。自动化不替代教师审核、真实设备触控或读屏验证。

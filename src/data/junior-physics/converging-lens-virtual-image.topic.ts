@@ -1,0 +1,63 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorConvergingLensVirtualImageTopic: Topic = {
+  id: 'junior-converging-lens-virtual-image',
+  title: '理想凸透镜成像：物体位于焦距内',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级常见编排参考',
+  chapter: '光现象 · 透镜成像',
+  formulaLatex: '\\frac{1}{f}=\\frac{1}{d_{\\mathrm{o}}}+\\frac{1}{d_{\\mathrm{i}}},\\qquad m=\\frac{h_{\\mathrm{i}}}{h_{\\mathrm{o}}}=-\\frac{d_{\\mathrm{i}}}{d_{\\mathrm{o}}}',
+  summary: '空气中的理想薄凸透镜，当直立物体位于焦点与透镜之间时，折射光仍发散；其反向延长线在物体同侧相交，形成正立、放大的虚像。',
+  variables: [
+    { symbol: 'f', name: '会聚透镜焦距（正值）', unit: 'm' },
+    { symbol: 'dₒ', name: '物体到透镜中心的距离', unit: 'm' },
+    { symbol: 'dᵢ', name: '有符号像距（虚像为负，位于物体同侧）', unit: 'm' },
+    { symbol: 'hₒ', name: '物体高度（光轴上方取正）', unit: 'm' },
+    { symbol: 'hᵢ', name: '带符号的像高（正立像为正）', unit: 'm' },
+    { symbol: 'm', name: '带符号的线放大率 hᵢ/hₒ', unit: '无量纲' },
+  ],
+  conditions: [
+    '只讨论空气中的理想薄凸透镜（会聚透镜），焦距 f>0，直立物体在透镜前；物距严格满足 0<dₒ<f。交互范围 f=0.5–1.0 m、dₒ=0.1–0.3 m、hₒ=0.5–2.0 m，确保所有控件组合都在焦距以内。',
+    '薄透镜公式为 1/f=1/dₒ+1/dᵢ；当 0<dₒ<f 时 dᵢ<0，像在物体同侧，是虚像，不能投射到屏幕。',
+    '线放大率 m=hᵢ/hₒ=−dᵢ/dₒ>1；正号表示像正立，绝对值大于 1 表示放大，所以带符号像高 hᵢ=m hₒ>0。',
+    '透镜后的真实折射光线彼此发散，不在像点实际相交；它们的反向延长线在物体同侧相交，定位虚像。反向延长线不是实际传播的光线。',
+    'dₒ=f 时折射光平行、像在无穷远，不属于有限位置虚像；dₒ>f 为焦距外实像，属于相关主题而非本主题。发散透镜也不在范围内。',
+    '动画使用三条近轴主光线：平行光轴的入射线经像侧焦点折射；经光心的光线近似不偏折；入射直线反向延长线通过物侧焦点的光线折射后平行光轴。图形为二维理想光路示意，不模拟透镜厚度、色差、像差、有限孔径、光强或实际清晰度。',
+  ],
+  derivation: [
+    '由薄透镜方程 1/f=1/dₒ+1/dᵢ，整理得 dᵢ=f dₒ/(dₒ−f)。当 0<dₒ<f 时分母为负，因此 dᵢ<0，表示像在透镜与物体的同一侧。',
+    '从物体顶端发出的平行光轴光线经透镜后向像侧焦点折射；物体在焦点以内，折射光仍向远离光轴方向发散。',
+    '通过透镜光心的近轴光线近似不偏折。两条实际折射光线发散，但沿传播方向反向延长后交于物体同侧的像点，因此像是虚像而不能直接投屏。',
+    '由物像相似三角形，m=hᵢ/hₒ=−dᵢ/dₒ=f/(f−dₒ)>1；正号表示像正立，且像高 hᵢ=m hₒ 大于物高。',
+    '第三条主光线的入射直线若向后延长会通过物侧焦点，透镜后折射为平行光轴；它的反向延长线也经过同一虚像位置。',
+  ],
+  parameters: [
+    { key: 'focalLength', label: '焦距 f', min: 0.5, max: 1, step: 0.1, initial: 1, unit: 'm' },
+    { key: 'objectDistance', label: '物距 dₒ', min: 0.1, max: 0.3, step: 0.05, initial: 0.2, unit: 'm' },
+    { key: 'objectHeight', label: '物高 hₒ', min: 0.5, max: 2, step: 0.5, initial: 1, unit: 'm' },
+  ],
+  animationType: 'converging-lens-virtual-image-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '理想薄凸透镜焦距为 1.0 m，物体高 1.0 m，置于透镜前 0.20 m。求有符号像距、带符号像高，并说明像的性质。',
+    answer: '像距 −0.25 m；像高 1.25 m；正立、放大的虚像',
+    explanation: 'dᵢ=f dₒ/(dₒ−f)=1.0×0.20/(0.20−1.0)=−0.25 m。m=−dᵢ/dₒ=1.25，hᵢ=m hₒ=1.25 m；负像距表示虚像位于物体同侧，正放大率与正像高表示正立且放大。',
+  }],
+  exercises: [
+    { id: 'junior-converging-lens-virtual-image-1', prompt: '薄凸透镜焦距为 10 cm，物距为 5 cm。有符号像距是多少厘米？请输入数值。', answer: '-10', explanation: 'dᵢ=f dₒ/(dₒ−f)=10×5/(5−10)=−10 cm；负号表示像在物体同侧，是虚像。' },
+    { id: 'junior-converging-lens-virtual-image-2', prompt: '薄凸透镜焦距为 12 cm，物距为 4 cm。带符号放大率 m 是多少？请输入数值。', answer: '1.5', explanation: 'dᵢ=12×4/(4−12)=−6 cm，因此 m=−dᵢ/dₒ=−(−6)/4=1.5，表示正立放大。' },
+    { id: 'junior-converging-lens-virtual-image-3', prompt: '薄凸透镜焦距为 10 cm，物距为 5 cm，物高为 2 cm。带符号像高是多少厘米？请输入数值。', answer: '4', explanation: 'dᵢ=−10 cm，m=−dᵢ/dₒ=2，故 hᵢ=m hₒ=2×2=4 cm；像为正立、放大的虚像。' },
+  ],
+  relatedTopics: ['junior-converging-lens-real-image', 'junior-refraction'],
+  curriculumTags: ['光现象', '透镜成像', '凸透镜', '薄透镜', '虚像', '放大率'],
+  textbookVersions: ['义务教育物理课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；具体教材版本、年级和单元仍待核。' },
+    { label: 'OpenStax《College Physics 2e》§25.6 Image Formation by Lenses', url: 'https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses', note: '核对会聚透镜焦内物体形成同侧正立、放大虚像，像距为负且不能投屏，以及三条作图主光线；不代表中国教材映射或人工学科审核。' },
+    { label: 'OpenStax《Physics》§16.3 Lenses', url: 'https://openstax.org/books/physics/pages/16-3-lenses', note: '交叉核对 f>0、dₒ<f 时为虚像、dᵢ<0、m>1；仅作方法参考。' },
+    { label: 'OpenStax《University Physics Volume 3》§2.4 Thin Lenses', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses', note: '交叉核对 dₒ<f 时像距为负、像位于物体同侧且正立；仅作方法参考。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

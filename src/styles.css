@@ -858,8 +858,17 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .converging-lens-readouts > div:nth-child(5) strong,.converging-lens-readouts > div:nth-child(6) strong { color: #c2baff; }
 .converging-lens-classification { margin: 0; padding: 8px 10px; border: 1px solid rgba(182,170,255,.2); border-radius: 5px; color: #d2cbff; background: rgba(182,170,255,.045); font-size: 10px; line-height: 1.55; }
 .converging-lens-step { margin: 0; padding: 7px 9px; border: 1px solid rgba(112,216,192,.22); border-radius: 5px; color: #70d8c0; background: rgba(112,216,192,.05); font-size: 10px; line-height: 1.55; }
+.converging-lens-virtual-visual { max-height: 320px; }
+.converging-lens-virtual-object { stroke: #73c8ff; stroke-width: 4; stroke-linecap: round; }
+.converging-lens-virtual-object-arrow { fill: none; stroke: #73c8ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.converging-lens-virtual-image { stroke: #c2baff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 4; }
+.converging-lens-virtual-image-arrow { fill: none; stroke: #c2baff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.converging-lens-virtual-ray { stroke: #70d8c0; stroke-width: 2.2; stroke-linecap: round; }
+.converging-lens-virtual-ray--central { stroke: #ffd070; }
+.converging-lens-virtual-extension { stroke: #c2baff; stroke-width: 1.8; stroke-dasharray: 7 5; opacity: .82; }
+.converging-lens-virtual-stage .converging-lens-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media (max-width: 760px) { .converging-lens-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } }
-@media (max-width: 470px) { .converging-lens-stage { gap: 7px; }.converging-lens-visual { max-height: 205px; }.converging-lens-readouts { gap: 5px; }.converging-lens-readouts > div { padding: 7px 5px; }.converging-lens-readouts span { font-size: 8px; }.converging-lens-readouts strong,.converging-lens-classification,.converging-lens-step { font-size: 8px; }.converging-lens-ray-label { font-size: 8px; } }
+@media (max-width: 470px) { .converging-lens-stage { gap: 7px; }.converging-lens-visual { max-height: 205px; }.converging-lens-virtual-visual { max-height: 205px; }.converging-lens-readouts { gap: 5px; }.converging-lens-readouts > div { padding: 7px 5px; }.converging-lens-readouts span { font-size: 8px; }.converging-lens-readouts strong,.converging-lens-classification,.converging-lens-step { font-size: 8px; }.converging-lens-ray-label { font-size: 8px; } }
 
 /* Junior physics: plane-mirror image geometry, with real reflected rays kept in front of the mirror. */
 .plane-mirror-image-stage { gap: 9px; }

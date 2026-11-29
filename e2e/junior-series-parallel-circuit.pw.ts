@@ -5,12 +5,12 @@ const title = '串联与并联电路中的电流、电压关系';
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('series-parallel-readout');
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 54 条/23 条，初中物理十九项中列出串并联主题并可进入详情', async ({ page }) => {
+test('首页显示 55 条/23 条，初中物理二十项中列出串并联主题并可进入详情', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('54');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('55');
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('23');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有19项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有20项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-series-parallel-circuit$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
