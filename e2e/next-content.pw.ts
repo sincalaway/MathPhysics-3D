@@ -210,12 +210,36 @@ test('小数加法逐列展示进位、双向混合精度切换、非零整数�
   await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
   await expect(page.getByRole('img', { name: /6\.68 \+ 5\.57 = 12\.25/ })).toBeVisible();
 
+  const additionMode3 = page.getByRole('button', { name: '都到十分位' });
+  await additionMode3.click();
+  await expect(additionMode3).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#parameter-hundredthsA')).toHaveCount(0);
+  await expect(page.locator('#parameter-hundredthsB')).toHaveCount(0);
+  await expect(page.locator('#parameter-tenthsA')).toHaveValue('6');
+  await expect(page.locator('#parameter-tenthsB')).toHaveValue('5');
+  await expect(page.getByText(/双十分位精度：6\.6\+5\.5。把两个加数的百分位都补 0/)).toBeVisible();
+  await expect(page.getByText('12.10').first()).toBeVisible();
+  await expect(page.getByRole('img', { name: /6\.6 \+ 5\.5 = 12\.10.*加数 A、B 的百分位缺位，补 0 后计算/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-addition-padded-zero')).toHaveText('0');
+  await expect(page.getByTestId('decimal-addition-padded-zero-b')).toHaveText('0');
+  await page.getByRole('slider', { name: '动画进度' }).fill('1');
+  await expect(page.getByRole('img', { name: /结果：6\.6 \+ 5\.5 = 12\.10/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('完整的和12.10');
+
   await page.locator('#answer-decimal-addition-1').fill('5.80');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
   await page.locator('#answer-decimal-addition-5').fill('12.18');
   await page.getByRole('button', { name: '检查答案' }).nth(4).click();
   await expect(page.getByText('答对了')).toHaveCount(2);
+  await page.locator('#answer-decimal-addition-6').fill('12.10');
+  await page.getByRole('button', { name: '检查答案' }).nth(5).click();
+  await expect(page.getByText('答对了')).toHaveCount(3);
+
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveValue('8');
+  await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
+  await expect(page.getByRole('img', { name: /6\.68 \+ 5\.57 = 12\.25/ })).toBeVisible();
 
   await page.goto('/#/topic/primary-decimal-addition');
   await page.reload();

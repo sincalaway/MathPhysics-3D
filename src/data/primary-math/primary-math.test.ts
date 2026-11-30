@@ -109,7 +109,8 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalAddition?.animationType).toBe('decimal-addition-2d');
     expect(decimalAddition?.formulaLatex).toBe('\\begin{aligned}x&=m+\\frac{a}{10}+\\frac{b}{100}\\\\y&=n+\\frac{c}{10}+\\frac{d}{100}\\\\x+y&=m+n+\\frac{a+c}{10}+\\frac{b+d}{100}\\end{aligned}');
     expect(decimalAddition?.parameters.map((parameter) => parameter.key)).toEqual(['precisionMode', 'wholeA', 'tenthsA', 'hundredthsA', 'wholeB', 'tenthsB', 'hundredthsB']);
-    expect(decimalAddition?.parameters[0].choices).toEqual([{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }]);
+    expect(decimalAddition?.parameters[0]).toMatchObject({ min: 0, max: 3, step: 1 });
+    expect(decimalAddition?.parameters[0].choices).toEqual([{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }, { value: 3, label: '都到十分位' }]);
     expect(decimalAddition?.parameters.find((parameter) => parameter.key === 'hundredthsA')?.visibleWhen).toEqual([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 2 }]);
     expect(decimalAddition?.parameters.find((parameter) => parameter.key === 'hundredthsB')?.visibleWhen).toEqual([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 1 }]);
     expect(TopicSchema.safeParse(decimalAddition).success).toBe(true);
@@ -118,10 +119,11 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalAddition?.conditions.join(' ')).toContain('1.00–9.99');
     expect(decimalAddition?.conditions.join(' ')).toContain('加数 A 到十分位/B 到百分位');
     expect(decimalAddition?.conditions.join(' ')).toContain('加数 A 到百分位/B 到十分位');
+    expect(decimalAddition?.conditions.join(' ')).toContain('双十分位');
     expect(decimalAddition?.conditions.join(' ')).toContain('每满 10 个一进 1 个十');
     expect(decimalAddition?.textbookVersions.join(' ')).toContain('不代表标准原句');
-    expect(decimalAddition?.examples.map((example) => example.answer)).toEqual(['6.55', '5.85', '12.25', '5.80', '19.98', '12.17', '12.18']);
-    expect(decimalAddition?.exercises.map((exercise) => exercise.answer)).toEqual(['5.80', '12.25', '19.98', '12.17', '12.18']);
+    expect(decimalAddition?.examples.map((example) => example.answer)).toEqual(['6.55', '5.85', '12.25', '5.80', '19.98', '12.17', '12.18', '12.10']);
+    expect(decimalAddition?.exercises.map((exercise) => exercise.answer)).toEqual(['5.80', '12.25', '19.98', '12.17', '12.18', '12.10']);
     expect(decimalAddition?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
     expect(decimalAddition?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalAddition?.reviewStatus).toBe('draft');

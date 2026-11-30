@@ -43,6 +43,16 @@ describe('小数加法逐列进位动画', () => {
     expect(screen.getByText(/加数 B 只到十分位.*5\.5 = 5\.50/)).toBeInTheDocument();
   });
 
+  it('模式 3 将 A、B 都显示为十分位，两个百分位均补 0 且保留两位小数结果', () => {
+    render(<DecimalAdditionAnimation {...props} params={{ precisionMode: 3, wholeA: 6, tenthsA: 6, hundredthsA: 9, wholeB: 5, tenthsB: 5, hundredthsB: 8 }} />);
+    expect(screen.getByRole('img', { name: /6\.6 \+ 5\.5 = 12\.10.*加数 A、B 的百分位缺位，补 0 后计算/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-addition-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByTestId('decimal-addition-padded-zero-b')).toHaveTextContent('0');
+    expect(screen.getAllByText('补 0')).toHaveLength(2);
+    expect(screen.getByText('12.10')).toBeInTheDocument();
+    expect(screen.getByText(/双十分位模式：加数 A、B 都只到十分位/)).toBeInTheDocument();
+  });
+
   it('按百分位、十分位、个位、十位的顺序逐步揭示数字与进位', () => {
     const { rerender } = render(<DecimalAdditionAnimation {...props} progress={0.49} />);
     expect(screen.getByTestId('decimal-column-hundredths')).toHaveAttribute('data-active', 'true');

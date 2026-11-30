@@ -34,7 +34,7 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(TopicSchema.safeParse(withCondition('hundredthsA', 0)).success).toBe(false);
     expect(TopicSchema.safeParse(withCondition('wholeA', 1)).success).toBe(false);
     expect(TopicSchema.safeParse(withCondition('precisionMode', 2)).success).toBe(true);
-    expect(TopicSchema.safeParse(withCondition('precisionMode', 3)).success).toBe(false);
+    expect(TopicSchema.safeParse(withCondition('precisionMode', 3)).success).toBe(true);
   });
 
   it('多个显隐条件按可选项处理，且每一个条件都必须有效', () => {
