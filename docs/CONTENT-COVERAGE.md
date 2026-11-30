@@ -1,12 +1,18 @@
 # 知识内容覆盖清单
 
-## 最新批次：小数乘小数 B 十分位混合模式
+## 最新批次：小数乘小数双十分位模式
+既有草稿现支持四种输入精度组合，新增两个因数均以十分位输入的模式及 `0.6×0.3=0.1800` 示例、练习；总计仍为 81 条记录，其中小学数学 28 条。因数 0–1、四位积和面积格仅为图示范围，课程映射及学科审核待核。
+
+代码提交 `4c2dd346666f38d5b8fbabbb041e060c5aa5564c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f9965cec-897f-4381-988c-589a3c7586aa`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://f9965cec.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。严格 TypeScript 检查、Vitest 889 项、根路径 Production 构建、开发与 Production 预览 Chromium E2E 各 177/177、本地目标及正式/部署域名线上目标各 3/3 通过；主题保持草稿。
+
+
+## 上一批：小数乘小数 B 十分位混合模式
 既有草稿支持双百分位及两种单边十分位混合模式，新增 `0.24×0.3=0.0720` 示例与练习，未增加知识点；81 条记录中小学数学 28 条，年级/教材映射及学科审核待核。
 
-代码提交 `087631cacdf1a5bcd8c7c22fed4f24d26cc4738d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fc8defb7-c574-4138-a8c5-4d9b99b6b9ac`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://fc8defb7.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查、Vitest 140 个文件/887 项、根路径 Production 构建、开发与 Production 预览 Chromium E2E 各 176/176 均通过；正式站与别名线上专项各 2/2 通过，涵盖三种精度模式、两侧滑块切换和原值恢复、补零、零/满格、五道练习、320/390/1265 px 视口与 Hash 刷新。构建仍有既有依赖注释及大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+代码提交 `087631cacdf1a5bcd8c7c22fed4f24d26cc4738d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fc8defb7-c574-4138-a8c5-4d9b99b6b9ac`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://fc8defb7.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。严格类型检查、Vitest 140 个文件/887 项、根路径 Production 构建、开发与 Production 预览 Chromium E2E 各 176/176 均通过；当时正式站与别名线上专项各 2/2 通过。
 
 
-## 上一批：混合精度小数乘小数
+## 更早批次：混合精度小数乘小数
 既有 `primary-decimal-times-decimal` 草稿新增 A 十分位/B 百分位模式与 `0.6×0.36=0.2160` 示例、练习，保留双百分位模式；不新增知识点，当前仍为 81 条结构化记录、其中小学数学 28 条。数学和教材年级映射仍待审核。
 
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
@@ -67,7 +73,7 @@
 | `primary-simple-bar-chart` | 简单条形统计图：分类数据的数量比较 | 小学数学主题参考；具体年级与教材版本待核 | `h_i=kf_i`（`f_i≥0、k>0`） | 草稿 | 四类水果计数，整数 0–20；从 0 起的统一纵轴、等宽分开条形、保留零数量类别；默认 6、4、8、2；3 道练习；OpenStax §8.2 仅作方法参考；课程年级映射待核 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
-| `primary-decimal-times-decimal` | 小数乘小数：百分位因数与面积格 | 小学数学主题参考；年级、教材版本与单元顺序待核 | `x=A/100`、`y=B/100`；`P=AB/10,000`；单边十分位对应 A 或 B 为 `10T` | 草稿 | 因数范围 0–1；双百分位、A 十分位/B 百分位、A 百分位/B 十分位；`0.6×0.36=0.2160`、`0.24×0.3=0.0720`；概念 100×100 面积格、积显示四位；六道示例、五道练习；动画范围不限制一般乘法；来源仅供数学方法参考，不代表课程映射或学科审核 |
+| `primary-decimal-times-decimal` | 小数乘小数：百分位因数与面积格 | 小学数学主题参考；年级、教材版本与单元顺序待核 | `x=A/100`、`y=B/100`；`P=AB/10,000`；十分位输入时相应有 `A=10T_A`、`B=10T_B` 或二者均成立 | 草稿 | 因数范围 0–1；双百分位、A 十分位/B 百分位、A 百分位/B 十分位、双十分位；`0.6×0.36=0.2160`、`0.24×0.3=0.0720`、`0.6×0.3=0.1800`；概念 100×100 面积格、积显示四位；七道示例、六道练习；动画范围不限制一般乘法；来源仅供数学方法参考，不代表课程映射或学科审核 |
 | `primary-decimal-integer-division` | 小数除以整数：按百分之一份数做竖式 | 小学数学小数除法主题参考；年级、教材版本和单元顺序待核 | 百分位模式 `x=H/100`；十分位模式 `x=T/10=(10T)/100`；`q=x/n`；`H=kn+r` | 草稿 | 保留默认 `H=0–999`、`n=1–9`；新增 `precisionMode` 十分位模式 `T=0–99`，归一化 `H=10T`，显示原始十分位和补零百分位，隐藏 H 滑块；切回时恢复 H 值。示例 `6.4÷2=3.20`、`6.4÷3≈2.13`；4 道练习（含 6.4÷2），保留 3 道既有练习；负数、负除数、分数除数及超过两位小数精度未纳入。OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作算法/位值方法参考，不代表中国课程映射或学科审核；完整验收通过：typecheck、Vitest 140 个文件/882 项、根路径构建、开发/预览 Chromium E2E 各 176/176；Production ID `913a4a28-9099-4160-a4f9-f97ee0bd90f0`，正式主题页与部署别名线上专项均通过；课程映射与学科审核待核 |
 | `primary-proportion-solving` | 比例的基本性质与解比例 | 小学数学比例主题参考；教材年级与版本待核 | `a:b=c:d ⇔ ad=bc`（`b,d≠0`）；`a:b=c:x ⇒ x=bc/a`（`a,b,c>0`） | 草稿 | 独立懒加载分步 SVG；输入 `a,b,c=1–99` 正整数，求解 `a:b=c:x`；优先显示约分精确分数，循环小数带 `≈` 六位近似；3 道练习；参考 OpenStax Prealgebra 2e §6.5，仅作数学方法参考 |
 | `primary-map-scale` | 比例尺：地图距离与实际距离 | 小学数学比例应用草稿；年级与教材版本待核 | `1:n=d图上:d实地`（同单位）；`d实地(cm)=d图上(cm)×n` | 草稿 | 独立懒加载分步 SVG；图上直线距离 1–10 cm（步长 0.5）、分母 `n=10,000–100,000`（步长 10,000）；默认 `3 cm、1:50,000→150,000 cm=1,500 m=1.5 km`；三道练习；只计算地图两点间实地平面直线距离，不代表道路路线，不模拟地形/投影/测量误差；教育部课标仅作课程范围背景，USGS Map Scale Help 与 Open Up Resources Grade 7 Lesson 11 仅作概念和方法参考，不代表中国教材映射或学科审核 |

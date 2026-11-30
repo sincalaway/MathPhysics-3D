@@ -1,12 +1,19 @@
 # 工程架构说明
 
-## 当前批次：小数乘小数 B 十分位模式
-`decimalDecimalMultiplication.ts` 增加模式 2，将 B 的十分位整数乘 10 后参与整数百分位面积计算；动画同时显示 `0.3` 与补零 `0.30`。`AnimationController` 的 `visibleWhen` 支持条件数组，按任一匹配显示；`TopicSchema` 验证所有引用及离散选项，原单条件形式仍兼容。A 百分位在模式 0/2 可见，B 百分位在模式 0/1 可见，切换隐藏的值不丢失。公式展示保持一般关系 `x=A/100`、`y=B/100`，十分位归一化仅在对应模式成立。
+## 最近完成批次：小数乘小数双十分位模式
+`src/lib/decimalDecimalMultiplication.ts` 增加模式 3；两个十分位输入分别乘 10 归一化为百分位整数后复用原有乘积模型。一般公式仍为 `x=A/100`、`y=B/100`、`P=AB/10000`，模式特定的归一化不改变公式定义。`AnimationController` 的 `visibleWhen` 条件数组继续按任一匹配显示；双十分位时同时隐藏两侧百分位滑块，模式切换保留它们的值。动画显示 `0.6=0.60`、`0.3=0.30`，并将 A、B 的补零说明分成两条 SVG `tspan`，避免窄视口中的长文本裁切；可访问图像标签同时包含原输入、归一化值与乘积。
 
-代码提交 `087631cacdf1a5bcd8c7c22fed4f24d26cc4738d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fc8defb7-c574-4138-a8c5-4d9b99b6b9ac`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://fc8defb7.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查、Vitest 140 个文件/887 项、根路径 Production 构建、开发与 Production 预览 Chromium E2E 各 176/176 均通过；正式站与别名线上专项各 2/2 通过，涵盖三种精度模式、两侧滑块切换和原值恢复、补零、零/满格、五道练习、320/390/1265 px 视口与 Hash 刷新。构建仍有既有依赖注释及大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+代码提交 `4c2dd346666f38d5b8fbabbb041e060c5aa5564c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f9965cec-897f-4381-988c-589a3c7586aa`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://f9965cec.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。严格 TypeScript 检查、Vitest 889 项、根路径 Production 构建、开发与 Production 预览 Chromium E2E 各 177/177 均通过；本地目标 E2E 3/3、正式域名和部署别名线上目标 E2E 各 3/3 通过，涵盖四种模式、滑块值恢复、补零、零/满格、六道练习、320/390/1265 px 与 Hash 刷新。SVG 补零行通过浏览器 `getBBox()` 验证位于画布边界内。记录仍为草稿；自动化不等同真机、触控、读屏或学科审核。
+- 主题继续为 `draft`、`lastReviewed=null`；此批没有增加知识点或更改通用动画控制器。
 
 
-## 上一批：混合精度小数乘小数
+## 上一批：小数乘小数 B 十分位模式
+模式 2 将 B 的十分位整数乘 10 后参与整数百分位面积计算；动画同时显示 `0.3` 与补零 `0.30`。A 百分位在模式 0/2 可见，B 百分位在模式 0/1 可见，切换隐藏的值不丢失；公式保持一般关系 `x=A/100`、`y=B/100`。
+
+代码提交 `087631cacdf1a5bcd8c7c22fed4f24d26cc4738d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fc8defb7-c574-4138-a8c5-4d9b99b6b9ac`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://fc8defb7.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。严格类型检查、Vitest 140 个文件/887 项、开发和 Production 预览 Chromium E2E 各 176/176、正式域名和别名线上专项各 2/2 通过；当时共六道示例、五道练习。主题继续为草稿。
+
+
+## 更早批次：混合精度小数乘小数
 `src/lib/decimalDecimalMultiplication.ts` 保留双百分位并新增 `precisionMode`：十分位 A 在计算边界归一化为 `10T` 个百分之一；输入防御性取整/夹紧只属实现行为，不是一般乘法的限制。`DecimalDecimalMultiplicationAnimation` 以原始 `0.6`、补齐后的 `0.60` 和 `2160` 个万分之一说明 `0.6×0.36=0.2160`，继续通过线与矩形绘制 100×100 概念格，不生成 10,000 个节点。`visibleWhen` 切换 A 的滑块且保留各模式原值；B 保持百分位。主题和测试维持草稿状态。
 
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
