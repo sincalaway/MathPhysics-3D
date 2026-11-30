@@ -51,24 +51,36 @@ test('小数除以整数可从首页进入，百分位模型和余数舍入随�
   await expect(page.getByRole('img', { name: /0\.01 ÷ 2 约等于 0\.01/ })).toBeVisible();
   await expect(page.getByTestId('decimal-integer-division-rounding-step')).toContainText('第三位是 5，百分位进 1');
 
+  await page.getByRole('button', { name: '到十分位，补 0' }).click();
+  await expect(parameter(page, 'dividendHundredths')).toHaveCount(0);
+  await expect(parameter(page, 'dividendTenths')).toHaveValue('64');
+  await expect(page.getByRole('img', { name: /6\.4 ÷ 2 等于 3\.20.*十分位被除数 6\.4 补写为 6\.40/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-division-long-dividend')).toHaveText('6.40');
+  await expect(page.getByTestId('decimal-integer-division-hundredths-step')).toContainText('补零对齐：6.4 = 6.40');
+  await parameter(page, 'dividendTenths').fill('65');
+  await expect(page.getByRole('img', { name: /6\.5 ÷ 2 等于 3\.25/ })).toBeVisible();
+  await page.getByRole('button', { name: '到百分位' }).click();
+  await expect(parameter(page, 'dividendHundredths')).toHaveValue('1');
+  await expect(page.getByRole('img', { name: /0\.01 ÷ 2 约等于 0\.01/ })).toBeVisible();
+
   await page.getByRole('button', { name: '重置动画和参数' }).click();
   await expect(progress).toHaveValue('0');
   await expect(parameter(page, 'dividendHundredths')).toHaveValue('648');
   await expect(parameter(page, 'divisor')).toHaveValue('3');
 });
 
-test('320px 窄屏可提交三道练习，Hash 深链刷新后恢复草稿和默认参数', async ({ page }) => {
+test('320px 窄屏可提交四道练习，Hash 深链刷新后恢复草稿和默认参数', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(topicPath);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
   const answers = page.getByRole('textbox', { name: '练习答案' });
-  await expect(answers).toHaveCount(3);
-  for (const [index, answer] of ['0.18', '0.31', '0.17'].entries()) {
+  await expect(answers).toHaveCount(4);
+  for (const [index, answer] of ['0.18', '0.31', '0.17', '3.20'].entries()) {
     await answers.nth(index).fill(answer);
     await page.getByRole('button', { name: '检查答案' }).nth(index).click();
   }
-  await expect(page.getByText('答对了')).toHaveCount(3);
+  await expect(page.getByText('答对了')).toHaveCount(4);
   await page.reload();
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-integer-division$/);
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

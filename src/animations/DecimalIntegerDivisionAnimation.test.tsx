@@ -17,6 +17,14 @@ describe('小数除以整数百分位竖式动画', () => {
     expect(screen.getByTestId('decimal-integer-division-readout')).toHaveTextContent('2.16');
   });
 
+  it('十分位被除数在竖式中补成百分位零', () => {
+    render(<DecimalIntegerDivisionAnimation {...baseProps} params={{ precisionMode: 1, dividendTenths: 64, divisor: 2 }} />);
+    expect(screen.getByRole('img', { name: /6\.4 ÷ 2 等于 3\.20.*十分位被除数 6\.4 补写为 6\.40.*640 ÷ 2 = 320 个百分之一/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-integer-division-operation')).toHaveTextContent('6.4 ÷ 2 = 3.20');
+    expect(screen.getByTestId('decimal-integer-division-long-dividend')).toHaveTextContent('6.40');
+    expect(screen.getByTestId('decimal-integer-division-hundredths-step')).toHaveTextContent('补零对齐：6.4 = 6.40');
+  });
+
   it('随进度依次呈现百分之一份数、整数余数、补零取位与最终读数', () => {
     const { rerender } = render(<DecimalIntegerDivisionAnimation {...baseProps} progress={0} />);
     expect(screen.getByTestId('decimal-integer-division-stage')).toHaveTextContent('第 1 步');

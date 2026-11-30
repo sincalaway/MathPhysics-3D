@@ -4,9 +4,11 @@ import { calculateDecimalIntegerDivision } from './decimalIntegerDivision';
 describe('calculateDecimalIntegerDivision', () => {
   it('把默认 6.48÷3 精确表示为 216 个百分之一', () => {
     expect(calculateDecimalIntegerDivision({})).toMatchObject({
+      precisionMode: 0,
       dividendHundredths: 648,
       divisor: 3,
       dividendText: '6.48',
+      paddedDividendText: '6.48',
       wholeQuotientHundredths: 216,
       remainderHundredths: 0,
       thirdDecimalDigit: 0,
@@ -15,6 +17,32 @@ describe('calculateDecimalIntegerDivision', () => {
       quotientText: '2.16',
       isExactToHundredth: true,
       roundsUp: false,
+    });
+  });
+
+  it('把十分位被除数补成百分位后精确除法', () => {
+    expect(calculateDecimalIntegerDivision({ precisionMode: 1, dividendTenths: 64, divisor: 2 })).toMatchObject({
+      precisionMode: 1,
+      dividendHundredths: 640,
+      dividendText: '6.4',
+      paddedDividendText: '6.40',
+      wholeQuotientHundredths: 320,
+      remainderHundredths: 0,
+      quotientText: '3.20',
+      isExactToHundredth: true,
+    });
+  });
+
+  it('十分位被除数补零后仍按百分位规则近似舍入', () => {
+    expect(calculateDecimalIntegerDivision({ precisionMode: 1, dividendTenths: 64, divisor: 3 })).toMatchObject({
+      dividendHundredths: 640,
+      dividendText: '6.4',
+      paddedDividendText: '6.40',
+      wholeQuotientHundredths: 213,
+      remainderHundredths: 1,
+      thirdDecimalDigit: 3,
+      quotientText: '2.13',
+      isExactToHundredth: false,
     });
   });
 

@@ -454,14 +454,17 @@ describe('阶段二小学数学首批内容', () => {
     });
     expect(decimalDivision?.formulaLatex).toContain('H=100m+10a+b');
     expect(decimalDivision?.parameters).toEqual([
-      { key: 'dividendHundredths', label: '被除数百分之一份数 H', min: 0, max: 999, step: 1, initial: 648, unit: '份' },
+      { key: 'precisionMode', label: '被除数精度', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '到百分位' }, { value: 1, label: '到十分位，补 0' }] },
+      { key: 'dividendHundredths', label: '被除数百分之一份数 H', min: 0, max: 999, step: 1, initial: 648, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 0 } },
+      { key: 'dividendTenths', label: '被除数十分之一份数 T', min: 0, max: 99, step: 1, initial: 64, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 1 } },
       { key: 'divisor', label: '正整数除数 n', min: 1, max: 9, step: 1, initial: 3, unit: '整数' },
     ]);
     expect(decimalDivision?.conditions.join(' ')).toContain('小数点对齐');
+    expect(decimalDivision?.conditions.join(' ')).toContain('十分位模式在末尾补百分位 0');
     expect(decimalDivision?.conditions.join(' ')).toContain('用“≈”标示近似值');
     expect(decimalDivision?.conditions.join(' ')).toContain('不表示精确商等于零');
-    expect(decimalDivision?.examples.map((example) => example.answer)).toEqual(['2.16', '0.04', '约 0.50', '约 0.17']);
-    expect(decimalDivision?.exercises.map((exercise) => exercise.answer)).toEqual(['0.18', '0.31', '0.17']);
+    expect(decimalDivision?.examples.map((example) => example.answer)).toEqual(['2.16', '0.04', '约 0.50', '约 0.17', '3.20']);
+    expect(decimalDivision?.exercises.map((exercise) => exercise.answer)).toEqual(['0.18', '0.31', '0.17', '3.20']);
     expect(decimalDivision?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalDivision?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
     expect(decimalDivision?.grade).toContain('年级与教材版本待核对');

@@ -3,9 +3,11 @@ export const DECIMAL_INTEGER_DIVISION_MIN_DIVISOR = 1;
 export const DECIMAL_INTEGER_DIVISION_MAX_DIVISOR = 9;
 
 export type DecimalIntegerDivisionResult = {
+  precisionMode: number;
   dividendHundredths: number;
   divisor: number;
   dividendText: string;
+  paddedDividendText: string;
   wholeQuotientHundredths: number;
   remainderHundredths: number;
   thirdDecimalDigit: number;
@@ -28,6 +30,10 @@ function formatHundredths(value: number): string {
   return `${whole}.${fraction}`;
 }
 
+function formatTenths(value: number): string {
+  return `${Math.floor(value / 10)}.${value % 10}`;
+}
+
 function formatThousandths(value: number): string {
   const whole = Math.floor(value / 1000);
   const fraction = String(value % 1000).padStart(3, '0');
@@ -35,19 +41,19 @@ function formatThousandths(value: number): string {
 }
 
 /**
- * Treats a non-negative two-decimal-place dividend as integer hundredths.
+ * Treats a non-negative dividend with up to two decimal places as integer hundredths.
+ * Tenths-mode inputs are padded with a zero in the hundredths place.
  * Exact quotients retain two decimals; other quotients are rounded half-up to
  * the nearest hundredth after inspecting the third decimal digit.
  */
 export function calculateDecimalIntegerDivision(
   params: Readonly<Record<string, number | undefined>>,
 ): DecimalIntegerDivisionResult {
-  const dividendHundredths = normalizeInteger(
-    params.dividendHundredths,
-    648,
-    0,
-    DECIMAL_INTEGER_DIVISION_MAX_HUNDREDTHS,
-  );
+  const precisionMode = normalizeInteger(params.precisionMode, 0, 0, 1);
+  const dividendTenths = normalizeInteger(params.dividendTenths, 64, 0, 99);
+  const dividendHundredths = precisionMode === 1
+    ? dividendTenths * 10
+    : normalizeInteger(params.dividendHundredths, 648, 0, DECIMAL_INTEGER_DIVISION_MAX_HUNDREDTHS);
   const divisor = normalizeInteger(
     params.divisor,
     3,
@@ -61,11 +67,16 @@ export function calculateDecimalIntegerDivision(
   const isExactToHundredth = remainderHundredths === 0;
   const roundedQuotientHundredths = Math.floor((2 * dividendHundredths + divisor) / (2 * divisor));
   const quotientThroughThousandths = wholeQuotientHundredths * 10 + thirdDecimalDigit;
+  const dividendText = precisionMode === 1
+    ? formatTenths(dividendTenths)
+    : formatHundredths(dividendHundredths);
 
   return {
+    precisionMode,
     dividendHundredths,
     divisor,
-    dividendText: formatHundredths(dividendHundredths),
+    dividendText,
+    paddedDividendText: formatHundredths(dividendHundredths),
     wholeQuotientHundredths,
     remainderHundredths,
     thirdDecimalDigit,

@@ -10,7 +10,7 @@ export default function DecimalIntegerDivisionAnimation({ params, progress }: An
   const currentProgress = clamp01(progress);
   const showAnswer = currentProgress >= 0.72;
   const stage = currentProgress < 0.2
-    ? '第 1 步：把被除数表示成百分之一份数'
+    ? result.precisionMode === 1 ? '第 1 步：在十分位被除数后补 0，再表示成百分之一份数' : '第 1 步：把被除数表示成百分之一份数'
     : currentProgress < 0.45
       ? '第 2 步：用整数除法求百分位商和余数'
       : currentProgress < 0.72
@@ -27,7 +27,10 @@ export default function DecimalIntegerDivisionAnimation({ params, progress }: An
     : `第三位是 ${result.thirdDecimalDigit}，${result.roundsUp ? '百分位进 1' : '百分位不进位'}，约为 ${result.quotientText}`;
   const resultPrefix = result.isExactToHundredth ? '' : '≈';
   const ariaResult = result.isExactToHundredth ? `等于 ${result.quotientText}` : `约等于 ${result.quotientText}`;
-  const label = `小数除以整数分步模型：${result.dividendText} ÷ ${result.divisor} ${ariaResult}。被除数表示为 ${result.dividendHundredths} 个百分之一；${divisionRemainder}。`;
+  const dividendDescription = result.precisionMode === 1
+    ? `十分位被除数 ${result.dividendText} 补写为 ${result.paddedDividendText}`
+    : `两位小数被除数 ${result.dividendText}`;
+  const label = `小数除以整数分步模型：${result.dividendText} ÷ ${result.divisor} ${ariaResult}。${dividendDescription}，表示为 ${result.dividendHundredths} 个百分之一；${divisionRemainder}。`;
 
   return (
     <div className="primary-animation-stage decimal-integer-division-stage">
@@ -46,13 +49,13 @@ export default function DecimalIntegerDivisionAnimation({ params, progress }: An
         </text>
         <path d="M76 153 V193 H250" fill="none" stroke="#91a9bc" strokeWidth="2" />
         <text x="48" y="185" className="primary-svg-label decimal-integer-division-number">{result.divisor}</text>
-        <text x="85" y="185" className="primary-svg-label decimal-integer-division-number" data-testid="decimal-integer-division-long-dividend">{result.dividendText}</text>
+        <text x="85" y="185" className="primary-svg-label decimal-integer-division-number" data-testid="decimal-integer-division-long-dividend">{result.paddedDividendText}</text>
         <text x="264" y="145" className="primary-svg-small">小数点位置对齐</text>
         <text x="264" y="174" className="primary-svg-small">整除时商精确</text>
         <text x="264" y="195" className="primary-svg-small">有余数时再补 0</text>
 
         <text x="25" y="230" className="primary-svg-label" data-testid="decimal-integer-division-hundredths-step">
-          百分之一份数：{result.dividendText} = {result.dividendHundredths}/100
+          {result.precisionMode === 1 ? `补零对齐：${result.dividendText} = ${result.paddedDividendText}；百分之一份数：` : '百分之一份数：'}{result.paddedDividendText} = {result.dividendHundredths}/100
         </text>
         <text x="25" y="258" className="primary-svg-label" data-testid="decimal-integer-division-remainder-step">
           整数除法：{divisionRemainder}
@@ -63,14 +66,14 @@ export default function DecimalIntegerDivisionAnimation({ params, progress }: An
         <text x="25" y="314" className="primary-svg-label" data-testid="decimal-integer-division-rounding-step">
           {showAnswer ? finalStep : '最终商将在第 4 步显示'}
         </text>
-        <text x="25" y="344" className="primary-svg-caption">参数范围仅作演示；不整除时“≈”表示按百分位舍入，不是精确商。</text>
+        <text x="25" y="344" className="primary-svg-caption">十分位输入先补成百分位；参数范围仅作演示，不整除时“≈”表示按百分位舍入。</text>
       </svg>
       <div className="primary-animation-readout decimal-integer-division-readout" data-testid="decimal-integer-division-readout" aria-live="polite">
         <span><small>被除数</small><strong>{result.dividendText}</strong></span>
         <span><small>整数除数</small><strong>{result.divisor}</strong></span>
         <span><small>商（百分位）</small><strong>{resultPrefix}{result.quotientText}</strong></span>
       </div>
-      <p className="primary-animation-note">先把被除数写成整数个百分之一，再做整数除法；若有余数，补零求出第三位小数后按百分位四舍五入。若显示“≈0.00”，只表示舍入结果为 0.00，原商仍可能大于零。</p>
+      <p className="primary-animation-note">先把被除数写成整数个百分之一，再做整数除法；十分位输入在末尾补一个百分位 0（例如 6.4 写成 6.40）。若有余数，再补零求出第三位小数后按百分位四舍五入。若显示“≈0.00”，只表示舍入结果为 0.00，原商仍可能大于零。</p>
       <span className="sr-only" data-testid="decimal-integer-division-progress">当前步骤：{stage}；{result.dividendText} ÷ {result.divisor} {ariaResult}。</span>
     </div>
   );
