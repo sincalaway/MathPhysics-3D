@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 42 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(42);
+  it('只录入边界清楚的代表主题，且共 43 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(43);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -48,6 +48,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-newtons-third-law',
       'junior-gravity-weight',
       'junior-free-fall',
+      'junior-vertical-upward-throw',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -525,6 +526,26 @@ describe('阶段五初中物理首批内容', () => {
     expect(topic?.sources.some((source) => source.url?.includes('/17-3-sound-intensity-and-sound-level'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.endsWith('/17-section-summary'))).toBe(true);
     expect(topic?.sources.some((source) => source.url?.endsWith('/17-problems-exercises'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('竖直上抛主题只覆盖上升到最高点，并明确最高点加速度仍向下', () => {
+    const topic = juniorPhysicsTopics.find((entry) => entry.id === 'junior-vertical-upward-throw');
+    expect(topic).toBeDefined();
+    expect(topic?.title).toBe('竖直上抛：速度变化与最大高度');
+    expect(topic?.formulaLatex).toContain('a=-g');
+    expect(topic?.formulaLatex).toContain('h_{\\max}=\\frac{v_0^2}{2g}');
+    expect(topic?.animationType).toBe('vertical-upward-throw-2d');
+    expect(topic?.conditions.join(' ')).toContain('最高点 v=0');
+    expect(topic?.conditions.join(' ')).toContain('加速度仍为 −g');
+    expect(topic?.conditions.join(' ')).toContain('仅讨论从抛出到最高点的上升阶段');
+    expect(topic?.conditions.join(' ')).toContain('不模拟最高点后的下降');
+    expect(topic?.relatedTopics).toEqual(['junior-free-fall', 'junior-gravity-weight']);
+    expect(topic?.parameters).toHaveLength(2);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['20', '1.5', '29.39']);
+    expect(topic?.sources.some((source) => source.url?.includes('/2-5-motion-equations-for-constant-acceleration-in-one-dimension'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.endsWith('/2-7-falling-objects'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

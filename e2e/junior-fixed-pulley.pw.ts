@@ -9,12 +9,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页显示 82 条知识点和 42 项初中物理，可进入定滑轮草稿', async ({ page }) => {
+test('首页显示 83 条知识点和 43 项初中物理，可进入定滑轮草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('82');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('42');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有42项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('83');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('43');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有43项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-fixed-pulley$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Box, Calculator, Circle, CircleDot, FunctionSquare, Gauge, LineChart, Scale, Search, Sparkles, Square, Thermometer, Triangle, Waypoints, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Box, Calculator, Circle, CircleDot, FunctionSquare, Gauge, LineChart, Scale, Search, Sparkles, Square, Thermometer, Triangle, Waypoints, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { topics } from '../data/topics';
 import { primaryMathGrades } from '../data/primary-math/curriculum';
@@ -93,6 +93,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'newtons-third-law-2d': Waypoints,
   'junior-gravity-weight-2d': Scale,
   'free-fall-2d': Waypoints,
+  'vertical-upward-throw-2d': ArrowUp,
   'proportion-2d': Calculator,
 };
 const animationLabels: Record<AnimationType, string> = {
@@ -178,6 +179,7 @@ const animationLabels: Record<AnimationType, string> = {
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
   'junior-gravity-weight-2d': '地球与月球表面的重量对比',
   'free-fall-2d': '竖直自由落体的距离与速度',
+  'vertical-upward-throw-2d': '竖直上抛上升到最高点',
 };
 
 function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {
