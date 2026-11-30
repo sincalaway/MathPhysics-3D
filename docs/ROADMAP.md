@@ -186,7 +186,7 @@
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 的商小数点对齐与余数补零，以及 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 的位值模型和书面算法联系；仅作方法参考，不表示中国课程映射或学科审核。
 - 本地验收通过：严格 TypeScript 检查；Vitest 140 个文件、873 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建成功；根路径生产预览 Chromium E2E 175/175 通过。入口 JS 775.64 kB（gzip 231.16 kB），新动画懒加载块 5.92 kB（gzip 2.11 kB）；仍提示长方体 3D 懒加载块 891.51 kB 的体积警告。
 - 提交 `0540bb09afc3c88d1d42a9bb47973b7c45d4b24d` 已推送公开 `main`。Cloudflare Pages Production 部署 ID `bd91769b-6a73-460a-8d84-b003dae7f8fa`，分支 `main`、源提交 `0540bb0`（[部署别名主题页](https://bd91769b.mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)）。正式域名和别名均通过 Chromium 线上专项：HTTP 200、81/28 统计、草稿、公式无错误、精确/近似与 `≈0.00`/半入边界、三道练习、320/390/1265 px 无溢出及 Hash 深链刷新恢复默认值；无页面错误。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
-- 下一小批准备：只扩展现有小学数学“小数加法”为一项混合精度案例（一个加数到十分位、另一个到百分位），继续突出位值对齐和跨位进位；保留非负、最多两位小数的范围，暂不加入混合更多精度、减法、负数或三位及以上精度。先核对现有模型和动画如何表达可见精度，再单独实现与验收。
+- 下一小批准备：只扩展现有小学数学“小数加法”为一个明确的混合精度模式（一个加数到十分位、另一个到百分位），保留现有双百分位模式和默认值；视觉上对齐小数点，并说明少的百分位可补 0 再算，继续展示进位。现有模型把两边都固定为百分位，动画也总显示两个小数位；控制器支持离散选项，但没有条件显隐字段，因此新模式不得留下不生效的百分位滑块，需在实现时为这类控制增加可测的显隐/禁用语义。当前小数加法 Playwright 用例在 `e2e/next-content.pw.ts`，动画另有组件单测；为混合模式增加专门断言。范围仍限非负、最多两位小数；不加入混合更多精度、减法、负数或三位及以上精度。
 
 ## 上一批：按比例分配
 
