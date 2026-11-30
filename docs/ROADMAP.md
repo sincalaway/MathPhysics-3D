@@ -49,7 +49,8 @@
 
 - 仅扩展既有草稿 `primary-decimal-times-decimal`：整数百分位份数 `A,B=0–100`，`x=A/100`、`y=B/100`，所以 `P=AB/10,000`。因数限 `0.00–1.00`、步长 `0.01` 是单位正方形面积图的演示范围，不是一般乘法定义域限制；乘积固定显示四位小数。
 - 默认 `0.24×0.36=864/10,000=0.0864`；包括 `0.05×0.20=0.0100`、`0.75×0.80=0.6000` 与 `1.00×1.00=1.0000`。动画用 100×100 概念面积格和十分位主线表示万分之一面积，不创建 10,000 个独立格子节点；含零因数边界和三道练习。
-- 本地验收通过：严格 TypeScript 检查；Vitest 138 个文件/862 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 完整 Chromium E2E 173/173。入口 JS 769.69 kB（gzip 229.67 kB），小数乘小数懒加载块 5.35 kB（gzip 1.94 kB）；构建仍有 Zod 依赖源码注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）的既有警告。Cloudflare Pages Production 部署和正式域名/别名线上验收待完成。
+- 本地验收通过：严格 TypeScript 检查；Vitest 138 个文件/862 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 完整 Chromium E2E 173/173。入口 JS 769.69 kB（gzip 229.67 kB），小数乘小数懒加载块 5.35 kB（gzip 1.94 kB）；构建仍有 Zod 依赖源码注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）的既有警告。
+- 代码提交 `f7d5670ade60f1031d30e9142b424b3c8e99535f` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `e9b16ffd-efbf-497e-9bba-6459377ee6b6`，源提交 `f7d5670`；[部署别名主题页](https://e9b16ffd.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。正式域名和部署别名均通过线上 Chromium 验收：首页 80/27 统计、深链、草稿与公式、默认及零/满格边界、三道练习、320/390/1265 px 无横向溢出、Hash 刷新恢复默认值，页面异常数为 0。
 - 记录继续为 `draft`、`lastReviewed=null`；中国课程中的年级、教材版本和单元顺序映射以及教师/学科专家审核待核。自动化验证只说明软件与算例行为，不替代课程或学科审查。
 
 ## 阶段三：初中数学首批交付
