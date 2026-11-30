@@ -177,7 +177,7 @@
 - 保留既有两个两位小数模式，并新增 A 到十分位、B 到百分位这一种混合模式；混合模式将 A 补写为百分位 0 并隐藏 A 百分位滑块。所有输入为非负的 `1.00–9.99` 范围，要求被减数 `A≥B`，总体结果为 `0.00–8.99`；混合模式最大为 `8.90`（`9.9−1.00`）。默认 `5.1−2.87=2.23`，逐列演示百分位从十分位借 1、十分位再从个位借 1 的连续借位；负差只提示调整参数。四道练习；不含其他精度、负数或千分位及更高精度。
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 的小数点对齐、补零与逐列计算，以及 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 的百分位位值策略；仅作算法/教学方法参考，不代表中国课程年级映射或学科审核。
 - 本地验收通过：`npm run typecheck`；Vitest 140 个文件/879 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；开发与生产预览 Chromium E2E 各 176/176。新增检查覆盖混合模式补零、隐藏滑块、双重借位、A<B 时不显示负差、切回双百分位，以及练习。构建仍有既有大型块警告；自动化不替代真机、触控、读屏或课程/学科审核。
-- 公开 `main` 推送、Cloudflare Pages Production 部署及正式站/部署别名专项核验待当前发布步骤完成后补录；主题继续保持草稿，课程与学科审核边界不变。
+- 已推送公开仓库 `main`：提交 `9191e09a495085423c27c7cbdbe119075e2389e6`；Cloudflare Pages Production 部署 ID `204cbcff-6a3d-4c42-8399-13a9d1681ec0`，源提交 `9191e09`；[部署别名主题页](https://204cbcff.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction) 与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。两 URL 均通过浏览器专项验收：HTTP 200、混合模式示例与补零、双借位、A<B 边界提示且不显示负差、切回双百分位后滑块恢复、第四题提交、深链刷新恢复默认值、320/390/1265 px 布局和无页面错误。主题继续保持草稿，课程与学科审核边界不变。
 
 ## 上一批：小数除以整数
 
