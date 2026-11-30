@@ -190,6 +190,8 @@
 - 扩展既有 `primary-decimal-addition`，保留双百分位模式和默认值，并新增 A 到十分位、B 到百分位这一种混合模式；以 `6.6+5.57=12.17` 展示对齐、补零与进位。A 的百分位滑块在混合模式隐藏，切回时恢复原值；控制器参数显隐由 `visibleWhen` 及 Schema 校验约束。
 - 限两个非负、最多两位小数的 1.00–9.99 加数；不扩展其他混合模式、减法、负数或千分位。主题仍为 `draft`、`lastReviewed=null`，年级/教材映射及学科审核待核；方法来源沿用主题现有的 OpenStax 和 Illustrative Mathematics 参考。
 - 本地验收通过：严格 TypeScript 检查、Vitest 全量测试、`VITE_BASE_PATH=/ npm run build` 生产构建；Chromium 开发服务器和根路径生产预览各 175/175 项通过，覆盖模式切换、补零、滑块隐藏和恢复、进位、练习、深链刷新及窄屏。构建仍有 Zod 注释和大于 500 kB 代码块提示。自动化不等同真机触控、读屏、教材或学科审核。
+- 源提交 `ca2ab6cea109d0014eefbcd5edbf5d24337d4d9c` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `a631d5b8-c514-4da6-90cd-bfe899eff70a`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)与[部署别名](https://a631d5b8.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)均通过 Chromium 线上验收：HTTP 200、默认和混合计算、补零、进位、滑块隐藏与恢复、练习、320/390/1265 px 无横向溢出、深链刷新与无页面错误。Vitest 为 140 个文件、876 项通过。
+- 下一小批：按同样的单一方向扩展既有小数减法草稿：A 到十分位、B 到百分位，保留双百分位默认模式、非负差限制与借位演示；A 缺位补零，并隐藏不适用滑块。课程与学科审核边界不变。
 
 ## 上一批：按比例分配
 
