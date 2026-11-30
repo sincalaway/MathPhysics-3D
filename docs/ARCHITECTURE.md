@@ -1,7 +1,7 @@
 # 工程架构说明
 
-## 当前批次：小数乘整数十分位（待正式部署）
-`precisionMode=1` 仅在计算边界将百分位置零；`visibleWhen` 隐藏滑块而不覆写参数，切回百分位模式恢复原值。SVG 动态显示当前一位数与补零值，复用整数百分之一模型。提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送；严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过，包含 SVG 文本边界与响应式检查。本批尚未正式部署或线上验收；`draft`、`lastReviewed=null`。
+## 当前批次：小数乘整数十分位（已正式部署）
+`precisionMode=1` 仅在计算边界将百分位置零；`visibleWhen` 隐藏滑块而不覆写参数，切回百分位模式恢复原值。SVG 动态显示当前一位数与补零值，复用整数百分之一模型。提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送；严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过，包含 SVG 文本边界与响应式检查。Cloudflare Pages Production 部署 `30342b6e-777b-432e-b185-007a398a9e43`；正式域名与部署别名线上专项各 2/2 通过。`draft`、`lastReviewed=null`。
 
 ## 最近完成批次：小数加法双十分位模式
 `precisionMode=3` 将 A、B 百分位归零，显示各自补位；`visibleWhen` 同时隐藏两个滑块但保留值，复用整数百分之一加法。主题仍为 `draft`、`lastReviewed=null`。
