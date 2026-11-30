@@ -1,6 +1,7 @@
 export const DECIMAL_INTEGER_MULTIPLICATION_MAX_DIGIT = 9;
 
 export type DecimalIntegerMultiplicationResult = {
+  precisionMode: number;
   wholePart: number;
   tenths: number;
   hundredths: number;
@@ -31,14 +32,16 @@ function formatHundredths(value: number): string {
 export function calculateDecimalIntegerMultiplication(
   params: Readonly<Record<string, number | undefined>>,
 ): DecimalIntegerMultiplicationResult {
+  const precisionMode = normalizeDigit(params.precisionMode, 0) > 0 ? 1 : 0;
   const wholePart = normalizeDigit(params.wholePart, 0);
   const tenths = normalizeDigit(params.tenths, 2);
-  const hundredths = normalizeDigit(params.hundredths, 4);
+  const hundredths = precisionMode === 1 ? 0 : normalizeDigit(params.hundredths, 4);
   const multiplier = normalizeDigit(params.multiplier, 3);
   const multiplicandHundredths = wholePart * 100 + tenths * 10 + hundredths;
   const productHundredths = multiplicandHundredths * multiplier;
 
   return {
+    precisionMode,
     wholePart,
     tenths,
     hundredths,

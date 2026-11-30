@@ -30,6 +30,35 @@ test('小数乘整数从首页进入，演示百分之一换算与扩展最大�
   await expect(page.getByTestId('decimal-integer-multiplication-stage')).toContainText('第 4 步');
   await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('72/100 = 0.72');
   await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '72');
+  const precisionMode = page.getByRole('group', { name: '小数精度' });
+  await precisionMode.getByRole('button', { name: '到十分位，补 0' }).click();
+  await expect(parameter(page, 'hundredths')).toHaveCount(0);
+  await parameter(page, 'wholePart').fill('1');
+  await parameter(page, 'tenths').fill('3');
+  await parameter(page, 'multiplier').fill('4');
+  await expect(page.getByRole('img', { name: /1\.30 × 4 = 5\.20/ })).toBeVisible();
+  await expect(page.getByText(/1\.3 = 1\.30/)).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('520/100 = 5.20');
+  await precisionMode.getByRole('button', { name: '到十分位，补 0' }).click();
+  await parameter(page, 'wholePart').fill('9');
+  await parameter(page, 'tenths').fill('9');
+  await parameter(page, 'multiplier').fill('9');
+  await expect(page.getByRole('img', { name: /9\.90 × 9 = 89\.10/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-precision-note')).toContainText('9.9 = 9.90');
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    const bounds = await page.getByTestId('decimal-integer-precision-note').evaluate((element) => {
+      const box = (element as SVGGraphicsElement).getBBox();
+      return { x: box.x, right: box.x + box.width };
+    });
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.right).toBeLessThanOrEqual(560);
+    expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('8910/100 = 89.10');
+  await precisionMode.getByRole('button', { name: '到百分位' }).click();
+  await expect(parameter(page, 'hundredths')).toHaveValue('4');
+  await expect(page.getByRole('img', { name: /9\.94 × 9 = 89\.46/ })).toBeVisible();
 
   await parameter(page, 'wholePart').fill('9');
   await parameter(page, 'tenths').fill('9');
@@ -63,12 +92,12 @@ test('320px 窄屏可提交三道练习，Hash 深链刷新保留草稿及默认
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
   const answers = page.getByRole('textbox', { name: '练习答案' });
-  await expect(answers).toHaveCount(3);
-  for (const [index, answer] of ['0.72', '5.52', '89.91'].entries()) {
+  await expect(answers).toHaveCount(4);
+  for (const [index, answer] of ['0.72', '5.52', '89.91', '5.20'].entries()) {
     await answers.nth(index).fill(answer);
     await page.getByRole('button', { name: '检查答案' }).nth(index).click();
   }
-  await expect(page.getByText('答对了')).toHaveCount(3);
+  await expect(page.getByText('答对了')).toHaveCount(4);
   await page.reload();
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-times-integer$/);
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

@@ -49,7 +49,9 @@ export default function DecimalIntegerMultiplicationAnimation({ params, progress
         <text x="28" y="88" className="primary-svg-label decimal-integer-multiplication-equation">
           {result.multiplicandText} × {result.multiplier}{currentProgress >= 0.88 ? ` = ${result.productText}` : ''}
         </text>
-        <text x="28" y="111" className="primary-svg-small">每个方格代表 0.01；重复加法与乘法表示同一组数</text>
+        <text x="28" y="111" className="primary-svg-small" data-testid="decimal-integer-precision-note">
+          {result.precisionMode === 1 ? `十分位补 0：${result.wholePart}.${result.tenths} = ${result.multiplicandText}；每格代表 0.01` : '每格代表 0.01；重复加法与乘法表示同一组数'}
+        </text>
 
         {result.multiplier === 0 ? (
           <text x="28" y="148" className="primary-svg-small">乘数为 0，没有重复组，积为 0.00。</text>
@@ -120,7 +122,7 @@ export default function DecimalIntegerMultiplicationAnimation({ params, progress
         <span><small>总百分之一数</small><strong>{result.productHundredths}</strong></span>
         <span><small>积（保留两位）</small><strong>{result.productText}</strong></span>
       </div>
-      <p className="primary-animation-note">先把小数看成整数个百分之一，再做整数乘法；10 个百分之一是 1 个十分之一，100 个百分之一是 1 个整体。本演示只选 0.00–9.99 乘 0–9 的非负整数；它是位值模型示例，不是公式的定义域限制。</p>
+      <p className="primary-animation-note">先把小数看成整数个百分之一，再做整数乘法；10 个百分之一是 1 个十分之一，100 个百分之一是 1 个整体。{result.precisionMode === 1 ? '十分位模式将当前小数的百分位补 0 后计算。' : ''}本演示只选 0.00–9.99 乘 0–9 的非负整数；它是位值模型示例，不是公式的定义域限制。</p>
       <span className="sr-only" data-testid="decimal-integer-multiplication-progress">当前步骤：{stage}；{result.multiplicandText} × {result.multiplier} = {result.productText}；总计 {result.productHundredths} 个百分之一。</span>
     </div>
   );

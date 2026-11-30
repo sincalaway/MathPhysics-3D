@@ -31,6 +31,22 @@ describe('小数乘整数位值动画', () => {
     expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '52');
   });
 
+  it('十分位模式隐藏百分位值并渲染 1.3=1.30 与 5.20', () => {
+    render(<DecimalIntegerMultiplicationAnimation {...props} params={{ precisionMode: 1, wholePart: 1, tenths: 3, hundredths: 8, multiplier: 4 }} />);
+    expect(screen.getByRole('img', { name: /1\.30 × 4 = 5\.20/ })).toBeInTheDocument();
+    expect(screen.getByText(/1\.3 = 1\.30/)).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-integer-multiplication-calculation')).toHaveTextContent('520/100 = 5.20');
+    expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '20');
+  });
+
+  it('十分位模式最大例 9.9×9=89.10 保留百分位零', () => {
+    render(<DecimalIntegerMultiplicationAnimation {...props} params={{ precisionMode: 1, wholePart: 9, tenths: 9, hundredths: 9, multiplier: 9 }} />);
+    expect(screen.getByRole('img', { name: /9\.90 × 9 = 89\.10.*89 个整单位和 10 个百分之一/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-integer-precision-note')).toHaveTextContent('9.9 = 9.90');
+    expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '10');
+    expect(screen.getByTestId('decimal-integer-multiplication-calculation')).toHaveTextContent('8910/100 = 89.10');
+  });
+
   it('最大例 9.99×9=89.91 以精确摘要表示 89 个整单位而不溢出画布', () => {
     render(<DecimalIntegerMultiplicationAnimation {...props} params={{ wholePart: 9, tenths: 9, hundredths: 9, multiplier: 9 }} />);
     expect(screen.getByRole('img', { name: /9\.99 × 9 = 89\.91.*89 个整单位和 91 个百分之一/ })).toBeInTheDocument();
