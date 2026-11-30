@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 77 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 24 条、初中数学 4 条、高中数学 2 条、初中物理 41 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系、声强分贝、托里拆利气压计、理想定滑轮、理想滑轮组、动摩擦、静摩擦、牛顿第三定律、牛顿第一定律、牛顿第二定律、重力与质量对比和小数乘小数主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 78 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 25 条、初中数学 4 条、高中数学 2 条、初中物理 41 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系、声强分贝、托里拆利气压计、理想定滑轮、理想滑轮组、动摩擦、静摩擦、牛顿第三定律、牛顿第一定律、牛顿第二定律、重力与质量对比、小数乘小数和比例基本性质与解比例主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -13,6 +13,8 @@
 圆面积扇形重排的几何直观参考：[Academo 的圆面积重排演示](https://academo.org/demos/circle-area-rearrangement-method/)。该来源用于演示方法核对，不构成课程年级或教材版本确认。
 
 小数乘小数方法核对：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)用于核对十分位、百分位与分母为 10 的幂的分数表示；[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)说明小数乘法可按整数相乘并按因数小数位数定位小数点；[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7)与[5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)仅作位值、图示与面积模型方法参考，不代表中国课程映射或学科审核。
+
+比例方程方法核对：[OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions)参考比例基本性质的交叉乘积法与求未知项步骤；本主题限定 `a,b,c` 为正整数，求 `a:b=c:x`，因此 `x=bc/a`。输入范围 1–99 仅为动画示例；不代表中国教材年级映射或学科审核。
 
 ## 已录入公式与关键条件
 
@@ -36,6 +38,7 @@
 | `primary-decimal-times-integer` | `x=(10a+b)/100`；`P=nx=n(10a+b)/100` | `a,b∈{0,…,9}`，所以动画因数 `x∈[0.00,0.99]`；整数因数 `n∈{0,…,9}`，包含零乘数；按整数个百分之一算 `n(10a+b)`，每 10 个成 1 个十分之一、每 100 个成 1 个整体。端点 `0.99×9=8.91`；两位小数输出保留末尾零。参数仅为演示范围，不限制公式；课程来源作背景，OpenStax §5.2 与 IM 5.NBT.B.7 仅作方法参考，不作中国教材映射 | 草稿 |
 | `primary-decimal-times-decimal` | `x=a/10`；`y=b/10`；`P=xy=ab/100` | `a,b∈{0,…,10}` 是两个非负十分位因数的整数刻度；面积模型为 1×1 单位正方形的 10×10 等分，交叠格数 `ab` 对应百分之一面积；默认 `0.4×0.6=24/100=0.24`，`0.0×1.0=0.00`、`1.0×1.0=1.00`；滑块范围仅为动画演示，不限制一般小数乘法公式；来源见上方方法核对 | 草稿 |
 | `primary-ratio-meaning` | 红:蓝=`a:b`；最简整数比；比值=`a÷b`；默认 `6:4=3:2`、`3/2=1.5` | 红球 `a=0–12`、蓝球 `b=1–12`，同单位整数计数；保持红:蓝顺序，后项不为 0；`a=0` 可演示；非终止小数只作带约等号的近似读数。不表示一般比、比例方程或异单位比率。方法参考 [Illustrative Mathematics 6.RP.A.1](https://tasks.illustrativemathematics.org/content-standards/6/RP/A/1) 与 [OpenStax 5.4](https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions)；教育部课标仅作范围参考 | 草稿 |
+| `primary-proportion-solving` | `a:b=c:d ⇔ ad=bc`；`a:b=c:x ⇒ x=bc/a` | 一般比例式要求后项 `b,d≠0`；本模型限定 `a,b,c>0` 且各为 1–99 整数，因此可将 `a×x=b×c` 两边同除以 `a`。结果保留约分精确整数/分数；循环小数用 `≈` 标示六位近似。范围只为动画示例；OpenStax §6.5 作方法参考，不代表中国课程映射或学科审核 | 草稿 |
 | `primary-percent-meaning` | `n%=n/100=n÷100` | 百分格表示同一整体等分的 100 份；只展示整数 `n=0–100`，不把演示范围误作一般百分数定义限制（百分数也可超过 100% 或为非整数）。`9%=0.09`、`90%=0.90`、`100%=1.00`；不覆盖求数量的百分之几。参考 [OpenStax Prealgebra 2e 6.1](https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent)，教材年级未映射 | 草稿 |
 | `primary-percent-of-quantity` | 部分量=整体量×p/100 | 整体量 10–100、步长 10；p 为 0–100%、步长 10；默认 `60×30%=18`。独立 SVG 将整体均分 10 组，进度逐步选择部分；动画范围仅为举例，不限制百分数或公式；`80×25%=20` 仅作范围外计算例；练习为 `60×30%=18`、`80×25%=20`、`70×0%=0`。教育部既有课程标准仅作范围参考；数学方法参考 [OpenStax Prealgebra 2e 6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不代表教材映射；不覆盖比例方程、倒求整体及百分率等更广内容 | 草稿 |
 | `primary-percent-change` | `Δ=|N−O|`；`r=|N−O|/O×100%` | `O` 与 `N` 为同类且同单位，原量 `O>0`、新量 `N≥0`；变化量 `Δ=|N−O|`，变化率 `r=Δ/O×100%`，始终以原量 O 为基准。动画 `O=20–100`、`N=0–200`，均步长 10；默认 `60→90` 为增加 50%，端点 `20→200` 为增加 900%、`100→0` 为减少 100%、`60→60` 为不变 0%。增加率可超过 100%，减少至 0% 时为 100%；O=0 不适用。仅处理已知原量和新量，不覆盖反求或连续变化。方法参考 [OpenStax Prealgebra 2e 6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不作中国教材映射 | 草稿 |

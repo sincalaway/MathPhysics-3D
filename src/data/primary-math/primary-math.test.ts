@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十四条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十五条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -41,10 +41,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
       'primary-decimal-times-decimal',
+      'primary-proportion-solving',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(24);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(24);
+    expect(primaryMathTopics).toHaveLength(25);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(25);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -83,6 +84,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-decimal': '0.24',
+      'primary-proportion-solving': '10',
       'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -158,6 +160,23 @@ describe('阶段二小学数学首批内容', () => {
     expect(ratio?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions')).toBe(true);
     expect(ratio?.reviewStatus).toBe('draft');
     expect(ratio?.lastReviewed).toBeNull();
+
+    const proportion = primaryMathTopics.find((topic) => topic.id === 'primary-proportion-solving');
+    expect(proportion?.title).toBe('比例的基本性质与解比例');
+    expect(proportion?.animationType).toBe('proportion-2d');
+    expect(proportion?.formulaLatex).toBe('a:b=c:d\\iff ad=bc\\;(b,d\\ne0),\\quad a:b=c:x\\Rightarrow x=\\frac{bc}{a}\\;(a,b,c>0)');
+    expect(proportion?.parameters).toEqual([
+      { key: 'a', label: '第一比前项 a', min: 1, max: 99, step: 1, initial: 3, unit: '' },
+      { key: 'b', label: '第一比后项 b', min: 1, max: 99, step: 1, initial: 5, unit: '' },
+      { key: 'c', label: '第二比前项 c', min: 1, max: 99, step: 1, initial: 6, unit: '' },
+    ]);
+    expect(proportion?.conditions.join(' ')).toContain('外项积');
+    expect(proportion?.conditions.join(' ')).toContain('循环小数');
+    expect(proportion?.examples.map((example) => example.answer)).toEqual(['10', '21/2', '4/3']);
+    expect(proportion?.exercises.map((exercise) => exercise.answer)).toEqual(['10', '21/2', '4/3']);
+    expect(proportion?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions')).toBe(true);
+    expect(proportion?.reviewStatus).toBe('draft');
+    expect(proportion?.lastReviewed).toBeNull();
 
     const percent = primaryMathTopics.find((topic) => topic.id === 'primary-percent-meaning');
     expect(percent?.animationType).toBe('percent-meaning-2d');

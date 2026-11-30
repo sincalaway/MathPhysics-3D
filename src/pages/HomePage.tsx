@@ -89,6 +89,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
   'junior-gravity-weight-2d': Scale,
+  'proportion-2d': Calculator,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -106,6 +107,7 @@ const animationLabels: Record<AnimationType, string> = {
   'decimal-integer-multiplication-2d': '小数转化为整数乘法模型',
   'decimal-decimal-multiplication-2d': '小数乘法 10×10 面积格',
   'ratio-meaning-2d': '比的意义与比值',
+  'proportion-2d': '比例的基本性质与解比例',
   'percent-meaning-2d': '百分数的意义与百分格模型',
   'percent-of-quantity-2d': '整体的百分之几',
   'percent-rate-2d': '比较量与基准量百分率',

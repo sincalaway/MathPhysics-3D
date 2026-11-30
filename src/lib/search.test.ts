@@ -40,6 +40,6 @@ describe('searchTopics', () => {
   it('支持检索比的意义、比值与动画符号', () => {
     expect(searchTopics(topics, '比的意义').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
     expect(searchTopics(topics, '红球计数').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
-    expect(searchTopics(topics, 'a:b').map((topic) => topic.id)).toEqual(['primary-ratio-meaning']);
+    expect(searchTopics(topics, 'a:b').map((topic) => topic.id)).toEqual(['primary-ratio-meaning', 'primary-proportion-solving']);
   });
 });

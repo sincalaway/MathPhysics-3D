@@ -15,6 +15,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'decimal-integer-multiplication-2d': lazy(() => import('./DecimalIntegerMultiplicationAnimation')),
   'decimal-decimal-multiplication-2d': lazy(() => import('./DecimalDecimalMultiplicationAnimation')),
   'ratio-meaning-2d': lazy(() => import('./RatioMeaningAnimation')),
+  'proportion-2d': lazy(() => import('./ProportionAnimation')),
   'percent-meaning-2d': lazy(() => import('./PercentMeaningAnimation')),
   'percent-of-quantity-2d': lazy(() => import('./PercentOfQuantityAnimation')),
   'percent-rate-2d': lazy(() => import('./PercentRateAnimation')),
