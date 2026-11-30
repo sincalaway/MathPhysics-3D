@@ -179,25 +179,25 @@
 - 本地验收通过：`npm run typecheck`；Vitest 140 个文件/879 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；开发与生产预览 Chromium E2E 各 176/176。新增检查覆盖混合模式补零、隐藏滑块、双重借位、A<B 时不显示负差、切回双百分位，以及练习。构建仍有既有大型块警告；自动化不替代真机、触控、读屏或课程/学科审核。
 - 已推送公开仓库 `main`：提交 `9191e09a495085423c27c7cbdbe119075e2389e6`；Cloudflare Pages Production 部署 ID `204cbcff-6a3d-4c42-8399-13a9d1681ec0`，源提交 `9191e09`；[部署别名主题页](https://204cbcff.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction) 与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。两 URL 均通过浏览器专项验收：HTTP 200、混合模式示例与补零、双借位、A<B 边界提示且不显示负差、切回双百分位后滑块恢复、第四题提交、深链刷新恢复默认值、320/390/1265 px 布局和无页面错误。主题继续保持草稿，课程与学科审核边界不变。
 
-## 当前批次：小数除以整数扩展
+## 已完成批次：小数除以整数扩展
 
 - 扩展小学数学草稿 `primary-decimal-integer-division`；阶段二仍为 28 项、全项目仍为 81 条结构化记录。主题保持 `reviewStatus='draft'`、`lastReviewed=null`；年级、教材版本、单元顺序与学科审核待核。
 - 保留默认百分位输入 `H=0–999`（默认 `6.48÷3`），新增 `precisionMode`：百分位模式，或“十分位并补零”模式。十分位模式用 `T=0–99` 表示 `T` 个十分之一，归一化为 `H=10T`；界面显示原始 `6.4` 与补零后的 `6.40`，隐藏百分位滑块并显示十分位滑块。切回百分位模式时恢复 H 滑块及其既有值。除数仍为 `1–9` 正整数。
 - 示例包括精确的 `6.4÷2=3.20` 与近似的 `6.4÷3≈2.13`；练习共 4 道并保留此前 3 道。负数、负除数、分数除数及超过两位小数的被除数仍不在范围内。
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 的小数点对齐与余数补零，以及 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 的位值模型和书面算法联系；仅作算法/位值方法参考，不表示中国课程映射或学科审核。
 - 本地验收通过：`npm run typecheck`；Vitest 140 个文件/882 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；开发与生产预览 Chromium E2E 各 176/176。覆盖十分位输入补零、H/T 滑块显隐与值恢复、精确及近似商、四道练习、320 px 窄屏与 Hash 深链刷新。构建仍有既有大块警告；自动化不替代真机、触控、读屏、课程或学科审核。
-- 当前批次代码尚未推送、部署或完成正式站线上核验；主题保持 `draft`、`lastReviewed=null`。
+- 已推送公开 `main`：代码提交 `d4d2cc90248072a696f015a6463b5f027d18f5d3`；Cloudflare Pages Production 部署 ID `913a4a28-9099-4160-a4f9-f97ee0bd90f0`，源提交 `d4d2cc9`；[部署别名主题页](https://913a4a28.mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division) 与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)。两 URL 均通过线上专项：HTTP 200、百分位/十分位模式、`6.4→6.40` 补零、精确 `3.20` 与近似 `≈2.13`、滑块隐藏/值恢复、第四题提交、深链刷新、320/390/1265 px 无页面横向溢出及无页面错误。主题保持 `draft`、`lastReviewed=null`，课程映射与学科审核仍待核。
 
 ## 已完成发布：混合精度小数减法
 
 - `primary-decimal-subtraction` 的代码提交 `9191e09a495085423c27c7cbdbe119075e2389e6` 已完成发布；Cloudflare Pages Production ID 为 `204cbcff-6a3d-4c42-8399-13a9d1681ec0`。主题页为[部署别名](https://204cbcff.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)和[正式站](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。随后 docs-only 提交 `e30dce2` 已推送 `main`。
-- 该已完成阶段与当前除法扩展分开记录：减法主题仍为草稿，课程映射与学科审核未完成；下一批除法尚未部署或课程审核。
+- 该已完成减法阶段与已完成除法扩展分开记录：减法主题仍为草稿，课程映射与学科审核未完成；除法扩展已完成部署并通过线上专项核验；其主题仍待课程映射与学科审核。
 ## 已完成发布：混合精度小数加法
 - 扩展既有 `primary-decimal-addition`，保留双百分位模式和默认值，并新增 A 到十分位、B 到百分位这一种混合模式；以 `6.6+5.57=12.17` 展示对齐、补零与进位。A 的百分位滑块在混合模式隐藏，切回时恢复原值；控制器参数显隐由 `visibleWhen` 及 Schema 校验约束。
 - 限两个非负、最多两位小数的 1.00–9.99 加数；不扩展其他混合模式、减法、负数或千分位。主题仍为 `draft`、`lastReviewed=null`，年级/教材映射及学科审核待核；方法来源沿用主题现有的 OpenStax 和 Illustrative Mathematics 参考。
 - 本地验收通过：严格 TypeScript 检查、Vitest 全量测试、`VITE_BASE_PATH=/ npm run build` 生产构建；Chromium 开发服务器和根路径生产预览各 175/175 项通过，覆盖模式切换、补零、滑块隐藏和恢复、进位、练习、深链刷新及窄屏。构建仍有 Zod 注释和大于 500 kB 代码块提示。自动化不等同真机触控、读屏、教材或学科审核。
 - Addition 已发布到 Cloudflare Pages Production：公开 `main` 提交 `db5295b00ed41fd16607730fa42a9bd95cf135ef`，部署 ID `6e610b79-f7a0-40a7-ac40-d8fbede77084`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)与[部署别名](https://6e610b79.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)。此前完整套件为 876 项测试；加法开发/预览 Chromium E2E 为 175/175，新的选择器布局另在开发、预览及 Production 的 320/390/1265 px 视口测试。修复内容包括范围说明和响应式选择器；自动化不等同教材映射或学科审核。
-- 早期下一步准备提示（扩展十分位被除数的小数除法）已由本页上方当前批次启动；更后续的范围仍按小批次逐项确定，不提前作课程映射结论。
+- 早期下一步准备提示（扩展十分位被除数的小数除法）已由上述批次完成并部署；后续范围仍按小批次逐项确定，不提前作课程映射结论。
 
 ## 上一批：按比例分配
 
