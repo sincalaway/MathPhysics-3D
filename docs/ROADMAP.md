@@ -5,7 +5,8 @@
 - `src/lib/freeFall.ts` 实现 `h=½gt²`、`v=gt` 的从静止释放模型，校验有限非负 `timeS`、有限正 `gravityMPerS2` 及有限结果；默认 `g=9.8 m/s²`，主题参数为 `t=0–4 s`、默认 `2 s`。
 - `src/animations/FreeFallAnimation.tsx` 通过 `free-fall-2d` 按需加载，展示下落物体、当前距离/速度和向下重力箭头；进度只映射计算用时刻，不是实验计时，图形高度不按真实比例，不模拟地面、碰撞、反弹或空气阻力。
 - 课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)，物理关系参考[OpenStax《College Physics 2e》§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；均不替代中国教材映射或教师/学科专家审核。
-- 本轮严格 TypeScript、Vitest 143 个文件/909 项、根路径 Production 构建及完整 Production 预览 Chromium E2E 181/181 通过；推送和正式线上部署尚待完成。自动化检查不等于课程映射或学科审核。
+- 本轮严格 TypeScript、Vitest 143 个文件/909 项、根路径 Production 构建及完整 Production 预览 Chromium E2E 181/181 通过。实现提交 `91a95bd` 已推送公开 `main`。
+- 从 `91a95bd` 构建的根路径产物经 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `53da82a3-f0f8-456f-afe1-1e70870bbcf3`；Dashboard 显示 `main`，未记录源提交，构建来源由本地确定。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-free-fall)与[部署别名](https://53da82a3.mathphysics-3d.pages.dev/#/topic/junior-free-fall)的 Chromium 专项各 3/3 通过，覆盖首页计数、草稿标记、公式、读数与方向、参数边界、三道练习、320 px 无页面溢出及深链刷新。自动化检查不等于真机、触控、读屏、课程映射或学科审核。
 
 ## 最近完成：小数乘整数的十分位输入模式
 - 已在既有百分位模式上增加十分位输入选择：缺位百分位补 0，隐藏滑块并于切回时恢复；动态显示当前输入及补零值，新增 `1.3×4=5.20` 示例与练习。保留 `draft` 与课程/学科待审核状态。
