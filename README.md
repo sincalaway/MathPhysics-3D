@@ -8,7 +8,7 @@
 
 本地验证通过：严格 TypeScript 检查、Vitest 130 个文件/783 项、`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建、`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 165/165。入口 JS 747.25 kB（gzip 223.40 kB），重力对比懒加载块 6.48 kB（gzip 2.29 kB）；构建仍有 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。桌面 Chromium 自动化不替代真实设备、触控、读屏、课程映射或学科审核。
 
-公开 `main` 推送与 Cloudflare Pages Production 部署信息待发布验收完成后补录。
+已推送公开 `main` 提交 `a334de1db8b6b5e1cfcaaed20139700f743c166b`，并部署 Cloudflare Pages Production（部署 ID `b314923f-e207-4703-b3c6-b3333bbc5a14`；[部署别名主题页](https://b314923f.mathphysics-3d.pages.dev/#/topic/junior-gravity-weight)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-gravity-weight)）。正式域名与部署别名各 3/3 项线上 Chromium 验收通过：首页 76/41 统计和草稿标记、默认及修改后读数/比例、四步动画、三道练习、320 px 无横向溢出、Hash 深链刷新及默认值恢复。自动化验收不替代真实设备、触控、读屏、课程映射或学科审核。
 
 ## 上一批：牛顿第二定律——合力、质量与加速度
 
@@ -181,7 +181,7 @@ Added junior-physics draft `junior-gravity-weight`, bringing Phase 5 to 41 topic
 
 Local checks passed: strict TypeScript checking; 783 Vitest tests in 130 files; a root-path Production build with `VITE_BASE_PATH=/ npm run build`; and 165/165 Chromium E2E tests against the root-path production preview with `PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e`. The entry bundle is 747.25 kB (gzip 223.40 kB), and the lazy gravity-comparison chunk is 6.48 kB (gzip 2.29 kB). The build retains Zod dependency-comment notices and the over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
 
-Public `main` push and Cloudflare Pages Production deployment details will be added after release acceptance.
+Commit `a334de1db8b6b5e1cfcaaed20139700f743c166b` was pushed to public `main` and deployed to Cloudflare Pages Production (deployment ID `b314923f-e207-4703-b3c6-b3333bbc5a14`; [deployment alias topic](https://b314923f.mathphysics-3d.pages.dev/#/topic/junior-gravity-weight), [official topic](https://mathphysics-3d.pages.dev/#/topic/junior-gravity-weight)). Both hosts passed all 3/3 live Chromium checks for homepage totals 76/41 and draft status, default/adjusted readouts and ratios, four animation steps, three exercises, no horizontal overflow at 320 px, Hash deep-link refresh, and default-value restoration. Automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
 
 ## Previous batch: Newton’s second law — net force, mass, and acceleration
 Added the junior-physics draft `junior-newtons-second-law`, bringing Phase 5 to 40 topics and the project to 75 structured records (23 primary math, 4 junior math, 2 senior math, 40 junior physics, and 6 senior physics; no separate engineering-demo records). The topic is limited to one-dimensional horizontal motion at constant mass in an inertial frame. Right is positive, `F_net=F_R−F_L`, and `a=F_net/m`; defaults are `m=2 kg`, `F_R=20 N`, and `F_L=10 N`, yielding `F_net=+10 N` and `a=+5 m/s²`. Zero net force means zero acceleration, not necessarily rest. The dedicated model and lazy SVG do not calculate velocity, displacement, or time evolution; three exercises are included. The topic remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.3](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law) and [OpenStax College Physics 2e §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system), used to check the physics relationships only.

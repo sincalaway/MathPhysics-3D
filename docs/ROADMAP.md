@@ -143,7 +143,7 @@
 - 主题区分质量与重力：同一物体的质量不随地点改变；在天体表面附近，重力大小 `F_g=mg`，地球、月球分别采用代表值 `g_E=9.80 m/s²`、`g_M=1.62 m/s²`。默认 `m=5 kg` 得地球 `49.0 N`、月球 `8.10 N`；方向指向相应天体中心。
 - 配有独立懒加载 SVG 和有限输入/输出检查的纯模型，并提供三道练习；不模拟秤的表观读数、其他作用力或运动。来源：[OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) 与 [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)，仅核对物理关系和表面重力代表值，不代表中国教材映射或学科审核。
 - 本地验证通过：严格 TypeScript 检查、Vitest 130 个文件/783 项、`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建、`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 165/165。入口 JS 747.25 kB（gzip 223.40 kB），重力懒加载块 6.48 kB（gzip 2.29 kB）；仍有 Zod 依赖注释位置提示和超过 500 kB 的长方体 3D 分块警告。自动化不等同真机、触控、读屏、教材映射或学科审核。
-- 公开 `main` 推送与 Cloudflare Pages Production 部署结果待发布验收后补录。
+- 已推送公开 `main` 提交 `a334de1db8b6b5e1cfcaaed20139700f743c166b`，并部署 Cloudflare Pages Production（ID `b314923f-e207-4703-b3c6-b3333bbc5a14`；[部署别名主题页](https://b314923f.mathphysics-3d.pages.dev/#/topic/junior-gravity-weight)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-gravity-weight)）。正式域名和别名各 3/3 项线上 Chromium 验收通过：首页 76/41 计数与草稿、默认/修改后读数和比例、四步动画、三道练习、320 px 无横向溢出、Hash 深链刷新与默认值恢复。自动化不等同真机、触控、读屏、教材映射或学科审核。
 
 ## 上一批：牛顿第二定律——合力、质量与加速度
 
