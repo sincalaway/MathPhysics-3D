@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+
+test('小数加法精度选项在窄屏和桌面均有足够宽度且可切换', async ({ page }) => {
+  await page.goto('/#/topic/primary-decimal-addition');
+  const choices = page.getByRole('group', { name: '精度模式' });
+  const both = choices.getByRole('button', { name: '都到百分位' });
+  const mixed = choices.getByRole('button', { name: 'A 到十分位，B 到百分位' });
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const button of [both, mixed]) {
+      const box = await button.boundingBox();
+      expect(box, `选项应在 ${width}px 视口可见`).not.toBeNull();
+      expect(box!.width, `选项在 ${width}px 视口应足够宽`).toBeGreaterThan(100);
+      expect(box!.height, `选项在 ${width}px 视口不应挤成竖排`).toBeLessThan(80);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await mixed.click();
+  await expect(mixed).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#parameter-hundredthsA')).toHaveCount(0);
+  await both.click();
+  await expect(both).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#parameter-hundredthsA')).toBeVisible();
+});
