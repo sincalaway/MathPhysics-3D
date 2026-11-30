@@ -6,7 +6,7 @@
 
 新增小学数学草稿 `primary-decimal-times-decimal`。模型把两个十分位因数写为 `x=a/10、y=b/10`，用 10×10 单位正方形中的交叠面积表示乘积：`P=xy=ab/100`。默认 `0.4×0.6` 覆盖 `4×6=24` 个百分之一小格，得到 `24/100=0.24`；包含零因数和 `1.0×1.0=1.00` 边界。滑块只展示 0.0–1.0 的十分位因数，不代表一般小数乘法的公式范围。具体年级、教材版本与单元顺序待核，主题保持 `draft`、`lastReviewed=null`。来源：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)、[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)、[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 和 [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)，仅作位值、运算和面积图示方法参考，不代表中国课程映射或学科审核。
 
-本地验证通过：严格 TypeScript 检查；Vitest 132 个文件/791 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 167/167。入口 JS 753.12 kB（gzip 224.80 kB），面积格动画懒加载块 5.13 kB（gzip 2.01 kB）；构建仍有 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。正式站线上验收待部署后补记；自动化不等同教材映射或学科审核。
+本地验证通过：严格 TypeScript 检查；Vitest 132 个文件/791 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 167/167。入口 JS 753.12 kB（gzip 224.80 kB），面积格动画懒加载块 5.13 kB（gzip 2.01 kB）；构建仍有 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。源代码提交 `a26575bbc019b8f5c489cc93551698774bb768c9` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `17a08f95-1c7e-4a1b-a0f7-b3e25059cac6`，正式域名为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，[部署别名](https://17a08f95.mathphysics-3d.pages.dev)。线上 Chromium E2E 在正式域名与部署别名各 2/2 通过，覆盖首页统计、草稿标记、面积格与参数联动、练习、320 px 窄屏及 Hash 深链刷新；自动化不等同教材映射或学科审核。
 
 ## 上一批：重力与质量——地球和月球上的重量对比
 
