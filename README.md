@@ -1,8 +1,16 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 81 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-decimal-integer-division`“小数除以整数”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 82 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-free-fall`“竖直自由落体：下落距离与速度”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：小数除以整数
+## 当前批次：竖直自由落体——下落距离与速度
+
+新增初中物理草稿 `junior-free-fall`。模型 `src/lib/freeFall.ts` 只计算从静止释放、忽略空气阻力且取竖直向下为正时的 `h=½gt²` 与 `v=gt`，默认 `g=9.8 m/s²`；输入时间必须是有限非负数，重力加速度必须是有限正数，计算结果也必须有限。主题 `src/data/junior-physics/free-fall.topic.ts` 标注七至九年级（常见编排参考）、“运动和力 · 重力作用下的运动”，动画目标时间为 `0–4 s`、默认 `2 s`，含三道练习。`FreeFallAnimation` 经 `free-fall-2d` 展示下落物体、速度/重力方向和当前 `h/v` 读数；播放进度映射到计算用时刻，不是实验计时，图形高度不按真实比例，不模拟地面、碰撞、反弹、空气阻力或真实实验误差。
+
+来源：[教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作课程范围参照；[OpenStax《College Physics 2e》§2.7 Falling Objects](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)用于核对忽略空气阻力时的自由落体关系。记录保持 `draft`、`lastReviewed=null`；具体年级、教材/单元映射与教师/学科审核待核。
+
+本轮严格 TypeScript、Vitest 143 个文件/909 项、根路径 Production 构建及完整 Production 预览 Chromium E2E 181/181 通过；推送和正式线上部署尚待完成。自动化检查不替代课程映射或学科审核。
+
+## 历史批次：小数除以整数
 
 新增小学数学草稿 `primary-decimal-integer-division`。本模型把精确到百分位的被除数写成 `x=H/100`（`H=0–999` 个百分之一），除以正整数 `n=1–9`；默认 `6.48÷3=2.16`。若整数份数整除，显示精确到百分位的商；若有余数，则补零继续除，读取第三位后按百分位四舍五入，并用 `≈` 标注近似值，例如 `3.99÷8≈0.50`。近似显示为 `0.00` 时明确说明正商可能因舍入显示为零。负数、除数为小数及三位或更高被除数精度留待后续；年级、教材版本和学科审核待核，记录保持 `draft`、`lastReviewed=null`。
 

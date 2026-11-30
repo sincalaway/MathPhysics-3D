@@ -92,6 +92,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
   'junior-gravity-weight-2d': Scale,
+  'free-fall-2d': Waypoints,
   'proportion-2d': Calculator,
 };
 const animationLabels: Record<AnimationType, string> = {
@@ -176,6 +177,7 @@ const animationLabels: Record<AnimationType, string> = {
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
   'junior-gravity-weight-2d': '地球与月球表面的重量对比',
+  'free-fall-2d': '竖直自由落体的距离与速度',
 };
 
 function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {

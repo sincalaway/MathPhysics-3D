@@ -84,4 +84,5 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-newtons-second-law-2d': lazy(() => import('./JuniorNewtonsSecondLawAnimation')),
   'newtons-third-law-2d': lazy(() => import('./NewtonsThirdLawAnimation')),
   'junior-gravity-weight-2d': lazy(() => import('./GravityWeightAnimation')),
+  'free-fall-2d': lazy(() => import('./FreeFallAnimation')),
 };

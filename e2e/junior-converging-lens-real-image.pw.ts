@@ -4,10 +4,10 @@ const path = '/#/topic/junior-converging-lens-real-image';
 const title = '理想凸透镜成像：物体位于焦距外';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 41 项初中物理并可进入凸透镜成像草稿', async ({ page }) => {
+test('首页显示 42 项初中物理并可进入凸透镜成像草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有41项' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有42项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-converging-lens-real-image$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
