@@ -185,6 +185,15 @@ test('小数加法逐列展示到十位的进位，并验证非零整数部分�
   await expect(hundredthsA).toHaveValue('9');
   await expect(page.getByRole('img', { name: /9\.69 \+ 5\.57 = 15\.26/ })).toBeVisible();
 
+  await page.getByRole('button', { name: 'A 到十分位，B 到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /9\.6 \+ 5\.57 = 15\.17.*百分位缺位，补 0 后计算/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-addition-padded-zero')).toHaveText('0');
+  await expect(page.getByText(/百分位缺位时补 0（例如 6\.6 = 6\.60）/)).toBeVisible();
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveValue('9');
+  await expect(page.getByRole('img', { name: /9\.69 \+ 5\.57 = 15\.26/ })).toBeVisible();
+
   await page.locator('#answer-decimal-addition-1').fill('5.80');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();

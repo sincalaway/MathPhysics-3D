@@ -101,6 +101,7 @@ export const ParameterSchema = z.object({
   initial: z.number(),
   unit: z.string(),
   choices: z.array(z.object({ value: z.number(), label: z.string().min(1) })).min(2).optional(),
+  visibleWhen: z.object({ parameterKey: z.string().min(1), value: z.number() }).optional(),
 }).superRefine((parameter, context) => {
   if (parameter.max <= parameter.min) {
     context.addIssue({ code: z.ZodIssueCode.custom, message: '参数最大值必须大于最小值', path: ['max'] });
@@ -147,6 +148,24 @@ export const TopicSchema = z.object({
   sources: z.array(z.object({ label: z.string().min(1), url: z.string().url().optional(), note: z.string().optional() })),
   reviewStatus: z.enum(['draft', 'checked', 'verified']),
   lastReviewed: z.string().nullable(),
+}).superRefine((topic, context) => {
+  const parametersByKey = new Map(topic.parameters.map((parameter) => [parameter.key, parameter]));
+  topic.parameters.forEach((parameter, index) => {
+    const condition = parameter.visibleWhen;
+    if (!condition) return;
+    if (condition.parameterKey === parameter.key) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '参数不能依赖自身控制显隐', path: ['parameters', index, 'visibleWhen'] });
+      return;
+    }
+    const controller = parametersByKey.get(condition.parameterKey);
+    if (!controller) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '显隐条件引用的参数不存在', path: ['parameters', index, 'visibleWhen', 'parameterKey'] });
+      return;
+    }
+    if (!controller.choices?.some((choice) => choice.value === condition.value)) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: '显隐条件必须匹配控制参数的离散选项', path: ['parameters', index, 'visibleWhen', 'value'] });
+    }
+  });
 });
 
 export type Topic = z.infer<typeof TopicSchema>;

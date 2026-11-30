@@ -14,9 +14,10 @@ function digit(value: number | undefined, fallback: number, minimum = 0): number
 }
 
 export default function DecimalAdditionAnimation({ params, progress }: AnimationProps) {
+  const mixedPrecision = params.precisionMode === 1;
   const wholeA = digit(params.wholeA, 6, 1);
   const tenthsA = digit(params.tenthsA, 6);
-  const hundredthsA = digit(params.hundredthsA, 8);
+  const hundredthsA = mixedPrecision ? 0 : digit(params.hundredthsA, 8);
   const wholeB = digit(params.wholeB, 5, 1);
   const tenthsB = digit(params.tenthsB, 5);
   const hundredthsB = digit(params.hundredthsB, 7);
@@ -27,11 +28,11 @@ export default function DecimalAdditionAnimation({ params, progress }: Animation
   const showOnes = normalizedProgress >= 0.78;
   const showTens = normalizedProgress >= 0.88;
   const complete = normalizedProgress >= 0.95;
-  const addendA = `${wholeA}.${tenthsA}${hundredthsA}`;
+  const addendA = mixedPrecision ? `${wholeA}.${tenthsA}` : `${wholeA}.${tenthsA}${hundredthsA}`;
   const addendB = `${wholeB}.${tenthsB}${hundredthsB}`;
   const sum = formatHundredths(result.totalHundredths);
   const stage = normalizedProgress < 0.25
-    ? '第一步：把小数点上下对齐'
+    ? mixedPrecision ? '第一步：对齐小数点，给加数 A 的百分位补 0' : '第一步：把小数点上下对齐'
     : normalizedProgress < 0.5
       ? `第二步：百分位 ${hundredthsA} + ${hundredthsB} = ${result.hundredthsColumnSum}`
       : normalizedProgress < 0.65
@@ -70,10 +71,10 @@ export default function DecimalAdditionAnimation({ params, progress }: Animation
         className="primary-svg decimal-addition-svg"
         viewBox="0 0 760 430"
         role="img"
-        aria-label={`小数加法，按数位对齐：${addendA} + ${addendB} = ${sum}；${stage}；百分位${result.carryHundredths ? '向十分位进一' : '不进位'}，十分位${result.carryTenths ? '向个位进一' : '不进位'}，个位${result.carryOnes ? '向十位进一' : '不进位'}`}
+        aria-label={`小数加法，按数位对齐：${addendA} + ${addendB} = ${sum}${mixedPrecision ? '；加数 A 的百分位缺位，补 0 后计算' : ''}；${stage}；百分位${result.carryHundredths ? '向十分位进一' : '不进位'}，十分位${result.carryTenths ? '向个位进一' : '不进位'}，个位${result.carryOnes ? '向十位进一' : '不进位'}`}
       >
         <text x="38" y="30" className="primary-svg-kicker">小数加法 · 从百分位逐列进位</text>
-        <text x="38" y="56" className="primary-svg-small">对齐小数点，相同数位相加；每 10 个低一位单位合成 1 个高一位单位</text>
+        <text x="38" y="56" className="primary-svg-small">{mixedPrecision ? '对齐小数点；百分位缺位时补 0，再按同位值相加' : '对齐小数点，相同数位相加；每 10 个低一位单位合成 1 个高一位单位'}</text>
         <text x="38" y="91" className="primary-svg-label">{stage}</text>
 
         {(Object.entries(DIGIT_COLUMNS) as [keyof typeof DIGIT_COLUMNS, (typeof DIGIT_COLUMNS)[keyof typeof DIGIT_COLUMNS]][]).map(([key, column]) => (
@@ -90,7 +91,14 @@ export default function DecimalAdditionAnimation({ params, progress }: Animation
         <text x={DIGIT_COLUMNS.ones.x} y="193" textAnchor="middle" className="decimal-addition-digit">{wholeA}</text>
         <text x={DIGIT_COLUMNS.tenths.x - 75} y="193" textAnchor="middle" className="decimal-addition-point">.</text>
         <text x={DIGIT_COLUMNS.tenths.x} y="193" textAnchor="middle" className="decimal-addition-digit">{tenthsA}</text>
-        <text x={DIGIT_COLUMNS.hundredths.x} y="193" textAnchor="middle" className="decimal-addition-digit">{hundredthsA}</text>
+        <text
+          x={DIGIT_COLUMNS.hundredths.x}
+          y="193"
+          textAnchor="middle"
+          className={mixedPrecision ? 'decimal-addition-digit decimal-addition-padded-zero' : 'decimal-addition-digit'}
+          data-testid={mixedPrecision ? 'decimal-addition-padded-zero' : undefined}
+        >{hundredthsA}</text>
+        {mixedPrecision && <text x={DIGIT_COLUMNS.hundredths.x} y="218" textAnchor="middle" className="primary-svg-caption">补 0</text>}
         <text x={DIGIT_COLUMNS.ones.x} y="248" textAnchor="middle" className="decimal-addition-digit">{wholeB}</text>
         <text x={DIGIT_COLUMNS.tenths.x - 75} y="248" textAnchor="middle" className="decimal-addition-point">.</text>
         <text x={DIGIT_COLUMNS.tenths.x} y="248" textAnchor="middle" className="decimal-addition-digit">{tenthsB}</text>
@@ -135,7 +143,7 @@ export default function DecimalAdditionAnimation({ params, progress }: Animation
         <span>当前步骤<strong>{stage}</strong></span>
         <span>完整的和<strong>{sum}</strong></span>
       </div>
-      <p className="primary-animation-note">把每个加数写成整数个百分之一并逐列相加，可避免十进制浮点误差；两位小数结果保留末尾零。混合小数精度、减法、负数和千分位及更高精度不在本动画范围内。</p>
+      <p className="primary-animation-note">{mixedPrecision ? '混合模式：加数 A 只到十分位，百分位缺位时补 0（例如 6.6 = 6.60）；加数 B 到百分位，按列相加，和保留两位小数。' : '把两个加数写成整数个百分之一并逐列相加，可避免十进制浮点误差；两位小数结果保留末尾零。'} 不演示减法、负数或千分位及更高精度。</p>
       <span className="sr-only" data-testid="decimal-addition-pending-result">逐步结果：{visibleResult}</span>
     </div>
   );

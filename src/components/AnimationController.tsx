@@ -124,8 +124,14 @@ export function AnimationController({ topic }: { topic: Topic }) {
       <div className="parameter-panel">
         <div className="parameter-heading"><SlidersHorizontal size={16} /><span>调整参数</span><small>画面与计算同步变化</small></div>
         <div className="parameter-grid">
-          {topic.parameters.map((parameter) => (
-            <div className="parameter-control" key={parameter.key}>
+          {topic.parameters.map((parameter) => {
+            const condition = parameter.visibleWhen;
+            if (condition) {
+              const controller = topic.parameters.find((candidate) => candidate.key === condition.parameterKey);
+              if (!controller || (params[condition.parameterKey] ?? controller.initial) !== condition.value) return null;
+            }
+            return (
+              <div className="parameter-control" key={parameter.key}>
               <span className="parameter-label" id={`parameter-label-${parameter.key}`}>{parameter.label}</span>
               <span className="parameter-value">{parameter.choices?.find((choice) => choice.value === (params[parameter.key] ?? parameter.initial))?.label ?? numberText(params[parameter.key] ?? parameter.initial, parameter.step)} {parameter.unit && <small>{parameter.unit}</small>}</span>
               {parameter.choices ? (
@@ -158,8 +164,9 @@ export function AnimationController({ topic }: { topic: Topic }) {
                   <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
                 </>
               )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

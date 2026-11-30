@@ -18,6 +18,17 @@ describe('小数加法逐列进位动画', () => {
     }
   });
 
+  it('混合精度时将 A 显示为十分位、对齐百分位补 0，并继续正确进位', () => {
+    render(<DecimalAdditionAnimation {...props} params={{ precisionMode: 1, wholeA: 6, tenthsA: 6, hundredthsA: 8, wholeB: 5, tenthsB: 5, hundredthsB: 7 }} />);
+    expect(screen.getByRole('img', { name: /6\.6 \+ 5\.57 = 12\.17.*百分位缺位，补 0 后计算/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-addition-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByText('补 0')).toBeInTheDocument();
+    expect(screen.getByText('12.17')).toBeInTheDocument();
+    expect(screen.queryByTestId('decimal-carry-hundredths')).not.toBeInTheDocument();
+    expect(screen.getByTestId('decimal-carry-tenths')).toHaveAttribute('data-visible', 'true');
+    expect(screen.getByTestId('decimal-carry-ones')).toHaveAttribute('data-visible', 'true');
+  });
+
   it('按百分位、十分位、个位、十位的顺序逐步揭示数字与进位', () => {
     const { rerender } = render(<DecimalAdditionAnimation {...props} progress={0.49} />);
     expect(screen.getByTestId('decimal-column-hundredths')).toHaveAttribute('data-active', 'true');

@@ -21,6 +21,21 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     }
   });
 
+  it('条件显隐必须引用其他离散选择参数的有效选项', () => {
+    const addition = topics.find((topic) => topic.id === 'primary-decimal-addition')!;
+    const withCondition = (parameterKey: string, value: number) => ({
+      ...addition,
+      parameters: addition.parameters.map((parameter) => parameter.key === 'hundredthsA'
+        ? { ...parameter, visibleWhen: { parameterKey, value } }
+        : parameter),
+    });
+    expect(TopicSchema.safeParse(withCondition('precisionMode', 0)).success).toBe(true);
+    expect(TopicSchema.safeParse(withCondition('missing', 0)).success).toBe(false);
+    expect(TopicSchema.safeParse(withCondition('hundredthsA', 0)).success).toBe(false);
+    expect(TopicSchema.safeParse(withCondition('wholeA', 1)).success).toBe(false);
+    expect(TopicSchema.safeParse(withCondition('precisionMode', 2)).success).toBe(false);
+  });
+
   it('每条相关知识链接都指向已存在的知识条目', () => {
     const ids = new Set(topics.map((topic) => topic.id));
     for (const topic of topics) {

@@ -57,6 +57,24 @@ describe('小数加法的整数百分之一模型', () => {
     expect(formatHundredths(result.totalHundredths)).toBe('12.25');
   });
 
+  it('将十分位加数补成百分位后计算混合精度加法并保留进位', () => {
+    const result = calculateDecimalAddition({ wholeA: 6, tenthsA: 6, hundredthsA: 0, wholeB: 5, tenthsB: 5, hundredthsB: 7 });
+    expect(result).toMatchObject({
+      totalHundredths: 1217,
+      hundredthsColumnSum: 7,
+      hundredths: 7,
+      carryHundredths: 0,
+      tenthsColumnSum: 11,
+      tenths: 1,
+      carryTenths: 1,
+      onesColumnSum: 12,
+      ones: 2,
+      carryOnes: 1,
+      tens: 1,
+    });
+    expect(formatHundredths(result.totalHundredths)).toBe('12.17');
+  });
+
   it('即使小数部分没有进位，也能从个位向十位进位', () => {
     const result = calculateDecimalAddition({ wholeA: 8, tenthsA: 0, hundredthsA: 0, wholeB: 9, tenthsB: 0, hundredthsB: 0 });
     expect(result).toMatchObject({ onesColumnSum: 17, ones: 7, carryOnes: 1, tens: 1 });
