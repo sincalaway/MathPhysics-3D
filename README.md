@@ -10,6 +10,8 @@
 
 本批本地验证通过：严格 TypeScript 检查；Vitest 138 个文件、851 项；根路径 Production 构建；生产预览 Chromium E2E 173/173。入口 JS 为 767.11 kB（gzip 228.99 kB），按比例分配动画懒加载块为 5.53 kB（gzip 2.13 kB）。构建仍提示 Zod 依赖注释位置问题，并警告长方体 3D 分块 891.51 kB 超过 500 kB。自动化覆盖 320 px 窄屏和 Hash 深链刷新，但不等同真机触控、读屏、教材映射或学科审核。
 
+提交 `f90caaa9267cc8e10e929300086e1cecb4c5c792` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3e0e1a67-5071-44da-8f26-041726ef9d45`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-ratio-allocation)，[部署别名主题页](https://3e0e1a67.mathphysics-3d.pages.dev/#/topic/primary-ratio-allocation)）。正式域名与别名均通过线上 Chromium 专项验收：首页 80/27 计数、草稿、公式、默认 `75→30/45`、不能整分余数提示、2:1 参数更新、三道练习、320 px 无横向溢出及 Hash 深链刷新恢复默认值。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
+
 ## 上一批：比例尺——地图距离与实际距离
 
 新增小学数学草稿 `primary-map-scale`。比例尺 `1:n` 表示图上距离与对应实地距离用同一单位表示的比；模型用 `d实地(cm)=d图上(cm)×n`，再换算为米或千米。默认图上 3 cm、比例尺 1:50,000，得 150,000 cm=1,500 m=1.5 km；交互图上距离为 1–10 cm、步长 0.5 cm，分母为 10,000–100,000、步长 10,000。范围仅服务于示例。模型限地图上两点之间的实地平面直线距离，不代表道路路线长度，也不模拟地形、投影变形或测量误差。主题保持 `draft`、`lastReviewed=null`，年级、教材版本、单元映射与学科审核待核。方法与范围参考：[教育部《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)、[USGS 地图比例尺说明](https://ngmdb.usgs.gov/ngmdb/ngmdb_help_comp.html)和[Open Up Resources Grade 7 Lesson 11](https://access.openupresources.org/curricula/our6-8math-tn/en/tn/grade-7/unit-1/section-b/lesson-11/student.html)；外部资料仅作概念/方法参考，不代表中国教材映射或学科审核。

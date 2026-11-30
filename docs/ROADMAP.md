@@ -154,6 +154,7 @@
 - 独立懒加载分步 SVG 展示“总份数→每份→两部分份额→合计核对”，含参数更新、零总量与不能整分提示和三道练习。控件 `T=0–150、p,q=1–6` 仅为演示范围，不代表公式的一般限制。
 - 方法参考：[OpenStax Contemporary Mathematics §5.4](https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions)、[OpenStax Prealgebra 2e §5.6](https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate)与[Illustrative Mathematics 6.RP.A.3](https://tasks.illustrativemathematics.org/content-standards/6/RP/A/3)；教育部《义务教育数学课程标准（2022年版）》仅作课程范围背景。以上不代表中国年级或教材映射，也不替代学科审核。
 - 本批本地验收通过：严格 TypeScript 检查；Vitest 138 个文件/851 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 全量 Chromium E2E 173/173。入口 JS 767.11 kB（gzip 228.99 kB），按比例分配懒加载动画块 5.53 kB（gzip 2.13 kB）；构建仍有 Zod 依赖源码注释提示和长方体 3D 分块 891.51 kB（gzip 239.44 kB）超过 500 kB 的既有警告。自动化覆盖目录入口、草稿、公式、分步动画、参数联动、余数提示、三道练习、320 px 窄屏与 Hash 深链刷新；不等同真机、触控、读屏、教材映射或学科审核。
+- 提交 `f90caaa9267cc8e10e929300086e1cecb4c5c792` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3e0e1a67-5071-44da-8f26-041726ef9d45`，源提交 `f90caaa`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-ratio-allocation)，[部署别名主题页](https://3e0e1a67.mathphysics-3d.pages.dev/#/topic/primary-ratio-allocation)）。正式域名和别名均通过线上 Chromium 专项验收：首页 80/27 统计、草稿、公式、默认 `75→30/45`、`76÷5=15 余 1` 提示、2:1 参数更新、三道练习、320 px 无横向溢出及 Hash 深链刷新恢复默认参数；自动化不替代真机、教材映射或学科审核。
 
 ## 上一批：比例尺——地图距离与实际距离
 
