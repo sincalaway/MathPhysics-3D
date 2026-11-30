@@ -23,15 +23,29 @@ describe('小数乘整数位值动画', () => {
     expect(screen.getByText(/1 个整单位 \+ 52 个百分之一/)).toBeInTheDocument();
   });
 
-  it('最大演示参数对应 8.91，零乘数不会伪造重复组', () => {
-    const { rerender } = render(<DecimalIntegerMultiplicationAnimation {...props} params={{ tenths: 9, hundredths: 9, multiplier: 9 }} />);
-    expect(screen.getByRole('img', { name: /0\.99 × 9 = 8\.91/ })).toBeInTheDocument();
-    expect(screen.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '8');
-    expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '91');
+  it('展示带整数部分的因数及其重组结果', () => {
+    render(<DecimalIntegerMultiplicationAnimation {...props} params={{ wholePart: 1, tenths: 3, hundredths: 8, multiplier: 4 }} />);
+    expect(screen.getByRole('img', { name: /1\.38 × 4 = 5\.52.*5 个整单位和 52 个百分之一/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '5');
+    expect(screen.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-shown', '5');
+    expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '52');
+  });
 
-    rerender(<DecimalIntegerMultiplicationAnimation {...props} params={{ tenths: 9, hundredths: 9, multiplier: 0 }} />);
+  it('最大例 9.99×9=89.91 以精确摘要表示 89 个整单位而不溢出画布', () => {
+    render(<DecimalIntegerMultiplicationAnimation {...props} params={{ wholePart: 9, tenths: 9, hundredths: 9, multiplier: 9 }} />);
+    expect(screen.getByRole('img', { name: /9\.99 × 9 = 89\.91.*89 个整单位和 91 个百分之一/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '89');
+    expect(screen.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-shown', '8');
+    expect(screen.getByTestId('decimal-integer-whole-unit-overflow')).toHaveTextContent('共 89 个整单位（示出 8 个，另有 81 个）');
+    expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '91');
+    expect(screen.getByTestId('decimal-integer-multiplication-calculation')).toHaveTextContent('8991/100 = 89.91');
+  });
+
+  it('零乘数不会伪造重复组', () => {
+    render(<DecimalIntegerMultiplicationAnimation {...props} params={{ wholePart: 9, tenths: 9, hundredths: 9, multiplier: 0 }} />);
     expect(screen.getByText('乘数为 0，没有重复组，积为 0.00。')).toBeInTheDocument();
     expect(screen.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '0');
+    expect(screen.queryByTestId('decimal-integer-whole-units')).not.toBeInTheDocument();
   });
 
   it('播放进度分步揭示因数分组、整数乘法和结果小数点位置', () => {

@@ -396,7 +396,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(simpleLineChart?.relatedTopics).toEqual(['primary-simple-bar-chart', 'primary-average-meaning']);
   });
 
-  it('小数乘整数草稿按百分之一精确换算并保留明确演示边界', () => {
+  it('小数乘整数草稿用百分之一整数模型覆盖带整数部分的两位小数因数', () => {
     const decimalTimesInteger = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-times-integer');
     expect(decimalTimesInteger).toMatchObject({
       title: '小数乘整数：把小数转化为整数计算',
@@ -404,13 +404,15 @@ describe('阶段二小学数学首批内容', () => {
       reviewStatus: 'draft',
       lastReviewed: null,
     });
-    expect(decimalTimesInteger?.formulaLatex).toBe('x=\\frac{10a+b}{100},\\quad P=nx=\\frac{n(10a+b)}{100}\\quad(n\\in\\mathbb{Z}_{\\ge0})');
-    expect(decimalTimesInteger?.parameters.map((parameter) => parameter.key)).toEqual(['tenths', 'hundredths', 'multiplier']);
-    expect(decimalTimesInteger?.conditions.join(' ')).toContain('0.00–0.99');
+    expect(decimalTimesInteger?.formulaLatex).toBe('\\begin{aligned}H&=100m+10a+b\\\\x&=H/100\\\\P&=nx=\\frac{nH}{100}\\quad(n\\in\\mathbb{Z}_{\\ge0})\\end{aligned}');
+    expect(decimalTimesInteger?.parameters.map((parameter) => parameter.key)).toEqual(['wholePart', 'tenths', 'hundredths', 'multiplier']);
+    expect(decimalTimesInteger?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('0.00–9.99');
     expect(decimalTimesInteger?.conditions.join(' ')).toContain('n=0');
-    expect(decimalTimesInteger?.conditions.join(' ')).toContain('不限制小数乘整数公式');
-    expect(decimalTimesInteger?.examples.map((example) => example.answer)).toEqual(['0.72', '1.52', '8.91', '0.30']);
-    expect(decimalTimesInteger?.exercises.map((exercise) => exercise.answer)).toEqual(['0.72', '1.52', '0.45']);
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('不限制一般小数乘整数公式');
+    expect(decimalTimesInteger?.conditions.join(' ')).toContain('9.99×9=89.91');
+    expect(decimalTimesInteger?.examples.map((example) => example.answer)).toEqual(['0.72', '1.52', '9.52', '89.91', '0.30']);
+    expect(decimalTimesInteger?.exercises.map((exercise) => exercise.answer)).toEqual(['0.72', '5.52', '89.91']);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
   });

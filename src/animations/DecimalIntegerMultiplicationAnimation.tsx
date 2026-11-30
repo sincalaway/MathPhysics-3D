@@ -35,14 +35,15 @@ export default function DecimalIntegerMultiplicationAnimation({ params, progress
         : `${result.productHundredths}/100 = ${result.productText}`;
   const label = `小数乘整数模型：${result.multiplicandText} × ${result.multiplier} = ${result.productText}；${result.multiplicandText} 表示 ${result.multiplicandHundredths} 个百分之一，重复 ${result.multiplier} 组，共 ${result.productHundredths} 个百分之一，即 ${result.wholeUnits} 个整单位和 ${result.remainderHundredths} 个百分之一。`;
   const gridCells = Array.from({ length: 100 }, (_, index) => index);
-  const unitTiles = Array.from({ length: visibleWholeUnits }, (_, index) => index);
+  const shownWholeUnits = Math.min(visibleWholeUnits, 8);
+  const unitTiles = Array.from({ length: shownWholeUnits }, (_, index) => index);
   const cellSize = 7.4;
   const gridX = 356;
   const gridY = 252;
 
   return (
     <div className="primary-animation-stage decimal-integer-multiplication-stage">
-      <svg className="primary-svg decimal-integer-multiplication-svg" viewBox="0 0 560 370" role="img" aria-label={label}>
+      <svg className="primary-svg decimal-integer-multiplication-svg" viewBox="0 0 560 400" role="img" aria-label={label}>
         <text x="28" y="28" className="primary-svg-kicker">小数乘整数 · 先数百分之一，再重组位值</text>
         <text x="28" y="55" className="primary-svg-small" data-testid="decimal-integer-multiplication-stage">{stage}</text>
         <text x="28" y="88" className="primary-svg-label decimal-integer-multiplication-equation">
@@ -69,21 +70,26 @@ export default function DecimalIntegerMultiplicationAnimation({ params, progress
         )}
 
         <text x="28" y="188" className="primary-svg-label decimal-integer-calculation" data-testid="decimal-integer-multiplication-calculation">{calculation}</text>
-        <text x="28" y="215" className="primary-svg-small">整单位（每块 = 1.00）</text>
-        {unitTiles.length === 0 ? (
-          <text x="28" y="245" className="primary-svg-small">尚未凑成 1 个整体</text>
+        <text x="28" y="215" className="primary-svg-small">整单位（每个单位 = 1.00）</text>
+        {visibleWholeUnits === 0 ? (
+          <text x="28" y="250" className="primary-svg-small">尚未凑成 1 个整体</text>
         ) : (
-          <g data-testid="decimal-integer-whole-units" data-count={visibleWholeUnits}>
+          <g data-testid="decimal-integer-whole-units" data-count={visibleWholeUnits} data-shown={shownWholeUnits}>
             {unitTiles.map((unit) => {
               const x = 28 + (unit % 4) * 48;
-              const y = 228 + Math.floor(unit / 4) * 34;
+              const y = 228 + Math.floor(unit / 4) * 32;
               return (
                 <g key={`whole-${unit}`}>
-                  <rect x={x} y={y} width="41" height="26" rx="5" className="decimal-integer-whole-tile" />
-                  <text x={x + 20.5} y={y + 18} textAnchor="middle" className="primary-svg-small">1.00</text>
+                  <rect x={x} y={y} width="41" height="25" rx="5" className="decimal-integer-whole-tile" />
+                  <text x={x + 20.5} y={y + 17} textAnchor="middle" className="primary-svg-small">1.00</text>
                 </g>
               );
             })}
+            {visibleWholeUnits > shownWholeUnits && (
+              <text x="28" y="303" className="primary-svg-small" data-testid="decimal-integer-whole-unit-overflow">
+                共 {visibleWholeUnits} 个整单位（示出 {shownWholeUnits} 个，另有 {visibleWholeUnits - shownWholeUnits} 个）
+              </text>
+            )}
           </g>
         )}
 
@@ -105,16 +111,16 @@ export default function DecimalIntegerMultiplicationAnimation({ params, progress
             );
           })}
         </g>
-        <text x="28" y="316" className="primary-svg-small">当前合计：{revealedHundredths} 个百分之一 = {visibleWholeUnits} 个整单位 + {visibleRemainderHundredths} 个百分之一</text>
-        <text x="28" y="341" className="primary-svg-small">结果保留两位小数；滑块范围只为演示，不限制其他小数乘整数计算。</text>
+        <text x="28" y="348" className="primary-svg-small">当前合计：{revealedHundredths} 个百分之一 = {visibleWholeUnits} 个整单位 + {visibleRemainderHundredths} 个百分之一</text>
+        <text x="28" y="374" className="primary-svg-small">结果保留两位小数；滑块范围只为演示，不限制其他小数乘整数计算。</text>
       </svg>
       <div className="primary-animation-readout decimal-integer-multiplication-readout" data-testid="decimal-integer-multiplication-readout" aria-live="polite">
         <span><small>小数因数</small><strong>{result.multiplicandText}</strong></span>
         <span><small>整数因数</small><strong>{result.multiplier}</strong></span>
-        <span><small>整数百分之一</small><strong>{result.productHundredths}</strong></span>
+        <span><small>总百分之一数</small><strong>{result.productHundredths}</strong></span>
         <span><small>积（保留两位）</small><strong>{result.productText}</strong></span>
       </div>
-      <p className="primary-animation-note">先把小数看成整数个百分之一，再做整数乘法；10 个百分之一是 1 个十分之一，100 个百分之一是 1 个整体。本演示只选 0.00–0.99 乘 0–9 的非负整数；它是位值模型示例，不是公式的定义域限制。</p>
+      <p className="primary-animation-note">先把小数看成整数个百分之一，再做整数乘法；10 个百分之一是 1 个十分之一，100 个百分之一是 1 个整体。本演示只选 0.00–9.99 乘 0–9 的非负整数；它是位值模型示例，不是公式的定义域限制。</p>
       <span className="sr-only" data-testid="decimal-integer-multiplication-progress">当前步骤：{stage}；{result.multiplicandText} × {result.multiplier} = {result.productText}；总计 {result.productHundredths} 个百分之一。</span>
     </div>
   );

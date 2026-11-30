@@ -4,7 +4,7 @@ const topicPath = '/#/topic/primary-decimal-times-integer';
 const title = '小数乘整数：把小数转化为整数计算';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('小数乘整数可从首页进入，逐步展示百分之一换算和最大端点', async ({ page }) => {
+test('小数乘整数从首页进入，演示百分之一换算与扩展最大端点', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('80');
@@ -14,9 +14,14 @@ test('小数乘整数可从首页进入，逐步展示百分之一换算和最�
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
   await expect(page.getByRole('img', { name: /0\.24 × 3 = 0\.72/ })).toBeVisible();
-  const formula = page.getByRole('math', { name: /公式：x=/ });
+  const formula = page.getByRole('math', { name: /公式：/ });
   await expect(formula).toHaveAttribute('aria-busy', 'false');
   await expect(formula.locator('.katex-error')).toHaveCount(0);
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
 
   const progress = page.getByRole('slider', { name: '动画进度' });
   await progress.press('Home');
@@ -26,12 +31,17 @@ test('小数乘整数可从首页进入，逐步展示百分之一换算和最�
   await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('72/100 = 0.72');
   await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '72');
 
+  await parameter(page, 'wholePart').fill('9');
   await parameter(page, 'tenths').fill('9');
   await parameter(page, 'hundredths').fill('9');
   await parameter(page, 'multiplier').fill('9');
-  await expect(page.getByRole('img', { name: /0\.99 × 9 = 8\.91/ })).toBeVisible();
-  await expect(page.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '8');
+  await progress.press('End');
+  await expect(page.getByRole('img', { name: /9\.99 × 9 = 89\.91/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-count', '89');
+  await expect(page.getByTestId('decimal-integer-whole-units')).toHaveAttribute('data-shown', '8');
+  await expect(page.getByTestId('decimal-integer-whole-unit-overflow')).toContainText('另有 81 个');
   await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '91');
+  await expect(page.getByTestId('decimal-integer-multiplication-calculation')).toContainText('8991/100 = 89.91');
   await parameter(page, 'multiplier').fill('0');
   await expect(page.getByText('乘数为 0，没有重复组，积为 0.00。')).toBeVisible();
   await expect(page.getByTestId('decimal-integer-product-grid')).toHaveAttribute('data-filled', '0');
@@ -41,6 +51,7 @@ test('小数乘整数可从首页进入，逐步展示百分之一换算和最�
   await page.getByRole('button', { name: '暂停动画' }).click();
   await page.getByRole('button', { name: '重置动画和参数' }).click();
   await expect(progress).toHaveValue('0');
+  await expect(parameter(page, 'wholePart')).toHaveValue('0');
   await expect(parameter(page, 'tenths')).toHaveValue('2');
   await expect(parameter(page, 'hundredths')).toHaveValue('4');
   await expect(parameter(page, 'multiplier')).toHaveValue('3');
@@ -53,7 +64,7 @@ test('320px 窄屏可提交三道练习，Hash 深链刷新保留草稿及默认
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
   const answers = page.getByRole('textbox', { name: '练习答案' });
   await expect(answers).toHaveCount(3);
-  for (const [index, answer] of ['0.72', '1.52', '0.45'].entries()) {
+  for (const [index, answer] of ['0.72', '5.52', '89.91'].entries()) {
     await answers.nth(index).fill(answer);
     await page.getByRole('button', { name: '检查答案' }).nth(index).click();
   }

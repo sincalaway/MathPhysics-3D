@@ -4,6 +4,7 @@ import { calculateDecimalIntegerMultiplication } from './decimalIntegerMultiplic
 describe('小数乘整数的百分之一模型', () => {
   it('使用整数个百分之一精确计算默认例 0.24×3=0.72', () => {
     expect(calculateDecimalIntegerMultiplication({})).toMatchObject({
+      wholePart: 0,
       tenths: 2,
       hundredths: 4,
       multiplier: 3,
@@ -16,25 +17,39 @@ describe('小数乘整数的百分之一模型', () => {
     });
   });
 
-  it('把超过 100 个百分之一重组为整单位并保留两位小数', () => {
-    expect(calculateDecimalIntegerMultiplication({ tenths: 3, hundredths: 8, multiplier: 4 })).toMatchObject({
-      multiplicandHundredths: 38,
-      productHundredths: 152,
-      wholeUnits: 1,
+  it('把带整数部分的因数视作百分之一数精确相乘并重组', () => {
+    expect(calculateDecimalIntegerMultiplication({ wholePart: 1, tenths: 3, hundredths: 8, multiplier: 4 })).toMatchObject({
+      multiplicandHundredths: 138,
+      productHundredths: 552,
+      wholeUnits: 5,
       remainderHundredths: 52,
-      productText: '1.52',
+      multiplicandText: '1.38',
+      productText: '5.52',
     });
-    expect(calculateDecimalIntegerMultiplication({ tenths: 9, hundredths: 9, multiplier: 9 })).toMatchObject({
-      productHundredths: 891,
-      wholeUnits: 8,
+    expect(calculateDecimalIntegerMultiplication({ wholePart: 2, tenths: 3, hundredths: 8, multiplier: 4 })).toMatchObject({
+      multiplicandHundredths: 238,
+      productHundredths: 952,
+      wholeUnits: 9,
+      remainderHundredths: 52,
+      multiplicandText: '2.38',
+      productText: '9.52',
+    });
+  });
+
+  it('覆盖最大演示端点 9.99×9=89.91，且整数部分格式精确', () => {
+    expect(calculateDecimalIntegerMultiplication({ wholePart: 9, tenths: 9, hundredths: 9, multiplier: 9 })).toMatchObject({
+      multiplicandHundredths: 999,
+      productHundredths: 8991,
+      wholeUnits: 89,
       remainderHundredths: 91,
-      productText: '8.91',
+      multiplicandText: '9.99',
+      productText: '89.91',
     });
   });
 
   it('保留百分位末尾零，且零乘数得到 0.00', () => {
     expect(calculateDecimalIntegerMultiplication({ tenths: 1, hundredths: 5, multiplier: 2 }).productText).toBe('0.30');
-    expect(calculateDecimalIntegerMultiplication({ tenths: 9, hundredths: 9, multiplier: 0 })).toMatchObject({
+    expect(calculateDecimalIntegerMultiplication({ wholePart: 9, tenths: 9, hundredths: 9, multiplier: 0 })).toMatchObject({
       productHundredths: 0,
       wholeUnits: 0,
       remainderHundredths: 0,
@@ -43,16 +58,21 @@ describe('小数乘整数的百分之一模型', () => {
   });
 
   it('将缺失、非有限与越界参数安全归一化为演示范围内的整数数字', () => {
-    expect(calculateDecimalIntegerMultiplication({ tenths: Number.NaN, hundredths: Number.POSITIVE_INFINITY, multiplier: 99 })).toMatchObject({
+    expect(calculateDecimalIntegerMultiplication({ wholePart: Number.NaN, tenths: Number.POSITIVE_INFINITY, hundredths: 10, multiplier: 99 })).toMatchObject({
+      wholePart: 0,
       tenths: 2,
-      hundredths: 4,
+      hundredths: 9,
       multiplier: 9,
-      productText: '2.16',
+      multiplicandHundredths: 29,
+      productHundredths: 261,
+      productText: '2.61',
     });
-    expect(calculateDecimalIntegerMultiplication({ tenths: -4, hundredths: 10, multiplier: -1 })).toMatchObject({
+    expect(calculateDecimalIntegerMultiplication({ wholePart: -4, tenths: -4, hundredths: 10, multiplier: -1 })).toMatchObject({
+      wholePart: 0,
       tenths: 0,
       hundredths: 9,
       multiplier: 0,
+      productHundredths: 0,
       productText: '0.00',
     });
   });

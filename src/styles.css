@@ -575,7 +575,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 
 /* Focused primary-math batch: decimal multiplied by a whole number. */
 .decimal-integer-multiplication-stage { align-items: stretch; }
-.decimal-integer-multiplication-svg { width: min(100%, 560px); max-height: 360px; }
+.decimal-integer-multiplication-svg { width: min(100%, 560px); max-height: 400px; }
 .decimal-integer-multiplication-svg .primary-svg-kicker { font-size: 17px; }
 .decimal-integer-multiplication-svg .primary-svg-label { font-size: 17px; }
 .decimal-integer-multiplication-svg .primary-svg-small { font-size: 13px; }
@@ -1413,7 +1413,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 
 .formula-card--decimal-addition .formula .katex { font-size: 1em; }
 .formula-card--decimal-subtraction .formula .katex { font-size: 1em; }
+.formula-card--decimal-integer-multiplication .formula .katex { font-size: 1em; }
 @media (max-width: 470px) {
   .formula-card--decimal-addition .formula .katex { font-size: .85em; }
   .formula-card--decimal-subtraction .formula .katex { font-size: .78em; }
+  .formula-card--decimal-integer-multiplication .formula .katex { font-size: .88em; }
 }
