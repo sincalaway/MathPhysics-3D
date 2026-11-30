@@ -29,8 +29,8 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(80);
-    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(27);
+    expect(topics).toHaveLength(81);
+    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(41);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
@@ -41,6 +41,11 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(topics.find((topic) => topic.id === 'primary-ratio-allocation')).toMatchObject({
       id: 'primary-ratio-allocation',
       title: '按比例分配',
+      stage: 'primary',
+    });
+    expect(topics.find((topic) => topic.id === 'primary-decimal-integer-division')).toMatchObject({
+      id: 'primary-decimal-integer-division',
+      title: '小数除以整数：按百分之一份数做竖式',
       stage: 'primary',
     });
     expect(topics.at(-1)).toMatchObject({

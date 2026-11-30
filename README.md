@@ -1,8 +1,16 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 80 条结构化知识记录：小学数学 27、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-ratio-allocation`“按比例分配”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 81 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-decimal-integer-division`“小数除以整数”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：按比例分配
+## 当前批次：小数除以整数
+
+新增小学数学草稿 `primary-decimal-integer-division`。本模型把精确到百分位的被除数写成 `x=H/100`（`H=0–999` 个百分之一），除以正整数 `n=1–9`；默认 `6.48÷3=2.16`。若整数份数整除，显示精确到百分位的商；若有余数，则补零继续除，读取第三位后按百分位四舍五入，并用 `≈` 标注近似值，例如 `3.99÷8≈0.50`。近似显示为 `0.00` 时明确说明正商可能因舍入显示为零。负数、除数为小数及三位或更高被除数精度留待后续；年级、教材版本和学科审核待核，记录保持 `draft`、`lastReviewed=null`。
+
+方法参考：[OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)的小数点对齐与余数补零，以及[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7)的位值模型和书面算法联系；仅作方法参考，不代表中国课程或教材映射，也不替代学科审核。
+
+本批本地验收通过：严格 TypeScript 检查；Vitest 140 个文件、873 项；根路径 Production 构建；Chromium 生产预览 E2E 175/175。入口 JS 775.64 kB（gzip 231.16 kB），新动画懒加载块 5.92 kB（gzip 2.11 kB）。构建仍提示长方体 3D 分块为 891.51 kB；这不影响本批小数除法动画的独立按需加载。
+
+## 上一批：按比例分配
 
 新增小学数学草稿 `primary-ratio-allocation`，仅处理两部分正整数份数比与非负整数总量，并要求总量可以被总份数整除。按“总份数 `p+q`→每份 `u=T/(p+q)`→两部分 `A=pu、B=qu`→核对”分步展示；默认 `75` 按 `2:3` 分成 `30` 与 `45`。例如 `76÷5=15 余 1` 时明确提示不能按本模型整分，不四舍五入、不吞余数、不决定余数分给谁；总量为 0 时两部分均为 0，但 `0:0` 比值未定义。动画参数 `T=0–150、p,q=1–6` 仅为示例范围。具体年级、教材版本与单元映射待核，主题保持 `draft`、`lastReviewed=null`。
 

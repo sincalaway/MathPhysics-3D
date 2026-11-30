@@ -27,8 +27,9 @@ describe('searchTopics', () => {
   });
 
   it('支持检索小数位值与百分之一主题', () => {
-    expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-decimal']);
-    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-decimal']);
+    expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-decimal', 'primary-decimal-integer-division']);
+    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-decimal', 'primary-decimal-integer-division']);
+    expect(searchTopics(topics, '小数除以整数').map((topic) => topic.id)).toEqual(['primary-decimal-integer-division']);
   });
 
   it('支持检索小数加法的位数对齐与进位主题', () => {

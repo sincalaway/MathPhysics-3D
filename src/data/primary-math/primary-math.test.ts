@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -41,13 +41,14 @@ describe('阶段二小学数学首批内容', () => {
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
       'primary-decimal-times-decimal',
+      'primary-decimal-integer-division',
       'primary-proportion-solving',
       'primary-map-scale',
       'primary-ratio-allocation',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(27);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(27);
+    expect(primaryMathTopics).toHaveLength(28);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(28);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -86,6 +87,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-decimal': '0.0864',
+      'primary-decimal-integer-division': '0.18',
       'primary-proportion-solving': '10',
       'primary-map-scale': '500',
       'primary-ratio-allocation': '30',
@@ -434,6 +436,30 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000']);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
+  });
+
+  it('小数除以整数草稿以百分之一份数计算，并把近似舍入和范围边界说清楚', () => {
+    const decimalDivision = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-integer-division');
+    expect(decimalDivision).toMatchObject({
+      title: '小数除以整数：按百分之一份数做竖式',
+      animationType: 'decimal-integer-division-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(decimalDivision?.formulaLatex).toContain('H=100m+10a+b');
+    expect(decimalDivision?.parameters).toEqual([
+      { key: 'dividendHundredths', label: '被除数百分之一份数 H', min: 0, max: 999, step: 1, initial: 648, unit: '份' },
+      { key: 'divisor', label: '正整数除数 n', min: 1, max: 9, step: 1, initial: 3, unit: '整数' },
+    ]);
+    expect(decimalDivision?.conditions.join(' ')).toContain('小数点对齐');
+    expect(decimalDivision?.conditions.join(' ')).toContain('用“≈”标示近似值');
+    expect(decimalDivision?.conditions.join(' ')).toContain('不表示精确商等于零');
+    expect(decimalDivision?.examples.map((example) => example.answer)).toEqual(['2.16', '0.04', '约 0.50', '约 0.17']);
+    expect(decimalDivision?.exercises.map((exercise) => exercise.answer)).toEqual(['0.18', '0.31', '0.17']);
+    expect(decimalDivision?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalDivision?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
+    expect(decimalDivision?.grade).toContain('年级与教材版本待核对');
+    expect(decimalDivision?.textbookVersions.join(' ')).toContain('学科审核待核对');
   });
 
   it('迁移后的匀速直线运动位于小学目录末尾并提供三道练习', () => {

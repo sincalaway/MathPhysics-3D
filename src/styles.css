@@ -601,6 +601,13 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .decimal-decimal-grid-major { stroke: rgba(143,171,205,.9); stroke-width: .75; }
 .decimal-decimal-grid-outline { fill: none; stroke: #e6f0f5; stroke-width: 1.5; pointer-events: none; }
 .decimal-decimal-multiplication-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.decimal-integer-division-svg { width: min(100%, 560px); max-height: 360px; }
+.decimal-integer-division-svg .primary-svg-kicker { font-size: 18px; }
+.decimal-integer-division-svg .primary-svg-label { font-size: 18px; }
+.decimal-integer-division-svg .primary-svg-small { font-size: 15px; }
+.decimal-integer-division-svg .primary-svg-caption { font-size: 13px; }
+.decimal-integer-division-number { font-family: 'DM Mono', 'Noto Sans SC', monospace; }
+.decimal-integer-division-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .proportion-stage { gap: 4px; }
 .proportion-svg { max-height: 285px; }
 .proportion-equation-card { fill: rgba(255,255,255,.035); stroke: rgba(190,213,239,.16); }
