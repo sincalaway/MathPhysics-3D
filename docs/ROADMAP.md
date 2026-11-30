@@ -161,6 +161,7 @@
 - 本批仅覆盖两个 `1.00–9.99`、精确到百分位的数，要求被减数 `A≥B`，结果为 `0.00–8.99`。默认 `5.13−2.87=2.26`，逐列演示百分位从十分位借 1、十分位再从个位借 1 的连续借位；也覆盖无借位、单次借位、零差和最大差。负差时提示调整参数；混合精度、负数与千分位或更高精度不在范围内。
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 的小数点对齐与逐列计算，以及 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 的百分位位值策略；仅作算法/教学方法参考，不代表中国课程年级映射或学科审核。
 - 本地验收通过：严格 TypeScript 检查；Vitest 138 个文件/857 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` Chromium E2E 173/173。入口 JS 768.98 kB（gzip 229.49 kB），小数减法动画懒加载块 9.35 kB（gzip 3.15 kB）；仍有 Zod 依赖注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）超过 500 kB 的既有构建警告。E2E 覆盖 320/390/1265 px 公式完整和页面无横向溢出、逐列借位、参数端点、`A<B` 提示、练习与 Hash 深链刷新恢复默认值；自动化不等同真机、触控、读屏、教材映射或学科审核。
+- 源代码提交 `1b8fb1a3faccde340e76c4ca0117937f681e48da` 已推送公开仓库 `main`。Cloudflare Pages Production 部署 ID `1e30e109-88f0-4ca6-bcc1-bd382bf3d7a9`，源提交 `1b8fb1a`（[部署别名主题页](https://1e30e109.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)）。正式域名与部署别名均通过 Chromium 专项验收：HTTP 200、草稿及公式渲染、默认值和连续借位、参数导致的 `A<B` 提示、练习反馈、Hash 深链规范化与刷新恢复，以及 320/390/1265 px 公式无裁切、页面无横向溢出；自动化不等同真机、触控、读屏、教材映射或学科审核。
 
 ## 上一批：按比例分配
 
