@@ -1,5 +1,8 @@
 # 工程架构说明
 
+## 当前批次：小数乘整数十分位（待正式部署）
+`precisionMode=1` 仅在计算边界将百分位置零；`visibleWhen` 隐藏滑块而不覆写参数，切回百分位模式恢复原值。SVG 动态显示当前一位数与补零值，复用整数百分之一模型。提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送；严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过，包含 SVG 文本边界与响应式检查。本批尚未正式部署或线上验收；`draft`、`lastReviewed=null`。
+
 ## 最近完成批次：小数加法双十分位模式
 `precisionMode=3` 将 A、B 百分位归零，显示各自补位；`visibleWhen` 同时隐藏两个滑块但保留值，复用整数百分之一加法。主题仍为 `draft`、`lastReviewed=null`。
 代码提交 `001fbcc137ed009046a38c423e917ceebe85b1a3` 已推送公开 `main`；以该代码构建的根路径产物经 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `dd7b057c-0836-494d-b25d-0f87fe279df9`。Dashboard 显示 `main`，未记录源提交；构建来源由本地确定。[正式加法主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)、[部署别名](https://dd7b057c.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)。严格 TypeScript、Vitest 140 文件/896 项、根路径构建和完整 Production 预览 Chromium E2E 178/178 通过。正式域名与别名的加减法专项各 4/4 通过：四种精度、双补零、滑块隐藏与恢复、算例、第六题、刷新、320/390/1265 px 与无页面错误。既有 Zod 注释及大分块警告保留；自动化不等于真机、触控、读屏、课程或学科审核。

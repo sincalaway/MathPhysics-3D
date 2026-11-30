@@ -1,5 +1,8 @@
 # 动画覆盖清单
 
+## 当前批次：小数乘整数十分位（本地验收，待正式部署）
+`DecimalIntegerMultiplicationAnimation` 根据当前参数显示一位输入及补零值；切换时隐藏百分位控件并保留原值。示例 `1.3×4=5.20`；最大十分位例 `9.9×9=89.10`。提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送，严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过，含 SVG 文本边界检查。本批尚未正式部署或线上验收；主题仍为草稿，自动化不代表真实设备或学科审核。
+
 ## 最新验收：小数加法双十分位模式
 `DecimalAdditionAnimation` 模式 3 对 A、B 的百分位分别补 0，隐藏对应滑块而不丢失其值；按整数百分之一计算并展示 `6.6+5.5=12.10`。
 代码提交 `001fbcc137ed009046a38c423e917ceebe85b1a3` 已推送公开 `main`；以该代码构建的根路径产物经 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `dd7b057c-0836-494d-b25d-0f87fe279df9`。Dashboard 显示 `main`，未记录源提交；构建来源由本地确定。[正式加法主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)、[部署别名](https://dd7b057c.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)。严格 TypeScript、Vitest 140 文件/896 项、根路径构建和完整 Production 预览 Chromium E2E 178/178 通过。正式域名与别名的加减法专项各 4/4 通过：四种精度、双补零、滑块隐藏与恢复、算例、第六题、刷新、320/390/1265 px 与无页面错误。既有 Zod 注释及大分块警告保留；自动化不等于真机、触控、读屏、课程或学科审核。
