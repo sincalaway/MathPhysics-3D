@@ -153,6 +153,7 @@
 - 本批仅支持两个 `1.00–9.99`、精确到百分位的加数，和为 `2.00–19.98`；以整数百分之一计算，默认 `6.68+5.57=12.25` 逐列显示百分位→十分位→个位→十位的三级连续进位，另覆盖不进位、单次进位、边界与固定保留两位小数。混合精度、减法、负数及千分位或更高精度留待后续批次。
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)：小数点对齐，必要时以零作占位，再按整数逐列计算；仅作为算法参考，不代表中国课程年级映射。
 - 本地验证通过：`npm run typecheck`；Vitest 138 个文件/856 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` Chromium E2E 173/173。入口 JS 767.91 kB（gzip 229.29 kB），加法动画懒加载块 8.67 kB（gzip 2.81 kB）；构建仍有 Zod 依赖源码注释提示及长方体 3D 分块 891.51 kB（gzip 239.44 kB）的既有体积警告。窄屏视口专测覆盖 320、390、1265 px；自动化不等同真机、触控、读屏、教材映射或学科审核。
+- 源代码提交 `1f0aa6d17bcb54c762189c274a8171a1baa4d31c` 已推送公开仓库 `main`，并部署 Cloudflare Pages Production，部署 ID `1222b75e-a2f9-4092-a1bc-a4f3c211d36a`（源提交 `1f0aa6d`；[部署别名](https://1222b75e.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)）。正式域名与部署别名各通过 Chromium 专项验收：HTTP 200、草稿和公式渲染、三级进位、整数位参数端点、练习反馈、Hash 深链刷新恢复，以及 320/390/1265 px 视口无公式裁切或页面横向溢出；自动化不等同真机触控、学科审核或教材映射。
 
 ## 上一批：按比例分配
 
