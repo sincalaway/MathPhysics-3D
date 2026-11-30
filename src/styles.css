@@ -595,6 +595,10 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .decimal-decimal-dimension-line { stroke: #f0c66f; stroke-width: 2; stroke-linecap: round; }
 .decimal-decimal-cell { fill: rgba(143,171,205,.08); stroke: rgba(143,171,205,.38); stroke-width: .7; }
 .decimal-decimal-cell.is-filled { fill: #79bfe6; stroke: #d1f0ff; }
+.decimal-decimal-grid-background { fill: rgba(143,171,205,.08); }
+.decimal-decimal-area-fill { fill: #79bfe6; opacity: .86; }
+.decimal-decimal-grid-minor { stroke: rgba(143,171,205,.55); stroke-width: .35; }
+.decimal-decimal-grid-major { stroke: rgba(143,171,205,.9); stroke-width: .75; }
 .decimal-decimal-grid-outline { fill: none; stroke: #e6f0f5; stroke-width: 1.5; pointer-events: none; }
 .decimal-decimal-multiplication-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .proportion-stage { gap: 4px; }

@@ -1,36 +1,36 @@
-export const DECIMAL_DECIMAL_MULTIPLICATION_MAX_TENTHS = 10;
+export const DECIMAL_DECIMAL_MULTIPLICATION_MAX_HUNDREDTHS = 100;
 
 export type DecimalDecimalMultiplicationResult = {
-  tenthsA: number;
-  tenthsB: number;
-  productHundredths: number;
+  hundredthsA: number;
+  hundredthsB: number;
+  productTenThousandths: number;
   factorAText: string;
   factorBText: string;
   productText: string;
 };
 
-function normalizeTenths(value: number | undefined, fallback: number): number {
+function normalizeHundredths(value: number | undefined, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
-  return Math.max(0, Math.min(DECIMAL_DECIMAL_MULTIPLICATION_MAX_TENTHS, Math.round(value as number)));
+  return Math.max(0, Math.min(DECIMAL_DECIMAL_MULTIPLICATION_MAX_HUNDREDTHS, Math.round(value as number)));
 }
 
 /**
- * Multiplies two non-negative tenths as integer counts, avoiding floating-point
- * artifacts. The 0.0–1.0 range is for the area-grid animation, not the formula.
+ * Multiplies two non-negative hundredths as integers. Factors remain in
+ * 0.00–1.00 for the unit-square model; the product is exact to 1/10,000.
  */
 export function calculateDecimalDecimalMultiplication(
   params: Readonly<Record<string, number | undefined>>,
 ): DecimalDecimalMultiplicationResult {
-  const tenthsA = normalizeTenths(params.tenthsA, 4);
-  const tenthsB = normalizeTenths(params.tenthsB, 6);
-  const productHundredths = tenthsA * tenthsB;
+  const hundredthsA = normalizeHundredths(params.hundredthsA, 24);
+  const hundredthsB = normalizeHundredths(params.hundredthsB, 36);
+  const productTenThousandths = hundredthsA * hundredthsB;
 
   return {
-    tenthsA,
-    tenthsB,
-    productHundredths,
-    factorAText: (tenthsA / 10).toFixed(1),
-    factorBText: (tenthsB / 10).toFixed(1),
-    productText: (productHundredths / 100).toFixed(2),
+    hundredthsA,
+    hundredthsB,
+    productTenThousandths,
+    factorAText: (hundredthsA / 100).toFixed(2),
+    factorBText: (hundredthsB / 100).toFixed(2),
+    productText: (productTenThousandths / 10_000).toFixed(4),
   };
 }

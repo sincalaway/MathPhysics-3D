@@ -85,7 +85,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart': '8',
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
-      'primary-decimal-times-decimal': '0.24',
+      'primary-decimal-times-decimal': '0.0864',
       'primary-proportion-solving': '10',
       'primary-map-scale': '500',
       'primary-ratio-allocation': '30',
@@ -417,21 +417,21 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
   });
 
-  it('小数乘小数草稿以十分位面积格演示百分之一乘积且不夸大学科审核', () => {
+  it('小数乘小数草稿以百分位面积格演示万分之一乘积且不夸大学科审核', () => {
     const decimalTimesDecimal = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-times-decimal');
     expect(decimalTimesDecimal).toMatchObject({
-      title: '小数乘小数：用 10×10 面积格理解乘法',
+      title: '小数乘小数：百分位因数与面积格',
       animationType: 'decimal-decimal-multiplication-2d',
       reviewStatus: 'draft',
       lastReviewed: null,
     });
-    expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{a}{10},\\quad y=\\frac{b}{10},\\quad P=xy=\\frac{ab}{100}\\quad(a,b\\in\\{0,1,\\ldots,10\\})');
-    expect(decimalTimesDecimal?.parameters.map((parameter) => parameter.key)).toEqual(['tenthsA', 'tenthsB']);
-    expect(decimalTimesDecimal?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 10 && parameter.step === 1)).toBe(true);
+    expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{A}{100},\\quad y=\\frac{B}{100},\\quad P=xy=\\frac{AB}{10000}\\quad(A,B\\in\\{0,1,\\ldots,100\\})');
+    expect(decimalTimesDecimal?.parameters.map((parameter) => parameter.key)).toEqual(['hundredthsA', 'hundredthsB']);
+    expect(decimalTimesDecimal?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 100 && parameter.step === 1)).toBe(true);
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('不是一般小数乘法公式的定义域限制');
-    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('每格面积是 1/100 平方单位');
-    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.24', '0.16', '0.63', '1.00']);
-    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.24', '0.28', '0.72']);
+    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('每格面积是 1/10,000 平方单位');
+    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.0864', '0.0100', '0.6000', '1.0000']);
+    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000']);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
   });

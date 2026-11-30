@@ -5,25 +5,32 @@ import type { AnimationProps } from './types';
 
 const props: AnimationProps = { params: {}, progress: 1, quality: 'medium' };
 
-describe('小数乘小数面积格动画', () => {
-  it('默认逐格显示 0.4×0.6=24/100=0.24', () => {
+describe('小数乘小数百分位面积格动画', () => {
+  it('默认逐步显示 0.24×0.36=864/10000=0.0864', () => {
     render(<DecimalDecimalMultiplicationAnimation {...props} />);
-    expect(screen.getByRole('img', { name: /0\.4 × 0\.6 = 0\.24.*24 个百分之一小格/ })).toBeInTheDocument();
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '24');
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '24');
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-total', '100');
-    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('4/10 × 6/10 = 24/100 = 0.24');
-    expect(screen.getByTestId('decimal-decimal-multiplication-readout')).toHaveTextContent('0.24');
+    expect(screen.getByRole('img', { name: /0\.24 × 0\.36 = 0\.0864.*864 个万分之一小格/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '864');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '864');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-total', '10000');
+    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('24/100 × 36/100 = 864/10000 = 0.0864');
+    expect(screen.getByTestId('decimal-decimal-multiplication-readout')).toHaveTextContent('0.0864');
   });
 
-  it('完整单位边长覆盖全部百分格，任一零边长则交叠为零格', () => {
-    const { rerender } = render(<DecimalDecimalMultiplicationAnimation {...props} params={{ tenthsA: 10, tenthsB: 10 }} />);
-    expect(screen.getByRole('img', { name: /1\.0 × 1\.0 = 1\.00/ })).toBeInTheDocument();
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '100');
+  it('完整单位边长覆盖全部万分格，任一零边长则交叠为零格', () => {
+    const { rerender } = render(<DecimalDecimalMultiplicationAnimation {...props} params={{ hundredthsA: 100, hundredthsB: 100 }} />);
+    expect(screen.getByRole('img', { name: /1\.00 × 1\.00 = 1\.0000/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '10000');
 
-    rerender(<DecimalDecimalMultiplicationAnimation {...props} params={{ tenthsA: 0, tenthsB: 9 }} />);
-    expect(screen.getByRole('img', { name: /0\.0 × 0\.9 = 0\.00/ })).toBeInTheDocument();
+    rerender(<DecimalDecimalMultiplicationAnimation {...props} params={{ hundredthsA: 0, hundredthsB: 90 }} />);
+    expect(screen.getByRole('img', { name: /0\.00 × 0\.90 = 0\.0000/ })).toBeInTheDocument();
     expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '0');
+  });
+
+  it('保留百分位因数和四位小数积的末尾零', () => {
+    render(<DecimalDecimalMultiplicationAnimation {...props} params={{ hundredthsA: 5, hundredthsB: 20 }} />);
+    expect(screen.getByRole('img', { name: /0\.05 × 0\.20 = 0\.0100/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '100');
+    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('5/100 × 20/100 = 100/10000 = 0.0100');
   });
 
   it('按播放进度揭示因数、边长刻度、交叠格和最终面积式', () => {
@@ -33,15 +40,15 @@ describe('小数乘小数面积格动画', () => {
 
     rerender(<DecimalDecimalMultiplicationAnimation {...props} progress={0.3} />);
     expect(screen.getByTestId('decimal-decimal-multiplication-stage')).toHaveTextContent('第 2 步');
-    expect(screen.getByTestId('decimal-decimal-dimensions')).toHaveAttribute('data-width', '4');
+    expect(screen.getByTestId('decimal-decimal-dimensions')).toHaveAttribute('data-width', '24');
 
     rerender(<DecimalDecimalMultiplicationAnimation {...props} progress={0.6} />);
     expect(screen.getByTestId('decimal-decimal-multiplication-stage')).toHaveTextContent('第 3 步');
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '8');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '282');
 
     rerender(<DecimalDecimalMultiplicationAnimation {...props} progress={1} />);
     expect(screen.getByTestId('decimal-decimal-multiplication-stage')).toHaveTextContent('第 4 步');
-    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '24');
-    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('24/100 = 0.24');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '864');
+    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('864/10000 = 0.0864');
   });
 });

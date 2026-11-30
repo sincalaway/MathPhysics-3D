@@ -1,52 +1,63 @@
 import { describe, expect, it } from 'vitest';
 import { calculateDecimalDecimalMultiplication } from './decimalDecimalMultiplication';
 
-describe('小数乘小数的十分位整数模型', () => {
-  it('以整数十分位计算默认面积例 0.4×0.6=0.24', () => {
+describe('小数乘小数的百分位整数模型', () => {
+  it('以整数百分之一计算默认面积例 0.24×0.36=0.0864', () => {
     expect(calculateDecimalDecimalMultiplication({})).toEqual({
-      tenthsA: 4,
-      tenthsB: 6,
-      productHundredths: 24,
-      factorAText: '0.4',
-      factorBText: '0.6',
-      productText: '0.24',
+      hundredthsA: 24,
+      hundredthsB: 36,
+      productTenThousandths: 864,
+      factorAText: '0.24',
+      factorBText: '0.36',
+      productText: '0.0864',
     });
   });
 
-  it('交换因数不改变积，并把 1.0×1.0 显示为 1.00', () => {
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: 6, tenthsB: 4 }).productHundredths).toBe(24);
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: 10, tenthsB: 10 })).toMatchObject({
-      factorAText: '1.0',
-      factorBText: '1.0',
-      productHundredths: 100,
-      productText: '1.00',
+  it('交换因数不改变积，并把 1.00×1.00 显示为 1.0000', () => {
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 36, hundredthsB: 24 }).productTenThousandths).toBe(864);
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 100, hundredthsB: 100 })).toMatchObject({
+      factorAText: '1.00',
+      factorBText: '1.00',
+      productTenThousandths: 10_000,
+      productText: '1.0000',
     });
   });
 
-  it('任一因数为零时积为 0.00，且不产生百分之一面积格', () => {
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: 0, tenthsB: 9 })).toMatchObject({
-      productHundredths: 0,
-      productText: '0.00',
+  it('百分位因数相乘保留可见的末尾零', () => {
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 5, hundredthsB: 20 })).toMatchObject({
+      factorAText: '0.05',
+      factorBText: '0.20',
+      productTenThousandths: 100,
+      productText: '0.0100',
     });
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: 8, tenthsB: 0 })).toMatchObject({
-      productHundredths: 0,
-      productText: '0.00',
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 75, hundredthsB: 80 }).productText).toBe('0.6000');
+  });
+
+  it('任一因数为零时积为 0.0000，且不产生万分之一面积格', () => {
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 0, hundredthsB: 90 })).toMatchObject({
+      productTenThousandths: 0,
+      productText: '0.0000',
+    });
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: 80, hundredthsB: 0 })).toMatchObject({
+      productTenThousandths: 0,
+      productText: '0.0000',
     });
   });
 
-  it('将缺失、非有限、小数和越界输入安全归一化为演示范围内的整数十分位', () => {
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: Number.NaN, tenthsB: 99 })).toMatchObject({
-      tenthsA: 4,
-      tenthsB: 10,
-      productHundredths: 40,
-      factorBText: '1.0',
-      productText: '0.40',
+  it('将缺失、非有限、小数和越界输入安全归一化为演示范围内的整数百分位', () => {
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: Number.NaN, hundredthsB: 999 })).toMatchObject({
+      hundredthsA: 24,
+      hundredthsB: 100,
+      productTenThousandths: 2_400,
+      factorBText: '1.00',
+      productText: '0.2400',
     });
-    expect(calculateDecimalDecimalMultiplication({ tenthsA: -4, tenthsB: 0.6 })).toMatchObject({
-      tenthsA: 0,
-      tenthsB: 1,
-      productHundredths: 0,
-      productText: '0.00',
+    expect(calculateDecimalDecimalMultiplication({ hundredthsA: -4, hundredthsB: 0.6 })).toMatchObject({
+      hundredthsA: 0,
+      hundredthsB: 1,
+      productTenThousandths: 0,
+      factorBText: '0.01',
+      productText: '0.0000',
     });
   });
 });
