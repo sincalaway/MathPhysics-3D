@@ -55,6 +55,31 @@ describe('小数减法竖式动画', () => {
     expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
   });
 
+  it('模式 2 忽略 B 的百分位并显示补零，且只在十分位借位', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 2, wholeA: 5, tenthsA: 1, hundredthsA: 3, wholeB: 2, tenthsB: 8, hundredthsB: 9 }} />);
+    expect(screen.getByRole('img', { name: /5\.13 − 2\.8 = 2\.33；结果：5\.13 − 2\.8 = 2\.33/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero-b')).toHaveTextContent('0');
+    expect(screen.getByText('补 0')).toBeInTheDocument();
+    expect(screen.queryByTestId('decimal-borrow-hundredths')).not.toBeInTheDocument();
+    expect(screen.getByTestId('decimal-borrow-tenths')).toBeVisible();
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('3−0=3 个百分之一');
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('1+10−8=3 个十分之一');
+    expect(screen.getByText('2.33')).toBeInTheDocument();
+  });
+
+  it('模式 2 使用归零后的 B 百分位进行 A≥B 校验', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 2, wholeA: 1, tenthsA: 2, hundredthsA: 0, wholeB: 1, tenthsB: 1, hundredthsB: 9 }} />);
+    expect(screen.getByRole('img', { name: /1\.20 − 1\.1 = 0\.10；结果：1\.20 − 1\.1 = 0\.10/ })).toBeInTheDocument();
+    expect(screen.getByText('0.10')).toBeInTheDocument();
+  });
+
+  it('模式 2 在归一化后 A 小于 B 时阻止负差', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 2, wholeA: 1, tenthsA: 0, hundredthsA: 0, wholeB: 1, tenthsB: 1, hundredthsB: 9 }} />);
+    expect(screen.getByRole('img', { name: /1\.00 小于 1\.1；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
+    expect(screen.queryByText('-0.10')).not.toBeInTheDocument();
+  });
+
   it('按进度先后显示百分位与十分位借位', () => {
     const { rerender } = render(<DecimalSubtractionAnimation {...props} params={chainedBorrowParams} progress={0.5} />);
     expect(screen.getByTestId('decimal-borrow-hundredths')).toBeVisible();

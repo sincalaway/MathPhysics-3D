@@ -304,6 +304,32 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await expect(page.locator('#parameter-hundredthsA')).toHaveValue('3');
   await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
 
+  const subtractionMode2 = page.getByRole('button', { name: 'A 到百分位，B 到十分位' });
+  await subtractionMode2.click();
+  await expect(subtractionMode2).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.8 = 2\.33/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-subtraction-padded-zero-b')).toHaveText('0');
+  const paddingBounds = await page.getByTestId('decimal-subtraction-padding-caption-b').evaluate((element) => {
+    const box = (element as SVGGraphicsElement).getBBox();
+    return { x: box.x, y: box.y, right: box.x + box.width, bottom: box.y + box.height };
+  });
+  expect(paddingBounds.x).toBeGreaterThan(590);
+  expect(paddingBounds.right).toBeLessThanOrEqual(760);
+  expect(paddingBounds.y).toBeGreaterThanOrEqual(0);
+  expect(paddingBounds.bottom).toBeLessThanOrEqual(430);
+  await expect(page.getByText(/减数 B 只到十分位.*2\.8 = 2\.80/)).toBeVisible();
+  await expect(page.locator('#parameter-hundredthsB')).toHaveCount(0);
+  await expect(page.locator('#parameter-tenthsB')).toBeVisible();
+  await page.locator('#parameter-wholeA').focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('img', { name: /1\.13 小于 2\.8；本演示只计算被减数不小于减数/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await page.locator('#parameter-wholeA').fill('5');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.8 = 2\.33/ })).toBeVisible();
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
+
   const wholeA = page.locator('#parameter-wholeA');
   const wholeB = page.locator('#parameter-wholeB');
   await expect(wholeA).toHaveAttribute('min', '1');
