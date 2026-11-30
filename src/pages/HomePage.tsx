@@ -87,6 +87,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'uniform-electric-field-2d': Zap,
   'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
+  'junior-gravity-weight-2d': Scale,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -164,6 +165,7 @@ const animationLabels: Record<AnimationType, string> = {
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
+  'junior-gravity-weight-2d': '地球与月球表面的重量对比',
 };
 
 function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {

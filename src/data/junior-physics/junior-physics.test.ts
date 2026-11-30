@@ -3,8 +3,8 @@ import { topics } from '../topics';
 import { juniorPhysicsTopics } from './topics';
 
 describe('阶段五初中物理首批内容', () => {
-  it('只录入边界清楚的代表主题，且共 40 个并全部仍是草稿', () => {
-    expect(juniorPhysicsTopics).toHaveLength(40);
+  it('只录入边界清楚的代表主题，且共 41 个并全部仍是草稿', () => {
+    expect(juniorPhysicsTopics).toHaveLength(41);
     expect(juniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'junior-density',
       'junior-plane-mirror-reflection',
@@ -46,6 +46,7 @@ describe('阶段五初中物理首批内容', () => {
       'junior-kinetic-friction',
       'junior-static-friction',
       'junior-newtons-third-law',
+      'junior-gravity-weight',
     ]);
     for (const topic of juniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');

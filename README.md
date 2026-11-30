@@ -1,8 +1,16 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 75 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 40、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-newtons-second-law`“牛顿第二定律：合力、质量与加速度”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 76 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-gravity-weight`“重力与质量：地球和月球上的重量对比”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：牛顿第二定律——合力、质量与加速度
+## 当前批次：重力与质量——地球和月球上的重量对比
+
+新增初中物理草稿 `junior-gravity-weight`，阶段五达到 41 项、全项目共 76 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0）。主题区分不随地点改变的质量与当地引力造成的重力：天体表面附近以 `F_g=mg` 计算重力大小，地球和月球表面分别采用代表值 `g_E=9.80 m/s²`、`g_M=1.62 m/s²`。默认同一物体质量为 5 kg，重力分别为 49.0 N 与 8.10 N。专属模型和懒加载 SVG 不模拟秤的表观读数、其他作用力或运动；配有三道练习。主题保持 `draft`、`lastReviewed=null`，年级、教材映射和学科审核待核。来源：[OpenStax《University Physics Volume 1》§5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight)与[NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)，仅用于物理关系和表面重力代表值核对。
+
+本地验证通过：严格 TypeScript 检查、Vitest 130 个文件/783 项、`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建、`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium E2E 165/165。入口 JS 747.25 kB（gzip 223.40 kB），重力对比懒加载块 6.48 kB（gzip 2.29 kB）；构建仍有 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。桌面 Chromium 自动化不替代真实设备、触控、读屏、课程映射或学科审核。
+
+公开 `main` 推送与 Cloudflare Pages Production 部署信息待发布验收完成后补录。
+
+## 上一批：牛顿第二定律——合力、质量与加速度
 
 新增初中物理草稿 `junior-newtons-second-law`，阶段五达到 40 项、全项目共 75 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 40、高中物理 6；工程演示 0）。主题限定惯性参考系中的一维水平恒质量模型，向右为正，`F_net=F_R−F_L`、`a=F_net/m`；默认 `m=2 kg、F_R=20 N、F_L=10 N`，得到 `F_net=+10 N、a=+5 m/s²`。合力为零时加速度为零，但不表示物体一定静止。专属模型与懒加载 SVG 不计算速度、位移或时间过程；配有三道练习。主题保持 `draft`、`lastReviewed=null`，年级、教材映射和学科审核待核。概念来源：[OpenStax《University Physics Volume 1》§5.3](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law)与[OpenStax《College Physics 2e》§4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)，仅用于物理关系核对。
 
@@ -166,9 +174,16 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 75 structured records: 23 primary math, 4 junior math, 2 senior math, 40 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-newtons-second-law`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 76 structured records: 23 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-gravity-weight`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Newton’s second law — net force, mass, and acceleration
+## Current batch: Gravity and mass — comparing weight on Earth and the Moon
+Added junior-physics draft `junior-gravity-weight`, bringing Phase 5 to 41 topics and the project to 76 structured records (23 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; no separate engineering-demo records). It distinguishes mass, which remains the same for the same object, from gravitational force near a celestial body’s surface: `F_g=mg`. Representative surface values are `g_E=9.80 m/s²` and `g_M=1.62 m/s²`; a 5 kg object therefore has weights of 49.0 N on Earth and 8.10 N on the Moon. The dedicated model and lazy SVG do not simulate scale readings, other forces, or motion; three exercises are included. The topic remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) and [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html), used to check the physics relationships and representative surface-gravity values only.
+
+Local checks passed: strict TypeScript checking; 783 Vitest tests in 130 files; a root-path Production build with `VITE_BASE_PATH=/ npm run build`; and 165/165 Chromium E2E tests against the root-path production preview with `PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e`. The entry bundle is 747.25 kB (gzip 223.40 kB), and the lazy gravity-comparison chunk is 6.48 kB (gzip 2.29 kB). The build retains Zod dependency-comment notices and the over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
+
+Public `main` push and Cloudflare Pages Production deployment details will be added after release acceptance.
+
+## Previous batch: Newton’s second law — net force, mass, and acceleration
 Added the junior-physics draft `junior-newtons-second-law`, bringing Phase 5 to 40 topics and the project to 75 structured records (23 primary math, 4 junior math, 2 senior math, 40 junior physics, and 6 senior physics; no separate engineering-demo records). The topic is limited to one-dimensional horizontal motion at constant mass in an inertial frame. Right is positive, `F_net=F_R−F_L`, and `a=F_net/m`; defaults are `m=2 kg`, `F_R=20 N`, and `F_L=10 N`, yielding `F_net=+10 N` and `a=+5 m/s²`. Zero net force means zero acceleration, not necessarily rest. The dedicated model and lazy SVG do not calculate velocity, displacement, or time evolution; three exercises are included. The topic remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.3](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law) and [OpenStax College Physics 2e §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system), used to check the physics relationships only.
 Local verification passed: strict TypeScript checking, 774 Vitest tests in 127 files, a root-path Production build, and 162/162 Chromium E2E tests against the root-path production preview. The root entry bundle is 742.65 kB (gzip 222.13 kB); the lazy Newton’s-second-law chunk is 6.25 kB (gzip 2.34 kB). The build retains a Zod dependency-comment notice and the existing over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review. Commit `7949e6e29dcef91f6121726241612e5fa57e88ff` was pushed to public `main` and deployed to Cloudflare Pages Production (ID `84d0a38d-3816-4963-af26-fc1a939f99a7`; [deployment alias topic](https://84d0a38d.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law), [official topic](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)). Both hosts passed live Chromium acceptance for homepage totals 75/40, draft status, default and adjusted readings, zero net force, all three exercises, 320 px layout, Hash deep-link refresh/default restoration, and no page errors.
 

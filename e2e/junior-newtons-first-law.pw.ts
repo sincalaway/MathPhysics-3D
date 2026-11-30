@@ -9,12 +9,12 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页目录统计 75 条/40 项，牛顿第一定律主题保留草稿标记', async ({ page }) => {
+test('首页目录统计 76 条/41 项，牛顿第一定律主题保留草稿标记', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('75');
-  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('40');
-  await expect(page.getByRole('heading', { name: '初中物理 · 已有40项' })).toBeVisible();
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('76');
+  await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('41');
+  await expect(page.getByRole('heading', { name: '初中物理 · 已有41项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-newtons-first-law$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
