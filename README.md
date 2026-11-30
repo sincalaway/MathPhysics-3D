@@ -1,8 +1,16 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 79 条结构化知识记录：小学数学 26、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-map-scale`“比例尺：地图距离与实际距离”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 80 条结构化知识记录：小学数学 27、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-ratio-allocation`“按比例分配”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：比例尺——地图距离与实际距离
+## 当前批次：按比例分配
+
+新增小学数学草稿 `primary-ratio-allocation`，仅处理两部分正整数份数比与非负整数总量，并要求总量可以被总份数整除。按“总份数 `p+q`→每份 `u=T/(p+q)`→两部分 `A=pu、B=qu`→核对”分步展示；默认 `75` 按 `2:3` 分成 `30` 与 `45`。例如 `76÷5=15 余 1` 时明确提示不能按本模型整分，不四舍五入、不吞余数、不决定余数分给谁；总量为 0 时两部分均为 0，但 `0:0` 比值未定义。动画参数 `T=0–150、p,q=1–6` 仅为示例范围。具体年级、教材版本与单元映射待核，主题保持 `draft`、`lastReviewed=null`。
+
+方法参考：[OpenStax Contemporary Mathematics §5.4](https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions)、[OpenStax Prealgebra 2e §5.6](https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate)与[Illustrative Mathematics 6.RP.A.3](https://tasks.illustrativemathematics.org/content-standards/6/RP/A/3)；这些资料仅作比与比例推理的方法参考，不代表中国年级或教材映射，也不替代学科审核。
+
+本批本地验证通过：严格 TypeScript 检查；Vitest 138 个文件、851 项；根路径 Production 构建；生产预览 Chromium E2E 173/173。入口 JS 为 767.11 kB（gzip 228.99 kB），按比例分配动画懒加载块为 5.53 kB（gzip 2.13 kB）。构建仍提示 Zod 依赖注释位置问题，并警告长方体 3D 分块 891.51 kB 超过 500 kB。自动化覆盖 320 px 窄屏和 Hash 深链刷新，但不等同真机触控、读屏、教材映射或学科审核。
+
+## 上一批：比例尺——地图距离与实际距离
 
 新增小学数学草稿 `primary-map-scale`。比例尺 `1:n` 表示图上距离与对应实地距离用同一单位表示的比；模型用 `d实地(cm)=d图上(cm)×n`，再换算为米或千米。默认图上 3 cm、比例尺 1:50,000，得 150,000 cm=1,500 m=1.5 km；交互图上距离为 1–10 cm、步长 0.5 cm，分母为 10,000–100,000、步长 10,000。范围仅服务于示例。模型限地图上两点之间的实地平面直线距离，不代表道路路线长度，也不模拟地形、投影变形或测量误差。主题保持 `draft`、`lastReviewed=null`，年级、教材版本、单元映射与学科审核待核。方法与范围参考：[教育部《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)、[USGS 地图比例尺说明](https://ngmdb.usgs.gov/ngmdb/ngmdb_help_comp.html)和[Open Up Resources Grade 7 Lesson 11](https://access.openupresources.org/curricula/our6-8math-tn/en/tn/grade-7/unit-1/section-b/lesson-11/student.html)；外部资料仅作概念/方法参考，不代表中国教材映射或学科审核。
 

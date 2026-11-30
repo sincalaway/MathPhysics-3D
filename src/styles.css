@@ -613,6 +613,19 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .proportion-solution { fill: #70d8c0; font-size: 14px; font-weight: 700; }
 .proportion-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .proportion-readout span[data-visible='false'] { opacity: .52; }
+.ratio-allocation-stage { gap: 6px; }
+.ratio-allocation-svg { max-height: 225px; }
+.ratio-allocation-equation-card { fill: rgba(255,255,255,.035); stroke: rgba(190,213,239,.16); }
+.ratio-allocation-equation { fill: #e6f0f5; font: 700 22px 'DM Mono','Noto Sans SC',monospace; }
+.ratio-allocation-unit { stroke: rgba(230,240,245,.82); stroke-width: 1.5; }
+.ratio-allocation-unit--first { fill: rgba(121,191,230,.72); }
+.ratio-allocation-unit--second { fill: rgba(112,216,192,.68); }
+.ratio-allocation-unit-label { fill: #10202e; font-size: 12px; font-weight: 700; }
+.ratio-allocation-divider { stroke: #f0c66f; stroke-width: 3; }
+.ratio-allocation-group-label { fill: #e6f0f5; font-size: 13px; font-weight: 700; }
+.ratio-allocation-readout { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+.ratio-allocation-readout span[data-visible='false'] { opacity: .52; }
+.ratio-allocation-warning { margin: 4px 8px 0; padding: 9px 12px; color: #ffe0b4; background: rgba(199,126,45,.14); border: 1px solid rgba(240,198,111,.28); border-radius: 10px; font-size: 12px; line-height: 1.55; }
 
 @media (max-width: 470px) {
   .decimal-integer-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -622,6 +635,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .proportion-calculation { font-size: 10px; }
   .proportion-solution { font-size: 12px; }
   .proportion-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ratio-allocation-svg { max-height: 205px; }
+  .ratio-allocation-equation { font-size: 19px; }
+  .ratio-allocation-group-label { font-size: 11px; }
 }
 
 .motion-tick { position: absolute; bottom: -8px; display: grid; justify-items: center; transform: translateX(-50%); color: #9aabba; font: 8px 'DM Mono', monospace; }

@@ -13,8 +13,8 @@ test('首页计数更新，并可从小学数学目录进入长方体体积主�
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('79');
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('26');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('80');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('27');
   await expect(page.locator('.scope-note')).toContainText('0 条工程演示');
   const topicLink = page.locator('#primary-catalog').getByRole('link', { name: title });
   await expect(topicLink).toBeVisible();

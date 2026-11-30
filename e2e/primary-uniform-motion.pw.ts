@@ -15,8 +15,8 @@ test('首页最新计数、草稿主题、KaTeX 与原 Hash 深链可恢复', as
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('79');
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('26');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('80');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('27');
   await expect(page.locator('.scope-note')).toContainText('0 条工程演示');
 
   const topicLink = page.getByRole('link', { name: title }).first();

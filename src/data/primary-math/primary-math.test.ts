@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -43,10 +43,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-times-decimal',
       'primary-proportion-solving',
       'primary-map-scale',
+      'primary-ratio-allocation',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(26);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(26);
+    expect(primaryMathTopics).toHaveLength(27);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(27);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -87,6 +88,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-times-decimal': '0.24',
       'primary-proportion-solving': '10',
       'primary-map-scale': '500',
+      'primary-ratio-allocation': '30',
       'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -440,5 +442,34 @@ describe('阶段二小学数学首批内容', () => {
     ]);
     expect(uniformMotion?.exercises).toHaveLength(3);
     expect(uniformMotion?.exercises.map((exercise) => exercise.answer)).toEqual(['36', '5', '6']);
+  });
+
+  it('按比例分配主题限定可整分的非负整数总量，并把年级映射留待核对', () => {
+    const allocation = primaryMathTopics.find((topic) => topic.id === 'primary-ratio-allocation');
+    expect(allocation).toMatchObject({
+      title: '按比例分配',
+      stage: 'primary',
+      animationType: 'ratio-allocation-2d',
+      formulaLatex: 'T=(p+q)u,\\quad u=\\frac{T}{p+q},\\quad A=pu,\\quad B=qu',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(allocation?.grade).toContain('年级与教材版本待核对');
+    expect(allocation?.parameters).toEqual([
+      { key: 'total', label: '总量 T', min: 0, max: 150, step: 1, initial: 75, unit: '个' },
+      { key: 'firstRatioPart', label: '第一部分份数 p', min: 1, max: 6, step: 1, initial: 2, unit: '份' },
+      { key: 'secondRatioPart', label: '第二部分份数 q', min: 1, max: 6, step: 1, initial: 3, unit: '份' },
+    ]);
+    expect(allocation?.conditions.join(' ')).toContain('T%(p+q)=0');
+    expect(allocation?.conditions.join(' ')).toContain('不四舍五入、不丢弃余数');
+    expect(allocation?.conditions.join(' ')).toContain('0:0 比值未定义');
+    expect(allocation?.examples.map((example) => example.answer)).toEqual(['30 个和 45 个', '36 kg 和 48 kg', '60 个和 30 个']);
+    expect(allocation?.exercises.map((exercise) => exercise.answer)).toEqual(['30', '48', '30']);
+    expect(allocation?.relatedTopics).toEqual(['primary-ratio-meaning', 'primary-proportion-solving', 'primary-map-scale']);
+    expect(allocation?.textbookVersions.join(' ')).toContain('具体年级、教材版本、章节与单元顺序待核对');
+    expect(allocation?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions')).toBe(true);
+    expect(allocation?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate')).toBe(true);
+    expect(allocation?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/6/RP/A/3')).toBe(true);
+    expect(allocation?.sources.some((source) => source.url === officialPdf)).toBe(true);
   });
 });

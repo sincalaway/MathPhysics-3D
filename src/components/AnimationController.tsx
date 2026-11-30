@@ -12,6 +12,7 @@ const explanationAnimationTypes = new Set<string>([
   'newtons-third-law-2d',
   'newtons-first-law-2d',
   'junior-newtons-second-law-2d',
+  'ratio-allocation-2d',
 ]);
 
 function numberText(value: number, step = 1): string {
