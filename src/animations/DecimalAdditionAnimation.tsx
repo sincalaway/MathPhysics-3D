@@ -136,7 +136,7 @@ export default function DecimalAdditionAnimation({ params, progress }: Animation
         <text x={DIGIT_COLUMNS.tenths.x} y="319" textAnchor="middle" className={complete ? 'decimal-addition-digit decimal-addition-result' : 'decimal-addition-digit decimal-addition-pending'}>{showTenths ? result.tenths : '□'}</text>
         <text x={DIGIT_COLUMNS.hundredths.x} y="319" textAnchor="middle" className={complete ? 'decimal-addition-digit decimal-addition-result' : 'decimal-addition-digit decimal-addition-pending'}>{showHundredths ? result.hundredths : '□'}</text>
         <text x="380" y="368" textAnchor="middle" className="primary-svg-small">{showHundredths ? hundredthsExplanation : '先计算百分位'}；{showTenths ? tenthsExplanation : '再计算十分位'}；{showOnes ? onesExplanation : '然后计算个位'}</text>
-        <text x="380" y="398" textAnchor="middle" className="primary-svg-caption">演示范围：两个加数均为 1.00–9.99（精确到百分位），和为 2.00–19.98</text>
+        <text x="380" y="398" textAnchor="middle" className="primary-svg-caption">{mixedPrecision ? '演示范围：A 为 1.0–9.9，B 为 1.00–9.99，和为 2.00–19.89' : '演示范围：两个加数均为 1.00–9.99（精确到百分位），和为 2.00–19.98'}</text>
       </svg>
       <div className="primary-animation-readout">
         <span>按位值列式<strong>{addendA} + {addendB}</strong></span>

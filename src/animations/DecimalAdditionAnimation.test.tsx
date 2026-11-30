@@ -24,6 +24,7 @@ describe('小数加法逐列进位动画', () => {
     expect(screen.getByTestId('decimal-addition-padded-zero')).toHaveTextContent('0');
     expect(screen.getByText('补 0')).toBeInTheDocument();
     expect(screen.getByText('12.17')).toBeInTheDocument();
+    expect(screen.getByText('演示范围：A 为 1.0–9.9，B 为 1.00–9.99，和为 2.00–19.89')).toBeInTheDocument();
     expect(screen.queryByTestId('decimal-carry-hundredths')).not.toBeInTheDocument();
     expect(screen.getByTestId('decimal-carry-tenths')).toHaveAttribute('data-visible', 'true');
     expect(screen.getByTestId('decimal-carry-ones')).toHaveAttribute('data-visible', 'true');
