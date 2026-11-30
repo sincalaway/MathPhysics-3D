@@ -134,7 +134,7 @@ test('小数位值与百分之一可从首页进入、调整位值进度并完�
   await expect(page.getByText('答对了')).toBeVisible();
 });
 
-test('小数加法逐列展示到十位的进位，并验证非零整数部分范围和末尾零', async ({ page }) => {
+test('小数加法逐列展示进位、双向混合精度切换、非零整数范围和末尾零', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('link', { name: /小数加法中的数位对齐与进位/ }).first().click();
@@ -194,9 +194,28 @@ test('小数加法逐列展示到十位的进位，并验证非零整数部分�
   await expect(page.locator('#parameter-hundredthsA')).toHaveValue('9');
   await expect(page.getByRole('img', { name: /9\.69 \+ 5\.57 = 15\.26/ })).toBeVisible();
 
+  await wholeA.focus();
+  for (let step = 0; step < 3; step += 1) await page.keyboard.press('ArrowLeft');
+  await hundredthsA.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(wholeA).toHaveValue('6');
+  await expect(hundredthsA).toHaveValue('8');
+  await page.getByRole('button', { name: 'A 到百分位，B 到十分位' }).click();
+  await expect(hundredthsA).toHaveValue('8');
+  await expect(page.locator('#parameter-hundredthsB')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /6\.68 \+ 5\.5 = 12\.18.*加数 B 的百分位缺位，补 0 后计算/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-addition-padded-zero')).toHaveText('0');
+  await expect(page.getByText(/加数 B 只到十分位.*5\.5 = 5\.50/)).toBeVisible();
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
+  await expect(page.getByRole('img', { name: /6\.68 \+ 5\.57 = 12\.25/ })).toBeVisible();
+
   await page.locator('#answer-decimal-addition-1').fill('5.80');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
+  await page.locator('#answer-decimal-addition-5').fill('12.18');
+  await page.getByRole('button', { name: '检查答案' }).nth(4).click();
+  await expect(page.getByText('答对了')).toHaveCount(2);
 
   await page.goto('/#/topic/primary-decimal-addition');
   await page.reload();
