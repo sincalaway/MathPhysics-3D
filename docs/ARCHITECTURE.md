@@ -3,7 +3,7 @@
 ## 最近完成批次：小数减法 B 十分位混合模式
 `DecimalSubtractionAnimation` 在 `precisionMode=2` 按 `B` 的十分位作为输入、将其百分位归零并在竖式中标示“补 0”；控制面板隐藏 B 的百分位滑块，切换模式后恢复原值。整数百分之一的减法模型与 `A≥B` 防护不变；示例和新增练习为 `5.13−2.8=2.33`，显示 `2.8=2.80` 及从个位向十分位借位。主题仍为 `draft`、`lastReviewed=null`。
 
-代码提交 `3177ee7ce8ccc0e960af641e2011f93719ef09ef` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `95ddf4f0-c7d8-4c62-ab62-9d7c9be70cce`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://95ddf4f0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)）。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过。既有 Zod 注释及大分块构建警告仍在；桌面自动化不等同真机、触控、读屏、课程映射或学科审核。
+上传构建来自代码提交 `d0e5ed0`，已通过 Cloudflare Dashboard Direct Upload 发布到 Cloudflare Pages Production（Deployment ID `d65d1a46-1085-4860-b384-ebf540cd7547`；Dashboard 标识为 `main`，未显示源提交记录；此处的构建来源为 `d0e5ed0`）。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过；覆盖四种精度模式、双补零标记、滑块隐藏/恢复、`5.1−2.8=2.30`、A<B 防护、第六道练习、刷新恢复、320/390/1265 px 布局及无页面错误。既有 Zod 注释及大分块构建警告仍在；桌面自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 ## 上一批：小数加法 B 十分位混合模式
 `DecimalAdditionAnimation` 在模式 2 将 B 百分位归零并补位，继续复用按整数百分之一计算的 `decimalAddition` 模型；`visibleWhen` 隐藏 B 百分位控件且在切回时保留原值。示例及练习为 `6.68+5.5=12.18`；一般公式不变，主题仍为 `draft`、`lastReviewed=null`。

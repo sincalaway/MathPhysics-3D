@@ -7,7 +7,7 @@
 - 扩展既有草稿 `primary-decimal-subtraction`：保留双百分位与 A 到十分位/B 到百分位模式，新增 A 到百分位/B 到十分位模式；两个输入仍为 `1.00–9.99`，固定保留两位小数，并继续要求被减数 A≥减数 B。
 - 新模式把 B 的百分位按 0 计算（`2.8=2.80`），仅在此模式隐藏 B 百分位滑块并于切回后恢复其值；以 `5.13−2.8=2.33` 展示十分位向个位借位，新增示例与练习。总体差值范围仍为 `0.00–8.99`；A 到十分位/B 到百分位混合模式最大为 `8.90`，新 A 到百分位/B 到十分位模式最大可达 `8.99`。一般减法公式未变，不含负差、负数或千分位以上精度。
 - 本批仅扩展既有交互，不增加主题数量；`reviewStatus='draft'`、`lastReviewed=null`，年级/教材映射与教师/学科审核仍待核。
-- 代码提交 `3177ee7ce8ccc0e960af641e2011f93719ef09ef` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `95ddf4f0-c7d8-4c62-ab62-9d7c9be70cce`，源提交 `3177ee7`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://95ddf4f0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)）。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过，覆盖两级借位、B 补零与滑块切换恢复、A≥B 保护、练习和响应式布局。构建保留既有依赖注释与大分块警告；桌面自动化不等同真机、触控、读屏或学科审核。
+- 上传构建来自代码提交 `d0e5ed0`，已通过 Cloudflare Dashboard Direct Upload 发布到 Cloudflare Pages Production（Deployment ID `d65d1a46-1085-4860-b384-ebf540cd7547`；Dashboard 标识为 `main`，未显示源提交记录；此处的构建来源为 `d0e5ed0`）。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过；覆盖四种精度模式、双补零标记、滑块隐藏/恢复、`5.1−2.8=2.30`、A<B 防护、第六道练习、刷新恢复、320/390/1265 px 布局及无页面错误。构建保留既有依赖注释与大分块警告；桌面自动化不等同真机、触控、读屏或学科审核。
 
 ## 已完成批次：小数加法的 B 十分位混合模式
 - 扩展既有草稿 `primary-decimal-addition`：保留双百分位与 A 到十分位/B 到百分位两种模式，新增 A 到百分位、B 到十分位的模式；输入范围仍为两个加数各 `1.00–9.99`，结果保留两位小数。
