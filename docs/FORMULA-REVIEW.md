@@ -1,9 +1,13 @@
 # 公式审核清单
 
+## 最新复核记录：小数减法双十分位模式
+`5.1−2.8=(510−280)/100=2.30`；补写为 `5.10−2.80`，百分位 0−0=0，十分位 1 不足减 8，从个位借一后得 3，个位 5−1−2=2。模型仍限 A≥B；课程映射与人工学科审核待核，`draft`、`lastReviewed=null`。
+代码提交 `d0e5ed0` 已推送公开 `main`；从该代码构建的根路径文件通过 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `d65d1a46-1085-4860-b384-ebf540cd7547`。Dashboard 标识 `main`，未记录源提交；代码来源由本地构建确定。正式[主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)和[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)线上 Chromium 专项各 2/2 通过：四种精度、双补零、隐藏滑块与值恢复、`5.1−2.8=2.30`、A<B 防护、第六题、Hash 刷新、320/390/1265 px 布局及无页面错误。自动化不代表真机触控、读屏或课程/学科审核。
+
 ## 最新复核记录：小数减法 B 十分位混合模式
 `5.13−2.8=(513−280)/100=2.33`；将减数补写为 `2.80` 后，百分位 `3−0=3`，十分位 `1` 不足减 `8`，从个位借 `1` 后 `1+10−8=3`，个位 `5−1−2=2`。此模式将 B 百分位按 0 计算，不改变一般减法公式；仍要求 `A≥B`，记录保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 
-上传构建来自代码提交 `d0e5ed0`，已通过 Cloudflare Dashboard Direct Upload 发布到 Cloudflare Pages Production（Deployment ID `d65d1a46-1085-4860-b384-ebf540cd7547`；Dashboard 标识为 `main`，未显示源提交记录；此处的构建来源为 `d0e5ed0`）。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过；覆盖四种精度模式、双补零标记、滑块隐藏/恢复、`5.1−2.8=2.30`、A<B 防护、第六道练习、刷新恢复、320/390/1265 px 布局及无页面错误。桌面自动化不等同真机、触控、读屏或学科审核。
+代码提交 `3177ee7ce8ccc0e960af641e2011f93719ef09ef` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `95ddf4f0-c7d8-4c62-ab62-9d7c9be70cce`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://95ddf4f0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)）。严格类型检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 及正式/部署域名线上目标各 2/2 通过；桌面自动化不等同真机、触控、读屏或学科审核。
 
 ## 上一批复核：小数加法 B 十分位混合模式
 `6.68+5.5=(668+550)/100=12.18`；先将 `5.5` 补写为 `5.50`，百分位 `8+0=8`，十分位 `6+5=11` 向个位进 1，个位 `6+5+1=12` 向十位进 1。混合模式令 `d=0`，不改变一般加法公式；记录仍为 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。

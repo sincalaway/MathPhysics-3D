@@ -1,9 +1,13 @@
 # 知识内容覆盖清单
 
+## 最新批次：小数减法双十分位模式
+小数减法现支持双百分位、两种单边十分位及双十分位四种模式；新增示例与第六题 `5.1−2.8=2.30`。不新增主题，仍为草稿，教材与学科审核待核。
+代码提交 `d0e5ed0` 已推送公开 `main`；从该代码构建的根路径文件通过 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `d65d1a46-1085-4860-b384-ebf540cd7547`。Dashboard 标识 `main`，未记录源提交；代码来源由本地构建确定。正式[主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)和[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)线上 Chromium 专项各 2/2 通过：四种精度、双补零、隐藏滑块与值恢复、`5.1−2.8=2.30`、A<B 防护、第六题、Hash 刷新、320/390/1265 px 布局及无页面错误。自动化不代表真机触控、读屏或课程/学科审核。
+
 ## 最新批次：小数减法 B 十分位混合模式
 既有 `primary-decimal-subtraction` 草稿现支持双百分位与两种单边十分位混合模式。新增 A 百分位/B 十分位模式把 `2.8` 按百分位补成 `2.80`，隐藏 B 百分位滑块并在切回时恢复其值；示例和新增第五道练习 `5.13−2.8=2.33` 展示十分位向个位借位。负差仍被阻止，主题仍待课程/学科审核。
 
-上传构建来自代码提交 `d0e5ed0`，已通过 Cloudflare Dashboard Direct Upload 发布到 Cloudflare Pages Production（Deployment ID `d65d1a46-1085-4860-b384-ebf540cd7547`；Dashboard 标识为 `main`，未显示源提交记录；此处的构建来源为 `d0e5ed0`）。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)。严格 TypeScript 检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过；覆盖四种精度模式、双补零标记、滑块隐藏/恢复、`5.1−2.8=2.30`、A<B 防护、第六道练习、刷新恢复、320/390/1265 px 布局及无页面错误。自动化不等同真机、触控、读屏或学科审核。
+代码提交 `3177ee7ce8ccc0e960af641e2011f93719ef09ef` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `95ddf4f0-c7d8-4c62-ab62-9d7c9be70cce`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)、[部署别名](https://95ddf4f0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)）。严格 TypeScript 检查、Vitest 140 文件/893 项、根路径 Production 构建、Production 预览 Chromium E2E 178/178 通过；正式域名与部署别名线上专项各 2/2 通过，覆盖借位、补零、滑块切换恢复、边界保护、练习及响应式选项。自动化不等同真机、触控、读屏或学科审核。
 
 ## 上一批：小数加法 B 十分位混合模式
 既有草稿新增 A 百分位/B 十分位模式，显示 `5.5=5.50`，新增 `6.68+5.5=12.18` 示例与第五道练习；保留原有两种模式，主题总数仍为 81，其中小学数学 28 条。年级/教材映射与学科审核待核。
