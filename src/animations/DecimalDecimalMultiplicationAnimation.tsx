@@ -20,8 +20,11 @@ export default function DecimalDecimalMultiplicationAnimation({ params, progress
   const alignedInputA = result.precisionMode === 1
     ? `${result.factorAInputText} = ${result.factorAText}`
     : result.factorAText;
+  const alignedInputB = result.precisionMode === 2
+    ? `${result.factorBInputText} = ${result.factorBText}`
+    : result.factorBText;
   const calculation = currentProgress < 0.2
-    ? `${result.factorAInputText} × ${result.factorBText}`
+    ? `${result.factorAInputText} × ${result.factorBInputText}`
     : currentProgress < 0.45
       ? `${alignedInputA}；${result.hundredthsA}/100 × ${result.hundredthsB}/100`
       : currentProgress < 0.75
@@ -29,6 +32,8 @@ export default function DecimalDecimalMultiplicationAnimation({ params, progress
         : `${alignedInputA}；${result.hundredthsA}/100 × ${result.hundredthsB}/100 = ${result.productTenThousandths}/10000 = ${result.productText}`;
   const label = result.precisionMode === 1
     ? `小数乘小数面积模型：因数 A 输入 ${result.factorAInputText}，补零为 ${result.factorAText}；因数 B 为 ${result.factorBText}，积为 ${result.productText}；单位正方形中交叠 ${result.productTenThousandths} 个万分之一小格。`
+    : result.precisionMode === 2
+      ? `小数乘小数面积模型：因数 A 为 ${result.factorAText}；因数 B 输入 ${result.factorBInputText}，补零为 ${result.factorBText}，积为 ${result.productText}；单位正方形中交叠 ${result.productTenThousandths} 个万分之一小格。`
     : `小数乘小数面积模型：${result.factorAText} × ${result.factorBText} = ${result.productText}；单位正方形中交叠 ${result.productTenThousandths} 个万分之一小格。`;
   const gridX = 56;
   const gridY = 112;
@@ -53,7 +58,7 @@ export default function DecimalDecimalMultiplicationAnimation({ params, progress
         <text x="25" y="27" className="primary-svg-kicker">小数乘小数 · 百分位面积格模型</text>
         <text x="25" y="51" className="primary-svg-small" data-testid="decimal-decimal-multiplication-stage">{stage}</text>
         <text x="25" y="84" className="primary-svg-label decimal-decimal-equation">
-          {result.factorAInputText} × {result.factorBText}{currentProgress >= 0.88 ? ` = ${result.productText}` : ''}
+          {result.factorAInputText} × {result.factorBInputText}{currentProgress >= 0.88 ? ` = ${result.productText}` : ''}
         </text>
         <text x={gridX} y="101" className="primary-svg-small">单位正方形：100×100 = 10,000 个万分之一小格</text>
 
@@ -80,17 +85,17 @@ export default function DecimalDecimalMultiplicationAnimation({ params, progress
         <text x={gridX} y={gridY + gridSize + 18} className="primary-svg-small">0.00</text>
         <text x={gridX + gridSize} y={gridY + gridSize + 18} textAnchor="end" className="primary-svg-small">1.00</text>
         <text x={gridX + gridSize / 2} y={gridY + gridSize + 34} textAnchor="middle" className="primary-svg-small">横边：{alignedInputA}</text>
-        <text x="302" y="127" className="primary-svg-label">纵边：{result.factorBText}</text>
+        <text x="302" y="127" className="primary-svg-label">纵边：{alignedInputB}</text>
         <text x="302" y="154" className="primary-svg-small">交叠小格：{result.hundredthsA} × {result.hundredthsB} = {result.productTenThousandths}</text>
         <text x="302" y="185" className="primary-svg-small" data-testid="decimal-decimal-multiplication-calculation">{calculation}</text>
         <text x="302" y="221" className="primary-svg-label decimal-decimal-result">面积（乘积）= {result.productText}</text>
         <text x="302" y="247" className="primary-svg-small">{result.productTenThousandths}/10000 平方单位</text>
-        <text x="302" y="273" className="primary-svg-small" data-testid="decimal-decimal-multiplication-padding">{result.precisionMode === 1 ? `十分位输入补零：${result.factorAInputText} = ${result.factorAText}` : ''}</text>
+        <text x="302" y="273" className="primary-svg-small" data-testid="decimal-decimal-multiplication-padding">{result.precisionMode === 1 ? `十分位输入补零：${result.factorAInputText} = ${result.factorAText}` : result.precisionMode === 2 ? `B 十分位输入补零：${result.factorBInputText} = ${result.factorBText}` : ''}</text>
         <text x="25" y="354" className="primary-svg-small">每格面积是 0.0001 平方单位；因数限 0.00–1.00 作面积图示，不限制乘法公式。</text>
       </svg>
       <div className="primary-animation-readout decimal-decimal-multiplication-readout" data-testid="decimal-decimal-multiplication-readout" aria-live="polite">
         <span><small>{result.precisionMode === 1 ? '因数 A（十分位输入）' : '因数 A（横边）'}</small><strong>{result.factorAInputText}</strong></span>
-        <span><small>因数 B（竖边）</small><strong>{result.factorBText}</strong></span>
+        <span><small>{result.precisionMode === 2 ? '因数 B（十分位输入→百分位）' : '因数 B（竖边）'}</small><strong>{result.precisionMode === 2 ? `${result.factorBInputText} = ${result.factorBText}` : result.factorBText}</strong></span>
         <span><small>积（保留四位）</small><strong>{result.productText}</strong></span>
       </div>
       <p className="primary-animation-note">把 1×1 单位正方形每边分成 100 份，共有 10,000 个面积相等的小格；交叠矩形覆盖的万分之一小格数表示乘积。十分位输入按等值百分位补零后定位；面积图是理解乘法的模型，滑块范围不限制一般乘法。</p>

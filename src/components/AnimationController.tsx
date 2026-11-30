@@ -125,11 +125,11 @@ export function AnimationController({ topic }: { topic: Topic }) {
         <div className="parameter-heading"><SlidersHorizontal size={16} /><span>调整参数</span><small>画面与计算同步变化</small></div>
         <div className="parameter-grid">
           {topic.parameters.map((parameter) => {
-            const condition = parameter.visibleWhen;
-            if (condition) {
+            const conditions = parameter.visibleWhen ? (Array.isArray(parameter.visibleWhen) ? parameter.visibleWhen : [parameter.visibleWhen]) : [];
+            if (conditions.length > 0 && !conditions.some((condition) => {
               const controller = topic.parameters.find((candidate) => candidate.key === condition.parameterKey);
-              if (!controller || (params[condition.parameterKey] ?? controller.initial) !== condition.value) return null;
-            }
+              return Boolean(controller && (params[condition.parameterKey] ?? controller.initial) === condition.value);
+            })) return null;
             return (
               <div className="parameter-control" key={parameter.key}>
               <span className="parameter-label" id={`parameter-label-${parameter.key}`}>{parameter.label}</span>

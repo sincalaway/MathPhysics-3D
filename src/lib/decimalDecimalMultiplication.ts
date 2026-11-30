@@ -2,13 +2,15 @@ export const DECIMAL_DECIMAL_MULTIPLICATION_MAX_HUNDREDTHS = 100;
 export const DECIMAL_DECIMAL_MULTIPLICATION_MAX_TENTHS = 10;
 
 export type DecimalDecimalMultiplicationResult = {
-  precisionMode: 0 | 1;
+  precisionMode: 0 | 1 | 2;
   tenthsA: number;
   hundredthsA: number;
+  tenthsB: number;
   hundredthsB: number;
   productTenThousandths: number;
   factorAInputText: string;
   factorAText: string;
+  factorBInputText: string;
   factorBText: string;
   productText: string;
 };
@@ -25,29 +27,34 @@ function normalizeTenths(value: number | undefined, fallback: number): number {
 
 /**
  * Multiplies two non-negative hundredths as integers. In mixed mode, factor A
- * is entered in tenths and padded to hundredths at the model boundary. Factors
- * remain in 0.00–1.00 for the unit-square model; the product is exact to 1/10,000.
+ * is entered in tenths and padded to hundredths at the model boundary. In the
+ * third mode, factor B is entered in tenths and padded for the same grid.
+ * Factors remain in 0.00–1.00 for the unit-square model; the product is exact to 1/10,000.
  */
 export function calculateDecimalDecimalMultiplication(
   params: Readonly<Record<string, number | undefined>>,
 ): DecimalDecimalMultiplicationResult {
-  const precisionMode: 0 | 1 = params.precisionMode === 1 ? 1 : 0;
+  const precisionMode: 0 | 1 | 2 = params.precisionMode === 1 ? 1 : params.precisionMode === 2 ? 2 : 0;
   const tenthsA = normalizeTenths(params.tenthsA, 6);
   const hundredthsA = precisionMode === 1
     ? tenthsA * 10
     : normalizeHundredths(params.hundredthsA, 24);
-  const hundredthsB = normalizeHundredths(params.hundredthsB, 36);
+  const tenthsB = normalizeTenths(params.tenthsB, 3);
+  const hundredthsB = precisionMode === 2 ? tenthsB * 10 : normalizeHundredths(params.hundredthsB, 36);
   const productTenThousandths = hundredthsA * hundredthsB;
   const factorAInputText = precisionMode === 1 ? (tenthsA / 10).toFixed(1) : (hundredthsA / 100).toFixed(2);
+  const factorBInputText = precisionMode === 2 ? (tenthsB / 10).toFixed(1) : (hundredthsB / 100).toFixed(2);
 
   return {
     precisionMode,
     tenthsA,
     hundredthsA,
+    tenthsB,
     hundredthsB,
     productTenThousandths,
     factorAInputText,
     factorAText: (hundredthsA / 100).toFixed(2),
+    factorBInputText,
     factorBText: (hundredthsB / 100).toFixed(2),
     productText: (productTenThousandths / 10_000).toFixed(4),
   };

@@ -25,6 +25,15 @@ describe('小数乘小数百分位面积格动画', () => {
     expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('60/100 × 36/100 = 2160/10000 = 0.2160');
   });
 
+  it('反向混合模式明确呈现 B 的原始十分位、补零百分位和四位积', () => {
+    render(<DecimalDecimalMultiplicationAnimation {...props} params={{ precisionMode: 2, hundredthsA: 24, tenthsB: 3, hundredthsB: 99 }} />);
+    expect(screen.getByRole('img', { name: /因数 B 输入 0\.3，补零为 0\.30，积为 0\.0720/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-decimal-multiplication-padding')).toHaveTextContent('0.3 = 0.30');
+    expect(screen.getByTestId('decimal-decimal-dimensions')).toHaveAttribute('data-height', '30');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '720');
+    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('24/100 × 30/100 = 720/10000 = 0.0720');
+  });
+
   it('完整单位边长覆盖全部万分格，任一零边长则交叠为零格', () => {
     const { rerender } = render(<DecimalDecimalMultiplicationAnimation {...props} params={{ hundredthsA: 100, hundredthsB: 100 }} />);
     expect(screen.getByRole('img', { name: /1\.00 × 1\.00 = 1\.0000/ })).toBeInTheDocument();
