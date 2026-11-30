@@ -1,5 +1,9 @@
 # 公式审核清单
 
+## 最新复核记录：小数加法双十分位模式
+`6.6+5.5=(660+550)/100=12.10`；补成 `6.60+5.50`，百分位 0+0=0，十分位 6+5=11 向个位进 1，个位 6+5+1=12 向十位进 1。双十分位最大 `9.9+9.9=19.80`，总体展示最大仍为 `9.99+9.99=19.98`。记录仍待课程和学科审核。
+代码提交 `001fbcc137ed009046a38c423e917ceebe85b1a3` 已推送公开 `main`；以该代码构建的根路径产物经 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `dd7b057c-0836-494d-b25d-0f87fe279df9`。Dashboard 显示 `main`，未记录源提交；构建来源由本地确定。[正式加法主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)、[部署别名](https://dd7b057c.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition)。严格 TypeScript、Vitest 140 文件/896 项、根路径构建和完整 Production 预览 Chromium E2E 178/178 通过。正式域名与别名的加减法专项各 4/4 通过：四种精度、双补零、滑块隐藏与恢复、算例、第六题、刷新、320/390/1265 px 与无页面错误。既有 Zod 注释及大分块警告保留；自动化不等于真机、触控、读屏、课程或学科审核。
+
 ## 最新复核记录：小数减法双十分位模式
 `5.1−2.8=(510−280)/100=2.30`；补写为 `5.10−2.80`，百分位 0−0=0，十分位 1 不足减 8，从个位借一后得 3，个位 5−1−2=2。模型仍限 A≥B；课程映射与人工学科审核待核，`draft`、`lastReviewed=null`。
 代码提交 `d0e5ed0` 已推送公开 `main`；从该代码构建的根路径文件通过 Cloudflare Dashboard Direct Upload 发布至 Pages Production，部署 ID `d65d1a46-1085-4860-b384-ebf540cd7547`。Dashboard 标识 `main`，未记录源提交；代码来源由本地构建确定。正式[主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)和[部署别名](https://d65d1a46.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)线上 Chromium 专项各 2/2 通过：四种精度、双补零、隐藏滑块与值恢复、`5.1−2.8=2.30`、A<B 防护、第六题、Hash 刷新、320/390/1265 px 布局及无页面错误。自动化不代表真机触控、读屏或课程/学科审核。
