@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 77 条结构化知识记录：小学数学 24、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增小学数学草稿 `primary-decimal-times-decimal`“小数乘小数：用 10×10 面积格理解乘法”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 78 条结构化知识记录：小学数学 25、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增小学数学草稿 `primary-proportion-solving`“比例的基本性质与解比例”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：小数乘小数——用 10×10 面积格理解乘法
+## 当前批次：比例的基本性质与解比例
+
+新增小学数学草稿 `primary-proportion-solving`。比例 `a:b=c:d` 在后项非零时等价于外项积等于内项积 `ad=bc`；交互模型以正整数 `a,b,c=1–99` 求解 `a:b=c:x`，逐步展示 `a×x=b×c` 并解得 `x=bc/a`。答案优先显示约分后的精确整数或分数，循环小数保留精确分数并以 `≈` 标注六位小数近似；范围只是演示输入，不限制比例性质的一般适用范围。年级、教材版本、单元映射及学科审核待核，主题保持 `draft`、`lastReviewed=null`。方法参考：[OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions)，仅作数学方法参考。
+
+本地验证通过：严格 TypeScript 检查；Vitest 134 个文件/809 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 169/169。入口 JS 757.20 kB（gzip 225.96 kB），比例动画懒加载块 4.45 kB（gzip 1.99 kB）；构建保留 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。源代码提交 `31415ce` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `2c115ba2-ccd9-461a-890e-42f53998d74f`，正式域名为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，[部署别名](https://2c115ba2.mathphysics-3d.pages.dev)。正式域名与部署别名均通过 Chromium 专项验收：HTTP 200、首页统计 78/25、草稿标记、公式渲染、整数/有限小数/循环小数读数、三道练习、320 px 无横向溢出及 Hash 深链刷新恢复。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
+
+## 上一批：小数乘小数——用 10×10 面积格理解乘法
 
 新增小学数学草稿 `primary-decimal-times-decimal`。模型把两个十分位因数写为 `x=a/10、y=b/10`，用 10×10 单位正方形中的交叠面积表示乘积：`P=xy=ab/100`。默认 `0.4×0.6` 覆盖 `4×6=24` 个百分之一小格，得到 `24/100=0.24`；包含零因数和 `1.0×1.0=1.00` 边界。滑块只展示 0.0–1.0 的十分位因数，不代表一般小数乘法的公式范围。具体年级、教材版本与单元顺序待核，主题保持 `draft`、`lastReviewed=null`。来源：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)、[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)、[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 和 [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)，仅作位值、运算和面积图示方法参考，不代表中国课程映射或学科审核。
 
@@ -180,9 +186,15 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 77 structured records: 24 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current primary-math draft is `primary-decimal-times-decimal`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 78 structured records: 25 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current primary-math draft is `primary-proportion-solving`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Decimal multiplication — a 10×10 area model
+## Current batch: Proportion fundamentals and solving proportions
+
+Added the primary-math draft `primary-proportion-solving`. For nonzero second terms, `a:b=c:d` is equivalent to the outer-product/inner-product identity `ad=bc`. The interactive model takes positive integer `a,b,c=1–99`, solves `a:b=c:x`, and steps through `a×x=b×c` to `x=bc/a`. It prefers reduced exact integers or fractions; repeating decimals retain the exact fraction and use `≈` for a six-place approximation. The slider bounds are demonstration inputs, not limits on the general identity. Grade, textbook version, unit mapping, and subject review remain pending; the topic stays `draft` with `lastReviewed=null`. Method reference: [OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions), used only for the mathematics method.
+
+Verified locally: strict TypeScript check; Vitest 134 files/809 tests; root-path Production build with `VITE_BASE_PATH=/ npm run build`; and 169/169 Chromium E2E tests against the production preview. The entry JS bundle is 757.20 kB (225.96 kB gzip) and the proportion animation chunk is 4.45 kB (1.99 kB gzip). The existing Zod comment-position notices and >500 kB cuboid 3D chunk warning remain. Source commit `31415ce` is on public `main`; Cloudflare Pages Production deployment `2c115ba2-ccd9-461a-890e-42f53998d74f` serves [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev), with [deployment alias](https://2c115ba2.mathphysics-3d.pages.dev). Chromium checks passed on both hosts: HTTP 200, 78/25 home counts, draft status, formula rendering, integer/terminating-decimal/repeating-decimal values, all three exercises, no overflow at 320 px, and hash-route refresh restoration. Automation is not curriculum mapping or subject review.
+
+## Previous batch: Decimal multiplication — a 10×10 area model
 
 Added the primary-math draft `primary-decimal-times-decimal`. The model writes two tenths-based factors as `x=a/10` and `y=b/10`, then uses the overlap inside a 10×10 unit square to show `P=xy=ab/100`. The default `0.4×0.6` covers `4×6=24` hundredth-squares, giving `24/100=0.24`; zero and `1.0×1.0=1.00` boundaries are included. Sliders demonstrate tenths from 0.0 to 1.0 and do not limit the general decimal-multiplication formula. Grade, textbook version, and unit placement remain unverified; the topic stays `draft` with `lastReviewed=null`. Sources: [OpenStax Prealgebra 2e §5.1/§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations), [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7), and [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4), used only as references for place value, operations, and area-model methods—not as evidence of Chinese curriculum mapping or subject review.
 
