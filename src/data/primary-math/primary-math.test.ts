@@ -433,13 +433,19 @@ describe('阶段二小学数学首批内容', () => {
       reviewStatus: 'draft',
       lastReviewed: null,
     });
-    expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{A}{100},\\quad y=\\frac{B}{100},\\quad P=xy=\\frac{AB}{10000}\\quad(A,B\\in\\{0,1,\\ldots,100\\})');
-    expect(decimalTimesDecimal?.parameters.map((parameter) => parameter.key)).toEqual(['hundredthsA', 'hundredthsB']);
-    expect(decimalTimesDecimal?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 100 && parameter.step === 1)).toBe(true);
+    expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{A}{100}=\\frac{T}{10}\\;(A=10T),\\quad y=\\frac{B}{100},\\quad P=xy=\\frac{AB}{10000}');
+    expect(decimalTimesDecimal?.parameters).toEqual([
+      { key: 'precisionMode', label: '因数精度模式', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }] },
+      { key: 'hundredthsA', label: '因数 A 百分位份数 A', min: 0, max: 100, step: 1, initial: 24, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 0 } },
+      { key: 'tenthsA', label: '因数 A 十分位份数 T', min: 0, max: 10, step: 1, initial: 6, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 1 } },
+      { key: 'hundredthsB', label: '因数 B 百分位份数 B', min: 0, max: 100, step: 1, initial: 36, unit: '份' },
+    ]);
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('不是一般小数乘法公式的定义域限制');
+    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('A=10T');
+    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('0.6=0.60');
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('每格面积是 1/10,000 平方单位');
-    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.0864', '0.0100', '0.6000', '1.0000']);
-    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000']);
+    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.0864', '0.0100', '0.6000', '1.0000', '0.2160']);
+    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000', '0.2160']);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
   });

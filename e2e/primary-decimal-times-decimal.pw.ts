@@ -45,28 +45,45 @@ test('小数乘小数可从首页进入，百分位面积格和万分位结果�
   await expect(page.getByRole('img', { name: /0\.00 × 0\.20 = 0\.0000/ })).toBeVisible();
   await expect(page.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-filled', '0');
 
+  await parameter(page, 'hundredthsA').fill('42');
+  await parameter(page, 'hundredthsB').fill('36');
+  await page.getByRole('button', { name: 'A 到十分位，B 到百分位' }).click();
+  await expect(parameter(page, 'hundredthsA')).toHaveCount(0);
+  await expect(parameter(page, 'tenthsA')).toHaveValue('6');
+  await expect(page.getByRole('img', { name: /因数 A 输入 0\.6，补零为 0\.60.*因数 B 为 0\.36，积为 0\.2160/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-decimal-multiplication-padding')).toContainText('0.6 = 0.60');
+  await expect(page.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '2160');
+  await parameter(page, 'tenthsA').fill('7');
+  await expect(page.getByRole('img', { name: /0\.7.*0\.36.*0\.2520/ })).toBeVisible();
+
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(parameter(page, 'tenthsA')).toHaveCount(0);
+  await expect(parameter(page, 'hundredthsA')).toHaveValue('42');
+  await expect(page.getByRole('img', { name: /0\.42 × 0\.36 = 0\.1512/ })).toBeVisible();
+
   await page.getByRole('button', { name: '重置动画和参数' }).click();
   await expect(progress).toHaveValue('0');
   await expect(parameter(page, 'hundredthsA')).toHaveValue('24');
   await expect(parameter(page, 'hundredthsB')).toHaveValue('36');
 });
 
-test('320px 窄屏可提交三道练习，Hash 深链刷新保留草稿与默认值', async ({ page }) => {
+test('320px 窄屏可提交四道练习，Hash 深链刷新保留草稿与默认值', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(topicPath);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
   const answers = page.getByRole('textbox', { name: '练习答案' });
-  await expect(answers).toHaveCount(3);
-  for (const [index, answer] of ['0.0864', '0.0100', '0.6000'].entries()) {
+  await expect(answers).toHaveCount(4);
+  for (const [index, answer] of ['0.0864', '0.0100', '0.6000', '0.2160'].entries()) {
     await answers.nth(index).fill(answer);
     await page.getByRole('button', { name: '检查答案' }).nth(index).click();
   }
-  await expect(page.getByText('答对了')).toHaveCount(3);
+  await expect(page.getByText('答对了')).toHaveCount(4);
   await page.reload();
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-times-decimal$/);
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
   await expect(parameter(page, 'hundredthsA')).toHaveValue('24');
+  await expect(parameter(page, 'tenthsA')).toHaveCount(0);
   await expect(parameter(page, 'hundredthsB')).toHaveValue('36');
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
 });

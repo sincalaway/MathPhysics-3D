@@ -4,16 +4,39 @@ import { calculateDecimalDecimalMultiplication } from './decimalDecimalMultiplic
 describe('小数乘小数的百分位整数模型', () => {
   it('以整数百分之一计算默认面积例 0.24×0.36=0.0864', () => {
     expect(calculateDecimalDecimalMultiplication({})).toEqual({
+      precisionMode: 0,
+      tenthsA: 6,
       hundredthsA: 24,
       hundredthsB: 36,
       productTenThousandths: 864,
+      factorAInputText: '0.24',
       factorAText: '0.24',
       factorBText: '0.36',
       productText: '0.0864',
     });
   });
 
-  it('交换因数不改变积，并把 1.00×1.00 显示为 1.0000', () => {
+  it('在混合模式中把十分位因数 A 补成百分位后再计算面积格', () => {
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 1, tenthsA: 6, hundredthsA: 99, hundredthsB: 36 })).toEqual({
+      precisionMode: 1,
+      tenthsA: 6,
+      hundredthsA: 60,
+      hundredthsB: 36,
+      productTenThousandths: 2160,
+      factorAInputText: '0.6',
+      factorAText: '0.60',
+      factorBText: '0.36',
+      productText: '0.2160',
+    });
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 1, tenthsA: 10, hundredthsB: 99 })).toMatchObject({
+      factorAInputText: '1.0',
+      factorAText: '1.00',
+      productTenThousandths: 9_900,
+      productText: '0.9900',
+    });
+  });
+
+  it('交换百分位因数不改变积，并把 1.00×1.00 显示为 1.0000', () => {
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: 36, hundredthsB: 24 }).productTenThousandths).toBe(864);
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: 100, hundredthsB: 100 })).toMatchObject({
       factorAText: '1.00',
@@ -38,13 +61,18 @@ describe('小数乘小数的百分位整数模型', () => {
       productTenThousandths: 0,
       productText: '0.0000',
     });
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 1, tenthsA: 0, hundredthsB: 90 })).toMatchObject({
+      hundredthsA: 0,
+      productTenThousandths: 0,
+      productText: '0.0000',
+    });
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: 80, hundredthsB: 0 })).toMatchObject({
       productTenThousandths: 0,
       productText: '0.0000',
     });
   });
 
-  it('将缺失、非有限、小数和越界输入安全归一化为演示范围内的整数百分位', () => {
+  it('将缺失、非有限、小数和越界输入安全归一化为演示范围内的整数份数', () => {
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: Number.NaN, hundredthsB: 999 })).toMatchObject({
       hundredthsA: 24,
       hundredthsB: 100,
@@ -58,6 +86,14 @@ describe('小数乘小数的百分位整数模型', () => {
       productTenThousandths: 0,
       factorBText: '0.01',
       productText: '0.0000',
+    });
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 1, tenthsA: 999, hundredthsB: Number.NaN })).toMatchObject({
+      tenthsA: 10,
+      hundredthsA: 100,
+      hundredthsB: 36,
+      factorAInputText: '1.0',
+      factorAText: '1.00',
+      productTenThousandths: 3_600,
     });
   });
 });
