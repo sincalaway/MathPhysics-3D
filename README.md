@@ -1,14 +1,20 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 78 条结构化知识记录：小学数学 25、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增小学数学草稿 `primary-proportion-solving`“比例的基本性质与解比例”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 79 条结构化知识记录：小学数学 26、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。本批新增小学数学草稿 `primary-map-scale`“比例尺：地图距离与实际距离”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：比例的基本性质与解比例
+## 当前批次：比例尺——地图距离与实际距离
 
-新增小学数学草稿 `primary-proportion-solving`。比例 `a:b=c:d` 在后项非零时等价于外项积等于内项积 `ad=bc`；交互模型以正整数 `a,b,c=1–99` 求解 `a:b=c:x`，逐步展示 `a×x=b×c` 并解得 `x=bc/a`。答案优先显示约分后的精确整数或分数，循环小数保留精确分数并以 `≈` 标注六位小数近似；范围只是演示输入，不限制比例性质的一般适用范围。年级、教材版本、单元映射及学科审核待核，主题保持 `draft`、`lastReviewed=null`。方法参考：[OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions)，仅作数学方法参考。
+新增小学数学草稿 `primary-map-scale`。比例尺 `1:n` 表示图上距离与对应实地距离用同一单位表示的比；模型用 `d实地(cm)=d图上(cm)×n`，再换算为米或千米。默认图上 3 cm、比例尺 1:50,000，得 150,000 cm=1,500 m=1.5 km；交互图上距离为 1–10 cm、步长 0.5 cm，分母为 10,000–100,000、步长 10,000。范围仅服务于示例。模型限地图上两点之间的实地平面直线距离，不代表道路路线长度，也不模拟地形、投影变形或测量误差。主题保持 `draft`、`lastReviewed=null`，年级、教材版本、单元映射与学科审核待核。方法与范围参考：[教育部《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)、[USGS 地图比例尺说明](https://ngmdb.usgs.gov/ngmdb/ngmdb_help_comp.html)和[Open Up Resources Grade 7 Lesson 11](https://access.openupresources.org/curricula/our6-8math-tn/en/tn/grade-7/unit-1/section-b/lesson-11/student.html)；外部资料仅作概念/方法参考，不代表中国教材映射或学科审核。
 
-本地验证通过：严格 TypeScript 检查；Vitest 134 个文件/809 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 169/169。入口 JS 757.20 kB（gzip 225.96 kB），比例动画懒加载块 4.45 kB（gzip 1.99 kB）；构建保留 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。源代码提交 `31415ce` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `2c115ba2-ccd9-461a-890e-42f53998d74f`，正式域名为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，[部署别名](https://2c115ba2.mathphysics-3d.pages.dev)。正式域名与部署别名均通过 Chromium 专项验收：HTTP 200、首页统计 78/25、草稿标记、公式渲染、整数/有限小数/循环小数读数、三道练习、320 px 无横向溢出及 Hash 深链刷新恢复。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
+本地验证通过：严格 TypeScript 检查；Vitest 136 个文件/828 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 171/171。入口 JS 761.66 kB（gzip 227.26 kB），比例尺懒加载动画块 6.30 kB（gzip 2.39 kB）；构建保留 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。Chromium 自动化覆盖目录入口、草稿标记、公式、阶段读数与参数联动、练习、320 px 窄屏和 Hash 深链刷新；不等同真实设备、触控、读屏、教材映射或学科审核。
 
-## 上一批：小数乘小数——用 10×10 面积格理解乘法
+## 上一批：比例的基本性质与解比例
+
+小学数学草稿 `primary-proportion-solving` 以正整数 `a,b,c=1–99` 求解 `a:b=c:x`：比例 `a:b=c:d` 在后项非零时等价于 `ad=bc`，所以 `x=bc/a`。独立懒加载 SVG 分步展示交叉乘积和求解，结果优先保留约分后的精确整数/分数，循环小数以 `≈` 标示六位近似。年级、教材版本、单元映射与学科审核待核，主题保持 `draft`、`lastReviewed=null`。方法参考：[OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions)，仅作数学方法参考。
+
+该批通过严格 TypeScript 检查、Vitest 134 个文件/809 项、根路径 Production 构建与 Chromium 生产预览 E2E 169/169；入口 JS 757.20 kB（gzip 225.96 kB），比例动画块 4.45 kB（gzip 1.99 kB）。源提交 `31415ce` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `2c115ba2-ccd9-461a-890e-42f53998d74f`（[正式站](https://mathphysics-3d.pages.dev)，[部署别名](https://2c115ba2.mathphysics-3d.pages.dev)）。两处线上均通过首页 78/25 统计、草稿、公式、参数、练习、320 px 与 Hash 深链验收；自动化不等同教材映射或学科审核。
+
+## 较早批次：小数乘小数——用 10×10 面积格理解乘法
 
 新增小学数学草稿 `primary-decimal-times-decimal`。模型把两个十分位因数写为 `x=a/10、y=b/10`，用 10×10 单位正方形中的交叠面积表示乘积：`P=xy=ab/100`。默认 `0.4×0.6` 覆盖 `4×6=24` 个百分之一小格，得到 `24/100=0.24`；包含零因数和 `1.0×1.0=1.00` 边界。滑块只展示 0.0–1.0 的十分位因数，不代表一般小数乘法的公式范围。具体年级、教材版本与单元顺序待核，主题保持 `draft`、`lastReviewed=null`。来源：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)、[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)、[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 和 [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)，仅作位值、运算和面积图示方法参考，不代表中国课程映射或学科审核。
 

@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十五条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -42,10 +42,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-times-integer',
       'primary-decimal-times-decimal',
       'primary-proportion-solving',
+      'primary-map-scale',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(25);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(25);
+    expect(primaryMathTopics).toHaveLength(26);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(26);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -85,6 +86,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-decimal': '0.24',
       'primary-proportion-solving': '10',
+      'primary-map-scale': '500',
       'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');

@@ -29,10 +29,15 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(78);
-    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(25);
+    expect(topics).toHaveLength(79);
+    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(26);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(41);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
+    expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
+      id: 'primary-map-scale',
+      title: '比例尺：地图距离与实际距离',
+      stage: 'primary',
+    });
     expect(topics.at(-1)).toMatchObject({
       id: 'uniform-motion',
       title: '路程、速度与时间：匀速直线运动',

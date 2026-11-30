@@ -1348,3 +1348,48 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .atmospheric-pressure-readout strong { font-size: 9px; }
   .atmospheric-pressure-stage .physics-caption { font-size: 8px; }
 }
+
+
+/* Map-scale distance and unit-conversion animation */
+.map-scale-stage { min-height: 0; gap: 8px; padding: 12px 14px 14px; color: #e7edf4; background: #111d2c; }
+.map-scale-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.map-scale-svg text { pointer-events: none; }
+.map-scale-svg .primary-svg-kicker { fill: #70d8c0; font-size: 14px; font-weight: 700; }
+.map-scale-svg .primary-svg-small { fill: #a8bac9; font-size: 11px; }
+.map-scale-panel { stroke-width: 1.2; }
+.map-scale-panel--map { fill: rgba(112,169,232,.08); stroke: rgba(112,169,232,.36); }
+.map-scale-panel--ground { fill: rgba(112,216,192,.06); stroke: rgba(112,216,192,.32); }
+.map-scale-heading { fill: #dce8f1; font-size: 12px; font-weight: 700; }
+.map-scale-map-route { fill: none; stroke: rgba(112,169,232,.5); stroke-width: 3; stroke-dasharray: 3 4; }
+.map-scale-measure-line { stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+.map-scale-measure-tick { stroke: #70d8c0; stroke-width: 2; }
+.map-scale-distance-label,.map-scale-real-distance { fill: #70d8c0; font: 700 12px 'DM Mono', monospace; }
+.map-scale-ground-line { stroke: #edc879; stroke-width: 3; }
+.map-scale-ground-arrow { fill: #edc879; }
+.map-scale-ground-tick { stroke: #edc879; stroke-width: 2; }
+.map-scale-caption { fill: #91a5b6; font-size: 9px; }
+.map-scale-ratio-card { fill: rgba(237,200,121,.1); stroke: rgba(237,200,121,.4); stroke-width: 1; }
+.map-scale-ratio { fill: #edc879; font: 700 14px 'DM Mono', monospace; }
+.map-scale-formula { fill: #c6d4df; font: 11px 'DM Sans', 'Noto Sans SC', sans-serif; }
+.map-scale-calculation { fill: #70d8c0; font: 700 11px 'DM Mono', monospace; }
+.map-scale-result { fill: #edc879; font: 700 11px 'DM Mono', monospace; }
+.map-scale-readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 2px; }
+.map-scale-readouts > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 9px; border: 1px solid rgba(128,154,180,.17); border-radius: 8px; background: rgba(255,255,255,.025); color: #91a5b6; font-size: 9px; }
+.map-scale-readouts strong { overflow-wrap: anywhere; color: #dce8f1; font-size: 11px; font-weight: 700; }
+.map-scale-readouts [data-visible='false'] strong { color: #687989; font-weight: 500; }
+.map-scale-readouts > span:last-child strong { color: #70d8c0; }
+.map-scale-note { margin: 0; color: #91a5b6; font-size: 9px; line-height: 1.6; }
+@media (max-width: 470px) {
+  .map-scale-stage { gap: 6px; padding: 8px 6px 10px; }
+  .map-scale-svg .primary-svg-kicker { font-size: 12px; }
+  .map-scale-svg .primary-svg-small { font-size: 10px; }
+  .map-scale-heading { font-size: 11px; }
+  .map-scale-caption { font-size: 8px; }
+  .map-scale-distance-label,.map-scale-real-distance { font-size: 11px; }
+  .map-scale-ratio { font-size: 12px; }
+  .map-scale-formula,.map-scale-calculation,.map-scale-result { font-size: 10px; }
+  .map-scale-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .map-scale-readouts > span { padding: 6px 5px; font-size: 8px; }
+  .map-scale-readouts strong { font-size: 10px; }
+  .map-scale-note { font-size: 8px; }
+}
