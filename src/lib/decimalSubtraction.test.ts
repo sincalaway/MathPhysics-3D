@@ -2,52 +2,83 @@ import { describe, expect, it } from 'vitest';
 import { calculateDecimalSubtraction, formatDecimalHundredths } from './decimalSubtraction';
 
 describe('小数减法的整数百分之一模型', () => {
-  it('按位值相减且无需退位', () => {
-    const result = calculateDecimalSubtraction({ tenthsA: 6, hundredthsA: 8, tenthsB: 2, hundredthsB: 4 });
+  it('按位值相减且无需借位', () => {
+    const result = calculateDecimalSubtraction({ wholeA: 6, tenthsA: 8, hundredthsA: 8, wholeB: 2, tenthsB: 2, hundredthsB: 4 });
     expect(result).toMatchObject({
-      minuendHundredths: 68,
-      subtrahendHundredths: 24,
-      differenceHundredths: 44,
+      minuendHundredths: 688,
+      subtrahendHundredths: 224,
+      differenceHundredths: 464,
       borrowHundredths: false,
+      borrowTenths: false,
       hundredthsColumnDifference: 4,
-      tenthsColumnDifference: 4,
+      tenthsColumnDifference: 6,
+      onesColumnDifference: 4,
     });
-    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('0.44');
+    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('4.64');
   });
 
   it('百分位不够减时借 1 个十分之一换成 10 个百分之一', () => {
-    const result = calculateDecimalSubtraction({ tenthsA: 4, hundredthsA: 2, tenthsB: 1, hundredthsB: 8 });
-    expect(result).toEqual({
-      minuendHundredths: 42,
-      subtrahendHundredths: 18,
-      differenceHundredths: 24,
+    const result = calculateDecimalSubtraction({ wholeA: 5, tenthsA: 4, hundredthsA: 2, wholeB: 2, tenthsB: 1, hundredthsB: 8 });
+    expect(result).toMatchObject({
+      differenceHundredths: 324,
       borrowHundredths: true,
       minuendHundredthsAfterBorrow: 12,
-      tenthsAfterBorrow: 3,
+      tenthsAfterHundredthsBorrow: 3,
+      borrowTenths: false,
       hundredthsColumnDifference: 4,
       tenthsColumnDifference: 2,
+      onesColumnDifference: 3,
     });
-    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('0.24');
+    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('3.24');
   });
 
-  it('支持十分位相同的有效边界借位，并保留前导零', () => {
-    const result = calculateDecimalSubtraction({ tenthsA: 3, hundredthsA: 0, tenthsB: 1, hundredthsB: 8 });
-    expect(result.differenceHundredths).toBe(12);
-    expect(result.borrowHundredths).toBe(true);
-    expect(result.tenthsColumnDifference).toBe(1);
-    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('0.12');
+  it('百分位和十分位连续借位，正确从个位借 1', () => {
+    const result = calculateDecimalSubtraction({ wholeA: 5, tenthsA: 1, hundredthsA: 3, wholeB: 2, tenthsB: 8, hundredthsB: 7 });
+    expect(result).toMatchObject({
+      minuendHundredths: 513,
+      subtrahendHundredths: 287,
+      differenceHundredths: 226,
+      borrowHundredths: true,
+      minuendHundredthsAfterBorrow: 13,
+      tenthsAfterHundredthsBorrow: 0,
+      borrowTenths: true,
+      tenthsAfterBorrow: 10,
+      wholeAAfterBorrow: 4,
+      hundredthsColumnDifference: 6,
+      tenthsColumnDifference: 2,
+      onesColumnDifference: 2,
+    });
+    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('2.26');
   });
 
-  it('相同数相减得到并显示 0.00', () => {
-    const result = calculateDecimalSubtraction({ tenthsA: 9, hundredthsA: 9, tenthsB: 9, hundredthsB: 9 });
-    expect(result.differenceHundredths).toBe(0);
-    expect(result.borrowHundredths).toBe(false);
-    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('0.00');
+  it('百分位借位后仍不够减时，向整数位借位', () => {
+    const result = calculateDecimalSubtraction({ wholeA: 5, tenthsA: 0, hundredthsA: 2, wholeB: 2, tenthsB: 1, hundredthsB: 8 });
+    expect(result).toMatchObject({
+      differenceHundredths: 284,
+      borrowHundredths: true,
+      tenthsAfterHundredthsBorrow: -1,
+      borrowTenths: true,
+      tenthsAfterBorrow: 9,
+      wholeAAfterBorrow: 4,
+      hundredthsColumnDifference: 4,
+      tenthsColumnDifference: 8,
+      onesColumnDifference: 2,
+    });
+    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('2.84');
   });
 
-  it('拒绝负差及超出数字范围的参数', () => {
-    expect(() => calculateDecimalSubtraction({ tenthsA: 1, hundredthsA: 2, tenthsB: 1, hundredthsB: 3 })).toThrow(RangeError);
-    expect(() => calculateDecimalSubtraction({ tenthsA: 10, hundredthsA: 0, tenthsB: 0, hundredthsB: 0 })).toThrow(RangeError);
-    expect(() => formatDecimalHundredths(100)).toThrow(RangeError);
+  it('相同数相减得到并显示 0.00，最大差仍为 8.99', () => {
+    const zero = calculateDecimalSubtraction({ wholeA: 3, tenthsA: 0, hundredthsA: 0, wholeB: 3, tenthsB: 0, hundredthsB: 0 });
+    const maximum = calculateDecimalSubtraction({ wholeA: 9, tenthsA: 9, hundredthsA: 9, wholeB: 1, tenthsB: 0, hundredthsB: 0 });
+    expect(zero.differenceHundredths).toBe(0);
+    expect(formatDecimalHundredths(zero.differenceHundredths)).toBe('0.00');
+    expect(formatDecimalHundredths(maximum.differenceHundredths)).toBe('8.99');
+  });
+
+  it('拒绝负差、非法数位和超出范围的格式值', () => {
+    expect(() => calculateDecimalSubtraction({ wholeA: 1, tenthsA: 1, hundredthsA: 2, wholeB: 1, tenthsB: 1, hundredthsB: 3 })).toThrow(RangeError);
+    expect(() => calculateDecimalSubtraction({ wholeA: 0, tenthsA: 0, hundredthsA: 0, wholeB: 1, tenthsB: 0, hundredthsB: 0 })).toThrow(RangeError);
+    expect(() => calculateDecimalSubtraction({ wholeA: 2, tenthsA: 10, hundredthsA: 0, wholeB: 1, tenthsB: 0, hundredthsB: 0 })).toThrow(RangeError);
+    expect(() => formatDecimalHundredths(900)).toThrow(RangeError);
   });
 });

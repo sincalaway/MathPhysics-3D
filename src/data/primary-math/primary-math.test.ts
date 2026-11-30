@@ -71,7 +71,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',
-      'primary-decimal-subtraction': '0.24',
+      'primary-decimal-subtraction': '2.26',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
       'primary-percent-meaning': '25%；25/100；0.25',
@@ -120,13 +120,19 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalAddition?.lastReviewed).toBeNull();
     const decimalSubtraction = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-subtraction');
     expect(decimalSubtraction?.animationType).toBe('decimal-subtraction-2d');
-    expect(decimalSubtraction?.formulaLatex).toBe('x=\\frac{a}{10}+\\frac{b}{100},\\quad y=\\frac{c}{10}+\\frac{d}{100},\\quad x-y=\\frac{10a+b-10c-d}{100}');
-    expect(decimalSubtraction?.parameters.map((parameter) => parameter.key)).toEqual(['tenthsA', 'hundredthsA', 'tenthsB', 'hundredthsB']);
+    expect(decimalSubtraction?.formulaLatex).toBe('\\begin{aligned}x&=m+\\frac{a}{10}+\\frac{b}{100}\\\\y&=n+\\frac{c}{10}+\\frac{d}{100}\\\\x-y&=\\frac{100m+10a+b-(100n+10c+d)}{100}\\end{aligned}');
+    expect(decimalSubtraction?.parameters.map((parameter) => parameter.key)).toEqual(['wholeA', 'tenthsA', 'hundredthsA', 'wholeB', 'tenthsB', 'hundredthsB']);
+    expect(decimalSubtraction?.parameters.filter((parameter) => parameter.key.startsWith('whole')).every((parameter) => parameter.min === 1 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalSubtraction?.parameters.filter((parameter) => !parameter.key.startsWith('whole')).every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
     expect(decimalSubtraction?.conditions.join(' ')).toContain('x≥y');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('10 个百分之一');
+    expect(decimalSubtraction?.conditions.join(' ')).toContain('10 个十分之一');
+    expect(decimalSubtraction?.conditions.join(' ')).toContain('1.00–9.99');
+    expect(decimalSubtraction?.conditions.join(' ')).toContain('0.00–8.99');
+    expect(decimalSubtraction?.conditions.join(' ')).toContain('混合小数精度');
     expect(decimalSubtraction?.textbookVersions.join(' ')).toContain('不代表标准原句');
-    expect(decimalSubtraction?.examples.map((example) => example.answer)).toEqual(['0.44', '0.24', '0.12', '0.00']);
-    expect(decimalSubtraction?.exercises.map((exercise) => exercise.answer)).toEqual(['0.24', '0.44', '0.12']);
+    expect(decimalSubtraction?.examples.map((example) => example.answer)).toEqual(['4.64', '2.26', '2.84', '8.99', '0.00']);
+    expect(decimalSubtraction?.exercises.map((exercise) => exercise.answer)).toEqual(['2.26', '3.24', '2.84']);
     expect(decimalSubtraction?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
     expect(decimalSubtraction?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalSubtraction?.reviewStatus).toBe('draft');

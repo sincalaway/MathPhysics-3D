@@ -221,34 +221,79 @@ test('二次函数可调 a、b、c，显示顶点判别式并处理 a=0 退化',
 });
 
 
-test('小数减法可进入详情、逐步显示百分位退位并完成练习', async ({ page }) => {
+test('小数减法可逐位连续借位、校验参数边界、响应式公式并完成练习', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('link', { name: /小数减法中的数位对齐与退位/ }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-subtraction$/);
   await expect(page.getByRole('heading', { name: '小数减法中的数位对齐与退位', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
-  await expect(page.getByRole('img', { name: /0\.42 − 0\.18 = 0\.24/ })).toBeVisible();
-  const formula = page.getByRole('math', { name: /公式：x=/ });
-  await expect(formula).toHaveAttribute('aria-busy', 'false');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
+  const formula = page.locator('.formula-card .formula');
+  await expect(formula.locator('.katex-html')).toBeVisible();
   await expect(formula.locator('.katex-error')).toHaveCount(0);
   await expect(formula.locator('.katex-html .mfrac')).toHaveCount(5);
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    const formulaFits = await formula.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const content = element.querySelector('.katex-html')?.getBoundingClientRect();
+      return !!content && content.left >= bounds.left && content.right <= bounds.right;
+    });
+    expect(formulaFits, `小数减法公式应在 ${width}px 视口内完整显示`).toBe(true);
+    const pageFits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(pageFits, `页面在 ${width}px 视口不应横向溢出`).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
 
   const progress = page.getByRole('slider', { name: '动画进度' });
   await progress.focus();
   await page.keyboard.press('End');
   await expect(page.locator('[data-testid="decimal-borrow-hundredths"]')).toBeVisible();
-  await expect(page.locator('svg.decimal-subtraction-svg > text.primary-svg-label').first()).toHaveText('结果：0.42 − 0.18 = 0.24');
-  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('2+10−8=4 个百分之一');
-  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('4−1−1=2 个十分之一');
+  await expect(page.locator('[data-testid="decimal-borrow-tenths"]')).toBeVisible();
+  await expect(page.locator('svg.decimal-subtraction-svg > text.primary-svg-label').first()).toHaveText('结果：5.13 − 2.87 = 2.26');
+  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('3+10−7=6 个百分之一');
+  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('1+10−1−8=2 个十分之一');
+  await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('5−1−2=2 个个位');
 
-  await page.locator('#parameter-hundredthsA').fill('9');
-  await expect(page.getByRole('img', { name: /0\.49 − 0\.18 = 0\.31.*百分位无需退位/ })).toBeVisible();
-  await expect(page.locator('[data-testid="decimal-borrow-hundredths"]')).toHaveCount(0);
+  const wholeA = page.locator('#parameter-wholeA');
+  const wholeB = page.locator('#parameter-wholeB');
+  await expect(wholeA).toHaveAttribute('min', '1');
+  await expect(wholeA).toHaveAttribute('max', '9');
+  await wholeB.focus();
+  await page.keyboard.press('Home');
+  await page.locator('#parameter-tenthsB').focus();
+  await page.keyboard.press('Home');
+  await page.locator('#parameter-hundredthsB').focus();
+  await page.keyboard.press('Home');
+  await wholeA.focus();
+  await page.keyboard.press('Home');
+  await expect(wholeA).toHaveValue('1');
+  await expect(page.getByRole('img', { name: /1\.13 − 1\.00 = 0\.13/ })).toBeVisible();
+  await wholeA.focus();
+  await page.keyboard.press('End');
+  await expect(wholeA).toHaveValue('9');
+  await expect(page.getByRole('img', { name: /9\.13 − 1\.00 = 8\.13/ })).toBeVisible();
+  await page.locator('#parameter-hundredthsA').focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('img', { name: /9\.10 − 1\.00 = 8\.10/ })).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('img', { name: /9\.19 − 1\.00 = 8\.19/ })).toBeVisible();
+  await wholeB.focus();
+  await page.keyboard.press('End');
+  await page.locator('#parameter-tenthsB').focus();
+  await page.keyboard.press('End');
+  await page.locator('#parameter-hundredthsB').focus();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('img', { name: /9\.19 小于 9\.99/ })).toBeVisible();
 
-  await page.locator('#answer-decimal-subtraction-1').fill('0.24');
+  await page.locator('#answer-decimal-subtraction-1').fill('2.26');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
+  await page.goto('/#/topic/primary-decimal-subtraction');
+  await page.reload();
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
+  await expect(page.locator('#parameter-wholeA')).toHaveValue('5');
 });
 
 test('比的意义与比值可从首页进入，显示顺序/公式、默认和滑块读数、零前项并完成三道练习', async ({ page }) => {

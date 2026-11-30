@@ -1412,6 +1412,8 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 
 
 .formula-card--decimal-addition .formula .katex { font-size: 1em; }
+.formula-card--decimal-subtraction .formula .katex { font-size: 1em; }
 @media (max-width: 470px) {
   .formula-card--decimal-addition .formula .katex { font-size: .85em; }
+  .formula-card--decimal-subtraction .formula .katex { font-size: .78em; }
 }
