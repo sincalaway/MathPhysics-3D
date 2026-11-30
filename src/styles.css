@@ -588,9 +588,19 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .decimal-integer-hundredth.is-filled { fill: #79bfe6; stroke: #d1f0ff; }
 .decimal-integer-multiplication-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .decimal-integer-multiplication-readout small { color: #91a5b5; font-size: 9px; }
+.decimal-decimal-multiplication-svg .primary-svg-label { font-size: 15px; }
+.decimal-decimal-multiplication-svg .primary-svg-small { font-size: 12px; }
+.decimal-decimal-equation { font-size: 24px !important; font-weight: 700; }
+.decimal-decimal-result { font-weight: 700; }
+.decimal-decimal-dimension-line { stroke: #f0c66f; stroke-width: 2; stroke-linecap: round; }
+.decimal-decimal-cell { fill: rgba(143,171,205,.08); stroke: rgba(143,171,205,.38); stroke-width: .7; }
+.decimal-decimal-cell.is-filled { fill: #79bfe6; stroke: #d1f0ff; }
+.decimal-decimal-grid-outline { fill: none; stroke: #e6f0f5; stroke-width: 1.5; pointer-events: none; }
+.decimal-decimal-multiplication-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 @media (max-width: 470px) {
   .decimal-integer-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decimal-decimal-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .motion-tick { position: absolute; bottom: -8px; display: grid; justify-items: center; transform: translateX(-50%); color: #9aabba; font: 8px 'DM Mono', monospace; }

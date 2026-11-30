@@ -13,6 +13,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'decimal-addition-2d': lazy(() => import('./DecimalAdditionAnimation')),
   'decimal-subtraction-2d': lazy(() => import('./DecimalSubtractionAnimation')),
   'decimal-integer-multiplication-2d': lazy(() => import('./DecimalIntegerMultiplicationAnimation')),
+  'decimal-decimal-multiplication-2d': lazy(() => import('./DecimalDecimalMultiplicationAnimation')),
   'ratio-meaning-2d': lazy(() => import('./RatioMeaningAnimation')),
   'percent-meaning-2d': lazy(() => import('./PercentMeaningAnimation')),
   'percent-of-quantity-2d': lazy(() => import('./PercentOfQuantityAnimation')),

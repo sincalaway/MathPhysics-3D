@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 76 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 23 条、初中数学 4 条、高中数学 2 条、初中物理 41 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系、声强分贝、托里拆利气压计、理想定滑轮、理想滑轮组、动摩擦、静摩擦、牛顿第三定律、牛顿第一定律、牛顿第二定律和重力与质量对比主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 77 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 24 条、初中数学 4 条、高中数学 2 条、初中物理 41 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。胡克定律、线膨胀、潜热、热平衡、比热容、焦耳热、回声测距、声波关系、声强分贝、托里拆利气压计、理想定滑轮、理想滑轮组、动摩擦、静摩擦、牛顿第三定律、牛顿第一定律、牛顿第二定律、重力与质量对比和小数乘小数主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -11,6 +11,8 @@
 体积公式方法核对：[OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 明确给出长方体 `V=lwh=Bh`，并用立方单位和分层理解体积；[Open Up Resources Grade 7 Lesson 14](https://access.openupresources.org/curricula/our6-8math-v3/en/acc/grade-7/unit-6/section-d/lesson-14/student.html) 也以底面积乘高解释棱柱体积。两项仅作数学方法参考，不证明中国教材年级映射；正方体式由令 `l=w=h=a` 代入长方体式直接得到。
 
 圆面积扇形重排的几何直观参考：[Academo 的圆面积重排演示](https://academo.org/demos/circle-area-rearrangement-method/)。该来源用于演示方法核对，不构成课程年级或教材版本确认。
+
+小数乘小数方法核对：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)用于核对十分位、百分位与分母为 10 的幂的分数表示；[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)说明小数乘法可按整数相乘并按因数小数位数定位小数点；[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7)与[5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)仅作位值、图示与面积模型方法参考，不代表中国课程映射或学科审核。
 
 ## 已录入公式与关键条件
 
@@ -32,6 +34,7 @@
 | `primary-decimal-addition` | 对齐小数点后逐列相加；`0.68+0.57=(68+57)/100=1.25` | 两个加数各在 `0.00–0.99`；逐列示例为 `8+7=15`、`6+5+1=12`、个位 `0+0+1=1`，体现连续进位；`0.99+0.99=1.98`，输出固定两位小数。此为受限扩展模型，不是通用小数笔算器。课标相关条目为“一位小数的加减法”（印刷页 21），两位小数为扩展；方法来源见 `src/data/primary-math/topics.ts` | 草稿 |
 | `primary-decimal-subtraction` | `x−y=(10a+b−10c−d)/100`；`0.42−0.18=(42−18)/100=0.24` | `x,y∈[0.00,0.99]` 且 `x≥y`；若百分位 `b<d`，借 1 个十分之一换成 10 个百分之一，算 `(b+10)−d`，并将十分位减 1。默认逐列 `2+10−8=4`、`4−1−1=2`，差为 `0.24`。不覆盖负差、向整数位借位、非零整数部分或不同小数精度；两位小数是扩展示例。课标/方法来源见主题记录 | 草稿 |
 | `primary-decimal-times-integer` | `x=(10a+b)/100`；`P=nx=n(10a+b)/100` | `a,b∈{0,…,9}`，所以动画因数 `x∈[0.00,0.99]`；整数因数 `n∈{0,…,9}`，包含零乘数；按整数个百分之一算 `n(10a+b)`，每 10 个成 1 个十分之一、每 100 个成 1 个整体。端点 `0.99×9=8.91`；两位小数输出保留末尾零。参数仅为演示范围，不限制公式；课程来源作背景，OpenStax §5.2 与 IM 5.NBT.B.7 仅作方法参考，不作中国教材映射 | 草稿 |
+| `primary-decimal-times-decimal` | `x=a/10`；`y=b/10`；`P=xy=ab/100` | `a,b∈{0,…,10}` 是两个非负十分位因数的整数刻度；面积模型为 1×1 单位正方形的 10×10 等分，交叠格数 `ab` 对应百分之一面积；默认 `0.4×0.6=24/100=0.24`，`0.0×1.0=0.00`、`1.0×1.0=1.00`；滑块范围仅为动画演示，不限制一般小数乘法公式；来源见上方方法核对 | 草稿 |
 | `primary-ratio-meaning` | 红:蓝=`a:b`；最简整数比；比值=`a÷b`；默认 `6:4=3:2`、`3/2=1.5` | 红球 `a=0–12`、蓝球 `b=1–12`，同单位整数计数；保持红:蓝顺序，后项不为 0；`a=0` 可演示；非终止小数只作带约等号的近似读数。不表示一般比、比例方程或异单位比率。方法参考 [Illustrative Mathematics 6.RP.A.1](https://tasks.illustrativemathematics.org/content-standards/6/RP/A/1) 与 [OpenStax 5.4](https://openstax.org/books/contemporary-mathematics/pages/5-4-ratios-and-proportions)；教育部课标仅作范围参考 | 草稿 |
 | `primary-percent-meaning` | `n%=n/100=n÷100` | 百分格表示同一整体等分的 100 份；只展示整数 `n=0–100`，不把演示范围误作一般百分数定义限制（百分数也可超过 100% 或为非整数）。`9%=0.09`、`90%=0.90`、`100%=1.00`；不覆盖求数量的百分之几。参考 [OpenStax Prealgebra 2e 6.1](https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent)，教材年级未映射 | 草稿 |
 | `primary-percent-of-quantity` | 部分量=整体量×p/100 | 整体量 10–100、步长 10；p 为 0–100%、步长 10；默认 `60×30%=18`。独立 SVG 将整体均分 10 组，进度逐步选择部分；动画范围仅为举例，不限制百分数或公式；`80×25%=20` 仅作范围外计算例；练习为 `60×30%=18`、`80×25%=20`、`70×0%=0`。教育部既有课程标准仅作范围参考；数学方法参考 [OpenStax Prealgebra 2e 6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent)，不代表教材映射；不覆盖比例方程、倒求整体及百分率等更广内容 | 草稿 |
@@ -75,7 +78,7 @@
 | `junior-newtons-third-law`（上一批） | `F⃗_A→B=−F⃗_B→A`；相互作用力等大反向且分别作用在 B 与 A 上 | 下标明确施力者/受力者；该力对不在同一物体的自由体图中相消；若把 A+B 作为系统，该对力是内力，不属于系统外力；不能从两力等大推出两物体加速度相同。动画仅用一维、向右为正、力值 0–50 N 的教学示例，不计算运动。关系核对来源：[OpenStax §5.5](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 和 [University of Tennessee](https://labs.phys.utk.edu/mbreinig/phys221core/modules/m2/newton3.html)；不作教材年级映射 | 草稿 |
 | `junior-newtons-first-law`（上一批） | 惯性参考系中 `ΣF⃗_ext=0⇒v⃗=constant`；一维水平模型 `F_net=F_R−F_L` | 合外力为零时速度矢量保持不变，静止只是 `v⃗=0` 的特例；惯性不是力。模型只考虑同一物体所受两个水平外力且正方向向右，默认 `F_R=F_L=20 N、v₀=+2 m/s`；只有合力为零时输出速度保持不变。非零合力仅报告条件不成立，不用第一定律计算加速度或后续速度。概念参考 [OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/) 与 [Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)；年级/教材映射待核 | 草稿 |
 | `junior-newtons-second-law`（上一批） | `ΣF⃗_ext=m a⃗`；一维水平模型 `F_net=F_R−F_L`、`a=F_net/m` | 惯性参考系、恒质量 `m>0`，向右为正；`F_R/F_L` 是作用于同一物体的全部向右/向左水平外力分量大小之和，其他方向不在模型内。`m=2 kg、F_R=20 N、F_L=10 N` 得 `F_net=+10 N、a=+5 m/s²`；负号表示沿所选轴负向。`F_net=0` 时 `a=0`，不推出静止。只计算加速度，不计算速度、位移或时间演化。关系核对来源：[OpenStax University Physics Volume 1 §5.3](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law) 与 [OpenStax College Physics 2e §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)；不作教材年级映射 | 草稿 |
-| `junior-gravity-weight`（当前批次） | `\vec F_g=m\vec g`；大小 `F_g=mg` | 只比较天体表面附近的重力大小；对同一物体，质量不随地点改变，`g` 取当地代表值（地球 `9.80 m/s²`、月球 `1.62 m/s²`）。默认 `m=5 kg` 得地球 `49.0 N`、月球 `8.10 N`；重力方向指向相应天体中心。模型不计算秤的表观读数、其他作用力或运动。关系来源：[OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) 与 [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)；NASA 数值采用表中 surface gravity，年级/教材映射与学科审核待核 | 草稿 |
+| `junior-gravity-weight`（上一批） | `\vec F_g=m\vec g`；大小 `F_g=mg` | 只比较天体表面附近的重力大小；对同一物体，质量不随地点改变，`g` 取当地代表值（地球 `9.80 m/s²`、月球 `1.62 m/s²`）。默认 `m=5 kg` 得地球 `49.0 N`、月球 `8.10 N`；重力方向指向相应天体中心。模型不计算秤的表观读数、其他作用力或运动。关系来源：[OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) 与 [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)；NASA 数值采用表中 surface gravity，年级/教材映射与学科审核待核 | 草稿 |
 | `junior-object-buoyancy-condition` | `V排=V`；`F浮=ρ液gV`；`G=ρ物gV`；`F合=F浮−G=(ρ液−ρ物)gV` | 均匀、不可渗液实体完全浸没于均匀静止液体，不接触容器且静止释放；只判断释放瞬间合力与初始加速度，向上为正；等密度只表示初始净力和加速度为零，不推断后续运动或最终平衡；SI 单位、`g=9.8 m/s²` | 草稿 |
 | `junior-floating-equilibrium` | `F浮=ρ液gV排=G=ρ物gV物`；`V排/V物=ρ物/ρ液` | 静态且无其他竖直支撑；小于液体平均密度时部分浸没漂浮；等密度时可完全浸没中性悬浮；大于液体密度时没有自由漂浮平衡。只判断静态平衡，不声称稳定性，不模拟运动或沉底 | 草稿 |
 | `senior-horizontal-projectile` | `x=v₀t`；`y=h₀−gt²/2`；`vᵧ=−gt` | 水平抛出、竖直初速度为 0；+y 向上；忽略空气阻力且 `g` 恒定；只允许 `0≤t≤T=√(2h₀/g)`，落地后不模拟 | 草稿 |
@@ -108,6 +111,7 @@
 - 小数位值：`0.34=3/10+4/100`；`0.09=9/100`；`0.90=9/10=0.9`；`0.99=9/10+9/100`；一个百分格为 `1/100`，10 个百分格为 `1/10`，全部 100 格为 1。练习要求保留两位小数，输入 `0.90`。
 - 小数加法：`0.68+0.57=(68+57)/100=125/100=1.25`；逐列分别为百分位 `8+7=15`、十分位 `6+5+1=12`、个位 `0+0+1=1`。`0.99+0.99=1.98` 核对最大结果边界，`0.90+0.10=1.00` 核对跨个位进位与保留两位小数。
 - 小数减法：`0.42−0.18=(42−18)/100=24/100=0.24`；百分位 `2<8`，从 4 个十分之一借 1 个，变成 `2+10−8=4` 个百分之一，十分位则为 `4−1−1=2`，得到 `0.24`。不借位例 `0.68−0.24=0.44`；`0.42−0.42=0.00` 检查零差和固定两位格式。
+- 小数乘小数：默认 `0.4×0.6=(4/10)(6/10)=24/100=0.24`，10×10 面积格交叠 `4×6=24` 格；`0.0×1.0=0/100=0.00`；`1.0×1.0=100/100=1.00`。练习复算 `0.7×0.4=28/100=0.28`、`0.8×0.9=72/100=0.72`；面积模型范围只为示例，不限制公式。
 - 百分数：同一整体分成 100 等份，34 格为 `34%=34/100=0.34`；9 格为 `9%=9/100=0.09`；90 格为 `90%=90/100=0.90`；全部 100 格为 `100%=100/100=1.00`。
 - 求一个数量的百分之几：`60×30/100=18`；`80×25/100=20`（仅计算例，动画范围外）；`70×0/100=0`。
 - 百分比增加与减少（历史快照）：原量 `O=60` 变为新量 `N=90`，变化量 `30`，变化率 `50%`；边界含 900%、100% 和 0%。

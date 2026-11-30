@@ -16,7 +16,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十三条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十四条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -40,10 +40,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
+      'primary-decimal-times-decimal',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(23);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(23);
+    expect(primaryMathTopics).toHaveLength(24);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(24);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -81,6 +82,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart': '8',
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
+      'primary-decimal-times-decimal': '0.24',
       'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -379,6 +381,25 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalTimesInteger?.exercises.map((exercise) => exercise.answer)).toEqual(['0.72', '1.52', '0.45']);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesInteger?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
+  });
+
+  it('小数乘小数草稿以十分位面积格演示百分之一乘积且不夸大学科审核', () => {
+    const decimalTimesDecimal = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-times-decimal');
+    expect(decimalTimesDecimal).toMatchObject({
+      title: '小数乘小数：用 10×10 面积格理解乘法',
+      animationType: 'decimal-decimal-multiplication-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{a}{10},\\quad y=\\frac{b}{10},\\quad P=xy=\\frac{ab}{100}\\quad(a,b\\in\\{0,1,\\ldots,10\\})');
+    expect(decimalTimesDecimal?.parameters.map((parameter) => parameter.key)).toEqual(['tenthsA', 'tenthsB']);
+    expect(decimalTimesDecimal?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 10 && parameter.step === 1)).toBe(true);
+    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('不是一般小数乘法公式的定义域限制');
+    expect(decimalTimesDecimal?.conditions.join(' ')).toContain('每格面积是 1/100 平方单位');
+    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.24', '0.16', '0.63', '1.00']);
+    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.24', '0.28', '0.72']);
+    expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
   });
 
   it('迁移后的匀速直线运动位于小学目录末尾并提供三道练习', () => {

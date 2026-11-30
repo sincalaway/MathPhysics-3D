@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 76 条结构化知识记录：小学数学 23、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增初中物理草稿 `junior-gravity-weight`“重力与质量：地球和月球上的重量对比”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 77 条结构化知识记录：小学数学 24、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0 条。当前新增小学数学草稿 `primary-decimal-times-decimal`“小数乘小数：用 10×10 面积格理解乘法”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：重力与质量——地球和月球上的重量对比
+## 当前批次：小数乘小数——用 10×10 面积格理解乘法
+
+新增小学数学草稿 `primary-decimal-times-decimal`。模型把两个十分位因数写为 `x=a/10、y=b/10`，用 10×10 单位正方形中的交叠面积表示乘积：`P=xy=ab/100`。默认 `0.4×0.6` 覆盖 `4×6=24` 个百分之一小格，得到 `24/100=0.24`；包含零因数和 `1.0×1.0=1.00` 边界。滑块只展示 0.0–1.0 的十分位因数，不代表一般小数乘法的公式范围。具体年级、教材版本与单元顺序待核，主题保持 `draft`、`lastReviewed=null`。来源：[OpenStax Prealgebra 2e §5.1](https://openstax.org/books/prealgebra-2e/pages/5-1-decimals)、[§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)、[Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 和 [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4)，仅作位值、运算和面积图示方法参考，不代表中国课程映射或学科审核。
+
+本地验证通过：严格 TypeScript 检查；Vitest 132 个文件/791 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 167/167。入口 JS 753.12 kB（gzip 224.80 kB），面积格动画懒加载块 5.13 kB（gzip 2.01 kB）；构建仍有 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。正式站线上验收待部署后补记；自动化不等同教材映射或学科审核。
+
+## 上一批：重力与质量——地球和月球上的重量对比
 
 新增初中物理草稿 `junior-gravity-weight`，阶段五达到 41 项、全项目共 76 条结构化记录（小学数学 23、初中数学 4、高中数学 2、初中物理 41、高中物理 6；工程演示 0）。主题区分不随地点改变的质量与当地引力造成的重力：天体表面附近以 `F_g=mg` 计算重力大小，地球和月球表面分别采用代表值 `g_E=9.80 m/s²`、`g_M=1.62 m/s²`。默认同一物体质量为 5 kg，重力分别为 49.0 N 与 8.10 N。专属模型和懒加载 SVG 不模拟秤的表观读数、其他作用力或运动；配有三道练习。主题保持 `draft`、`lastReviewed=null`，年级、教材映射和学科审核待核。来源：[OpenStax《University Physics Volume 1》§5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight)与[NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)，仅用于物理关系和表面重力代表值核对。
 
@@ -174,9 +180,15 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 76 structured records: 23 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-gravity-weight`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 77 structured records: 24 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current primary-math draft is `primary-decimal-times-decimal`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Gravity and mass — comparing weight on Earth and the Moon
+## Current batch: Decimal multiplication — a 10×10 area model
+
+Added the primary-math draft `primary-decimal-times-decimal`. The model writes two tenths-based factors as `x=a/10` and `y=b/10`, then uses the overlap inside a 10×10 unit square to show `P=xy=ab/100`. The default `0.4×0.6` covers `4×6=24` hundredth-squares, giving `24/100=0.24`; zero and `1.0×1.0=1.00` boundaries are included. Sliders demonstrate tenths from 0.0 to 1.0 and do not limit the general decimal-multiplication formula. Grade, textbook version, and unit placement remain unverified; the topic stays `draft` with `lastReviewed=null`. Sources: [OpenStax Prealgebra 2e §5.1/§5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations), [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7), and [5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4), used only as references for place value, operations, and area-model methods—not as evidence of Chinese curriculum mapping or subject review.
+
+Strict type checking, the full unit suite, root-path Production build, and Chromium E2E against the production preview are pending final batch verification. Automation does not constitute textbook mapping or subject review.
+
+## Previous batch: Gravity and mass — comparing weight on Earth and the Moon
 Added junior-physics draft `junior-gravity-weight`, bringing Phase 5 to 41 topics and the project to 76 structured records (23 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; no separate engineering-demo records). It distinguishes mass, which remains the same for the same object, from gravitational force near a celestial body’s surface: `F_g=mg`. Representative surface values are `g_E=9.80 m/s²` and `g_M=1.62 m/s²`; a 5 kg object therefore has weights of 49.0 N on Earth and 8.10 N on the Moon. The dedicated model and lazy SVG do not simulate scale readings, other forces, or motion; three exercises are included. The topic remains `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. Sources: [OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) and [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html), used to check the physics relationships and representative surface-gravity values only.
 
 Local checks passed: strict TypeScript checking; 783 Vitest tests in 130 files; a root-path Production build with `VITE_BASE_PATH=/ npm run build`; and 165/165 Chromium E2E tests against the root-path production preview with `PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e`. The entry bundle is 747.25 kB (gzip 223.40 kB), and the lazy gravity-comparison chunk is 6.48 kB (gzip 2.29 kB). The build retains Zod dependency-comment notices and the over-500-kB cuboid 3D chunk warning. Desktop Chromium automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
