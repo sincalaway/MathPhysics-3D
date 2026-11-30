@@ -80,6 +80,26 @@ describe('小数减法竖式动画', () => {
     expect(screen.queryByText('-0.10')).not.toBeInTheDocument();
   });
 
+  it('模式 3 把 A、B 的百分位都归零，保留百分位结果并逐一标示补零', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 3, wholeA: 5, tenthsA: 1, hundredthsA: 9, wholeB: 2, tenthsB: 8, hundredthsB: 7 }} />);
+    expect(screen.getByRole('img', { name: /5\.1 − 2\.8 = 2\.30；结果：5\.1 − 2\.8 = 2\.30.*A 和 B 都只到十分位，两个百分位均补零/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByTestId('decimal-subtraction-padded-zero-b')).toHaveTextContent('0');
+    expect(screen.getAllByText('补 0')).toHaveLength(2);
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('0−0=0 个百分之一');
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('1+10−8=3 个十分之一');
+    expect(screen.getByText('2.30')).toBeInTheDocument();
+    expect(screen.getByText(/双十分位模式：A 和 B 都只到十分位/)).toBeInTheDocument();
+  });
+
+  it('模式 3 使用归零后的两个百分位执行 A≥B 边界检查', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 3, wholeA: 1, tenthsA: 0, hundredthsA: 9, wholeB: 1, tenthsB: 1, hundredthsB: 0 }} />);
+    expect(screen.getByRole('img', { name: /1\.0 小于 1\.1；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
+    expect(screen.queryByText('-0.10')).not.toBeInTheDocument();
+    expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
+  });
+
   it('按进度先后显示百分位与十分位借位', () => {
     const { rerender } = render(<DecimalSubtractionAnimation {...props} params={chainedBorrowParams} progress={0.5} />);
     expect(screen.getByTestId('decimal-borrow-hundredths')).toBeVisible();

@@ -330,6 +330,26 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
   await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
 
+  const bothTenths = page.getByRole('button', { name: '都到十分位' });
+  await bothTenths.click();
+  await expect(bothTenths).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#parameter-hundredthsA')).toHaveCount(0);
+  await expect(page.locator('#parameter-hundredthsB')).toHaveCount(0);
+  await expect(page.getByTestId('decimal-subtraction-padded-zero')).toHaveText('0');
+  await expect(page.getByTestId('decimal-subtraction-padded-zero-b')).toHaveText('0');
+  await expect(page.getByRole('img', { name: /5\.1 − 2\.8 = 2\.30.*A 和 B 都只到十分位，两个百分位均补零/ })).toBeVisible();
+  await expect(page.getByText(/双十分位模式：A 和 B 都只到十分位/)).toBeVisible();
+  await page.locator('#parameter-wholeA').focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('img', { name: /1\.1 小于 2\.8；本演示只计算被减数不小于减数/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await page.locator('#parameter-wholeA').fill('5');
+  await expect(page.getByRole('img', { name: /5\.1 − 2\.8 = 2\.30/ })).toBeVisible();
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveValue('3');
+  await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
+
   const wholeA = page.locator('#parameter-wholeA');
   const wholeB = page.locator('#parameter-wholeB');
   await expect(wholeA).toHaveAttribute('min', '1');
@@ -364,6 +384,9 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await page.locator('#answer-decimal-subtraction-1').fill('2.26');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
+  await page.locator('#answer-decimal-subtraction-6').fill('2.30');
+  await page.getByRole('button', { name: '检查答案' }).nth(5).click();
+  await expect(page.getByText('答对了')).toHaveCount(2);
   await page.goto('/#/topic/primary-decimal-subtraction');
   await page.reload();
   await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();

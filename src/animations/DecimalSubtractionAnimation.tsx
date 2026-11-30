@@ -13,8 +13,8 @@ function digit(value: number | undefined, fallback: number, minimum = 0): number
 }
 
 export default function DecimalSubtractionAnimation({ params, progress }: AnimationProps) {
-  const mixedPrecisionA = params.precisionMode === 1;
-  const mixedPrecisionB = params.precisionMode === 2;
+  const mixedPrecisionA = params.precisionMode === 1 || params.precisionMode === 3;
+  const mixedPrecisionB = params.precisionMode === 2 || params.precisionMode === 3;
   const wholeA = digit(params.wholeA, 5, 1);
   const tenthsA = digit(params.tenthsA, 1);
   const hundredthsA = mixedPrecisionA ? 0 : digit(params.hundredthsA, 3);
@@ -50,7 +50,9 @@ export default function DecimalSubtractionAnimation({ params, progress }: Animat
     ? '参数提示：被减数 A 需要大于或等于减数 B'
     : normalizedProgress < 0.20
       ? mixedPrecisionA
-        ? '第一步：对齐小数点，给被减数 A 的百分位补 0'
+        ? mixedPrecisionB
+          ? '第一步：对齐小数点，给 A、B 的百分位都补 0'
+          : '第一步：对齐小数点，给被减数 A 的百分位补 0'
         : mixedPrecisionB
           ? '第一步：对齐小数点，给减数 B 的百分位补 0'
           : '第一步：把小数点对齐，让相同数位相减'
@@ -83,8 +85,10 @@ export default function DecimalSubtractionAnimation({ params, progress }: Animat
     ? `${wholeA}${result.borrowTenths ? '−1' : ''}−${wholeB}=${result.onesColumnDifference} 个个位`
     : '请先调节参数，使 A ≥ B';
   const visibleResult = `${showOnes && result ? result.onesColumnDifference : '□'}.${showTenths && result ? result.tenthsColumnDifference : '□'}${showHundredths && result ? result.hundredthsColumnDifference : '□'}`;
-  const precisionDescription = mixedPrecisionA
-    ? 'A 只到十分位，A 的百分位补零'
+  const precisionDescription = mixedPrecisionA && mixedPrecisionB
+    ? 'A 和 B 都只到十分位，两个百分位均补零'
+    : mixedPrecisionA
+      ? 'A 只到十分位，A 的百分位补零'
     : mixedPrecisionB
       ? 'B 只到十分位，B 的百分位按零计算并补零'
       : 'A 和 B 都到百分位';
@@ -148,14 +152,14 @@ export default function DecimalSubtractionAnimation({ params, progress }: Animat
         <text x={DIGIT_COLUMNS.tenths.x} y="326" textAnchor="middle" className={showTenths ? 'decimal-subtraction-digit decimal-subtraction-result' : 'decimal-subtraction-digit decimal-subtraction-pending'}>{showTenths && result ? result.tenthsColumnDifference : '□'}</text>
         <text x={DIGIT_COLUMNS.hundredths.x} y="326" textAnchor="middle" className={showHundredths ? 'decimal-subtraction-digit decimal-subtraction-result' : 'decimal-subtraction-digit decimal-subtraction-pending'}>{showHundredths && result ? result.hundredthsColumnDifference : '□'}</text>
         <text x="380" y="369" textAnchor="middle" className="primary-svg-small" data-testid="decimal-subtraction-calculation">{showHundredths ? hundredthsExplanation : '先判断百分位是否需要借位'}；{showTenths ? tenthsExplanation : '再从十分位相减'}；{showOnes ? onesExplanation : '最后看个位'}</text>
-        <text x="380" y="394" textAnchor="middle" className="primary-svg-caption">演示 1.00–9.99 且 A ≥ B；A 可到十分位并补 0，结果保留百分位</text>
+        <text x="380" y="394" textAnchor="middle" className="primary-svg-caption">演示 1.00–9.99 且 A ≥ B；缺少的百分位补 0，结果保留百分位</text>
       </svg>
       <div className="primary-animation-readout">
         <span>按位值列式<strong>{minuend} − {subtrahend}</strong></span>
         <span>当前步骤<strong>{stage}</strong></span>
         <span>差（保留两位）<strong>{difference}</strong></span>
       </div>
-      <p className="primary-animation-note">{mixedPrecisionA ? '混合模式：被减数 A 只到十分位，百分位缺位时补 0（例如 5.1 = 5.10）；' : mixedPrecisionB ? '混合模式：减数 B 只到十分位，百分位缺位时按 0 计算并补 0（例如 2.8 = 2.80）；' : ''}计算以整数百分之一为单位；不足减时先从相邻高位借 1，按 10 个低位单位重组。参数若让 A 小于 B，动画会提示调整，不会把负差误作本批范围。</p>
+      <p className="primary-animation-note">{mixedPrecisionA && mixedPrecisionB ? '双十分位模式：A 和 B 都只到十分位，百分位缺位时补 0（例如 5.1 = 5.10、2.8 = 2.80）；' : mixedPrecisionA ? '混合模式：被减数 A 只到十分位，百分位缺位时补 0（例如 5.1 = 5.10）；' : mixedPrecisionB ? '混合模式：减数 B 只到十分位，百分位缺位时按 0 计算并补 0（例如 2.8 = 2.80）；' : ''}计算以整数百分之一为单位；不足减时先从相邻高位借 1，按 10 个低位单位重组。参数若让 A 小于 B，动画会提示调整，不会把负差误作本批范围。</p>
       <span className="sr-only" data-testid="decimal-subtraction-pending-result">逐步结果：{visibleResult}</span>
     </div>
   );
