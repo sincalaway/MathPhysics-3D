@@ -1,5 +1,11 @@
 # 工程架构说明
 
+## 当前批次：混合精度小数乘小数
+`src/lib/decimalDecimalMultiplication.ts` 保留双百分位并新增 `precisionMode`：十分位 A 在计算边界归一化为 `10T` 个百分之一；输入防御性取整/夹紧只属实现行为，不是一般乘法的限制。`DecimalDecimalMultiplicationAnimation` 以原始 `0.6`、补齐后的 `0.60` 和 `2160` 个万分之一说明 `0.6×0.36=0.2160`，继续通过线与矩形绘制 100×100 概念格，不生成 10,000 个节点。`visibleWhen` 切换 A 的滑块且保留各模式原值；B 保持百分位。主题和测试维持草稿状态。
+
+代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
+
+
 ## 技术分层
 
 - **应用层**：React + TypeScript + Vite；严格模式检查。`src/App.tsx` 使用 `HashRouter` 与参数化详情路由，知识详情页通过 `React.lazy` 和 `Suspense` 在进入时加载。
@@ -34,7 +40,7 @@
 
 ## 检查策略
 
-Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、小数减法两级连续借位及小数乘整数带整数部分的百分之一重组；小数减法模型边界与结果格式的实际验收结果待补录、比值精确小数格式化/穷举边界和分步显隐、凹透镜负焦距虚像模型与边界、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝；新基准量反求模型的边界由历史批次测试覆盖；连续变化模型覆盖两次变化、-100% 边界、总变化率和练习；分数约分与近似格式化、长方体/正方体体积公式与单位/练习数据，以及公式预览延迟挂载回归测试。历史平均数批次结果：严格类型检查通过；Vitest 40 个文件、241 项通过；Playwright 开发服务器和根路径生产预览各 38 项通过；入口 JS 514.94 kB（gzip 157.58 kB），平均数懒加载块 3.59 kB（gzip 1.65 kB），3D 块 891.51 kB（gzip 239.44 kB）；Cloudflare 部署 `d5914c07-df3f-4a8b-acc2-b3226e0b8bc7` 成功，正式站 3 项 Chromium Playwright 验收通过：390/320px 桌面 CSS 视口模拟覆盖首页交互、无横向溢出、三道练习、Hash 刷新、草稿提示、四柱进度、`20÷4=5`、`24÷4=6` 与播放/暂停/重置；不等同真机/触屏/读屏验收。
+Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、小数减法两级连续借位及小数乘整数带整数部分的百分之一重组；小数减法模型边界与结果格式的测试已通过，Production 部署 ID `204cbcff-6a3d-4c42-8399-13a9d1681ec0`、比值精确小数格式化/穷举边界和分步显隐、凹透镜负焦距虚像模型与边界、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝；新基准量反求模型的边界由历史批次测试覆盖；连续变化模型覆盖两次变化、-100% 边界、总变化率和练习；分数约分与近似格式化、长方体/正方体体积公式与单位/练习数据，以及公式预览延迟挂载回归测试。历史平均数批次结果：严格类型检查通过；Vitest 40 个文件、241 项通过；Playwright 开发服务器和根路径生产预览各 38 项通过；入口 JS 514.94 kB（gzip 157.58 kB），平均数懒加载块 3.59 kB（gzip 1.65 kB），3D 块 891.51 kB（gzip 239.44 kB）；Cloudflare 部署 `d5914c07-df3f-4a8b-acc2-b3226e0b8bc7` 成功，正式站 3 项 Chromium Playwright 验收通过：390/320px 桌面 CSS 视口模拟覆盖首页交互、无横向溢出、三道练习、Hash 刷新、草稿提示、四柱进度、`20÷4=5`、`24÷4=6` 与播放/暂停/重置；不等同真机/触屏/读屏验收。
 
 液体压强主题页面测试位于 `e2e/junior-liquid-pressure.pw.ts`，凹透镜虚像主题测试位于 `e2e/junior-diverging-lens-virtual-image.pw.ts`；其余 Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts`、`e2e/primary-percent-rate.pw.ts`、`e2e/primary-percent-change.pw.ts`、`e2e/primary-whole-from-percent.pw.ts`、`e2e/primary-cuboid-volume.pw.ts`、`e2e/primary-bar-chart.pw.ts` 和 `e2e/decimal-integer-multiplication.pw.ts`。基准量用例覆盖默认读数、参数端点、进度、近似、三道练习和深链刷新；连续变化用例覆盖 `O→M→N`、两次基准、端点、总体变化率、三道练习和深链刷新；凹透镜用例覆盖入口、默认/联动读数、窄屏与练习；小数乘整数 E2E 覆盖 `0.00–9.99` 输入、`89.91` 最大端点、整单位摘要、零乘数、练习及 320 px 深链刷新；小数减法的 E2E 验收结果待补录；目标覆盖混合补零、默认与连续借位读数、参数边界、负差提示、练习、320/390/1265 px 公式适配及 Hash 深链刷新。默认配置以 Vite 开发服务器运行；生产预览先用 `VITE_BASE_PATH=/ npm run build` 构建，并以 `VITE_BASE_PATH=/ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` 启动；两个步骤都必须使用根路径配置，避免 Vite 默认的 GitHub Pages 子路径重定向。结果不等同真机、触控或读屏验收。
 
