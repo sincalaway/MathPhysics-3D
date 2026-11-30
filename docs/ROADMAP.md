@@ -1,7 +1,14 @@
 # 开发路线图
 
-## 当前批次：初中物理竖直自由落体
-- 新增初中物理草稿 `junior-free-fall`，阶段五现为 42 个代表性主题、全项目 82 条结构化记录：小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6，工程演示 0。主题、年级教材课程映射与学科审核仍待核，保持 `reviewStatus='draft'`、`lastReviewed=null`。
+## 当前批次：初中物理竖直上抛——上升至最高点
+- 新增初中物理草稿 `junior-vertical-upward-throw`；阶段五现有 43 个代表性主题、全项目 83 条结构化记录：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6，工程演示 0。记录保持 `reviewStatus='draft'`、`lastReviewed=null`；具体年级、教材映射与学科审核待核。
+- `src/lib/verticalUpwardThrow.ts` 取竖直向上为正，计算 `a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`，并给出 `t_apex=v₀/g`、`h_max=v₀²/(2g)`；定义域仅为上升阶段 `0≤t≤v₀/g`。默认 `v₀=20 m/s、g=9.8 m/s²`，最高点约 `2.04 s、20.41 m`。独立懒加载 SVG 显示向上速度与始终向下的重力加速度；图形不按比例，进度不是实验计时，不模拟下降、地面或碰撞。
+- 来源：[OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)核对一维恒加速度关系，[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)核对最高点速度为零而加速度仍向下；教育部课程标准仅作课程范围参照，不表示具体教材映射或学科审核已完成。
+- 严格 TypeScript 检查、Vitest 145 个文件/917 项、根路径 Production 构建和 Production 预览 Chromium E2E 184/184 通过。实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`。构建保留既有 Zod 注释提示与超过 500 kB 的 Three.js 分块警告。
+- Cloudflare Pages Production 部署 ID `57846b7b-fc6f-4270-b14c-f164073b3af8`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)与[部署别名主题页](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)线上 Chromium 检查通过，覆盖首页 83/43 计数、草稿、最高点读数、三道练习、320 px 布局、Hash 深链及无页面错误。桌面自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：初中物理竖直自由落体
+- 新增初中物理草稿 `junior-free-fall`；该批完成时阶段五有 42 个代表性主题、全项目 82 条结构化记录：小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6，工程演示 0。主题、年级教材课程映射与学科审核仍待核，保持 `reviewStatus='draft'`、`lastReviewed=null`。
 - `src/lib/freeFall.ts` 实现 `h=½gt²`、`v=gt` 的从静止释放模型，校验有限非负 `timeS`、有限正 `gravityMPerS2` 及有限结果；默认 `g=9.8 m/s²`，主题参数为 `t=0–4 s`、默认 `2 s`。
 - `src/animations/FreeFallAnimation.tsx` 通过 `free-fall-2d` 按需加载，展示下落物体、当前距离/速度和向下重力箭头；进度只映射计算用时刻，不是实验计时，图形高度不按真实比例，不模拟地面、碰撞、反弹或空气阻力。
 - 课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)，物理关系参考[OpenStax《College Physics 2e》§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；均不替代中国教材映射或教师/学科专家审核。
@@ -55,7 +62,7 @@
 | 2 | 小学数学一至六年级参考目录、核心公式、专属动画和基础练习 | **进行中：28 个知识点已有实现，系统覆盖待续** |
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
-| 5 | 初中物理模块 | **进行中：42 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
+| 5 | 初中物理模块 | **进行中：43 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
 | 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
@@ -119,7 +126,7 @@
 
 ## 阶段五：初中物理首批交付
 
-- 阶段五首批实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；后续按小批次扩展至当前 42 个代表性知识点。首批主题分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
+- 阶段五首批实现 3 个代表性知识点：密度与排水法测体积、平面镜反射定律、欧姆定律与简单电路；后续按小批次扩展至当前 43 个代表性知识点。首批主题分别配备天平/量筒、光路/法线、电路/电流读数专属 SVG 动画，按需加载。
 - 新增 3 条初中物理结构化记录、参数控制、推导、示例、练习及来源。课程标准仅作义务教育范围参照；年级与教材册次仍待逐项核对，不能据此声称完成课程映射。
 - 重点边界：密度模型区分 g/cm³ 与 kg/m³，体积用排水前后量筒读数差且要求物体可完整浸没；反射角从法线量起；欧姆模型明确电阻条件不变、理想单回路假设，并显示外电路常规电流从正极到负极。
 - 自动测试覆盖数值函数、Schema/覆盖、动画读数和详情/练习流程。所有记录仍为 `draft`；自动检查不等于教师或学科专家审核。
@@ -153,7 +160,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 当前说明 82 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6），工程演示 0 条，且未宣称完成学科审核。
+- README 已更新当前 83 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6），工程演示 0 条，并明确未宣称完成学科审核。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -165,7 +172,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 82 条结构化知识记录：28 条小学数学、4 条初中数学、2 条高中数学、42 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 83 条结构化知识记录：28 条小学数学、4 条初中数学、2 条高中数学、43 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 - 上一批理想定滑轮（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。
@@ -527,7 +534,7 @@
 - 方法与近似物性值来源为 [USGS：Specific Heat Capacity and Water](https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water) 和 [SUNY Physics §14.2：Temperature Change and Heat Capacity](https://courses.lumenlearning.com/suny-physics/chapter/14-2-temperature-change-and-heat-capacity/)。来源仅作方法与材料数值核对，不证明中国教材年级映射或学科审核。
 - 本地验收通过：严格 TypeScript 检查；Vitest 88 个文件、525 项；Chromium Playwright 开发服务器与根路径生产预览各 113 项；`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 649.48 kB（gzip 195.64 kB），比热容动画懒加载块 5.80 kB（gzip 2.20 kB）。Three.js 3D 分块 891.51 kB 警告仍在。Cloudflare Pages `mathphysics-3d` Production deployment ID `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`（branch `main`，Source `6434614`）；正式域名 [比热容主题](https://mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change) 与[部署别名](https://7d848235.mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)各 3 项 Chromium E2E 通过，两处 HTTP 200。覆盖首页 59/24、草稿提示、水/铜默认读数及联动、零温差、三道练习、320px 桌面视口模拟和 Hash 深链刷新。实现提交 `64346145fe2752230b3891a96fa33c2bd8427756` 已推送并核验于公开 `sincalaway/MathPhysics-3D` 的 `main`。自动化不等同真机触控、读屏、教材映射或学科审核。
 
-## 当前批次：同种液体混合后的热平衡温度
+## 历史批次：同种液体混合后的热平衡温度
 
 - 新增初中物理草稿 `junior-thermal-equilibrium-mixing`；阶段五由 24 项增至 25 项，结构化记录由 59 条增至 60 条：小学数学 23、初中数学 4、高中数学 2、初中物理 25、高中物理 6，工程演示 0。记录保持 `draft`、`lastReviewed=null`；具体年级、教材版本和学科审核待核。
 - 模型限定两份同种液态水在理想绝热条件下混合，比热容相同且近似恒定。由 `Q_h=Q_c` 和 `m_hc(T_h−T_f)=m_cc(T_f−T_c)` 得 `T_f=(m_hT_h+m_cT_c)/(m_h+m_c)`。默认 `m_h=0.20 kg、T_h=80°C、m_c=0.40 kg、T_c=20°C`，得 `T_f=40°C`，两侧热量各为 `33,472 J`。忽略杯壁热容量、环境散热、蒸发、相变及显著温变物性；模型与动画不模拟温度分布或真实传热时间。
@@ -594,7 +601,7 @@
 - 方法与一般概念来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)、[University Physics Volume 1 §14.2 Measuring Pressure](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure) 与 [Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure)；仅作物理关系核对，不声称中国教材年级映射或学科审核完成。
 
 
-## 当前批次：理想定滑轮改变施力方向
+## 历史批次：理想定滑轮改变施力方向
 
 - 新增初中物理草稿 `junior-fixed-pulley`；阶段五达到 34 项，结构化记录共 69 条：小学数学 23、初中数学 4、高中数学 2、初中物理 34、高中物理 6，工程演示 0 项。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；具体年级、教材映射和学科审核待核。
 - 固定轴理想滑轮仅改变施力方向：`F=T=G=mg`、`s_rope=h`、机械优势为 1、`W_in=Fh=mgh=W_useful`。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m`，得 `F=49 N`、绳端移动 `0.50 m`、输入/有用功均为 `24.5 J`。假设绳轻且不可伸长、滑轮无质量无摩擦、无打滑且匀速/准静态提升；不模拟实际摩擦、转动惯量、起停或加速度。

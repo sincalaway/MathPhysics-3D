@@ -1,6 +1,11 @@
 # 公式审核清单
 
-## 当前批次数值复核：小数乘整数十分位（已正式部署）
+## 当前批次数值复核：竖直上抛至最高点（已正式部署）
+向上取正，近地恒定重力且忽略空气阻力时，`a=−g`；代入恒加速度关系得 `v=v₀−gt`、`h=v₀t−½gt²`。最高点条件是 `v=0`，故 `t_apex=v₀/g`；代回位移式可得 `h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`：`t_apex=20/9.8≈2.04 s`，`h_max=400/19.6≈20.41 m`。只适用于 `0≤t≤v₀/g` 的上升段；最高点速度归零但加速度仍为 `−g`，不代表地面位置，也不推出下降/碰撞模型。OpenStax College Physics 2e [§2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)与[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)用于关系核对；教育部课程标准仅作范围参考，年级、教材映射和学科审核待核。
+
+实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`；严格 TypeScript、Vitest 145 个文件/917 项、根路径 Production 构建、Production 预览 Chromium E2E 184/184 与正式站/部署别名线上检查均通过。Cloudflare Pages Production 部署 `57846b7b-fc6f-4270-b14c-f164073b3af8`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)、[部署别名](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)。记录仍为 `draft`、`lastReviewed=null`；自动化不代表课程映射或学科审核。
+
+## 历史批次数值复核：小数乘整数十分位（已正式部署）
 十分位模式令 `b=0`，`x=(100m+10a)/100`；`1.3×4=(130×4)/100=5.20`，最大示例 `9.9×9=(990×9)/100=89.10`。固定两位结果及参数范围仅为图示选择；不改变一般公式。实现提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送，Vitest 900 项、根路径构建和生产预览 Chromium 178/178 通过；Cloudflare Pages Production 部署 `30342b6e-777b-432e-b185-007a398a9e43`，正式域名与部署别名线上专项各 2/2 通过。主题仍为 `draft`、`lastReviewed=null`；自动化不代替课程映射或学科审核。
 
 ## 最新复核记录：小数加法双十分位模式
@@ -37,7 +42,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 82 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 2 条、初中物理 42 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。近期完成的小数除法、按比例分配、小数加减法、比例尺与比例方程等主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 83 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 2 条、初中物理 43 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。近期完成的小数除法、按比例分配、小数加减法、比例尺与比例方程等主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -97,6 +102,7 @@
 | `senior-unit-circle-trigonometry` | `P=(cos θ, sin θ)`；`cos²θ + sin²θ = 1` | θ 控件用角度制 0°–360°；计算换算为弧度；点在单位圆上，横纵坐标分别为余弦、正弦 | 草稿 |
 | `senior-arithmetic-sequence` | `aₙ=a₁+(n−1)d`；`Sₙ=n(a₁+aₙ)/2` | d 为相邻项的恒定差，n 为正整数；演示首项、公差取正整数，项数限 4–10，不是公式本身的限制 | 草稿 |
 | `junior-free-fall` | `h=½gt²`；`v=gt` | 仅限物体从静止释放、竖直向下为正且空气阻力可忽略的近地面匀加速模型；`g=9.8 m/s²` 为代表值，`t≥0` 且输入/结果需有限；动画 `t=0–4 s` 是演示范围，不是公式定义限制；不适用于任意初速度，也不模拟地面、碰撞、反弹或真实实验计时。默认 `t=2 s` 得 `h=19.6 m、v=19.6 m/s`。来源：[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；课程范围参考[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；年级/教材映射与学科审核待核 | 草稿 |
+| `junior-vertical-upward-throw` | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 向上为正、`v₀>0`、近地恒定正值 `g`、忽略空气阻力；主题只定义上升域 `0≤t≤v₀/g`。最高点 `v=0` 但 `a=−g` 仍向下；`h` 相对抛出位置，不表示离地高度。默认 `v₀=20 m/s、g=9.8 m/s²→t_apex≈2.04 s、h_max≈20.41 m`；输入范围仅为动画示例，不限制公式。来源 OpenStax College Physics 2e §2.5/§2.7；教育部课程标准仅作课程范围参照；具体年级/教材映射与学科审核未完成 | 草稿 |
 | `junior-density` | `ρ=m/V`；排水法 `V=V₁−V₀` | m 用 g、V 用 cm³ 时结果为 g/cm³；SI 换算 `1 g/cm³=1000 kg/m³`；V 必须大于 0；排水法限定不溶、不吸水且可完全浸没固体 | 草稿 |
 | `junior-plane-mirror-reflection` | `θᵢ=θᵣ` | 入射角、反射角都相对入射点法线测量；动画控制范围 0°–75°；公式针对理想光滑平面镜的镜面反射 | 草稿 |
 | `junior-plane-mirror-image` | `dᵢ=dₒ`；`hᵢ=hₒ` | 理想平面镜、镜前直立物体；距离沿垂直镜面的方向测量；像正立、等大、镜后虚像，不能投屏；真实反射光线未在镜后汇聚；动画范围不是公式限制 | 草稿 |
@@ -141,9 +147,9 @@
 | `junior-sound-wave-speed-frequency-wavelength` | `v=fλ`；`λ=v/f`；`f=v/λ`；由 `v=λ/T`、`f=1/T` 得到 | 研究周期性纵向声波；`f` 是声源频率，`λ` 是相邻同相位置（如相邻压缩区）间距，不是介质质点的运动路程。固定介质/温度下把 `v` 近似视为常量；约 20°C 空气 `343 m/s`、淡水 `1480 m/s` 均为代表值。默认 `f=500 Hz` 分别得 `λ=0.686 m`、`2.960 m`；频率范围 `200–1000 Hz` 仅为演示范围，不模拟频散、声强、衰减、反射或完整介质边界过程。来源：[OpenStax College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)、[§16.9](https://openstax.org/books/college-physics-2e/pages/16-9-waves) 与 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength) | 草稿 |
 | `junior-sound-intensity-level` | `I=P/A`；理想各向同性点声源自由场 `A=4πr²`，因此 `I=P/(4πr²)`、`I₂/I₁=(r₁/r₂)²`；`β=10log₁₀(I/I₀)`；`β₂−β₁=20log₁₀(r₁/r₂)` | `I₀=1.0×10⁻¹² W/m²`；参考声强级 `β₁` 用于反算 1.00 m 处参考强度。仅限恒定声功率、稳定各向同性理想点源及自由场；默认 `60.0 dB→1.00×10⁻⁶ W/m²`，距离加倍后为 `2.50×10⁻⁷ W/m²`、`53.98 dB`，差值 `−6.0206 dB`。强度级不是声压级或主观响度；不推及反射房间、吸收、背景噪声或多声源。通用关系参考 [OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)，平方反比在所列几何和能量假设下推导；记录为草稿，不代表课程/教材映射或学科审签 | 草稿 |
 
-## 当前批次验证边界
+## 历史批次验证边界：小学数学除法扩展
 
-当前除法扩展已通过严格 TypeScript 检查、针对性 Vitest（3 个文件、21 项）及聚焦 E2E（2/2）；完整 Vitest、Production 构建、完整 E2E 与部署仍待完成。主题保持 `draft`、`lastReviewed=null`，课程映射与学科审核未验证。
+当时记录的除法扩展已通过严格 TypeScript 检查、针对性 Vitest（3 个文件、21 项）及聚焦 E2E（2/2）；在该历史记录时，完整 Vitest、Production 构建、完整 E2E 与部署仍待完成。主题保持 `draft`、`lastReviewed=null`，课程映射与学科审核未验证。
 
 ## 练习与关键数值复算
 
@@ -393,7 +399,7 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 本批严格 TypeScript 检查通过；Vitest 88 个文件、525 项通过；完整 Chromium 开发版和根路径生产预览各 113 项通过；`VITE_BASE_PATH=/ npm run build` 成功。入口 JS 649.48 kB（gzip 195.64 kB），动画懒加载块 5.80 kB（gzip 2.20 kB）；仍有 Zod 注释提示与 Three.js 3D 分块体积警告。自动化不替代学科、教材或真实设备验收。Cloudflare Pages Production deployment `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`（Source `6434614`）正式域名及[部署别名](https://7d848235.mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)各 3 项 Chromium E2E 通过；实现提交 `64346145fe2752230b3891a96fa33c2bd8427756` 已推送公开 `main`。这些发布与自动化结果不改变草稿状态或 `lastReviewed=null`。
 
 
-## 当前批次公式核对：同种液体混合后的热平衡温度
+## 历史批次公式核对：同种液体混合后的热平衡温度
 
 - **关系式与范围**：仅限两份同种液态水在理想绝热条件下混合，并使用相同且近似恒定的比热容 `c`。热水初温 `T_h` 高于冷水初温 `T_c`，两份质量均为正；忽略杯壁/量热器热容、环境热交换、蒸发、相变和外界做功。热水放热量与冷水吸热量按大小表示，故 `Q_h=Q_c`；代入 `Q=mcΔT` 得 `m_hc(T_h−T_f)=m_cc(T_f−T_c)`。约去共同的 `c` 并整理得到 `T_f=(m_hT_h+m_cT_c)/(m_h+m_c)`。若材料不同或比热容不同，不能使用本主题的简单质量加权式。
 - **量纲及温标检查**：比热容项的量纲为 `kg×J/(kg·°C)×°C=J`；温差的数值用摄氏度或开尔文相同。因两种水的热容量相同且权重归一，摄氏温度的加权平均可直接用于求共同温度；结果应位于 `T_c` 与 `T_h` 之间。
@@ -414,7 +420,7 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 默认值复算：`−(40 N/m)(+0.050 m)=−2.0 N`；压缩 `x=−0.050 m` 时同一弹簧力为 `+2.0 N`；`x=0` 时弹簧力为 0。方法来源：[OpenStax College Physics 2e §5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) 核对小形变线性区及弹性边界，[OpenStax Physics §5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion) 核对弹簧恢复力 `F=−kx` 和劲度系数单位。来源用于概念与符号核对，不表示中国教材映射或人工审核。本批严格 TypeScript 检查通过，Vitest 97 个文件/606 项和根路径生产预览 Chromium E2E 125 项通过；正式域名与部署别名上的专属线上 Chromium E2E 各 3/3 通过。实现提交 `a5f52d39787bd8fd4934a5963d9d6521df585537` 已推送公开 main，并部署为 Cloudflare Pages Production `5f05fe81-3a5a-4b4a-9e04-7d7723565265`。自动化验收不等同教材映射或学科审核。
 
-## 当前批次公式核对：弹簧的弹性势能与形变量
+## 历史批次公式核对：弹簧的弹性势能与形变量
 
 `Uₛ=½kx²`，并且从初态到末态 `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`。这里 `x` 相对未形变位置取值，`k>0`；模型限定单根理想弹簧的小形变线性弹性范围。以未形变位置为势能零点，只有在准静态、无耗散且动能变化可忽略时，外力功才等于势能增加；不模拟振荡、阻尼、非线性或永久形变。
 
@@ -423,7 +429,7 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 本批仍为 `draft`、`lastReviewed=null`；本地验证：严格 TypeScript 检查通过，Vitest 99 个文件/623 项通过，根路径生产预览 E2E 128/128 通过。实现提交 `ca70388b79223b438a7463ea34f79ec858981eb7` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `c8f60edb-2a25-4b95-8cc7-421131f1a5ce`）。正式域名和部署别名均通过线上专项检查；自动化验证不等同教材版本核验或教师/学科专家审核。
 
 
-## 当前批次公式核对：大气压与托里拆利水银气压计
+## 历史批次公式核对：大气压与托里拆利水银气压计
 
 ### 工程自动化验收
 
@@ -435,6 +441,6 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 来源：[OpenStax College Physics 2e §11.6](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement) 用于核对绝对压强/表压及液柱测压概念；[University Physics Volume 1 §14.2 Measuring Pressure](https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure) 用于核对静止流体深度压强、托里拆利气压计及管顶近真空；[OpenStax Chemistry 2e §9.1](https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure) 用于交叉核对托里拆利气压计与约 760 mm Hg 的标准示例。来源不表示中国教材映射、年级确认或学科审签；主题保持 `draft`、`lastReviewed=null`。
 
-## 当前批次本地验收
+## 历史批次本地验收（理想定滑轮）
 
 定滑轮主题保持 `draft`、`lastReviewed=null`。严格 TypeScript 检查通过；全量 Vitest 110 个文件/694 项通过；根路径生产构建通过；根路径生产预览 Chromium E2E 144/144 通过。默认值 `5 kg、9.8 m/s²、0.50 m` 在纯模型、动画读数和 E2E 中对应 `49 N、0.50 m、24.5 J`。自动化仅校验实现一致性，不等同教材映射或学科审核。

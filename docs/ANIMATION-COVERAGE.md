@@ -1,6 +1,11 @@
 # 动画覆盖清单
 
-## 当前批次：小数乘整数十分位（已正式部署）
+## 当前批次：竖直上抛——上升至最高点（已正式部署）
+`VerticalUpwardThrowAnimation` 经 `vertical-upward-throw-2d` 独立懒加载；向上为正，展示上升中的物体、速度向上箭头与始终向下的重力加速度箭头，并联动显示 `t、h、v、a、h_max`。进度映射至 `0≤t≤v₀/g` 的计算时刻，不是真实计时；到最高点速度箭头消失而加速度仍向下。默认 `v₀=20 m/s、g=9.8 m/s²`，读数约 `t_apex=2.04 s、h_max=20.41 m`。图形不按比例，不表示地面或下降过程，记录仍为草稿，课程映射和学科审核待核。
+
+严格 TypeScript 检查、Vitest 145 个文件/917 项、根路径 Production 构建、根路径生产预览 Chromium E2E 184/184 与正式域名/部署别名线上专项均通过。实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `57846b7b-fc6f-4270-b14c-f164073b3af8`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)，[部署别名](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)）。自动化不等同真机、触控、读屏、教材映射或学科审核。
+
+## 历史批次：小数乘整数十分位（已正式部署）
 `DecimalIntegerMultiplicationAnimation` 根据当前参数显示一位输入及补零值；切换时隐藏百分位控件并保留原值。示例 `1.3×4=5.20`；最大十分位例 `9.9×9=89.10`。提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送，严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过，含 SVG 文本边界检查。Cloudflare Pages Production 部署 `30342b6e-777b-432e-b185-007a398a9e43`；正式域名与部署别名线上专项各 2/2 通过。主题仍为草稿，自动化不代表真实设备或学科审核。
 
 ## 最新验收：小数加法双十分位模式
@@ -101,6 +106,7 @@
 | 知识点 | 专属演示 | 进度与参数的含义 | 读数、方向和模型边界 |
 |---|---|---|---|
 | 竖直自由落体：下落距离与速度 | `FreeFallAnimation` 经 `free-fall-2d` 独立懒加载 SVG：下落物体、速度箭头、重力箭头及当前读数 | 目标时间 `t=0–4 s`（步长 0.1 s），默认 `2 s`；进度将目标时间映射为当前计算用时刻，非实验计时 | `h=½gt²`、`v=gt`；从静止释放、竖直向下为正、取 `g=9.8 m/s²`，默认目标读数 `h=19.6 m、v=19.6 m/s`。图形高度不按真实比例，箭头只示方向；不模拟空气阻力、地面、碰撞、反弹或真实时间误差；三道练习；主题保持草稿，课程映射与学科审核待核 |
+| 竖直上抛：速度变化与最大高度 | `VerticalUpwardThrowAnimation` 经 `vertical-upward-throw-2d` 独立懒加载 SVG：抛出位置、上升物体、向上速度箭头及向下加速度箭头；读数包含当前上升时间/位移/速度、加速度与最高点高度 | `v₀=4–30 m/s`（步长 2）、`g=9.0–10.6 m/s²`（步长 0.2）；进度只映射到 `0–t_apex`，不是物理时间测量 | 默认 `v₀=20 m/s、g=9.8 m/s²` 得最高点 `t≈2.04 s、h≈20.41 m`；到顶时 `v=0` 且 `a=−g`，速度箭头隐藏、重力加速度箭头仍向下。图形不按比例，不表示地面，不模拟下降/碰撞；三道练习；草稿，教材映射与学科审核待核 |
 | 密度与排水法测体积 | SVG 天平、量筒液面与物体浸入过程 | 质量 m（100–1000 g）和物体体积 V（100–500 cm³）独立调节；播放进度按“称质量—浸入读数—计算密度”步骤推进 | 量筒初读 V₀=100 cm³，浸入后 V₁=V₀+V，物体体积用 V₁−V₀；按 ρ=m/V 计算 g/cm³，并乘 1000 显示 kg/m³。排水法仅适用于不溶、不吸水且可完全浸没固体；无刻度误差/气泡模拟，画面为示意 |
 | 平面镜的光反射定律（既有主题） | SVG 平面镜、法线、入射与反射光线和两侧角弧 | 入射角参数 0°–75°；播放前半描画入射光线，后半描画反射光线 | 两角均从入射点处的法线量起；模型令 θᵣ=θᵢ，镜面水平、法线竖直。只演示理想平面镜的二维镜面反射，不模拟粗糙面的漫反射、光强或折射 |
 | 平面镜成像的物像关系（上一批） | `PlaneMirrorImageAnimation` 独立懒加载 SVG：镜面、镜前物体、镜后虚像、两条真实反射光线及其虚线反向延长线 | 物距 `0.5–3 m`、物高 `0.5–2 m`；参数改变时由纯模型同步更新像距、像高与光线路径；播放进度只推进构图讲解 | 默认 `dₒ=dᵢ=1.5 m、hₒ=hᵢ=1.0 m`；像正立、等大、虚像；真实反射光线不穿镜且不在镜后相交；不模拟曲面镜、透镜、视野、强度、镜面误差或三维观察者，不声称“左右颠倒”；三道练习答案 `2、1.2、0.75` |
@@ -285,7 +291,7 @@
 `SpecificHeatAnimation` 经 `specific-heat-temperature-change-2d` 独立懒加载，读数由 `src/lib/specificHeat.ts` 纯模型计算。SVG 以水样例和简化温度计呈现 `Q=mcΔT`；参数更新质量、比热容与温差，进度只推进讲解步骤而不表示真实加热时间。默认 `0.50 kg、4184 J/(kg·°C)、50°C` 得 `104,600 J=104.6 kJ`；铜样例 `1.00 kg、385 J/(kg·°C)、50°C` 得 `19,250 J=19.25 kJ`。仅限单一均匀物质、固定物态、区间内比热容近似恒定、吸热升温和无其他能量交换；不模拟相变/潜热、散热、做功、混合/量热、温度分布或物性随温度变化。单位与关键读数、动画精度、参数联动、三道练习、320px CSS 视口及 Hash 深链由模型/组件测试和 E2E 覆盖。Vitest 88 个文件、525 项通过；开发版和根路径生产预览各 113 项 Chromium E2E 通过。桌面视口自动化不代表真机触控、读屏、教材映射或学科审核。Cloudflare Pages Production 部署 ID `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`；正式域名与[部署别名](https://7d848235.mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)各 3 项线上 Chromium E2E 通过，均返回 HTTP 200；部署 Source `6434614` 已推送至公开 `main`。
 
 
-## 当前批次：同种液体混合后的热平衡温度
+## 历史批次：同种液体混合后的热平衡温度
 
 `ThermalEquilibriumMixingAnimation` 经 `thermal-equilibrium-mixing-2d` 独立懒加载，读数由 `src/lib/thermalEquilibriumMixing.ts` 纯模型计算。SVG 以两份水、热量传递箭头、理想绝热混合流程和共同温度呈现热平衡；参数更新两份水的质量与初温后，实时重算质量加权的 `T_f`、热水放热 `Q_h` 和冷水吸热 `Q_c`。分步讲解依次比较初温、表达 `Q_h=Q_c`，再约去相同的比热容得质量加权关系；进度不表示实际混合或传热时间。默认 `0.20 kg、80°C` 与 `0.40 kg、20°C` 得 `40°C`，两侧能量均为 `33,472 J`。模型只限同种液态水、相同比热容近似恒定和无外界热交换；不模拟杯壁热容量、散热、蒸发、相变或混合后温度分布。SVG 的替代文本说明共同温度、两侧热量相等及示意边界，读数区通过 `aria-live` 公布更新结果。
 
@@ -298,13 +304,13 @@
 
 Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01cf0ef` 已上线。正式域名 `https://mathphysics-3d.pages.dev` 与部署别名 `https://6b4bd867.mathphysics-3d.pages.dev` 各 3 项主题 Chromium E2E 通过，覆盖首页入口/草稿、0/50/100% 熔化读数、练习、320px 桌面 CSS 视口模拟与 Hash 深链刷新；视口模拟不等于真实设备触控或读屏验收。
 
-## 当前批次：弹簧的弹性势能与形变量
+## 历史批次：弹簧的弹性势能与形变量
 
 `SpringElasticPotentialEnergyAnimation` 经 `spring-elastic-potential-energy-2d` 独立懒加载 SVG；控制参数为 `k=10–100 N/m`（步长 10）和带符号形变量 `x`，伸长与压缩分别取正负值。交互联动弹簧形变、`Uₛ=½kx²` 的势能—形变量抛物线、弹簧功与势能读数；默认 `k=40 N/m、x=±0.050 m` 均显示 `Uₛ=0.050 J`，并显示从 `x=0` 出发的 `Wₛ=−ΔUₛ`。进度是形变、曲线和功—势能关系的讲解步骤，不表示时间。外力功等于势能增加的条件明确限定为从未形变位置到目标形变的准静态、无耗散过程且动能变化可忽略；不外推至非线性响应、振荡、阻尼或永久形变。三道练习、主题仍为 `draft`。来源：[OpenStax College Physics 2e §7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [OpenStax University Physics Volume 1 §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)。
 
-当前批次本地验收：严格类型检查通过；Vitest 99 个文件、623 项通过；根路径生产预览 Playwright 128 项通过；动画懒加载块 6.72 kB（gzip 2.47 kB）。Cloudflare Pages Production `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` 已部署在公开 `main`；正式域名和[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)均通过线上主题专项检查。以上桌面浏览器自动化不等同真机触控、读屏或学科审核。
+历史批次本地验收（弹簧弹性势能）：严格类型检查通过；Vitest 99 个文件、623 项通过；根路径生产预览 Playwright 128 项通过；动画懒加载块 6.72 kB（gzip 2.47 kB）。Cloudflare Pages Production `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` 已部署在公开 `main`；正式域名和[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)均通过线上主题专项检查。以上桌面浏览器自动化不等同真机触控、读屏或学科审核。
 
 
-## 当前批次：大气压与托里拆利水银气压计
+## 历史批次：大气压与托里拆利水银气压计
 
 `AtmosphericPressureAnimation` 经 `atmospheric-pressure-2d` 独立懒加载，读数由 `src/lib/atmosphericPressure.ts` 纯函数计算。SVG 画出浸入槽内的封闭管、近似真空的管顶、槽面大气压力箭头和两液面之间的垂直高度差；公式区说明 `p_atm=p_top+ρgh≈ρgh`。默认标准大气压下显示 `759.47 mm Hg` 与 `10.33 m` 等效水柱；压强控件和“水银/水（等效比较）”按钮同步更新高度和当前液体读数。水银与水的剖面高度为概念示意、不按真实比例绘制。播放进度是讲解步骤，不是实际实验时间。图示和说明明确指出这是大气绝对压强的理想测量、不代表表压，也不模拟天气、海拔、管顶汞蒸气压、毛细效应、温度和读数误差。主题含三道练习，仍为 `draft`、`lastReviewed=null`。

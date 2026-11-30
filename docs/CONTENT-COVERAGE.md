@@ -1,6 +1,11 @@
 # 知识内容覆盖清单
 
-## 当前批次：小数乘整数十分位（已正式部署）
+## 当前批次：竖直上抛——上升至最高点（已正式部署）
+新增初中物理草稿 `junior-vertical-upward-throw`。取向上为正，`a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`，仅计算 `0≤t≤v₀/g` 的上升阶段；最高点 `t_apex=v₀/g`、`h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`，约 `2.04 s` 到达 `20.41 m`；最高点速度为零但重力加速度仍向下。记录保持 `draft`、`lastReviewed=null`，具体年级/教材映射及学科审核待核；动画不表示实验计时，也不模拟下降、地面或碰撞。方法参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；教育部课程标准仅作课程范围参照。
+
+实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`；严格 TypeScript 检查、Vitest 145 个文件/917 项、根路径 Production 构建及 Production 预览 Chromium E2E 184/184 通过。Cloudflare Pages Production 部署 ID `57846b7b-fc6f-4270-b14c-f164073b3af8`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)与[部署别名](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)线上 Chromium 检查通过。自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 历史批次：小数乘整数十分位（已正式部署）
 既有草稿增加一位小数补零输入模式和 `1.3×4=5.20` 示例及第四题，不新增知识点。实现提交 `12dc396a85a1912ffdac3cf9671f1dfe2625066b` 已推送；严格类型检查、Vitest 900 项、根路径构建及生产预览 Chromium 178/178 通过。Cloudflare Pages Production 部署 `30342b6e-777b-432e-b185-007a398a9e43`，正式域名与部署别名线上专项各 2/2 通过；课程映射和学科审核仍待核。
 
 ## 最新批次：小数加法双十分位模式
@@ -39,7 +44,7 @@
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
 
 
-本清单记录当前 82 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
+本清单记录当前 83 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
 
 ## 小学数学目录骨架
 
@@ -112,6 +117,7 @@
 | `senior-unit-circle-trigonometry` | 单位圆上的三角函数 | 高中数学主题；教材模块与年级待核 | `cos θ = x`、`sin θ = y`、`x²+y²=1` | 草稿 | 单位圆投影与正弦曲线同步；1 道练习 |
 | `senior-arithmetic-sequence` | 等差数列通项与前 n 项和 | 高中数学主题；教材模块与年级待核 | `aₙ=a₁+(n−1)d`；`Sₙ=n(a₁+aₙ)/2` | 草稿 | 参数化数列柱图、当前项定位与首末项配对；1 道练习 |
 | `junior-free-fall` | 竖直自由落体：下落距离与速度 | 七至九年级（常见编排参考）；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `h=½gt²`；`v=gt` | 草稿 | `src/lib/freeFall.ts` 计算从静止释放且忽略空气阻力时的下落距离与速度；默认 `g=9.8 m/s²`、`t=2 s` 得 `h=19.6 m、v=19.6 m/s`；动画目标时间 `0–4 s`，进度映射计算时刻，不是实验计时；三道练习；来源[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)与[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)，仅作课程范围/关系参考；课程映射与学科审核待核；`lastReviewed=null` |
+| `junior-vertical-upward-throw` | 竖直上抛：速度变化与最大高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 草稿 | 只计算从抛出至最高点的上升阶段 `0≤t≤v₀/g`，向上为正且忽略阻力；默认 `v₀=20 m/s、g=9.8 m/s²` 得 `t_apex≈2.04 s、h_max≈20.41 m`；演示参数 `v₀=4–30 m/s、g=9.0–10.6 m/s²`；最高点 `v=0` 但 `a=−g` 仍向下；不模拟下降、地面或碰撞，进度不是计时；三道练习；来源 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 与教育部课程范围参照；年级映射、学科审核待核；`lastReviewed=null` |
 | `junior-density` | 密度与排水法测体积 | 七至九年级常见编排参考 | `ρ=m/V`；`V=V₁−V₀` | 草稿 | 天平称质量、量筒读数差与单位换算；1 道练习 |
 | `junior-plane-mirror-reflection` | 平面镜的光反射定律 | 七至九年级常见编排参考 | `θᵢ=θᵣ`（两角均相对法线） | 草稿 | 入射/反射光线与法线角度；1 道练习 |
 | `junior-ohms-law` | 欧姆定律与简单电路 | 九年级常见编排参考，具体版本待核 | `U=IR`；`I=U/R` | 草稿 | 闭合直流电路、常规电流方向与实时电流读数；1 道练习 |
@@ -127,7 +133,7 @@
 | `junior-spring-elastic-potential-energy` | 弹簧的弹性势能与形变量（上一批） | 初中物理主题参考；年级、教材版本待核 | `Uₛ=½kx²`；`ΔUₛ=½k(x_f²−x_i²)=−Wₛ` | 草稿 | 未形变位置取势能零点；仅限单根理想弹簧的小形变线性弹性区。默认 `k=40 N/m、x=±0.050 m` 均为 `0.050 J`；准静态、无耗散且动能变化可忽略时外力功等于势能增加；独立懒加载 SVG 显示形变、势能曲线及功读数；动画进度不表示真实时间；三道练习；不模拟振荡、阻尼、非线性响应或永久形变；来源 OpenStax《College Physics 2e》§7.4 与《University Physics Volume 1》§8.1；Cloudflare Production `c8f60edb-2a25-4b95-8cc7-421131f1a5ce` 已部署，[部署别名](https://c8f60edb.mathphysics-3d.pages.dev)线上通过主题专项验收；年级映射与学科审核待核 |
 | `junior-echo-distance` | 回声测距：声音往返时间与距离（上一批） | 初中物理主题参考；年级、教材版本待核 | `vtₑ=2d`；`d=vtₑ/2`；`tₑ=2d/v` | 草稿 | 单程距离 `d`，回声往返时间 `tₑ`；假设声源静止、反射面固定、同一介质声速已知且恒定，忽略反射/接收延迟；默认空气近 20°C 的近似 `v=343 m/s`、`tₑ=0.40 s`，得 `d=68.6 m`、总路程 `137.2 m`；动画进度不表示真实时间；声速随介质与温度变化，343 m/s 非普适值；三道练习答案 `85.75 m、0.30 s、343 m/s`；来源 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)、[University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound)；年级映射与学科审核待核 |
 | `junior-sound-wave-speed-frequency-wavelength` | 声音的波速、频率与波长（上一批） | 初中物理主题参考；年级、教材版本待核 | `v=fλ`；`λ=v/f`；`f=v/λ` | 草稿 | 由 `v=λ/T`、`f=1/T` 推导；空气约 20°C 取 `343 m/s`，默认 `500 Hz→0.686 m`；淡水约 20°C 代表值 `1480 m/s`，同频率得 `2.960 m`。固定介质模型中 v 近似不变，频率范围 `200–1000 Hz` 仅为交互示例；纵波 SVG 用相邻压缩区显示波长，介质点疏密不是上下振动曲线，进度是讲解步骤而非传播时间；不模拟频散、声强、衰减、反射或完整介质边界过程；三道练习答案 `1.715 m、700 Hz、1.480 m`；来源 [OpenStax College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)、[§16.9](https://openstax.org/books/college-physics-2e/pages/16-9-waves) 与 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)；年级映射与学科审核待核 |
-| `junior-sound-intensity-level` | 声音强度与分贝：距离平方反比（当前批次） | 初中物理主题参考；年级、教材版本待核 | `I=P/A`；`A=4πr²`；`β=10log₁₀(I/I₀)`；理想自由场下 `I∝1/r²` | 草稿 | 稳定各向同性理想点声源、恒定声功率、自由场球面扩散；默认 1.00 m 处 60.0 dB 对应 `1.00×10⁻⁶ W/m²`，2.00 m 处 `2.50×10⁻⁷ W/m²`、约 53.98 dB；距离加倍时强度为四分之一、声强级约降 6.02 dB；`I₀=1.0×10⁻¹² W/m²`。专属懒加载 SVG 和纯计算模型；声强级不等同声压级或主观响度；不模拟反射、吸收、混响、噪声或多声源；三道练习；来源 [OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)、[Chapter 17 summary](https://openstax.org/books/college-physics/pages/17-section-summary) 与 [Problems & Exercises](https://openstax.org/books/college-physics/pages/17-problems-exercises)；Cloudflare Pages Production `5b641eb7-54f6-4330-a516-f4f9a5b0bf85`，源提交 `7f47d358`；[部署别名](https://5b641eb7.mathphysics-3d.pages.dev)与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-sound-intensity-level)线上 Chromium 各 3/3 通过；年级映射与学科审核待核 |
+| `junior-sound-intensity-level` | 声音强度与分贝：距离平方反比（历史批次） | 初中物理主题参考；年级、教材版本待核 | `I=P/A`；`A=4πr²`；`β=10log₁₀(I/I₀)`；理想自由场下 `I∝1/r²` | 草稿 | 稳定各向同性理想点声源、恒定声功率、自由场球面扩散；默认 1.00 m 处 60.0 dB 对应 `1.00×10⁻⁶ W/m²`，2.00 m 处 `2.50×10⁻⁷ W/m²`、约 53.98 dB；距离加倍时强度为四分之一、声强级约降 6.02 dB；`I₀=1.0×10⁻¹² W/m²`。专属懒加载 SVG 和纯计算模型；声强级不等同声压级或主观响度；不模拟反射、吸收、混响、噪声或多声源；三道练习；来源 [OpenStax College Physics 2e §17.3](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)、[Chapter 17 summary](https://openstax.org/books/college-physics/pages/17-section-summary) 与 [Problems & Exercises](https://openstax.org/books/college-physics/pages/17-problems-exercises)；Cloudflare Pages Production `5b641eb7-54f6-4330-a516-f4f9a5b0bf85`，源提交 `7f47d358`；[部署别名](https://5b641eb7.mathphysics-3d.pages.dev)与[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-sound-intensity-level)线上 Chromium 各 3/3 通过；年级映射与学科审核待核 |
 | `junior-refraction` | 光的折射：入射角与折射角（上一批） | 初中物理主题参考；年级、教材版本待核 | `n1 sinθ1=n2 sinθ2`；高到低折射率时 `sinθc=n2/n1` | 草稿 | 单平面二维介质界面、角度相对法线；`n1、n2=1–1.7`、`θ1=0–89°`；默认空气到水 `45°→约32.04°`；临界时折射角 90°，玻璃 1.5 到空气 1.0 的 `θc≈41.81°`；三道练习答案 `22.03、48.59、0`；不模拟反射光、透镜、色散或强度；来源与学科审核待核 |
 | `junior-plane-mirror-image` | 平面镜成像的物像关系（上一批） | 初中物理主题参考；年级、教材版本待核 | `dᵢ=dₒ`；`hᵢ=hₒ` | 草稿 | 理想平面镜前直立物体；默认 `dₒ=1.5 m、hₒ=1.0 m`，像距与像高相同；像正立、等大、镜后虚像，不能投屏；真实反射光线留在镜前，镜后只画反向延长线；三道练习答案 `2、1.2、0.75`；不模拟曲面镜、透镜、视野、强度、镜面误差或三维观察者；不作“左右颠倒”结论；来源 [OpenStax §25.7](https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors)、[Physics §16.1](https://openstax.org/books/physics/pages/16-1-reflection) |
 | `junior-converging-lens-real-image` | 理想凸透镜成像：物体位于焦距外（上一批） | 初中物理主题参考；年级、教材版本待核 | `1/f=1/dₒ+1/dᵢ`；`m=hᵢ/hₒ=−dᵢ/dₒ` | 草稿 | 空气中的理想薄凸透镜，严格 `dₒ>f`；`f=0.5–1.0 m`、`dₒ=1.5–4.0 m`、`hₒ=0.5–2.0 m`；默认 `f=1 m、dₒ=2 m、hₒ=1 m`，得 `dᵢ=2 m、hᵢ=−1 m、m=−1`；三条近轴主光线在另一侧实像处共点；三道练习答案 `15、−1、−4`；不含焦平面、焦内虚像、发散透镜、厚透镜或像差；来源 [OpenStax §25.6](https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses)、[Physics §16.3](https://openstax.org/books/physics/pages/16-3-lenses)、[University Physics §2.4](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses) |
@@ -142,7 +148,7 @@
 | `junior-mechanical-efficiency` | 斜面提升中的机械效率 | 初中物理主题参考；年级、教材版本待核 | `F=Gh/s+R`；`W_in=Fs`；`W_useful=Gh`；`η=W_useful/W_in×100%` | 草稿 | 负载沿固定直斜面匀速上升；`G>0、h>0、s>h、R≥0`，`R` 为恒定等效沿斜面阻力而非摩擦系数；默认 `G=30 N、h=2 m、s=5 m、R=5 N`，得 `F=17 N、W_in=85 J、W_useful=60 J、W_loss=25 J、η≈70.59%`；`R=0` 为理想无损 100% 边界；三道练习答案 `80、100、66.67`；损耗不分解为热；学科待审核 |
 | `junior-movable-pulley` | 动滑轮的省力与距离关系 | 初中物理主题参考；年级、教材版本待核 | `2T=G`；`F=T=G/2`；`s_rope=2h`；`W_in=F(2h)=Gh`；理想 `η=100%` | 草稿 | 单个理想动滑轮由两段绳支撑负载；定滑轮仅改方向；默认 `G=40 N、h=0.6 m`，得 `F=20 N、s_rope=1.2 m、W_in=W_useful=24 J`；假设轻绳、无质量无摩擦滑轮与匀速提升；不代表真实装置效率；三道练习；来源为 OpenStax §9.3/§9.5；学科待审核 |
 | `junior-fixed-pulley` | 理想定滑轮改变施力方向 | 初中物理主题参考；年级、教材版本待核 | `F=T=G=mg`；`s_rope=h`；`W_in=Fh=mgh=W_useful`；理想机械优势 `1`、效率 `100%` | 草稿 | 固定轴单个理想定滑轮只改变施力方向，不改变所需力大小；默认 `m=5 kg、g=9.8 m/s²、h=0.50 m→F=49 N、s_rope=0.50 m、W_in=W_useful=24.5 J`；限轻且不可伸长的绳、无质量无摩擦滑轮、无打滑及匀速/准静态提升；不模拟真实损失、转动惯量、起停或加速度；三道练习；来源 OpenStax §9.3、Oregon State §5.4、UCSB Pulleys；仍待学科审核 |
-| `junior-pulley-system` | 理想滑轮组：承重绳段数、机械优势与距离关系（当前批次） | 初中物理主题参考；年级、教材版本待核 | `NT=G`；`F=T=G/N`；`MA=N`；`s_rope=Nh`；`W_in=F·s_rope=Gh=W_useful`；理想 `η=100%` | 草稿 | `N=2、3、4、5、6`；负载重力 `G=40–160 N`（步长 20）、高度 `h=0.2–1.0 m`（步长 0.1）；默认 `N=4、G=120 N、h=0.50 m→F=T=30 N、s_rope=2.0 m、W_in=W_useful=60 J`；先数直接支撑运动负载的承重绳段，不按滑轮总数；奇数/偶数 N 用不同锚绳示意，方向可不同；轻绳、无质量无摩擦滑轮/运动块、无打滑、匀速/准静态理想假设；不保证真实效率、不模拟加速张力；三道练习；来源 OpenStax Physics §9.3、College Physics 2e §9.5；年级映射与学科审核待核 |
+| `junior-pulley-system` | 理想滑轮组：承重绳段数、机械优势与距离关系（历史批次） | 初中物理主题参考；年级、教材版本待核 | `NT=G`；`F=T=G/N`；`MA=N`；`s_rope=Nh`；`W_in=F·s_rope=Gh=W_useful`；理想 `η=100%` | 草稿 | `N=2、3、4、5、6`；负载重力 `G=40–160 N`（步长 20）、高度 `h=0.2–1.0 m`（步长 0.1）；默认 `N=4、G=120 N、h=0.50 m→F=T=30 N、s_rope=2.0 m、W_in=W_useful=60 J`；先数直接支撑运动负载的承重绳段，不按滑轮总数；奇数/偶数 N 用不同锚绳示意，方向可不同；轻绳、无质量无摩擦滑轮/运动块、无打滑、匀速/准静态理想假设；不保证真实效率、不模拟加速张力；三道练习；来源 OpenStax Physics §9.3、College Physics 2e §9.5；年级映射与学科审核待核 |
 | `junior-solid-pressure` | 固体压强与受力面积 | 初中物理主题参考；年级、教材版本待核 | `p=F⊥/S`；`1 Pa=1 N/m²`；`1 cm²=10⁻⁴ m²` | 草稿 | `F⊥` 为法向合压力大小，`S` 为实际接触面积；仅静止于水平刚性支承、无其他竖直外力/加速度时支持力大小等于重力；`F⊥=20–100 N`、`S=10–100 cm²`；默认 `60 N、20 cm²→30,000 Pa`；面积加倍压强减半；局部压强不模拟；三道练习 `20,000、30,000、15,000 Pa`；来源为 OpenStax §11.3/§14.1；保持草稿 |
 | `junior-kinetic-friction` | 水平面上滑动物体的动摩擦力（上一批） | 初中物理主题参考；年级、教材版本待核 | 条件满足时 `N=mg`；`fₖ≈μₖN`（接触面相关的经验近似） | 草稿 | 仅限物体已相对静止水平面滑动，竖直方向无加速度且只有重力和支持力时使用 `N=mg`；`g=9.8 m/s²`；动画 `m=0.5–5 kg`、`μₖ=0–1.2`，示例默认 `m=2 kg、μₖ=0.30→N=19.6 N、fₖ≈5.88 N`；摩擦方向与相对滑动相反；μₖ不要求小于 1；不模拟静摩擦、起滑条件、减速过程、斜面或速度依赖；三道练习；来源 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)；学科审核待核 |
 | `junior-static-friction` | 水平面上静止物体的静摩擦力（上一批） | 初中物理主题参考；年级、教材版本待核 | 竖直条件满足时 `N=mg`；`0≤fₛ≤fₛ,max=μₛN`；单一水平外力且仍静止时 `fₛ=F∥` | 草稿 | 仅研究物体相对静止水平面保持静止且受一个水平外力；仅当竖直方向无加速度且只有重力/支持力时使用 `N=mg`；`μₛN` 是依赖接触面的经验上限，不是实际值总等于上限；默认 `m=2 kg、μₛ=0.50、F∥=4 N→N=19.6 N、fₛ,max=9.8 N、实际 fₛ=4 N`；方向可切换，覆盖临界状态；超限后不显示虚构实际值或模拟起滑后状态；三道练习；来源 [OpenStax University Physics Volume 1 §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 与 [College Physics 2e §5.1](https://openstax.org/books/college-physics-2e/pages/5-1-friction)；学科审核待核 |
@@ -179,7 +185,7 @@
 
 本地验收：严格类型检查通过；Vitest 121 个文件、746 项通过；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建成功；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 根路径生产预览 Chromium 156/156 通过。入口 JS 731.47 kB（gzip 219.48 kB），牛顿第三定律懒加载块 7.36 kB（gzip 2.36 kB）；构建仍有 Zod 依赖注释位置提示与超过 500 kB 的长方体 3D 分块警告。自动化不等同真实设备、触控、读屏、课程/教材映射或学科审核。
 
-## 当前批次：牛顿第一定律——合外力为零与惯性
+## 历史批次：牛顿第一定律——合外力为零与惯性
 
 `junior-newtons-first-law` 在惯性参考系中表达：合外力为零时速度矢量保持不变；静止是零速度特例，惯性不是一种力。交互模型限定同一物体所受的两个水平外力，向右为正，`F_net=F_R−F_L`；默认两侧各 20 N、初速度向右 2 m/s，因此合力为零且速度保持不变。非零合力时只说明该条件不成立，不推算加速度或之后速度。独立懒加载 SVG 展示受力、速度读数与讲解步骤，动画步骤不表示时间或真实运动；含三道练习。来源：[OpenStax University Physics Volume 1 §5.2](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)与[Yale Open Courses Lecture 3](https://oyc.yale.edu/physics/phys-200/lecture-3)。课程层级、教材/年级映射和学科审核仍待核，记录保持 `draft`、`lastReviewed=null`。
 
@@ -242,11 +248,11 @@
 
 初中数学仍在首批扩展阶段。尚待逐项补充有理数与实数、整式运算和因式分解、方程组与不等式、反比例函数、全等和相似、四边形与圆、锐角三角函数、统计与概率等；这些计划条目不计入当前覆盖。
 
-高中数学目前完成阶段四首批两个主题；函数与模型、向量与复数、圆锥曲线、立体几何、概率统计、导数与积分基础等还未实现。初中物理阶段五当前有 42 个代表主题，覆盖密度与浮力、光学、直流电路、热学、静力学与功（含动/静摩擦），以及回声测距、声波波速/频率/波长和声强/分贝；具体公式、边界、来源和教学审核状态以本表与公式审核清单为准。更复杂的混联网络、其他力学、热学与电磁基础待续。高中物理阶段六当前只有六个代表主题，其中电磁学仅含本条理想匀强电场样例；圆周运动与动量守恒的其他情形、天体运动、更多牛顿定律应用、电磁场中的其他运动、波动、热学和近代物理均待后续逐项选择和审核，不在本轮批量补齐。
+高中数学目前完成阶段四首批两个主题；函数与模型、向量与复数、圆锥曲线、立体几何、概率统计、导数与积分基础等还未实现。初中物理阶段五当前有 43 个代表主题，覆盖密度与浮力、光学、直流电路、热学、静力学与功（含动/静摩擦）、自由落体与竖直上抛，以及回声测距、声波波速/频率/波长和声强/分贝；具体公式、边界、来源和教学审核状态以本表与公式审核清单为准。更复杂的混联网络、其他力学、热学与电磁基础待续。高中物理阶段六当前只有六个代表主题，其中电磁学仅含本条理想匀强电场样例；圆周运动与动量守恒的其他情形、天体运动、更多牛顿定律应用、电磁场中的其他运动、波动、热学和近代物理均待后续逐项选择和审核，不在本轮批量补齐。
 
 ## 数据质量约定
 
-每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成课程映射和教师/学科专家审核的记录必须保持 `draft`；当前 82 条均为 `draft`，没有标记为 `checked` 或 `verified`，其中初中物理 42 条。小学与初中课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；来源只作范围参照，不代表教材逐项映射或学科审核完成。小数加法和减法条目均注明课标相关条目写明“一位小数的加减法”（印刷页 21），这里的两位小数仅作为位值模型扩展示例；百分率计算方法参考 OpenStax Prealgebra 2e §6.2，均不用于推断中国教材年级。高中主题的具体来源详见各知识记录与公式审核清单。
+每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成课程映射和教师/学科专家审核的记录必须保持 `draft`；当前 83 条均为 `draft`，没有标记为 `checked` 或 `verified`，其中初中物理 43 条。小学与初中课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；来源只作范围参照，不代表教材逐项映射或学科审核完成。小数加法和减法条目均注明课标相关条目写明“一位小数的加减法”（印刷页 21），这里的两位小数仅作为位值模型扩展示例；百分率计算方法参考 OpenStax Prealgebra 2e §6.2，均不用于推断中国教材年级。高中主题的具体来源详见各知识记录与公式审核清单。
 
 ## 百分数相关主题范围
 
@@ -324,7 +330,7 @@
 本地验收：严格 TypeScript 检查通过；Vitest 88 个文件、525 项通过；Chromium 开发版与根路径生产预览各 113 项通过；根路径生产构建入口 JS 649.48 kB（gzip 195.64 kB），比热容动画懒加载块 5.80 kB（gzip 2.20 kB）。仍有 Three.js 大分块警告；自动化不等同真实设备、教材映射或学科审核。Cloudflare Pages `mathphysics-3d` Production 部署 ID `7d848235-3a8f-41c8-9fcf-1e33c2aa473e`（branch `main`，Source `6434614`）；正式域名与[部署别名](https://7d848235.mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)各 3 项 Chromium E2E 通过且 HTTP 200，覆盖首页入口/59 与 24 计数、草稿、默认水和铜读数、参数联动、零温差、三题、320px 视口模拟及 Hash 深链刷新。实现提交 `64346145fe2752230b3891a96fa33c2bd8427756` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；记录依然为 `draft`。
 
 
-## 当前批次：同种液体混合后的热平衡温度
+## 历史批次：同种液体混合后的热平衡温度
 
 `junior-thermal-equilibrium-mixing` 限定两份同种液态水在理想绝热系统中混合，采用相同且近似恒定的比热容。热水放热与冷水吸热大小相等：`m_hc(T_h−T_f)=m_cc(T_f−T_c)`；约去相同的 `c` 得 `T_f=(m_hT_h+m_cT_c)/(m_h+m_c)`，即质量加权的初温平均值。默认 `0.20 kg、80°C` 与 `0.40 kg、20°C` 得 `40°C`，热水放热和冷水吸热均为 `33,472 J`。热水与冷水质量控件分别为 `0.2–1.0 kg`，温度控件分别为 `50–90°C` 与 `10–40°C`；这些只是示例范围。忽略杯壁/量热器热容、环境散热、蒸发、相变和比热容随温度明显变化，不处理不同物质混合。主题关联比热容主题，配有专属懒加载 SVG 和三道练习；记录保持 `draft`、`lastReviewed=null`，不据来源宣称年级映射或学科审核完成。
 
@@ -342,14 +348,14 @@
 `junior-hookes-law` 使用 `Fₛ=−kx`，约定向右为正，`x` 从未形变平衡位置计，伸长为正、压缩为负；`k>0`，单位为 N/m。只研究一维单根理想弹簧在小形变线性弹性范围内的静态恢复力。默认 `k=40 N/m、x=+0.050 m`，得 `Fₛ=−2.0 N`。动画有弹簧形变、恢复力方向及力—位移关系图；进度不代表时间。不模拟振荡、速度、阻尼、势能、串并联弹簧或非线性/永久形变。来源：[OpenStax College Physics 2e §5.3](https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain) 与 [OpenStax Physics §5.5](https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion)。年级、教材映射和学科审核待核，记录保持 `draft`、`lastReviewed=null`。
 
 
-## 当前批次：弹簧的弹性势能与形变量
+## 历史批次：弹簧的弹性势能与形变量
 
 `junior-spring-elastic-potential-energy` 取弹簧未形变位置为弹性势能零点，位移 `x` 可正可负，弹簧常量 `k>0`。在单根理想弹簧的小形变线性弹性区，`Uₛ=½kx²`；弹簧从 `x_i` 到 `x_f` 的势能变化为 `ΔUₛ=½k(x_f²−x_i²)=−Wₛ`，其中 `Wₛ` 是弹簧力做功。只有在准静态、无耗散且动能变化可忽略的条件下，外力功才等于弹簧势能增加。默认 `k=40 N/m`，压缩 `x=−0.050 m` 与伸长 `x=+0.050 m` 都对应 `Uₛ=0.050 J`；未形变时为 0。专属懒加载 SVG 联动弹簧形变、势能抛物线及功和势能读数，播放进度只是讲解步骤、不表示时间；不模拟振荡、速度、阻尼、非线性弹簧或永久形变。含三道练习。方法来源：[OpenStax College Physics 2e §7.4](https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy) 与 [OpenStax University Physics Volume 1 §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system)，用于核对一般物理关系，不代表中国教材年级映射或学科审核完成。主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：严格类型检查通过；Vitest 99 个文件、623 项通过；根路径生产预览 Playwright 128 项通过。`VITE_BASE_PATH=/ npm run build` 成功，入口 JS 676.33 kB（gzip 203.59 kB），弹簧动画懒加载块 6.72 kB（gzip 2.47 kB）；Zod 依赖注释提示和超过 500 kB 的 Three.js 分块警告仍在。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
 
 
-## 当前批次：理想定滑轮改变施力方向
+## 历史批次：理想定滑轮改变施力方向
 
 `junior-fixed-pulley` 仅表示固定轴的理想定滑轮：滑轮只改变拉力方向，不减小所需力。绳轻且不可伸长、滑轮无质量无摩擦、无打滑并以匀速/准静态提升时，绳张力相同，`F=T=G=mg`；绳长约束给出 `s_rope=h`，因此 `W_in=Fs=mgh=W_useful`，理想机械优势为 1、效率为 100%。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m` 得 `49 N、0.50 m、24.5 J`。不模拟真实摩擦、转动惯量、起停或加速度；来源：[OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines)、[Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html)、[UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html)。仍为草稿，教材映射和学科审核待核。
 

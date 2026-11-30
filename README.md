@@ -1,14 +1,20 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 82 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 42、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-free-fall`“竖直自由落体：下落距离与速度”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 83 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-vertical-upward-throw`“竖直上抛：速度变化与最大高度”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：竖直自由落体——下落距离与速度
+## 当前批次：竖直上抛——上升至最高点
 
-新增初中物理草稿 `junior-free-fall`。模型 `src/lib/freeFall.ts` 只计算从静止释放、忽略空气阻力且取竖直向下为正时的 `h=½gt²` 与 `v=gt`，默认 `g=9.8 m/s²`；输入时间必须是有限非负数，重力加速度必须是有限正数，计算结果也必须有限。主题 `src/data/junior-physics/free-fall.topic.ts` 标注七至九年级（常见编排参考）、“运动和力 · 重力作用下的运动”，动画目标时间为 `0–4 s`、默认 `2 s`，含三道练习。`FreeFallAnimation` 经 `free-fall-2d` 展示下落物体、速度/重力方向和当前 `h/v` 读数；播放进度映射到计算用时刻，不是实验计时，图形高度不按真实比例，不模拟地面、碰撞、反弹、空气阻力或真实实验误差。
+新增初中物理草稿 `junior-vertical-upward-throw`。取竖直向上为正，恒定近地重力且忽略空气阻力：`a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`；本主题只覆盖 `0≤t≤v₀/g` 的上升阶段，最高点 `t_apex=v₀/g`、`h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`，约 `2.04 s` 到达 `20.41 m`；最高点速度为零，但加速度仍向下。动画参数范围为 `v₀=4–30 m/s、g=9.0–10.6 m/s²`，是演示选择而非公式限制；进度不是实验计时，图形不按比例，不表示地面，也不模拟下降、碰撞或反弹。
 
-来源：[教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作课程范围参照；[OpenStax《College Physics 2e》§2.7 Falling Objects](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)用于核对忽略空气阻力时的自由落体关系。记录保持 `draft`、`lastReviewed=null`；具体年级、教材/单元映射与教师/学科审核待核。
+来源：[OpenStax《College Physics 2e》§2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)用于核对一维恒加速度关系，[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)用于核对最高点速度为零、加速度仍向下；[教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作课程范围参照，不表示具体教材映射。记录保持 `draft`、`lastReviewed=null`，年级、教材/单元映射及教师/学科审核待核。
 
-本轮严格 TypeScript、Vitest 143 个文件/909 项、根路径 Production 构建及完整 Production 预览 Chromium E2E 181/181 通过；推送和正式线上部署尚待完成。自动化检查不替代课程映射或学科审核。
+严格 TypeScript 检查、Vitest 145 个文件/917 项、根路径 Production 构建及生产预览 Chromium E2E 184/184 通过。实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `57846b7b-fc6f-4270-b14c-f164073b3af8`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)，[部署别名](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)）。正式域名和部署别名线上 Chromium 专项检查通过。构建保留既有 Zod 注释提示及超过 500 kB 的 Three.js 分块警告；自动化不等同真机、触控、读屏、教材映射或学科审核。
+
+## 上一批：竖直自由落体——下落距离与速度
+
+上一批新增初中物理草稿 `junior-free-fall`，模型 `h=½gt²`、`v=gt` 仅适用于从静止释放且忽略空气阻力、取竖直向下为正的条件；默认 `g=9.8 m/s²、t=2 s` 得 `h=19.6 m、v=19.6 m/s`。来源和课程/审核边界见[阶段五内容覆盖](docs/CONTENT-COVERAGE.md)与[路线图记录](docs/ROADMAP.md)。
+
+该批严格 TypeScript、Vitest 143 个文件/909 项、Production 预览 Chromium E2E 181/181 通过；提交 `91a95bd` 已推送公开 `main`，Cloudflare Pages Production 部署 ID `53da82a3-f0f8-456f-afe1-1e70870bbcf3`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-free-fall)，[部署别名](https://53da82a3.mathphysics-3d.pages.dev/#/topic/junior-free-fall)）。自动化不等同真机、触控、读屏、教材映射或学科审核。
 
 ## 历史批次：小数除以整数
 
@@ -222,9 +228,15 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 78 structured records: 25 primary math, 4 junior math, 2 senior math, 41 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current primary-math draft is `primary-proportion-solving`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 83 structured records: 28 primary math, 4 junior math, 2 senior math, 43 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-vertical-upward-throw`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Proportion fundamentals and solving proportions
+## Current batch: Vertical upward throw — ascent to the apex
+
+Added the junior-physics draft `junior-vertical-upward-throw`. Taking upward as positive and assuming constant near-surface gravity with negligible air resistance gives `a=−g`, `v=v₀−gt`, and `h=v₀t−½gt²`; the topic covers ascent only, `0≤t≤v₀/g`. At the apex, `v=0`, `t_apex=v₀/g`, and `h_max=v₀²/(2g)`; acceleration remains downward. Defaults `v₀=20 m/s` and `g=9.8 m/s²` give about `2.04 s` and `20.41 m`. Animation ranges are illustrative; descent, ground, impact, and rebound are not modeled. Sources: [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) and [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects). The Ministry curriculum standard is only a scope reference, not a grade/textbook mapping or subject review.
+
+Strict TypeScript checking, 917 Vitest tests in 145 files, a root-path Production build, and 184/184 Production-preview Chromium E2E tests passed. Commit `21297a97e197444f74a59a21b3bc402e5c6ab404` is on public `main`; Cloudflare Pages Production deployment `57846b7b-fc6f-4270-b14c-f164073b3af8` serves the [official topic page](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw) and [deployment alias](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw). Live Chromium checks passed on both hosts. Existing Zod comment notices and the >500 kB Three.js chunk warning remain. Automation does not replace real-device, touch, screen-reader, curriculum, or subject review.
+
+## Previous batch: Proportion fundamentals and solving proportions
 
 Added the primary-math draft `primary-proportion-solving`. For nonzero second terms, `a:b=c:d` is equivalent to the outer-product/inner-product identity `ad=bc`. The interactive model takes positive integer `a,b,c=1–99`, solves `a:b=c:x`, and steps through `a×x=b×c` to `x=bc/a`. It prefers reduced exact integers or fractions; repeating decimals retain the exact fraction and use `≈` for a six-place approximation. The slider bounds are demonstration inputs, not limits on the general identity. Grade, textbook version, unit mapping, and subject review remain pending; the topic stays `draft` with `lastReviewed=null`. Method reference: [OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions), used only for the mathematics method.
 
