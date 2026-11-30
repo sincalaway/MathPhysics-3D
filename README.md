@@ -8,6 +8,8 @@
 
 本地验证通过：严格 TypeScript 检查；Vitest 136 个文件/828 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 171/171。入口 JS 761.66 kB（gzip 227.26 kB），比例尺懒加载动画块 6.30 kB（gzip 2.39 kB）；构建保留 Zod 依赖注释位置提示及超过 500 kB 的长方体 3D 分块警告。Chromium 自动化覆盖目录入口、草稿标记、公式、阶段读数与参数联动、练习、320 px 窄屏和 Hash 深链刷新；不等同真实设备、触控、读屏、教材映射或学科审核。
 
+已将代码提交 `e303116fb0035a35c5be96231ebe2c7df9fcbecd` 推送至公开 `main`，并部署 Cloudflare Pages Production，部署 ID `a4e6940e-0430-4f0d-abcb-ddbdf509fc0e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-map-scale)，[部署别名主题页](https://a4e6940e.mathphysics-3d.pages.dev/#/topic/primary-map-scale)）。正式域名和别名均通过 Chromium 线上验收：HTTP 200、草稿状态、公式无渲染错误、默认及参数联动读数、三道练习、320 px 无横向溢出、Hash 深链刷新并恢复默认参数。自动化不等同教材映射或学科审核。
+
 ## 上一批：比例的基本性质与解比例
 
 小学数学草稿 `primary-proportion-solving` 以正整数 `a,b,c=1–99` 求解 `a:b=c:x`：比例 `a:b=c:d` 在后项非零时等价于 `ad=bc`，所以 `x=bc/a`。独立懒加载 SVG 分步展示交叉乘积和求解，结果优先保留约分后的精确整数/分数，循环小数以 `≈` 标示六位近似。年级、教材版本、单元映射与学科审核待核，主题保持 `draft`、`lastReviewed=null`。方法参考：[OpenStax Prealgebra 2e §6.5](https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions)，仅作数学方法参考。

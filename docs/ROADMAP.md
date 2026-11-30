@@ -153,6 +153,7 @@
 - 比例尺 `1:n` 表示同一长度单位下图上距离与实地对应距离的比；模型按 `d实地(cm)=d图上(cm)×n`，再将厘米换算成米/千米。默认 `3 cm、1:50,000` 得 `150,000 cm=1,500 m=1.5 km`。图上距离参数为 1–10 cm、步长 0.5 cm；分母为 10,000–100,000、步长 10,000。主题限定地图两点之间的实地平面直线距离，不等同道路路线长度，不模拟地形起伏、投影变形、拼图幅或测量误差。
 - 来源：[教育部《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)仅作课程范围背景；[USGS Map Scale Help](https://ngmdb.usgs.gov/ngmdb/ngmdb_help_comp.html)与[Open Up Resources Grade 7 Lesson 11](https://access.openupresources.org/curricula/our6-8math-tn/en/tn/grade-7/unit-1/section-b/lesson-11/student.html)仅作地图比例尺概念、比例关系与单位换算方法参考，不代表中国教材映射或学科审核。
 - 本地验证通过：严格 TypeScript 检查；Vitest 136 个文件/828 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建；`PLAYWRIGHT_USE_PREVIEW=1 npm run test:e2e` 生产预览 Chromium E2E 171/171。入口 JS 761.66 kB（gzip 227.26 kB），比例尺懒加载动画块 6.30 kB（gzip 2.39 kB）；构建保留 Zod 依赖注释位置提示与超过 500 kB 的长方体 3D 分块警告。自动化覆盖主题入口、草稿、公式、参数联动、三道练习、320 px 窄屏与 Hash 深链刷新，不替代真实设备/读屏或学科审核。
+- 代码提交 `e303116fb0035a35c5be96231ebe2c7df9fcbecd` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `a4e6940e-0430-4f0d-abcb-ddbdf509fc0e`，源提交 `e303116`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-map-scale)，[部署别名](https://a4e6940e.mathphysics-3d.pages.dev/#/topic/primary-map-scale)）。正式域名与别名均通过线上 Chromium 验收：HTTP 200、草稿状态、公式无 KaTeX 错误、默认和联动读数、三道练习、320 px 无横向溢出及 Hash 深链刷新后恢复默认参数；自动化不代替教材映射或学科审核。
 
 ## 较早批次：小数乘小数——用 10×10 面积格理解乘法
 
