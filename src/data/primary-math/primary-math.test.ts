@@ -70,7 +70,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-parallelogram-area': '36',
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
-      'primary-decimal-addition': '0.80',
+      'primary-decimal-addition': '5.80',
       'primary-decimal-subtraction': '0.24',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
@@ -104,13 +104,16 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalPlaceValue?.relatedTopics).toEqual(['primary-decimal-number-line', 'primary-fraction-comparison']);
     const decimalAddition = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-addition');
     expect(decimalAddition?.animationType).toBe('decimal-addition-2d');
-    expect(decimalAddition?.formulaLatex).toBe('x=\\frac{a}{10}+\\frac{b}{100},\\quad y=\\frac{c}{10}+\\frac{d}{100},\\quad x+y=\\frac{10a+b+10c+d}{100}');
-    expect(decimalAddition?.parameters.map((parameter) => parameter.key)).toEqual(['tenthsA', 'hundredthsA', 'tenthsB', 'hundredthsB']);
-    expect(decimalAddition?.parameters.every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
-    expect(decimalAddition?.conditions.join(' ')).toContain('0.00–0.99');
+    expect(decimalAddition?.formulaLatex).toBe('\\begin{aligned}x&=m+\\frac{a}{10}+\\frac{b}{100}\\\\y&=n+\\frac{c}{10}+\\frac{d}{100}\\\\x+y&=m+n+\\frac{a+c}{10}+\\frac{b+d}{100}\\end{aligned}');
+    expect(decimalAddition?.parameters.map((parameter) => parameter.key)).toEqual(['wholeA', 'tenthsA', 'hundredthsA', 'wholeB', 'tenthsB', 'hundredthsB']);
+    expect(decimalAddition?.parameters.filter((parameter) => parameter.key.startsWith('whole')).every((parameter) => parameter.min === 1 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalAddition?.parameters.filter((parameter) => !parameter.key.startsWith('whole')).every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalAddition?.conditions.join(' ')).toContain('1.00–9.99');
+    expect(decimalAddition?.conditions.join(' ')).toContain('混合小数精度');
+    expect(decimalAddition?.conditions.join(' ')).toContain('每满 10 个一进 1 个十');
     expect(decimalAddition?.textbookVersions.join(' ')).toContain('不代表标准原句');
-    expect(decimalAddition?.examples.map((example) => example.answer)).toEqual(['0.37', '0.85', '1.25', '0.80']);
-    expect(decimalAddition?.exercises.map((exercise) => exercise.answer)).toEqual(['0.80', '1.25', '0.37']);
+    expect(decimalAddition?.examples.map((example) => example.answer)).toEqual(['6.55', '5.85', '12.25', '5.80', '19.98']);
+    expect(decimalAddition?.exercises.map((exercise) => exercise.answer)).toEqual(['5.80', '12.25', '19.98']);
     expect(decimalAddition?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
     expect(decimalAddition?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalAddition?.reviewStatus).toBe('draft');

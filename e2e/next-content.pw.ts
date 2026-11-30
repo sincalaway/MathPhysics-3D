@@ -134,40 +134,67 @@ test('小数位值与百分之一可从首页进入、调整位值进度并完�
   await expect(page.getByText('答对了')).toBeVisible();
 });
 
-test('小数加法可观察数位对齐、两次进位、滑块端点和保留末尾零', async ({ page }) => {
+test('小数加法逐列展示到十位的进位，并验证非零整数部分范围和末尾零', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('link', { name: /小数加法中的数位对齐与进位/ }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-addition$/);
   await expect(page.getByRole('heading', { name: '小数加法中的数位对齐与进位', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
-  await expect(page.getByRole('img', { name: /0\.68 \+ 0\.57 = 1\.25/ })).toBeVisible();
-  const formula = page.getByRole('math', { name: /公式：x=/ });
-  await expect(formula).toHaveAttribute('aria-busy', 'false');
+  await expect(page.getByRole('img', { name: /6\.68 \+ 5\.57 = 12\.25/ })).toBeVisible();
+  const formula = page.locator('.formula-card .formula');
+  await expect(formula.locator('.katex-html')).toBeVisible();
   await expect(formula.locator('.katex-error')).toHaveCount(0);
-  await expect(formula.locator('.katex-html .mfrac')).toHaveCount(5);
+  await expect(formula.locator('.katex-html .mfrac')).toHaveCount(6);
+  for (const width of [320, 390, 1265]) {
+    await page.setViewportSize({ width, height: 844 });
+    const formulaFits = await formula.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const content = element.querySelector('.katex-html')?.getBoundingClientRect();
+      return !!content && content.left >= bounds.left && content.right <= bounds.right;
+    });
+    expect(formulaFits, `小数加法公式应在 ${width}px 视口内完整显示`).toBe(true);
+    const pageFits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(pageFits, `页面在 ${width}px 视口不应横向溢出`).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
 
   const progress = page.getByRole('slider', { name: '动画进度' });
   await progress.focus();
   await page.keyboard.press('End');
   await expect(page.locator('[data-testid="decimal-carry-hundredths"]')).toBeVisible();
   await expect(page.locator('[data-testid="decimal-carry-tenths"]')).toBeVisible();
-  await expect(page.locator('svg.decimal-addition-svg > text.primary-svg-label').first()).toHaveText('结果：0.68 + 0.57 = 1.25');
+  await expect(page.locator('[data-testid="decimal-carry-ones"]')).toBeVisible();
+  await expect(page.locator('svg.decimal-addition-svg > text.primary-svg-label').first()).toHaveText('结果：6.68 + 5.57 = 12.25');
+
+  const wholeA = page.locator('#parameter-wholeA');
+  await wholeA.focus();
+  await page.keyboard.press('Home');
+  await expect(wholeA).toHaveValue('1');
+  await expect(page.getByRole('img', { name: /1\.68 \+ 5\.57 = 7\.25/ })).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(wholeA).toHaveValue('9');
+  await expect(page.getByRole('img', { name: /9\.68 \+ 5\.57 = 15\.25/ })).toBeVisible();
 
   const hundredthsA = page.locator('#parameter-hundredthsA');
   await hundredthsA.focus();
   await page.keyboard.press('Home');
   await expect(hundredthsA).toHaveValue('0');
-  await expect(page.getByRole('img', { name: /0\.60 \+ 0\.57 = 1\.17/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /9\.60 \+ 5\.57 = 15\.17/ })).toBeVisible();
   await page.keyboard.press('End');
   await expect(hundredthsA).toHaveValue('9');
-  await expect(page.getByRole('img', { name: /0\.69 \+ 0\.57 = 1\.26/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /9\.69 \+ 5\.57 = 15\.26/ })).toBeVisible();
 
-  await page.locator('#answer-decimal-addition-1').fill('0.80');
+  await page.locator('#answer-decimal-addition-1').fill('5.80');
   await page.getByRole('button', { name: '检查答案' }).first().click();
   await expect(page.getByText('答对了')).toBeVisible();
-});
 
+  await page.goto('/#/topic/primary-decimal-addition');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '小数加法中的数位对齐与进位', level: 1 })).toBeVisible();
+  await expect(page.locator('#parameter-wholeA')).toHaveValue('6');
+  await expect(page.getByRole('img', { name: /6\.68 \+ 5\.57 = 12\.25/ })).toBeVisible();
+});
 test('二次函数可调 a、b、c，显示顶点判别式并处理 a=0 退化', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
