@@ -265,6 +265,26 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('1+10−1−8=2 个十分之一');
   await expect(page.getByTestId('decimal-subtraction-calculation')).toContainText('5−1−2=2 个个位');
 
+  await page.getByRole('button', { name: 'A 到十分位，B 到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /5\.1 − 2\.87 = 2\.23/ })).toBeVisible();
+  await expect(page.getByTestId('decimal-subtraction-padded-zero')).toHaveText('0');
+  await expect(page.getByText(/百分位缺位时补 0（例如 5\.1 = 5\.10）/)).toBeVisible();
+  await expect(page.getByTestId('decimal-borrow-hundredths')).toBeVisible();
+  await expect(page.getByTestId('decimal-borrow-tenths')).toBeVisible();
+  const mixedWholeA = page.locator('#parameter-wholeA');
+  await mixedWholeA.focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('img', { name: /1\.1 小于 2\.87；本演示只计算被减数不小于减数/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await mixedWholeA.focus();
+  await page.keyboard.press('End');
+  for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('img', { name: /5\.1 − 2\.87 = 2\.23/ })).toBeVisible();
+  await page.getByRole('button', { name: '都到百分位' }).click();
+  await expect(page.locator('#parameter-hundredthsA')).toHaveValue('3');
+  await expect(page.getByRole('img', { name: /5\.13 − 2\.87 = 2\.26/ })).toBeVisible();
+
   const wholeA = page.locator('#parameter-wholeA');
   const wholeB = page.locator('#parameter-wholeB');
   await expect(wholeA).toHaveAttribute('min', '1');

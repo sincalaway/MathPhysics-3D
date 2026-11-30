@@ -19,6 +19,17 @@ describe('小数减法竖式动画', () => {
     expect(screen.getByText('2.26')).toBeInTheDocument();
   });
 
+  it('混合精度显示 A 的补零并保留连续借位动画', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 1, wholeA: 5, tenthsA: 1, hundredthsA: 9, wholeB: 2, tenthsB: 8, hundredthsB: 7 }} />);
+    expect(screen.getByRole('img', { name: /5\.1 − 2\.87 = 2\.23；结果：5\.1 − 2\.87 = 2\.23/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByText('补 0')).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-borrow-hundredths')).toBeVisible();
+    expect(screen.getByTestId('decimal-borrow-tenths')).toBeVisible();
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('0+10−7=3 个百分之一');
+    expect(screen.getByText('2.23')).toBeInTheDocument();
+  });
+
   it('不需要借位时按列相减并实时输出', () => {
     render(<DecimalSubtractionAnimation {...props} params={{ wholeA: 6, tenthsA: 8, hundredthsA: 8, wholeB: 2, tenthsB: 2, hundredthsB: 4 }} />);
     expect(screen.getByRole('img', { name: /6\.88 − 2\.24 = 4\.64.*百分位不借位；十分位不借位/ })).toBeInTheDocument();
@@ -33,6 +44,14 @@ describe('小数减法竖式动画', () => {
     render(<DecimalSubtractionAnimation {...props} params={{ wholeA: 1, tenthsA: 1, hundredthsA: 2, wholeB: 1, tenthsB: 1, hundredthsB: 3 }} />);
     expect(screen.getByRole('img', { name: /1\.12 小于 1\.13；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
     expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
+    expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
+  });
+
+  it('混合精度下 A 小于 B 时提示边界且不显示负差', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 1, wholeA: 1, tenthsA: 1, hundredthsA: 9, wholeB: 2, tenthsB: 8, hundredthsB: 7 }} />);
+    expect(screen.getByRole('img', { name: /1\.1 小于 2\.87；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
+    expect(screen.queryByText('-1.77')).not.toBeInTheDocument();
     expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
   });
 

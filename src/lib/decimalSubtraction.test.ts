@@ -51,6 +51,21 @@ describe('小数减法的整数百分之一模型', () => {
     expect(formatDecimalHundredths(result.differenceHundredths)).toBe('2.26');
   });
 
+  it('混合精度把 A 的十分位补成百分位 0 后连续借位', () => {
+    const result = calculateDecimalSubtraction({ wholeA: 5, tenthsA: 1, hundredthsA: 0, wholeB: 2, tenthsB: 8, hundredthsB: 7 });
+    expect(result).toMatchObject({
+      minuendHundredths: 510,
+      subtrahendHundredths: 287,
+      differenceHundredths: 223,
+      borrowHundredths: true,
+      borrowTenths: true,
+      hundredthsColumnDifference: 3,
+      tenthsColumnDifference: 2,
+      onesColumnDifference: 2,
+    });
+    expect(formatDecimalHundredths(result.differenceHundredths)).toBe('2.23');
+  });
+
   it('百分位借位后仍不够减时，向整数位借位', () => {
     const result = calculateDecimalSubtraction({ wholeA: 5, tenthsA: 0, hundredthsA: 2, wholeB: 2, tenthsB: 1, hundredthsB: 8 });
     expect(result).toMatchObject({
