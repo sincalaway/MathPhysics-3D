@@ -10,6 +10,8 @@
 
 本批本地验收通过：严格 TypeScript 检查；Vitest 140 个文件、873 项；根路径 Production 构建；Chromium 生产预览 E2E 175/175。入口 JS 775.64 kB（gzip 231.16 kB），新动画懒加载块 5.92 kB（gzip 2.11 kB）。构建仍提示长方体 3D 分块为 891.51 kB；这不影响本批小数除法动画的独立按需加载。
 
+提交 `0540bb09afc3c88d1d42a9bb47973b7c45d4b24d` 已推送至公开 `main`。Cloudflare Pages Production 部署 ID `bd91769b-6a73-460a-8d84-b003dae7f8fa`，源提交 `0540bb0`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)，[部署别名主题页](https://bd91769b.mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)）。正式域名和别名均通过线上 Chromium 验收：首页 81/28 统计、草稿和公式、精确及近似商、正商舍入为 `≈0.00` 与半入边界、三道练习、320/390/1265 px 无横向溢出、Hash 深链刷新恢复默认值及无页面错误。自动化不等同真机、触控、读屏、教材映射或学科审核。
+
 ## 上一批：按比例分配
 
 新增小学数学草稿 `primary-ratio-allocation`，仅处理两部分正整数份数比与非负整数总量，并要求总量可以被总份数整除。按“总份数 `p+q`→每份 `u=T/(p+q)`→两部分 `A=pu、B=qu`→核对”分步展示；默认 `75` 按 `2:3` 分成 `30` 与 `45`。例如 `76÷5=15 余 1` 时明确提示不能按本模型整分，不四舍五入、不吞余数、不决定余数分给谁；总量为 0 时两部分均为 0，但 `0:0` 比值未定义。动画参数 `T=0–150、p,q=1–6` 仅为示例范围。具体年级、教材版本与单元映射待核，主题保持 `draft`、`lastReviewed=null`。

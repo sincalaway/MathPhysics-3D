@@ -184,7 +184,8 @@
 - 新增小学数学草稿 `primary-decimal-integer-division`；阶段二增至 28 项、全项目共 81 条结构化记录。年级、教材版本、单元顺序与学科审核待核，`reviewStatus='draft'`、`lastReviewed=null`。
 - 本模型将两位小数被除数表示为 `x=H/100`，`H=0–999` 个百分之一；除数 `n=1–9` 为正整数。若 `H` 可被 `n` 整除，结果为精确到百分位的商；否则补零继续除，按第三位小数对百分位四舍五入并用 `≈` 标示。覆盖 `6.48÷3=2.16`、`3.99÷8≈0.50`、`1.00÷6≈0.17` 和近似显示 `≈0.00` 的正商边界；不处理负数、小数除数或更高被除数精度。
 - 方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 的商小数点对齐与余数补零，以及 [Illustrative Mathematics 5.NBT.B.7](https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7) 的位值模型和书面算法联系；仅作方法参考，不表示中国课程映射或学科审核。
-- 本地验收通过：严格 TypeScript 检查；Vitest 140 个文件、873 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建成功；根路径生产预览 Chromium E2E 175/175 通过。入口 JS 775.64 kB（gzip 231.16 kB），新动画懒加载块 5.92 kB（gzip 2.11 kB）；仍提示长方体 3D 懒加载块 891.51 kB 的体积警告。推送、Cloudflare Production 发布与线上验收将在完成后补录。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
+- 本地验收通过：严格 TypeScript 检查；Vitest 140 个文件、873 项；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建成功；根路径生产预览 Chromium E2E 175/175 通过。入口 JS 775.64 kB（gzip 231.16 kB），新动画懒加载块 5.92 kB（gzip 2.11 kB）；仍提示长方体 3D 懒加载块 891.51 kB 的体积警告。
+- 提交 `0540bb09afc3c88d1d42a9bb47973b7c45d4b24d` 已推送公开 `main`。Cloudflare Pages Production 部署 ID `bd91769b-6a73-460a-8d84-b003dae7f8fa`，分支 `main`、源提交 `0540bb0`（[部署别名主题页](https://bd91769b.mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-integer-division)）。正式域名和别名均通过 Chromium 线上专项：HTTP 200、81/28 统计、草稿、公式无错误、精确/近似与 `≈0.00`/半入边界、三道练习、320/390/1265 px 无溢出及 Hash 深链刷新恢复默认值；无页面错误。自动化不等同真实设备、触控、读屏、教材映射或学科审核。
 - 下一小批准备：只扩展现有小学数学“小数加法”为一项混合精度案例（一个加数到十分位、另一个到百分位），继续突出位值对齐和跨位进位；保留非负、最多两位小数的范围，暂不加入混合更多精度、减法、负数或三位及以上精度。先核对现有模型和动画如何表达可见精度，再单独实现与验收。
 
 ## 上一批：按比例分配
