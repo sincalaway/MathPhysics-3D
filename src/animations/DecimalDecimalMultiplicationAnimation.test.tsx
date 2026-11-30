@@ -34,6 +34,17 @@ describe('小数乘小数百分位面积格动画', () => {
     expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('24/100 × 30/100 = 720/10000 = 0.0720');
   });
 
+  it('双十分位模式呈现两个原始输入、两个补零百分位和 0.1800', () => {
+    render(<DecimalDecimalMultiplicationAnimation {...props} params={{ precisionMode: 3, tenthsA: 6, tenthsB: 3, hundredthsA: 99, hundredthsB: 99 }} />);
+    expect(screen.getByRole('img', { name: /因数 A 输入 0\.6，补零为 0\.60.*因数 B 输入 0\.3，补零为 0\.30，积为 0\.1800/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-decimal-multiplication-padding')).toHaveTextContent('0.6 = 0.60');
+    expect(screen.getByTestId('decimal-decimal-multiplication-padding')).toHaveTextContent('0.3 = 0.30');
+    expect(screen.getByTestId('decimal-decimal-dimensions')).toHaveAttribute('data-width', '60');
+    expect(screen.getByTestId('decimal-decimal-dimensions')).toHaveAttribute('data-height', '30');
+    expect(screen.getByTestId('decimal-decimal-product-grid')).toHaveAttribute('data-target', '1800');
+    expect(screen.getByTestId('decimal-decimal-multiplication-calculation')).toHaveTextContent('60/100 × 30/100 = 1800/10000 = 0.1800');
+  });
+
   it('完整单位边长覆盖全部万分格，任一零边长则交叠为零格', () => {
     const { rerender } = render(<DecimalDecimalMultiplicationAnimation {...props} params={{ hundredthsA: 100, hundredthsB: 100 }} />);
     expect(screen.getByRole('img', { name: /1\.00 × 1\.00 = 1\.0000/ })).toBeInTheDocument();

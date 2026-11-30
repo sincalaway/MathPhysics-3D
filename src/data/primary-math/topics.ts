@@ -1270,7 +1270,7 @@ const primaryTopicRecords = [
     grade: '小学数学小数乘法主题参考；年级与教材版本待核对',
     chapter: '数与运算 · 小数乘法',
     formulaLatex: 'x=\\frac{A}{100},\\quad y=\\frac{B}{100},\\quad P=xy=\\frac{AB}{10000}',
-    summary: '把两个小数因数看作单位正方形的两条边；支持双百分位或其中一个因数到十分位、另一个到百分位；交叠万分格表示乘积。',
+    summary: '把两个小数因数看作单位正方形的两条边；支持双百分位、单个十分位或两个因数都到十分位，统一补成百分位后用交叠万分格表示乘积。',
     variables: [
       { symbol: 'A', name: '因数 x 中的百分之一份数', unit: '0–100 的整数份' },
       { symbol: 'B', name: '因数 y 中的百分之一份数', unit: '0–100 的整数份' },
@@ -1280,7 +1280,7 @@ const primaryTopicRecords = [
       { symbol: 'P', name: '交叠矩形面积，也是 x×y 的积', unit: '平方单位' },
     ],
     conditions: [
-      '保留双百分位模式：x=A/100、y=B/100，A、B 为 0–100 的整数。两种混合模式分别让 A 或 B 输入 0–10 个十分之一，并在模型内按对应份数乘 10 补成百分位（例如 0.6=0.60、0.3=0.30）；另一因数仍为百分位。三种模式的因数都在 0.00–1.00；这是单位正方形面积图的演示范围，不是一般小数乘法公式的定义域限制。负因数、超过 1 的因数及更多小数位不在本图示范围。',
+      '保留双百分位模式：x=A/100、y=B/100，A、B 为 0–100 的整数；新增双十分位模式让两个因数都输入 0–10 个十分之一，并在模型内分别乘 10 补成百分位（例如 0.6=0.60、0.3=0.30）。另有两种单一混合模式分别让 A 或 B 输入十分位，另一因数输入百分位。四种模式的因数都在 0.00–1.00；这是单位正方形面积图的演示范围，不是一般小数乘法公式的定义域限制。负因数、超过 1 的因数及更多小数位不在本图示范围。',
       '把 1×1 单位正方形的每条边平均分成 100 份，得到 100×100=10,000 个面积相等的小格；每格面积是 1/10,000 平方单位，图形用百分位细网格和十分位主线表示。',
       '面积关系为 P=xy=(A/100)(B/100)=AB/10,000；默认 0.24×0.36 覆盖 24×36=864 个万分之一小格，因此积为 864/10,000=0.0864。面积图是理解乘法的模型，不表示所有乘法都必须是长度相乘。',
       '任一因数为 0 时，矩形的一条边为零，不覆盖小格，乘积为 0.0000；两个因数都为 1.00 时覆盖全部 10,000 格，积为 1.0000。',
@@ -1295,11 +1295,11 @@ const primaryTopicRecords = [
       '两个因数在面积格中都按百分位定位，结果以四位小数显示；末尾零作为位值格式保留，例如 0.05×0.20=0.0100。',
     ],
     parameters: [
-      { key: 'precisionMode', label: '因数精度模式', min: 0, max: 2, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }] },
+      { key: 'precisionMode', label: '因数精度模式', min: 0, max: 3, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }, { value: 3, label: '都到十分位' }] },
       { key: 'hundredthsA', label: '因数 A 百分位份数 A', min: 0, max: 100, step: 1, initial: 24, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 2 }] },
-      { key: 'tenthsA', label: '因数 A 十分位份数 T', min: 0, max: 10, step: 1, initial: 6, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 1 } },
+      { key: 'tenthsA', label: '因数 A 十分位份数 T', min: 0, max: 10, step: 1, initial: 6, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 1 }, { parameterKey: 'precisionMode', value: 3 }] },
       { key: 'hundredthsB', label: '因数 B 百分位份数 B', min: 0, max: 100, step: 1, initial: 36, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 1 }] },
-      { key: 'tenthsB', label: '因数 B 十分位份数', min: 0, max: 10, step: 1, initial: 3, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 2 } },
+      { key: 'tenthsB', label: '因数 B 十分位份数', min: 0, max: 10, step: 1, initial: 3, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 2 }, { parameterKey: 'precisionMode', value: 3 }] },
     ],
     animationType: 'decimal-decimal-multiplication-2d',
     difficulty: '基础',
@@ -1310,6 +1310,7 @@ const primaryTopicRecords = [
       { prompt: '1.00×1.00 的积保留四位小数是多少？', answer: '1.0000', explanation: '单位正方形的 10,000 个万分之一小格全部覆盖，10,000/10,000=1.0000。' },
       { prompt: '把 A 输入到十分位：0.6×0.36 的积保留四位小数是多少？', answer: '0.2160', explanation: '0.6=0.60=60/100；60×36=2,160 个万分之一，故积为 2,160/10,000=0.2160。' },
       { prompt: '把 B 输入到十分位：0.24×0.3 的积保留四位小数是多少？', answer: '0.0720', explanation: '0.3=0.30=30/100；24×30=720 个万分之一，故积为 720/10,000=0.0720。' },
+      { prompt: '两个因数都输入到十分位：0.6×0.3 的积保留四位小数是多少？', answer: '0.1800', explanation: '0.6=0.60=60/100，0.3=0.30=30/100；60×30=1,800 个万分之一，故积为 0.1800。' },
     ],
     exercises: [
       { id: 'decimal-decimal-multiplication-1', prompt: '用面积格思路计算 0.24×0.36。请保留四位小数。', answer: '0.0864', explanation: '24×36=864 个万分之一，故 0.24×0.36=864/10,000=0.0864。' },
@@ -1317,6 +1318,7 @@ const primaryTopicRecords = [
       { id: 'decimal-decimal-multiplication-3', prompt: '计算 0.75×0.80。请保留四位小数。', answer: '0.6000', explanation: '75×80=6,000 个万分之一，故 0.75×0.80=6,000/10,000=0.6000。' },
       { id: 'decimal-decimal-multiplication-4', prompt: '0.6×0.36 的积保留四位小数是多少？', answer: '0.2160', explanation: '0.6=0.60=60/100；60×36=2,160 个万分之一，故积为 0.2160。' },
       { id: 'decimal-decimal-multiplication-5', prompt: '0.24×0.3 的积保留四位小数是多少？', answer: '0.0720', explanation: '0.3=0.30=30/100；24×30=720 个万分之一，故积为 0.0720。' },
+      { id: 'decimal-decimal-multiplication-6', prompt: '两个因数都输入到十分位：0.6×0.3 的积保留四位小数是多少？', answer: '0.1800', explanation: '把 0.6 和 0.3 分别补成 0.60 和 0.30；60×30=1,800 个万分之一，答案为 0.1800。' },
     ],
     relatedTopics: ['primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-rectangle-area', 'primary-decimal-addition'],
     curriculumTags: ['数与运算', '小数', '乘法', '位值', '面积模型'],

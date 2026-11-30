@@ -47,7 +47,7 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 2 }])).success).toBe(true);
     expect(TopicSchema.safeParse(withConditions([])).success).toBe(false);
     expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'missing', value: 2 }])).success).toBe(false);
-    expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 3 }])).success).toBe(false);
+    expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 4 }])).success).toBe(false);
     expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'hundredthsA', value: 0 }])).success).toBe(false);
   });
 

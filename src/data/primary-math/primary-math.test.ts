@@ -435,18 +435,18 @@ describe('阶段二小学数学首批内容', () => {
     });
     expect(decimalTimesDecimal?.formulaLatex).toBe('x=\\frac{A}{100},\\quad y=\\frac{B}{100},\\quad P=xy=\\frac{AB}{10000}');
     expect(decimalTimesDecimal?.parameters).toEqual([
-      { key: 'precisionMode', label: '因数精度模式', min: 0, max: 2, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }] },
+      { key: 'precisionMode', label: '因数精度模式', min: 0, max: 3, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '都到百分位' }, { value: 1, label: 'A 到十分位，B 到百分位' }, { value: 2, label: 'A 到百分位，B 到十分位' }, { value: 3, label: '都到十分位' }] },
       { key: 'hundredthsA', label: '因数 A 百分位份数 A', min: 0, max: 100, step: 1, initial: 24, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 2 }] },
-      { key: 'tenthsA', label: '因数 A 十分位份数 T', min: 0, max: 10, step: 1, initial: 6, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 1 } },
+      { key: 'tenthsA', label: '因数 A 十分位份数 T', min: 0, max: 10, step: 1, initial: 6, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 1 }, { parameterKey: 'precisionMode', value: 3 }] },
       { key: 'hundredthsB', label: '因数 B 百分位份数 B', min: 0, max: 100, step: 1, initial: 36, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'precisionMode', value: 1 }] },
-      { key: 'tenthsB', label: '因数 B 十分位份数', min: 0, max: 10, step: 1, initial: 3, unit: '份', visibleWhen: { parameterKey: 'precisionMode', value: 2 } },
+      { key: 'tenthsB', label: '因数 B 十分位份数', min: 0, max: 10, step: 1, initial: 3, unit: '份', visibleWhen: [{ parameterKey: 'precisionMode', value: 2 }, { parameterKey: 'precisionMode', value: 3 }] },
     ]);
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('不是一般小数乘法公式的定义域限制');
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('0.3=0.30');
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('0.6=0.60');
     expect(decimalTimesDecimal?.conditions.join(' ')).toContain('每格面积是 1/10,000 平方单位');
-    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.0864', '0.0100', '0.6000', '1.0000', '0.2160', '0.0720']);
-    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000', '0.2160', '0.0720']);
+    expect(decimalTimesDecimal?.examples.map((example) => example.answer)).toEqual(['0.0864', '0.0100', '0.6000', '1.0000', '0.2160', '0.0720', '0.1800']);
+    expect(decimalTimesDecimal?.exercises.map((exercise) => exercise.answer)).toEqual(['0.0864', '0.0100', '0.6000', '0.2160', '0.0720', '0.1800']);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalTimesDecimal?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
   });

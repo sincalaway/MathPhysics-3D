@@ -55,6 +55,24 @@ describe('小数乘小数的百分位整数模型', () => {
     expect(calculateDecimalDecimalMultiplication({ precisionMode: 2, hundredthsA: 100, tenthsB: 0 })).toMatchObject({ productText: '0.0000', hundredthsB: 0 });
   });
 
+  it('在双十分位模式中把两个原值都补成百分位并显示四位积', () => {
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 3, tenthsA: 6, tenthsB: 3, hundredthsA: 99, hundredthsB: 99 })).toMatchObject({
+      precisionMode: 3,
+      tenthsA: 6,
+      hundredthsA: 60,
+      tenthsB: 3,
+      hundredthsB: 30,
+      factorAInputText: '0.6',
+      factorAText: '0.60',
+      factorBInputText: '0.3',
+      factorBText: '0.30',
+      productTenThousandths: 1_800,
+      productText: '0.1800',
+    });
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 3, tenthsA: 0, tenthsB: 10 })).toMatchObject({ hundredthsA: 0, hundredthsB: 100, productText: '0.0000' });
+    expect(calculateDecimalDecimalMultiplication({ precisionMode: 3, tenthsA: 10, tenthsB: 10 })).toMatchObject({ hundredthsA: 100, hundredthsB: 100, productTenThousandths: 10_000, productText: '1.0000' });
+  });
+
   it('交换百分位因数不改变积，并把 1.00×1.00 显示为 1.0000', () => {
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: 36, hundredthsB: 24 }).productTenThousandths).toBe(864);
     expect(calculateDecimalDecimalMultiplication({ hundredthsA: 100, hundredthsB: 100 })).toMatchObject({
