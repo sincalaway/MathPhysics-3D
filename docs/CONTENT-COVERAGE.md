@@ -1,6 +1,10 @@
 # 知识内容覆盖清单
 
-## 已发布工程批次：高中物理平抛主题键盘回归
+## 最新已发布工程批次：初中物理密度主题键盘回归
+- 仅新增 `e2e/junior-density-keyboard.pw.ts` 三项键盘 E2E；未新增结构化知识记录，项目仍为 86 条记录，其中初中物理 44 条。未修改密度 `ρ=m/V`、排水法测体积关系、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 228/228 通过；密度专项本地、正式域名及部署别名各 3/3。提交 `930c85c6efc7230744dae9c061a369a4141e1ab2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e8309503-3881-4e31-b322-b9972a3325cf`（源提交 `930c85c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-density)、[部署别名](https://e8309503.mathphysics-3d.pages.dev/#/topic/junior-density)），两处 HTTP 200。仅测试/文档改变，部署沿用 152 个既有文件、无新增上传；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 上批工程批次：高中物理平抛主题键盘回归
 - 仅为既有 `senior-horizontal-projectile` 新增三项键盘 E2E；未新增结构化知识记录，仍为 86 条记录（高中物理 8 条）。未修改 `x=v₀t`、`y=h₀−gt²/2`、`vᵧ=−gt`、模型、课程内容/分类或审核字段；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 225/225 通过；专项本地、正式域名及部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`（源提交 `8cc8c19`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上均 HTTP 200；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 

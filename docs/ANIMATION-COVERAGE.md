@@ -1,6 +1,11 @@
 # 动画覆盖清单
 
-## 已发布批次：高中物理平抛主题键盘焦点回归
+## 最新已发布批次：初中物理密度主题键盘焦点回归
+仅新增 `e2e/junior-density-keyboard.pw.ts` 三项 Playwright E2E，覆盖共享播放/重置/速度/进度及质量、体积滑块的 Tab 顺序与键盘操作，进度 End、参数方向键、播放/暂停/重置 Enter/Space，以及 320 CSS px 无页面横向溢出和末端控件可达。密度 SVG 随容器缩放，不为静态图形增加 Tab 停靠点；动画代码、读数与物理模型未改。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 228/228 通过；密度专项本地、正式域名与部署别名各 3/3。提交 `930c85c6efc7230744dae9c061a369a4141e1ab2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e8309503-3881-4e31-b322-b9972a3325cf`（源提交 `930c85c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-density)、[部署别名](https://e8309503.mathphysics-3d.pages.dev/#/topic/junior-density)），两处 HTTP 200。此批仅改测试与文档，部署沿用已上传的 152 个文件、无新文件；保留既有 Zod 注释提示及超过 500 kB 的分块警告。自动化不等同真实设备、辅助技术/屏幕阅读器或人工学科审核。
+
+## 上一批次：高中物理平抛主题键盘焦点回归
 仅新增 `e2e/senior-horizontal-projectile-keyboard.pw.ts` 三项键盘 E2E，覆盖图形区与共享控件 Tab 顺序/焦点可见性、水平初速度和初始高度滑块方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下图形区左右键横移。平抛动画、读数和模型均未改；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 225/225 通过；专项本地及正式域名/部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`（源提交 `8cc8c19`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上 HTTP 200。构建保留既有 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
