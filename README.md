@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 84 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。上一批新增初中物理草稿 `junior-vertical-upward-descent`；本批仅改进既有高中平抛主题，不新增记录。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 84 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。本批仅改进既有高中动量主题，不新增记录；上一批为既有高中平抛主题改进。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：高中物理平抛——分量与位移图示小改进
+## 当前批次：高中动量——零动量与反向碰撞边界
+
+仅扩展既有高中草稿 `senior-momentum-conservation-inelastic-collision` 的物体 2 碰前速度范围为 −10–2 m/s，以展示完全非弹性碰撞中总动量为零时共同体静止和总动量为负时共同速度反向；新增相向碰撞练习。模型仍为一维、碰后粘连、外力冲量可忽略，动画进度并非真实碰撞时间。公式与物理边界参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 和 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)；高中分类及 `draft`、`lastReviewed=null` 不变，课程/学科审核待核。
+
+代码提交 `3dabbbd` 已推送公开 `main`；Cloudflare Pages Production 部署 `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。严格 TypeScript、Vitest 147 文件/932 项、根路径构建和完整 Production 预览 Chromium E2E 192/192 通过；正式域名与部署别名各 2/2 动量专项通过，覆盖零与负共同速度和新增练习；平抛专项各 3/3 回归通过。构建保留既有 Zod 注释及大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：高中物理平抛——分量与位移图示小改进
 
 仅更新既有高中主题 `senior-horizontal-projectile`：不新增“初中平抛”或其他知识记录；分类保持高中物理，审核状态保持 `draft`、`lastReviewed=null`。明确显示水平速度分量 `vₓ`，以统一比例尺和图例区分理想轨迹、位移分解辅助线及速度分量；辅助线从抛出点起算且不冒充运动轨迹，`v₀=0` 时不绘制向右速度箭头，并补充速度分量和零水平速度练习。课程材料参考[华东师范大学托管的普通高中物理标准材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)中高中必修2第 2.2.2 节；具体现行标准、教材版本与学科审核仍待核。
 

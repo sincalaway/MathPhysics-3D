@@ -1,6 +1,11 @@
 # 知识内容覆盖清单
 
-## 当前批次：既有高中平抛主题的可视化小改进（已部署）
+## 当前批次：高中动量——零动量与反向碰撞边界（已部署）
+- 既有高中草稿 `senior-momentum-conservation-inelastic-collision` 将第二物体碰前速度范围从 −2–2 扩展至 −10–2 m/s，在一维、碰后粘连且外力冲量可忽略的模型内，展示总动量为零时静止、为负时共同速度反向；新增相向碰撞练习。`v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`。不新增主题；高中分类、`draft`、`lastReviewed=null` 保持不变，课程映射与学科审核待核。物理方法参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 和 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
+- 严格 TypeScript、Vitest 147 文件/932 项、根路径构建、生产预览 Chromium E2E 192/192 通过。代码提交 `3dabbbd64d0ad154929e24d1e2ab781cc063da47` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`。动量[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)与[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 2/2，通过零速度、反向和练习；同一正式域名与新部署别名的平抛专项回归各 3/3 通过。构建保留 Zod 注释与大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+
+## 上一批：既有高中平抛主题的可视化小改进（已部署）
 不新增知识记录；仅改进既有高中物理草稿 `senior-horizontal-projectile`，保留高中分类、`draft` 与 `lastReviewed=null`。补充 `vₓ` 读数和练习、同一比例尺与图例、从抛出点出发的位移分解辅助线说明，并在 `v₀=0` 时不画水平速度箭头。高中必修2第 2.2.2 节参照[华东师范大学托管材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)；课程版本/教材映射和学科审核仍待核。
 
 严格 TypeScript、Vitest 147 个文件/929 项、根路径 Production 构建及完整生产预览 E2E 190/190 通过（含平抛专项 3/3、320 px 窄屏、零水平速度和练习提交）。代码提交 `29b6e8f` 已推送公开 `main`，Cloudflare Pages Production 部署 `8aac9102-0ef2-44fa-a86f-d97132de779c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)与[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)线上专项各 3/3 通过，浏览器核对高中分类、草稿及默认参数中途读数。自动化不等同真机、触控、读屏、课程映射或学科审核。
