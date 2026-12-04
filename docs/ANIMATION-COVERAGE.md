@@ -1,6 +1,11 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理杠杆平衡键盘回归
+## 最新已发布批次：初中物理机械功键盘回归
+仅新增 `e2e/junior-mechanical-work-keyboard.pw.ts` 两项回归：覆盖共享播放/重置/速度/进度控件与恒力、位移滑块的 Tab 顺序、焦点可见性和键盘读数联动；验证播放/暂停/重置 Enter/Space，以及 320 CSS px 无页面横向溢出、静态 SVG 不增加 Tab 停靠点。动画、模型、公式和课程内容未改。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 247/247 通过；机械功专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。提交 `da2e54d6c324eaaa5fa09374e4544095e1a9b293` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `b3a2f566-1bd1-45ba-a013-210b4a39f194`，源提交 `da2e54d`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-work)、[部署别名](https://b3a2f566.mathphysics-3d.pages.dev/#/topic/junior-mechanical-work)），复用 152 个既有文件。保留 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一已发布批次：初中物理杠杆平衡键盘回归
 仅新增 `e2e/junior-lever-balance-keyboard.pw.ts` 两项回归：覆盖可聚焦杠杆图的可见焦点、320 CSS px 窄屏图形横移、共享播放/重置/速度/进度控件与四个力/力臂滑块的 Tab 顺序和键盘读数联动，以及按钮 Enter/Space 操作和参数重置。动画、模型、公式和课程内容未改；主题仍为初中物理 `draft`、`lastReviewed=null`。
 
 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 245/245 通过；杠杆专项本地、正式域名及部署别名各 2/2，两处线上 HTTP 200。提交 `eac429e9add98da9bf9f7820caece16787b221b4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fcf53771-3db4-45c4-9fc8-f66c768caf46`，源提交 `eac429e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-lever-balance)、[部署别名](https://fcf53771.mathphysics-3d.pages.dev/#/topic/junior-lever-balance)），复用 152 个既有文件。构建保留 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真机、辅助技术/读屏或人工学科审核。
