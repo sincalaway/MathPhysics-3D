@@ -5,10 +5,13 @@
 
 严格 TypeScript、Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；动能关系卡和侧栏公式在 320/390/1280 CSS px 实测无溢出。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与别名线上碰撞专项各 3/3 通过，覆盖 15 J 默认损失、同速 `0.00 J` 分离状态及 320/390/1280 CSS px 边界。自动化不等同真实设备、屏幕阅读器或学科审核。
 
-## 已发布批次：碰撞主题的可访问性合同回归
-既有 `MomentumConservationAnimation` 的碰撞公式卡以具名 `group` 提供上下文；动量/动能读数使用 `aria-live="polite"`，参数变化时保持读数可感知；同速边界 SVG 的屏幕阅读器说明已有单测与端到端合同覆盖。物理模型、动画状态与课程记录未改，主题仍为高中物理 `draft`、`lastReviewed=null`。
+## 已发布批次：碰撞主题键盘操作与焦点可见性
+既有 `MomentumConservationAnimation` 不改模型或动画数值；为范围滑块焦点补上可见轮廓。Playwright 在动画区之后逐项验证播放、重置、速度、进度、两物体质量与速度滑块的 Tab 顺序，质量/速度/进度键盘操作，按钮 Enter/Space 激活，以及窄屏图形聚焦后左右方向键横移。主题仍为高中物理 `draft`、`lastReviewed=null`。
 
-严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与部署别名碰撞专项各 4/4 通过。自动化不等同真实屏幕阅读器或人工学科审核。
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与完整生产预览 Chromium E2E 204/204 通过。提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与别名线上专项各 1/1 通过，覆盖八控件 Tab 顺序、焦点轮廓、滑块键、按钮键及横向滚动。自动化不等同真实键盘设备、辅助技术/屏幕阅读器或人工学科审核。
+
+## 上一批：碰撞主题的可访问性合同回归
+既有 `MomentumConservationAnimation` 的碰撞公式卡以具名 `group` 提供上下文；动量/动能读数使用 `aria-live="polite"`，参数变化时保持读数可感知；同速边界 SVG 的屏幕阅读器说明已有单测与端到端合同覆盖。物理模型、动画状态与课程记录未改，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器或人工学科审核。
 
 ## 上一批：高中物理——完全非弹性碰撞中的动量变化与冲量
 既有动画读数显示两物体带符号 `Δp₁`、`Δp₂` 及系统变化 `Δp₁+Δp₂`。系统净外冲量可忽略时两者动量变化之和近似为零；每个物体净冲量等于该物体动量变化，若解释为碰撞相互作用冲量，还要求该物体其他外力冲量可忽略。

@@ -11,7 +11,12 @@
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项通过；根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致。正式域名和[部署别名](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上碰撞专项均 3/3 通过，核对默认 `ΔK=15 J`、窄屏公式/能量卡与同速 `ΔK=0 J` 边界。自动化只说明实现与数值一致，不代表课程映射、真机读屏或人工学科审核。
 
-## 工程可访问性批次：物理公式未变
+## 工程键盘可访问性回归：碰撞公式与数值未变
+本批只为既有完全非弹性碰撞页的范围滑块补充键盘焦点可见样式，并验证 Tab 顺序、方向键、按钮 Enter/Space 及窄屏图横移；未修改 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`、任何公式适用条件或算例数值，也未新增公式审核结论。主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 204/204 通过。代码提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`（源提交 `bb30e5b`）。正式域名与[部署别名](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 1/1 通过。自动化不等同真实键盘设备、辅助技术/读屏或人工学科审核。
+
+## 上一批工程可访问性合同：物理公式未变
 仅为既有完全非弹性碰撞主题的公式卡和动态读数补充 ARIA 合同及自动化测试；不改变 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`、适用条件、示例数值或课程审核状态。主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名与部署别名碰撞专项各 4/4 通过。自动化 DOM 合同不等同真实读屏或学科审核。
 
 ## 上一批数值复核：高中一维完全非弹性碰撞的动量变化与冲量

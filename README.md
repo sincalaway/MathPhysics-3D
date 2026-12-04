@@ -6,15 +6,19 @@
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名上的碰撞专项均 3/3 通过，覆盖默认 15 J、窄屏公式/动能卡边界以及同速零损失与分离小车；自动化不代表真机、读屏或学科审核。
 
-## 最新批次：完全非弹性碰撞读数的可访问性合同
+## 最新批次：碰撞主题键盘操作与焦点可见性回归
 
-既有碰撞主题的核心公式卡现在有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。没有修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。
+仅为既有高中物理完全非弹性碰撞页的范围滑块补上 `:focus-visible` 焦点轮廓，并新增键盘回归：Tab 顺序逐项核对动画区之后的播放、重置、速度、进度和四个参数控件；滑块用方向键操作，按钮用 Enter/Space 激活，窄屏动画区用左右方向键横向查看。没有新增知识点或修改物理模型、课程内容、分类与审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
-严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名碰撞专项各 4/4 通过。DOM/Chromium 自动化不等同真实屏幕阅读器审核。
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 204/204 通过。代码提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`，源提交 `bb30e5b`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。两处线上专项各 1/1 通过：HTTP 200、八控件 Tab 顺序、2px 焦点轮廓、滑块方向键、Enter/Space、窄屏图横移且无页面错误。构建保留既有 Zod 注释及长方体 3D 大分块警告；自动化不等同真实设备键盘、辅助技术/读屏或学科审核。
 
-## 下一批计划：碰撞主题键盘操作与焦点可见性回归
+## 上一批：完全非弹性碰撞读数的可访问性合同
 
-核验既有碰撞页键盘焦点顺序、质量/速度/进度滑块的方向键、按钮的 Enter/Space 操作，以及窄屏动画区的方向键横向滚动；修复滑块键盘焦点不可见的问题并补自动化回归，不改物理内容或审核状态。
+既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
+
+## 下一批计划：一维冲量主题键盘焦点回归
+
+以既有高中物理 `senior-impulse-momentum-1d` 为单页小批次，核验动画区之后共享控制器的 Tab 顺序、参数/进度方向键、播放与重置按钮键盘操作，以及窄屏示意图区的方向键查看；只补缺失回归或聚焦可见性，不改冲量模型、公式、课程分类或草稿审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

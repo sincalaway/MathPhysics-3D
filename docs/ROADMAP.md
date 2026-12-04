@@ -14,9 +14,14 @@
 - 只为既有碰撞主题补充公式卡具名 `group`、动量/动能读数 `aria-live="polite"` 更新合同测试，并覆盖同速边界 SVG 可访问说明；不改物理模型或课程内容。主题继续为高中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。代码提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`，源提交 `bc13be6`。正式域名与[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 4/4 通过。自动 DOM/Chromium 检查不代表真实屏幕阅读器审核。
 
-## 下一批：碰撞主题键盘操作与焦点可见性回归
-- 阶段七小批次，限定既有完全非弹性碰撞页：核验 Tab 焦点顺序、质量/速度/进度滑块的方向键操作、按钮的 Enter/Space 操作，以及窄屏动画区聚焦后的横向方向键滚动；修复键盘聚焦滑块时不可见的焦点提示并加入自动化回归。
-- 不改物理模型、课程内容或审核状态；自动化键盘与 DOM 检查不替代真实键盘设备、辅助技术或人工读屏审核。
+## 已完成阶段七小批次：碰撞主题键盘操作与焦点可见性回归
+- 限定既有完全非弹性碰撞页：为范围滑块补充 `:focus-visible` 可见轮廓，并以 Playwright 逐项断言动画区之后播放、重置、速度、进度、两物体质量和两物体速度控件的 Tab 顺序；验证质量/速度/进度键盘调节、播放/重置按钮 Enter/Space 激活，以及窄屏动画区左右方向键横向查看。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 204/204 通过。提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`，源提交 `bb30e5b`。正式域名与[部署别名](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 1/1 通过，覆盖八控件 Tab 顺序、可见焦点轮廓、方向键、Enter/Space 与窄屏动画区横移；构建保留既有 Zod 注释和长方体 3D 大分块警告。
+- 未改变物理模型、公式、课程内容、分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。自动化不替代真实键盘设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 下一批：一维冲量主题键盘焦点回归
+- 阶段七后续单页小批次，限定既有高中物理 `senior-impulse-momentum-1d`：核验动画区之后共享播放控制器与速度、进度、参数滑块的 Tab 顺序，方向键调整，以及播放/重置按钮的键盘激活；窄屏示意图如可横向滚动则检查方向键查看。
+- 仅补充缺失的自动化回归或可见焦点修复；不改冲量公式、模型、课程分类或审核状态。桌面 Chromium 自动化不代表真实设备、辅助技术或学科人工审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
