@@ -1,6 +1,12 @@
 # 知识内容覆盖清单
 
-## 最新已发布工程批次：初中物理动滑轮键盘回归
+## 最新已发布工程批次：初中物理固体压强键盘回归
+
+仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改固体压强关系 `p=F⊥/S`、面积换算 `1 cm²=10⁻⁴ m²`、物理模型、课程内容/分类或审核字段；`junior-solid-pressure` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 259/259 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `963299ac33246827c6f985bf0ad17151b75247e6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e325c3e5-4059-4ce4-9239-1083340e3bb3`，环境 Production、分支 `main`、源提交 `963299a`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)、[部署别名主题页](https://e325c3e5.mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)），复用 152 个既有文件、本次上传 0 个文件。自动化不等同真机、读屏或人工学科审核。
+
+## 上一已发布工程批次：初中物理动滑轮键盘回归
 
 仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改动动滑轮的 `2T=G`、`F=T=G/2`、`s_rope=2h`、`W_in=F(2h)=Gh`、理想模型效率 100%、动画/物理模型、课程内容/分类或审核字段；`junior-movable-pulley` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

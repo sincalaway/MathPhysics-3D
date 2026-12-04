@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理动滑轮键盘回归
+## 最新已发布批次：初中物理固体压强键盘回归
+
+仅新增 `e2e/junior-solid-pressure-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏示意区 Tab 聚焦、左右键横移、实际控件顺序和可见焦点；用方向键调整垂直压力与接触面积并核对平均压强及面积加倍读数；检查播放/暂停、速度、进度和重置。动画、公式、模型与课程内容未改；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 259/259 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `963299ac33246827c6f985bf0ad17151b75247e6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e325c3e5-4059-4ce4-9239-1083340e3bb3`，环境 Production、分支 `main`、源提交 `963299a`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)、[部署别名主题页](https://e325c3e5.mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)），复用 152 个既有文件、本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理动滑轮键盘回归
 
 仅新增 `e2e/junior-movable-pulley-keyboard.pw.ts` 两项回归：验证 320 CSS px 窄屏下示意区的 Tab 聚焦与左右键横移、可见焦点及共享控件顺序；方向键调整重力和高度后核对拉力、拉绳距离、功与效率；Enter/Space 播放暂停、速度选择、进度 End 和重置也可用。动画、公式、模型与课程内容未改，主题仍为 `draft`、`lastReviewed=null`。
 

@@ -1,5 +1,9 @@
 # 开发路线图
 
+## 已完成阶段七小批次：初中物理固体压强主题键盘回归
+- 仅新增 `e2e/junior-solid-pressure-keyboard.pw.ts` 两项回归：验证 320 CSS px 窄屏示意区 Tab 聚焦、左右键横移、控件顺序及可见焦点；键盘调整垂直压力和接触面积并检查压强读数联动；覆盖播放/暂停、速度、进度和重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 259/259 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `963299ac33246827c6f985bf0ad17151b75247e6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e325c3e5-4059-4ce4-9239-1083340e3bb3`，环境 Production、分支 `main`、源提交 `963299a`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)、[部署别名](https://e325c3e5.mathphysics-3d.pages.dev/#/topic/junior-solid-pressure)），复用 152 个既有文件，本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 已完成阶段七小批次：初中物理动滑轮主题键盘回归
 - 仅新增 `e2e/junior-movable-pulley-keyboard.pw.ts` 两项回归：核验 320 CSS px 窄屏下示意区 Tab 聚焦、左右方向键横移、焦点可见和控件顺序；方向键调整负载重力与上升高度后检查拉力/距离/功/效率读数，以及 Enter/Space 播放暂停、速度选择、进度 End 和重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 257/257 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `92f288913cd76628cf0e6950564f7a877670aad2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `9f14172f-59a5-403f-8cb9-5a6ae5379b64`，环境 Production、分支 `main`、源提交 `92f2889`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-movable-pulley)、[部署别名](https://9f14172f.mathphysics-3d.pages.dev/#/topic/junior-movable-pulley)），复用 152 个既有文件，本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
@@ -100,8 +104,8 @@
 - 仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：验证 320 CSS px 可聚焦示意图左右键横移，图形、共享控制器和左右水平力/初速度控件 Tab 顺序与键盘调节、合力及状态读数联动、播放暂停和重置。未改模型、课程内容或审核字段，主题仍为 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建和完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、读屏或人工学科审核。
 
-## 下一批：初中物理固体压强主题键盘焦点回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-movable-pulley` 之后紧接 `junior-solid-pressure`。拟只为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义、读数和功能测试；不修改物理模型、课程内容或审核字段。
+## 下一批：初中物理物体的浮沉条件主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-solid-pressure` 之后紧接 `junior-object-buoyancy-condition`。拟只为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义、读数和功能测试；不修改物理模型、课程内容或审核字段。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
