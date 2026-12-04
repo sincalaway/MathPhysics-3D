@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新已发布批次：初中物理焦耳热键盘回归
+## 最新已发布批次：初中物理比热容与温度变化键盘回归
+
+仅新增 `e2e/junior-specific-heat-temperature-change-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、材料按钮、质量与升温参数的 Tab 顺序；键盘切换材料及调参后验证传入能量读数及图示可访问名称；覆盖进度端点、Enter/Space 播放暂停和重置恢复。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 283/283 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `9faf19b22148acaa40f6abc00741d38e6aeecf10` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `156d0702-3084-4dee-b839-490540ece075`，分支 `main`、源提交 `9faf19b`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)、[部署别名主题页](https://156d0702.mathphysics-3d.pages.dev/#/topic/junior-specific-heat-temperature-change)），复用 152 个既有文件、上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理焦耳热键盘回归
 
 仅新增 `e2e/junior-joule-heating-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、电流、电阻与持续时间的 Tab 顺序；方向键调参后验证电阻耗散功率、热量与 Wh 读数及图示可访问名称；覆盖进度端点、Enter/Space 播放暂停和重置恢复。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -210,7 +216,7 @@
 
 ## 历史计划：初中物理折射主题键盘回归（已完成）
 
-折射批次已按主题顺序完成并正式发布；测试范围和验证、部署记录见本页上方。其后的凸透镜、凹透镜、混联电路及焦耳热批次亦已完成；当前下一项为 `junior-specific-heat-temperature-change`（比热容与温度变化）。
+折射批次已按主题顺序完成并正式发布；测试范围和验证、部署记录见本页上方。其后的凸透镜、凹透镜、混联电路、焦耳热及比热容批次亦已完成；当前下一项为 `junior-thermal-equilibrium-mixing`（热平衡与混合）。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
