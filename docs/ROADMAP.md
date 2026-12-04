@@ -10,9 +10,13 @@
 - 发布后实测发现上一版主公式在 320 CSS px 视口被 `.formula` 隐藏裁切；此前只测页面宽度，未测公式内容。主公式缩为两行 `Δp₁+Δp₂=0`、`ΔEₖ=0`，完整个体动量变化式保留在推导和读数；主题数据与审核状态不变。
 - 严格 TypeScript、Vitest 151/948、根路径构建、完整生产预览 E2E 199/199 通过；新增 320/390/1280 px 实际 KaTeX 边界回归。代码提交 `43cca49` 已推送；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`。正式域名和部署别名弹性碰撞/冲量专项各 7/7 通过；桌面模拟视口不替代真机、读屏或学科审核。
 
-## 下一批范围：完全非弹性碰撞读数的可访问性回归
-- 只为既有碰撞主题增加自动化可访问性合同测试：检查动量/动能读数的 `aria-live` 更新、公式卡的组名及同速边界 SVG 的可访问说明；不改物理模型或新增主题。
-- 自动 DOM/Chromium 检查不代表真实屏幕阅读器审核，主题仍维持 `draft`、`lastReviewed=null`。
+## 已完成批次：完全非弹性碰撞读数的可访问性回归
+- 只为既有碰撞主题补充公式卡具名 `group`、动量/动能读数 `aria-live="polite"` 更新合同测试，并覆盖同速边界 SVG 可访问说明；不改物理模型或课程内容。主题继续为高中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。代码提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`，源提交 `bc13be6`。正式域名与[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 4/4 通过。自动 DOM/Chromium 检查不代表真实屏幕阅读器审核。
+
+## 下一批：碰撞主题键盘操作与焦点可见性回归
+- 阶段七小批次，限定既有完全非弹性碰撞页：核验 Tab 焦点顺序、质量/速度/进度滑块的方向键操作、按钮的 Enter/Space 操作，以及窄屏动画区聚焦后的横向方向键滚动；修复键盘聚焦滑块时不可见的焦点提示并加入自动化回归。
+- 不改物理模型、课程内容或审核状态；自动化键盘与 DOM 检查不替代真实键盘设备、辅助技术或人工读屏审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

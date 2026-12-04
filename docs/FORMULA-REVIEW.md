@@ -11,6 +11,9 @@
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项通过；根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致。正式域名和[部署别名](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上碰撞专项均 3/3 通过，核对默认 `ΔK=15 J`、窄屏公式/能量卡与同速 `ΔK=0 J` 边界。自动化只说明实现与数值一致，不代表课程映射、真机读屏或人工学科审核。
 
+## 工程可访问性批次：物理公式未变
+仅为既有完全非弹性碰撞主题的公式卡和动态读数补充 ARIA 合同及自动化测试；不改变 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`、适用条件、示例数值或课程审核状态。主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名与部署别名碰撞专项各 4/4 通过。自动化 DOM 合同不等同真实读屏或学科审核。
+
 ## 上一批数值复核：高中一维完全非弹性碰撞的动量变化与冲量
 取向右为正。对碰后粘连的两物体，若系统净外冲量可忽略，则共同速度 `v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`，总动量守恒。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，有 `v_f=+3 m/s`；`Δp₁=m₁(v_f−u₁)=−6 kg·m/s`，`Δp₂=m₂(v_f−u₂)=+6 kg·m/s`，故 `Δp₁+Δp₂=0`。一般地，`Δp₁+Δp₂=(m₁+m₂)v_f−(m₁u₁+m₂u₂)`，等于系统总动量变化。
 

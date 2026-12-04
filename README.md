@@ -1,10 +1,20 @@
 ## 项目状态
 
-## 最新批次：高中物理——完全非弹性碰撞的动能损失关系
+## 上一批：高中物理——完全非弹性碰撞的动能损失关系
 
 仅扩展既有高中物理草稿、不新增主题：由动量守恒得到共同速度，再比较初末系统总平动动能，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，其中 `μ=m₁m₂/(m₁+m₂)>0`。因此正质量下 `ΔK≥0`；同速 `u₁=u₂` 时损失为零。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，`Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。同速分支明确是无相对运动的代数边界，不暗示真实碰撞；不模拟形变或热声能量分配。OpenStax §8.5 支持粘连与能量比较的物理背景；约化质量恒等式在课程推导中从共同速度与动能定义导出，而不冒称该节原文给出此式。主题仍为高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名上的碰撞专项均 3/3 通过，覆盖默认 15 J、窄屏公式/动能卡边界以及同速零损失与分离小车；自动化不代表真机、读屏或学科审核。
+
+## 最新批次：完全非弹性碰撞读数的可访问性合同
+
+既有碰撞主题的核心公式卡现在有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。没有修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名碰撞专项各 4/4 通过。DOM/Chromium 自动化不等同真实屏幕阅读器审核。
+
+## 下一批计划：碰撞主题键盘操作与焦点可见性回归
+
+核验既有碰撞页键盘焦点顺序、质量/速度/进度滑块的方向键、按钮的 Enter/Space 操作，以及窄屏动画区的方向键横向滚动；修复滑块键盘焦点不可见的问题并补自动化回归，不改物理内容或审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

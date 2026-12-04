@@ -5,6 +5,10 @@
 - 交互公式卡展示当前约化质量、相对速度差和实时损失；同速边界显示分离且同速的两车与“不表示真实碰撞”说明。限定一维、碰后粘连、系统净外冲量可忽略；不扩展真实形变、热声分配或总能量去向。§8.5 用于粘连与能量变化背景，约化质量恒等式在主题内推导；[OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)用于动量守恒条件。高中分类保持，`reviewStatus=draft`、`lastReviewed=null`，教材映射与学科审核待核。
 - 严格 TypeScript 检查、Vitest 151 个文件/953 项、根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过；320/390/1280 CSS px 侧栏公式与动能关系卡均实测无溢出。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致。正式域名与[部署别名](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上碰撞专项各 3/3 通过，核对 15 J 默认损失、窄屏边界、同速零损失与不合并动画。仍为 86 条结构化记录，其中高中物理 8 条；所有记录保持草稿；自动化不替代真机/读屏或学科审核。
 
+## 已发布工程批次：完全非弹性碰撞读数的可访问性回归
+- 仅为既有碰撞主题补充公式卡具名 `group` 与 `aria-live="polite"` 动态读数合同，新增测试覆盖同速边界 SVG 可访问说明；没有新增结构化知识记录，也未改变公式、模型、课程分类或审核状态。项目仍为 86 条记录，高中物理 8 条，相关主题保持 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名和[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 4/4 通过；自动化不代表真实屏幕阅读器审核或学科审核。
+
 ## 上一批：高中物理——完全非弹性碰撞的动量变化与冲量
 - 已有交互显示 `Δp₁=m₁(v_f−u₁)`、`Δp₂=m₂(v_f−u₂)` 和系统变化 `Δp₁+Δp₂≈0`；只有该物体其他外力冲量可忽略时才将其动量变化近似解释为碰撞相互作用冲量。仍限系统净外冲量可忽略的两物体模型；不模拟真实接触、碰撞时长或力—时间过程。主题保持 `draft`、`lastReviewed=null`。
 
