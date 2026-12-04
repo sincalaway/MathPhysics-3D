@@ -53,6 +53,10 @@ describe('阶段六高中物理专属动画', () => {
     render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 1 }} progress={0.5} />);
     expect(screen.getByRole('img', { name: /碰撞：两物体粘连；物体1碰前速度 6\.0 米每秒，物体2碰前速度 1\.0 米每秒；碰前总动量 15\.00 千克米每秒，碰后总动量 15\.00 千克米每秒；共同速度 3\.00 米每秒/ })).toBeInTheDocument();
     expect(screen.getAllByText('15.00 kg·m/s')).toHaveLength(2);
+    expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 1 动量变化 Δp₁-6.00 kg·m/s');
+    expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 2 动量变化 Δp₂+6.00 kg·m/s');
+    expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('系统动量变化 Δp₁+Δp₂0.00 kg·m/s');
+    expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/物体1动量变化 -6\.00.*物体2动量变化 \+6\.00.*系统动量变化 0\.00/);
     expect(screen.getByText('37.50 J')).toBeInTheDocument();
     expect(screen.getByText('22.50 J')).toBeInTheDocument();
     expect(screen.getByText('15.00 J')).toBeInTheDocument();
@@ -62,6 +66,8 @@ describe('阶段六高中物理专属动画', () => {
     const { rerender } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 2, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);
     expect(screen.getByRole('img', { name: /共同速度 0\.00 米每秒/ })).toBeInTheDocument();
     expect(screen.getByText('v_f=0 m/s')).toBeInTheDocument();
+    expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 1 动量变化 Δp₁-8.00 kg·m/s');
+    expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 2 动量变化 Δp₂+8.00 kg·m/s');
     rerender(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 1, mass2Kg: 3, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);
     expect(screen.getByRole('img', { name: /共同速度 -2\.00 米每秒/ })).toBeInTheDocument();
     expect(screen.getByText('v_f=-2.00 m/s')).toBeInTheDocument();

@@ -47,9 +47,18 @@ describe('阶段六高中物理首批内容', () => {
     expect(energy.conditions.join(' ')).toContain('忽略空气阻力、摩擦');
     expect(energy.conditions.join(' ')).toContain('Eₚ+Eₖ=mgh₀');
     expect(momentum.animationType).toBe('momentum-conservation-2d');
-    expect(momentum.conditions.join(' ')).toContain('净外力冲量');
+    expect(momentum.conditions.join(' ')).toContain('系统净外冲量');
     expect(momentum.conditions.join(' ')).toContain('不守恒系统动能');
     expect(momentum.conditions.join(' ')).toContain('带符号');
+    expect(momentum.conditions.join(' ')).toContain('J_net,i=Δp_i');
+    expect(momentum.conditions.join(' ')).toContain('其他外力冲量可忽略');
+    expect(momentum.conditions.join(' ')).toContain('Δp₁+Δp₂≈0');
+    expect(momentum.formulaLatex).toContain('\\Delta p_1+\\Delta p_2');
+    expect(momentum.relatedTopics).toContain('senior-impulse-momentum-1d');
+    expect(momentum.exercises).toHaveLength(3);
+    expect(momentum.exercises.map(({ answer }) => answer)).toEqual(['2', '0', '-4']);
+    expect(momentum.examples[0].explanation).toContain('Δp₁=2(3−6)=−6 kg·m/s');
+    expect(momentum.sources.some((source) => source.url?.endsWith('/8-2-impulse'))).toBe(true);
     expect(elastic.animationType).toBe('elastic-collision-1d');
     expect(elastic.conditions.join(' ')).toContain('系统总平动动能守恒');
     expect(elastic.conditions.join(' ')).toContain('动量守恒单独不足以确定碰后速度');
@@ -115,8 +124,8 @@ describe('阶段六高中物理首批内容', () => {
       expect.objectContaining({ key: 'velocity2Before', min: -10, max: 2, initial: 1 }),
     ]));
     expect(momentum.conditions.join(' ')).toContain('总动量为零或为负时共同速度为零或反向');
-    expect(momentum.exercises).toHaveLength(2);
-    expect(momentum.exercises.at(-1)).toMatchObject({ answer: '0' });
+    expect(momentum.exercises).toHaveLength(3);
+    expect(momentum.exercises[1]).toMatchObject({ answer: '0' });
     expect(momentum.reviewStatus).toBe('draft');
     expect(momentum.lastReviewed).toBeNull();
   });

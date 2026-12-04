@@ -175,12 +175,21 @@ export type InelasticCollisionState = {
   momentum2Before: number;
   totalMomentumBefore: number;
   finalVelocity: number;
+  momentumChange1: number;
+  momentumChange2: number;
+  momentumChangeTotal: number;
   totalMomentumAfter: number;
   initialKineticEnergy: number;
   finalKineticEnergy: number;
   kineticEnergyLoss: number;
 };
 
+/**
+ * One-dimensional perfectly inelastic collision state. The system's net external
+ * impulse is assumed negligible during the collision; each momentum change is
+ * the net impulse on that object and only approximates the pair-contact impulse
+ * when other external impulses on that object are negligible as well.
+ */
 export function perfectlyInelasticCollisionState(
   mass1Kg: number,
   mass2Kg: number,
@@ -194,20 +203,28 @@ export function perfectlyInelasticCollisionState(
   const momentum1Before = mass1Kg * velocity1Before;
   const momentum2Before = mass2Kg * velocity2Before;
   const totalMomentumBefore = momentum1Before + momentum2Before;
-  const finalVelocity = totalMomentumBefore / (mass1Kg + mass2Kg);
-  const totalMomentumAfter = (mass1Kg + mass2Kg) * finalVelocity;
+  const totalMassKg = mass1Kg + mass2Kg;
+  const finalVelocity = totalMomentumBefore / totalMassKg;
+  const momentumChange1 = mass1Kg * (finalVelocity - velocity1Before);
+  const momentumChange2 = mass2Kg * (finalVelocity - velocity2Before);
+  const momentumChangeTotal = momentumChange1 + momentumChange2;
+  const totalMomentumAfter = totalMassKg * finalVelocity;
   const initialKineticEnergy = 0.5 * mass1Kg * velocity1Before ** 2 + 0.5 * mass2Kg * velocity2Before ** 2;
   const finalKineticEnergy = 0.5 * (mass1Kg + mass2Kg) * finalVelocity ** 2;
   const kineticEnergyLoss = 0.5 * (mass1Kg * mass2Kg / (mass1Kg + mass2Kg))
     * (velocity1Before - velocity2Before) ** 2;
-  const results = [momentum1Before, momentum2Before, totalMomentumBefore, finalVelocity,
-    totalMomentumAfter, initialKineticEnergy, finalKineticEnergy, kineticEnergyLoss];
+  const results = [momentum1Before, momentum2Before, totalMomentumBefore, totalMassKg, finalVelocity,
+    momentumChange1, momentumChange2, momentumChangeTotal, totalMomentumAfter,
+    initialKineticEnergy, finalKineticEnergy, kineticEnergyLoss];
   if (!results.every(Number.isFinite)) throw new RangeError('完全非弹性碰撞计算结果超出有限数值范围');
   return {
     momentum1Before,
     momentum2Before,
     totalMomentumBefore,
     finalVelocity,
+    momentumChange1,
+    momentumChange2,
+    momentumChangeTotal,
     totalMomentumAfter,
     initialKineticEnergy,
     finalKineticEnergy,

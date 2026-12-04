@@ -1,17 +1,18 @@
 # 开发路线图
 
-## 当前批次：既有高中物理——一维理想弹性碰撞的冲量衔接
-- 仅扩展既有高中物理草稿 `senior-elastic-collision-1d`，不新增主题：增加两物体带符号动量变化与冲量衔接，明确 `J₁=Δp₁=m₁(v₁′−u₁)`、`J₂=Δp₂=m₂(v₂′−u₂)`，单位 `kg·m/s` 与 `N·s` 等价。默认 `J₁=−14.4 N·s、J₂=+14.4 N·s`；系统净外冲量忽略时二者和在浮点误差下近零。只有各个物体外力冲量分别可忽略时，才可将各自合冲量等同于相互作用冲量。等初速度是无相对运动的退化边界，两个动量变化为零；不模拟接触或时间/力过程。保持高中物理、`draft`、`lastReviewed=null`，课程/专家审核待完成。来源可参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
-- 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。
+## 已完成批次：高中物理——完全非弹性碰撞中的动量变化与冲量
+- 在既有高中物理完全非弹性碰撞草稿上加入两物体带符号动量变化 `Δp₁=m₁(v_f−u₁)`、`Δp₂=m₂(v_f−u₂)` 和系统变化 `Δp₁+Δp₂≈0`，不新增主题。净冲量始终是作用于具体物体的冲量；只有该物体所受其他外力冲量可忽略时，才将其动量变化近似解释为碰撞相互作用冲量。保持一维、碰后粘连、系统净外冲量可忽略的条件；不模拟接触、持续时间或实际力过程。
+- 默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，共同速度 `+3 m/s`，`Δp₁=−6 kg·m/s`、`Δp₂=+6 kg·m/s`、系统变化为零；动能从 `37.5 J` 降至 `22.5 J`。保留高中物理、`draft`、`lastReviewed=null`；课程模块、教材映射与人工审核仍待完成。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)、[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
+- 严格 TypeScript、Vitest 151 个文件/951 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；新增 320/390/1280 CSS px 实际公式内容边界回归。本地自动化不等同真机、读屏、课程映射或学科审核。
 
 
 ## 已部署热修复：一维理想弹性碰撞公式窄屏裁切
 - 发布后实测发现上一版主公式在 320 CSS px 视口被 `.formula` 隐藏裁切；此前只测页面宽度，未测公式内容。主公式缩为两行 `Δp₁+Δp₂=0`、`ΔEₖ=0`，完整个体动量变化式保留在推导和读数；主题数据与审核状态不变。
 - 严格 TypeScript、Vitest 151/948、根路径构建、完整生产预览 E2E 199/199 通过；新增 320/390/1280 px 实际 KaTeX 边界回归。代码提交 `43cca49` 已推送；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`。正式域名和部署别名弹性碰撞/冲量专项各 7/7 通过；桌面模拟视口不替代真机、读屏或学科审核。
 
-## 下一批候选范围
-- 下一批扩展既有高中完全非弹性碰撞草稿 `senior-momentum-conservation-inelastic-collision`，补充两物体带符号 `Δp₁`、`Δp₂` 及其冲量衔接；不新增主题，保留一维、碰后粘连和系统净外冲量可忽略的条件。方法来源参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)、[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。当前只完成计算模型及单测首步，动画、主题说明、端到端回归和发布仍待完成。
-- 同步继续核对课程模块、教材章节和人工学科审核边界；审核未完成前保留 `draft` 与 `lastReviewed=null`，不声称课程映射已完成。
+## 下一批范围：完全非弹性碰撞的动能损失关系
+- 在同一碰撞主题中补充 `K_i−K_f=½[m₁m₂/(m₁+m₂)](u₁−u₂)²` 的推导、动画读数和边界验证；说明正质量下损失非负，且 `u₁=u₂` 时损失为零。沿用一维、碰后粘连与系统净外冲量可忽略的模型，不新增主题，不扩展真实形变或热声能量分配。来源：[OpenStax §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
+- 本批发布后立即开始此小范围；课程模块、教材章节与人工审核仍待核，完成审核前维持 `draft` 与 `lastReviewed=null`。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
@@ -180,7 +181,7 @@
 - 当前实现 8 个结构化主题：**平抛运动（水平抛出）**、**牛顿第二定律（一维恒力）**、**机械能守恒（重力势能与动能转化）**、**动量守恒（一维完全非弹性碰撞）**、**一维冲量与动量变化**、**一维理想弹性碰撞**、**匀速圆周运动与向心加速度**、**匀强电场中的带电粒子运动**；不声称覆盖完整高中物理目录。
 - 八项均有独立懒加载 SVG 动画、带参数边界检查的数值模型、公式变量与 SI 单位、适用条件、推导、数值示例、可提交练习、来源及自动测试。所有记录继续为 `draft`，`lastReviewed` 为空。
 - 平抛限定 `0≤t≤T` 且忽略空气阻力，向上为正、竖直速度为负；牛顿模型为惯性系中的恒质量/恒合力一维运动、初速度为零，带符号合力决定方向；机械能演示从静止释放、以地面为势能零点，忽略空气阻力/摩擦/转动能且不模拟碰撞。
-- 新增动量主题限定一维、碰后粘连；+x 向右，速度保留正负号，碰撞期系统净外力冲量需可忽略。计算并显示碰前/碰后总动量和动能，明确完全非弹性碰撞中动量守恒而动能通常不守恒；动画滑块范围特意保证追及/相向碰撞条件。
+- 动量主题限定一维、碰后粘连；+x 向右，速度保留正负号，碰撞期系统净外冲量需可忽略。显示总动量、个体动量变化、系统动量变化及动能；明确每个物体净冲量等于其动量变化，只有该物体其他外力冲量也可忽略时才近似视为碰撞相互作用冲量；完全非弹性碰撞中动量守恒而动能通常不守恒。
 - 新增弹性碰撞主题限理想一维前后状态；同时要求动量与总平动动能守恒，推出 `v₁′−v₂′=−(u₁−u₂)`。对相同初速度显式保持速度不变；不以图形位置判定接触，不模拟碰撞时长、形变、旋转、摩擦或声热损失。
 - 新增圆周运动主题限定半径固定、速率恒定；动画以逆时针为正、速度沿切线、向心加速度指向圆心。`F_c=ma_c` 指合径向力而非额外的一种力；`v=0` 时显示静止边界且周期未定义。
 - 新增匀强电场主题限定粒子由中线沿 +x 水平进入，电场沿 +y；输入单位为 mg/nC/N·C⁻¹ 并换算至 SI，方向由带符号 q 决定。场区固定长 0.40 m、板间距 0.080 m，只计算至首次碰板或右端出场；角点同时到达按碰板处理，不模拟反弹和场外运动；忽略重力、磁场、阻力及板端边缘效应。

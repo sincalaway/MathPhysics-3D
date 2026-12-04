@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, leverBalanceState, linearValue, liquidPressureState, ohmicCurrent, reflectionAngle, uniformDistance } from './physics';
+import { archimedesBuoyancyState, cuboidVolume, densityGramsPerCubicCentimeter, leverBalanceState, linearValue, liquidPressureState, ohmicCurrent, perfectlyInelasticCollisionState, reflectionAngle, uniformDistance } from './physics';
 
 describe('阶段一数值模型', () => {
   it('计算长方体体积，且正方体是三条棱相等的特例', () => {
@@ -108,5 +108,45 @@ describe('杠杆平衡条件数值模型', () => {
     expect(() => leverBalanceState(1, 0, 2, 1)).toThrow(RangeError);
     expect(() => leverBalanceState(Number.NaN, 1, 2, 1)).toThrow(RangeError);
     expect(() => leverBalanceState(Number.MAX_VALUE, 2, 1, 1)).toThrow(RangeError);
+  });
+});
+
+describe('完全非弹性碰撞数值模型', () => {
+  it('计算共同速度以及两物体带符号动量变化和总变化', () => {
+    const state = perfectlyInelasticCollisionState(2, 3, 6, 1);
+
+    expect(state.finalVelocity).toBe(3);
+    expect(state.momentumChange1).toBe(-6);
+    expect(state.momentumChange2).toBe(6);
+    expect(state.momentumChangeTotal).toBe(0);
+    expect(state.totalMomentumAfter).toBeCloseTo(state.totalMomentumBefore, 12);
+    expect(state.momentumChangeTotal).toBeCloseTo(state.totalMomentumAfter - state.totalMomentumBefore, 12);
+  });
+
+  it('覆盖相向运动后静止、同速零变化和反向符号', () => {
+    const opposing = perfectlyInelasticCollisionState(2, 2, 4, -4);
+    expect(opposing.finalVelocity).toBe(0);
+    expect(opposing.momentumChange1).toBe(-8);
+    expect(opposing.momentumChange2).toBe(8);
+    expect(opposing.momentumChangeTotal).toBe(0);
+
+    const sameSpeed = perfectlyInelasticCollisionState(2, 3, -2, -2);
+    expect(sameSpeed.finalVelocity).toBe(-2);
+    expect(sameSpeed.momentumChange1).toBe(0);
+    expect(sameSpeed.momentumChange2).toBe(0);
+    expect(sameSpeed.momentumChangeTotal).toBe(0);
+
+    const reversed = perfectlyInelasticCollisionState(2, 2, -4, 4);
+    expect(reversed.finalVelocity).toBe(0);
+    expect(reversed.momentumChange1).toBe(8);
+    expect(reversed.momentumChange2).toBe(-8);
+    expect(reversed.momentumChangeTotal).toBe(0);
+  });
+
+  it('拒绝非有限输入或溢出的动量变化结果', () => {
+    expect(() => perfectlyInelasticCollisionState(0, 1, 1, 0)).toThrow(RangeError);
+    expect(() => perfectlyInelasticCollisionState(1, 1, Number.NaN, 0)).toThrow(RangeError);
+    expect(() => perfectlyInelasticCollisionState(Number.MAX_VALUE, Number.MAX_VALUE, 1, 0)).toThrow(RangeError);
+    expect(() => perfectlyInelasticCollisionState(1, 1, Number.MAX_VALUE, -Number.MAX_VALUE)).toThrow(RangeError);
   });
 });

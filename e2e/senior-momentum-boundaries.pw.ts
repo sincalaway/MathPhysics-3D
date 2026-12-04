@@ -12,6 +12,9 @@ test('动量主题可观察总动量为零时碰后静止的边界', async ({ pa
   await progress.fill('1');
   await expect(page.locator('svg[role="img"]')).toHaveAttribute('aria-label', /碰后：共同运动.*碰前总动量 0\.00 千克米每秒，碰后总动量 0\.00 千克米每秒；共同速度 0\.00 米每秒/);
   await expect(page.getByText('v_f=0 m/s')).toBeVisible();
+  await expect(page.getByTestId('momentum-collision-readouts')).toContainText('-8.00 kg·m/s');
+  await expect(page.getByTestId('momentum-collision-readouts')).toContainText('+8.00 kg·m/s');
+  await expect(page.getByTestId('momentum-collision-readouts')).toContainText('0.00 kg·m/s');
   await expect(page.getByText(/动能一般不守恒/)).toBeVisible();
 });
 
@@ -28,4 +31,35 @@ test('动量主题可显示负共同速度并提交相向碰撞练习', async ({
   await form.getByLabel('练习答案').fill('0');
   await form.getByRole('button', { name: '检查答案' }).click();
   await expect(form.getByRole('status')).toContainText('答对了');
+  const impulseForm = page.locator('form').filter({ has: page.locator('#answer-senior-momentum-conservation-inelastic-collision-3') });
+  await impulseForm.getByLabel('练习答案').fill('-4');
+  await impulseForm.getByRole('button', { name: '检查答案' }).click();
+  await expect(impulseForm.getByRole('status')).toContainText('答对了');
+});
+
+test('默认读数显示两物体动量变化，冲量条件明确且核心公式不在窄屏裁切', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/#/topic/senior-momentum-conservation-inelastic-collision');
+  await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
+  const formula = page.locator('.formula-card .formula');
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const formulaBox = await formula.boundingBox();
+    const mathBox = await formula.locator('.katex-display .katex').boundingBox();
+    const overflow = await formula.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(formulaBox, `formula container at ${width}px`).not.toBeNull();
+    expect(mathBox, `rendered equation at ${width}px`).not.toBeNull();
+    expect(mathBox!.x, `equation left edge at ${width}px`).toBeGreaterThanOrEqual(formulaBox!.x - 1);
+    expect(mathBox!.x + mathBox!.width, `equation right edge at ${width}px`).toBeLessThanOrEqual(formulaBox!.x + formulaBox!.width + 1);
+    expect(overflow, `hidden equation overflow at ${width}px`).toBeLessThanOrEqual(1);
+    const pageWidth = await page.locator('body').evaluate((element) => element.scrollWidth);
+    expect(pageWidth, `page width at ${width}px`).toBeLessThanOrEqual(width);
+  }
+  const readouts = page.getByTestId('momentum-collision-readouts');
+  await expect(readouts).toContainText('-6.00 kg·m/s');
+  await expect(readouts).toContainText('+6.00 kg·m/s');
+  await expect(readouts).toContainText('0.00 kg·m/s');
+  await expect(page.locator('svg[role="img"]')).toHaveAttribute('aria-label', /物体1动量变化 -6\.00.*物体2动量变化 \+6\.00.*系统动量变化 0\.00/);
+  await expect(page.getByText(/只有该物体所受其他外力冲量也可忽略时/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /一维冲量与动量变化/ })).toBeVisible();
 });

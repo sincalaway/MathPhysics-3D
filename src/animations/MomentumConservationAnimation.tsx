@@ -6,6 +6,11 @@ function format(value: number, digits = 2): string {
   return stable.toFixed(digits);
 }
 
+function formatSigned(value: number, digits = 2): string {
+  const stable = Math.abs(value) < 0.0005 ? 0 : value;
+  return stable > 0 ? `+${stable.toFixed(digits)}` : stable.toFixed(digits);
+}
+
 function Cart({ x, colorClass, label, velocity, markerId }: {
   x: number;
   colorClass: string;
@@ -49,7 +54,7 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
   const mergedX = mergedCenter - 48;
   const finalArrowLength = Math.min(52, Math.abs(state.finalVelocity) * 7);
   const finalArrowEnd = mergedCenter + Math.sign(state.finalVelocity) * finalArrowLength;
-  const ariaLabel = `一维完全非弹性碰撞，${phase}；物体1碰前速度 ${format(velocity1Before, 1)} 米每秒，物体2碰前速度 ${format(velocity2Before, 1)} 米每秒；碰前总动量 ${format(state.totalMomentumBefore)} 千克米每秒，碰后总动量 ${format(state.totalMomentumAfter)} 千克米每秒；共同速度 ${format(state.finalVelocity)} 米每秒；碰前动能 ${format(state.initialKineticEnergy)} 焦耳，碰后动能 ${format(state.finalKineticEnergy)} 焦耳`;
+  const ariaLabel = `一维完全非弹性碰撞，${phase}；物体1碰前速度 ${format(velocity1Before, 1)} 米每秒，物体2碰前速度 ${format(velocity2Before, 1)} 米每秒；碰前总动量 ${format(state.totalMomentumBefore)} 千克米每秒，碰后总动量 ${format(state.totalMomentumAfter)} 千克米每秒；共同速度 ${format(state.finalVelocity)} 米每秒；物体1动量变化 ${formatSigned(state.momentumChange1)} 千克米每秒，物体2动量变化 ${formatSigned(state.momentumChange2)} 千克米每秒，系统动量变化 ${formatSigned(state.momentumChangeTotal)} 千克米每秒；碰前动能 ${format(state.initialKineticEnergy)} 焦耳，碰后动能 ${format(state.finalKineticEnergy)} 焦耳`;
 
   return (
     <div className="senior-physics-stage" role="region" aria-label="动量守恒碰撞图，可横向滚动查看；聚焦后使用左右方向键" tabIndex={0}>
@@ -81,14 +86,17 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
         </g>}
         <text x="350" y="238" textAnchor="middle" className="senior-physics-caption">进度展示碰前 → 粘连 → 碰后，不代表实际碰撞持续时间或位移比例</text>
       </svg>
-      <div className="senior-physics-readouts momentum-readouts" aria-live="polite">
+      <div className="senior-physics-readouts momentum-readouts" data-testid="momentum-collision-readouts" aria-live="polite">
         <div><span>总动量 · 碰前</span><strong>{format(state.totalMomentumBefore)} kg·m/s</strong></div>
         <div><span>总动量 · 碰后</span><strong>{format(state.totalMomentumAfter)} kg·m/s</strong></div>
+        <div><span>物体 1 动量变化 Δp₁</span><strong>{formatSigned(state.momentumChange1)} kg·m/s</strong></div>
+        <div><span>物体 2 动量变化 Δp₂</span><strong>{formatSigned(state.momentumChange2)} kg·m/s</strong></div>
+        <div><span>系统动量变化 Δp₁+Δp₂</span><strong>{formatSigned(state.momentumChangeTotal)} kg·m/s</strong></div>
         <div><span>动能 · 碰前</span><strong>{format(state.initialKineticEnergy)} J</strong></div>
         <div><span>动能 · 碰后</span><strong>{format(state.finalKineticEnergy)} J</strong></div>
         <div><span>动能减少量</span><strong>{format(state.kineticEnergyLoss)} J</strong></div>
       </div>
-      <p className="senior-physics-note">系统净外力冲量可忽略时总动量守恒；粘连后共同运动，动能一般不守恒。箭头表示带符号速度方向，画面为示意而非按真实碰撞时间和空间尺度绘制。</p>
+      <p className="senior-physics-note">系统净外冲量可忽略时总动量守恒；每个物体的 Δp 是其净冲量，只有该物体所受其他外力冲量也可忽略时，才可近似视为两物体间的碰撞相互作用冲量 J₁、J₂（1 N·s=1 kg·m/s）。粘连后共同运动，动能一般不守恒。箭头表示带符号速度方向，画面不按真实碰撞时间和空间尺度绘制。</p>
     </div>
   );
 }

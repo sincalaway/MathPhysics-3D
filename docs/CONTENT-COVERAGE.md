@@ -1,8 +1,12 @@
 # 知识内容覆盖清单
 
-## 当前批次：既有高中物理——一维理想弹性碰撞的冲量衔接
-- 仅扩展既有高中物理草稿 `senior-elastic-collision-1d`，不新增主题：在原有一维理想弹性碰撞模型上加入两物体带符号动量变化与冲量衔接，使用 `J₁=Δp₁=m₁(v₁′−u₁)`、`J₂=Δp₂=m₂(v₂′−u₂)`。默认 `J₁=−14.4 N·s、J₂=+14.4 N·s`；系统净外冲量忽略时二者和在浮点误差下近零。只有各个物体外力冲量分别可忽略时，才可将各自合冲量等同于相互作用冲量。等初速度是无相对运动的退化边界，两个动量变化为零；不模拟接触或时间/力过程。物理关系可参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。主题保持高中物理 `draft`、`lastReviewed=null`，课程/专家审核待完成。
-- 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。
+## 已发布批次：高中物理——完全非弹性碰撞的动量变化与冲量
+- 只扩展既有高中物理完全非弹性碰撞草稿，不新增知识点。定义 `Δp₁=m₁(v_f−u₁)`、`Δp₂=m₂(v_f−u₂)`；系统净外冲量可忽略时二者之和近似为零。每个物体的净冲量等于其动量变化；只有该物体其他外力冲量也可忽略时，才将其近似称为碰撞相互作用冲量。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，`v_f=+3 m/s`、`Δp₁=−6 kg·m/s`、`Δp₂=+6 kg·m/s`；动能从 `37.5 J` 降至 `22.5 J`。
+- 范围仍是一维、碰后粘连和碰撞期系统净外冲量可忽略；不模拟接触、真实碰撞时长或力—时间过程。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)、[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。高中物理分类不变，主题保持 `draft`、`lastReviewed=null`；课程映射与学科审核待核。
+- 严格 TypeScript、Vitest 151 个文件/951 项、根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过；320/390/1280 CSS px 公式真实边界均纳入回归。当前总计仍为 86 条结构化记录，其中高中物理 8 条；所有记录仍为草稿。
+
+## 下一批候选：完全非弹性碰撞的动能损失关系
+- 在同一主题中补充 `K_i−K_f=½[m₁m₂/(m₁+m₂)](u₁−u₂)²` 的推导与可交互解释，验证动能损失非负，并在 `u₁=u₂` 时为零；不新增主题或扩展至真实能量转化过程。参考 [OpenStax §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
 
 ## 显示修复：一维理想弹性碰撞公式窄屏裁切
 - 既有条目的过长主公式曾在 320 CSS px 视口被公式框隐藏裁切。现改为两行守恒关系 `Δp₁+Δp₂=0` 与 `ΔEₖ=0`；个体 `Δpᵢ=mᵢ(vᵢ′−uᵢ)` 定义和适用条件仍完整保留在主题内容中。该修复不新增结构化记录，不改变高中物理分类、课程映射状态或审核状态；当前仍为 86 条记录，其中高中物理 8 条，所有记录保持草稿。
@@ -196,7 +200,7 @@
 | `senior-horizontal-projectile` | 平抛运动（水平抛出） | 高中物理主题；高中必修2 2.2.2 材料已登记，教材/现行标准逐条映射待核 | `x=v₀t`；`y=h₀−gt²/2`；`vₓ=v₀`；`vᵧ=−gt` | 草稿 | 独立分解水平/竖直运动，限落地前；同一比例尺图例、从抛出点出发的位移分解辅助线、v₀=0 不绘制水平箭头；3 道练习 |
 | `senior-newton-second-law` | 牛顿第二定律（一维恒力） | 高中物理主题；模块与教材版本待映射 | `Fₙₑₜ=ma`；静止起始时 `v=at`、`Δx=at²/2` | 草稿 | 显示带符号力、加速度、速度和位移；1 道练习 |
 | `senior-mechanical-energy-conservation` | 机械能守恒：重力势能与动能转化 | 高中物理主题；模块与教材版本待映射 | `Eₚ=mgh`；`Eₖ=mv²/2`；理想模型中 `Eₚ+Eₖ=mgh₀` | 草稿 | 从静止下落，显示势能、动能与向下速度；1 道练习 |
-| `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f` | 草稿 | 两车接近并粘连；显示碰前/碰后总动量、动能；1 道练习 |
+| `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f`；`Δpᵢ=mᵢ(v_f−uᵢ)`；`Δp₁+Δp₂≈0` | 草稿 | 两车粘连；显示系统总动量、每个物体与系统的动量变化、动能；明确冲量适用条件；3 道练习；本批自动化验收 200/200 |
 | `senior-impulse-momentum-1d` | 一维冲量与动量变化 | 高中物理（课程模块与教材版本待映射） | `J=F_avgΔt=Δp=m(v_f−v_i)`；`p=mv`；`v_f=v_i+J/m` | 草稿 | 单个恒质量物体的一维带符号平均合外力—时间矩形；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`；零时长平均合力不定义，零合力不代表静止；四道练习；本批本地 198/198 E2E 通过；已推送并部署，线上专项两处各 3/3 通过 |
 | `senior-elastic-collision-1d` | 一维理想弹性碰撞 | 高中物理主题；课程模块与教材版本待映射 | `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；`½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`；`v₁′−v₂′=−(u₁−u₂)` | 草稿 | 专属 SVG 碰前/碰后状态对照；显示两项守恒量与相对速度反向，不判定位置接触或模拟碰撞过程；3 道练习；来源 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension) |
 | `senior-uniform-circular-motion` | 匀速圆周运动与向心加速度 | 高中物理主题；模块与教材版本待映射 | `a_c=v²/r=ω²r`；`F_c=ma_c`；`ω=v/r` | 草稿 | 圆轨迹、切向速度与向心加速度矢量；1 道练习 |

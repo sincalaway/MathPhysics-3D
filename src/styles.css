@@ -499,7 +499,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .electric-vector-label { fill: #e7edf4; font-size: 10px; }
 .electric-field-readouts { grid-template-columns: repeat(5,minmax(0,1fr)); }
 @media (max-width: 760px) { .electric-field-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-.momentum-readouts { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.momentum-readouts { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .momentum-cart-one { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 1.8; }.momentum-cart-two { fill: rgba(162,153,255,.18); stroke: #a299ff; stroke-width: 1.8; }.momentum-cart-merged { fill: rgba(237,200,121,.2); stroke: #edc879; stroke-width: 2; }.momentum-wheel { fill: #182535; stroke: #b6c7d2; stroke-width: 2; }.momentum-velocity { stroke: #70d8c0; stroke-width: 2.2; }.momentum-velocity--final { stroke: #edc879; }
 .elastic-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .elastic-collision-panel { fill: rgba(115,200,255,.035); stroke: rgba(145,166,183,.28); stroke-width: 1; }
