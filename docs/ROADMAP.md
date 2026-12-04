@@ -48,8 +48,8 @@
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 225/225 通过；平抛专项本地、正式域名、部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`，源提交 `8cc8c19`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上 HTTP 200；保留既有 Zod 注释提示及超过 500 kB 的分块警告。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
 ## 下一批：初中物理密度主题键盘焦点回归
-- 高中物理目录的 8 个主题目前均有独立键盘专项；按下一课程目录顺序，候选为现有 `junior-density`，其已有测量示意图与两个参数滑块尚无独立键盘 E2E。
-- 仅核验既有图形区、共享控制器、质量/体积参数滑块与窄屏键盘横移；不改密度公式、物理模型、课程分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
+- 高中物理 8 个主题现均有独立键盘专项；按下一课程目录顺序，候选为尚无专门键盘 E2E 的 `junior-density`。其 SVG 会随容器缩放且不需横向滚动，不给静态图形额外增加 Tab 停靠点。
+- 仅核验共享播放控制、进度、质量/体积滑块的 Tab 顺序与键盘操作，并检查窄屏没有页面横向溢出；不改密度公式、物理模型、课程分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
