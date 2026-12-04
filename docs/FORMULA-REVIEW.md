@@ -5,7 +5,7 @@
 
 默认例 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s`：`J=(+10)(0.8)=+8 N·s`，`p_i=2(−3)=−6 kg·m/s`，`p_f=−6+8=+2 kg·m/s`，`v_f=2/2=+1 m/s`。`1 N·s=1 kg·m/s`。零时长只作为退化边界，令 `J=0、Δp=0、v_f=v_i`；此时区间平均合外力不定义，不能用 `Δp/Δt` 反推。`F_avg=0` 只表示零冲量和动量不变，不代表物体静止。关系参考 [OpenStax《College Physics 2e》§8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)；记录为高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本及学科审核待核。
 
-本地验证通过：严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 198/198。数值复核与自动化不构成课程映射或学科审核；本批尚未提交、推送或部署。
+本地验证通过：严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 198/198。代码提交 `e8ba78a` 已推送公开 `main`；Cloudflare Pages Production 部署 `d8101387-0591-4c3e-955f-ed93eabe58b8`，正式域名和部署别名线上专项各 3/3 通过。数值复核与自动化不构成课程映射或学科审核。
 
 ## 上一批数值复核：高中一维理想弹性碰撞
 取向右为正，令两物体质量 `m₁,m₂>0`、碰前速度为带符号的 `u₁,u₂`，碰后速度为 `v₁′,v₂′`。若碰撞期间系统净外部冲量可忽略，则 `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；再限于一维理想弹性碰撞，总平动动能满足 `½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`。联立可得 `v₁′=((m₁−m₂)u₁+2m₂u₂)/(m₁+m₂)`、`v₂′=(2m₁u₁+(m₂−m₁)u₂)/(m₁+m₂)`。

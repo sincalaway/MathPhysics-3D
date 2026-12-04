@@ -1,8 +1,8 @@
 # 开发路线图
 
-## 当前批次：高中物理——一维冲量与动量变化（已完成实现，未推送/部署）
+## 当前批次：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
-- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整生产预览 Chromium E2E 198/198 通过；本批仅更新实现与文档，尚未提交、推送或部署。
+- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整生产预览 Chromium E2E 198/198 通过；代码提交 `e8ba78a` 已推送公开 `main`；Cloudflare Pages Production 部署 `d8101387-0591-4c3e-955f-ed93eabe58b8`，源提交 `e8ba78a`。正式域名及部署别名线上冲量专项各 3/3 通过：默认读数、负冲量、停下、零时长和零力边界，以及四道练习。自动化不等于真机、触控、读屏、课程映射或学科审核。
 
 ## 下一批候选范围
 - 优先对本批冲量主题与既有一维完全非弹性/理想弹性碰撞主题做高中课程模块、教材章节和人工学科复核，确认符号约定、边界叙述和主题间衔接。

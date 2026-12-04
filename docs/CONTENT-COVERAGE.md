@@ -2,7 +2,7 @@
 
 ## 当前批次：高中物理——一维冲量与动量变化
 - 新增高中物理草稿 `senior-impulse-momentum-1d`：限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avg Δt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`。默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长只作为 `J=0、Δp=0` 边界，平均合力未定义；零合力只表示动量不变，不代表静止。主题保持 `draft`、`lastReviewed=null`，课程映射与学科审核待核；物理关系参照 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
-- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整 Production 预览 Chromium E2E 198/198 通过。本批尚未提交、推送或部署；自动化不等同真机、触控、读屏、课程映射或学科审核。
+- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整 Production 预览 Chromium E2E 198/198 通过。代码提交 `e8ba78a` 已推送公开 `main`，Cloudflare Pages Production 部署 `d8101387-0591-4c3e-955f-ed93eabe58b8`；正式域名和部署别名线上专项各 3/3 通过；自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 ## 上一批：高中物理——一维理想弹性碰撞
 - 新增高中物理草稿 `senior-elastic-collision-1d`：在一维系统碰撞期间净外部冲量可忽略、总平动动能守恒的理想化模型中，联立动量与动能守恒求碰后速度，并推出相对速度反向。默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；前后动量均 `7 kg·m/s`、动能均 `26.5 J`。相同初速度分支精确保持不变；主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。物理关系参照 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)；§8.4 还指出宏观碰撞通常只是近似弹性，本条目采用理想模型。
@@ -189,7 +189,7 @@
 | `senior-newton-second-law` | 牛顿第二定律（一维恒力） | 高中物理主题；模块与教材版本待映射 | `Fₙₑₜ=ma`；静止起始时 `v=at`、`Δx=at²/2` | 草稿 | 显示带符号力、加速度、速度和位移；1 道练习 |
 | `senior-mechanical-energy-conservation` | 机械能守恒：重力势能与动能转化 | 高中物理主题；模块与教材版本待映射 | `Eₚ=mgh`；`Eₖ=mv²/2`；理想模型中 `Eₚ+Eₖ=mgh₀` | 草稿 | 从静止下落，显示势能、动能与向下速度；1 道练习 |
 | `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f` | 草稿 | 两车接近并粘连；显示碰前/碰后总动量、动能；1 道练习 |
-| `senior-impulse-momentum-1d` | 一维冲量与动量变化 | 高中物理（课程模块与教材版本待映射） | `J=F_avgΔt=Δp=m(v_f−v_i)`；`p=mv`；`v_f=v_i+J/m` | 草稿 | 单个恒质量物体的一维带符号平均合外力—时间矩形；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`；零时长平均合力不定义，零合力不代表静止；四道练习；本批本地 198/198 E2E 通过，尚未推送或部署 |
+| `senior-impulse-momentum-1d` | 一维冲量与动量变化 | 高中物理（课程模块与教材版本待映射） | `J=F_avgΔt=Δp=m(v_f−v_i)`；`p=mv`；`v_f=v_i+J/m` | 草稿 | 单个恒质量物体的一维带符号平均合外力—时间矩形；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`；零时长平均合力不定义，零合力不代表静止；四道练习；本批本地 198/198 E2E 通过；已推送并部署，线上专项两处各 3/3 通过 |
 | `senior-elastic-collision-1d` | 一维理想弹性碰撞 | 高中物理主题；课程模块与教材版本待映射 | `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；`½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`；`v₁′−v₂′=−(u₁−u₂)` | 草稿 | 专属 SVG 碰前/碰后状态对照；显示两项守恒量与相对速度反向，不判定位置接触或模拟碰撞过程；3 道练习；来源 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension) |
 | `senior-uniform-circular-motion` | 匀速圆周运动与向心加速度 | 高中物理主题；模块与教材版本待映射 | `a_c=v²/r=ω²r`；`F_c=ma_c`；`ω=v/r` | 草稿 | 圆轨迹、切向速度与向心加速度矢量；1 道练习 |
 | `senior-uniform-electric-field-particle-motion` | 匀强电场中的带电粒子运动 | 高中物理主题；模块与教材版本待映射 | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 草稿 | 平行板间带符号抛物线轨迹；只到首次碰板/右端出场；1 道练习 |
