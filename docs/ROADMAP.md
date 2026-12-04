@@ -1,7 +1,12 @@
 # 开发路线图
 
-## 下一批：初中物理熔化潜热主题键盘回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，热平衡与混合之后为既有 `junior-latent-heat-of-fusion`。下一批仅新增有界 Playwright 键盘 E2E，核对现有键盘控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+## 下一批：初中物理固体线膨胀主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，熔化潜热之后为既有 `junior-linear-thermal-expansion`。下一批仅新增有界 Playwright 键盘 E2E，核对现有键盘控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+
+## 已完成阶段七小批次：初中物理熔化潜热主题键盘回归
+- 仅新增 `e2e/junior-latent-heat-of-fusion-keyboard.pw.ts` 两项有界键盘回归：按真实 Tab 顺序核对播放、重置、速度、进度和初始冰质量；方向键调节速度、进度和质量后验证潜热读数、推导步骤及 SVG 可访问名称；覆盖 Home/End 进度端点、Enter/Space 播放暂停和重置恢复。 未改应用实现、物理内容、公式、模型、课程或审核字段，主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 287/287 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `39da61b077965a0a375968c90a98558c2cdd9891` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `8014e96e-25ed-4ce5-9dd9-f48a12c78b81`，环境 Production、分支 `main`、源提交 `39da61b`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-latent-heat-of-fusion)、[部署别名主题页](https://8014e96e.mathphysics-3d.pages.dev/#/topic/junior-latent-heat-of-fusion)），复用 152 个既有文件、上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 
 ## 已完成阶段七小批次：初中物理热平衡与混合主题键盘回归
 - 仅新增 `e2e/junior-thermal-equilibrium-mixing-keyboard.pw.ts` 两项有界键盘回归：按真实 Tab 顺序核对播放、重置、速度、进度及四个热平衡参数控件；方向键调节质量和温度后验证共同温度、热量读数及 SVG 可访问名称；覆盖进度端点、推导步骤与公式、Enter/Space 播放暂停和重置恢复。 未改应用实现、物理内容、公式、模型、课程或审核字段，主题仍为 `draft`、`lastReviewed=null`。
