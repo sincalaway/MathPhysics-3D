@@ -6,7 +6,7 @@
 
 仅更新既有高中主题 `senior-horizontal-projectile`：不新增“初中平抛”或其他知识记录；分类保持高中物理，审核状态保持 `draft`、`lastReviewed=null`。明确显示水平速度分量 `vₓ`，以统一比例尺和图例区分理想轨迹、位移分解辅助线及速度分量；辅助线从抛出点起算且不冒充运动轨迹，`v₀=0` 时不绘制向右速度箭头，并补充速度分量和零水平速度练习。课程材料参考[华东师范大学托管的普通高中物理标准材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)中高中必修2第 2.2.2 节；具体现行标准、教材版本与学科审核仍待核。
 
-本批严格 TypeScript 检查、Vitest 147 个文件/929 项、根路径 Production 构建与完整生产预览 Chromium E2E 190/190 通过；含平抛专项 3/3、320 px 窄屏、零水平速度边界和三道练习提交。提交推送及 Cloudflare Pages Production 发布验收待完成。自动化不等同真机触控、读屏、课程映射或学科审核。
+本批严格 TypeScript 检查、Vitest 147 个文件/929 项、根路径 Production 构建与完整生产预览 Chromium E2E 190/190 通过；含平抛专项 3/3、320 px 窄屏、零水平速度边界和三道练习提交。代码提交 `29b6e8f` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `8aac9102-0ef2-44fa-a86f-d97132de779c`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。正式域名和别名线上平抛专项各 3/3 通过，浏览器核对高中分类、草稿提示与中途读数 `t=1.00 s、x=10.00 m、y=14.70 m、vₓ=10.00 m/s、vᵧ=−9.80 m/s`。构建保留既有 Zod 注释和大分块警告；自动化不等同真机触控、读屏、课程映射或学科审核。
 
 ## 上一批：竖直上抛——最高点返回抛出高度
 

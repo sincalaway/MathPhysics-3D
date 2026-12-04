@@ -1,9 +1,9 @@
 # 知识内容覆盖清单
 
-## 当前批次：既有高中平抛主题的可视化小改进（待 Production 发布）
+## 当前批次：既有高中平抛主题的可视化小改进（已部署）
 不新增知识记录；仅改进既有高中物理草稿 `senior-horizontal-projectile`，保留高中分类、`draft` 与 `lastReviewed=null`。补充 `vₓ` 读数和练习、同一比例尺与图例、从抛出点出发的位移分解辅助线说明，并在 `v₀=0` 时不画水平速度箭头。高中必修2第 2.2.2 节参照[华东师范大学托管材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)；课程版本/教材映射和学科审核仍待核。
 
-严格 TypeScript、Vitest 147 个文件/929 项、根路径 Production 构建及完整生产预览 E2E 190/190 通过（含平抛专项 3/3、320 px 窄屏、零水平速度和练习提交）。推送及 Cloudflare Pages Production 部署待完成。自动化不等同真机、触控、读屏、课程映射或学科审核。
+严格 TypeScript、Vitest 147 个文件/929 项、根路径 Production 构建及完整生产预览 E2E 190/190 通过（含平抛专项 3/3、320 px 窄屏、零水平速度和练习提交）。代码提交 `29b6e8f` 已推送公开 `main`，Cloudflare Pages Production 部署 `8aac9102-0ef2-44fa-a86f-d97132de779c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)与[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)线上专项各 3/3 通过，浏览器核对高中分类、草稿及默认参数中途读数。自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 ## 上一批：竖直上抛——最高点返回抛出高度（已正式部署）
 新增初中物理草稿 `junior-vertical-upward-descent`。向上为正，取最高点后的时间参数 `τ`，使用 `a=−g`、`h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`；忽略空气阻力，不含地面、碰撞或反弹。记录为 `draft`、`lastReviewed=null`，课程/学科审核待完成。

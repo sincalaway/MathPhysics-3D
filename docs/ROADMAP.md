@@ -1,9 +1,9 @@
 # 开发路线图
 
-## 当前批次：既有高中平抛主题的可视化小改进（待 Production 发布）
+## 当前批次：既有高中平抛主题的可视化小改进（已部署）
 - 不新增知识记录，也不创建“初中平抛”主题；仅改进 `senior-horizontal-projectile`。分类仍为高中物理，`reviewStatus='draft'`、`lastReviewed=null`，课程模块/教材映射与学科审核仍待核。
 - 完善 `vₓ` 读数及分量练习；统一图形比例尺并标注图例，明确从抛出点作位移分解辅助线且不是额外轨迹；`v₀=0` 时不显示向右速度箭头。高中必修2第 2.2.2 节参考材料来自[华东师范大学托管 PDF](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)，仅供课程映射待核，不表示已审核。
-- 严格 TypeScript、Vitest 147 文件/929 项、根路径 Production 构建及完整生产预览 Chromium E2E 190/190 通过；其中平抛专项 3/3，覆盖 320 px、零水平速度和三道练习提交。推送及 Cloudflare Pages Production 验收待完成。
+- 严格 TypeScript、Vitest 147 文件/929 项、根路径 Production 构建及完整生产预览 Chromium E2E 190/190 通过；其中平抛专项 3/3，覆盖 320 px、零水平速度和三道练习提交。代码提交 `29b6e8f33ed9d0eecca8b0aae29e30592a02a8a8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `8aac9102-0ef2-44fa-a86f-d97132de779c`，源提交 `29b6e8f`。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)与[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)的线上专项各 3/3 通过；浏览器核对高中分类、草稿提示与默认参数下中途读数 `t=1.00 s、x=10.00 m、y=14.70 m、vₓ=10.00 m/s、vᵧ=−9.80 m/s`。构建保留 Zod 注释和大分块警告；自动化不等同真机触控、读屏、课程映射或学科审核。
 
 ## 上一批：竖直上抛——最高点返回抛出高度（已部署）
 - 新增独立初中物理草稿 `junior-vertical-upward-descent`；代码现有 84 条结构化记录，其中初中物理 44 条。取竖直向上为正，`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅计算从最高点到返回抛出高度的 `0≤τ≤v₀/g`，不模拟地面、碰撞、反弹或空气阻力。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度的总时间约 `4.08 s`、速度 `−20 m/s`。记录仍为 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待核。
