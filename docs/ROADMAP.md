@@ -72,8 +72,12 @@
 - 仅新增 `e2e/junior-liquid-pressure-keyboard.pw.ts` 三项键盘回归：验证共享播放/重置/速度/进度、液体密度和目标深度的 Tab 顺序、焦点、键盘调节和压强读数同步，以及播放/暂停/重置 Enter/Space、320 CSS px 窄屏图形与页面布局。未修改液体压强公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 243/243 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `6d57abf609b63ddd5e35e36092f838353ff7d50c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6f52c6fb-4d2a-4496-aad5-39b9d54914dd`，源提交 `6d57abf`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)、[部署别名](https://6f52c6fb.mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)），沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
 
-## 下一批：初中物理杠杆平衡主题键盘焦点回归
-- 按初中物理目录顺序，紧邻候选为 `junior-lever-balance`；拟验证可聚焦宽图、共享控制器和四个力/力臂滑块的 Tab 顺序、键盘操作与力矩读数联动，以及窄屏横向查看，不改公式、模型、课程字段或审核状态。
+## 已完成阶段七小批次：初中物理杠杆平衡主题键盘焦点回归
+- 仅新增 `e2e/junior-lever-balance-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 下具名杠杆图可聚焦、焦点可见并可左右键横移；核对播放、重置、速度、进度与四个力/力臂滑块的实际 Tab 顺序、键盘调节和力矩读数联动；覆盖播放/暂停/重置 Enter/Space 操作及参数恢复。未改公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 245/245 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `eac429e9add98da9bf9f7820caece16787b221b4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fcf53771-3db4-45c4-9fc8-f66c768caf46`，源提交 `eac429e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-lever-balance)、[部署别名](https://fcf53771.mathphysics-3d.pages.dev/#/topic/junior-lever-balance)），复用 152 个既有文件。既有 Zod 注释提示和超过 500 kB 的分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 下一批：初中物理机械功主题键盘操作与焦点回归
+- 紧随杠杆平衡的目录条目为 `junior-mechanical-work`；仅拟新增键盘 E2E，验证播放/重置/速度/进度及力、位移控件的 Tab 顺序、方向键调节和累计功读数联动，按钮 Enter/Space 操作与窄屏页面布局。不改 `W=Fs`、现有范围/模型、课程记录或审核状态；执行前以组件现状核对图形可聚焦策略。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

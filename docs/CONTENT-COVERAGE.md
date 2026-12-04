@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
 
+## 最新已发布工程批次：初中物理杠杆平衡键盘回归
+仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改力矩公式、动画/物理模型、课程内容/分类或审核字段；`junior-lever-balance` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 245/245 通过；杠杆专项本地、正式域名及部署别名各 2/2，两处 HTTP 200。提交 `eac429e9add98da9bf9f7820caece16787b221b4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fcf53771-3db4-45c4-9fc8-f66c768caf46`，源提交 `eac429e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-lever-balance)、[部署别名](https://fcf53771.mathphysics-3d.pages.dev/#/topic/junior-lever-balance)），复用 152 个既有文件。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布工程批次：初中物理液体压强键盘回归
 仅新增三项键盘 E2E，结构化记录仍为 86 条、其中初中物理 44 条。未改液体压强公式、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理液体压强主题键盘焦点回归
+## 最新批次：初中物理杠杆平衡主题键盘焦点回归
+
+仅新增 `e2e/junior-lever-balance-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏下杠杆图可聚焦、焦点可见并可用左右键横向查看；核对播放、重置、速度、进度及四个力/力臂滑块的实际 Tab 顺序、键盘操作和力矩读数联动；另测播放/暂停/重置的 Enter/Space 操作及默认参数恢复。未改力矩公式、动画/物理模型、课程内容/分类或审核状态；结构化记录仍为 86 条、初中物理 44 条，主题保持 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 245/245 通过；杠杆专项本地、正式域名和部署别名各 2/2，两处线上 HTTP 200。测试提交 `eac429e9add98da9bf9f7820caece16787b221b4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fcf53771-3db4-45c4-9fc8-f66c768caf46`，源提交 `eac429e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-lever-balance)、[部署别名](https://fcf53771.mathphysics-3d.pages.dev/#/topic/junior-lever-balance)），复用 152 个既有静态文件。保留既有 Zod 注释提示和超过 500 kB 的分块警告；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理液体压强主题键盘焦点回归
 
 仅新增 `e2e/junior-liquid-pressure-keyboard.pw.ts` 三项键盘回归：验证共享播放/重置/速度/进度、液体密度和目标深度的 Tab 顺序、焦点、键盘调节和压强读数同步，以及播放/暂停/重置 Enter/Space、320 CSS px 窄屏图形与页面布局。未修改液体压强公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
 

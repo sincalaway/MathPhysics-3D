@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：杠杆平衡公式未变
+仅新增既有 `junior-lever-balance` 两项键盘 E2E，未修改 `τ左=F₁l₁`、`τ右=F₂l₂`、`τ净=F₁l₁−F₂l₂`、`F₁l₁=F₂l₂`、其适用条件、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 245/245 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `eac429e9add98da9bf9f7820caece16787b221b4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `fcf53771-3db4-45c4-9fc8-f66c768caf46`，源提交 `eac429e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-lever-balance)、[部署别名](https://fcf53771.mathphysics-3d.pages.dev/#/topic/junior-lever-balance)），复用 152 个既有文件。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：液体压强公式未变
 仅新增既有 `junior-liquid-pressure` 三项键盘 E2E，未修改 `Δp=ρgh`、`p=p₀+ρgh`、既有适用条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 
