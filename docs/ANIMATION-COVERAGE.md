@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理机械效率键盘回归
+## 最新已发布批次：初中物理动滑轮键盘回归
+
+仅新增 `e2e/junior-movable-pulley-keyboard.pw.ts` 两项回归：验证 320 CSS px 窄屏下示意区的 Tab 聚焦与左右键横移、可见焦点及共享控件顺序；方向键调整重力和高度后核对拉力、拉绳距离、功与效率；Enter/Space 播放暂停、速度选择、进度 End 和重置也可用。动画、公式、模型与课程内容未改，主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 257/257 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。提交 `92f288913cd76628cf0e6950564f7a877670aad2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `9f14172f-59a5-403f-8cb9-5a6ae5379b64`，环境 Production、分支 `main`、源提交 `92f2889`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-movable-pulley)、[部署别名主题页](https://9f14172f.mathphysics-3d.pages.dev/#/topic/junior-movable-pulley)），复用 152 个既有文件，本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理机械效率键盘回归
 
 仅新增 `e2e/junior-mechanical-efficiency-keyboard.pw.ts` 两项回归：验证窄屏可访问示意图及 Tab 顺序/焦点轮廓、四个参数滑块方向键调节和实时能量/效率读数、进度 End、播放/暂停和重置。动画、公式、模型与课程内容未改。
 
