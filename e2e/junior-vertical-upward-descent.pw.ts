@@ -43,12 +43,21 @@ test('最高点、下降中点与返回抛出高度的读数和有符号速度�
   expect(Number(await velocityArrow.getAttribute('y2'))).toBeGreaterThan(Number(await velocityArrow.getAttribute('y1')));
 
   await progress(page).press('End');
-  await expect(readout(page)).toContainText('4 s');
+  await expect(readout(page).locator('div').filter({ hasText: '总经过时间 t' }).locator('strong')).toHaveText('4.08 s');
   await expect(readout(page)).toContainText('0 m');
   await expect(readout(page)).toContainText('-20 m/s');
   await expect(page.getByTestId('vertical-descent-status')).toContainText('不表示地面或碰撞');
   await expect(page.getByTestId('vertical-descent-step')).toContainText('讲解步骤 4/4');
   await expect(page.getByTestId('vertical-descent-svg')).toHaveAttribute('aria-label', /已返回抛出高度.*不表示碰撞/);
+
+  await page.getByRole('slider', { name: '重力加速度大小 g' }).fill('10');
+  await progress(page).fill('0.5');
+  await expect(readout(page).locator('div').filter({ hasText: '下降时间 τ' }).locator('strong')).toHaveText('1 s');
+  await expect(readout(page).locator('div').filter({ hasText: '总经过时间 t' }).locator('strong')).toHaveText('3 s');
+  await expect(readout(page).locator('div').filter({ hasText: '当前高度 h' }).locator('strong')).toHaveText('15 m');
+  await expect(readout(page).locator('div').filter({ hasText: '有符号速度 v' }).locator('strong')).toHaveText('-10 m/s');
+  await progress(page).press('End');
+  await expect(readout(page).locator('div').filter({ hasText: '总经过时间 t' }).locator('strong')).toHaveText('4 s');
 });
 
 test('320px 窄屏、参数联动、三道练习及刷新恢复默认值可用', async ({ page }) => {
