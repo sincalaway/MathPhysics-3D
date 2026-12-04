@@ -6,7 +6,7 @@
 
 新增独立草稿 `junior-vertical-upward-descent`。向上为正、近地重力恒定且忽略空气阻力，下降时间记为 `τ`：`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅覆盖 `0≤τ≤v₀/g`；不模拟地面、碰撞或反弹。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度时总时间约 `4.08 s`，速度 `−20 m/s`。动画进度不是实验计时，图形不按比例。[OpenStax §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 作为物理方法参考，课程/教材映射及学科审核待核。
 
-代码 `0284949` 和精确断言修正 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建和修正后的 Production 预览 Chromium E2E 187/187 通过；正式部署及线上验证待完成。构建仍有 Zod 注释提示与超过 500 kB 的 Three.js 分块警告，自动化不等同真机、触控、读屏或学科审核。
+代码 `0284949` 和精确断言修正 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建和修正后的 Production 预览 Chromium E2E 187/187 通过。Cloudflare Pages Production 部署 ID `ce553227-8884-4802-b9e7-135dd7becb9b`，部署标记源提交 `0284949`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)和[部署别名](https://ce553227.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)的浏览器检查均看到主题、草稿提示、公式与动画，并验证进度终点 `h=0 m、v=−20 m/s、t≈4.08 s`。正式站先前已打开的旧版单页应用标签需重新加载以获取新版本。构建仍有 Zod 注释提示与超过 500 kB 的 Three.js 分块警告；上述线上抽查及本地自动化不等同真机、触控、读屏或学科审核。
 
 ## 上一批：竖直上抛——上升至最高点
 

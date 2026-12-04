@@ -1,8 +1,10 @@
 # 开发路线图
 
-## 当前批次：竖直上抛——最高点返回抛出高度（生产部署待完成）
+## 当前批次：竖直上抛——最高点返回抛出高度（已部署）
 - 新增独立初中物理草稿 `junior-vertical-upward-descent`；代码现有 84 条结构化记录，其中初中物理 44 条。取竖直向上为正，`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅计算从最高点到返回抛出高度的 `0≤τ≤v₀/g`，不模拟地面、碰撞、反弹或空气阻力。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度的总时间约 `4.08 s`、速度 `−20 m/s`。记录仍为 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待核。
-- 参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 和 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)。实现 `0284949` 及修正精确端点断言 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建及修正后 Production 预览 Chromium E2E 187/187 通过；已有 Zod 注释与大分块警告仍在。Cloudflare Pages Production 部署与正式域名及别名线上验收尚待完成。自动化不代替真实设备、触控、读屏或学科审核。
+- 参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 和 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)。实现 `0284949` 及修正精确端点断言 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建及修正后 Production 预览 Chromium E2E 187/187 通过；已有 Zod 注释与大分块警告仍在。自动化不代替真实设备、触控、读屏或学科审核。
+- 2026-12-04 核对原 Production 为上一批 `57846b7b-fc6f-4270-b14c-f164073b3af8`。Dashboard 直接上传曾遇 `ERR_HTTP2_PROTOCOL_ERROR`，重试后 87/150 文件失败，包括入口和新动画；未提交该残缺上传。已授权的 Wrangler 首次上传 87 个文件（其余 63 个已存在）后网络请求失败，核对无新部署后重试，确认 150 个文件均已上传并部署成功。Cloudflare Pages Production 新部署 ID `ce553227-8884-4802-b9e7-135dd7becb9b`，`main`，标记源提交 `0284949`；发布内容为与验收归档逐文件 SHA-256 一致的根路径构建。
+- [正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)及[新部署别名](https://ce553227.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)经浏览器抽查：主题、草稿提示、公式与动画已加载；两处进度滑至终点均显示 `h=0 m、v=−20 m/s、t≈4.08 s`。旧版单页应用标签仅切换 Hash 可能仍是旧代码，重新加载后可获得新版本。线上抽查不等于完整线上 E2E，也不等同真机、触控、读屏、教材映射或学科审核。
 
 ## 上一批：初中物理竖直上抛——上升至最高点
 - 新增初中物理草稿 `junior-vertical-upward-throw`；阶段五现有 43 个代表性主题、全项目 83 条结构化记录：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6，工程演示 0。记录保持 `reviewStatus='draft'`、`lastReviewed=null`；具体年级、教材映射与学科审核待核。
