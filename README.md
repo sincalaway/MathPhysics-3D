@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理欧姆定律主题键盘焦点回归
+## 最新批次：初中物理串并联电路主题键盘焦点回归
+
+仅新增 `e2e/junior-series-parallel-circuit-keyboard.pw.ts` 三项键盘回归：覆盖播放、重置、速度、进度、串并联切换、电压和两个电阻的 Tab 顺序、按键操作与读数同步；Enter/Space 播放暂停与重置；320 CSS px 无页面横向溢出、SVG 不增加 Tab 停靠点。未改公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 237/237 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `2fb0423f7f3c70529aa84182db2fd4f23b84c813` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `058e7b80-ba19-42eb-b0cc-0848b067cfef`，源提交 `2fb0423`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)、[部署别名](https://058e7b80.mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)），沿用 152 个既有文件。既有 Zod 注释及大分块警告保留；自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理欧姆定律主题键盘焦点回归
 
 仅新增 `e2e/junior-ohms-law-keyboard.pw.ts` 三项键盘回归：验证播放/重置/速度/进度、电压与电阻控件的 Tab 顺序、键盘调整、电流读数及 SVG 可访问名称联动；覆盖播放/暂停/重置 Enter/Space 和 320 CSS px 下无页面横向溢出、SVG 不增加 Tab 停靠点。未修改欧姆定律 `I=U/R`、动画/物理模型、课程内容/分类或审核字段；主题保持初中物理 `draft`、`lastReviewed=null`。
 
@@ -76,9 +82,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：初中物理串并联电路主题键盘回归
+## 下一批计划：初中物理阿基米德原理主题键盘回归
 
-按初中物理目录，`junior-ohms-law` 之后紧邻既有 `junior-series-parallel-circuit`；拟验证播放、进度、连接方式、电压和两个电阻控件的键盘操作、读数联动与窄屏布局，不修改公式、模型或审核状态。
+按初中物理目录，`junior-series-parallel-circuit` 后紧邻 `junior-archimedes-buoyancy`；计划验证共享控件、液体密度和完全浸没体积的键盘操作、读数联动及窄屏布局，不改公式、模型或审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

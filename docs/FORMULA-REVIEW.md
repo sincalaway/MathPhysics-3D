@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：串并联电路公式未变
+仅新增既有 `junior-series-parallel-circuit` 三项键盘 E2E，未修改串并联电阻、电压、电流的既有公式、适用条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 237/237 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `2fb0423f7f3c70529aa84182db2fd4f23b84c813` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `058e7b80-ba19-42eb-b0cc-0848b067cfef`，源提交 `2fb0423`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)、[部署别名](https://058e7b80.mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)），沿用 152 个既有文件。既有 Zod 注释及大分块警告保留；自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：欧姆定律公式未变
 仅新增既有 `junior-ohms-law` 三项键盘 E2E；`I=U/R`、既有适用条件、模型和示例未改，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
 

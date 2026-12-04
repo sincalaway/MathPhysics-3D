@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
 
+## 最新已发布工程批次：初中物理串并联电路键盘回归
+仅新增三项键盘 E2E，结构化记录仍为 86 条、其中初中物理 44 条。未改公式、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射和人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 237/237 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `2fb0423f7f3c70529aa84182db2fd4f23b84c813` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `058e7b80-ba19-42eb-b0cc-0848b067cfef`，源提交 `2fb0423`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)、[部署别名](https://058e7b80.mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)），沿用 152 个既有文件。既有 Zod 注释及大分块警告保留；自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布工程批次：初中物理欧姆定律主题键盘回归
 仅新增三项键盘 E2E；未新增结构化记录，项目仍 86 条，其中初中物理 44 条。未改 `I=U/R`、物理模型、课程内容/分类或审核字段；主题保持初中物理 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
 
