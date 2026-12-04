@@ -64,6 +64,20 @@ describe('阶段六高中物理专属动画', () => {
     expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('1.20 kg×(6.0−1.0)² (m/s)²=15.00 J');
     expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('m₁、m₂>0 ⇒ ΔK≥0；u₁=u₂ ⇒ ΔK=0');
   });
+
+  it('碰撞动量与动能读数位于 polite live region 并随参数更新', () => {
+    const { rerender } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 1 }} progress={0.5} />);
+    const readouts = screen.getByTestId('momentum-collision-readouts');
+    expect(readouts).toHaveAttribute('aria-live', 'polite');
+    expect(readouts).toHaveTextContent('15.00 kg·m/s');
+    expect(readouts).toHaveTextContent('15.00 J');
+
+    rerender(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 2, velocity2Before: 2 }} progress={1} />);
+    expect(readouts).toHaveTextContent('10.00 kg·m/s');
+    expect(readouts).toHaveTextContent('10.00 J');
+    expect(readouts).toHaveTextContent('0.00 J');
+  });
+
   it('同速边界只展示无相对运动且不暗示两车发生碰撞', () => {
     const { container } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 6 }} progress={1} />);
     expect(screen.getByRole('img', { name: /零相对速度边界（不表示真实碰撞）.*平动动能减少量 0\.00 焦耳/ })).toBeInTheDocument();

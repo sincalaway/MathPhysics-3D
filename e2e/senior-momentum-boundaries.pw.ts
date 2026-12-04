@@ -84,3 +84,25 @@ test('默认读数显示两物体动量变化，冲量条件明确且核心公�
   await expect(page.locator('svg .momentum-cart-two')).toHaveCount(1);
   await expect(page.locator('svg .momentum-cart-merged')).toHaveCount(0);
 });
+
+test('碰撞主题可访问性合同：具名公式组、动态 live 读数与同速 SVG 说明', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/topic/senior-momentum-conservation-inelastic-collision');
+
+  const formulaGroup = page.getByRole('group', { name: '一维完全非弹性碰撞核心公式' });
+  const readouts = page.getByTestId('momentum-collision-readouts');
+  const svg = page.locator('svg[role="img"]');
+  await expect(formulaGroup).toBeVisible();
+  await expect(readouts).toHaveAttribute('aria-live', 'polite');
+  await expect(readouts).toContainText('15.00 J');
+
+  await page.getByRole('slider', { name: /物体 1 碰前速度/ }).fill('2');
+  await page.getByRole('slider', { name: /物体 2 碰前速度/ }).fill('2');
+  await page.getByRole('slider', { name: '动画进度' }).fill('1');
+  await expect(readouts).toContainText('10.00 kg·m/s');
+  await expect(readouts).toContainText('10.00 J');
+  await expect(readouts).toContainText('0.00 J');
+  await expect(svg).toHaveAttribute('aria-label', /零相对速度边界（不表示真实碰撞）.*平动动能减少量 0\.00 焦耳/);
+  await expect(page.getByText('u₁=u₂：无相对运动；不表示真实碰撞')).toBeVisible();
+  await expect(page.locator('svg .momentum-cart-merged')).toHaveCount(0);
+});

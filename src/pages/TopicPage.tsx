@@ -51,7 +51,7 @@ export function TopicPage() {
         </div>
 
         <aside className="topic-side-column">
-          <section className={`detail-card formula-card${topic.id === 'primary-percent-change' ? ' formula-card--percent-change' : ''}${topic.id === 'primary-decimal-addition' ? ' formula-card--decimal-addition' : ''}${topic.id === 'primary-decimal-subtraction' ? ' formula-card--decimal-subtraction' : ''}${topic.id === 'primary-decimal-times-integer' ? ' formula-card--decimal-integer-multiplication' : ''}${topic.id === 'senior-momentum-conservation-inelastic-collision' ? ' formula-card--senior-momentum' : ''}`}>
+          <section className={`detail-card formula-card${topic.id === 'primary-percent-change' ? ' formula-card--percent-change' : ''}${topic.id === 'primary-decimal-addition' ? ' formula-card--decimal-addition' : ''}${topic.id === 'primary-decimal-subtraction' ? ' formula-card--decimal-subtraction' : ''}${topic.id === 'primary-decimal-times-integer' ? ' formula-card--decimal-integer-multiplication' : ''}${topic.id === 'senior-momentum-conservation-inelastic-collision' ? ' formula-card--senior-momentum' : ''}`} role={topic.id === 'senior-momentum-conservation-inelastic-collision' ? 'group' : undefined} aria-label={topic.id === 'senior-momentum-conservation-inelastic-collision' ? '一维完全非弹性碰撞核心公式' : undefined}>
             <div className="side-card-heading"><span className="eyebrow">CORE FORMULA</span><span className="formula-type">{topic.difficulty}</span></div>
             <FormulaView formula={topic.formulaLatex} />
             <p className="formula-summary">{topic.summary}</p>
