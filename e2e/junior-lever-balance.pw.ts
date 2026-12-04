@@ -5,10 +5,10 @@ const title = '杠杆平衡条件与力臂';
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('lever-balance-readout');
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示84 条知识点和初中物理四十四项，可进入杠杆主题', async ({ page }) => {
+test('首页显示85 条知识点和初中物理四十四项，可进入杠杆主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('84');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('85');
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('44');
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

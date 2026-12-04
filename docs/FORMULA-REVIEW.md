@@ -1,9 +1,16 @@
 # 公式审核清单
 
-## 当前批次数值复核：竖直上抛最高点后的下降（未部署）
-以最高点为时间原点，向上取正；近地恒定重力且忽略空气阻力时，`a=−g`。设最高点后的时间为 `τ`，由最高点初速度为零得 `h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`。在定义域终点，`h=0`（相对抛出位置）、`v=−v₀`；模型不含地面、碰撞或反弹。记录为 `draft`、`lastReviewed=null`，课程/学科审核待完成。
+## 当前批次数值复核：高中一维理想弹性碰撞
+取向右为正，令两物体质量 `m₁,m₂>0`、碰前速度为带符号的 `u₁,u₂`，碰后速度为 `v₁′,v₂′`。若碰撞期间系统净外部冲量可忽略，则 `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；再限于一维理想弹性碰撞，总平动动能满足 `½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`。联立可得 `v₁′=((m₁−m₂)u₁+2m₂u₂)/(m₁+m₂)`、`v₂′=(2m₁u₁+(m₂−m₁)u₂)/(m₁+m₂)`。
 
-实现提交 `0284949` 已推送公开 `main`；精确 E2E 提交 `5bfb0b0` 已推送；严格 TypeScript 检查通过、Vitest 147 个文件/927 项、根路径 Production 构建通过、开发 E2E 187/187、修正断言后 Production 预览 E2E 187/187。Cloudflare Production 部署与线上验证待完成；当前没有成功部署记录，不编造部署 ID。自动化数值复核不代表课程映射或学科审核。
+相对速度反向可由两式相减推出：动量式给出 `m₁(u₁−v₁′)=m₂(v₂′−u₂)`；能量式分解平方差后，除以非零动量差并约去质量，得到 `u₁+v₁′=v₂′+u₂`，因此 `v₁′−v₂′=−(u₁−u₂)`。若 `u₁=u₂`，没有相对接近速度，模型显式返回两物体原速度，避免数值误差。
+
+默认例 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；碰前后总动量均 `7 kg·m/s`，总平动动能均 `26.5 J`，相对速度由 `+6` 变为 `−6 m/s`。模型校验正质量、有限输入及计算溢出；它只对照已给定的前后状态，不检查几何接触/追及，不模拟碰撞时长、形变、旋转、声热或非理想能量损耗。关系参考 [OpenStax《College Physics 2e》§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。记录为高中物理 `draft`、`lastReviewed=null`；课程模块、教材版本及学科审核待核。
+
+本地验证通过：严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 195/195。公开 `main` 推送和 Cloudflare Pages Production 发布待完成；构建保留既有 Zod 注释与大分块提示。自动化数值复核不代表课程映射或学科审核。
+
+## 历史批次公式复核：竖直上抛最高点后的下降（已正式部署）
+以最高点为时间原点、向上为正，近地恒定重力且忽略空气阻力时 `a=−g`。设最高点后的时间为 `τ`，则 `h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`；终点 `h=0`（相对抛出位置）、`v=−v₀`。不含地面、碰撞或反弹。提交 `0284949` 与端点 E2E `5bfb0b0` 已推送；Vitest 147 个文件/927 项、严格类型检查、根路径构建及生产预览 E2E 187/187 通过；Cloudflare Pages Production 部署 `ce553227-8884-4802-b9e7-135dd7becb9b`，正式站和部署别名端点核验通过。记录为 `draft`、`lastReviewed=null`，自动化不代表课程/学科审核。
 
 ## 历史批次公式复核：竖直上抛至最高点（已正式部署）
 向上取正，近地恒定重力且忽略空气阻力时，`a=−g`；代入恒加速度关系得 `v=v₀−gt`、`h=v₀t−½gt²`。最高点条件是 `v=0`，故 `t_apex=v₀/g`；代回位移式可得 `h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`：`t_apex=20/9.8≈2.04 s`，`h_max=400/19.6≈20.41 m`。只适用于 `0≤t≤v₀/g` 的上升段；最高点速度归零但加速度仍为 `−g`，不代表地面位置，也不推出下降/碰撞模型。OpenStax College Physics 2e [§2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)与[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)用于关系核对；教育部课程标准仅作范围参考，年级、教材映射和学科审核待核。
@@ -47,7 +54,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 84 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 2 条、初中物理 44 条、高中物理 6 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。近期完成的小数除法、按比例分配、小数加减法、比例尺与比例方程等主题仍为草稿，全部记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 85 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 2 条、初中物理 44 条、高中物理 7 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。所有记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -148,6 +155,7 @@
 | `senior-newton-second-law` | `Fₙₑₜ=ma`；`a=Fₙₑₜ/m`；初静止时 `v=at`、`Δx=at²/2` | 一维惯性系，质量正且恒定、合力恒定、初速度为零；+x 向右，合力及运动量保留符号；SI：`N=kg·m/s²` | 草稿 |
 | `senior-mechanical-energy-conservation` | `Eₚ=mgh`；`Eₖ=mv²/2`；`Eₚ+Eₖ=mgh₀`；`v=√(2g(h₀−h))` | 从静止释放、地面为势能零点、近地面恒定 g；忽略空气阻力/摩擦/转动能；向上为正时 `vᵧ=−v`；不模拟碰撞 | 草稿 |
 | `senior-momentum-conservation-inelastic-collision` | `p_i=p_f`；`m₁u₁+m₂u₂=(m₁+m₂)v_f` | 一维、取右为正、速度带符号；两物体碰后粘连；碰撞期间系统净外力冲量可忽略；总动量守恒而动能通常不守恒。动画滑块限制 `u₁>u₂` 以确保示意中发生接近/碰撞 | 草稿 |
+| `senior-elastic-collision-1d` | `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；`½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`；`v₁′−v₂′=−(u₁−u₂)` | 一维，+x 向右，`m₁,m₂>0`，速度带符号；系统碰撞期间净外部冲量可忽略且总平动动能守恒；仅比较理想前后状态，不检验接触/追及或模拟非弹性损耗；方法参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension) | 草稿 |
 | `senior-uniform-circular-motion` | `a_c=v²/r=ω²r`；`F_c=ma_c=mv²/r`；`ω=v/r`；`T=2πr/v`（`v>0`） | 半径固定且速率恒定；逆时针为正；速度沿切线、加速度和合径向力指向圆心；`F_c` 是合径向力而非新增的一种力；v=0 时静止且周期未定义 | 草稿 |
 | `senior-uniform-electric-field-particle-motion` | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 电场沿 +y，`E≥0` 为场强大小、`q` 带符号；SI 分别为 C、N/C、kg；输入显示 nC、mg 并换算；忽略重力/磁场/阻力/边缘效应；只算到首次碰板或右端出场，角点归碰板；`q=0` 或 `E=0` 时水平直线 | 草稿 |
 | `junior-echo-distance` | `vtₑ=2d`；`d=vtₑ/2`；`tₑ=2d/v` | `d` 是声源到固定反射面的单程距离，`tₑ` 包含去程与回程；假设声源静止、反射面固定、同一介质内声速已知且恒定，忽略反射/接收延迟。声速随介质、温度等条件变化；`343 m/s` 仅为空气约 20°C 的近似示例。默认 `343×0.40/2=68.6 m`、总路程 `137.2 m`；方法与速度边界参考 [OpenStax Physics §14.1](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength)、[College Physics 2e §17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) 和 [University Physics Volume 1 §17.2](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound) | 草稿 |

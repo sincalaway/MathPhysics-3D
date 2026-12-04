@@ -3,12 +3,13 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('只录入六个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入七个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
       'senior-mechanical-energy-conservation',
       'senior-momentum-conservation-inelastic-collision',
+      'senior-elastic-collision-1d',
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
     ]);
@@ -31,8 +32,9 @@ describe('阶段六高中物理首批内容', () => {
     const newton = seniorPhysicsTopics[1];
     const energy = seniorPhysicsTopics[2];
     const momentum = seniorPhysicsTopics[3];
-    const circular = seniorPhysicsTopics[4];
-    const electricField = seniorPhysicsTopics[5];
+    const elastic = seniorPhysicsTopics[4];
+    const circular = seniorPhysicsTopics[5];
+    const electricField = seniorPhysicsTopics[6];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -46,6 +48,21 @@ describe('阶段六高中物理首批内容', () => {
     expect(momentum.conditions.join(' ')).toContain('净外力冲量');
     expect(momentum.conditions.join(' ')).toContain('不守恒系统动能');
     expect(momentum.conditions.join(' ')).toContain('带符号');
+    expect(elastic.animationType).toBe('elastic-collision-1d');
+    expect(elastic.conditions.join(' ')).toContain('系统总平动动能守恒');
+    expect(elastic.conditions.join(' ')).toContain('动量守恒单独不足以确定碰后速度');
+    expect(elastic.conditions.join(' ')).toContain('u₁=u₂');
+    expect(elastic.conditions.join(' ')).toContain('不依据位置判断是否接触或追及');
+    expect(elastic.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'velocity1Before', min: -10, max: 10, initial: 5 }),
+      expect.objectContaining({ key: 'velocity2Before', min: -10, max: 10, initial: -1 }),
+    ]));
+    expect(elastic.exercises).toHaveLength(3);
+    expect(elastic.exercises.map(({ answer }) => answer)).toEqual(['-2.2', '7', '-3.6']);
+    expect(elastic.reviewStatus).toBe('draft');
+    expect(elastic.lastReviewed).toBeNull();
+    expect(elastic.grade).toContain('课程模块与教材版本待映射');
+    expect(elastic.sources.some((source) => source.url?.endsWith('/8-4-elastic-collisions-in-one-dimension'))).toBe(true);
     expect(circular.animationType).toBe('uniform-circular-motion-2d');
     expect(circular.conditions.join(' ')).toContain('不是除重力、弹力或摩擦力之外的一种新力');
     expect(circular.conditions.join(' ')).toContain('v=0');

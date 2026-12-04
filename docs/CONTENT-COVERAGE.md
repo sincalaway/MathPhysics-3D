@@ -1,11 +1,15 @@
 # 知识内容覆盖清单
 
-## 当前批次：高中动量——零动量与反向碰撞边界（已部署）
+## 当前批次：高中物理——一维理想弹性碰撞
+- 新增高中物理草稿 `senior-elastic-collision-1d`：在一维系统碰撞期间净外部冲量可忽略、总平动动能守恒的理想化模型中，联立动量与动能守恒求碰后速度，并推出相对速度反向。默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；前后动量均 `7 kg·m/s`、动能均 `26.5 J`。相同初速度分支精确保持不变；主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。物理关系参照 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。
+- 本地验证：严格 TypeScript 检查、Vitest 148 个文件/938 项、根路径 Production 构建与完整 Production 预览 Chromium E2E 195/195 通过。公开 `main` 推送、Cloudflare Pages Production 发布及线上专项核验待完成；既有 Zod 注释和大分块提示保留。自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：高中动量——零动量与反向碰撞边界（已部署）
 - 既有高中草稿 `senior-momentum-conservation-inelastic-collision` 将第二物体碰前速度范围从 −2–2 扩展至 −10–2 m/s，在一维、碰后粘连且外力冲量可忽略的模型内，展示总动量为零时静止、为负时共同速度反向；新增相向碰撞练习。`v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`。不新增主题；高中分类、`draft`、`lastReviewed=null` 保持不变，课程映射与学科审核待核。物理方法参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 和 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
-- 严格 TypeScript、Vitest 147 文件/932 项、根路径构建、生产预览 Chromium E2E 192/192 通过。代码提交 `3dabbbd64d0ad154929e24d1e2ab781cc063da47` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`。动量[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)与[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 2/2，通过零速度、反向和练习；同一正式域名与新部署别名的平抛专项回归各 3/3 通过。构建保留 Zod 注释与大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+- 严格 TypeScript、Vitest 147 文件/932 项、根路径构建、生产预览 Chromium E2E 192/192 通过。代码提交 `3dabbbd64d0ad154929e24d1e2ab781cc063da47` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`。动量[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)与[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 2/2，通过零速度、反向和练习；同一正式域名与新部署别名的平抛专项回归各 3/3 通过。自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 
-## 上一批：既有高中平抛主题的可视化小改进（已部署）
+## 更早批次：既有高中平抛主题的可视化小改进（已部署）
 不新增知识记录；仅改进既有高中物理草稿 `senior-horizontal-projectile`，保留高中分类、`draft` 与 `lastReviewed=null`。补充 `vₓ` 读数和练习、同一比例尺与图例、从抛出点出发的位移分解辅助线说明，并在 `v₀=0` 时不画水平速度箭头。高中必修2第 2.2.2 节参照[华东师范大学托管材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)；课程版本/教材映射和学科审核仍待核。
 
 严格 TypeScript、Vitest 147 个文件/929 项、根路径 Production 构建及完整生产预览 E2E 190/190 通过（含平抛专项 3/3、320 px 窄屏、零水平速度和练习提交）。代码提交 `29b6e8f` 已推送公开 `main`，Cloudflare Pages Production 部署 `8aac9102-0ef2-44fa-a86f-d97132de779c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)与[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)线上专项各 3/3 通过，浏览器核对高中分类、草稿及默认参数中途读数。自动化不等同真机、触控、读屏、课程映射或学科审核。
@@ -59,7 +63,7 @@
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
 
 
-本清单记录当前 84 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
+本清单记录当前 85 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
 
 ## 小学数学目录骨架
 
@@ -90,7 +94,7 @@
 
 ## 高中物理阶段六（首批代表主题）
 
-当前实现 6 个主题，不代表高中物理课程已完整覆盖；课程模块、课程标准版本与具体教材章节映射仍待逐项核对。新增主题仅研究平行板中央区域的理想匀强电场中，粒子从中线水平进入后的首次碰板/右端出场；不代表电磁学全部应用。
+当前实现 7 个主题，不代表高中物理课程已完整覆盖；课程模块、课程标准版本与具体教材章节映射仍待逐项核对。新增带电粒子主题仅研究平行板中央区域的理想匀强电场中，粒子从中线水平进入后的首次碰板/右端出场；新增弹性碰撞主题只对照给定的一维理想碰前/碰后状态，不模拟接触过程或碰撞时长；均不代表相关模块的完整覆盖。
 
 ## 当前结构化记录
 
@@ -181,12 +185,13 @@
 | `senior-newton-second-law` | 牛顿第二定律（一维恒力） | 高中物理主题；模块与教材版本待映射 | `Fₙₑₜ=ma`；静止起始时 `v=at`、`Δx=at²/2` | 草稿 | 显示带符号力、加速度、速度和位移；1 道练习 |
 | `senior-mechanical-energy-conservation` | 机械能守恒：重力势能与动能转化 | 高中物理主题；模块与教材版本待映射 | `Eₚ=mgh`；`Eₖ=mv²/2`；理想模型中 `Eₚ+Eₖ=mgh₀` | 草稿 | 从静止下落，显示势能、动能与向下速度；1 道练习 |
 | `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f` | 草稿 | 两车接近并粘连；显示碰前/碰后总动量、动能；1 道练习 |
+| `senior-elastic-collision-1d` | 一维理想弹性碰撞 | 高中物理主题；课程模块与教材版本待映射 | `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；`½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`；`v₁′−v₂′=−(u₁−u₂)` | 草稿 | 专属 SVG 碰前/碰后状态对照；显示两项守恒量与相对速度反向，不判定位置接触或模拟碰撞过程；3 道练习；来源 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension) |
 | `senior-uniform-circular-motion` | 匀速圆周运动与向心加速度 | 高中物理主题；模块与教材版本待映射 | `a_c=v²/r=ω²r`；`F_c=ma_c`；`ω=v/r` | 草稿 | 圆轨迹、切向速度与向心加速度矢量；1 道练习 |
 | `senior-uniform-electric-field-particle-motion` | 匀强电场中的带电粒子运动 | 高中物理主题；模块与教材版本待映射 | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 草稿 | 平行板间带符号抛物线轨迹；只到首次碰板/右端出场；1 道练习 |
 
 历史快照曾为 49 条；上一批电功率与电能完成后为 51 条、其中 16 条初中物理；上一批光的折射完成后为 52 条、17 条初中物理。上一批平面镜批次完成后共 53 条结构化记录：23 条小学数学、4 条初中数学、2 条高中数学、18 条初中物理、6 条高中物理；上一批焦距外凸透镜批次完成后共 54 条：23 条小学数学、4 条初中数学、2 条高中数学、19 条初中物理、6 条高中物理；上一批凸透镜焦内虚像批次完成后共 55 条：23 条小学数学、4 条初中数学、2 条高中数学、20 条初中物理、6 条高中物理；上一批凹透镜虚像批次完成后共 56 条：23 条小学数学、4 条初中数学、2 条高中数学、21 条初中物理、6 条高中物理；阶段一工程演示已迁入小学数学，当前为 0 条。历史“百分比增加与减少”为第 15 条小学数学草稿；上一批“已知百分率与比较量求基准量”为第 16 条小学数学草稿；上一批新增“连续两次百分比变化”为第 17 条小学数学草稿，按两次乘法变化求解：`M=O(1+r1/100)`、`N=M(1+r2/100)`，动画范围为 `O=20–100、r1=-90–100、r2=-100–100`，默认 `100→120→96`、实际总体变化率 `-4%`。上一批新增“平均数的意义与求平均数”为第 19 条小学数学草稿；上一批新增“简单条形统计图：分类数据的数量比较”为第 20 条小学数学草稿，使用四类水果整数计数作分类比较；上一批新增“简单折线统计图：按时间观察变化”为第 21 条小学数学草稿，使用虚构的周一至周五气温记录演示时间顺序、相邻读数变化与趋势观察；历史批次新增“小数乘整数：把小数转化为整数计算”为第 22 条小学数学草稿，以整数百分之一模型演示乘法和位值重组；长方体与正方体体积为历史批次草稿。
 
-此前已为普通详情路径增加 Hash 路由归一化，并分批新增小数数轴、圆面积、圆周长、百分格位值、小数加减法、比主题及百分数相关草稿。当前百分数相关条目包括百分数意义、已知整体求部分量，以及历史批次的已知比较量和基准量求百分率；全部保持独立范围并配有专属动画和练习。收藏和完成状态不代表审核结论；当前共 75 条记录均为 `draft`，`lastReviewed` 为空，其中初中物理 40 项。
+此前已为普通详情路径增加 Hash 路由归一化，并分批新增小数数轴、圆面积、圆周长、百分格位值、小数加减法、比主题及百分数相关草稿。当前百分数相关条目包括百分数意义、已知整体求部分量，以及历史批次的已知比较量和基准量求百分率；全部保持独立范围并配有专属动画和练习。收藏和完成状态不代表审核结论；当前共 85 条记录均为 `draft`，`lastReviewed` 为空，其中初中物理 44 项、高中物理 7 项。
 
 ## 上一批：水平面上滑动物体的动摩擦力
 

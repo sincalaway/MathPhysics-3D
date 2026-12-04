@@ -75,6 +75,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'vertical-upward-descent-2d': lazy(() => import('./VerticalUpwardDescentAnimation')),
   'mechanical-energy-2d': lazy(() => import('./MechanicalEnergyAnimation')),
   'momentum-conservation-2d': lazy(() => import('./MomentumConservationAnimation')),
+  'elastic-collision-1d': lazy(() => import('./ElasticCollisionAnimation')),
   'uniform-circular-motion-2d': lazy(() => import('./UniformCircularMotionAnimation')),
   'uniform-electric-field-2d': lazy(() => import('./UniformElectricFieldAnimation')),
   'movable-pulley-2d': lazy(() => import('./MovablePulleyAnimation')),

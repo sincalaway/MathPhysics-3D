@@ -4,6 +4,7 @@ import HorizontalProjectileAnimation from './HorizontalProjectileAnimation';
 import MechanicalEnergyAnimation from './MechanicalEnergyAnimation';
 import NewtonsSecondLawAnimation from './NewtonsSecondLawAnimation';
 import MomentumConservationAnimation from './MomentumConservationAnimation';
+import ElasticCollisionAnimation from './ElasticCollisionAnimation';
 import UniformCircularMotionAnimation from './UniformCircularMotionAnimation';
 import UniformElectricFieldAnimation from './UniformElectricFieldAnimation';
 import type { AnimationProps } from './types';
@@ -64,6 +65,24 @@ describe('阶段六高中物理专属动画', () => {
     rerender(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 1, mass2Kg: 3, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);
     expect(screen.getByRole('img', { name: /共同速度 -2\.00 米每秒/ })).toBeInTheDocument();
     expect(screen.getByText('v_f=-2.00 m/s')).toBeInTheDocument();
+  });
+
+  it('弹性碰撞动画并列显示碰前/碰后状态、两种守恒量和相对速度反向', () => {
+    render(<ElasticCollisionAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 5, velocity2Before: -1 }} progress={0.5} />);
+    expect(screen.getByRole('img', { name: /一维理想弹性碰撞状态对照.*碰后物体1速度 -2\.2 米每秒，物体2速度 \+3\.8 米每秒；碰前总动量 7\.00、碰后总动量 7\.00/ })).toBeInTheDocument();
+    expect(screen.getByText(/m₁u₁ \+ m₂u₂ = m₁v₁′ \+ m₂v₂′/)).toBeInTheDocument();
+    expect(screen.getByText(/½m₁u₁² \+ ½m₂u₂² = ½m₁v₁′² \+ ½m₂v₂′²/)).toBeInTheDocument();
+    expect(screen.getAllByText('7.00 kg·m/s')).toHaveLength(2);
+    expect(screen.getAllByText('26.50 J')).toHaveLength(2);
+    expect(screen.getByText('+6.0 m/s')).toBeInTheDocument();
+    expect(screen.getByText('-6.0 m/s')).toBeInTheDocument();
+    expect(screen.getByText(/不检查位置是否接触\/追及/)).toBeInTheDocument();
+  });
+
+  it('等质量碰撞在最终讲解步骤展示速度交换和相对速度的反向关系', () => {
+    render(<ElasticCollisionAnimation {...baseProps} params={{ mass1Kg: 1, mass2Kg: 1, velocity1Before: 7, velocity2Before: -2 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /碰后物体1速度 -2\.0 米每秒，物体2速度 \+7\.0 米每秒.*相对速度由 \+9\.0 变为 -9\.0/ })).toBeInTheDocument();
+    expect(screen.getByText(/v₁′−v₂′ = −\(u₁−u₂\)/)).toBeInTheDocument();
   });
 
   it('圆周运动动画将速度画为切线方向并显示向心量及周期', () => {

@@ -87,6 +87,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'junior-newtons-second-law-2d': Zap,
   'mechanical-energy-2d': Circle,
   'momentum-conservation-2d': Waypoints,
+  'elastic-collision-1d': Waypoints,
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
   'newtons-first-law-2d': Waypoints,
@@ -174,6 +175,7 @@ const animationLabels: Record<AnimationType, string> = {
   'junior-newtons-second-law-2d': '初中一维合力与加速度',
   'mechanical-energy-2d': '重力势能与动能转化',
   'momentum-conservation-2d': '碰撞过程与动量/动能对照',
+  'elastic-collision-1d': '弹性碰撞前后速度与守恒量对照',
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
@@ -384,21 +386,21 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批六项</h2>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批七项</h2>
             <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>本轮首批</strong><span>六种专属交互</span></div>
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>七种专属交互</span></div>
             <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
             <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
             <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场与电磁感应</li><li>波动、热学与近代物理</li></ul>
-            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的六项内容。</p></div>
+            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的七项内容。</p></div>
           </article>
         </div>
         <div className="primary-launches">
@@ -407,7 +409,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；六条记录均为草稿，自动测试不等于教师或学科专家审核。电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；七条记录均为草稿，自动测试不等于教师或学科专家审核。弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">
@@ -439,7 +441,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、匀速圆周运动和匀强电场中的带电粒子运动六个代表主题；其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、动量守恒、一维理想弹性碰撞、匀速圆周运动和匀强电场中的带电粒子运动七个代表主题；弹性碰撞只对照理想碰前/碰后状态，不模拟接触过程。其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );

@@ -1,17 +1,21 @@
 # 开发路线图
 
-## 当前批次：高中动量——零动量与反向碰撞边界（已部署）
+## 当前批次：高中物理——一维理想弹性碰撞
+- 新增高中物理主题 `senior-elastic-collision-1d`。限一维、正质量、碰撞期间系统净外部冲量可忽略且总平动动能守恒，按动量与动能两式计算两物体碰后速度，并展示相对速度反向；默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`，碰前后动量均 `7 kg·m/s`、动能均 `26.5 J`。动画只对照给定碰前/碰后状态，不判断接触/追及、不模拟碰撞过程；含三道练习。来源：[OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。分类保留高中物理，主题状态为 `draft`、`lastReviewed=null`；课程映射和学科审核待核。
+- 本地严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建和完整生产预览 Chromium E2E 195/195 通过；新动画懒加载块 7.47 kB（gzip 2.80 kB）。公开 `main` 推送、Cloudflare Pages Production 部署和线上专项核验待完成。既有 Zod 注释提示和超过 500 kB 的长方体 3D 分块警告保留；自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：高中动量——零动量与反向碰撞边界（已部署）
 - 既有高中草稿 `senior-momentum-conservation-inelastic-collision` 将第二物体碰前速度范围从 −2–2 扩展至 −10–2 m/s，在一维、碰后粘连且外力冲量可忽略的模型内，展示总动量为零时静止、为负时共同速度反向；新增相向碰撞练习。`v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`。不新增主题；高中分类、`draft`、`lastReviewed=null` 保持不变，课程映射与学科审核待核。物理方法参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 和 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
-- 严格 TypeScript、Vitest 147 文件/932 项、根路径构建、生产预览 Chromium E2E 192/192 通过。代码提交 `3dabbbd64d0ad154929e24d1e2ab781cc063da47` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`。动量[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)与[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 2/2，通过零速度、反向和练习；同一正式域名与新部署别名的平抛专项回归各 3/3 通过。构建保留 Zod 注释与大分块警告；自动化不等同真机、触控、读屏、课程映射或学科审核。
+- 严格 TypeScript、Vitest 147 文件/932 项、根路径构建、生产预览 Chromium E2E 192/192 通过。代码提交 `3dabbbd64d0ad154929e24d1e2ab781cc063da47` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `dcfa351b-175c-44be-87bc-278047129d20`，源提交 `3dabbbd`。动量[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)与[部署别名](https://dcfa351b.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 2/2，通过零速度、反向和练习；平抛专项回归各 3/3 通过。
 
 
-## 上一批：既有高中平抛主题的可视化小改进（已部署）
+## 更早批次：既有高中平抛主题的可视化小改进（已部署）
 - 不新增知识记录，也不创建“初中平抛”主题；仅改进 `senior-horizontal-projectile`。分类仍为高中物理，`reviewStatus='draft'`、`lastReviewed=null`，课程模块/教材映射与学科审核仍待核。
 - 完善 `vₓ` 读数及分量练习；统一图形比例尺并标注图例，明确从抛出点作位移分解辅助线且不是额外轨迹；`v₀=0` 时不显示向右速度箭头。高中必修2第 2.2.2 节参考材料来自[华东师范大学托管 PDF](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)，仅供课程映射待核，不表示已审核。
 - 严格 TypeScript、Vitest 147 文件/929 项、根路径 Production 构建及完整生产预览 Chromium E2E 190/190 通过；其中平抛专项 3/3，覆盖 320 px、零水平速度和三道练习提交。代码提交 `29b6e8f33ed9d0eecca8b0aae29e30592a02a8a8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `8aac9102-0ef2-44fa-a86f-d97132de779c`，源提交 `29b6e8f`。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)与[部署别名](https://8aac9102.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)的线上专项各 3/3 通过；浏览器核对高中分类、草稿提示与默认参数下中途读数 `t=1.00 s、x=10.00 m、y=14.70 m、vₓ=10.00 m/s、vᵧ=−9.80 m/s`。构建保留 Zod 注释和大分块警告；自动化不等同真机触控、读屏、课程映射或学科审核。
 
 ## 上一批：竖直上抛——最高点返回抛出高度（已部署）
-- 新增独立初中物理草稿 `junior-vertical-upward-descent`；代码现有 84 条结构化记录，其中初中物理 44 条。取竖直向上为正，`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅计算从最高点到返回抛出高度的 `0≤τ≤v₀/g`，不模拟地面、碰撞、反弹或空气阻力。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度的总时间约 `4.08 s`、速度 `−20 m/s`。记录仍为 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待核。
+- 新增独立初中物理草稿 `junior-vertical-upward-descent`；当前代码共 85 条结构化记录，其中初中物理 44 条、高中物理 7 条。取竖直向上为正，`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅计算从最高点到返回抛出高度的 `0≤τ≤v₀/g`，不模拟地面、碰撞、反弹或空气阻力。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度的总时间约 `4.08 s`、速度 `−20 m/s`。记录仍为 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待核。
 - 参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 和 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)。实现 `0284949` 及修正精确端点断言 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建及修正后 Production 预览 Chromium E2E 187/187 通过；已有 Zod 注释与大分块警告仍在。自动化不代替真实设备、触控、读屏或学科审核。
 - 2026-12-04 核对原 Production 为上一批 `57846b7b-fc6f-4270-b14c-f164073b3af8`。Dashboard 直接上传曾遇 `ERR_HTTP2_PROTOCOL_ERROR`，重试后 87/150 文件失败，包括入口和新动画；未提交该残缺上传。已授权的 Wrangler 首次上传 87 个文件（其余 63 个已存在）后网络请求失败，核对无新部署后重试，确认 150 个文件均已上传并部署成功。Cloudflare Pages Production 新部署 ID `ce553227-8884-4802-b9e7-135dd7becb9b`，`main`，标记源提交 `0284949`；发布内容为与验收归档逐文件 SHA-256 一致的根路径构建。
 - [正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)及[新部署别名](https://ce553227.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)经浏览器抽查：主题、草稿提示、公式与动画已加载；两处进度滑至终点均显示 `h=0 m、v=−20 m/s、t≈4.08 s`。旧版单页应用标签仅切换 Hash 可能仍是旧代码，重新加载后可获得新版本。线上抽查不等于完整线上 E2E，也不等同真机、触控、读屏、教材映射或学科审核。
@@ -152,13 +156,14 @@
 
 ## 阶段六：高中物理代表主题分批交付
 
-- 当前实现 6 个结构化主题：**平抛运动（水平抛出）**、**牛顿第二定律（一维恒力）**、**机械能守恒（重力势能与动能转化）**、**动量守恒（一维完全非弹性碰撞）**、**匀速圆周运动与向心加速度**、**匀强电场中的带电粒子运动**；不声称覆盖完整高中物理目录。
-- 六项均有独立懒加载 SVG 动画、带参数边界检查的数值模型、公式变量与 SI 单位、适用条件、推导、数值示例、可提交练习、来源及自动测试。所有记录继续为 `draft`，`lastReviewed` 为空。
+- 当前实现 7 个结构化主题：**平抛运动（水平抛出）**、**牛顿第二定律（一维恒力）**、**机械能守恒（重力势能与动能转化）**、**动量守恒（一维完全非弹性碰撞）**、**一维理想弹性碰撞**、**匀速圆周运动与向心加速度**、**匀强电场中的带电粒子运动**；不声称覆盖完整高中物理目录。
+- 七项均有独立懒加载 SVG 动画、带参数边界检查的数值模型、公式变量与 SI 单位、适用条件、推导、数值示例、可提交练习、来源及自动测试。所有记录继续为 `draft`，`lastReviewed` 为空。
 - 平抛限定 `0≤t≤T` 且忽略空气阻力，向上为正、竖直速度为负；牛顿模型为惯性系中的恒质量/恒合力一维运动、初速度为零，带符号合力决定方向；机械能演示从静止释放、以地面为势能零点，忽略空气阻力/摩擦/转动能且不模拟碰撞。
 - 新增动量主题限定一维、碰后粘连；+x 向右，速度保留正负号，碰撞期系统净外力冲量需可忽略。计算并显示碰前/碰后总动量和动能，明确完全非弹性碰撞中动量守恒而动能通常不守恒；动画滑块范围特意保证追及/相向碰撞条件。
+- 新增弹性碰撞主题限理想一维前后状态；同时要求动量与总平动动能守恒，推出 `v₁′−v₂′=−(u₁−u₂)`。对相同初速度显式保持速度不变；不以图形位置判定接触，不模拟碰撞时长、形变、旋转、摩擦或声热损失。
 - 新增圆周运动主题限定半径固定、速率恒定；动画以逆时针为正、速度沿切线、向心加速度指向圆心。`F_c=ma_c` 指合径向力而非额外的一种力；`v=0` 时显示静止边界且周期未定义。
 - 新增匀强电场主题限定粒子由中线沿 +x 水平进入，电场沿 +y；输入单位为 mg/nC/N·C⁻¹ 并换算至 SI，方向由带符号 q 决定。场区固定长 0.40 m、板间距 0.080 m，只计算至首次碰板或右端出场；角点同时到达按碰板处理，不模拟反弹和场外运动；忽略重力、磁场、阻力及板端边缘效应。
-- 课程模块和教材版本映射尚未逐条核验。基础关系参考 OpenStax《College Physics 2e》：[平抛运动 §3.4](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion)、[牛顿第二定律 §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)、[恒加速度 §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[重力势能 §7.3](https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy)、[能量守恒 §7.6](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)、[动量守恒 §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[一维非弹性碰撞 §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)、[向心加速度 §6.2](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)、[向心力 §6.3](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)、[电场概念 §18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)、[导体与静电平衡中的电场 §18.7](https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium)和[匀强电场中的电势 §19.2](https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field)。华南师范大学课程教材研究所的 2025 年修订版信息页仅作版本提示，并非课程标准原文；教育部 2020 年通知对应 2017 版 2020 年修订，不能当作 2025 版的官方印发文件。
+- 课程模块和教材版本映射尚未逐条核验。基础关系参考 OpenStax《College Physics 2e》：[平抛运动 §3.4](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion)、[牛顿第二定律 §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)、[恒加速度 §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[重力势能 §7.3](https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy)、[能量守恒 §7.6](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)、[动量守恒 §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[一维弹性碰撞 §8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)、[一维非弹性碰撞 §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)、[向心加速度 §6.2](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)、[向心力 §6.3](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)、[电场概念 §18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)、[导体与静电平衡中的电场 §18.7](https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium)和[匀强电场中的电势 §19.2](https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field)。华南师范大学课程教材研究所的 2025 年修订版信息页仅作版本提示，并非课程标准原文；教育部 2020 年通知对应 2017 版 2020 年修订，不能当作 2025 版的官方印发文件。
 - 阶段六交付时未进入阶段七/八，未批量补齐所有高中物理主题，未初始化 Git、提交、推送或远程发布。
 
 ## 阶段七：质量与体验完善（进行中）
@@ -176,7 +181,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已更新代码当前 84 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6），工程演示 0 条，并明确未宣称完成学科审核；本批生产部署尚待完成。
+- README 已更新代码当前 85 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7），工程演示 0 条，并明确未宣称完成学科审核；本批生产部署尚待完成。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
