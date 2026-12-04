@@ -21,6 +21,10 @@
 - 仅为既有 `senior-mechanical-energy-conservation` 增加三项键盘 E2E；未新增结构化知识记录，仍为全项目 86 条、高中物理 8 条。未更改 `Eₚ=mgh`、`Eₖ=½mv²` 与理想条件下 `Eₚ+Eₖ=mgh₀`，也未改物理模型、课程分类或审核状态；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 213/213 通过；机械能键盘专项本地及正式域名/部署别名各 3/3。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`（[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)）。自动化不等同真实设备、辅助技术/屏幕阅读器或人工学科审核。
 
+## 已发布工程批次：高中物理牛顿第二定律主题键盘回归
+- 仅新增既有 `senior-newton-second-law` 的三项 Playwright 键盘 E2E；没有新增结构化知识记录，项目仍为 86 条、高中物理 8 条。没有改动 `Fₙₑₜ=ma`、静止起始下的运动关系、物理模型、课程分类或审核状态；主题保持 `draft`、`lastReviewed=null`，课程模块/教材映射与人工学科审核待核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过；Newton 专项本地、正式域名与部署别名各 3/3。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`（[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)）。两处线上地址均 HTTP 200。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 上一批工程批次：完全非弹性碰撞读数的可访问性回归
 - 仅为既有碰撞主题补充公式卡具名 `group` 与 `aria-live="polite"` 动态读数合同，新增测试覆盖同速边界 SVG 可访问说明；没有新增结构化知识记录，也未改变公式、模型、课程分类或审核状态。项目仍为 86 条记录，高中物理 8 条，相关主题保持 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名和[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 4/4 通过；自动化不代表真实屏幕阅读器审核或学科审核。

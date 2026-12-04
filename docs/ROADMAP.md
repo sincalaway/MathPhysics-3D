@@ -31,9 +31,13 @@
 - 仅为既有 `senior-mechanical-energy-conservation` 增加三项 Playwright 键盘测试：检查具名能量示意图、播放/重置、速度、进度、质量和初始高度控件 Tab 顺序及焦点可见性；验证质量/高度滑块方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下示意图聚焦和左右键横移。未改动画、公式/模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 213/213 通过。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`。正式域名与[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)线上键盘专项各 3/3、HTTP 200。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核；构建保留既有 Zod 注释和大分块警告。
 
-## 下一批：高中物理牛顿第二定律主题键盘焦点回归
-- 阶段七后续相邻单页小批次，限定既有 `senior-newton-second-law`：核验具名可聚焦运动图和共享播放、重置、速度、进度、质量、合力、终点时间控件的 Tab 顺序/焦点可见性，键盘调节、按钮 Enter/Space 与窄屏图示横向查看。
-- 只新增必要自动化回归；不改牛顿第二定律公式、物理模型、课程内容/分类或审核状态。桌面自动化不代表真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
+## 已完成阶段七小批次：高中物理牛顿第二定律主题键盘焦点回归
+- 仅新增 `e2e/senior-newton-second-law-keyboard.pw.ts` 三项回归：核验具名可聚焦运动图及其后的播放、重置、速度、进度、质量、合力、终点时间控件 Tab 顺序；检查质量、合力、终点时间和进度的键盘调节、播放/重置按钮 Enter/Space，以及 390 CSS px 下示意图聚焦与左右键横移。未改动画实现、物理公式/模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`。正式域名与[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)线上专项各 3/3、HTTP 200。构建保留既有 Zod 注释提示与超过 500 kB 的分块警告；自动化不等同真实设备键盘、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 下一批：高中物理匀速圆周运动主题键盘焦点回归
+- 阶段七相邻单页候选为既有 `senior-uniform-circular-motion`：先检查具名图形区、共享控制器与半径/速率等参数的键盘可达性，再为现有功能补必要回归。
+- 只做键盘可达性和可见焦点验证；不改向心运动公式、物理模型、课程内容/分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

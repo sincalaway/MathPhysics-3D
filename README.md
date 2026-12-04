@@ -18,7 +18,13 @@
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 210/210 通过。回归提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。两处线上键盘专项各 3/3 通过、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
 
-## 最新批次：高中物理机械能守恒主题键盘焦点回归
+## 最新批次：高中物理牛顿第二定律主题键盘焦点回归
+
+仅为既有高中物理 `senior-newton-second-law` 新增三项 Playwright 键盘回归：检查具名可聚焦运动图与播放、重置、速度、进度、质量、合力、终点时间控件的 Tab 顺序；验证质量、合力、终点时间和进度的键盘调节、播放/重置 Enter/Space，以及 390 CSS px 下示意图聚焦与左右键横移。未改动画实现、公式/模型、课程内容/分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过，Newton 键盘专项本地、正式域名与部署别名各 3/3。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)、[部署别名主题页](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)）。两个线上地址均 HTTP 200。构建保留既有 Zod 注释提示和超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 上一批：高中物理机械能守恒主题键盘焦点回归
 
 仅为既有高中物理 `senior-mechanical-energy-conservation` 新增三项 Playwright 键盘回归：核验具名能量示意图与共享播放、重置、速度、进度、质量和初始高度控件的 Tab 顺序；质量/高度滑块方向键与进度 End；播放/重置 Enter/Space；390 CSS px 下示意图聚焦及左右键横移。未改机械能公式、物理模型、课程分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -34,9 +40,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：高中物理牛顿第二定律主题键盘焦点回归
+## 下一批计划：高中物理匀速圆周运动主题键盘焦点回归
 
-以既有高中物理 `senior-newton-second-law` 为相邻单页小批次，核验具名可聚焦运动图与播放/重置/速度/进度/质量/合力/终点时间控件的 Tab 顺序、方向键、按钮 Enter/Space 及窄屏图示横向查看；只补缺失键盘回归，不改牛顿第二定律公式、模型、课程分类或草稿审核状态。
+以既有 `senior-uniform-circular-motion` 为相邻单页候选，先检查具名图形区、共享控制器与半径/速率等参数的键盘可达性，再只为既有功能补必要回归；不改向心运动公式、物理模型、课程分类或草稿审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

@@ -18,7 +18,12 @@
 ## 已发布批次：高中物理机械能守恒主题键盘操作与焦点可见性回归
 `MechanicalEnergyAnimation`、动画模型和读数均未改动。Playwright 检查具名可聚焦能量示意图之后的播放、重置、速度、进度、质量与初始高度控件 Tab 顺序和焦点可见性，滑块方向键/进度 End、播放/重置 Enter/Space，以及 390 CSS px 下示意图聚焦后左右键横移。
 
-严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 213/213 通过；单页键盘专项本地 3/3。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)、[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)）。正式域名与别名线上键盘专项各 3/3、HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备、屏幕阅读器、课程映射或人工学科审核。
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 213/213 通过；单页键盘专项本地 3/3。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)、[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)）。正式域名与别名键盘专项各 3/3、HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备、屏幕阅读器、课程映射或人工学科审核。
+
+## 已发布批次：高中物理牛顿第二定律主题键盘操作与焦点可见性回归
+`NewtonsSecondLawAnimation` 与其模型、读数和公式均未改动。三项 Playwright 回归核验具名运动图及其后播放、重置、速度、进度、质量、合力、终点时间控件的 Tab 顺序；以方向键调整质量、合力、终点时间和进度；以 Enter/Space 操作播放与重置；并在 390 CSS px 下聚焦示意图后用左右键横向查看。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 216/216 通过；Newton 键盘专项本地及正式域名/部署别名各 3/3。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)、[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)）。两处线上地址均 HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
 ## 上一批：碰撞主题键盘操作与焦点可见性
 既有 `MomentumConservationAnimation` 不改模型或动画数值；为范围滑块焦点补上可见轮廓。Playwright 在动画区之后逐项验证播放、重置、速度、进度、两物体质量与速度滑块的 Tab 顺序，质量/速度/进度键盘操作，按钮 Enter/Space 激活，以及窄屏图形聚焦后左右方向键横移。主题仍为高中物理 `draft`、`lastReviewed=null`。
