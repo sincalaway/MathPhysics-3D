@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：阿基米德原理公式未变
+仅新增既有 `junior-archimedes-buoyancy` 三项键盘 E2E，未修改 `F浮=G排=ρ液gV排`、既有适用条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 240/240 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `5fbaabf495a93aae8d402c6518b9f85fae4bb3ff` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `677143fc-021a-402d-857b-4f116fdca67e`，源提交 `5fbaabf`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-archimedes-buoyancy)、[部署别名](https://677143fc.mathphysics-3d.pages.dev/#/topic/junior-archimedes-buoyancy)），沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：串并联电路公式未变
 仅新增既有 `junior-series-parallel-circuit` 三项键盘 E2E，未修改串并联电阻、电压、电流的既有公式、适用条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

@@ -64,8 +64,12 @@
 - 仅新增 `e2e/junior-series-parallel-circuit-keyboard.pw.ts` 三项键盘回归：覆盖播放、重置、速度、进度、串并联切换、电压和两个电阻的 Tab 顺序、按键操作与读数同步；Enter/Space 播放暂停与重置；320 CSS px 无页面横向溢出、SVG 不增加 Tab 停靠点。未改公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 237/237 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `2fb0423f7f3c70529aa84182db2fd4f23b84c813` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `058e7b80-ba19-42eb-b0cc-0848b067cfef`，源提交 `2fb0423`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)、[部署别名](https://058e7b80.mathphysics-3d.pages.dev/#/topic/junior-series-parallel-circuit)），沿用 152 个既有文件。既有 Zod 注释及大分块警告保留；自动化不等同真实设备、辅助技术/读屏或人工学科审核。
 
-## 下一批：初中物理阿基米德原理主题键盘焦点回归
-- 按初中物理目录顺序，紧邻候选为 `junior-archimedes-buoyancy`；拟验证共享控制器、液体密度和完全浸没体积的 Tab 顺序、键盘操作、浮力读数联动及窄屏布局，不改公式、模型、课程字段或审核状态。
+## 已完成阶段七小批次：初中物理阿基米德原理主题键盘焦点回归
+- 仅新增 `e2e/junior-archimedes-buoyancy-keyboard.pw.ts` 三项键盘回归：覆盖共享播放/重置/速度/进度、液体密度和完全浸没体积的 Tab 顺序及键盘调节、浮力读数和 SVG 名称联动，播放/暂停/重置 Enter/Space，以及 320 CSS px 无页面横向溢出且 SVG 不增加 Tab 停靠点。未修改浮力公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 240/240 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `5fbaabf495a93aae8d402c6518b9f85fae4bb3ff` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `677143fc-021a-402d-857b-4f116fdca67e`，源提交 `5fbaabf`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-archimedes-buoyancy)、[部署别名](https://677143fc.mathphysics-3d.pages.dev/#/topic/junior-archimedes-buoyancy)），沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 下一批：初中物理液体压强主题键盘焦点回归
+- 按初中物理目录顺序，紧邻候选为 `junior-liquid-pressure`；拟验证共享控制器、液体密度和目标深度的 Tab 顺序、键盘操作、压强读数联动和窄屏布局，不改公式、模型、课程字段或审核状态。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
