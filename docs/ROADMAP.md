@@ -43,9 +43,13 @@
 - 仅新增 `e2e/senior-uniform-electric-field-keyboard.pw.ts` 三项 Playwright 键盘 E2E：检查图形区与共享控件 Tab 顺序/焦点可见性，质量、带符号电荷、电场强度、水平初速度滑块的方向键操作，进度 End、播放/重置 Enter/Space，以及窄屏图形左右键横移。未改动画、公式与物理模型、课程内容/分类或审核状态；主题保持高中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 222/222 通过；电场专项本地、正式域名和部署别名各 3/3。提交 `8107c5f175114b9a16c2ba8ca6df7da24bf7008d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4ae91372-e63d-443a-8bae-a8540d283a7c`，源提交 `8107c5f`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)、[部署别名](https://4ae91372.mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)）。两处线上均 HTTP 200、专项各 3/3。保留既有 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
-## 下一批：高中物理平抛主题键盘焦点回归
-- 高中物理目录中其余主题已有独立键盘专项；以尚缺该专项的既有 `senior-horizontal-projectile` 为下一候选，先核验图形区、共享控件和现有参数滑块的键盘可达性，再只为既有功能补必要回归。
-- 不扩展平抛物理模型、公式、课程内容/分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
+## 已完成阶段七小批次：高中物理平抛主题键盘焦点回归
+- 仅新增 `e2e/senior-horizontal-projectile-keyboard.pw.ts` 三项 Playwright 键盘 E2E：核验图形区和共享控件 Tab 顺序/焦点可见性、水平初速度/初始高度滑块方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 窄屏图形区左右键横移。未改动画、平抛公式或物理模型、课程内容/分类或审核状态；主题保持高中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 225/225 通过；平抛专项本地、正式域名、部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`，源提交 `8cc8c19`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上 HTTP 200；保留既有 Zod 注释提示及超过 500 kB 的分块警告。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 下一批：初中物理密度主题键盘焦点回归
+- 高中物理目录的 8 个主题目前均有独立键盘专项；按下一课程目录顺序，候选为现有 `junior-density`，其已有测量示意图与两个参数滑块尚无独立键盘 E2E。
+- 仅核验既有图形区、共享控制器、质量/体积参数滑块与窄屏键盘横移；不改密度公式、物理模型、课程分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

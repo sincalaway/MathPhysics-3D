@@ -1,5 +1,10 @@
 # 动画覆盖清单
 
+## 已发布批次：高中物理平抛主题键盘焦点回归
+仅新增 `e2e/senior-horizontal-projectile-keyboard.pw.ts` 三项键盘 E2E，覆盖图形区与共享控件 Tab 顺序/焦点可见性、水平初速度和初始高度滑块方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下图形区左右键横移。平抛动画、读数和模型均未改；主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 225/225 通过；专项本地及正式域名/部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`（源提交 `8cc8c19`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上 HTTP 200。构建保留既有 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 已发布批次：高中物理匀强电场带电粒子主题键盘焦点回归
 仅新增 `e2e/senior-uniform-electric-field-keyboard.pw.ts` 三项键盘 E2E，核验图形区与共享控件 Tab 顺序/焦点可见性、质量/带符号电荷/电场强度/水平初速度滑块方向键、进度 End、播放/重置 Enter/Space，以及窄屏图形区左右键横移。动画实现、公式、物理模型、课程内容/分类及审核状态均未修改；主题仍为高中物理 `draft`、`lastReviewed=null`。
 

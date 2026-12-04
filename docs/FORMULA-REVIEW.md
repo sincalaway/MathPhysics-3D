@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：平抛公式未变
+本批仅为既有高中物理 `senior-horizontal-projectile` 增加三项键盘 E2E；未修改 `x=v_0t`、`y=h_0-\frac{1}{2}gt^2`、`v_y=-gt`、公式适用条件、模型或算例，也未新增公式审核结论。主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
+
+严格 TypeScript、根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 225/225 通过。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`，源提交 `8cc8c19`。正式域名与[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)线上专项各 3/3、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
+
 ## 工程键盘回归：匀强电场公式未变
 本批仅为既有高中物理 `senior-uniform-electric-field-particle-motion` 新增三项键盘 E2E；未修改 `\vec F_e=q\vec E`、`a_y=qE/m`、`x=v_0t`、`y=qEt^2/(2m)`、`v_y=qEt/m`、公式适用条件、物理模型或算例，也未新增公式审核结论。主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 

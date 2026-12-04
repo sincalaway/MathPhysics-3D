@@ -1,5 +1,9 @@
 # 知识内容覆盖清单
 
+## 已发布工程批次：高中物理平抛主题键盘回归
+- 仅为既有 `senior-horizontal-projectile` 新增三项键盘 E2E；未新增结构化知识记录，仍为 86 条记录（高中物理 8 条）。未修改 `x=v₀t`、`y=h₀−gt²/2`、`vᵧ=−gt`、模型、课程内容/分类或审核字段；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 225/225 通过；专项本地、正式域名及部署别名各 3/3。提交 `8cc8c19af7a86010113f93d1d267df3da550a4d6` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4e43623f-6b07-4943-9f1b-84664565a325`（源提交 `8cc8c19`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)、[部署别名](https://4e43623f.mathphysics-3d.pages.dev/#/topic/senior-horizontal-projectile)）。两处线上均 HTTP 200；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 已发布工程批次：高中物理匀强电场主题键盘回归
 - 仅为既有 `senior-uniform-electric-field-particle-motion` 新增三项键盘 E2E；未新增结构化知识记录，项目仍为 86 条记录、高中物理 8 条。未修改公式、物理模型、课程内容/分类或审核字段；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与学科人工审核待核。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与完整生产预览 Chromium E2E 222/222 通过；专项本地、正式域名与部署别名各 3/3。提交 `8107c5f175114b9a16c2ba8ca6df7da24bf7008d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4ae91372-e63d-443a-8bae-a8540d283a7c`（源提交 `8107c5f`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)、[部署别名](https://4ae91372.mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)）。两处线上均 HTTP 200；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
