@@ -2,7 +2,11 @@
 
 ## 当前批次：高中物理——一维理想弹性碰撞
 - 新增高中物理主题 `senior-elastic-collision-1d`。限一维、正质量、碰撞期间系统净外部冲量可忽略且总平动动能守恒，按动量与动能两式计算两物体碰后速度，并展示相对速度反向；默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`，碰前后动量均 `7 kg·m/s`、动能均 `26.5 J`。动画只对照给定碰前/碰后状态，不判断接触/追及、不模拟碰撞过程；含三道练习。来源：[OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。分类保留高中物理，主题状态为 `draft`、`lastReviewed=null`；课程映射和学科审核待核。
-- 本地严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建和完整生产预览 Chromium E2E 195/195 通过；新动画懒加载块 7.47 kB（gzip 2.80 kB）。公开 `main` 推送、Cloudflare Pages Production 部署和线上专项核验待完成。既有 Zod 注释提示和超过 500 kB 的长方体 3D 分块警告保留；自动化不等同真机、触控、读屏、课程映射或学科审核。
+- 本地严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建和完整生产预览 Chromium E2E 195/195 通过；新动画懒加载块 7.47 kB（gzip 2.80 kB）。提交 `fc87979` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://de28cba7.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与部署别名线上专项各 2/2 通过：首页 85 条结构化记录/7 条高中物理、草稿标记、碰后速度 `−2.2/+3.8 m/s`、前后动量 `7 kg·m/s` 与总平动动能 `26.5 J`、相对速度 `+6→−6 m/s`，且无页面错误。既有 Zod 注释及超过 500 kB 的长方体 3D 分块警告保留；自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 下一批候选范围：高中物理——一维冲量与动量变化
+- 已核对 [OpenStax《College Physics 2e》§8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)：冲量等于动量变化；一维平均合外力作用于一段时间时，`J=F_avgΔt=Δp`；力—时间图下的面积表示冲量。
+- 小批次限定为单一恒质量物体的一维带符号平均合外力与非负作用时间，联动 `J=F_avgΔt=m(v_f−v_i)`、动量变化及末速度；专属图只画平均合力对应的矩形，不扩展任意时变力曲线、完整碰撞过程或多维矢量。候选 ID：`senior-impulse-momentum-1d`。课程映射与学科审核仍待核；实现前再次对照本路线图与内容覆盖清单。
 
 ## 上一批：高中动量——零动量与反向碰撞边界（已部署）
 - 既有高中草稿 `senior-momentum-conservation-inelastic-collision` 将第二物体碰前速度范围从 −2–2 扩展至 −10–2 m/s，在一维、碰后粘连且外力冲量可忽略的模型内，展示总动量为零时静止、为负时共同速度反向；新增相向碰撞练习。`v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`。不新增主题；高中分类、`draft`、`lastReviewed=null` 保持不变，课程映射与学科审核待核。物理方法参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 和 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
@@ -83,7 +87,7 @@
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
 | 5 | 初中物理模块 | **进行中：44 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
-| 6 | 高中物理模块 | **进行中：6 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
+| 6 | 高中物理模块 | **进行中：7 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
 
@@ -181,7 +185,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已更新代码当前 85 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7），工程演示 0 条，并明确未宣称完成学科审核；本批生产部署尚待完成。
+- README 已更新代码当前 85 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7），工程演示 0 条，并明确未宣称完成学科审核；弹性碰撞提交 `fc87979` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`）。许可证与 GitHub Pages 设置仍待确认。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。
@@ -193,7 +197,7 @@
 ## 当前质量验证与边界
 
 - 上一批自动化验证历史快照（2026-11-28，非当前批结果）：`npm test` 为 24 个 Vitest 文件、115 项通过；Playwright Chromium 在开发服务器和根路径生产预览上分别运行，均 17 项通过；`VITE_BASE_PATH=/ npm run build` 成功。这里的通过仅表示相应自动化检查完成，不代表课程或学科审核。
-- 当前文档登记共 83 条结构化知识记录：28 条小学数学、4 条初中数学、2 条高中数学、43 条初中物理、6 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
+- 当前文档登记共 85 条结构化知识记录：28 条小学数学、4 条初中数学、2 条高中数学、44 条初中物理、7 条高中物理；工程演示 0 条（原匀速直线运动示例已迁入小学数学）；全部为 `draft`，`lastReviewed` 均为 `null`。
 - 上一批根路径生产构建历史快照：入口 JS 476.95 KB（gzip 147.72 KB），上一批新增动画分块 7.95 KB（gzip 2.78 KB）；各小学动画为独立懒加载模块。构建仍提示 Zod 依赖源码注释位置问题，并对长方体 3D 分块 891.07 KB（gzip 239.29 KB）发出警告；该场景保留懒加载，不进入首页初始 JS。移动设备视觉与触控、低性能模式和真实 GPU 帧率仍需后续验证。比主题历史自动化验证：类型检查通过；Vitest 26 个文件、139 项通过；Playwright 开发服务器和根路径生产预览各 18 项通过；根路径生产构建成功。
 - 已测仅为桌面 Chromium 的 CSS 视口模拟：首页 320–1024 px 无页面级横向溢出，375 px 详情宽图保持在页内并可内部横滚；不代表真机、触屏手势或读屏验收。
 - 上一批理想定滑轮（2026-11-30）通过严格 TypeScript 检查、Vitest 110 个文件/694 项、根路径 Production 构建和生产预览 Chromium E2E 144/144；公开 `main` 提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已部署到 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`，[别名](https://49fd35c2.mathphysics-3d.pages.dev)，[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名与部署别名各 3 项线上 Chromium 验收通过，覆盖首页 69/34 计数、草稿、默认/调整读数、练习、Hash 深链、320 px 窄屏与刷新恢复；线上自动化不等于真机、触控、读屏或学科审核。

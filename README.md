@@ -6,7 +6,7 @@
 
 新增主题 `senior-elastic-collision-1d`，以碰前/碰后状态对照演示一维理想弹性碰撞：总动量与总平动动能守恒，并由两式推出相对速度反向。默认 `2 kg、3 kg、+5/−1 m/s` 得 `−2.2/+3.8 m/s`，碰前后动量均为 `7 kg·m/s`、动能均为 `26.5 J`。本模型不模拟接触、碰撞时长或形变；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射和学科审核待核。关系参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。
 
-本地验证通过：严格 TypeScript 检查、Vitest 148 文件/938 项、根路径 Production 构建和完整生产预览 Chromium E2E 195/195。公开 `main` 推送、Cloudflare Pages Production 发布及线上专项核验待完成；构建仍有既有 Zod 注释和大分块提示，自动化不等同真机、触控、读屏、课程映射或学科审核。
+本地验证通过：严格 TypeScript 检查、Vitest 148 个文件/938 项、根路径 Production 构建和完整生产预览 Chromium E2E 195/195。代码提交 `fc87979` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://de28cba7.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与部署别名线上专项各 2/2 通过：首页 85 条结构化记录/7 条高中物理、草稿标记、碰后速度 `−2.2/+3.8 m/s`、前后总动量 `7 kg·m/s` 与总平动动能 `26.5 J`、相对速度 `+6→−6 m/s`，且无页面错误。构建仍有既有 Zod 注释和长方体 3D 大分块提示；自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 ## 上一批：高中动量——零动量与反向碰撞边界（已部署）
 

@@ -5,9 +5,9 @@
 
 相对速度反向可由两式相减推出：动量式给出 `m₁(u₁−v₁′)=m₂(v₂′−u₂)`；能量式分解平方差后，除以非零动量差并约去质量，得到 `u₁+v₁′=v₂′+u₂`，因此 `v₁′−v₂′=−(u₁−u₂)`。若 `u₁=u₂`，没有相对接近速度，模型显式返回两物体原速度，避免数值误差。
 
-默认例 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；碰前后总动量均 `7 kg·m/s`，总平动动能均 `26.5 J`，相对速度由 `+6` 变为 `−6 m/s`。模型校验正质量、有限输入及计算溢出；它只对照已给定的前后状态，不检查几何接触/追及，不模拟碰撞时长、形变、旋转、声热或非理想能量损耗。关系参考 [OpenStax《College Physics 2e》§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。记录为高中物理 `draft`、`lastReviewed=null`；课程模块、教材版本及学科审核待核。
+-默认例 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；碰前后总动量均 `7 kg·m/s`，总平动动能均 `26.5 J`，相对速度由 `+6` 变为 `−6 m/s`。模型校验正质量、有限输入及计算溢出；它只对照已给定的前后状态，不检查几何接触/追及，不模拟碰撞时长、形变、旋转、声热或非理想能量损耗。关系参考 [OpenStax《College Physics 2e》§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)；§8.4 指出现实宏观碰撞通常只是近似弹性，因此本主题严格作为理想化状态模型，不将总平动动能守恒推广到所有真实碰撞。记录为高中物理 `draft`、`lastReviewed=null`；课程模块、教材版本及学科审核待核。
 
-本地验证通过：严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 195/195。公开 `main` 推送和 Cloudflare Pages Production 发布待完成；构建保留既有 Zod 注释与大分块提示。自动化数值复核不代表课程映射或学科审核。
+本地验证通过：严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 195/195。提交 `fc87979` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名](https://de28cba7.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。两处线上专项各 2/2 通过，核对草稿标记、碰后速度 `−2.2/+3.8 m/s`、总动量 `7 kg·m/s`、总平动动能 `26.5 J`、相对速度 `+6→−6 m/s`，未见页面错误。构建保留既有 Zod 注释与长方体 3D 分块警告；自动化数值复核不代表课程映射或学科审核。
 
 ## 历史批次公式复核：竖直上抛最高点后的下降（已正式部署）
 以最高点为时间原点、向上为正，近地恒定重力且忽略空气阻力时 `a=−g`。设最高点后的时间为 `τ`，则 `h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`；终点 `h=0`（相对抛出位置）、`v=−v₀`。不含地面、碰撞或反弹。提交 `0284949` 与端点 E2E `5bfb0b0` 已推送；Vitest 147 个文件/927 项、严格类型检查、根路径构建及生产预览 E2E 187/187 通过；Cloudflare Pages Production 部署 `ce553227-8884-4802-b9e7-135dd7becb9b`，正式站和部署别名端点核验通过。记录为 `draft`、`lastReviewed=null`，自动化不代表课程/学科审核。
