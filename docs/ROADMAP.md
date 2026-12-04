@@ -1,7 +1,11 @@
 # 开发路线图
 
-## 下一批：初中物理弹簧弹性势能主题键盘回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，胡克定律之后为既有 `junior-spring-elastic-potential-energy`。下一批仅新增有界 Playwright 键盘 E2E，核对现有键盘控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+## 下一批：初中物理回声距离主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，弹簧弹性势能之后为既有 `junior-echo-distance`。下一批仅新增有界 Playwright 键盘 E2E，核对现有控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+
+## 已完成阶段七小批次：初中物理弹簧弹性势能主题键盘回归
+- 仅新增 `e2e/junior-spring-elastic-potential-energy-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、劲度系数和形变量的实际 Tab 顺序；方向键调参后验证弹性势能、准静态外力功、弹簧力做功及 SVG 可访问名称；覆盖进度端点、Enter/Space 播放暂停和默认参数重置。未改应用实现、物理内容、公式、模型、课程或审核字段，主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 293/293 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `66b1b250d5e259705a4e36979c535e2ee05c5bb5` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3ff831c6-56e7-470d-867f-2dae8546a18e`，环境 Production、分支 `main`、源提交 `66b1b25`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)、[部署别名主题页](https://3ff831c6.mathphysics-3d.pages.dev/#/topic/junior-spring-elastic-potential-energy)），复用 152 个既有文件、上传 0 个。既有大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
 
 ## 已完成阶段七小批次：初中物理胡克定律主题键盘回归
 - 仅新增 `e2e/junior-hookes-law-keyboard.pw.ts` 两项有界键盘回归：按真实 Tab 顺序核对播放、重置、速度、进度、劲度系数和目标位移；用方向键调参并验证弹簧恢复力读数及 SVG 可访问名称同步；覆盖进度端点、Enter/Space 播放暂停和重置默认参数。 未改应用实现、物理内容、公式、模型、课程或审核字段，主题仍为 `draft`、`lastReviewed=null`。
