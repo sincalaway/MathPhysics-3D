@@ -1,5 +1,11 @@
 ## 项目状态
 
+## 最新批次：高中物理匀强电场带电粒子主题键盘焦点回归
+
+仅新增 `e2e/senior-uniform-electric-field-keyboard.pw.ts` 三项 Playwright 键盘回归：检查图形区与共享控件的 Tab 顺序/焦点可见性，质量、带符号电荷、电场强度和水平初速度滑块的方向键操作、进度 End、播放/重置 Enter/Space，以及窄屏图形区左右键横移。未改动画实现、公式与物理模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 222/222 通过；电场专项本地、正式域名和部署别名各 3/3。提交 `8107c5f175114b9a16c2ba8ca6df7da24bf7008d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4ae91372-e63d-443a-8bae-a8540d283a7c`，源提交 `8107c5f`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)、[部署别名主题页](https://4ae91372.mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)）。两处线上均 HTTP 200，专项各 3/3 通过。构建保留既有 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 较早批次：高中物理——完全非弹性碰撞的动能损失关系
 
 仅扩展既有高中物理草稿、不新增主题：由动量守恒得到共同速度，再比较初末系统总平动动能，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，其中 `μ=m₁m₂/(m₁+m₂)>0`。因此正质量下 `ΔK≥0`；同速 `u₁=u₂` 时损失为零。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，`Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。同速分支明确是无相对运动的代数边界，不暗示真实碰撞；不模拟形变或热声能量分配。OpenStax §8.5 支持粘连与能量比较的物理背景；约化质量恒等式在课程推导中从共同速度与动能定义导出，而不冒称该节原文给出此式。主题仍为高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。
@@ -18,7 +24,7 @@
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 210/210 通过。回归提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。两处线上键盘专项各 3/3 通过、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
 
-## 最新批次：高中物理匀速圆周运动主题键盘焦点回归
+## 上一批：高中物理匀速圆周运动主题键盘焦点回归
 
 仅为既有 `senior-uniform-circular-motion` 新增三项 Playwright 键盘回归：检查具名圆周运动图、共享播放/重置/速度/进度控件和质量、轨道半径、恒定速率滑块的 Tab 顺序与焦点可见性；验证参数方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下示意图左右键横移。未改动画实现、公式或物理模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
@@ -46,9 +52,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：高中物理匀强电场带电粒子主题键盘焦点回归
+## 下一批计划：高中物理平抛主题键盘焦点回归
 
-以既有 `senior-uniform-electric-field-particle-motion` 为相邻单页候选，先检查具名图形区、共享控制器与质量/电荷/场强等参数的键盘可达性，再只为既有功能补必要回归；不改电场运动公式、物理模型、课程分类或草稿审核状态。
+高中物理目录中其余主题均已有独立键盘专项；以尚缺该专项的既有 `senior-horizontal-projectile` 为下一候选，先核对图形区、共享控制器和现有滑块的键盘可达性，再只为既有功能补必要回归，不扩展平抛物理模型或内容。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

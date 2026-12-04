@@ -1,5 +1,9 @@
 # 知识内容覆盖清单
 
+## 已发布工程批次：高中物理匀强电场主题键盘回归
+- 仅为既有 `senior-uniform-electric-field-particle-motion` 新增三项键盘 E2E；未新增结构化知识记录，项目仍为 86 条记录、高中物理 8 条。未修改公式、物理模型、课程内容/分类或审核字段；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与学科人工审核待核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与完整生产预览 Chromium E2E 222/222 通过；专项本地、正式域名与部署别名各 3/3。提交 `8107c5f175114b9a16c2ba8ca6df7da24bf7008d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4ae91372-e63d-443a-8bae-a8540d283a7c`（源提交 `8107c5f`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)、[部署别名](https://4ae91372.mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)）。两处线上均 HTTP 200；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 已发布批次：高中物理——完全非弹性碰撞的动能损失关系
 - 只扩展既有高中物理完全非弹性碰撞草稿，不新增记录。由动量守恒共同速度及系统初末总平动动能推导 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，其中 `μ=m₁m₂/(m₁+m₂)>0`；正质量下损失非负，且 `u₁=u₂` 时为零。默认 `2 kg、3 kg、+6、+1 m/s` 得 `v_f=+3 m/s、Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。
 - 交互公式卡展示当前约化质量、相对速度差和实时损失；同速边界显示分离且同速的两车与“不表示真实碰撞”说明。限定一维、碰后粘连、系统净外冲量可忽略；不扩展真实形变、热声分配或总能量去向。§8.5 用于粘连与能量变化背景，约化质量恒等式在主题内推导；[OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)用于动量守恒条件。高中分类保持，`reviewStatus=draft`、`lastReviewed=null`，教材映射与学科审核待核。

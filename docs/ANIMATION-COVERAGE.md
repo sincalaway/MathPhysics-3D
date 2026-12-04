@@ -1,5 +1,10 @@
 # 动画覆盖清单
 
+## 已发布批次：高中物理匀强电场带电粒子主题键盘焦点回归
+仅新增 `e2e/senior-uniform-electric-field-keyboard.pw.ts` 三项键盘 E2E，核验图形区与共享控件 Tab 顺序/焦点可见性、质量/带符号电荷/电场强度/水平初速度滑块方向键、进度 End、播放/重置 Enter/Space，以及窄屏图形区左右键横移。动画实现、公式、物理模型、课程内容/分类及审核状态均未修改；主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 222/222 通过；本地和正式域名/部署别名电场专项各 3/3。提交 `8107c5f175114b9a16c2ba8ca6df7da24bf7008d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `4ae91372-e63d-443a-8bae-a8540d283a7c`（源提交 `8107c5f`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)、[部署别名](https://4ae91372.mathphysics-3d.pages.dev/#/topic/senior-uniform-electric-field-particle-motion)）。两处线上 HTTP 200。构建保留既有 Zod 注释提示及超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 已发布批次：高中物理——完全非弹性碰撞的动能损失关系
 `MomentumConservationAnimation` 的读数同时呈现碰前与碰后系统总平动动能及 `ΔK=Kᵢ−K_f`；新增独立关系卡实时显示 `ΔK=½μ(u₁−u₂)²`、约化质量、相对速度差和当前计算值。默认算例显示 `37.50 J→22.50 J`、减少 `15.00 J`。同速边界 `u₁=u₂` 时将损失读为 `0.00 J`，动画全程保持两车分离、同向同速，并明确“无相对运动；不表示真实碰撞”；不会进入粘连画面。屏幕阅读器图形标签包含总动量、共同速度与动能损失。进度仅对照给定碰前和模型假设粘连后的状态，不代表真实轨迹、碰撞时间或形变、热声分配。
 
