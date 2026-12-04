@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理牛顿第二定律键盘焦点回归
+## 最新批次：初中物理机械效率键盘回归
+
+仅新增 `e2e/junior-mechanical-efficiency-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏示意图作为可访问图片且不额外进入 Tab 顺序、播放/重置/速度/进度及四个参数滑块的实际 Tab 顺序和可见焦点；用方向键调整负载重力、竖直高度、斜面长度和等效阻力，并核对推力、输入功、有用功、损耗功和效率读数（含理想 100% 边界）；还验证进度 End、Enter/Space 播放/暂停与默认状态重置。未改应用实现、公式、物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 255/255 通过；本地专项、正式域名和部署别名线上专项各 2/2，正式域名和别名均 HTTP 200。测试提交 `94ae032a12c860dec3951a3b53809be2352e3a2d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `72bfd909-b450-41fd-975b-162babf6732b`，环境 Production、分支 `main`、源提交 `94ae032`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-efficiency)、[部署别名主题页](https://72bfd909.mathphysics-3d.pages.dev/#/topic/junior-mechanical-efficiency)），复用 152 个既有文件，本次新上传 0 个文件。既有 Zod 注释提示和超过 500 kB 的分块警告保留；自动化不等同真机、读屏或人工学科审核。
+
+## 上一批：初中物理牛顿第二定律键盘焦点回归
 
 仅新增 `e2e/junior-newtons-second-law-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏示意区可由键盘横移、实际 Tab 顺序与可见焦点、质量及左右外力滑块的方向键调节和读数联动，以及讲解进度 End、Enter/Space 播放/暂停和重置。未改应用实现、公式、物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -124,9 +130,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：初中物理机械效率主题键盘回归
+## 下一批计划：初中物理动滑轮主题键盘回归
 
-按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-newtons-second-law` 之后紧接 `junior-mechanical-efficiency`；下一批仅为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义和读数，不改物理模型、课程内容或审核状态。
+按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-mechanical-efficiency` 之后紧接 `junior-movable-pulley`；下一批仅为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义和读数，不改物理模型、课程内容或审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
