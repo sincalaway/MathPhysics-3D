@@ -1,6 +1,18 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理直流电路中的电功率与电能键盘回归
+## 最新已发布批次：初中物理平面镜成像键盘回归
+
+仅新增 `e2e/junior-plane-mirror-image-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、物距和物高的 Tab 顺序及焦点可见性；用方向键调整物像距离/高度并核对读数及 SVG 可访问名称；覆盖讲解进度端点、Enter/Space 播放暂停和重置后恢复默认参数。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 271/271 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `f31d7600430271cb2e1a0e6fccfbe1c2755825e1` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `87899ae8-4174-48a0-896d-ea1cfe0648ce`，环境 Production、分支 `main`、源提交 `f31d760`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-image)、[部署别名主题页](https://87899ae8.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-image)），复用 152 个既有文件，本次上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理折射主题键盘回归
+
+仅新增 `e2e/junior-refraction-keyboard.pw.ts` 两项有界键盘回归：覆盖折射率与入射角控件的 Tab 顺序、方向键调参及折射读数/SVG 可访问名称联动；检查全反射、法线入射、讲解进度端点、播放暂停和重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 269/269 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `38854abb0068bcf9405ae364bebf05b589a1bb87` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `a61e5a7f-7ebd-4dd0-acbd-e6932245c6ee`，环境 Production、分支 `main`、源提交 `38854ab`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-refraction)、[部署别名主题页](https://a61e5a7f.mathphysics-3d.pages.dev/#/topic/junior-refraction)），复用 152 个既有文件，本次上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 更早批次：初中物理直流电路中的电功率与电能键盘回归
 
 仅新增 `e2e/junior-electric-power-energy-keyboard.pw.ts` 两项有界键盘回归：按 Tab 顺序以方向键调整电压、电阻与时间，核对电流、功率、电能、J/Wh/kWh 换算及 SVG 可访问读数；另覆盖讲解进度端点、速度、播放/暂停和参数重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 

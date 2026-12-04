@@ -1,7 +1,15 @@
 # 开发路线图
 
-## 下一批：初中物理折射主题键盘回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-electric-power-energy` 之后为 `junior-refraction`（光的折射）。拟仅新增有界 Playwright 键盘 E2E，核对现有控件的键盘顺序、折射参数/读数联动与播放/重置；不改物理模型、公式、课程内容或审核字段。
+## 下一批：初中物理凸透镜成实像主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-plane-mirror-image` 之后为既有 `junior-converging-lens-real-image`。下一批仅新增有界 Playwright 键盘 E2E，核对现有键盘控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+
+## 已完成阶段七小批次：初中物理平面镜成像主题键盘回归
+- 仅新增两项有界键盘回归，覆盖控件 Tab 顺序、物距/物高方向键调整与物像读数/SVG 名称、讲解端点、播放暂停及重置；未改物理内容、公式、模型、课程或审核字段，记录仍为草稿。
+- 严格 TypeScript、Vitest 151/954、根路径 Production 构建及完整生产预览 E2E 271/271 通过；本地、正式域名及部署别名键盘专项各 2/2。提交 `f31d7600430271cb2e1a0e6fccfbe1c2755825e1` 已推送公开 `main`；Cloudflare Pages Production 部署 `87899ae8-4174-48a0-896d-ea1cfe0648ce`，源提交 `f31d760`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-image)、[部署别名](https://87899ae8.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-image)），复用 152 个文件、上传 0 个。
+
+## 已完成阶段七小批次：初中物理折射主题键盘回归
+- 仅新增两项有界键盘回归，覆盖折射控件顺序、折射率/入射角方向键与读数联动、全反射和法线入射边界，以及讲解进度、播放暂停和重置；未改物理内容、公式、模型、课程或审核字段，记录仍为草稿。
+- 严格 TypeScript、Vitest 151/954、根路径 Production 构建及完整生产预览 E2E 269/269 通过；本地、正式域名及部署别名键盘专项各 2/2。提交 `38854abb0068bcf9405ae364bebf05b589a1bb87` 已推送公开 `main`；Cloudflare Pages Production 部署 `a61e5a7f-7ebd-4dd0-acbd-e6932245c6ee`，源提交 `38854ab`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-refraction)、[部署别名](https://a61e5a7f.mathphysics-3d.pages.dev/#/topic/junior-refraction)），复用 152 个文件、上传 0 个。
 
 ## 已完成阶段七小批次：初中物理连通器中的液面平衡主题键盘回归
 - 仅新增 `e2e/junior-communicating-vessels-keyboard.pw.ts` 两项回归：检查 320 CSS px 窄屏图示区 Tab 聚焦、左右键横移、共享控件与液体密度/深度滑块顺序和焦点可见性；用方向键调参核对表压读数及图示名称；覆盖键盘播放/暂停、速度、推导进度、端点步骤和参数重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
