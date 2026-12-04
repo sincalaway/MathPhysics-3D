@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理固体压强键盘回归
+## 最新已发布批次：初中物理物体浮沉条件键盘回归
+
+仅新增 `e2e/junior-object-buoyancy-condition-keyboard.pw.ts` 两项键盘回归：核验 320 CSS px 窄屏示意区 Tab 聚焦、左右键横移、共享控件及三个密度/体积参数的 Tab 顺序和焦点可见性；键盘调参后检查浮力、物重与合力读数，并覆盖等密度中性边界、讲解播放/暂停、速度、进度和重置。动画、公式、模型与课程内容未改；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 261/261 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `05585aeb8c900774b26b16052cee5eed6b6ff3e8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ddf18fc9-306d-49a2-b2a2-c7cafa9a5ae7`，环境 Production、分支 `main`、源提交 `05585ae`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-object-buoyancy-condition)、[部署别名主题页](https://ddf18fc9.mathphysics-3d.pages.dev/#/topic/junior-object-buoyancy-condition)），复用 152 个既有文件、本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理固体压强键盘回归
 
 仅新增 `e2e/junior-solid-pressure-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏示意区 Tab 聚焦、左右键横移、实际控件顺序和可见焦点；用方向键调整垂直压力与接触面积并核对平均压强及面积加倍读数；检查播放/暂停、速度、进度和重置。动画、公式、模型与课程内容未改；主题仍为 `draft`、`lastReviewed=null`。
 
