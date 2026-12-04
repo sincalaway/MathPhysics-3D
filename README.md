@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新已发布批次：初中物理凸透镜成实像键盘回归
+## 最新已发布批次：初中物理凸透镜成虚像键盘回归
+
+仅新增 `e2e/junior-converging-lens-virtual-image-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、焦距、物距、物高的 Tab 顺序和焦距滑块可见焦点；方向键调参后验证带符号像距、像高、放大率读数、成像分类及图示可访问名称；覆盖进度端点、Enter/Space 播放暂停和重置恢复。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 275/275 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `0dd8ab9993a5c57b21c1538e6cec554ed9d3e95c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e8ccb4dd-8bcf-45ef-95f4-784e5b5d811c`，分支 `main`、源提交 `0dd8ab9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-converging-lens-virtual-image)、[部署别名主题页](https://e8ccb4dd.mathphysics-3d.pages.dev/#/topic/junior-converging-lens-virtual-image)），复用 152 个既有文件、上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理凸透镜成实像键盘回归
 
 仅新增 `e2e/junior-converging-lens-real-image-keyboard.pw.ts` 两项有界键盘回归：核对播放、重置、速度、进度、焦距、物距、物高的 Tab 顺序和焦距滑块可见焦点；方向键调参后验证像距、带符号像高和放大率读数、成像分类及图示可访问名称；覆盖讲解进度端点、Enter/Space 播放暂停和重置恢复。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -186,7 +192,7 @@
 
 ## 历史计划：初中物理折射主题键盘回归（已完成）
 
-折射批次已按主题顺序完成并正式发布；测试范围和验证、部署记录见本页上方。此前下一项 `junior-converging-lens-real-image`（凸透镜成实像）亦已完成；当前下一项为 `junior-converging-lens-virtual-image`（凸透镜成虚像）。
+折射批次已按主题顺序完成并正式发布；测试范围和验证、部署记录见本页上方。其后的凸透镜成实像及成虚像批次亦已完成；当前下一项为 `junior-diverging-lens-virtual-image`（凹透镜成虚像）。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
