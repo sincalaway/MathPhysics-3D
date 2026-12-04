@@ -1,6 +1,12 @@
 # 知识内容覆盖清单
 
-## 最新已发布工程批次：初中物理机械功键盘回归
+## 最新已发布工程批次：初中物理机械功率键盘回归
+
+仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改 `W=Fs`、`P_avg=Fs/Δt`、适用条件、动画/物理模型、课程内容/分类或审核字段；`junior-mechanical-power` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 249/249 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。提交 `06e4fb953491ca85fe01dc196b7af9e5b7d3431d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f41bd4df-1f4c-4991-a1a2-ed423c0cbe97`，源提交 `06e4fb9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)、[部署别名](https://f41bd4df.mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)），复用 152 个既有文件。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一已发布工程批次：初中物理机械功键盘回归
 仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改 `W=Fs`、适用条件、动画/物理模型、课程内容/分类或审核字段；`junior-mechanical-work` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 
 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 247/247 通过；机械功专项本地、正式域名及部署别名各 2/2，两处 HTTP 200。提交 `da2e54d6c324eaaa5fa09374e4544095e1a9b293` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `b3a2f566-1bd1-45ba-a013-210b4a39f194`，源提交 `da2e54d`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-work)、[部署别名](https://b3a2f566.mathphysics-3d.pages.dev/#/topic/junior-mechanical-work)），复用 152 个既有文件。自动化不等同真机、辅助技术/读屏或人工学科审核。

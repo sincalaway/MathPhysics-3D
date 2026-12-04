@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理机械功主题键盘操作与焦点回归
+## 最新批次：初中物理机械功率主题键盘操作与焦点回归
+
+仅新增 `e2e/junior-mechanical-power-keyboard.pw.ts` 两项键盘回归：验证播放、重置、讲解速度、讲解进度及力、位移、时间间隔滑块的 Tab 顺序与键盘调节，功与区间平均功率读数联动，以及 Enter/Space 播放、暂停、重置和 320 CSS px 窄屏布局；静态 SVG 不增加 Tab 停靠点。未改 `W=Fs`、`P_avg=Fs/Δt`、模型、课程内容或审核状态，主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 249/249 通过；专项本地、正式域名和部署别名各 2/2，两处线上 HTTP 200。测试提交 `06e4fb953491ca85fe01dc196b7af9e5b7d3431d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f41bd4df-1f4c-4991-a1a2-ed423c0cbe97`，源提交 `06e4fb9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)、[部署别名](https://f41bd4df.mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)），复用 152 个既有静态文件。保留既有 Zod 注释提示与超过 500 kB 的分块警告；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理机械功主题键盘操作与焦点回归
 
 仅新增 `e2e/junior-mechanical-work-keyboard.pw.ts` 两项键盘回归：验证播放、重置、速度、进度及力/位移滑块的实际 Tab 顺序和焦点可见性，键盘调整后累计功读数联动，Enter/Space 播放/暂停/重置，以及 320 CSS px 窄屏无页面横向溢出；静态 SVG 不增加 Tab 停靠点。未改 `W=Fs`、动画/物理模型、课程内容/分类或审核状态；结构化记录仍为 86 条、初中物理 44 条，主题保持 `draft`、`lastReviewed=null`。
 

@@ -1,5 +1,11 @@
 # 公式审核清单
 
+## 工程键盘回归：机械功率公式未变
+
+仅新增既有 `junior-mechanical-power` 两项键盘 E2E，未修改 `W=Fs`、`P_avg=W/Δt=Fs/Δt`、非零力与位移同向及正时间间隔的适用条件、零边界、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 249/249 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `06e4fb953491ca85fe01dc196b7af9e5b7d3431d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f41bd4df-1f4c-4991-a1a2-ed423c0cbe97`，源提交 `06e4fb9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)、[部署别名](https://f41bd4df.mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)），复用 152 个既有文件。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：机械功公式未变
 仅新增既有 `junior-mechanical-work` 两项键盘 E2E，未修改 `W=Fs`、同向恒力与直线位移的适用条件、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 
