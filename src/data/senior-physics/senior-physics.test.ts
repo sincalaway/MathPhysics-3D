@@ -48,16 +48,24 @@ describe('阶段六高中物理首批内容', () => {
     expect(energy.conditions.join(' ')).toContain('Eₚ+Eₖ=mgh₀');
     expect(momentum.animationType).toBe('momentum-conservation-2d');
     expect(momentum.conditions.join(' ')).toContain('系统净外冲量');
-    expect(momentum.conditions.join(' ')).toContain('不守恒系统动能');
+    expect(momentum.conditions.join(' ')).toContain('动能减少不代表总能量消失');
     expect(momentum.conditions.join(' ')).toContain('带符号');
     expect(momentum.conditions.join(' ')).toContain('J_net,i=Δp_i');
     expect(momentum.conditions.join(' ')).toContain('其他外力冲量可忽略');
     expect(momentum.conditions.join(' ')).toContain('Δp₁+Δp₂≈0');
     expect(momentum.formulaLatex).toContain('\\Delta p_1+\\Delta p_2');
+    expect(momentum.formulaLatex).toContain('\\frac{1}{2}\\mu(u_1-u_2)^2\\ge 0');
+    expect(momentum.conditions.join(' ')).toContain('仅当 u₁=u₂ 时为零');
+    expect(momentum.conditions.join(' ')).toContain('不表示真实碰撞正在发生');
+    expect(momentum.derivation.join(' ')).toContain('ΔK=½[m₁u₁²+m₂u₂²−(m₁u₁+m₂u₂)²/M]');
+    expect(momentum.derivation.join(' ')).toContain('定义 μ=m₁m₂/(m₁+m₂)>0');
     expect(momentum.relatedTopics).toContain('senior-impulse-momentum-1d');
-    expect(momentum.exercises).toHaveLength(3);
-    expect(momentum.exercises.map(({ answer }) => answer)).toEqual(['2', '0', '-4']);
+    expect(momentum.exercises).toHaveLength(4);
+    expect(momentum.exercises.map(({ answer }) => answer)).toEqual(['2', '0', '-4', '0']);
+    expect(momentum.exercises.at(-1)?.prompt).toContain('不表示实际发生碰撞');
+    expect(momentum.examples[0].answer).toContain('ΔK=15 J');
     expect(momentum.examples[0].explanation).toContain('Δp₁=2(3−6)=−6 kg·m/s');
+    expect(momentum.sources.some((source) => source.url?.endsWith('/8-5-inelastic-collisions-in-one-dimension'))).toBe(true);
     expect(momentum.sources.some((source) => source.url?.endsWith('/8-2-impulse'))).toBe(true);
     expect(elastic.animationType).toBe('elastic-collision-1d');
     expect(elastic.conditions.join(' ')).toContain('系统总平动动能守恒');
@@ -124,7 +132,7 @@ describe('阶段六高中物理首批内容', () => {
       expect.objectContaining({ key: 'velocity2Before', min: -10, max: 2, initial: 1 }),
     ]));
     expect(momentum.conditions.join(' ')).toContain('总动量为零或为负时共同速度为零或反向');
-    expect(momentum.exercises).toHaveLength(3);
+    expect(momentum.exercises).toHaveLength(4);
     expect(momentum.exercises[1]).toMatchObject({ answer: '0' });
     expect(momentum.reviewStatus).toBe('draft');
     expect(momentum.lastReviewed).toBeNull();

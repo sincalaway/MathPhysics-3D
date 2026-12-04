@@ -1,18 +1,18 @@
 # 开发路线图
 
-## 已完成批次：高中物理——完全非弹性碰撞中的动量变化与冲量
-- 在既有高中物理完全非弹性碰撞草稿上加入两物体带符号动量变化 `Δp₁=m₁(v_f−u₁)`、`Δp₂=m₂(v_f−u₂)` 和系统变化 `Δp₁+Δp₂≈0`，不新增主题。净冲量始终是作用于具体物体的冲量；只有该物体所受其他外力冲量可忽略时，才将其动量变化近似解释为碰撞相互作用冲量。保持一维、碰后粘连、系统净外冲量可忽略的条件；不模拟接触、持续时间或实际力过程。
-- 默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，共同速度 `+3 m/s`，`Δp₁=−6 kg·m/s`、`Δp₂=+6 kg·m/s`、系统变化为零；动能从 `37.5 J` 降至 `22.5 J`。保留高中物理、`draft`、`lastReviewed=null`；课程模块、教材映射与人工审核仍待完成。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)、[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。
-- 严格 TypeScript、Vitest 151 个文件/951 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；新增 320/390/1280 CSS px 实际公式内容边界回归。本地自动化不等同真机、读屏、课程映射或学科审核。
+## 已完成批次：高中物理——完全非弹性碰撞的动能损失关系
+- 仅扩展既有高中物理碰撞主题，不新增记录。由一维动量守恒的共同速度 `v_f=(m₁u₁+m₂u₂)/(m₁+m₂)` 代入 `Kᵢ=½(m₁u₁²+m₂u₂²)` 与 `K_f=½(m₁+m₂)v_f²`，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，`μ=m₁m₂/(m₁+m₂)>0`。正质量下损失非负；`u₁=u₂` 时为零，且同速动画始终显示无相对运动的分离小车，不暗示实际碰撞。
+- 默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s` 得 `Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。OpenStax §8.5 用于完全非弹性碰撞粘连与动能比较的背景，约化质量恒等式由本课程从共同速度和动能定义代数推导，并不声称来源原文直接给出。仍限定一维、碰后粘连、系统净外冲量可忽略；不模拟形变、热声分配或总能量去向。
+- 保持高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建及完整生产预览 Chromium E2E 200/200 通过；侧栏公式与动能关系卡在 320/390/1280 CSS px 均无内容溢出。自动化不等同真机、读屏或学科审核。
 
 
 ## 已部署热修复：一维理想弹性碰撞公式窄屏裁切
 - 发布后实测发现上一版主公式在 320 CSS px 视口被 `.formula` 隐藏裁切；此前只测页面宽度，未测公式内容。主公式缩为两行 `Δp₁+Δp₂=0`、`ΔEₖ=0`，完整个体动量变化式保留在推导和读数；主题数据与审核状态不变。
 - 严格 TypeScript、Vitest 151/948、根路径构建、完整生产预览 E2E 199/199 通过；新增 320/390/1280 px 实际 KaTeX 边界回归。代码提交 `43cca49` 已推送；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`。正式域名和部署别名弹性碰撞/冲量专项各 7/7 通过；桌面模拟视口不替代真机、读屏或学科审核。
 
-## 下一批范围：完全非弹性碰撞的动能损失关系
-- 在同一碰撞主题中补充 `K_i−K_f=½[m₁m₂/(m₁+m₂)](u₁−u₂)²` 的推导、动画读数和边界验证；说明正质量下损失非负，且 `u₁=u₂` 时损失为零。沿用一维、碰后粘连与系统净外冲量可忽略的模型，不新增主题，不扩展真实形变或热声能量分配。来源：[OpenStax §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
-- 本批发布后立即开始此小范围；课程模块、教材章节与人工审核仍待核，完成审核前维持 `draft` 与 `lastReviewed=null`。
+## 下一批范围：完全非弹性碰撞读数的可访问性回归
+- 只为既有碰撞主题增加自动化可访问性合同测试：检查动量/动能读数的 `aria-live` 更新、公式卡的组名及同速边界 SVG 的可访问说明；不改物理模型或新增主题。
+- 自动 DOM/Chromium 检查不代表真实屏幕阅读器审核，主题仍维持 `draft`、`lastReviewed=null`。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

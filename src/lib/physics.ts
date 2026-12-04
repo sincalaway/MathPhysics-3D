@@ -181,6 +181,8 @@ export type InelasticCollisionState = {
   totalMomentumAfter: number;
   initialKineticEnergy: number;
   finalKineticEnergy: number;
+  reducedMassKg: number;
+  relativeVelocityDifferenceMPerS: number;
   kineticEnergyLoss: number;
 };
 
@@ -211,11 +213,12 @@ export function perfectlyInelasticCollisionState(
   const totalMomentumAfter = totalMassKg * finalVelocity;
   const initialKineticEnergy = 0.5 * mass1Kg * velocity1Before ** 2 + 0.5 * mass2Kg * velocity2Before ** 2;
   const finalKineticEnergy = 0.5 * (mass1Kg + mass2Kg) * finalVelocity ** 2;
-  const kineticEnergyLoss = 0.5 * (mass1Kg * mass2Kg / (mass1Kg + mass2Kg))
-    * (velocity1Before - velocity2Before) ** 2;
+  const reducedMassKg = mass1Kg * (mass2Kg / totalMassKg);
+  const relativeVelocityDifferenceMPerS = velocity1Before - velocity2Before;
+  const kineticEnergyLoss = 0.5 * reducedMassKg * relativeVelocityDifferenceMPerS ** 2;
   const results = [momentum1Before, momentum2Before, totalMomentumBefore, totalMassKg, finalVelocity,
     momentumChange1, momentumChange2, momentumChangeTotal, totalMomentumAfter,
-    initialKineticEnergy, finalKineticEnergy, kineticEnergyLoss];
+    initialKineticEnergy, finalKineticEnergy, reducedMassKg, relativeVelocityDifferenceMPerS, kineticEnergyLoss];
   if (!results.every(Number.isFinite)) throw new RangeError('完全非弹性碰撞计算结果超出有限数值范围');
   return {
     momentum1Before,
@@ -228,6 +231,8 @@ export function perfectlyInelasticCollisionState(
     totalMomentumAfter,
     initialKineticEnergy,
     finalKineticEnergy,
+    reducedMassKg,
+    relativeVelocityDifferenceMPerS,
     kineticEnergyLoss,
   };
 }

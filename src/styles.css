@@ -479,6 +479,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .senior-physics-readouts.gravity-weight-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .projectile-stage .senior-physics-readouts { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .senior-physics-note { margin: 2px 0 0; color: #899bac; font-size: 9px; line-height: 1.55; }
+.momentum-energy-loss { display: grid; gap: 6px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 9px 10px; border: 1px solid rgba(237,200,121,.28); border-radius: 5px; background: rgba(237,200,121,.045); }
+.momentum-energy-loss strong { color: #edc879; font-size: 10px; }
+.momentum-energy-loss span { min-width: 0; color: #c3d1dc; font: 10px/1.5 'DM Mono','Noto Sans SC',monospace; overflow-wrap: anywhere; }
 .projectile-trajectory { fill: none; stroke: rgba(162,153,255,.55); stroke-width: 2; stroke-dasharray: 5 4; }.projectile-traced-path { stroke: rgba(112,216,192,.55); stroke-width: 1.5; }.senior-physics-height-guide { stroke: rgba(237,200,121,.55); stroke-width: 1.3; stroke-dasharray: 4 4; }.projectile-object { fill: #f0c66f; stroke: #172332; stroke-width: 2; }.projectile-velocity-x { stroke: #70d8c0; stroke-width: 2; }.projectile-velocity-y { stroke: #edc879; stroke-width: 2; }
 .newton-displacement-guide { stroke: rgba(162,153,255,.6); stroke-width: 2; stroke-dasharray: 5 5; }.newton-force-vector { stroke: #73c8ff; stroke-width: 2.5; }.newton-acceleration-vector { stroke: #edc879; stroke-width: 2.5; }.newton-cart { fill: rgba(112,216,192,.2); stroke: #70d8c0; stroke-width: 1.8; }.newton-wheel { fill: #182535; stroke: #b6c7d2; stroke-width: 2; }.newton-cart-label { fill: #dff6ef; font: 12px 'DM Mono',monospace; }
 .energy-potential-bar { fill: rgba(162,153,255,.65); stroke: #a299ff; stroke-width: 1.2; }.energy-kinetic-bar { fill: rgba(112,216,192,.66); stroke: #70d8c0; stroke-width: 1.2; }.energy-total-bar { fill: rgba(237,200,121,.42); stroke: #edc879; stroke-width: 1.3; }.energy-height-guide { stroke: rgba(237,200,121,.65); stroke-width: 1.4; stroke-dasharray: 5 4; }.energy-current-height { stroke: #73c8ff; stroke-width: 1.5; stroke-dasharray: 3 4; }.energy-falling-object { fill: #f0c66f; stroke: #fff0c5; stroke-width: 1.4; }.energy-fall-arrow { stroke: #edc879; stroke-width: 2; }
@@ -551,6 +554,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .percent-change-svg .percent-change-value { fill: #f2f6fa; font-size: 14px; font-weight: 700; }
 .percent-change-svg .percent-change-caption { fill: #b1c0cd; font-size: 11px; }
 .formula-card--percent-change .formula .katex { font-size: 1em; }
+.formula-card--senior-momentum .formula .katex { font-size: 1em; }
 
 
 /* Focused primary-math batch: categorical bar chart. */

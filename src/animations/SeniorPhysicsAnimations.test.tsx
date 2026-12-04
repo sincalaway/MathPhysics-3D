@@ -49,9 +49,9 @@ describe('阶段六高中物理专属动画', () => {
     expect(screen.getByText(/不模拟落地碰撞/)).toBeInTheDocument();
   });
 
-  it('动量动画在粘连阶段显示碰前/碰后相同总动量和减少的动能', () => {
+  it('动量动画说明假设粘连状态并显示动能减少关系', () => {
     render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 1 }} progress={0.5} />);
-    expect(screen.getByRole('img', { name: /碰撞：两物体粘连；物体1碰前速度 6\.0 米每秒，物体2碰前速度 1\.0 米每秒；碰前总动量 15\.00 千克米每秒，碰后总动量 15\.00 千克米每秒；共同速度 3\.00 米每秒/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /模型切换：假设粘连；物体1碰前速度 6\.0 米每秒，物体2碰前速度 1\.0 米每秒；碰前总动量 15\.00 千克米每秒，碰后总动量 15\.00 千克米每秒；共同速度 3\.00 米每秒/ })).toBeInTheDocument();
     expect(screen.getAllByText('15.00 kg·m/s')).toHaveLength(2);
     expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 1 动量变化 Δp₁-6.00 kg·m/s');
     expect(screen.getByTestId('momentum-collision-readouts')).toHaveTextContent('物体 2 动量变化 Δp₂+6.00 kg·m/s');
@@ -60,7 +60,18 @@ describe('阶段六高中物理专属动画', () => {
     expect(screen.getByText('37.50 J')).toBeInTheDocument();
     expect(screen.getByText('22.50 J')).toBeInTheDocument();
     expect(screen.getByText('15.00 J')).toBeInTheDocument();
-    expect(screen.getByText(/动能一般不守恒/)).toBeInTheDocument();
+    expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('ΔK=Kᵢ−K_f=½μ(u₁−u₂)²');
+    expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('1.20 kg×(6.0−1.0)² (m/s)²=15.00 J');
+    expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('m₁、m₂>0 ⇒ ΔK≥0；u₁=u₂ ⇒ ΔK=0');
+  });
+  it('同速边界只展示无相对运动且不暗示两车发生碰撞', () => {
+    const { container } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 6, velocity2Before: 6 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /零相对速度边界（不表示真实碰撞）.*平动动能减少量 0\.00 焦耳/ })).toBeInTheDocument();
+    expect(screen.getByTestId('momentum-energy-loss')).toHaveTextContent('0.00 J');
+    expect(screen.getByText('u₁=u₂：无相对运动；不表示真实碰撞')).toBeInTheDocument();
+    expect(container.querySelectorAll('.momentum-cart-one')).toHaveLength(1);
+    expect(container.querySelectorAll('.momentum-cart-two')).toHaveLength(1);
+    expect(container.querySelectorAll('.momentum-cart-merged')).toHaveLength(0);
   });
   it('动量动画显示总动量为零时的静止共同体与反向共同速度', () => {
     const { rerender } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 2, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);

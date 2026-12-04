@@ -43,18 +43,22 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
   const velocity2Before = params.velocity2Before ?? 1;
   const fraction = Math.max(0, Math.min(1, progress));
   const state = perfectlyInelasticCollisionState(mass1Kg, mass2Kg, velocity1Before, velocity2Before);
+  const sameInitialVelocity = velocity1Before === velocity2Before;
   const centerX = 350;
-  const approachProgress = Math.min(1, fraction / 0.48);
+  const approachProgress = sameInitialVelocity ? 0 : Math.min(1, fraction / 0.48);
   const gap = 210 * (1 - approachProgress);
   const mergedProgress = Math.max(0, (fraction - 0.48) / 0.52);
   const mergedCenter = centerX + Math.sign(state.finalVelocity) * 34 * mergedProgress;
-  const phase = fraction < 0.48 ? '碰前：物体接近' : fraction < 0.56 ? '碰撞：两物体粘连' : '碰后：共同运动';
+  const showMergedState = !sameInitialVelocity && fraction >= 0.48;
+  const phase = sameInitialVelocity
+    ? '零相对速度边界（不表示真实碰撞）'
+    : fraction < 0.48 ? '给定碰前状态' : fraction < 0.56 ? '模型切换：假设粘连' : '模型碰后状态：共同运动';
   const leftCartX = centerX - gap / 2 - 35;
   const rightCartX = centerX + gap / 2 - 35;
   const mergedX = mergedCenter - 48;
   const finalArrowLength = Math.min(52, Math.abs(state.finalVelocity) * 7);
   const finalArrowEnd = mergedCenter + Math.sign(state.finalVelocity) * finalArrowLength;
-  const ariaLabel = `一维完全非弹性碰撞，${phase}；物体1碰前速度 ${format(velocity1Before, 1)} 米每秒，物体2碰前速度 ${format(velocity2Before, 1)} 米每秒；碰前总动量 ${format(state.totalMomentumBefore)} 千克米每秒，碰后总动量 ${format(state.totalMomentumAfter)} 千克米每秒；共同速度 ${format(state.finalVelocity)} 米每秒；物体1动量变化 ${formatSigned(state.momentumChange1)} 千克米每秒，物体2动量变化 ${formatSigned(state.momentumChange2)} 千克米每秒，系统动量变化 ${formatSigned(state.momentumChangeTotal)} 千克米每秒；碰前动能 ${format(state.initialKineticEnergy)} 焦耳，碰后动能 ${format(state.finalKineticEnergy)} 焦耳`;
+  const ariaLabel = `一维完全非弹性碰撞状态对照，${phase}；物体1碰前速度 ${format(velocity1Before, 1)} 米每秒，物体2碰前速度 ${format(velocity2Before, 1)} 米每秒；碰前总动量 ${format(state.totalMomentumBefore)} 千克米每秒，碰后总动量 ${format(state.totalMomentumAfter)} 千克米每秒；共同速度 ${format(state.finalVelocity)} 米每秒；物体1动量变化 ${formatSigned(state.momentumChange1)} 千克米每秒，物体2动量变化 ${formatSigned(state.momentumChange2)} 千克米每秒，系统动量变化 ${formatSigned(state.momentumChangeTotal)} 千克米每秒；碰前动能 ${format(state.initialKineticEnergy)} 焦耳，碰后动能 ${format(state.finalKineticEnergy)} 焦耳，平动动能减少量 ${format(state.kineticEnergyLoss)} 焦耳`;
 
   return (
     <div className="senior-physics-stage" role="region" aria-label="动量守恒碰撞图，可横向滚动查看；聚焦后使用左右方向键" tabIndex={0}>
@@ -70,7 +74,7 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
         <line x1="617" y1="198" x2="640" y2="198" className="senior-physics-axis" />
         <path d="M 640 198 L 632 194 L 632 202 Z" fill="#91a6b7" />
         <text x="644" y="202" className="senior-physics-small">+x</text>
-        {fraction < 0.48 ? <>
+        {!showMergedState ? <>
           <Cart x={leftCartX} colorClass="momentum-cart-one" label={`m₁=${format(mass1Kg, 1)} kg`} velocity={velocity1Before} markerId="momentum-arrow-one" />
           <Cart x={rightCartX} colorClass="momentum-cart-two" label={`m₂=${format(mass2Kg, 1)} kg`} velocity={velocity2Before} markerId="momentum-arrow-two" />
         </> : <g>
@@ -84,7 +88,7 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
           </>}
           {state.finalVelocity === 0 && <text x={mergedCenter} y="130" textAnchor="middle" className="senior-physics-small">v_f=0 m/s</text>}
         </g>}
-        <text x="350" y="238" textAnchor="middle" className="senior-physics-caption">进度展示碰前 → 粘连 → 碰后，不代表实际碰撞持续时间或位移比例</text>
+        <text x="350" y="238" textAnchor="middle" className="senior-physics-caption">{sameInitialVelocity ? 'u₁=u₂：无相对运动；不表示真实碰撞' : '进度对照给定碰前与假设粘连后状态，不代表真实轨迹、碰撞时长或位移比例'}</text>
       </svg>
       <div className="senior-physics-readouts momentum-readouts" data-testid="momentum-collision-readouts" aria-live="polite">
         <div><span>总动量 · 碰前</span><strong>{format(state.totalMomentumBefore)} kg·m/s</strong></div>
@@ -94,9 +98,15 @@ export default function MomentumConservationAnimation({ params, progress }: Anim
         <div><span>系统动量变化 Δp₁+Δp₂</span><strong>{formatSigned(state.momentumChangeTotal)} kg·m/s</strong></div>
         <div><span>动能 · 碰前</span><strong>{format(state.initialKineticEnergy)} J</strong></div>
         <div><span>动能 · 碰后</span><strong>{format(state.finalKineticEnergy)} J</strong></div>
-        <div><span>动能减少量</span><strong>{format(state.kineticEnergyLoss)} J</strong></div>
+        <div><span>动能减少量 ΔK=Kᵢ−K_f</span><strong>{format(state.kineticEnergyLoss)} J</strong></div>
       </div>
-      <p className="senior-physics-note">系统净外冲量可忽略时总动量守恒；每个物体的 Δp 是其净冲量，只有该物体所受其他外力冲量也可忽略时，才可近似视为两物体间的碰撞相互作用冲量 J₁、J₂（1 N·s=1 kg·m/s）。粘连后共同运动，动能一般不守恒。箭头表示带符号速度方向，画面不按真实碰撞时间和空间尺度绘制。</p>
+      <div className="momentum-energy-loss" data-testid="momentum-energy-loss" role="group" aria-label="系统平动动能减少关系">
+        <strong>动能损失关系（系统平动动能）</strong>
+        <span>ΔK=Kᵢ−K_f=½μ(u₁−u₂)²；μ=m₁m₂/(m₁+m₂)</span>
+        <span>当前代入：½×{format(state.reducedMassKg)} kg×({format(velocity1Before, 1)}−{format(velocity2Before, 1)})² (m/s)²={format(state.kineticEnergyLoss)} J</span>
+        <span>m₁、m₂&gt;0 ⇒ ΔK≥0；u₁=u₂ ⇒ ΔK=0。</span>
+      </div>
+      <p className="senior-physics-note">系统净外冲量可忽略时总动量守恒；每个物体的 Δp 是其净冲量，只有该物体所受其他外力冲量也可忽略时，才可近似视为两物体间的碰撞相互作用冲量 J₁、J₂（1 N·s=1 kg·m/s）。ΔK 是系统平动动能的减少量，不是总能量消失；动画不模拟能量转化去向，也不表示真实碰撞时间和空间尺度。</p>
     </div>
   );
 }

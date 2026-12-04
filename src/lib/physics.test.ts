@@ -121,6 +121,10 @@ describe('完全非弹性碰撞数值模型', () => {
     expect(state.momentumChangeTotal).toBe(0);
     expect(state.totalMomentumAfter).toBeCloseTo(state.totalMomentumBefore, 12);
     expect(state.momentumChangeTotal).toBeCloseTo(state.totalMomentumAfter - state.totalMomentumBefore, 12);
+    expect(state.reducedMassKg).toBeCloseTo(1.2, 12);
+    expect(state.relativeVelocityDifferenceMPerS).toBe(5);
+    expect(state.kineticEnergyLoss).toBe(15);
+    expect(state.kineticEnergyLoss).toBeCloseTo(state.initialKineticEnergy - state.finalKineticEnergy, 12);
   });
 
   it('覆盖相向运动后静止、同速零变化和反向符号', () => {
@@ -135,12 +139,31 @@ describe('完全非弹性碰撞数值模型', () => {
     expect(sameSpeed.momentumChange1).toBe(0);
     expect(sameSpeed.momentumChange2).toBe(0);
     expect(sameSpeed.momentumChangeTotal).toBe(0);
+    expect(sameSpeed.relativeVelocityDifferenceMPerS).toBe(0);
+    expect(sameSpeed.kineticEnergyLoss).toBe(0);
 
     const reversed = perfectlyInelasticCollisionState(2, 2, -4, 4);
     expect(reversed.finalVelocity).toBe(0);
     expect(reversed.momentumChange1).toBe(8);
     expect(reversed.momentumChange2).toBe(-8);
     expect(reversed.momentumChangeTotal).toBe(0);
+  });
+
+  it('正质量下动能损失非负，且同速时初末平动动能相等', () => {
+    for (const [mass1, mass2, velocity1, velocity2] of [
+      [1, 4, 6, 0],
+      [2, 3, 6, 1],
+      [2, 2, 4, -4],
+      [0.5, 5, -8, 2],
+    ]) {
+      const state = perfectlyInelasticCollisionState(mass1, mass2, velocity1, velocity2);
+      expect(state.kineticEnergyLoss).toBeGreaterThanOrEqual(0);
+      expect(state.kineticEnergyLoss).toBeCloseTo(state.initialKineticEnergy - state.finalKineticEnergy, 10);
+    }
+
+    const equalVelocity = perfectlyInelasticCollisionState(2, 3, 2, 2);
+    expect(equalVelocity.kineticEnergyLoss).toBe(0);
+    expect(equalVelocity.initialKineticEnergy).toBe(equalVelocity.finalKineticEnergy);
   });
 
   it('拒绝非有限输入或溢出的动量变化结果', () => {
