@@ -10,6 +10,11 @@
 
 严格 TypeScript 与根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 207/207 通过。提交 `16f0d10` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e68e98bb-a4f1-408d-bd90-4685f0b0bec8`（源提交 `16f0d10`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)、[部署别名](https://e68e98bb.mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)）。正式域名与部署别名线上专项各 3/3 通过，均 HTTP 200、示意图加载且无浏览器运行时错误。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实键盘设备、读屏或学科审核。
 
+## 已发布批次：一维理想弹性碰撞主题键盘操作与焦点可见性回归
+`ElasticCollisionAnimation`、物理模型、读数与讲解步骤均未改动。Playwright 检查图形区之后共享播放、重置、速度、进度和四个碰撞参数滑块的 Tab 顺序与焦点可见性；验证参数滑块方向键、进度 End、播放/重置的 Enter/Space，以及 390 CSS px 下碰撞示意图聚焦后左右方向键横移。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 210/210 通过。提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与别名键盘专项各 3/3 通过、HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备键盘、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
 ## 上一批：碰撞主题键盘操作与焦点可见性
 既有 `MomentumConservationAnimation` 不改模型或动画数值；为范围滑块焦点补上可见轮廓。Playwright 在动画区之后逐项验证播放、重置、速度、进度、两物体质量与速度滑块的 Tab 顺序，质量/速度/进度键盘操作，按钮 Enter/Space 激活，以及窄屏图形聚焦后左右方向键横移。主题仍为高中物理 `draft`、`lastReviewed=null`。
 
