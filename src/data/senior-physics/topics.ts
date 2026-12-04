@@ -220,7 +220,7 @@ const seniorPhysicsRecords = [
     stage: 'senior',
     grade: '高中（课程模块与教材版本待映射）',
     chapter: '力学 · 动量与碰撞',
-    formulaLatex: 'p_{\\mathrm{before}}=p_{\\mathrm{after}},\\quad E_{k,\\mathrm{before}}=E_{k,\\mathrm{after}},\\quad \\Delta p_1=m_1(v_1\'-u_1),\\quad \\Delta p_2=m_2(v_2\'-u_2),\\quad \\Delta p_1+\\Delta p_2\\approx0',
+    formulaLatex: '\\begin{gathered}\\Delta p_1+\\Delta p_2=0\\\\ \\Delta E_k=0\\end{gathered}',
     summary: '在碰撞期间外部总冲量可忽略的一维两物体系统中，理想弹性碰撞同时守恒总动量与总平动动能；两物体各自的带符号动量变化相加在浮点误差下近零。',
     variables: [
       { symbol: 'm₁、m₂', name: '碰撞物体 1、2 的质量', unit: 'kg' },

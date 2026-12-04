@@ -46,6 +46,20 @@ test('默认参数联动显示守恒量、个体动量变化、相对速度反�
 test('等质量边界交换速度；三道带符号碰撞练习均可提交', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(topicPath);
+  const formula = page.locator('.formula-card .formula');
+  await expect(formula.getByRole('math')).toBeVisible();
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const formulaBox = await formula.boundingBox();
+    const mathBox = await formula.locator('.katex-display .katex').boundingBox();
+    const overflow = await formula.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(formulaBox, `formula container at ${width}px`).not.toBeNull();
+    expect(mathBox, `rendered equation at ${width}px`).not.toBeNull();
+    expect(mathBox!.x, `equation left edge at ${width}px`).toBeGreaterThanOrEqual(formulaBox!.x - 1);
+    expect(mathBox!.x + mathBox!.width, `equation right edge at ${width}px`).toBeLessThanOrEqual(formulaBox!.x + formulaBox!.width + 1);
+    expect(overflow, `hidden equation overflow at ${width}px`).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
   await parameter(page, 'mass1Kg').fill('1');
   await parameter(page, 'mass2Kg').fill('1');
   await parameter(page, 'velocity1Before').fill('7');
