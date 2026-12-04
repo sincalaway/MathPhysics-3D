@@ -94,6 +94,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'junior-gravity-weight-2d': Scale,
   'free-fall-2d': Waypoints,
   'vertical-upward-throw-2d': ArrowUp,
+  'vertical-upward-descent-2d': ArrowDown,
   'proportion-2d': Calculator,
 };
 const animationLabels: Record<AnimationType, string> = {
@@ -180,6 +181,7 @@ const animationLabels: Record<AnimationType, string> = {
   'junior-gravity-weight-2d': '地球与月球表面的重量对比',
   'free-fall-2d': '竖直自由落体的距离与速度',
   'vertical-upward-throw-2d': '竖直上抛上升到最高点',
+  'vertical-upward-descent-2d': '竖直上抛从最高点下降至抛出高度',
 };
 
 function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {

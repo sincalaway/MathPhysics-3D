@@ -46,7 +46,7 @@ export const juniorVerticalUpwardThrowTopic: Topic = {
     { id: 'junior-vertical-upward-throw-2', prompt: '以 15 m/s 竖直向上抛出物体，取 g=10 m/s²。到达最高点需多久？请输入秒数值。', answer: '1.5', explanation: '最高点 v=0，故 t_max=v₀/g=15/10=1.5 s。' },
     { id: 'junior-vertical-upward-throw-3', prompt: '以 24 m/s 竖直向上抛出物体，取 g=9.8 m/s²。最大上升高度约为多少米？保留两位小数。', answer: '29.39', explanation: 'h_max=v₀²/(2g)=24²/(2×9.8)=576/19.6≈29.39 m。' },
   ],
-  relatedTopics: ['junior-free-fall', 'junior-gravity-weight'],
+  relatedTopics: ['junior-free-fall', 'junior-gravity-weight', 'junior-vertical-upward-descent'],
   curriculumTags: ['运动和力', '重力', '竖直上抛', '匀变速直线运动', '最高点'],
   textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
   sources: [

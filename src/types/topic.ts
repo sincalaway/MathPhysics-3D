@@ -84,6 +84,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-gravity-weight-2d',
   'free-fall-2d',
   'vertical-upward-throw-2d',
+  'vertical-upward-descent-2d',
 ]);
 export type AnimationType = z.infer<typeof AnimationTypeSchema>;
 

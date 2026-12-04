@@ -1,0 +1,63 @@
+import type { Topic } from '../../types/topic';
+
+export const juniorVerticalUpwardDescentTopic: Topic = {
+  id: 'junior-vertical-upward-descent',
+  title: '竖直上抛：最高点返回抛出高度',
+  subject: 'physics',
+  stage: 'junior',
+  grade: '七至九年级（主题方向参考；具体年级待核）',
+  chapter: '运动和力 · 重力作用下的运动',
+  formulaLatex: String.raw`a=-g,\quad h_{\max}=\frac{v_0^2}{2g},\quad \tau=t-t_{\max};\qquad h=h_{\max}-\frac{1}{2}g\tau^2,\quad v=-g\tau,\quad 0\le\tau\le\frac{v_0}{g}`,
+  summary: '只观察物体从竖直上抛的最高点下落，直到回到抛出高度；向上为正，因此下降速度为负，而重力加速度始终向下。',
+  variables: [
+    { symbol: 'v₀', name: '抛出瞬间的向上初速度', unit: 'm/s；本演示 4–30' },
+    { symbol: 'g', name: '近地重力加速度大小', unit: 'm/s²；默认 9.8' },
+    { symbol: 'a', name: '竖直方向加速度（向上为正）', unit: 'm/s²；a=−g' },
+    { symbol: 'tₘₐₓ', name: '从抛出到最高点的时间', unit: 's；tₘₐₓ=v₀/g' },
+    { symbol: 'τ', name: '从最高点开始计的下降时间', unit: 's；0≤τ≤v₀/g' },
+    { symbol: 't', name: '从抛出到当前时刻的总时间', unit: 's；t=tₘₐₓ+τ' },
+    { symbol: 'h', name: '相对抛出位置的竖直位移', unit: 'm；本阶段 0≤h≤hₘₐₓ' },
+    { symbol: 'v', name: '相对向上正方向的瞬时速度', unit: 'm/s；下降时 v≤0' },
+    { symbol: 'hₘₐₓ', name: '最高点相对抛出位置的高度', unit: 'm；hₘₐₓ=v₀²/(2g)' },
+  ],
+  conditions: [
+    '竖直向上为正；初速度 v₀>0，重力加速度大小 g>0 且恒定，忽略空气阻力与风，所以有符号加速度始终为 a=−g。',
+    '本模型把 τ 定义为从最高点开始计的时间，只覆盖最高点至回到抛出高度：0≤τ≤v₀/g；h=hₘₐₓ−½gτ²，v=−gτ，总经过时间 t=v₀/g+τ。',
+    '最高点边界 τ=0 时 h=hₘₐₓ、v=0；返回抛出高度边界 τ=v₀/g 时 h=0、v=−v₀，总时间为 2v₀/g。边界只是运动学读数，不表示与地面碰撞。',
+    '理想模型中上升至最高点和从最高点返回抛出高度的时间相等；回到同一高度时速度大小与初速度相等、方向相反。该结论由恒加速度关系和无空气阻力假设推出。',
+    '取地表附近 g=9.8 m/s² 作默认示例；初速度 4–30 m/s、重力加速度 9.0–10.6 m/s² 是演示参数范围，不限制同一理想模型的一般应用。',
+    '图形高度不按真实比例绘制，抛出位置只是位移零点，不表示地面；进度只映射下降阶段的计算时刻，不是真实计时。本主题不模拟低于抛出高度的运动、地面、碰撞或反弹。',
+  ],
+  derivation: [
+    '沿用向上为正和恒定重力加速度 a=−g。上升到最高点需 tₘₐₓ=v₀/g，最高点相对抛出位置的高度为 hₘₐₓ=v₀²/(2g)。',
+    '从最高点另设经过时间 τ=0；此刻相对最高点的初速度为零，但加速度仍为 −g。代入恒加速度关系得 v=−gτ，且相对抛出位置 h=hₘₐₓ−½gτ²。',
+    '回到抛出高度时 h=0，因此 τ=√(2hₘₐₓ/g)=v₀/g；整个从抛出到返回的时间为 tₘₐₓ+τ=2v₀/g，端点速度 v=−gτ=−v₀。',
+    '对称性来自同一恒加速度轨迹：相对最高点等时的上升与下降位置相同，速度大小相等、方向相反；这不涉及落地或碰撞过程。',
+  ],
+  parameters: [
+    { key: 'initialSpeed', label: '向上初速度 v₀', min: 4, max: 30, step: 2, initial: 20, unit: 'm/s' },
+    { key: 'gravity', label: '重力加速度大小 g', min: 9, max: 10.6, step: 0.2, initial: 9.8, unit: 'm/s²' },
+  ],
+  animationType: 'vertical-upward-descent-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '以 20 m/s 竖直向上抛出物体，取 g=10 m/s²。物体从最高点经过 1 s 后，相对抛出位置的高度和有符号速度是多少？',
+    answer: '15 m；−10 m/s；从抛出起共 3 s',
+    explanation: '最高点时间 tₘₐₓ=20/10=2 s，高度 hₘₐₓ=20²/(2×10)=20 m。以最高点为下降计时起点，τ=1 s 时 h=20−½×10×1²=15 m、v=−10×1=−10 m/s；从抛出起总时间 t=2+1=3 s。',
+  }],
+  exercises: [
+    { id: 'junior-vertical-upward-descent-1', prompt: '物体以 20 m/s 竖直上抛，取 g=10 m/s²。从最高点回到抛出高度需多少秒？请输入下降时间数值。', answer: '2', explanation: '从最高点到同一抛出高度的下降时间为 τ=v₀/g=20/10=2 s。' },
+    { id: 'junior-vertical-upward-descent-2', prompt: '物体以 20 m/s 竖直上抛，取 g=10 m/s²。从最高点开始下降 1 s 后，有符号速度是多少米每秒？向上为正。请输入数值。', answer: '-10', explanation: 'v=−gτ=−10×1=−10 m/s；负号表示速度方向向下。' },
+    { id: 'junior-vertical-upward-descent-3', prompt: '物体以 20 m/s 竖直上抛，取 g=10 m/s²。从抛出到回到抛出高度的总时间是多少秒？请输入数值。', answer: '4', explanation: '上升和下降时间各为 v₀/g=2 s，所以总时间 t=2+2=4 s，也等于 2v₀/g。' },
+  ],
+  relatedTopics: ['junior-vertical-upward-throw', 'junior-free-fall'],
+  curriculumTags: ['运动和力', '重力', '竖直上抛', '下降阶段', '最高点', '对称运动'],
+  textbookVersions: ['义务教育课程标准（2022年版）；具体课程内容层级、教材版本、年级与单元待核对'],
+  sources: [
+    { label: '教育部《义务教育课程方案和课程标准（2022年版）》物理课程标准', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf', note: '仅作义务教育物理课程范围参照；未据此完成具体教材映射或年级定位。' },
+    { label: 'OpenStax《College Physics 2e》§2.5 Motion Equations for Constant Acceleration in One Dimension', url: 'https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension', note: '核对恒加速度的一维关系；本主题以最高点为新时间原点，由一般关系推导下降位移和有符号速度。' },
+    { label: 'OpenStax《College Physics 2e》§2.7 Falling Objects', url: 'https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects', note: '核对忽略空气阻力时自由落体可覆盖向上与向下运动、重力加速度保持向下及同高度速度方向相反；只作物理关系参考，不代表中国教材映射。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};
