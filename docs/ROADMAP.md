@@ -3,7 +3,7 @@
 ## 已完成批次：高中物理——完全非弹性碰撞的动能损失关系
 - 仅扩展既有高中物理碰撞主题，不新增记录。由一维动量守恒的共同速度 `v_f=(m₁u₁+m₂u₂)/(m₁+m₂)` 代入 `Kᵢ=½(m₁u₁²+m₂u₂²)` 与 `K_f=½(m₁+m₂)v_f²`，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，`μ=m₁m₂/(m₁+m₂)>0`。正质量下损失非负；`u₁=u₂` 时为零，且同速动画始终显示无相对运动的分离小车，不暗示实际碰撞。
 - 默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s` 得 `Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。OpenStax §8.5 用于完全非弹性碰撞粘连与动能比较的背景，约化质量恒等式由本课程从共同速度和动能定义代数推导，并不声称来源原文直接给出。仍限定一维、碰后粘连、系统净外冲量可忽略；不模拟形变、热声分配或总能量去向。
-- 保持高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建及完整生产预览 Chromium E2E 200/200 通过；侧栏公式与动能关系卡在 320/390/1280 CSS px 均无内容溢出。自动化不等同真机、读屏或学科审核。
+- 保持高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建及完整生产预览 Chromium E2E 200/200 通过；侧栏公式与动能关系卡在 320/390/1280 CSS px 均无内容溢出。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致。正式域名和[部署别名](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 3/3 通过，覆盖 15 J 默认损失、窄屏公式/能量卡和同速零损失/分离状态；自动化不等同真机、读屏或学科审核。
 
 
 ## 已部署热修复：一维理想弹性碰撞公式窄屏裁切

@@ -3,7 +3,7 @@
 ## 已发布批次：高中物理——完全非弹性碰撞的动能损失关系
 `MomentumConservationAnimation` 的读数同时呈现碰前与碰后系统总平动动能及 `ΔK=Kᵢ−K_f`；新增独立关系卡实时显示 `ΔK=½μ(u₁−u₂)²`、约化质量、相对速度差和当前计算值。默认算例显示 `37.50 J→22.50 J`、减少 `15.00 J`。同速边界 `u₁=u₂` 时将损失读为 `0.00 J`，动画全程保持两车分离、同向同速，并明确“无相对运动；不表示真实碰撞”；不会进入粘连画面。屏幕阅读器图形标签包含总动量、共同速度与动能损失。进度仅对照给定碰前和模型假设粘连后的状态，不代表真实轨迹、碰撞时间或形变、热声分配。
 
-严格 TypeScript、Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；动能关系卡和侧栏公式在 320/390/1280 CSS px 实测无溢出。自动化不等同真实设备、屏幕阅读器或学科审核。
+严格 TypeScript、Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；动能关系卡和侧栏公式在 320/390/1280 CSS px 实测无溢出。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与别名线上碰撞专项各 3/3 通过，覆盖 15 J 默认损失、同速 `0.00 J` 分离状态及 320/390/1280 CSS px 边界。自动化不等同真实设备、屏幕阅读器或学科审核。
 
 ## 上一批：高中物理——完全非弹性碰撞中的动量变化与冲量
 既有动画读数显示两物体带符号 `Δp₁`、`Δp₂` 及系统变化 `Δp₁+Δp₂`。系统净外冲量可忽略时两者动量变化之和近似为零；每个物体净冲量等于该物体动量变化，若解释为碰撞相互作用冲量，还要求该物体其他外力冲量可忽略。

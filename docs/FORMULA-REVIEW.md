@@ -9,7 +9,7 @@
 
 来源：[OpenStax《College Physics 2e》§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)支持完全非弹性碰撞的粘连条件及碰前后动能比较；[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)支持系统动量守恒条件。约化质量形式是本页根据共同速度与动能定义推导的等价式，不声称 §8.5 原文直接印有该恒等式。主题保持高中物理 `draft`、`lastReviewed=null`；课程模块、教材版本及学科审核待核。
 
-严格 TypeScript 检查通过；Vitest 151 个文件/953 项通过；根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过。自动化只说明实现与数值一致，不代表课程映射或人工学科审核。
+严格 TypeScript 检查通过；Vitest 151 个文件/953 项通过；根路径 Production 构建、完整生产预览 Chromium E2E 200/200 通过。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致。正式域名和[部署别名](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上碰撞专项均 3/3 通过，核对默认 `ΔK=15 J`、窄屏公式/能量卡与同速 `ΔK=0 J` 边界。自动化只说明实现与数值一致，不代表课程映射、真机读屏或人工学科审核。
 
 ## 上一批数值复核：高中一维完全非弹性碰撞的动量变化与冲量
 取向右为正。对碰后粘连的两物体，若系统净外冲量可忽略，则共同速度 `v_f=(m₁u₁+m₂u₂)/(m₁+m₂)`，总动量守恒。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，有 `v_f=+3 m/s`；`Δp₁=m₁(v_f−u₁)=−6 kg·m/s`，`Δp₂=m₂(v_f−u₂)=+6 kg·m/s`，故 `Δp₁+Δp₂=0`。一般地，`Δp₁+Δp₂=(m₁+m₂)v_f−(m₁u₁+m₂u₂)`，等于系统总动量变化。

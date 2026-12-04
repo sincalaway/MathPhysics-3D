@@ -4,7 +4,7 @@
 
 仅扩展既有高中物理草稿、不新增主题：由动量守恒得到共同速度，再比较初末系统总平动动能，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，其中 `μ=m₁m₂/(m₁+m₂)>0`。因此正质量下 `ΔK≥0`；同速 `u₁=u₂` 时损失为零。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，`Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。同速分支明确是无相对运动的代数边界，不暗示真实碰撞；不模拟形变或热声能量分配。OpenStax §8.5 支持粘连与能量比较的物理背景；约化质量恒等式在课程推导中从共同速度与动能定义导出，而不冒称该节原文给出此式。主题仍为高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。
 
-严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。
+严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名上的碰撞专项均 3/3 通过，覆盖默认 15 J、窄屏公式/动能卡边界以及同速零损失与分离小车；自动化不代表真机、读屏或学科审核。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
