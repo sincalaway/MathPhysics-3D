@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
 
+## 最新已发布工程批次：初中物理液体压强键盘回归
+仅新增三项键盘 E2E，结构化记录仍为 86 条、其中初中物理 44 条。未改液体压强公式、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 243/243 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `6d57abf609b63ddd5e35e36092f838353ff7d50c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6f52c6fb-4d2a-4496-aad5-39b9d54914dd`，源提交 `6d57abf`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)、[部署别名](https://6f52c6fb.mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)），沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布工程批次：初中物理阿基米德原理键盘回归
 仅新增三项键盘 E2E，结构化记录仍为 86 条、其中初中物理 44 条。未改阿基米德原理公式、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

@@ -1,5 +1,10 @@
 # 动画覆盖清单
 
+## 最新已发布批次：初中物理液体压强键盘回归
+仅新增 `e2e/junior-liquid-pressure-keyboard.pw.ts` 三项键盘回归：验证共享播放/重置/速度/进度、液体密度和目标深度的 Tab 顺序、焦点、键盘调节和压强读数同步，以及播放/暂停/重置 Enter/Space、320 CSS px 窄屏图形与页面布局。未修改液体压强公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 243/243 通过；专项本地、正式域名和部署别名各 3/3，两处 HTTP 200。测试提交 `6d57abf609b63ddd5e35e36092f838353ff7d50c` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6f52c6fb-4d2a-4496-aad5-39b9d54914dd`，源提交 `6d57abf`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)、[部署别名](https://6f52c6fb.mathphysics-3d.pages.dev/#/topic/junior-liquid-pressure)），沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布批次：初中物理阿基米德原理键盘回归
 仅新增 `e2e/junior-archimedes-buoyancy-keyboard.pw.ts` 三项键盘回归：覆盖共享播放/重置/速度/进度、液体密度和完全浸没体积的 Tab 顺序及键盘调节、浮力读数和 SVG 名称联动，播放/暂停/重置 Enter/Space，以及 320 CSS px 无页面横向溢出且 SVG 不增加 Tab 停靠点。未修改浮力公式、动画/物理模型、课程内容/分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
 
