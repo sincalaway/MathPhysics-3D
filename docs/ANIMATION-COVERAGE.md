@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理机械功率键盘回归
+## 最新已发布批次：初中物理牛顿第一定律键盘回归
+
+仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：覆盖 320 CSS px 下可聚焦示意图的左右键横移，图形和共享播放/重置/讲解速度/进度、左右力与初速度滑块 Tab 顺序，键盘调节和合力/运动状态读数联动，及播放暂停重置。动画、模型、公式和课程内容未改。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、读屏或人工学科审核。
+
+## 上一已发布批次：初中物理机械功率键盘回归
 
 仅新增 `e2e/junior-mechanical-power-keyboard.pw.ts` 两项回归：覆盖播放、重置、讲解速度、讲解进度及力、位移、时间间隔控件的 Tab 顺序和键盘操作、功与区间平均功率联动、按钮 Enter/Space、默认参数和读数恢复及 320 CSS px 无页面横向溢出；静态 SVG 不增加 Tab 停靠点。动画、模型、公式和课程内容未改。
 

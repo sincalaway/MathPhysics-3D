@@ -84,8 +84,12 @@
 - 仅新增 `e2e/junior-mechanical-power-keyboard.pw.ts` 两项回归：覆盖播放/重置/讲解速度/讲解进度、恒力/位移/时间间隔控件的 Tab 顺序、键盘调节与功/区间平均功率读数联动，Enter/Space 播放暂停和重置，以及 320 CSS px 页面布局；静态 SVG 不增加 Tab 停靠点。未改公式、动画/物理模型、课程内容/分类或审核字段，主题仍为初中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 249/249 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `06e4fb953491ca85fe01dc196b7af9e5b7d3431d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `f41bd4df-1f4c-4991-a1a2-ed423c0cbe97`，源提交 `06e4fb9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)、[部署别名](https://f41bd4df.mathphysics-3d.pages.dev/#/topic/junior-mechanical-power)），复用 152 个既有文件。既有 Zod 注释提示与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
 
-## 下一批：初中物理牛顿第一定律主题键盘焦点回归
-- 按初中物理目录顺序，下一候选为 `junior-newtons-first-law`。拟只新增键盘 E2E，核对可聚焦示意图窄屏横向查看、共享控件和左右水平力/初速度控件的 Tab 顺序、键盘调节、合力及状态读数联动和重置；不修改模型、课程内容或审核字段。
+## 已完成阶段七小批次：初中物理牛顿第一定律主题键盘焦点回归
+- 仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：验证 320 CSS px 可聚焦示意图左右键横移，图形、共享控制器和左右水平力/初速度控件 Tab 顺序与键盘调节、合力及状态读数联动、播放暂停和重置。未改模型、课程内容或审核字段，主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建和完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、读屏或人工学科审核。
+
+## 下一批：初中物理牛顿第二定律主题键盘焦点回归
+- 按初中物理目录顺序，下一候选为 `junior-newtons-second-law`，区别于已有高中主题。拟只新增键盘 E2E，先核对现有示意图、控件语义、读数和功能测试，不修改模型、课程内容或审核字段。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

@@ -1,5 +1,11 @@
 # 公式审核清单
 
+## 工程键盘回归：牛顿第一定律关系未变
+
+仅新增既有 `junior-newtons-first-law` 两项键盘 E2E，未修改惯性参考系中合外力为零时速度保持不变、`F_net=F_R−F_L`、适用条件、动画/物理模型或示例；未新增学科审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。自动化不等同真机、读屏或人工学科审核。
+
 ## 工程键盘回归：机械功率公式未变
 
 仅新增既有 `junior-mechanical-power` 两项键盘 E2E，未修改 `W=Fs`、`P_avg=W/Δt=Fs/Δt`、非零力与位移同向及正时间间隔的适用条件、零边界、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
