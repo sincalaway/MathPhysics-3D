@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
 
+## 最新已发布工程批次：初中物理欧姆定律主题键盘回归
+仅新增三项键盘 E2E；未新增结构化记录，项目仍 86 条，其中初中物理 44 条。未改 `I=U/R`、物理模型、课程内容/分类或审核字段；主题保持初中物理 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 234/234 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `c6b53a61d4adf624680484dfaeeab4c576c4a470` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6da5fef8-eef1-4c9a-80f4-2f42e078ef22`，源提交 `c6b53a6`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-ohms-law)、[部署别名](https://6da5fef8.mathphysics-3d.pages.dev/#/topic/junior-ohms-law)），沿用 152 个既有文件。部署时存在未跟踪的下一批测试和临时线上配置，构建在该测试创建之前完成，应用产物未改。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布工程批次：初中物理平面镜反射主题键盘回归
 仅新增三项键盘 E2E；未新增结构化记录，项目仍为 86 条，其中初中物理 44 条。未修改反射公式、物理模型、课程内容/分类或审核字段；`junior-plane-mirror-reflection` 保持初中物理 `draft`、`lastReviewed=null`，课程映射及人工学科审核待核。
 

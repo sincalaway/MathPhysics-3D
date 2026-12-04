@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：欧姆定律公式未变
+仅新增既有 `junior-ohms-law` 三项键盘 E2E；`I=U/R`、既有适用条件、模型和示例未改，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 234/234 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `c6b53a61d4adf624680484dfaeeab4c576c4a470` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6da5fef8-eef1-4c9a-80f4-2f42e078ef22`，源提交 `c6b53a6`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-ohms-law)、[部署别名](https://6da5fef8.mathphysics-3d.pages.dev/#/topic/junior-ohms-law)），沿用 152 个既有文件。部署时存在未跟踪的下一批测试和临时线上配置，构建在该测试创建之前完成，应用产物未改。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：平面镜反射公式未变
 仅为既有初中物理 `junior-plane-mirror-reflection` 增加三项键盘 E2E；未修改 `θᵢ=θᵣ`、两角相对法线测量的条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射及人工学科审核待核。
 

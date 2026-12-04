@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理平面镜反射主题键盘焦点回归
+## 最新批次：初中物理欧姆定律主题键盘焦点回归
+
+仅新增 `e2e/junior-ohms-law-keyboard.pw.ts` 三项键盘回归：验证播放/重置/速度/进度、电压与电阻控件的 Tab 顺序、键盘调整、电流读数及 SVG 可访问名称联动；覆盖播放/暂停/重置 Enter/Space 和 320 CSS px 下无页面横向溢出、SVG 不增加 Tab 停靠点。未修改欧姆定律 `I=U/R`、动画/物理模型、课程内容/分类或审核字段；主题保持初中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 234/234 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `c6b53a61d4adf624680484dfaeeab4c576c4a470` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `6da5fef8-eef1-4c9a-80f4-2f42e078ef22`，源提交 `c6b53a6`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-ohms-law)、[部署别名](https://6da5fef8.mathphysics-3d.pages.dev/#/topic/junior-ohms-law)），沿用 152 个既有文件。部署时存在未跟踪的下一批测试和临时线上配置，构建在该测试创建之前完成，应用产物未改。自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理平面镜反射主题键盘焦点回归
 
 仅新增 `e2e/junior-plane-mirror-reflection-keyboard.pw.ts` 三项 Playwright 回归：验证播放/重置/速度/进度及入射角控件的 Tab 顺序、焦点轮廓和键盘操作，方向键调节入射角及反射角同步、进度 End、播放/暂停/重置 Enter/Space；320 CSS px 下检查页面无横向溢出且可缩放 SVG 不增加 Tab 停靠点。未改反射公式、动画/物理模型、课程内容/分类或审核状态；主题仍为初中物理 `draft`、`lastReviewed=null`。
 
@@ -70,9 +76,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：初中物理欧姆定律主题键盘回归
+## 下一批计划：初中物理串并联电路主题键盘回归
 
-按初中物理目录顺序，`junior-plane-mirror-reflection` 之后紧邻既有 `junior-ohms-law`；计划核验共享播放/重置/速度/进度、电压和电阻的 Tab 顺序及键盘操作、读数联动和窄屏布局，不修改公式、模型、课程分类或审核状态。
+按初中物理目录，`junior-ohms-law` 之后紧邻既有 `junior-series-parallel-circuit`；拟验证播放、进度、连接方式、电压和两个电阻控件的键盘操作、读数联动与窄屏布局，不修改公式、模型或审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
