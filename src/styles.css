@@ -535,6 +535,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .filter-tabs { flex-wrap: wrap; }
 .filter-tab { min-height: 36px; }
 .senior-animation-stage:focus-visible, .senior-physics-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 99px; }
 @media (max-width: 760px) {
   .filter-tabs { width: 100%; justify-content: flex-start; margin-left: 0; }
   .filter-tab { min-height: 42px; padding-inline: 12px; }
