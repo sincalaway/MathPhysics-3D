@@ -1,6 +1,11 @@
 # 开发路线图
 
-## 当前批次：竖直上抛——最高点返回抛出高度（已部署）
+## 当前批次：既有高中平抛主题的可视化小改进（待 Production 发布）
+- 不新增知识记录，也不创建“初中平抛”主题；仅改进 `senior-horizontal-projectile`。分类仍为高中物理，`reviewStatus='draft'`、`lastReviewed=null`，课程模块/教材映射与学科审核仍待核。
+- 完善 `vₓ` 读数及分量练习；统一图形比例尺并标注图例，明确从抛出点作位移分解辅助线且不是额外轨迹；`v₀=0` 时不显示向右速度箭头。高中必修2第 2.2.2 节参考材料来自[华东师范大学托管 PDF](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)，仅供课程映射待核，不表示已审核。
+- 严格 TypeScript、Vitest 147 文件/929 项、根路径 Production 构建及完整生产预览 Chromium E2E 190/190 通过；其中平抛专项 3/3，覆盖 320 px、零水平速度和三道练习提交。推送及 Cloudflare Pages Production 验收待完成。
+
+## 上一批：竖直上抛——最高点返回抛出高度（已部署）
 - 新增独立初中物理草稿 `junior-vertical-upward-descent`；代码现有 84 条结构化记录，其中初中物理 44 条。取竖直向上为正，`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅计算从最高点到返回抛出高度的 `0≤τ≤v₀/g`，不模拟地面、碰撞、反弹或空气阻力。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度的总时间约 `4.08 s`、速度 `−20 m/s`。记录仍为 `draft`、`lastReviewed=null`，年级/教材映射与学科审核待核。
 - 参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 和 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)。实现 `0284949` 及修正精确端点断言 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建及修正后 Production 预览 Chromium E2E 187/187 通过；已有 Zod 注释与大分块警告仍在。自动化不代替真实设备、触控、读屏或学科审核。
 - 2026-12-04 核对原 Production 为上一批 `57846b7b-fc6f-4270-b14c-f164073b3af8`。Dashboard 直接上传曾遇 `ERR_HTTP2_PROTOCOL_ERROR`，重试后 87/150 文件失败，包括入口和新动画；未提交该残缺上传。已授权的 Wrangler 首次上传 87 个文件（其余 63 个已存在）后网络请求失败，核对无新部署后重试，确认 150 个文件均已上传并部署成功。Cloudflare Pages Production 新部署 ID `ce553227-8884-4802-b9e7-135dd7becb9b`，`main`，标记源提交 `0284949`；发布内容为与验收归档逐文件 SHA-256 一致的根路径构建。

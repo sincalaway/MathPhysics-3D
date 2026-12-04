@@ -1,9 +1,14 @@
 # 知识内容覆盖清单
 
-## 当前批次：竖直上抛——最高点返回抛出高度（未部署）
+## 当前批次：既有高中平抛主题的可视化小改进（待 Production 发布）
+不新增知识记录；仅改进既有高中物理草稿 `senior-horizontal-projectile`，保留高中分类、`draft` 与 `lastReviewed=null`。补充 `vₓ` 读数和练习、同一比例尺与图例、从抛出点出发的位移分解辅助线说明，并在 `v₀=0` 时不画水平速度箭头。高中必修2第 2.2.2 节参照[华东师范大学托管材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)；课程版本/教材映射和学科审核仍待核。
+
+严格 TypeScript、Vitest 147 个文件/929 项、根路径 Production 构建及完整生产预览 E2E 190/190 通过（含平抛专项 3/3、320 px 窄屏、零水平速度和练习提交）。推送及 Cloudflare Pages Production 部署待完成。自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：竖直上抛——最高点返回抛出高度（已正式部署）
 新增初中物理草稿 `junior-vertical-upward-descent`。向上为正，取最高点后的时间参数 `τ`，使用 `a=−g`、`h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`；忽略空气阻力，不含地面、碰撞或反弹。记录为 `draft`、`lastReviewed=null`，课程/学科审核待完成。
 
-实现提交 `0284949` 已推送公开 `main`；精确 E2E 提交 `5bfb0b0` 已推送；严格 TypeScript 检查通过、Vitest 147 个文件/927 项、根路径 Production 构建通过、开发 E2E 187/187、修正断言后 Production 预览 E2E 187/187。本批 Cloudflare Production 部署与线上验证待完成。自动化不等同真机、触控、读屏、课程映射或学科审核。
+实现提交 `0284949` 与精确端点测试提交 `5bfb0b0` 已推送公开 `main`；严格 TypeScript、Vitest 147 个文件/927 项、根路径构建及 Production 预览 Chromium E2E 187/187 通过。Cloudflare Pages Production 部署 ID `ce553227-8884-4802-b9e7-135dd7becb9b`，标记源提交 `0284949`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)与[部署别名](https://ce553227.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-descent)均已核对主题、草稿提示、公式及终点 `h=0 m、v=−20 m/s、t≈4.08 s`。自动化不等同真机、触控、读屏、课程映射或学科审核。
 
 ## 历史批次：竖直上抛——上升至最高点（已正式部署）
 新增初中物理草稿 `junior-vertical-upward-throw`。取向上为正，`a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`，仅计算 `0≤t≤v₀/g` 的上升阶段；最高点 `t_apex=v₀/g`、`h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`，约 `2.04 s` 到达 `20.41 m`；最高点速度为零但重力加速度仍向下。记录保持 `draft`、`lastReviewed=null`，具体年级/教材映射及学科审核待核；动画不表示实验计时，也不模拟下降、地面或碰撞。方法参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；教育部课程标准仅作课程范围参照。
@@ -167,7 +172,7 @@
 | `junior-communicating-vessels` | 连通器中的液面平衡 | 初中物理主题参考；年级、教材版本待核 | `Δp=ρgh`；`p=p₀+ρgh`；`pA=pB ⇒ hA=hB` | 草稿 | 底部连通、同种静止均匀液体、各自由面相同外压；默认 `ρ=1000 kg/m³、h=2 m、g=9.8 m/s²`，表压 `19,600 Pa`；参数 `ρ=500–1500 kg/m³、h=0.5–4 m`；三题答案 `1.5、23520、不能`；不模拟流动、毛细效应或不同液体/外压；来源与人工审核待核 |
 | `junior-gravity-weight` | 重力与质量：地球和月球上的重量对比（上一批） | 七至九年级常见编排参考；具体教材与年级待核 | `\vec F_g=m\vec g`；大小 `F_g=mg` | 草稿 | 同一物体在两处质量不变；只比较天体表面附近重力大小，代表值 `g_E=9.80 m/s²、g_M=1.62 m/s²`；默认 `m=5 kg→49.0 N、8.10 N`；方向指向相应天体中心，不模拟秤的表观读数、其他力或运动；含三道练习；来源 [OpenStax University Physics Volume 1 §5.4](https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight) 与 [NASA/NSSDC Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)；年级映射与学科审核待核 |
 
-| `senior-horizontal-projectile` | 平抛运动（水平抛出） | 高中物理主题；模块与教材版本待映射 | `x=v₀t`；`y=h₀−gt²/2`；`vᵧ=−gt` | 草稿 | 独立分解水平/竖直运动，限落地前；1 道练习 |
+| `senior-horizontal-projectile` | 平抛运动（水平抛出） | 高中物理主题；高中必修2 2.2.2 材料已登记，教材/现行标准逐条映射待核 | `x=v₀t`；`y=h₀−gt²/2`；`vₓ=v₀`；`vᵧ=−gt` | 草稿 | 独立分解水平/竖直运动，限落地前；同一比例尺图例、从抛出点出发的位移分解辅助线、v₀=0 不绘制水平箭头；3 道练习 |
 | `senior-newton-second-law` | 牛顿第二定律（一维恒力） | 高中物理主题；模块与教材版本待映射 | `Fₙₑₜ=ma`；静止起始时 `v=at`、`Δx=at²/2` | 草稿 | 显示带符号力、加速度、速度和位移；1 道练习 |
 | `senior-mechanical-energy-conservation` | 机械能守恒：重力势能与动能转化 | 高中物理主题；模块与教材版本待映射 | `Eₚ=mgh`；`Eₖ=mv²/2`；理想模型中 `Eₚ+Eₖ=mgh₀` | 草稿 | 从静止下落，显示势能、动能与向下速度；1 道练习 |
 | `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f` | 草稿 | 两车接近并粘连；显示碰前/碰后总动量、动能；1 道练习 |

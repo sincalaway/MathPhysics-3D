@@ -35,12 +35,12 @@ const seniorPhysicsRecords = [
       '坐标原点取地面投影处；+x 水平向右，+y 竖直向上；初始位置为 (0,h₀)，竖直初速度为 0。',
       '适用于水平地面上的水平抛出模型；忽略空气阻力，取近地面 g=9.8 m/s² 且恒定，故水平加速度为 0、竖直加速度为 −g。',
       '动画只计算 0≤t≤T，其中 T=√(2h₀/g)；到达地面后不模拟碰撞、反弹或后续运动。v₀ 是沿 +x 方向的非负速度大小。',
-      '模型给出理想点质点轨迹；图中的速度箭头只表示方向，长度不按速度大小缩放，图形坐标也不是统一比例尺。',
+      '模型给出理想点质点轨迹；图中的速度箭头只表示分量方向，长度不按速度大小缩放；v₀=0 时水平速度分量为零，不绘制向右箭头。',
     ],
     derivation: [
       '将运动分解到互相垂直的 x、y 方向；忽略空气阻力后，水平方向 aₓ=0，竖直方向 aᵧ=−g。',
       '水平初速度为 v₀、竖直初速度为 0，因此 x=v₀t，y=h₀−gt²/2，vᵧ=−gt。',
-      '令 y=0 得落地时间 T=√(2h₀/g)，水平射程 R=v₀T；动画将共同时间限制在 0 到 T。',
+      '令 y=0 得落地时间 T=√(2h₀/g)，水平射程 R=v₀T；动画将共同时间限制在 0 到 T，并用从抛出点出发的辅助线分解当前位移，辅助线不是额外轨迹。',
     ],
     parameters: [
       { key: 'horizontalSpeed', label: '水平初速度 v₀', min: 0, max: 20, step: 1, initial: 10, unit: 'm/s' },
@@ -49,12 +49,17 @@ const seniorPhysicsRecords = [
     animationType: 'projectile-motion-2d',
     difficulty: '基础',
     examples: [{ prompt: '物体以 10 m/s 的水平速度从 19.6 m 高处抛出，取 g=9.8 m/s²，求落地时间和射程；并求 1 s 时的位置与竖直速度。', answer: 'T=2.00 s；R=20.0 m；t=1 s 时 x=10.0 m、y=14.7 m、vᵧ=−9.8 m/s', explanation: 'T=√(2×19.6/9.8)=2 s，R=10×2=20 m。t=1 s 时 x=10×1=10 m，y=19.6−9.8×1²/2=14.7 m，vᵧ=−9.8×1=−9.8 m/s；负号表示向下。' }],
-    exercises: [{ id: 'senior-horizontal-projectile-1', prompt: '物体以 8 m/s 的水平速度从 4.9 m 高处抛出，取 g=9.8 m/s²。忽略空气阻力，水平射程是多少米？请输入数值。', answer: '8', explanation: 'T=√(2×4.9/9.8)=1 s，R=v₀T=8×1=8 m。' }],
+    exercises: [
+      { id: 'senior-horizontal-projectile-1', prompt: '物体以 8 m/s 的水平速度从 4.9 m 高处抛出，取 g=9.8 m/s²。忽略空气阻力，水平射程是多少米？请输入数值。', answer: '8', explanation: 'T=√(2×4.9/9.8)=1 s，R=v₀T=8×1=8 m。' },
+      { id: 'senior-horizontal-projectile-2', prompt: '以 10 m/s 的水平速度从 19.6 m 高处抛出，取 g=9.8 m/s²。运动 1 s 时，竖直速度 vᵧ 是多少 m/s？竖直向上为正，请带符号填写数值。', answer: '-9.8', explanation: '水平方向不受力，vₓ=v₀=10 m/s；竖直方向 vᵧ=−gt=−9.8×1=−9.8 m/s，负号表示向下。' },
+      { id: 'senior-horizontal-projectile-3', prompt: '若水平初速度 v₀=0，物体仍从 4.9 m 高处释放，取 g=9.8 m/s²。运动 1 s 时的水平位移 x 是多少米？请输入数值。', answer: '0', explanation: 'x=v₀t=0×1=0 m，vₓ=v₀=0 m/s；此时没有水平分运动，不应画向右速度箭头，但竖直下落仍存在。' },
+    ],
     relatedTopics: [],
     curriculumTags: ['力学', '运动学', '平抛运动', '运动合成与分解'],
     textbookVersions: ['普通高中物理（课程标准修订版与具体教材模块待映射）'],
     sources: [
       ...curriculumSources,
+      { label: '华东师范大学出版社：普通高中物理课程标准相关教材 PDF（平抛运动 2.2.2）', url: 'https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf', note: '用户提供的课程/教材材料；用于标记高中必修2第 2.2.2 节平抛运动的待核对来源，教材版本与现行标准逐条映射仍待学科审核。' },
       { label: 'OpenStax《College Physics 2e》§3.4 Projectile Motion', url: 'https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion', note: '核对忽略空气阻力时水平与竖直运动可独立分析、竖直向上取正时重力加速度为负及平抛模型。' },
     ],
     reviewStatus: 'draft',

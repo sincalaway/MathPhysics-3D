@@ -56,6 +56,19 @@ describe('阶段六高中物理首批内容', () => {
     expect(electricField.sources.some((source) => source.url?.includes('/18-4-electric-field-concept-of-a-field-revisited'))).toBe(true);
   });
 
+  it('平抛主题覆盖零水平速度边界、分量练习和用户提供的课标材料', () => {
+    const projectile = seniorPhysicsTopics[0];
+    expect(projectile.parameters).toEqual([
+      expect.objectContaining({ key: 'horizontalSpeed', min: 0, max: 20, initial: 10 }),
+      expect.objectContaining({ key: 'initialHeight', min: 5, max: 30, initial: 19.6 }),
+    ]);
+    expect(projectile.conditions.join(' ')).toContain('v₀=0');
+    expect(projectile.derivation.join(' ')).toContain('辅助线不是额外轨迹');
+    expect(projectile.exercises).toHaveLength(3);
+    expect(projectile.exercises.at(-1)).toMatchObject({ answer: '0' });
+    expect(projectile.sources.some((source) => source.url?.includes('bksy.ecnu.edu.cn/_upload/article/files'))).toBe(true);
+  });
+
   it('新增高中物理条目可从应用全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of seniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);

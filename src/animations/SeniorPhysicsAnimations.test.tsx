@@ -13,11 +13,20 @@ const baseProps: AnimationProps = { params: {}, progress: 1, quality: 'medium' }
 describe('阶段六高中物理专属动画', () => {
   it('平抛动画将水平位移、离地高度和负的竖直速度同步显示', () => {
     render(<HorizontalProjectileAnimation {...baseProps} params={{ initialHeight: 19.6, horizontalSpeed: 10 }} progress={0.5} />);
-    expect(screen.getByRole('img', { name: /时刻 1\.00 秒，水平位移 10\.00 米，高度 14\.70 米，竖直速度 -9\.80 米每秒/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /时刻 1\.00 秒，水平位移 10\.00 米，高度 14\.70 米，水平速度 10\.00 米每秒，竖直速度 -9\.80 米每秒/ })).toBeInTheDocument();
     expect(screen.getByText('10.00 m')).toBeInTheDocument();
     expect(screen.getByText('14.70 m')).toBeInTheDocument();
     expect(screen.getByText('-9.80 m/s')).toBeInTheDocument();
     expect(screen.getByText(/落地射程 R = 20\.00 m/)).toBeInTheDocument();
+  });
+
+  it('v₀=0 时不绘制向右速度箭头，并把零分量和位移分解说清楚', () => {
+    const { container } = render(<HorizontalProjectileAnimation {...baseProps} params={{ initialHeight: 4.9, horizontalSpeed: 0 }} progress={0} />);
+    expect(container.querySelector('.projectile-velocity-x')).toBeNull();
+    expect(screen.getByText('vₓ=0：无水平速度')).toBeInTheDocument();
+    expect(screen.getByText('vᵧ=0：此刻无竖直速度')).toBeInTheDocument();
+    expect(screen.getByText(/灰色虚线包含从抛出点分解当前位移/)).toBeInTheDocument();
+    expect(screen.getAllByText('0.00 m/s')).toHaveLength(2);
   });
 
   it('牛顿动画在合力反向时让加速度、速度和位移保留负号', () => {

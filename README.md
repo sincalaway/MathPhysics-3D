@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 84 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-vertical-upward-descent`。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 84 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。上一批新增初中物理草稿 `junior-vertical-upward-descent`；本批仅改进既有高中平抛主题，不新增记录。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：竖直上抛——最高点返回抛出高度
+## 当前批次：高中物理平抛——分量与位移图示小改进
+
+仅更新既有高中主题 `senior-horizontal-projectile`：不新增“初中平抛”或其他知识记录；分类保持高中物理，审核状态保持 `draft`、`lastReviewed=null`。明确显示水平速度分量 `vₓ`，以统一比例尺和图例区分理想轨迹、位移分解辅助线及速度分量；辅助线从抛出点起算且不冒充运动轨迹，`v₀=0` 时不绘制向右速度箭头，并补充速度分量和零水平速度练习。课程材料参考[华东师范大学托管的普通高中物理标准材料](https://bksy.ecnu.edu.cn/_upload/article/files/51/eb/3c1adf774e569c6143b4e852b26a/f56bcf1e-17b8-45e8-9d07-420a9c7db99a.pdf)中高中必修2第 2.2.2 节；具体现行标准、教材版本与学科审核仍待核。
+
+本批严格 TypeScript 检查、Vitest 147 个文件/929 项、根路径 Production 构建与完整生产预览 Chromium E2E 190/190 通过；含平抛专项 3/3、320 px 窄屏、零水平速度边界和三道练习提交。提交推送及 Cloudflare Pages Production 发布验收待完成。自动化不等同真机触控、读屏、课程映射或学科审核。
+
+## 上一批：竖直上抛——最高点返回抛出高度
 
 新增独立草稿 `junior-vertical-upward-descent`。向上为正、近地重力恒定且忽略空气阻力，下降时间记为 `τ`：`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅覆盖 `0≤τ≤v₀/g`；不模拟地面、碰撞或反弹。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度时总时间约 `4.08 s`，速度 `−20 m/s`。动画进度不是实验计时，图形不按比例。[OpenStax §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 作为物理方法参考，课程/教材映射及学科审核待核。
 
