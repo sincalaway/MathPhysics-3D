@@ -1,6 +1,12 @@
 # 公式审核清单
 
-## 工程键盘回归：物体漂浮与悬浮平衡关系式未变
+## 工程键盘回归：连通器静液压强关系式未变
+
+仅为既有 `junior-communicating-vessels` 新增两项键盘 E2E，未修改 `Δp=ρgh`、同一水平面静液压强相等及 `hA=hB` 的条件、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 265/265 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `f47359d7feb63585dda9164eef31e93db7d4cacd` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ab51d1a1-424d-47af-9e9e-fe386f4cd0eb`，环境 Production、分支 `main`、源提交 `f47359d`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-communicating-vessels)、[部署别名](https://ab51d1a1.mathphysics-3d.pages.dev/#/topic/junior-communicating-vessels)），复用 152 个既有文件，本次上传 0 个文件。自动化不等同真机、读屏或人工学科审核。
+
+## 上一批工程键盘回归：物体漂浮与悬浮平衡关系式未变
 
 仅为既有 `junior-floating-equilibrium` 新增两项键盘 E2E，未修改浮力、重力与平衡条件、公式适用条件、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 
