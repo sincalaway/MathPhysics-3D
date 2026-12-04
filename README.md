@@ -4,7 +4,7 @@
 
 仅扩展既有高中物理草稿 `senior-elastic-collision-1d`，不新增主题：在原有一维理想弹性碰撞的带符号碰前/碰后状态、总动量与总平动动能守恒、相对速度反向之外，加入两物体个体动量变化与冲量衔接。对各物体分别定义 `J₁=Δp₁=m₁(v₁′−u₁)`、`J₂=Δp₂=m₂(v₂′−u₂)`，单位 `kg·m/s` 与 `N·s` 等价；默认 `J₁=−14.4 N·s`、`J₂=+14.4 N·s`，系统净外冲量忽略时二者和在浮点误差下近零。只有各个物体外力冲量分别可忽略时，才可将各自合冲量等同于相互作用冲量。等初速度是无相对运动的退化边界，两个动量变化均为零；不模拟接触或时间/力过程。主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与课程/专家审核待完成。物理关系可参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
 
-本地验证通过：严格 TypeScript 检查、Vitest 151 个文件/948 项、根路径 Production 构建及完整生产预览 Chromium E2E 199/199；本批尚未提交或部署。自动化不等同真机、读屏、课程映射或学科审核。
+本地验证通过：严格 TypeScript 检查、Vitest 151 个文件/948 项、根路径 Production 构建及完整生产预览 Chromium E2E 199/199；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。自动化不等同真机、读屏、课程映射或学科审核。
 
 阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 86 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 8；工程演示 0 条。本批仅扩展既有高中物理一维理想弹性碰撞主题的动量变化与冲量衔接，不新增主题；上一批为一维冲量与动量变化，较早批次扩展既有高中动量边界。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
