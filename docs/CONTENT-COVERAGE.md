@@ -1,6 +1,10 @@
 # 知识内容覆盖清单
 
-## 当前批次：高中物理——一维理想弹性碰撞
+## 当前批次：高中物理——一维冲量与动量变化
+- 新增高中物理草稿 `senior-impulse-momentum-1d`：限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avg Δt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`。默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长只作为 `J=0、Δp=0` 边界，平均合力未定义；零合力只表示动量不变，不代表静止。主题保持 `draft`、`lastReviewed=null`，课程映射与学科审核待核；物理关系参照 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
+- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整 Production 预览 Chromium E2E 198/198 通过。本批尚未提交、推送或部署；自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：高中物理——一维理想弹性碰撞
 - 新增高中物理草稿 `senior-elastic-collision-1d`：在一维系统碰撞期间净外部冲量可忽略、总平动动能守恒的理想化模型中，联立动量与动能守恒求碰后速度，并推出相对速度反向。默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`；前后动量均 `7 kg·m/s`、动能均 `26.5 J`。相同初速度分支精确保持不变；主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。物理关系参照 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)；§8.4 还指出宏观碰撞通常只是近似弹性，本条目采用理想模型。
 - 本地严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建与完整 Production 预览 Chromium E2E 195/195 通过。提交 `fc87979` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://de28cba7.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与部署别名线上专项各 2/2 通过：首页 85 条结构化记录/7 条高中物理、草稿标记、碰后速度 `−2.2/+3.8 m/s`、前后总动量 `7 kg·m/s` 与总平动动能 `26.5 J`、相对速度 `+6→−6 m/s`，且无页面错误。既有 Zod 注释及大分块提示保留；自动化不等同真机、触控、读屏、课程映射或学科审核。
 
@@ -63,7 +67,7 @@
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
 
 
-本清单记录当前 85 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
+本清单记录当前 86 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 8；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
 
 ## 小学数学目录骨架
 
@@ -94,7 +98,7 @@
 
 ## 高中物理阶段六（首批代表主题）
 
-当前实现 7 个主题，不代表高中物理课程已完整覆盖；课程模块、课程标准版本与具体教材章节映射仍待逐项核对。新增带电粒子主题仅研究平行板中央区域的理想匀强电场中，粒子从中线水平进入后的首次碰板/右端出场；新增弹性碰撞主题只对照给定的一维理想碰前/碰后状态，不模拟接触过程或碰撞时长；均不代表相关模块的完整覆盖。
+当前实现 8 个主题，不代表高中物理课程已完整覆盖；课程模块、课程标准版本与具体教材章节映射仍待逐项核对。新增带电粒子主题仅研究平行板中央区域的理想匀强电场中，粒子从中线水平进入后的首次碰板/右端出场；新增弹性碰撞主题只对照给定的一维理想碰前/碰后状态，不模拟接触过程或碰撞时长；均不代表相关模块的完整覆盖。
 
 ## 当前结构化记录
 
@@ -185,6 +189,7 @@
 | `senior-newton-second-law` | 牛顿第二定律（一维恒力） | 高中物理主题；模块与教材版本待映射 | `Fₙₑₜ=ma`；静止起始时 `v=at`、`Δx=at²/2` | 草稿 | 显示带符号力、加速度、速度和位移；1 道练习 |
 | `senior-mechanical-energy-conservation` | 机械能守恒：重力势能与动能转化 | 高中物理主题；模块与教材版本待映射 | `Eₚ=mgh`；`Eₖ=mv²/2`；理想模型中 `Eₚ+Eₖ=mgh₀` | 草稿 | 从静止下落，显示势能、动能与向下速度；1 道练习 |
 | `senior-momentum-conservation-inelastic-collision` | 动量守恒：一维完全非弹性碰撞 | 高中物理主题；模块与教材版本待映射 | `m₁u₁+m₂u₂=(m₁+m₂)v_f` | 草稿 | 两车接近并粘连；显示碰前/碰后总动量、动能；1 道练习 |
+| `senior-impulse-momentum-1d` | 一维冲量与动量变化 | 高中物理（课程模块与教材版本待映射） | `J=F_avgΔt=Δp=m(v_f−v_i)`；`p=mv`；`v_f=v_i+J/m` | 草稿 | 单个恒质量物体的一维带符号平均合外力—时间矩形；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`；零时长平均合力不定义，零合力不代表静止；四道练习；本批本地 198/198 E2E 通过，尚未推送或部署 |
 | `senior-elastic-collision-1d` | 一维理想弹性碰撞 | 高中物理主题；课程模块与教材版本待映射 | `m₁u₁+m₂u₂=m₁v₁′+m₂v₂′`；`½m₁u₁²+½m₂u₂²=½m₁v₁′²+½m₂v₂′²`；`v₁′−v₂′=−(u₁−u₂)` | 草稿 | 专属 SVG 碰前/碰后状态对照；显示两项守恒量与相对速度反向，不判定位置接触或模拟碰撞过程；3 道练习；来源 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension) |
 | `senior-uniform-circular-motion` | 匀速圆周运动与向心加速度 | 高中物理主题；模块与教材版本待映射 | `a_c=v²/r=ω²r`；`F_c=ma_c`；`ω=v/r` | 草稿 | 圆轨迹、切向速度与向心加速度矢量；1 道练习 |
 | `senior-uniform-electric-field-particle-motion` | 匀强电场中的带电粒子运动 | 高中物理主题；模块与教材版本待映射 | `F⃗ₑ=qE⃗`；`aᵧ=qE/m`；`x=v₀t`；`y=qEt²/(2m)`；`vᵧ=qEt/m` | 草稿 | 平行板间带符号抛物线轨迹；只到首次碰板/右端出场；1 道练习 |

@@ -19,7 +19,7 @@ describe('应用流程', () => {
     expect(search).toHaveFocus();
 
     fireEvent.change(search, { target: { value: 's=vt' } });
-    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 85');
+    expect(container.querySelector('.library-section .result-count')).toHaveTextContent('01 / 86');
     const topicLink = container.querySelector('.library-section a[href="#/topic/uniform-motion"]');
     expect(topicLink).not.toBeNull();
     fireEvent.click(topicLink as HTMLAnchorElement);
@@ -162,7 +162,7 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批七项');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批八项');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
     expect(container.textContent).toContain('匀速圆周运动与向心加速度');
 
@@ -204,6 +204,47 @@ describe('应用流程', () => {
     expect(screen.getByText('答对了')).toBeInTheDocument();
   });
 
+  it('阶段六冲量主题显示默认读数、负冲量、零时长和零力，并支持练习提交', async () => {
+    window.history.replaceState(null, '', '/topic/senior-impulse-momentum-1d');
+    const { container } = render(<App />);
+    expect(window.location.hash).toBe('#/topic/senior-impulse-momentum-1d');
+    expect(await screen.findByRole('heading', { name: '一维冲量与动量变化', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('草稿 · 尚未学科审核')).toBeInTheDocument();
+    expect(container.textContent).toContain('OpenStax');
+    expect(container.textContent).toContain('J=F̄ₙₑₜΔt');
+    expect(container.querySelector('.katex')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: /平均合外力 \+10\.0 牛.*冲量 \+8\.00 牛秒/ })).toBeInTheDocument();
+    expect(await screen.findByTestId('impulse-momentum-readout')).toHaveTextContent('+8.00 N·s');
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('-6.00 kg·m/s');
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('+2.00 kg·m/s');
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('+1.00 m/s');
+
+    fireEvent.change(document.getElementById('parameter-averageNetForce') as HTMLInputElement, { target: { value: '-10' } });
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('-8.00 N·s');
+    expect(container.querySelector('.impulse-force-negative')).not.toBeNull();
+    fireEvent.change(document.getElementById('parameter-duration') as HTMLInputElement, { target: { value: '0' } });
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('0.00 N·s');
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('-3.00 m/s');
+    expect(screen.getByRole('img', { name: /零时长区间平均合外力不定义/ })).toBeInTheDocument();
+    expect(screen.getByText('Δt=0 · 区间平均合外力不定义 · J=0 N·s')).toBeInTheDocument();
+    expect(container.querySelector('.impulse-force-negative')).toBeNull();
+
+    fireEvent.change(document.getElementById('parameter-averageNetForce') as HTMLInputElement, { target: { value: '0' } });
+    fireEvent.change(document.getElementById('parameter-duration') as HTMLInputElement, { target: { value: '2' } });
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('0.00 N·s');
+    expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('-3.00 m/s');
+    expect(container.querySelector('.impulse-force-zero')).not.toBeNull();
+
+    const answers = ['0', '3', '-2', '-1'];
+    for (const [index, answer] of answers.entries()) {
+      const input = container.querySelector(`#answer-senior-impulse-momentum-1d-${index + 1}`);
+      expect(input).not.toBeNull();
+      fireEvent.change(input as HTMLInputElement, { target: { value: answer } });
+      fireEvent.click(container.querySelectorAll('.practice-submit')[index] as HTMLButtonElement);
+      expect(screen.getAllByText('答对了').length).toBe(index + 1);
+    }
+  });
+
   it('可收藏并手动标记已学完，首页进度与状态筛选同步更新', async () => {
     const { container } = render(<App />);
     fireEvent.click(container.querySelector('a[href*="junior-density"]') as HTMLAnchorElement);
@@ -216,7 +257,7 @@ describe('应用流程', () => {
     expect(JSON.parse(localStorage.getItem('mathphysics3d-learning-v1') ?? '{}').state.completedTopicIds).toEqual(['junior-density']);
 
     fireEvent.click(screen.getByRole('link', { name: /返回知识库/ }));
-    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 85 项已学完' })).toHaveAttribute('value', '1');
+    expect(screen.getByRole('progressbar', { name: '学习进度：1 / 86 项已学完' })).toHaveAttribute('value', '1');
     fireEvent.click(screen.getByRole('button', { name: '收藏' }));
     expect(container.querySelectorAll('.topic-card')).toHaveLength(1);
     expect(container.querySelector('.topic-card')).toHaveTextContent('已收藏');

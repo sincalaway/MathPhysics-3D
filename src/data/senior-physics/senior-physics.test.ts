@@ -3,13 +3,14 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入七个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入八个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
       'senior-mechanical-energy-conservation',
       'senior-momentum-conservation-inelastic-collision',
       'senior-elastic-collision-1d',
+      'senior-impulse-momentum-1d',
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
     ]);
@@ -33,8 +34,9 @@ describe('阶段六高中物理首批内容', () => {
     const energy = seniorPhysicsTopics[2];
     const momentum = seniorPhysicsTopics[3];
     const elastic = seniorPhysicsTopics[4];
-    const circular = seniorPhysicsTopics[5];
-    const electricField = seniorPhysicsTopics[6];
+    const impulse = seniorPhysicsTopics[5];
+    const circular = seniorPhysicsTopics[6];
+    const electricField = seniorPhysicsTopics[7];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -63,6 +65,23 @@ describe('阶段六高中物理首批内容', () => {
     expect(elastic.lastReviewed).toBeNull();
     expect(elastic.grade).toContain('课程模块与教材版本待映射');
     expect(elastic.sources.some((source) => source.url?.endsWith('/8-4-elastic-collisions-in-one-dimension'))).toBe(true);
+    expect(impulse.id).toBe('senior-impulse-momentum-1d');
+    expect(impulse.animationType).toBe('impulse-momentum-1d');
+    expect(impulse.formulaLatex).toContain('J=');
+    expect(impulse.conditions.join(' ')).toContain('平均合外力');
+    expect(impulse.conditions.join(' ')).toContain('零时长区间不定义平均合外力');
+    expect(impulse.conditions.join(' ')).toContain('不表示物体静止');
+    expect(impulse.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'massKg', min: 0.5, max: 5, initial: 2 }),
+      expect.objectContaining({ key: 'velocityBefore', initial: -3 }),
+      expect.objectContaining({ key: 'averageNetForce', initial: 10 }),
+      expect.objectContaining({ key: 'duration', min: 0, initial: 0.8 }),
+    ]));
+    expect(impulse.exercises).toHaveLength(4);
+    expect(impulse.exercises.map(({ answer }) => answer)).toEqual(['0', '3', '-2', '-1']);
+    expect(impulse.sources.some((source) => source.url?.endsWith('/8-2-impulse'))).toBe(true);
+    expect(impulse.reviewStatus).toBe('draft');
+    expect(impulse.lastReviewed).toBeNull();
     expect(circular.animationType).toBe('uniform-circular-motion-2d');
     expect(circular.conditions.join(' ')).toContain('不是除重力、弹力或摩擦力之外的一种新力');
     expect(circular.conditions.join(' ')).toContain('v=0');

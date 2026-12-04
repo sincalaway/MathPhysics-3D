@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 85 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7；工程演示 0 条。本批新增高中物理一维理想弹性碰撞主题；上一批扩展既有高中动量边界。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+## 当前批次：高中物理——一维冲量与动量变化
 
-## 当前批次：高中物理——一维理想弹性碰撞
+新增高中物理草稿 `senior-impulse-momentum-1d`，限定单个恒质量物体的一维带符号运动：`J=F_avg Δt=Δp`、`p=mv`，并由 `v_f=v_i+J/m` 更新末速度。默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s`，得到 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长时平均合力未定义，只记录 `J=0` 和动量不变；零合力不代表物体静止。主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射与学科审核待核。物理关系参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
+
+本地验证通过：严格 TypeScript 检查、Vitest 150 个文件/946 项、根路径 Production 构建和完整生产预览 Chromium E2E 198/198。此次仅完成代码与文档更新，尚未提交、推送或部署；自动化不等同真机、触控、读屏、课程映射或学科审核。下一批建议先做本主题与既有一维碰撞主题的公式/课程人工复核，再决定是否扩展多体或时变力模型。
+
+阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 86 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 8；工程演示 0 条。本批新增高中物理一维冲量与动量变化主题；上一批为一维理想弹性碰撞，较早批次扩展既有高中动量边界。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+
+## 上一批：高中物理——一维理想弹性碰撞
 
 新增主题 `senior-elastic-collision-1d`，以碰前/碰后状态对照演示一维理想弹性碰撞：总动量与总平动动能守恒，并由两式推出相对速度反向。默认 `2 kg、3 kg、+5/−1 m/s` 得 `−2.2/+3.8 m/s`，碰前后动量均为 `7 kg·m/s`、动能均为 `26.5 J`。本模型不模拟接触、碰撞时长或形变；主题仍为高中物理 `draft`、`lastReviewed=null`，课程映射和学科审核待核。关系参考 [OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。
 

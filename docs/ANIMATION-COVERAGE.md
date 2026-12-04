@@ -1,6 +1,11 @@
 # 动画覆盖清单
 
-## 当前批次：高中物理——一维理想弹性碰撞
+## 当前批次：高中物理——一维冲量与动量变化
+`ImpulseMomentumAnimation` 通过 `impulse-momentum-1d` 独立懒加载；以同一物体的初/末带符号动量向量和平均合力—时间矩形，分三步讲解 `p_i=mv_i`、`J=F_avgΔt=Δp` 与 `p_f=p_i+J=mv_f`。矩形只表示正时长区间平均合外力的带符号面积，不表示瞬时合力必恒定；负合力画在时间轴下方。零时长显示 `J=0`、动量不变且标注平均合外力不定义；零合力显示零冲量，不把物体误称为静止。进度只切换讲解步骤，不表示物理时间，不模拟碰撞接触或一般时变力曲线。
+
+本地验证通过：严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建和完整 Production 预览 Chromium E2E 198/198；本批尚未提交、推送或部署。自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 上一批：高中物理——一维理想弹性碰撞
 `ElasticCollisionAnimation` 通过 `elastic-collision-1d` 独立懒加载；以两栏并列给定的碰前状态与理想碰后状态，配合三步说明显示一维动量、总平动动能守恒及相对速度反向，并读取带符号速度。进度只选取讲解步骤，不表示时间；图示不核验两车位置是否接触/追及，也不模拟接触、碰撞时长、形变、旋转、摩擦、声热或能量转化过程。主题为高中物理草稿，课程映射与学科审核待核。
 
 本地验证通过：严格 TypeScript、Vitest 148 个文件/938 项、根路径 Production 构建和完整 Production 预览 Chromium E2E 195/195；新动画独立分块为 7.47 kB（gzip 2.80 kB）。提交 `fc87979` 已推送公开 `main`，并部署 Cloudflare Pages Production（ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名](https://de28cba7.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与部署别名线上专项各 2/2 通过：首页 85/7 统计、草稿、碰后速度 `−2.2/+3.8 m/s`、前后总动量 `7 kg·m/s`、总平动动能 `26.5 J`、相对速度 `+6→−6 m/s`，无页面错误。既有 Zod 注释及超过 500 kB 的既有分块警告保留；自动化不等同真机、触控、读屏、教材映射或学科审核。

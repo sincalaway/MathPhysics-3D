@@ -72,6 +72,7 @@ export const AnimationTypeSchema = z.enum([
   'mechanical-energy-2d',
   'momentum-conservation-2d',
   'elastic-collision-1d',
+  'impulse-momentum-1d',
   'uniform-circular-motion-2d',
   'uniform-electric-field-2d',
   'movable-pulley-2d',

@@ -1437,6 +1437,22 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .formula-card--decimal-addition .formula .katex { font-size: 1em; }
 .formula-card--decimal-subtraction .formula .katex { font-size: 1em; }
 .formula-card--decimal-integer-multiplication .formula .katex { font-size: 1em; }
+/* Stage 06 impulse: signed momentum states and the signed rectangle of average net force. */
+.impulse-momentum-svg { max-height: none; }
+.impulse-momentum-panel { fill: rgba(115,200,255,.035); stroke: rgba(145,166,183,.28); stroke-width: 1; }
+.impulse-momentum-panel--active { fill: rgba(112,216,192,.055); stroke: rgba(112,216,192,.55); }
+.impulse-vector-before { stroke: #70d8c0; stroke-width: 3; }
+.impulse-vector-after { stroke: #edc879; stroke-width: 3; }
+.impulse-zero-point { fill: #edc879; stroke: #fff0c5; stroke-width: 1; }
+.impulse-force-positive { fill: rgba(112,216,192,.25); stroke: rgba(112,216,192,.65); stroke-width: 1; }
+.impulse-force-negative { fill: rgba(162,153,255,.25); stroke: rgba(162,153,255,.65); stroke-width: 1; }
+.impulse-force-line--positive { stroke: #70d8c0; stroke-width: 2; }
+.impulse-force-line--negative { stroke: #a299ff; stroke-width: 2; }
+.impulse-force-zero { stroke: #91a6b7; stroke-width: 1.6; stroke-dasharray: 4 4; }
+.impulse-zero-duration { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.impulse-equation-text { fill: #e7edf4; font-size: 11px; font-family: 'DM Mono','Noto Sans SC',monospace; }
+.impulse-readouts { grid-template-columns: repeat(5,minmax(0,1fr)); }
+@media (max-width: 760px) { .impulse-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 470px) {
   .formula-card--decimal-addition .formula .katex { font-size: .85em; }
   .formula-card--decimal-subtraction .formula .katex { font-size: .78em; }
