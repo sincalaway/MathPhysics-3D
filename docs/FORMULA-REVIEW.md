@@ -26,6 +26,11 @@
 
 严格 TypeScript、根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 210/210 通过。测试提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`。正式域名与[部署别名](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)线上键盘专项各 3/3 通过。自动化不等同真实键盘设备、辅助技术/屏幕阅读器或人工学科审核。
 
+## 工程键盘可访问性回归：机械能公式未变
+本批仅为既有高中物理 `senior-mechanical-energy-conservation` 增加键盘端到端测试；未修改 `Eₚ=mgh`、`Eₖ=½mv²`、无空气阻力/摩擦时的 `Eₚ+Eₖ=mgh₀`、速度关系、适用条件或算例，也未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
+
+严格 TypeScript、根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 213/213 通过。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`。正式域名与[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)线上键盘专项各 3/3 通过。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
+
 ## 上一批工程可访问性合同：物理公式未变
 仅为既有完全非弹性碰撞主题的公式卡和动态读数补充 ARIA 合同及自动化测试；不改变 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`、适用条件、示例数值或课程审核状态。主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名与部署别名碰撞专项各 4/4 通过。自动化 DOM 合同不等同真实读屏或学科审核。
 

@@ -6,17 +6,23 @@
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名上的碰撞专项均 3/3 通过，覆盖默认 15 J、窄屏公式/动能卡边界以及同速零损失与分离小车；自动化不代表真机、读屏或学科审核。
 
-## 上一批：一维冲量主题键盘操作与焦点可见性回归
+## 更早批次：一维冲量主题键盘操作与焦点可见性回归
 
 仅为既有高中物理 `senior-impulse-momentum-1d` 增加 Playwright 键盘回归：覆盖动画区之后共享播放、重置、速度、进度及四个参数滑块的 Tab 顺序，方向键调整参数/进度，Enter/Space 激活播放与重置，以及窄屏示意图区左右键横移。未改物理模型、冲量公式、动画实现、课程分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
 严格 TypeScript 与根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 207/207 通过。键盘回归代码提交 `16f0d10fee9fba90e880b49022b5a671b4d8fd1e` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e68e98bb-a4f1-408d-bd90-4685f0b0bec8`，源提交 `16f0d10`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)、[部署别名主题页](https://e68e98bb.mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)）。正式域名与部署别名线上专项各 3/3 通过；两处 HTTP 200、主题正常加载且无浏览器运行时错误。自动化不等同真实设备、辅助技术/屏幕阅读器或学科审核。
 
-## 最新批次：一维理想弹性碰撞主题键盘操作与焦点可见性回归
+## 上一批：一维理想弹性碰撞主题键盘操作与焦点可见性回归
 
 仅为既有高中物理 `senior-elastic-collision-1d` 增加三项 Playwright 键盘回归：检查图形区之后播放、重置、速度、进度和四个参数滑块的 Tab 顺序、焦点可见性与方向键调节，播放/重置按钮 Enter/Space，以及 390 CSS px 下示意图的键盘横移。未修改碰撞公式、物理模型、课程分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 210/210 通过。回归提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。两处线上键盘专项各 3/3 通过、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
+
+## 最新批次：高中物理机械能守恒主题键盘焦点回归
+
+仅为既有高中物理 `senior-mechanical-energy-conservation` 新增三项 Playwright 键盘回归：核验具名能量示意图与共享播放、重置、速度、进度、质量和初始高度控件的 Tab 顺序；质量/高度滑块方向键与进度 End；播放/重置 Enter/Space；390 CSS px 下示意图聚焦及左右键横移。未改机械能公式、物理模型、课程分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 213/213 通过；机械能键盘专项本地 3/3。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)、[部署别名主题页](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)）。正式域名与部署别名专项各 3/3、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器、课程映射或人工学科审核；构建保留既有 Zod 注释及大分块警告。
 
 ## 更早批次：碰撞主题键盘操作与焦点可见性回归
 
@@ -28,9 +34,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：高中物理机械能守恒主题键盘焦点回归
+## 下一批计划：高中物理牛顿第二定律主题键盘焦点回归
 
-以既有高中物理 `senior-mechanical-energy-conservation` 为单页小批次，核验图形区与共享控制器/参数滑块的 Tab 顺序和焦点可见性、滑块方向键、播放/重置按钮 Enter/Space，以及窄屏能量示意图横向查看；只补缺失键盘回归，不改机械能公式、模型、课程分类或草稿审核状态。
+以既有高中物理 `senior-newton-second-law` 为相邻单页小批次，核验具名可聚焦运动图与播放/重置/速度/进度/质量/合力/终点时间控件的 Tab 顺序、方向键、按钮 Enter/Space 及窄屏图示横向查看；只补缺失键盘回归，不改牛顿第二定律公式、模型、课程分类或草稿审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

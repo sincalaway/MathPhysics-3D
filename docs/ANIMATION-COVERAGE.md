@@ -15,6 +15,11 @@
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 210/210 通过。提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名与别名键盘专项各 3/3 通过、HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备键盘、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
+## 已发布批次：高中物理机械能守恒主题键盘操作与焦点可见性回归
+`MechanicalEnergyAnimation`、动画模型和读数均未改动。Playwright 检查具名可聚焦能量示意图之后的播放、重置、速度、进度、质量与初始高度控件 Tab 顺序和焦点可见性，滑块方向键/进度 End、播放/重置 Enter/Space，以及 390 CSS px 下示意图聚焦后左右键横移。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 213/213 通过；单页键盘专项本地 3/3。测试提交 `c432080` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `125106af-a6e3-4ae7-be33-e5d28ed422ae`，源提交 `c432080`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)、[部署别名](https://125106af.mathphysics-3d.pages.dev/#/topic/senior-mechanical-energy-conservation)）。正式域名与别名线上键盘专项各 3/3、HTTP 200。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实设备、屏幕阅读器、课程映射或人工学科审核。
+
 ## 上一批：碰撞主题键盘操作与焦点可见性
 既有 `MomentumConservationAnimation` 不改模型或动画数值；为范围滑块焦点补上可见轮廓。Playwright 在动画区之后逐项验证播放、重置、速度、进度、两物体质量与速度滑块的 Tab 顺序，质量/速度/进度键盘操作，按钮 Enter/Space 激活，以及窄屏图形聚焦后左右方向键横移。主题仍为高中物理 `draft`、`lastReviewed=null`。
 
