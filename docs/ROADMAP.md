@@ -1,7 +1,11 @@
 # 开发路线图
 
-## 下一批：初中物理动摩擦力主题键盘回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，滑轮组之后为既有 `junior-kinetic-friction`。下一批仅新增有界 Playwright 键盘 E2E，核对现有控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+## 下一批：初中物理静摩擦力主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，动摩擦力之后为既有 `junior-static-friction`。下一批仅新增有界 Playwright 键盘 E2E，核对现有控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+
+## 已完成阶段七小批次：初中物理动摩擦力主题键盘回归
+- 仅新增 `e2e/junior-kinetic-friction-keyboard.pw.ts` 两项有界键盘回归：在 320px 窄屏核验页面无横向溢出及质量、动摩擦因数和滑动方向控件的 Tab 顺序；键盘调参并反转方向，检查正压力、摩擦力大小/方向、力箭头和 SVG 可访问名称同步，覆盖零摩擦无箭头边界；另一流程覆盖讲解进度端点、Enter/Space 播放暂停、速度控制和参数重置。未改应用实现、物理内容、公式/模型、课程字段、分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 307/307 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `02d1c1e0ead738fa58bf3845533f78c315d954c8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ccc87266-2580-4777-a96e-09fe0af4fdf1`，环境 Production、分支 `main`、源提交 `02d1c1e`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-kinetic-friction)、[部署别名主题页](https://ccc87266.mathphysics-3d.pages.dev/#/topic/junior-kinetic-friction)），复用 152 个既有文件、上传 0 个。既有 Zod 注释和大分块构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
 
 ## 已完成阶段七小批次：初中物理滑轮组主题键盘回归
 - 仅新增 `e2e/junior-pulley-system-keyboard.pw.ts` 两项有界键盘回归：核对 320px 窄屏示意区的键盘横移和控件 Tab 顺序；键盘选择奇数/偶数承重绳段、重力与高度边界，验证拉力、拉绳方向和距离、机械优势、功、效率及 SVG 可访问名称；另一流程覆盖进度端点、播放暂停与默认值重置。未改应用实现、物理内容、公式/模型、课程字段、分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
