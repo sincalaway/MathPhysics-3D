@@ -1,6 +1,11 @@
 # 知识内容覆盖清单
 
-## 当前批次：竖直上抛——上升至最高点（已正式部署）
+## 当前批次：竖直上抛——最高点返回抛出高度（未部署）
+新增初中物理草稿 `junior-vertical-upward-descent`。向上为正，取最高点后的时间参数 `τ`，使用 `a=−g`、`h=hmax−½gτ²`、`v=−gτ`，定义域为 `0≤τ≤v₀/g`；忽略空气阻力，不含地面、碰撞或反弹。记录为 `draft`、`lastReviewed=null`，课程/学科审核待完成。
+
+实现提交 `0284949` 已推送公开 `main`；精确 E2E 提交 `5bfb0b0` 已推送；严格 TypeScript 检查通过、Vitest 147 个文件/927 项、根路径 Production 构建通过、开发 E2E 187/187、修正断言后 Production 预览 E2E 187/187。本批 Cloudflare Production 部署与线上验证待完成。自动化不等同真机、触控、读屏、课程映射或学科审核。
+
+## 历史批次：竖直上抛——上升至最高点（已正式部署）
 新增初中物理草稿 `junior-vertical-upward-throw`。取向上为正，`a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`，仅计算 `0≤t≤v₀/g` 的上升阶段；最高点 `t_apex=v₀/g`、`h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`，约 `2.04 s` 到达 `20.41 m`；最高点速度为零但重力加速度仍向下。记录保持 `draft`、`lastReviewed=null`，具体年级/教材映射及学科审核待核；动画不表示实验计时，也不模拟下降、地面或碰撞。方法参考 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；教育部课程标准仅作课程范围参照。
 
 实现提交 `21297a97e197444f74a59a21b3bc402e5c6ab404` 已推送公开 `main`；严格 TypeScript 检查、Vitest 145 个文件/917 项、根路径 Production 构建及 Production 预览 Chromium E2E 184/184 通过。Cloudflare Pages Production 部署 ID `57846b7b-fc6f-4270-b14c-f164073b3af8`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)与[部署别名](https://57846b7b.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)线上 Chromium 检查通过。自动化不等同真机、触控、读屏、课程映射或学科审核。
@@ -44,7 +49,7 @@
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
 
 
-本清单记录当前 83 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
+本清单记录当前 84 条结构化数据：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。清单不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
 
 ## 小学数学目录骨架
 
@@ -118,6 +123,8 @@
 | `senior-arithmetic-sequence` | 等差数列通项与前 n 项和 | 高中数学主题；教材模块与年级待核 | `aₙ=a₁+(n−1)d`；`Sₙ=n(a₁+aₙ)/2` | 草稿 | 参数化数列柱图、当前项定位与首末项配对；1 道练习 |
 | `junior-free-fall` | 竖直自由落体：下落距离与速度 | 七至九年级（常见编排参考）；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `h=½gt²`；`v=gt` | 草稿 | `src/lib/freeFall.ts` 计算从静止释放且忽略空气阻力时的下落距离与速度；默认 `g=9.8 m/s²`、`t=2 s` 得 `h=19.6 m、v=19.6 m/s`；动画目标时间 `0–4 s`，进度映射计算时刻，不是实验计时；三道练习；来源[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)与[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)，仅作课程范围/关系参考；课程映射与学科审核待核；`lastReviewed=null` |
 | `junior-vertical-upward-throw` | 竖直上抛：速度变化与最大高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 草稿 | 只计算从抛出至最高点的上升阶段 `0≤t≤v₀/g`，向上为正且忽略阻力；默认 `v₀=20 m/s、g=9.8 m/s²` 得 `t_apex≈2.04 s、h_max≈20.41 m`；演示参数 `v₀=4–30 m/s、g=9.0–10.6 m/s²`；最高点 `v=0` 但 `a=−g` 仍向下；不模拟下降、地面或碰撞，进度不是计时；三道练习；来源 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 与教育部课程范围参照；年级映射、学科审核待核；`lastReviewed=null` |
+| `junior-vertical-upward-descent` | 竖直上抛：最高点返回抛出高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`h=hmax−½gτ²`；`v=−gτ` | 草稿 | 以最高点为 `τ=0`，只计算最高点后的下降阶段 `0≤τ≤v₀/g`；向上为正且忽略空气阻力；默认沿用 `v₀=20 m/s、g=9.8 m/s²`，下降域终点回到抛出高度；不含地面、碰撞或反弹；课程/学科审核待完成；`lastReviewed=null` |
+
 | `junior-density` | 密度与排水法测体积 | 七至九年级常见编排参考 | `ρ=m/V`；`V=V₁−V₀` | 草稿 | 天平称质量、量筒读数差与单位换算；1 道练习 |
 | `junior-plane-mirror-reflection` | 平面镜的光反射定律 | 七至九年级常见编排参考 | `θᵢ=θᵣ`（两角均相对法线） | 草稿 | 入射/反射光线与法线角度；1 道练习 |
 | `junior-ohms-law` | 欧姆定律与简单电路 | 九年级常见编排参考，具体版本待核 | `U=IR`；`I=U/R` | 草稿 | 闭合直流电路、常规电流方向与实时电流读数；1 道练习 |

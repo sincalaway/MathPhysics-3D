@@ -1,8 +1,14 @@
 ## 项目状态
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前共有 83 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 43、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-vertical-upward-throw`“竖直上抛：速度变化与最大高度”。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 84 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 6；工程演示 0 条。本批新增初中物理草稿 `junior-vertical-upward-descent`。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
-## 当前批次：竖直上抛——上升至最高点
+## 当前批次：竖直上抛——最高点返回抛出高度
+
+新增独立草稿 `junior-vertical-upward-descent`。向上为正、近地重力恒定且忽略空气阻力，下降时间记为 `τ`：`a=−g`、`h=h_max−½gτ²`、`v=−gτ`，仅覆盖 `0≤τ≤v₀/g`；不模拟地面、碰撞或反弹。默认 `v₀=20 m/s、g=9.8 m/s²`，返回抛出高度时总时间约 `4.08 s`，速度 `−20 m/s`。动画进度不是实验计时，图形不按比例。[OpenStax §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) 与 [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 作为物理方法参考，课程/教材映射及学科审核待核。
+
+代码 `0284949` 和精确断言修正 `5bfb0b0` 已推送公开 `main`。严格 TypeScript、Vitest 147 文件/927 项、根路径构建和修正后的 Production 预览 Chromium E2E 187/187 通过；正式部署及线上验证待完成。构建仍有 Zod 注释提示与超过 500 kB 的 Three.js 分块警告，自动化不等同真机、触控、读屏或学科审核。
+
+## 上一批：竖直上抛——上升至最高点
 
 新增初中物理草稿 `junior-vertical-upward-throw`。取竖直向上为正，恒定近地重力且忽略空气阻力：`a=−g`、`v=v₀−gt`、`h=v₀t−½gt²`；本主题只覆盖 `0≤t≤v₀/g` 的上升阶段，最高点 `t_apex=v₀/g`、`h_max=v₀²/(2g)`。默认 `v₀=20 m/s、g=9.8 m/s²`，约 `2.04 s` 到达 `20.41 m`；最高点速度为零，但加速度仍向下。动画参数范围为 `v₀=4–30 m/s、g=9.0–10.6 m/s²`，是演示选择而非公式限制；进度不是实验计时，图形不按比例，不表示地面，也不模拟下降、碰撞或反弹。
 
@@ -228,9 +234,15 @@ An interactive mathematics and physics visualization encyclopedia for primary an
 
 ## Project status
 
-Stage 1 foundations are complete; stages 2–7 continue incrementally. The project has 83 structured records: 28 primary math, 4 junior math, 2 senior math, 43 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-vertical-upward-throw`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
+Stage 1 foundations are complete; stages 2–7 continue incrementally. The code now has 84 structured records: 28 primary math, 4 junior math, 2 senior math, 44 junior physics, and 6 senior physics; there are no separate engineering-demo records. The current junior-physics draft is `junior-vertical-upward-descent`. Topics remain `draft` with `lastReviewed=null`; grade/textbook mapping and subject review are pending. See [content coverage](docs/CONTENT-COVERAGE.md) and [formula review](docs/FORMULA-REVIEW.md).
 
-## Current batch: Vertical upward throw — ascent to the apex
+## Current batch: Descent from the apex to launch height
+
+The separate draft `junior-vertical-upward-descent` takes upward as positive and models constant near-surface gravity without air resistance. With descent time `τ`, `a=−g`, `h=h_max−½gτ²`, `v=−gτ`, for `0≤τ≤v₀/g`; ground, impact and rebound are excluded. Default `v₀=20 m/s` and `g=9.8 m/s²` give a total time of about `4.08 s` and velocity `−20 m/s` at the launch height. The animation is illustrative, not an experiment or a scale drawing. Physics references: [OpenStax §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) and [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects). Curriculum mapping and subject review remain pending.
+
+Implementation `0284949` and the precise E2E assertion `5bfb0b0` are on public `main`. Strict TypeScript, 927 Vitest tests in 147 files, the root-path build and all 187 corrected Production-preview Chromium tests passed. Production deployment and live verification are pending. Existing Zod comment and >500 kB Three.js chunk warnings remain; automation does not replace real-device, touch, screen-reader, curriculum or subject review.
+
+## Previous batch: Vertical upward throw — ascent to the apex
 
 Added the junior-physics draft `junior-vertical-upward-throw`. Taking upward as positive and assuming constant near-surface gravity with negligible air resistance gives `a=−g`, `v=v₀−gt`, and `h=v₀t−½gt²`; the topic covers ascent only, `0≤t≤v₀/g`. At the apex, `v=0`, `t_apex=v₀/g`, and `h_max=v₀²/(2g)`; acceleration remains downward. Defaults `v₀=20 m/s` and `g=9.8 m/s²` give about `2.04 s` and `20.41 m`. Animation ranges are illustrative; descent, ground, impact, and rebound are not modeled. Sources: [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension) and [§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects). The Ministry curriculum standard is only a scope reference, not a grade/textbook mapping or subject review.
 
