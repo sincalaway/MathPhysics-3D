@@ -57,6 +57,14 @@ describe('阶段六高中物理专属动画', () => {
     expect(screen.getByText('15.00 J')).toBeInTheDocument();
     expect(screen.getByText(/动能一般不守恒/)).toBeInTheDocument();
   });
+  it('动量动画显示总动量为零时的静止共同体与反向共同速度', () => {
+    const { rerender } = render(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 2, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /共同速度 0\.00 米每秒/ })).toBeInTheDocument();
+    expect(screen.getByText('v_f=0 m/s')).toBeInTheDocument();
+    rerender(<MomentumConservationAnimation {...baseProps} params={{ mass1Kg: 1, mass2Kg: 3, velocity1Before: 4, velocity2Before: -4 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /共同速度 -2\.00 米每秒/ })).toBeInTheDocument();
+    expect(screen.getByText('v_f=-2.00 m/s')).toBeInTheDocument();
+  });
 
   it('圆周运动动画将速度画为切线方向并显示向心量及周期', () => {
     render(<UniformCircularMotionAnimation {...baseProps} params={{ massKg: 2, radiusM: 4, speedMPerS: 6 }} progress={0.25} />);

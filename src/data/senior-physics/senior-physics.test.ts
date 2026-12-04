@@ -68,6 +68,17 @@ describe('阶段六高中物理首批内容', () => {
     expect(projectile.exercises.at(-1)).toMatchObject({ answer: '0' });
     expect(projectile.sources.some((source) => source.url?.includes('bksy.ecnu.edu.cn/_upload/article/files'))).toBe(true);
   });
+  it('动量主题暴露零与反向共同速度边界而保持草稿状态', () => {
+    const momentum = seniorPhysicsTopics[3];
+    expect(momentum.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'velocity2Before', min: -10, max: 2, initial: 1 }),
+    ]));
+    expect(momentum.conditions.join(' ')).toContain('总动量为零或为负时共同速度为零或反向');
+    expect(momentum.exercises).toHaveLength(2);
+    expect(momentum.exercises.at(-1)).toMatchObject({ answer: '0' });
+    expect(momentum.reviewStatus).toBe('draft');
+    expect(momentum.lastReviewed).toBeNull();
+  });
 
   it('新增高中物理条目可从应用全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));

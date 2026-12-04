@@ -73,6 +73,17 @@ describe('阶段六高中物理数值模型', () => {
     expect(() => perfectlyInelasticCollisionState(1, 1, Number.POSITIVE_INFINITY, 0)).toThrow(RangeError);
     expect(() => perfectlyInelasticCollisionState(Number.MAX_VALUE, Number.MAX_VALUE, 1, 0)).toThrow(RangeError);
   });
+  it('完全非弹性碰撞覆盖总动量为零与共同速度反向边界', () => {
+    const stationaryAfter = perfectlyInelasticCollisionState(2, 2, 4, -4);
+    expect(stationaryAfter.totalMomentumBefore).toBe(0);
+    expect(stationaryAfter.finalVelocity).toBe(0);
+    expect(stationaryAfter.totalMomentumAfter).toBe(0);
+    expect(stationaryAfter.kineticEnergyLoss).toBe(32);
+    const reversedAfter = perfectlyInelasticCollisionState(1, 3, 4, -4);
+    expect(reversedAfter.totalMomentumBefore).toBe(-8);
+    expect(reversedAfter.finalVelocity).toBe(-2);
+    expect(reversedAfter.totalMomentumAfter).toBe(-8);
+  });
 
   it('匀速圆周模型给出切线速度、指向圆心的加速度及周期边界', () => {
     const quarterTurn = uniformCircularMotionState(2, 4, 6, 0.25);
