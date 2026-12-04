@@ -1,5 +1,12 @@
 # 开发路线图
 
+## 已完成阶段七小批次：初中物理物体漂浮与悬浮平衡条件主题键盘回归
+- 仅新增 `e2e/junior-floating-equilibrium-keyboard.pw.ts` 两项回归：检查 320 CSS px 窄屏图形区 Tab 聚焦、左右键横移、共享控件与密度/体积滑块顺序及焦点可见性；用键盘调参核对浸没比例、排液量、浮力和物重读数，覆盖等密度悬浮、无自由漂浮平衡边界，以及播放/暂停、速度、进度和重置。未改应用实现、物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 263/263 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `60b081634fec418b8a2657c8a995263e67e9f6f8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `c2d2eb97-937a-41c2-be36-f09c289de3f7`，环境 Production、分支 `main`、源提交 `60b0816`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)、[部署别名](https://c2d2eb97.mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)），复用 152 个既有文件、本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 下一批：初中物理连通器中的液面平衡主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-floating-equilibrium` 之后为 `junior-communicating-vessels`（连通器中的液面平衡）。拟仅新增有界 Playwright 键盘 E2E，核对图形区横向键盘查看、控件顺序/焦点可见性、密度与深度读数及推导进度操作；不改物理模型、公式、课程内容或审核字段。
+
 ## 已完成阶段七小批次：初中物理物体浮沉条件主题键盘回归
 - 仅新增 `e2e/junior-object-buoyancy-condition-keyboard.pw.ts` 两项回归：检查 320 CSS px 窄屏受力图 Tab 聚焦、左右键横移、共享控件与三个参数滑块的焦点顺序/可见性；用方向键调参并核对浮力、物重、合力及等密度中性状态；覆盖播放/暂停、讲解速度、进度和重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 261/261 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `05585aeb8c900774b26b16052cee5eed6b6ff3e8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ddf18fc9-306d-49a2-b2a2-c7cafa9a5ae7`，环境 Production、分支 `main`、源提交 `05585ae`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-object-buoyancy-condition)、[部署别名](https://ddf18fc9.mathphysics-3d.pages.dev/#/topic/junior-object-buoyancy-condition)），复用 152 个既有文件，本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
@@ -108,8 +115,8 @@
 - 仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：验证 320 CSS px 可聚焦示意图左右键横移，图形、共享控制器和左右水平力/初速度控件 Tab 顺序与键盘调节、合力及状态读数联动、播放暂停和重置。未改模型、课程内容或审核字段，主题仍为 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建和完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、读屏或人工学科审核。
 
-## 下一批：初中物理物体漂浮与悬浮的平衡条件主题键盘回归
-- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-object-buoyancy-condition` 之后紧接 `junior-floating-equilibrium`。拟只为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义、读数和功能测试；不修改物理模型、课程内容或审核字段。
+## 已完成批次：初中物理物体漂浮与悬浮的平衡条件主题键盘回归
+- 本批已完成并发布；验证记录、测试范围与 Production 部署信息见本路线图顶部。主题顺序中的下一项现为 `junior-communicating-vessels`（连通器中的液面平衡）。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

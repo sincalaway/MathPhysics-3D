@@ -1,6 +1,12 @@
 # 知识内容覆盖清单
 
-## 最新已发布工程批次：初中物理物体浮沉条件键盘回归
+## 最新已发布工程批次：初中物理物体漂浮与悬浮平衡条件键盘回归
+
+仅为既有 `junior-floating-equilibrium` 增加两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改浮力与物重平衡关系、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 263/263 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `60b081634fec418b8a2657c8a995263e67e9f6f8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `c2d2eb97-937a-41c2-be36-f09c289de3f7`，环境 Production、分支 `main`、源提交 `60b0816`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)、[部署别名](https://c2d2eb97.mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)），复用 152 个既有文件，本次上传 0 个文件。自动化不等同真机、读屏或人工学科审核。
+
+## 上一已发布工程批次：初中物理物体浮沉条件键盘回归
 
 仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改 `F合=F浮−G=(ρ液−ρ物)gV`、完全浸没且静止释放的限定、物理模型、课程内容/分类或审核字段；`junior-object-buoyancy-condition` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

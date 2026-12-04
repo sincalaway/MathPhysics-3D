@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理物体浮沉条件键盘回归
+## 最新已发布批次：初中物理物体漂浮与悬浮平衡条件键盘回归
+
+仅新增 `e2e/junior-floating-equilibrium-keyboard.pw.ts` 两项键盘回归：核验 320 CSS px 窄屏图形区 Tab 聚焦、左右键横移、共享控件及液体密度/物体密度/体积参数的 Tab 顺序和焦点可见性；键盘调参后检查浸没比例、排液量、浮力与物重读数，并覆盖等密度悬浮、无自由漂浮平衡边界、播放/暂停、速度、进度和重置。动画、公式、模型与课程内容未改；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 263/263 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `60b081634fec418b8a2657c8a995263e67e9f6f8` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `c2d2eb97-937a-41c2-be36-f09c289de3f7`，环境 Production、分支 `main`、源提交 `60b0816`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)、[部署别名](https://c2d2eb97.mathphysics-3d.pages.dev/#/topic/junior-floating-equilibrium)），复用 152 个既有文件，本次上传 0 个文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理物体浮沉条件键盘回归
 
 仅新增 `e2e/junior-object-buoyancy-condition-keyboard.pw.ts` 两项键盘回归：核验 320 CSS px 窄屏示意区 Tab 聚焦、左右键横移、共享控件及三个密度/体积参数的 Tab 顺序和焦点可见性；键盘调参后检查浮力、物重与合力读数，并覆盖等密度中性边界、讲解播放/暂停、速度、进度和重置。动画、公式、模型与课程内容未改；主题仍为 `draft`、`lastReviewed=null`。
 
