@@ -50,7 +50,7 @@ export default function ElasticCollisionAnimation({ params, progress }: Animatio
     : step === 2
       ? '步骤 2/3 · 同时使用动量与动能守恒'
       : '步骤 3/3 · 求解碰后速度并核对相对速度反向';
-  const ariaLabel = `一维理想弹性碰撞状态对照，${phase}；取向右为正；碰前物体1质量 ${format(mass1Kg, 1)} 千克、速度 ${signed(velocity1Before)} 米每秒，物体2质量 ${format(mass2Kg, 1)} 千克、速度 ${signed(velocity2Before)} 米每秒；碰后物体1速度 ${signed(state.velocity1After)} 米每秒，物体2速度 ${signed(state.velocity2After)} 米每秒；碰前总动量 ${format(state.momentumBefore)}、碰后总动量 ${format(state.momentumAfter)} 千克米每秒；碰前动能 ${format(state.kineticEnergyBefore)}、碰后动能 ${format(state.kineticEnergyAfter)} 焦耳；相对速度由 ${signed(state.relativeVelocityBefore)} 变为 ${signed(state.relativeVelocityAfter)} 米每秒。此图对比理想碰前和碰后状态，不模拟接触过程。`;
+  const ariaLabel = `一维理想弹性碰撞状态对照，${phase}；取向右为正；碰前物体1质量 ${format(mass1Kg, 1)} 千克、速度 ${signed(velocity1Before)} 米每秒，物体2质量 ${format(mass2Kg, 1)} 千克、速度 ${signed(velocity2Before)} 米每秒；碰后物体1速度 ${signed(state.velocity1After)} 米每秒，物体2速度 ${signed(state.velocity2After)} 米每秒；物体1动量变化 Δp1=m1(v1′−u1)=${signed(state.momentumChange1)} 千克米每秒，物体2动量变化 Δp2=m2(v2′−u2)=${signed(state.momentumChange2)} 千克米每秒；两者相加为 ${signed(state.momentumChangeTotal)} 千克米每秒，在浮点误差下近零，且 1 N·s=1 kg·m/s；这表示系统外部总冲量可忽略时两物体个体合冲量相互抵消，不计算实际力或碰撞时间；碰前总动量 ${format(state.momentumBefore)}、碰后总动量 ${format(state.momentumAfter)} 千克米每秒；碰前动能 ${format(state.kineticEnergyBefore)}、碰后动能 ${format(state.kineticEnergyAfter)} 焦耳；相对速度由 ${signed(state.relativeVelocityBefore)} 变为 ${signed(state.relativeVelocityAfter)} 米每秒。此图对比理想碰前和碰后状态，不模拟接触过程。`;
 
   return (
     <div className="senior-physics-stage elastic-collision-stage" role="region" aria-label="一维理想弹性碰撞状态对照图，可横向滚动查看；聚焦后使用左右方向键" tabIndex={0}>
@@ -85,15 +85,18 @@ export default function ElasticCollisionAnimation({ params, progress }: Animatio
         </g>}
         <text x="360" y="273" textAnchor="middle" className="senior-physics-caption">讲解进度只切换说明步骤，不代表碰撞持续时间、位移或实际接触过程</text>
       </svg>
-      <div className="senior-physics-readouts elastic-readouts" aria-live="polite">
+      <div className="senior-physics-readouts elastic-readouts" aria-live="polite" data-testid="elastic-collision-readout">
         <div><span>总动量 · 碰前</span><strong>{format(state.momentumBefore)} kg·m/s</strong></div>
         <div><span>总动量 · 碰后</span><strong>{format(state.momentumAfter)} kg·m/s</strong></div>
+        <div><span>物体 1 动量变化 Δp₁</span><strong>{signed(state.momentumChange1)} kg·m/s</strong><small>= {signed(state.momentumChange1)} N·s</small></div>
+        <div><span>物体 2 动量变化 Δp₂</span><strong>{signed(state.momentumChange2)} kg·m/s</strong><small>= {signed(state.momentumChange2)} N·s</small></div>
+        <div><span>Δp₁+Δp₂（浮点误差下近零）</span><strong>{signed(state.momentumChangeTotal)} kg·m/s</strong></div>
         <div><span>平动动能 · 碰前</span><strong>{format(state.kineticEnergyBefore)} J</strong></div>
         <div><span>平动动能 · 碰后</span><strong>{format(state.kineticEnergyAfter)} J</strong></div>
         <div><span>相对速度 · 碰前</span><strong>{signed(state.relativeVelocityBefore)} m/s</strong></div>
         <div><span>相对速度 · 碰后</span><strong>{signed(state.relativeVelocityAfter)} m/s</strong></div>
       </div>
-      <p className="senior-physics-note">须把碰撞双方作为系统，并假设碰撞期间外部冲量可忽略；只有一维系统动量和总平动动能同时守恒时，才能用此式求解。宏观碰撞通常仅近似弹性。本图只比较已给定碰前状态与理想碰后状态，不检查位置是否接触/追及，也不模拟碰撞时长、形变、旋转、摩擦、声热或能量损耗。</p>
+      <p className="senior-physics-note">须把碰撞双方作为系统，并假设碰撞期间外部总冲量可忽略；Δp₁、Δp₂ 是各自个体的合冲量，1 N·s=1 kg·m/s，数值相加在浮点误差下近零。只有每个物体的外力冲量也分别可忽略时，才可把各自合冲量等同于互相作用冲量；本图不计算实际力、碰撞时间或完整接触过程。宏观碰撞通常仅近似弹性。本图只比较已给定碰前状态与理想碰后状态，不检查位置是否接触/追及，也不模拟形变、旋转、摩擦、声热或能量损耗。</p>
     </div>
   );
 }

@@ -220,13 +220,14 @@ const seniorPhysicsRecords = [
     stage: 'senior',
     grade: '高中（课程模块与教材版本待映射）',
     chapter: '力学 · 动量与碰撞',
-    formulaLatex: 'p_{\\mathrm{before}}=p_{\\mathrm{after}},\\quad E_{k,\\mathrm{before}}=E_{k,\\mathrm{after}},\\quad v_1\'-v_2\'=-(u_1-u_2)',
-    summary: '在碰撞期间外部冲量可忽略的一维两物体系统中，理想弹性碰撞同时守恒总动量与总平动动能；碰后相对速度与碰前相对速度方向相反。',
+    formulaLatex: 'p_{\\mathrm{before}}=p_{\\mathrm{after}},\\quad E_{k,\\mathrm{before}}=E_{k,\\mathrm{after}},\\quad \\Delta p_1=m_1(v_1\'-u_1),\\quad \\Delta p_2=m_2(v_2\'-u_2),\\quad \\Delta p_1+\\Delta p_2\\approx0',
+    summary: '在碰撞期间外部总冲量可忽略的一维两物体系统中，理想弹性碰撞同时守恒总动量与总平动动能；两物体各自的带符号动量变化相加在浮点误差下近零。',
     variables: [
       { symbol: 'm₁、m₂', name: '碰撞物体 1、2 的质量', unit: 'kg' },
       { symbol: 'u₁、u₂', name: '物体 1、2 碰前沿 x 轴的速度（带符号）', unit: 'm/s' },
       { symbol: 'v₁′、v₂′', name: '物体 1、2 碰后沿 x 轴的速度（带符号）', unit: 'm/s' },
       { symbol: 'p', name: '两物体系统的总动量', unit: 'kg·m/s' },
+      { symbol: 'Δp₁、Δp₂', name: '物体 1、2 的个体合冲量/动量变化', unit: 'kg·m/s；等价于 N·s' },
       { symbol: 'Eₖ', name: '两物体系统的总平动动能', unit: 'J' },
     ],
     conditions: [
@@ -234,13 +235,15 @@ const seniorPhysicsRecords = [
       '限定一维运动，取 +x 向右；u₁、u₂、v₁′、v₂′ 均为带符号速度，不把速度大小误作动量中的无符号速率；m₁、m₂ 必须为正。',
       '理想弹性碰撞另要求系统总平动动能守恒；动量守恒单独不足以确定碰后速度，需与动能守恒（或等价的碰后相对速度反向关系）联立。宏观碰撞通常只能近似弹性，真实过程可能把机械能转入形变、转动、热或声。',
       '所列 v₁′、v₂′ 公式取实际一维碰撞的弹性散射分支；若 u₁=u₂，则相对速度为零且公式给出速度不变，不能将其解释成一次反弹。',
-      '动画只比较已发生碰撞的理想碰前/碰后状态，不依据位置判断是否接触或追及，不模拟有限碰撞时长、形变、旋转、摩擦、外力冲量或能量损耗；质量、速度滑块范围仅为示例。',
+      '动画只比较已发生碰撞的理想碰前/碰后状态，不依据位置判断是否接触或追及，不模拟有限碰撞时长、实际力、形变、旋转、摩擦、外力冲量或能量损耗；质量、速度滑块范围仅为示例。',
+      'Δp₁=m₁(v₁′−u₁)、Δp₂=m₂(v₂′−u₂) 是每个物体的个体合冲量，单位 kg·m/s 与 N·s 等价；外部总冲量可忽略时两者相加在浮点误差下近零，而非声称显示值精确相等。只有每个物体的外力冲量也分别可忽略时，才可将各自合冲量等同于互相作用冲量。',
     ],
     derivation: [
       '设碰前速度为 u₁、u₂，碰后速度为 v₁′、v₂′。当碰撞期间外部冲量可忽略时，系统总动量守恒：m₁u₁+m₂u₂=m₁v₁′+m₂v₂′。',
       '理想弹性碰撞还守恒系统总平动动能：½m₁u₁²+½m₂u₂²=½m₁(v₁′)²+½m₂(v₂′)²。两条关系缺一不可。',
       '将动量式与动能式分别整理，得 m₁(u₁−v₁′)=m₂(v₂′−u₂) 及 m₁(u₁−v₁′)(u₁+v₁′)=m₂(v₂′−u₂)(v₂′+u₂)。对实际的非平凡碰撞分支约去共同变化因子，得 v₁′−v₂′=−(u₁−u₂)，即相对速度方向反转、大小不变。',
       '把相对速度关系代回动量守恒式并联立求解，得到 v₁′=((m₁−m₂)u₁+2m₂u₂)/(m₁+m₂)，v₂′=(2m₁u₁+(m₂−m₁)u₂)/(m₁+m₂)。若 u₁=u₂，代入仍给出两物体速度不变。',
+      '分别由碰前、碰后速度定义个体动量变化：Δp₁=m₁(v₁′−u₁)、Δp₂=m₂(v₂′−u₂)。由系统动量守恒，Δp₁+Δp₂ 在数学模型中为零；数值计算显示时应按浮点误差理解为近零。它们都是个体合冲量，不能无条件声称就是互相作用冲量。',
     ],
     parameters: [
       { key: 'mass1Kg', label: '物体 1 质量 m₁', min: 0.5, max: 5, step: 0.5, initial: 2, unit: 'kg' },
@@ -250,13 +253,13 @@ const seniorPhysicsRecords = [
     ],
     animationType: 'elastic-collision-1d',
     difficulty: '进阶',
-    examples: [{ prompt: '质量 m₁=2 kg、m₂=3 kg 的两个物体，碰前速度为 u₁=+5 m/s、u₂=−1 m/s。求理想一维弹性碰撞后的速度，并核对总动量、总平动动能及相对速度。', answer: 'v₁′=−2.2 m/s，v₂′=+3.8 m/s；碰前后总动量均为 7 kg·m/s，碰前后总动能均为 26.5 J；相对速度由 +6 m/s 变为 −6 m/s', explanation: '碰前总动量 p=2×5+3×(−1)=7 kg·m/s，总动能 Eₖ=½×2×5²+½×3×(−1)²=26.5 J。由弹性碰撞式得 v₁′=[(2−3)×5+2×3×(−1)]/5=−2.2 m/s，v₂′=[2×2×5+(3−2)×(−1)]/5=+3.8 m/s。代回得碰后动量 2×(−2.2)+3×3.8=7 kg·m/s，碰后动能 ½×2×2.2²+½×3×3.8²=26.5 J；v₁′−v₂′=−6 m/s=−(u₁−u₂)。'}],
+    examples: [{ prompt: '质量 m₁=2 kg、m₂=3 kg 的两个物体，碰前速度为 u₁=+5 m/s、u₂=−1 m/s。求理想一维弹性碰撞后的速度、两物体动量变化，并核对守恒量。', answer: 'v₁′=−2.2 m/s，v₂′=+3.8 m/s；Δp₁=−14.4 kg·m/s（N·s），Δp₂=+14.4 kg·m/s（N·s）；两者相加在浮点误差下近零', explanation: '碰前总动量 p=2×5+3×(−1)=7 kg·m/s，总动能 Eₖ=26.5 J。由弹性碰撞式得 v₁′=−2.2 m/s、v₂′=+3.8 m/s。于是 Δp₁=2×(−2.2−5)=−14.4 kg·m/s，Δp₂=3×(3.8−(−1))=+14.4 kg·m/s；1 N·s=1 kg·m/s，显示相加应理解为浮点误差下近零。碰后总动量仍为 7 kg·m/s、总动能仍为 26.5 J，相对速度由 +6 m/s 变为 −6 m/s。'}],
     exercises: [
       { id: 'senior-elastic-collision-1d-1', prompt: 'm₁=2 kg、m₂=3 kg，碰前 u₁=+5 m/s、u₂=−1 m/s。按一维理想弹性碰撞公式，v₁′是多少 m/s？请输入带符号数值。', answer: '-2.2', explanation: 'v₁′=[(2−3)×5+2×3×(−1)]/(2+3)=−11/5=−2.2 m/s。负号表示沿 −x 方向。'},
       { id: 'senior-elastic-collision-1d-2', prompt: '两个质量均为 1 kg 的物体，碰前速度 u₁=+7 m/s、u₂=−2 m/s。等质量的一维理想弹性碰撞交换速度，v₂′是多少 m/s？', answer: '7', explanation: '等质量时 v₁′=u₂、v₂′=u₁，故 v₂′=+7 m/s。'},
       { id: 'senior-elastic-collision-1d-3', prompt: 'm₁=1 kg、m₂=4 kg，碰前 u₁=+6 m/s、u₂=0。理想一维弹性碰撞后，较轻物体 1 的 v₁′是多少 m/s？', answer: '-3.6', explanation: 'v₁′=[(1−4)×6+2×4×0]/(1+4)=−18/5=−3.6 m/s，负号表示物体 1 反向运动。'}
     ],
-    relatedTopics: ['senior-momentum-conservation-inelastic-collision', 'senior-mechanical-energy-conservation'],
+    relatedTopics: ['senior-impulse-momentum-1d', 'senior-momentum-conservation-inelastic-collision', 'senior-mechanical-energy-conservation'],
     curriculumTags: ['力学', '动量守恒', '动能守恒', '一维碰撞', '理想弹性碰撞'],
     textbookVersions: ['普通高中物理（课程标准修订版与具体教材模块待映射）'],
     sources: [

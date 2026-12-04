@@ -18,7 +18,7 @@ test('首页显示 86 条记录、8 条高中物理，并可进入弹性碰撞�
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
 });
 
-test('默认参数联动显示两种守恒量、相对速度反向和不模拟接触的边界', async ({ page }) => {
+test('默认参数联动显示守恒量、个体动量变化、相对速度反向和不模拟接触的边界', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(topicPath);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
@@ -29,6 +29,10 @@ test('默认参数联动显示两种守恒量、相对速度反向和不模拟�
   await progress.fill('0.5');
   await expect(page.locator('svg[role="img"]')).toHaveAttribute('aria-label', /步骤 2\/3.*碰后物体1速度 -2\.2 米每秒，物体2速度 \+3\.8 米每秒.*相对速度由 \+6\.0 变为 -6\.0/);
   await expect(page.getByText('7.00 kg·m/s')).toHaveCount(2);
+  await expect(page.getByTestId('elastic-collision-readout')).toContainText('-14.4 kg·m/s');
+  await expect(page.getByTestId('elastic-collision-readout')).toContainText('+14.4 kg·m/s');
+  await expect(page.getByTestId('elastic-collision-readout')).toContainText('浮点误差下近零');
+  await expect(page.locator('svg[role="img"]')).toHaveAttribute('aria-label', /Δp1=m1.*-14\.4.*Δp2=m2.*\+14\.4.*浮点误差下近零/);
   await expect(page.getByText('26.50 J')).toHaveCount(2);
   await expect(page.getByText('+6.0 m/s')).toBeVisible();
   await expect(page.getByText('-6.0 m/s')).toBeVisible();
@@ -62,4 +66,16 @@ test('等质量边界交换速度；三道带符号碰撞练习均可提交', as
     await form.getByRole('button', { name: '检查答案' }).click();
     await expect(form.getByRole('status')).toContainText('答对了');
   }
+});
+
+test('等初速度时动量变化为零且页面关联一维冲量主题', async ({ page }) => {
+  await page.goto(topicPath);
+  await parameter(page, 'mass1Kg').fill('0.5');
+  await parameter(page, 'mass2Kg').fill('4');
+  await parameter(page, 'velocity1Before').fill('-3');
+  await parameter(page, 'velocity2Before').fill('-3');
+  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await expect(page.getByTestId('elastic-collision-readout')).toContainText('0.0 kg·m/s');
+  await expect(page.locator('svg[role="img"]')).toHaveAttribute('aria-label', /物体1动量变化 Δp1=.*0\.0.*物体2动量变化 Δp2=.*0\.0/);
+  await expect(page.getByRole('link', { name: /一维冲量与动量变化/ })).toBeVisible();
 });

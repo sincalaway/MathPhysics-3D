@@ -55,6 +55,10 @@ describe('阶段六高中物理首批内容', () => {
     expect(elastic.conditions.join(' ')).toContain('动量守恒单独不足以确定碰后速度');
     expect(elastic.conditions.join(' ')).toContain('u₁=u₂');
     expect(elastic.conditions.join(' ')).toContain('不依据位置判断是否接触或追及');
+    expect(elastic.conditions.join(' ')).toContain('Δp₁=m₁(v₁′−u₁)');
+    expect(elastic.conditions.join(' ')).toContain('浮点误差下近零');
+    expect(elastic.conditions.join(' ')).toContain('外力冲量也分别可忽略');
+    expect(elastic.relatedTopics).toContain('senior-impulse-momentum-1d');
     expect(elastic.parameters).toEqual(expect.arrayContaining([
       expect.objectContaining({ key: 'velocity1Before', min: -10, max: 10, initial: 5 }),
       expect.objectContaining({ key: 'velocity2Before', min: -10, max: 10, initial: -1 }),
@@ -64,6 +68,7 @@ describe('阶段六高中物理首批内容', () => {
     expect(elastic.reviewStatus).toBe('draft');
     expect(elastic.lastReviewed).toBeNull();
     expect(elastic.grade).toContain('课程模块与教材版本待映射');
+    expect(elastic.examples[0].answer).toContain('Δp₁=−14.4 kg·m/s');
     expect(elastic.sources.some((source) => source.url?.endsWith('/8-4-elastic-collisions-in-one-dimension'))).toBe(true);
     expect(impulse.id).toBe('senior-impulse-momentum-1d');
     expect(impulse.animationType).toBe('impulse-momentum-1d');

@@ -69,7 +69,7 @@ describe('阶段六高中物理专属动画', () => {
 
   it('弹性碰撞动画并列显示碰前/碰后状态、两种守恒量和相对速度反向', () => {
     render(<ElasticCollisionAnimation {...baseProps} params={{ mass1Kg: 2, mass2Kg: 3, velocity1Before: 5, velocity2Before: -1 }} progress={0.5} />);
-    expect(screen.getByRole('img', { name: /一维理想弹性碰撞状态对照.*碰后物体1速度 -2\.2 米每秒，物体2速度 \+3\.8 米每秒；碰前总动量 7\.00、碰后总动量 7\.00/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /一维理想弹性碰撞状态对照.*碰后物体1速度 -2\.2 米每秒，物体2速度 \+3\.8 米每秒；.*碰前总动量 7\.00、碰后总动量 7\.00/ })).toBeInTheDocument();
     expect(screen.getByText(/m₁u₁ \+ m₂u₂ = m₁v₁′ \+ m₂v₂′/)).toBeInTheDocument();
     expect(screen.getByText(/½m₁u₁² \+ ½m₂u₂² = ½m₁v₁′² \+ ½m₂v₂′²/)).toBeInTheDocument();
     expect(screen.getAllByText('7.00 kg·m/s')).toHaveLength(2);

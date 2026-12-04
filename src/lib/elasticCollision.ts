@@ -1,6 +1,9 @@
 export type ElasticCollisionState = {
   velocity1After: number;
   velocity2After: number;
+  momentumChange1: number;
+  momentumChange2: number;
+  momentumChangeTotal: number;
   momentumBefore: number;
   momentumAfter: number;
   kineticEnergyBefore: number;
@@ -50,7 +53,11 @@ export function elasticCollisionState(
     + kineticEnergy(mass2Kg, velocity2After);
   const relativeVelocityBefore = velocity1Before - velocity2Before;
   const relativeVelocityAfter = velocity1After - velocity2After;
-  const results = [velocity1After, velocity2After, momentumBefore, momentumAfter,
+  const momentumChange1 = mass1Kg * (velocity1After - velocity1Before);
+  const momentumChange2 = mass2Kg * (velocity2After - velocity2Before);
+  const momentumChangeTotal = momentumChange1 + momentumChange2;
+  const results = [velocity1After, velocity2After, momentumChange1, momentumChange2,
+    momentumChangeTotal, momentumBefore, momentumAfter,
     kineticEnergyBefore, kineticEnergyAfter, relativeVelocityBefore, relativeVelocityAfter];
 
   if (!results.every(Number.isFinite)) {
@@ -60,6 +67,9 @@ export function elasticCollisionState(
   return {
     velocity1After,
     velocity2After,
+    momentumChange1,
+    momentumChange2,
+    momentumChangeTotal,
     momentumBefore,
     momentumAfter,
     kineticEnergyBefore,

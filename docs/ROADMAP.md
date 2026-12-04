@@ -1,12 +1,16 @@
 # 开发路线图
 
-## 当前批次：高中物理——一维冲量与动量变化（已部署）
-- 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
-- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整生产预览 Chromium E2E 198/198 通过；代码提交 `e8ba78a` 已推送公开 `main`；Cloudflare Pages Production 部署 `d8101387-0591-4c3e-955f-ed93eabe58b8`，源提交 `e8ba78a`。正式域名及部署别名线上冲量专项各 3/3 通过：默认读数、负冲量、停下、零时长和零力边界，以及四道练习。自动化不等于真机、触控、读屏、课程映射或学科审核。
+## 当前批次：既有高中物理——一维理想弹性碰撞的冲量衔接
+- 仅扩展既有高中物理草稿 `senior-elastic-collision-1d`，不新增主题：增加两物体带符号动量变化与冲量衔接，明确 `J₁=Δp₁=m₁(v₁′−u₁)`、`J₂=Δp₂=m₂(v₂′−u₂)`，单位 `kg·m/s` 与 `N·s` 等价。默认 `J₁=−14.4 N·s、J₂=+14.4 N·s`；系统净外冲量忽略时二者和在浮点误差下近零。只有各个物体外力冲量分别可忽略时，才可将各自合冲量等同于相互作用冲量。等初速度是无相对运动的退化边界，两个动量变化为零；不模拟接触或时间/力过程。保持高中物理、`draft`、`lastReviewed=null`，课程/专家审核待完成。来源可参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
+- 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；本批尚未提交或部署。
 
 ## 下一批候选范围
-- 优先对本批冲量主题与既有一维完全非弹性/理想弹性碰撞主题做高中课程模块、教材章节和人工学科复核，确认符号约定、边界叙述和主题间衔接。
-- 若继续开发，建议保持小批次，先评估“冲量—动量与碰撞过程衔接”或单一时变力的受限面积模型；只有在公式边界、交互可读性和测试策略明确后再实现，不把候选方向计入已覆盖主题。
+- 下一批继续进行高中课程模块、教材章节与课程/专家人工复核；不把审核待完成误写为已覆盖或已验证。
+- 后续若继续开发，保持小批次并先明确公式边界、交互可读性和测试策略；多体、接触过程或时变力模型不计入本批。
+
+## 上一批：高中物理——一维冲量与动量变化（已部署）
+- 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
+- 本地严格 TypeScript、Vitest 150 个文件/946 项、根路径 Production 构建与完整生产预览 Chromium E2E 198/198 通过；代码提交 `e8ba78a` 已推送公开 `main`；Cloudflare Pages Production 部署 `d8101387-0591-4c3e-955f-ed93eabe58b8`，源提交 `e8ba78a`。正式域名及部署别名线上冲量专项各 3/3 通过：默认读数、负冲量、停下、零时长和零力边界，以及四道练习。自动化不等于真机、触控、读屏、课程映射或学科审核。
 
 ## 上一批：高中物理——一维理想弹性碰撞
 - 新增高中物理主题 `senior-elastic-collision-1d`。限一维、正质量、碰撞期间系统净外部冲量可忽略且总平动动能守恒，按动量与动能两式计算两物体碰后速度，并展示相对速度反向；默认 `m₁=2 kg、m₂=3 kg、u₁=+5 m/s、u₂=−1 m/s` 得 `v₁′=−2.2 m/s、v₂′=+3.8 m/s`，碰前后动量均 `7 kg·m/s`、动能均 `26.5 J`。动画只对照给定碰前/碰后状态，不判断接触/追及、不模拟碰撞过程；含三道练习。来源：[OpenStax §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)。分类保留高中物理，主题状态为 `draft`、`lastReviewed=null`；课程映射和学科审核待核。
@@ -95,7 +99,7 @@
 | 3 | 初中数学分类与核心动画 | **进行中：参考目录已建立，首批 4 个知识点和专属演示已实现** |
 | 4 | 高中数学模块 | **进行中：有限主题路线已建立，首批 2 个知识点与专属交互已实现** |
 | 5 | 初中物理模块 | **进行中：44 个边界清晰的代表性知识点与专属动画已实现，其他模块待续** |
-| 6 | 高中物理模块 | **进行中：7 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
+| 6 | 高中物理模块 | **进行中：8 个代表主题与专属动画已实现，课程映射、人工审核及后续内容待续** |
 | 7 | 全面质量与体验完善、完整内容审核、移动端与性能优化 | **进行中：第一批加载优化、学习状态和键盘可达性已实现；完整审核与真实移动端验收待续** |
 | 8 | 发布材料整理、远程仓库与部署 | **进行中：代码已推送公开 GitHub 仓库 `main`，Cloudflare Pages 正式站点已部署；许可证与 GitHub Pages 设置仍待确认** |
 
@@ -193,7 +197,7 @@
 
 ## 阶段八：发布材料与部署（进行中）
 
-- README 已更新代码当前 85 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7），工程演示 0 条，并明确未宣称完成学科审核；弹性碰撞提交 `fc87979` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`）。许可证与 GitHub Pages 设置仍待确认。
+- 弹性碰撞批次时 README 已记录 85 条草稿（小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 7），工程演示 0 条，并明确未宣称完成学科审核；弹性碰撞提交 `fc87979` 已推送公开 `main` 并部署 Cloudflare Pages Production（ID `de28cba7-e37a-4252-adcb-6a415232858a`，源提交 `fc87979`）。许可证与 GitHub Pages 设置仍待确认。
 - 新增中英双语贡献指南、双语问题反馈与 PR 模板；CI 工作流准备运行类型检查、Vitest、Chromium Playwright 与生产构建。
 - 新增仅由 `workflow_dispatch` 手动触发的 Pages workflow，生产构建按实际仓库名设置 `VITE_BASE_PATH`；启用前还需在仓库 Settings 中选择 GitHub Actions 作为 Pages 发布源。
 - 应用使用 Hash 路由，深层链接为 `/#/topic/<id>`；刷新只请求项目根路径下的 `index.html`，不依赖服务器重写。默认 GitHub Pages 生产基路径仍为 `/MathPhysics-3D/`；Cloudflare Pages 自定义域根路径构建需设置 `VITE_BASE_PATH=/`。

@@ -6,6 +6,9 @@ describe('一维理想弹性碰撞模型', () => {
     const state = elasticCollisionState(2, 3, 5, -1);
     expect(state.velocity1After).toBeCloseTo(-2.2, 12);
     expect(state.velocity2After).toBeCloseTo(3.8, 12);
+    expect(state.momentumChange1).toBeCloseTo(-14.4, 12);
+    expect(state.momentumChange2).toBeCloseTo(14.4, 12);
+    expect(state.momentumChangeTotal).toBeCloseTo(0, 12);
     expect(state.momentumBefore).toBe(7);
     expect(state.momentumAfter).toBeCloseTo(7, 12);
     expect(state.kineticEnergyBefore).toBe(26.5);
@@ -24,6 +27,9 @@ describe('一维理想弹性碰撞模型', () => {
     expect(sameSpeed.velocity2After).toBe(-3);
     expect(sameSpeed.relativeVelocityBefore).toBe(0);
     expect(sameSpeed.relativeVelocityAfter).toBe(0);
+    expect(sameSpeed.momentumChange1).toBe(0);
+    expect(sameSpeed.momentumChange2).toBe(0);
+    expect(sameSpeed.momentumChangeTotal).toBe(0);
   });
 
   it('轻物体撞向静止重物体时可反弹，守恒式仍成立', () => {
@@ -31,6 +37,9 @@ describe('一维理想弹性碰撞模型', () => {
     expect(state.velocity1After).toBeCloseTo(-3.6, 12);
     expect(state.velocity2After).toBeCloseTo(2.4, 12);
     expect(state.momentumAfter).toBeCloseTo(state.momentumBefore, 12);
+    expect(state.momentumChange1).toBeCloseTo(-9.6, 12);
+    expect(state.momentumChange2).toBeCloseTo(9.6, 12);
+    expect(state.momentumChangeTotal).toBeCloseTo(0, 12);
     expect(state.kineticEnergyAfter).toBeCloseTo(state.kineticEnergyBefore, 12);
   });
 
