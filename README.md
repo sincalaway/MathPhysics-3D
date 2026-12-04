@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理密度主题键盘焦点回归
+## 最新批次：初中物理平面镜反射主题键盘焦点回归
+
+仅新增 `e2e/junior-plane-mirror-reflection-keyboard.pw.ts` 三项 Playwright 回归：验证播放/重置/速度/进度及入射角控件的 Tab 顺序、焦点轮廓和键盘操作，方向键调节入射角及反射角同步、进度 End、播放/暂停/重置 Enter/Space；320 CSS px 下检查页面无横向溢出且可缩放 SVG 不增加 Tab 停靠点。未改反射公式、动画/物理模型、课程内容/分类或审核状态；主题仍为初中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 231/231 通过；专项本地、正式域名和部署别名各 3/3。测试提交 `bad3ce44dc6240a15a621782d2d120391158662d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `bedef53f-80c3-40c9-bf3e-2e291cbd653a`，源提交 `bad3ce4`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)、[部署别名](https://bedef53f.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)），两处 HTTP 200。该批仅新增测试，部署沿用已上传的 152 个文件；保留既有 Zod 注释提示及超过 500 kB 的分块警告。自动化不等同真实设备、辅助技术/屏幕阅读器或人工学科审核。
+
+## 上一批：初中物理密度主题键盘焦点回归
 
 仅新增 `e2e/junior-density-keyboard.pw.ts` 三项 Playwright 键盘回归：检查共享播放、重置、速度、进度与质量/体积滑块的 Tab 顺序和键盘操作，方向键调节参数、进度 End、播放/暂停/重置 Enter/Space，以及 320 CSS px 窄屏无页面横向溢出且末端控件可键盘到达。密度 SVG 随容器缩放，不额外为静态图形增加 Tab 停靠点。未改 `ρ=m/V` 或排水法测体积关系、动画/物理模型、课程内容/分类或审核状态；未新增记录或公式审核结论，主题仍为初中物理 `draft`、`lastReviewed=null`。
 
@@ -64,9 +70,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：初中物理平面镜反射主题键盘回归
+## 下一批计划：初中物理欧姆定律主题键盘回归
 
-按初中物理目录，`junior-density` 之后紧邻候选是既有 `junior-plane-mirror-reflection`；它只有入射角参数且目前无该主题专属键盘 E2E。计划只核验共享播放/重置/速度/进度与入射角控件的键盘顺序、方向键和阶段操作，并检查窄屏无页面横向溢出；不与不同主题 `junior-plane-mirror-image` 混淆，也不为可缩放 SVG 增加额外 Tab 停靠点或横向滚动。
+按初中物理目录顺序，`junior-plane-mirror-reflection` 之后紧邻既有 `junior-ohms-law`；计划核验共享播放/重置/速度/进度、电压和电阻的 Tab 顺序及键盘操作、读数联动和窄屏布局，不修改公式、模型、课程分类或审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 

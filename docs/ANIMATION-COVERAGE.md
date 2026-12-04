@@ -1,5 +1,10 @@
 # 动画覆盖清单
 
+## 最新已发布批次：初中物理平面镜反射主题键盘回归
+仅新增 `e2e/junior-plane-mirror-reflection-keyboard.pw.ts` 三项 E2E，覆盖共享控件和入射角的 Tab 顺序、焦点、方向键与反射角同步，进度 End、播放/暂停/重置 Enter/Space，以及 320 CSS px 窄屏页面和 SVG 不增加 Tab 停靠点。动画、模型和读数逻辑未改。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 231/231 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `bad3ce44dc6240a15a621782d2d120391158662d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `bedef53f-80c3-40c9-bf3e-2e291cbd653a`，源提交 `bad3ce4`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)、[部署别名](https://bedef53f.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)），沿用 152 个既有文件。自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布批次：初中物理密度主题键盘焦点回归
 仅新增 `e2e/junior-density-keyboard.pw.ts` 三项 Playwright E2E，覆盖共享播放/重置/速度/进度及质量、体积滑块的 Tab 顺序与键盘操作，进度 End、参数方向键、播放/暂停/重置 Enter/Space，以及 320 CSS px 无页面横向溢出和末端控件可达。密度 SVG 随容器缩放，不为静态图形增加 Tab 停靠点；动画代码、读数与物理模型未改。
 

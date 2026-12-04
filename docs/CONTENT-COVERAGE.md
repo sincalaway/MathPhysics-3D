@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
 
+## 最新已发布工程批次：初中物理平面镜反射主题键盘回归
+仅新增三项键盘 E2E；未新增结构化记录，项目仍为 86 条，其中初中物理 44 条。未修改反射公式、物理模型、课程内容/分类或审核字段；`junior-plane-mirror-reflection` 保持初中物理 `draft`、`lastReviewed=null`，课程映射及人工学科审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 231/231 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `bad3ce44dc6240a15a621782d2d120391158662d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `bedef53f-80c3-40c9-bf3e-2e291cbd653a`，源提交 `bad3ce4`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)、[部署别名](https://bedef53f.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)），沿用 152 个既有文件。自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
 ## 最新已发布工程批次：初中物理密度主题键盘回归
 - 仅新增 `e2e/junior-density-keyboard.pw.ts` 三项键盘 E2E；未新增结构化知识记录，项目仍为 86 条记录，其中初中物理 44 条。未修改密度 `ρ=m/V`、排水法测体积关系、物理模型、课程内容/分类或审核字段；主题仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 228/228 通过；密度专项本地、正式域名及部署别名各 3/3。提交 `930c85c6efc7230744dae9c061a369a4141e1ab2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e8309503-3881-4e31-b322-b9972a3325cf`（源提交 `930c85c`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-density)、[部署别名](https://e8309503.mathphysics-3d.pages.dev/#/topic/junior-density)），两处 HTTP 200。仅测试/文档改变，部署沿用 152 个既有文件、无新增上传；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。

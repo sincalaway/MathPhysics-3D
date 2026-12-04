@@ -1,5 +1,10 @@
 # 公式审核清单
 
+## 工程键盘回归：平面镜反射公式未变
+仅为既有初中物理 `junior-plane-mirror-reflection` 增加三项键盘 E2E；未修改 `θᵢ=θᵣ`、两角相对法线测量的条件、模型或示例，也未新增公式审核结论。主题保持 `draft`、`lastReviewed=null`，课程映射及人工学科审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 231/231 通过；专项本地、正式域名及部署别名各 3/3，两处 HTTP 200。提交 `bad3ce44dc6240a15a621782d2d120391158662d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `bedef53f-80c3-40c9-bf3e-2e291cbd653a`，源提交 `bad3ce4`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)、[部署别名](https://bedef53f.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)），沿用 152 个既有文件。自动化不等同真实设备、辅助技术/读屏或人工学科审核。
+
 ## 工程键盘回归：密度公式未变
 本批仅为既有初中物理 `junior-density` 增加三项键盘 E2E；未修改密度关系 `ρ=m/V`、排水法测体积读数关系、适用条件、物理模型或示例数值，也未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工学科审核待核。
 

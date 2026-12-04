@@ -52,9 +52,12 @@
 - 未新增结构化知识记录；总数仍为 86，其中初中物理 44。未改 `ρ=m/V`、排水法测体积关系、动画/物理模型、课程分类或审核状态；主题保持初中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 228/228 通过；专项本地、正式域名及部署别名各 3/3。提交 `930c85c6efc7230744dae9c061a369a4141e1ab2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e8309503-3881-4e31-b322-b9972a3325cf`，源提交 `930c85c`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-density)、[部署别名](https://e8309503.mathphysics-3d.pages.dev/#/topic/junior-density)），两处 HTTP 200。此批仅测试/文档改动，部署沿用已上传的 152 个文件、无新文件；既有 Zod 注释提示及超过 500 kB 的分块警告保留。自动化不等同真机、辅助技术/屏幕阅读器或人工学科审核。
 
-## 下一批：初中物理平面镜反射主题键盘焦点回归
-- 按 `src/data/junior-physics/topics.ts` 的目录顺序，`junior-density` 后紧邻的是既有 `junior-plane-mirror-reflection`；当前没有该主题专属 E2E。不要与另一个主题 `junior-plane-mirror-image` 混为一项。
-- 计划新增 2–3 项键盘回归，核验动画图之后共享播放/重置/速度/进度和入射角滑块的 Tab 顺序及焦点可见性，方向键改变入射角并同步核对反射角，Home/End 改变演示阶段，Enter/Space 操作播放与重置，并检查窄屏页面无横向溢出。静态可缩放 SVG 不额外增加 Tab 停靠点或方向键横移；不改公式、模型、课程内容/分类或审核状态。自动化不代表真机、读屏或人工学科审核。
+## 已完成阶段七小批次：初中物理平面镜反射主题键盘焦点回归
+- 仅新增 `e2e/junior-plane-mirror-reflection-keyboard.pw.ts` 三项键盘回归：验证播放/重置/速度/进度和入射角的 Tab 顺序、焦点轮廓、方向键调节及角度同步、进度 End、播放/暂停/重置 Enter/Space；检查 320 CSS px 页面无横向溢出，SVG 不增加 Tab 停靠点。未修改动画、反射公式/模型、课程内容/分类或审核状态；`junior-plane-mirror-reflection` 保持 `draft`、`lastReviewed=null`，与 `junior-plane-mirror-image` 是不同主题。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 231/231 通过；专项本地、正式域名和部署别名各 3/3。提交 `bad3ce44dc6240a15a621782d2d120391158662d` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `bedef53f-80c3-40c9-bf3e-2e291cbd653a`，源提交 `bad3ce4`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)、[部署别名](https://bedef53f.mathphysics-3d.pages.dev/#/topic/junior-plane-mirror-reflection)），两处 HTTP 200；部署沿用 152 个既有文件。既有 Zod 注释与大分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 下一批：初中物理欧姆定律主题键盘焦点回归
+- 按 `src/data/junior-physics/topics.ts` 顺序，`junior-plane-mirror-reflection` 后紧邻 `junior-ohms-law`；拟验证播放/重置/速度/进度及电压、电阻控件的 Tab 顺序、焦点、参数键盘调整与电流读数联动，以及窄屏图形和页面布局；不改公式、模型、课程分类或审核状态。自动化不代表真机、辅助技术或人工审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
