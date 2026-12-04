@@ -23,9 +23,13 @@
 
 ## 已发布工程批次：高中物理牛顿第二定律主题键盘回归
 - 仅新增既有 `senior-newton-second-law` 的三项 Playwright 键盘 E2E；没有新增结构化知识记录，项目仍为 86 条、高中物理 8 条。没有改动 `Fₙₑₜ=ma`、静止起始下的运动关系、物理模型、课程分类或审核状态；主题保持 `draft`、`lastReviewed=null`，课程模块/教材映射与人工学科审核待核。
-- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过；Newton 专项本地、正式域名与部署别名各 3/3。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`（[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)）。两处线上地址均 HTTP 200。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过；Newton 专项本地、正式域名与部署别名各 3/3。测试提交 `222cd72` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`（[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)）。两处线上地址均 HTTP 200。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
-## 上一批工程批次：完全非弹性碰撞读数的可访问性回归
+## 已发布工程批次：高中物理匀速圆周运动主题键盘回归
+- 仅为既有 `senior-uniform-circular-motion` 增加三项键盘 E2E，没有新增结构化知识记录；项目仍为 86 条记录、高中物理 8 条。未修改 `a_c=v²/r=ω²r`、`F_c=ma_c=mv²/r`、`ω=v/r`、`T=2πr/v (v>0)`、模型、课程分类或审核状态；主题保持高中物理 `draft`、`lastReviewed=null`，课程模块/教材映射与人工学科审核待核。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 219/219 通过；圆周运动键盘专项本地、正式域名与部署别名各 3/3、线上均 HTTP 200。提交 `5806a57795e04e92c2f0230a34324a55b5fd0f24` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7aec2c9e-3224-442e-887d-4a78db492fdc`，源提交 `5806a57`（[部署别名](https://7aec2c9e.mathphysics-3d.pages.dev/#/topic/senior-uniform-circular-motion)）。自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 上一批工程可访问性合同：完全非弹性碰撞读数的可访问性回归
 - 仅为既有碰撞主题补充公式卡具名 `group` 与 `aria-live="polite"` 动态读数合同，新增测试覆盖同速边界 SVG 可访问说明；没有新增结构化知识记录，也未改变公式、模型、课程分类或审核状态。项目仍为 86 条记录，高中物理 8 条，相关主题保持 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 201/201 通过。提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`；Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。正式域名和[部署别名](https://447eb4cd.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)碰撞专项各 4/4 通过；自动化不代表真实屏幕阅读器审核或学科审核。
 

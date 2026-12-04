@@ -35,9 +35,13 @@
 - 仅新增 `e2e/senior-newton-second-law-keyboard.pw.ts` 三项回归：核验具名可聚焦运动图及其后的播放、重置、速度、进度、质量、合力、终点时间控件 Tab 顺序；检查质量、合力、终点时间和进度的键盘调节、播放/重置按钮 Enter/Space，以及 390 CSS px 下示意图聚焦与左右键横移。未改动画实现、物理公式/模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 216/216 通过。测试提交 `222cd7243669ab506a5493875656a2e07cd80651` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `5bc4b977-af6b-4d0a-a4e7-51a2abd50794`，源提交 `222cd72`。正式域名与[部署别名](https://5bc4b977.mathphysics-3d.pages.dev/#/topic/senior-newton-second-law)线上专项各 3/3、HTTP 200。构建保留既有 Zod 注释提示与超过 500 kB 的分块警告；自动化不等同真实设备键盘、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
-## 下一批：高中物理匀速圆周运动主题键盘焦点回归
-- 阶段七相邻单页候选为既有 `senior-uniform-circular-motion`：先检查具名图形区、共享控制器与半径/速率等参数的键盘可达性，再为现有功能补必要回归。
-- 只做键盘可达性和可见焦点验证；不改向心运动公式、物理模型、课程内容/分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
+## 已完成阶段七小批次：高中物理匀速圆周运动主题键盘焦点回归
+- 仅新增 `e2e/senior-uniform-circular-motion-keyboard.pw.ts` 三项回归：核验具名可聚焦圆周运动图及播放、重置、速度、进度、质量、轨道半径、恒定速率控件的 Tab 顺序/焦点可见性；验证三个参数方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下图形聚焦和左右键横移。未改动画、向心运动公式或物理模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 219/219 通过；圆周运动专项本地、正式域名及部署别名各 3/3，线上两处 HTTP 200。提交 `5806a57795e04e92c2f0230a34324a55b5fd0f24` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7aec2c9e-3224-442e-887d-4a78db492fdc`，源提交 `5806a57`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-circular-motion)、[部署别名](https://7aec2c9e.mathphysics-3d.pages.dev/#/topic/senior-uniform-circular-motion)）。既有 Zod 注释提示和超过 500 kB 的分块警告保留；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 下一批：高中物理匀强电场带电粒子主题键盘焦点回归
+- 按主题目录相邻顺序，候选为既有 `senior-uniform-electric-field-particle-motion`：先检查具名图形区、共享控制器与质量/电荷/场强等参数的键盘可达性，再只为现有功能补必要回归。
+- 仅验证键盘可达性、参数/播放控制与窄屏图形键盘横移；不改电场运动公式、物理模型、课程内容/分类或审核状态。自动化不代表真实设备、辅助技术/屏幕阅读器或人工学科审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

@@ -18,7 +18,13 @@
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和完整生产预览 Chromium E2E 210/210 通过。回归提交 `49899a2` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `0e400435-0e43-4592-90b4-b2c4afff346d`，源提交 `49899a2`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://0e400435.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。两处线上键盘专项各 3/3 通过、HTTP 200。自动化不等同真实设备键盘、辅助技术/屏幕阅读器或人工学科审核。
 
-## 最新批次：高中物理牛顿第二定律主题键盘焦点回归
+## 最新批次：高中物理匀速圆周运动主题键盘焦点回归
+
+仅为既有 `senior-uniform-circular-motion` 新增三项 Playwright 键盘回归：检查具名圆周运动图、共享播放/重置/速度/进度控件和质量、轨道半径、恒定速率滑块的 Tab 顺序与焦点可见性；验证参数方向键、进度 End、播放/重置 Enter/Space，以及 390 CSS px 下示意图左右键横移。未改动画实现、公式或物理模型、课程内容/分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 219/219 通过；圆周运动专项本地、正式域名与部署别名各 3/3，线上两处 HTTP 200。键盘回归提交 `5806a57795e04e92c2f0230a34324a55b5fd0f24` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7aec2c9e-3224-442e-887d-4a78db492fdc`，源提交 `5806a57`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-uniform-circular-motion)、[部署别名主题页](https://7aec2c9e.mathphysics-3d.pages.dev/#/topic/senior-uniform-circular-motion)）。构建保留既有 Zod 注释提示和超过 500 kB 的分块警告；自动化不等同真实设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
+
+## 上一批：高中物理牛顿第二定律主题键盘焦点回归
 
 仅为既有高中物理 `senior-newton-second-law` 新增三项 Playwright 键盘回归：检查具名可聚焦运动图与播放、重置、速度、进度、质量、合力、终点时间控件的 Tab 顺序；验证质量、合力、终点时间和进度的键盘调节、播放/重置 Enter/Space，以及 390 CSS px 下示意图聚焦与左右键横移。未改动画实现、公式/模型、课程内容/分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -40,9 +46,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：高中物理匀速圆周运动主题键盘焦点回归
+## 下一批计划：高中物理匀强电场带电粒子主题键盘焦点回归
 
-以既有 `senior-uniform-circular-motion` 为相邻单页候选，先检查具名图形区、共享控制器与半径/速率等参数的键盘可达性，再只为既有功能补必要回归；不改向心运动公式、物理模型、课程分类或草稿审核状态。
+以既有 `senior-uniform-electric-field-particle-motion` 为相邻单页候选，先检查具名图形区、共享控制器与质量/电荷/场强等参数的键盘可达性，再只为既有功能补必要回归；不改电场运动公式、物理模型、课程分类或草稿审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
