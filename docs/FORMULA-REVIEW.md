@@ -1,6 +1,12 @@
 # 公式审核清单
 
-## 工程键盘回归：连通器静液压强关系式未变
+## 最新已发布批次：初中物理直流电路中的电功率与电能键盘回归
+
+仅新增 `e2e/junior-electric-power-energy-keyboard.pw.ts` 两项有界键盘回归：按 Tab 顺序以方向键调整电压、电阻与时间，核对电流、功率、电能、J/Wh/kWh 换算及 SVG 可访问读数；另覆盖讲解进度端点、速度、播放/暂停和参数重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 267/267 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `3b54f3cdc33355c2d5f1ed5be24831d7d914e051` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `257d63ac-8062-45ff-b00a-705adfe13ef0`，环境 Production、分支 `main`、源提交 `3b54f3c`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-electric-power-energy)、[部署别名主题页](https://257d63ac.mathphysics-3d.pages.dev/#/topic/junior-electric-power-energy)），复用 152 个既有文件，本次上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批工程键盘回归：连通器静液压强关系式未变
 
 仅为既有 `junior-communicating-vessels` 新增两项键盘 E2E，未修改 `Δp=ρgh`、同一水平面静液压强相等及 `hA=hB` 的条件、动画/物理模型或示例；未新增公式审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

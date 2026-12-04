@@ -1,6 +1,12 @@
 ## 项目状态
 
-## 最新批次：初中物理连通器中的液面平衡键盘回归
+## 最新已发布批次：初中物理直流电路中的电功率与电能键盘回归
+
+仅新增 `e2e/junior-electric-power-energy-keyboard.pw.ts` 两项有界键盘回归：按 Tab 顺序以方向键调整电压、电阻与时间，核对电流、功率、电能、J/Wh/kWh 换算及 SVG 可访问读数；另覆盖讲解进度端点、速度、播放/暂停和参数重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 267/267 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `3b54f3cdc33355c2d5f1ed5be24831d7d914e051` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `257d63ac-8062-45ff-b00a-705adfe13ef0`，环境 Production、分支 `main`、源提交 `3b54f3c`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-electric-power-energy)、[部署别名主题页](https://257d63ac.mathphysics-3d.pages.dev/#/topic/junior-electric-power-energy)），复用 152 个既有文件，本次上传 0 个。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理连通器中的液面平衡键盘回归
 
 仅新增 `e2e/junior-communicating-vessels-keyboard.pw.ts` 两项键盘回归：检查 320 CSS px 窄屏图示区 Tab 聚焦与左右键横移、控件顺序和可见焦点；用方向键调整液体密度和深度并核对表压增量及图示读数；覆盖键盘播放/暂停、速度选择、推导进度端点与参数重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
 
@@ -160,9 +166,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：初中物理固体压强主题键盘回归
+## 当前下一批计划：初中物理折射主题键盘回归
 
-按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-movable-pulley` 之后紧接 `junior-solid-pressure`；下一批仅为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义和读数，不改物理模型、课程内容或审核状态。
+按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，电功率与电能之后是既有 `junior-refraction`（光的折射）。下一批仅新增有界键盘 E2E，核对现有控件与折射读数联动，不改物理模型、公式、课程内容或审核字段。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
