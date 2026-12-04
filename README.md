@@ -6,6 +6,12 @@
 
 本地验证通过：严格 TypeScript 检查、Vitest 151 个文件/948 项、根路径 Production 构建及完整生产预览 Chromium E2E 199/199；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。自动化不等同真机、读屏、课程映射或学科审核。
 
+## 修复批次：一维理想弹性碰撞主公式窄屏裁切
+
+上一版详情页在 320 CSS px 窄屏中，过长主公式超出公式框并被隐藏裁切；此前 E2E 只检查页面宽度，没有测公式内容边界。现将主公式卡改为两行核心关系 `Δp₁+Δp₂=0`、`ΔEₖ=0`，完整动量变化定义仍保留在条件、推导和动画读数中。新增 320、390、1280 px 下 KaTeX 实际内容边界与容器溢出断言；主题分类、记录数和草稿审核状态均未改变。
+
+严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建、完整生产预览 Chromium E2E 199/199 通过。修复提交 `43cca49` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://b311e906.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名和部署别名上的弹性碰撞/冲量专项各 7/7 通过。自动化视口不是实机验收，也不代表读屏、课程映射或学科审核。
+
 阶段一工程基础已完成；阶段二至七持续分批推进。代码当前共有 86 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 8；工程演示 0 条。本批仅扩展既有高中物理一维理想弹性碰撞主题的动量变化与冲量衔接，不新增主题；上一批为一维冲量与动量变化，较早批次扩展既有高中动量边界。所有主题仍为 `draft`、`lastReviewed=null`；年级、教材映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
 ## 上一批：高中物理——一维冲量与动量变化

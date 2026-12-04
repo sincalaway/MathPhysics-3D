@@ -5,6 +5,10 @@
 
 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。
 
+
+## 显示回归修复：弹性碰撞主公式
+动画行为、进度步骤与物理读数未改变。修复仅将侧栏公式收敛为 `Δp₁+Δp₂=0`、`ΔEₖ=0` 两行，并在 320、390、1280 CSS px 下测量实际 KaTeX 内容边界，避免 `.formula` 隐藏溢出造成裁切；完整版动量变化关系仍可从条件、推导与动画读数获取。严格 TypeScript、Vitest 151/948、根路径构建及生产预览 Chromium E2E 199/199 通过；修复提交 `43cca49` 的 Cloudflare Pages Production 部署 ID 为 `b311e906-8bd9-4706-8406-a9c4288d2684`，正式域名与别名线上专项各 7/7 通过。响应式模拟不等同真机或读屏验收。
+
 ## 上一批：高中物理——一维冲量与动量变化
 `ImpulseMomentumAnimation` 通过 `impulse-momentum-1d` 独立懒加载；以同一物体的初/末带符号动量向量和平均合力—时间矩形，分三步讲解 `p_i=mv_i`、`J=F_avgΔt=Δp` 与 `p_f=p_i+J=mv_f`。矩形只表示正时长区间平均合外力的带符号面积，不表示瞬时合力必恒定；负合力画在时间轴下方。零时长显示 `J=0`、动量不变且标注平均合外力不定义；零合力显示零冲量，不把物体误称为静止。进度只切换讲解步骤，不表示物理时间，不模拟碰撞接触或一般时变力曲线。
 

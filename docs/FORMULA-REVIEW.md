@@ -7,6 +7,10 @@
 
 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。
 
+
+## 显示修复复核：弹性碰撞公式的窄屏表达
+曾部署的长主公式在 320 CSS px 视口溢出公式框并被隐藏裁切。侧栏现在展示两行核心关系 `Δp₁+Δp₂=0` 与 `ΔEₖ=0`：第一式依据碰撞期间系统净外冲量可忽略，第二式仅用于理想弹性碰撞的总平动动能守恒。完整个体关系 `Δpᵢ=mᵢ(vᵢ′−uᵢ)`、冲量定义及适用条件仍在页面推导和读数中；没有把各物体合冲量无条件等同于相互作用冲量。320/390/1280 CSS px 内容边界回归、Vitest 151/948、严格 TypeScript、根路径构建及完整生产预览 E2E 199/199 通过。代码提交 `43cca49` 部署至 Cloudflare Pages Production，ID `b311e906-8bd9-4706-8406-a9c4288d2684`；正式域名与别名弹性碰撞/冲量专项各 7/7 通过。该工程修正不构成课程映射或人工学科审核。
+
 ## 上一批数值复核：高中一维冲量与动量变化
 取向右为正，单个物体质量 `m>0` 且恒定，初速度为 `v_i`，正时长区间内平均合外力为带符号的 `F_avg`。初动量 `p_i=mv_i`；冲量 `J=F_avgΔt`，并由动量定理 `J=Δp=p_f−p_i=m(v_f−v_i)` 得 `p_f=p_i+J`、`v_f=v_i+J/m`。力—时间图中平均合外力矩形的带符号面积表示冲量；不把平均值表述为瞬时合力恒定。
 

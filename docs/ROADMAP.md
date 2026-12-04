@@ -4,9 +4,14 @@
 - 仅扩展既有高中物理草稿 `senior-elastic-collision-1d`，不新增主题：增加两物体带符号动量变化与冲量衔接，明确 `J₁=Δp₁=m₁(v₁′−u₁)`、`J₂=Δp₂=m₂(v₂′−u₂)`，单位 `kg·m/s` 与 `N·s` 等价。默认 `J₁=−14.4 N·s、J₂=+14.4 N·s`；系统净外冲量忽略时二者和在浮点误差下近零。只有各个物体外力冲量分别可忽略时，才可将各自合冲量等同于相互作用冲量。等初速度是无相对运动的退化边界，两个动量变化为零；不模拟接触或时间/力过程。保持高中物理、`draft`、`lastReviewed=null`，课程/专家审核待完成。来源可参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 与 [§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)。
 - 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建和完整生产预览 Chromium E2E 199/199 通过；代码提交 `24443a9` 已推送公开 `main`；Cloudflare Pages Production 部署 `1eaaad2a-085f-4f11-ad5e-e1fe8ccd36f2`，源提交 `24443a9`。[正式站弹性碰撞](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)与[部署别名](https://1eaaad2a.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)的弹性碰撞/冲量专项最终各 7/7 通过。正式域名首轮 6/7，首页跳转后标题等待超时，原因未确定；重跑 7/7 通过。
 
+
+## 已部署热修复：一维理想弹性碰撞公式窄屏裁切
+- 发布后实测发现上一版主公式在 320 CSS px 视口被 `.formula` 隐藏裁切；此前只测页面宽度，未测公式内容。主公式缩为两行 `Δp₁+Δp₂=0`、`ΔEₖ=0`，完整个体动量变化式保留在推导和读数；主题数据与审核状态不变。
+- 严格 TypeScript、Vitest 151/948、根路径构建、完整生产预览 E2E 199/199 通过；新增 320/390/1280 px 实际 KaTeX 边界回归。代码提交 `43cca49` 已推送；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`。正式域名和部署别名弹性碰撞/冲量专项各 7/7 通过；桌面模拟视口不替代真机、读屏或学科审核。
+
 ## 下一批候选范围
-- 下一批继续进行高中课程模块、教材章节与课程/专家人工复核；不把审核待完成误写为已覆盖或已验证。
-- 后续若继续开发，保持小批次并先明确公式边界、交互可读性和测试策略；多体、接触过程或时变力模型不计入本批。
+- 下一批扩展既有高中完全非弹性碰撞草稿 `senior-momentum-conservation-inelastic-collision`，补充两物体带符号 `Δp₁`、`Δp₂` 及其冲量衔接；不新增主题，保留一维、碰后粘连和系统净外冲量可忽略的条件。方法来源参考 [OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)、[§8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum) 与 [§8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)。当前只完成计算模型及单测首步，动画、主题说明、端到端回归和发布仍待完成。
+- 同步继续核对课程模块、教材章节和人工学科审核边界；审核未完成前保留 `draft` 与 `lastReviewed=null`，不声称课程映射已完成。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。
