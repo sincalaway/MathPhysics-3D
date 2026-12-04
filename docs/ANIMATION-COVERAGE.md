@@ -5,7 +5,12 @@
 
 严格 TypeScript、Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过；动能关系卡和侧栏公式在 320/390/1280 CSS px 实测无溢出。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与别名线上碰撞专项各 3/3 通过，覆盖 15 J 默认损失、同速 `0.00 J` 分离状态及 320/390/1280 CSS px 边界。自动化不等同真实设备、屏幕阅读器或学科审核。
 
-## 已发布批次：碰撞主题键盘操作与焦点可见性
+## 已发布批次：冲量主题键盘操作与焦点可见性回归
+`ImpulseMomentumAnimation` 的模型、读数、动画步骤与共享控件实现均未改动；Playwright 在动画区聚焦后验证播放、重置、速度、进度、质量、初速度、平均合外力和作用时间控件的 Tab 顺序；方向键修改滑块值，Enter/Space 激活播放与重置；390 CSS px 下示意图可聚焦并以左右键横移。键盘焦点样式沿用此前共享滑块样式。
+
+严格 TypeScript 与根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 207/207 通过。提交 `16f0d10` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e68e98bb-a4f1-408d-bd90-4685f0b0bec8`（源提交 `16f0d10`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)、[部署别名](https://e68e98bb.mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)）。正式域名与部署别名线上专项各 3/3 通过，均 HTTP 200、示意图加载且无浏览器运行时错误。主题保持高中物理 `draft`、`lastReviewed=null`；自动化不等同真实键盘设备、读屏或学科审核。
+
+## 上一批：碰撞主题键盘操作与焦点可见性
 既有 `MomentumConservationAnimation` 不改模型或动画数值；为范围滑块焦点补上可见轮廓。Playwright 在动画区之后逐项验证播放、重置、速度、进度、两物体质量与速度滑块的 Tab 顺序，质量/速度/进度键盘操作，按钮 Enter/Space 激活，以及窄屏图形聚焦后左右方向键横移。主题仍为高中物理 `draft`、`lastReviewed=null`。
 
 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建与完整生产预览 Chromium E2E 204/204 通过。提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名与别名线上专项各 1/1 通过，覆盖八控件 Tab 顺序、焦点轮廓、滑块键、按钮键及横向滚动。自动化不等同真实键盘设备、辅助技术/屏幕阅读器或人工学科审核。

@@ -19,9 +19,13 @@
 - 严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建、完整生产预览 Chromium E2E 204/204 通过。提交 `bb30e5b04e96e5171d2cd85bc3cc63820b23c812` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `d708c842-6a84-4f87-8d46-aa70c99f6b65`，源提交 `bb30e5b`。正式域名与[部署别名](https://d708c842.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)线上专项各 1/1 通过，覆盖八控件 Tab 顺序、可见焦点轮廓、方向键、Enter/Space 与窄屏动画区横移；构建保留既有 Zod 注释和长方体 3D 大分块警告。
 - 未改变物理模型、公式、课程内容、分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。自动化不替代真实键盘设备、辅助技术/屏幕阅读器、课程映射或人工学科审核。
 
-## 下一批：一维冲量主题键盘焦点回归
-- 阶段七后续单页小批次，限定既有高中物理 `senior-impulse-momentum-1d`：核验动画区之后共享播放控制器与速度、进度、参数滑块的 Tab 顺序，方向键调整，以及播放/重置按钮的键盘激活；窄屏示意图如可横向滚动则检查方向键查看。
-- 仅补充缺失的自动化回归或可见焦点修复；不改冲量公式、模型、课程分类或审核状态。桌面 Chromium 自动化不代表真实设备、辅助技术或学科人工审核。
+## 已完成阶段七小批次：一维冲量主题键盘焦点回归
+- 仅为既有高中物理 `senior-impulse-momentum-1d` 增加 Playwright 回归：覆盖动画区之后共享播放、重置、速度、进度和四个参数滑块的 Tab 顺序；验证质量、速度、平均合外力、作用时间与进度方向键，以及播放/重置按钮 Enter/Space；窄屏冲量示意图可 Tab 聚焦并用左右键横向查看。未改应用模型、公式、动画代码、课程分类或审核状态；主题保持 `draft`、`lastReviewed=null`。
+- 严格 TypeScript 检查与根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 207/207 通过。测试提交 `16f0d10fee9fba90e880b49022b5a671b4d8fd1e` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e68e98bb-a4f1-408d-bd90-4685f0b0bec8`，源提交 `16f0d10`。正式域名与[部署别名](https://e68e98bb.mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)线上专项各 3/3 通过；两处 HTTP 200、主题加载成功且无页面运行时错误。自动化不等同真实键盘设备、辅助技术/屏幕阅读器或人工学科审核。
+
+## 下一批：一维理想弹性碰撞主题键盘焦点回归
+- 阶段七后续单页小批次，限定既有高中物理 `senior-elastic-collision-1d`：检查共享播放控制器和碰撞参数滑块的 Tab 顺序与可见焦点，方向键调节，播放/重置 Enter/Space，以及窄屏碰撞示意图区的方向键横移。
+- 仅补充必要的自动化回归；不改弹性碰撞公式、物理模型、课程分类或审核状态。桌面 Chromium 自动化不代表真实设备、辅助技术或学科人工审核。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

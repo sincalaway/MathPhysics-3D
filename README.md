@@ -1,12 +1,18 @@
 ## 项目状态
 
-## 上一批：高中物理——完全非弹性碰撞的动能损失关系
+## 较早批次：高中物理——完全非弹性碰撞的动能损失关系
 
 仅扩展既有高中物理草稿、不新增主题：由动量守恒得到共同速度，再比较初末系统总平动动能，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，其中 `μ=m₁m₂/(m₁+m₂)>0`。因此正质量下 `ΔK≥0`；同速 `u₁=u₂` 时损失为零。默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s`，`Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。同速分支明确是无相对运动的代数边界，不暗示真实碰撞；不模拟形变或热声能量分配。OpenStax §8.5 支持粘连与能量比较的物理背景；约化质量恒等式在课程推导中从共同速度与动能定义导出，而不冒称该节原文给出此式。主题仍为高中物理 `draft`、`lastReviewed=null`，课程模块、教材版本与人工审核待核。
 
 严格 TypeScript 检查通过；Vitest 151 个文件/953 项、根路径 Production 构建和完整生产预览 Chromium E2E 200/200 通过。动能关系卡与侧栏公式在 320、390、1280 CSS px 通过实际边界检查；自动化不等同真机、读屏、课程映射或学科审核。代码提交 `17b6fd52221d7ddba3cd9afffab91c1c7cec4616` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `ffbdd2be-914d-46a6-b73c-85bceb1c66d9`，源提交一致（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)、[部署别名主题页](https://ffbdd2be.mathphysics-3d.pages.dev/#/topic/senior-momentum-conservation-inelastic-collision)）。正式域名和部署别名上的碰撞专项均 3/3 通过，覆盖默认 15 J、窄屏公式/动能卡边界以及同速零损失与分离小车；自动化不代表真机、读屏或学科审核。
 
-## 最新批次：碰撞主题键盘操作与焦点可见性回归
+## 最新批次：一维冲量主题键盘操作与焦点可见性回归
+
+仅为既有高中物理 `senior-impulse-momentum-1d` 增加 Playwright 键盘回归：覆盖动画区之后共享播放、重置、速度、进度及四个参数滑块的 Tab 顺序，方向键调整参数/进度，Enter/Space 激活播放与重置，以及窄屏示意图区左右键横移。未改物理模型、冲量公式、动画实现、课程分类或审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
+
+严格 TypeScript 与根路径 Production 构建通过；Vitest 151 个文件/954 项、完整生产预览 Chromium E2E 207/207 通过。键盘回归代码提交 `16f0d10fee9fba90e880b49022b5a671b4d8fd1e` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e68e98bb-a4f1-408d-bd90-4685f0b0bec8`，源提交 `16f0d10`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)、[部署别名主题页](https://e68e98bb.mathphysics-3d.pages.dev/#/topic/senior-impulse-momentum-1d)）。正式域名与部署别名线上专项各 3/3 通过；两处 HTTP 200、主题正常加载且无浏览器运行时错误。自动化不等同真实设备、辅助技术/屏幕阅读器或学科审核。
+
+## 上一批：碰撞主题键盘操作与焦点可见性回归
 
 仅为既有高中物理完全非弹性碰撞页的范围滑块补上 `:focus-visible` 焦点轮廓，并新增键盘回归：Tab 顺序逐项核对动画区之后的播放、重置、速度、进度和四个参数控件；滑块用方向键操作，按钮用 Enter/Space 激活，窄屏动画区用左右方向键横向查看。没有新增知识点或修改物理模型、课程内容、分类与审核状态；主题仍为高中物理 `draft`、`lastReviewed=null`。
 
@@ -16,9 +22,9 @@
 
 既有碰撞主题的核心公式卡有具名 `group`，动量/动能读数以 `aria-live="polite"` 暴露参数变化；自动化覆盖读数更新和同速边界 SVG 的可访问说明。该批未修改物理模型、课程内容或审核状态，主题仍为高中物理 `draft`、`lastReviewed=null`。严格 TypeScript、Vitest 151 个文件/954 项、根路径 Production 构建和生产预览 Chromium E2E 201/201 通过；提交 `bc13be6c266e26e9f66e50625a1bddfd340299c4` 已推送公开 `main`，Cloudflare Pages Production 部署 `447eb4cd-6dd8-4aac-ac88-81d2d61f9f8e`。自动化不等同真实屏幕阅读器审核。
 
-## 下一批计划：一维冲量主题键盘焦点回归
+## 下一批计划：一维理想弹性碰撞主题键盘焦点回归
 
-以既有高中物理 `senior-impulse-momentum-1d` 为单页小批次，核验动画区之后共享控制器的 Tab 顺序、参数/进度方向键、播放与重置按钮键盘操作，以及窄屏示意图区的方向键查看；只补缺失回归或聚焦可见性，不改冲量模型、公式、课程分类或草稿审核状态。
+以既有高中物理 `senior-elastic-collision-1d` 为单页小批次，核验共享控制器与参数滑块的 Tab 顺序、焦点可见性、方向键调节、播放/重置按钮 Enter/Space 操作及窄屏示意图区键盘横移；只补缺失回归，不改碰撞公式、模型、课程分类或草稿审核状态。
 
 ## 修复批次：一维理想弹性碰撞主公式窄屏裁切
 
