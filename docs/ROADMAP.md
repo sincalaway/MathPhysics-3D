@@ -1,5 +1,9 @@
 # 开发路线图
 
+## 已完成阶段七小批次：初中物理牛顿第二定律主题键盘回归
+- 仅新增 `e2e/junior-newtons-second-law-keyboard.pw.ts` 两项键盘回归：验证 320 CSS px 窄屏示意区键盘横移、实际 Tab 顺序与可见焦点、质量及左右外力滑块方向键联动读数、讲解进度 End、播放/暂停与重置。未改应用实现、公式/物理模型、课程内容/分类或审核字段；主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 253/253 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `3b402f17dabcf89cb8e2b1857fef062566f22781` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `76c859a4-800d-4471-a8aa-2435278c8795`，源提交 `3b402f1`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)、[部署别名主题页](https://76c859a4.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)），复用 152 个既有文件。既有 Zod 注释提示和超过 500 kB 的分块警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
 ## 已完成批次：高中物理——完全非弹性碰撞的动能损失关系
 - 仅扩展既有高中物理碰撞主题，不新增记录。由一维动量守恒的共同速度 `v_f=(m₁u₁+m₂u₂)/(m₁+m₂)` 代入 `Kᵢ=½(m₁u₁²+m₂u₂²)` 与 `K_f=½(m₁+m₂)v_f²`，推出 `ΔK=Kᵢ−K_f=½μ(u₁−u₂)²`，`μ=m₁m₂/(m₁+m₂)>0`。正质量下损失非负；`u₁=u₂` 时为零，且同速动画始终显示无相对运动的分离小车，不暗示实际碰撞。
 - 默认 `m₁=2 kg、m₂=3 kg、u₁=+6 m/s、u₂=+1 m/s` 得 `Kᵢ=37.5 J、K_f=22.5 J、ΔK=15 J`。OpenStax §8.5 用于完全非弹性碰撞粘连与动能比较的背景，约化质量恒等式由本课程从共同速度和动能定义代数推导，并不声称来源原文直接给出。仍限定一维、碰后粘连、系统净外冲量可忽略；不模拟形变、热声分配或总能量去向。
@@ -88,8 +92,8 @@
 - 仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：验证 320 CSS px 可聚焦示意图左右键横移，图形、共享控制器和左右水平力/初速度控件 Tab 顺序与键盘调节、合力及状态读数联动、播放暂停和重置。未改模型、课程内容或审核字段，主题仍为 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建和完整生产预览 Chromium E2E 251/251 通过；专项本地、正式域名和部署别名各 2/2，两处 HTTP 200。测试提交 `b18e28340090dcd40cfede1954cfea57518a4ff4` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `7613a3e3-d941-471a-9c69-1cf4fed39a7e`，源提交 `b18e283`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)、[部署别名](https://7613a3e3.mathphysics-3d.pages.dev/#/topic/junior-newtons-first-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、读屏或人工学科审核。
 
-## 下一批：初中物理牛顿第二定律主题键盘焦点回归
-- 按初中物理目录顺序，下一候选为 `junior-newtons-second-law`，区别于已有高中主题。拟只新增键盘 E2E，先核对现有示意图、控件语义、读数和功能测试，不修改模型、课程内容或审核字段。
+## 下一批：初中物理机械效率主题键盘焦点回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，`junior-newtons-second-law` 之后紧接 `junior-mechanical-efficiency`。拟只为这个既有主题新增有界键盘 E2E，先核对示意图、控件语义、读数和功能测试；不修改物理模型、课程内容或审核字段。
 
 ## 上一批：高中物理——一维冲量与动量变化（已部署）
 - 新增高中物理主题 `senior-impulse-momentum-1d`。限定单个恒质量物体的一维带符号平均合外力与非负作用时间，使用 `J=F_avgΔt=Δp=m(v_f−v_i)`、`p=mv`、`v_f=v_i+J/m`；默认 `m=2 kg、v_i=−3 m/s、F_avg=+10 N、Δt=0.8 s` 得 `J=+8 N·s、p_i=−6 kg·m/s、p_f=+2 kg·m/s、v_f=+1 m/s`。零时长平均合力不定义；零合力不代表静止。主题仍为 `draft`、`lastReviewed=null`，课程映射与学科审核待核。来源：[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)。

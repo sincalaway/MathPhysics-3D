@@ -1,6 +1,12 @@
 # 知识内容覆盖清单
 
-## 最新已发布工程批次：初中物理牛顿第一定律键盘回归
+## 最新已发布工程批次：初中物理牛顿第二定律键盘回归
+
+仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改合外力与加速度关系、动画/物理模型、课程内容/分类或审核字段；`junior-newtons-second-law` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 253/253 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。提交 `3b402f17dabcf89cb8e2b1857fef062566f22781` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `76c859a4-800d-4471-a8aa-2435278c8795`，源提交 `3b402f1`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)、[部署别名主题页](https://76c859a4.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)），复用 152 个既有文件。自动化不等同真机、读屏或人工学科审核。
+
+## 上一已发布工程批次：初中物理牛顿第一定律键盘回归
 
 仅新增两项键盘 E2E；结构化知识记录仍为 86 条、其中初中物理 44 条。未改惯性参考系与零合力条件、动画/物理模型、课程内容/分类或审核字段；`junior-newtons-first-law` 仍为初中物理 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

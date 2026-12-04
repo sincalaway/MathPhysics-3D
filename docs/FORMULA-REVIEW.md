@@ -1,6 +1,12 @@
 # 公式审核清单
 
-## 工程键盘回归：牛顿第一定律关系未变
+## 工程键盘回归：牛顿第二定律关系未变
+
+仅新增既有 `junior-newtons-second-law` 两项键盘 E2E，未修改 `F_net=F_R−F_L`、`a=F_net/m`、适用条件、动画/物理模型或示例；未新增学科审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 253/253 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `3b402f17dabcf89cb8e2b1857fef062566f22781` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `76c859a4-800d-4471-a8aa-2435278c8795`，源提交 `3b402f1`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)、[部署别名主题页](https://76c859a4.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)），复用 152 个既有文件。自动化不等同真机、读屏或人工学科审核。
+
+## 上一批工程键盘回归：牛顿第一定律关系未变
 
 仅新增既有 `junior-newtons-first-law` 两项键盘 E2E，未修改惯性参考系中合外力为零时速度保持不变、`F_net=F_R−F_L`、适用条件、动画/物理模型或示例；未新增学科审核结论。主题仍为 `draft`、`lastReviewed=null`，课程映射与人工审核待核。
 

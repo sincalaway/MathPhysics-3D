@@ -1,6 +1,12 @@
 # 动画覆盖清单
 
-## 最新已发布批次：初中物理牛顿第一定律键盘回归
+## 最新已发布批次：初中物理牛顿第二定律键盘回归
+
+仅新增 `e2e/junior-newtons-second-law-keyboard.pw.ts` 两项回归：覆盖 320 CSS px 窄屏示意区键盘横移、图形滚动容器和控件的实际 Tab 顺序及可见焦点，质量与左右外力滑块方向键调节和读数联动，以及讲解进度 End、播放/暂停和重置。动画、公式、物理模型与课程内容未改。
+
+严格 TypeScript、Vitest 151 文件/954 项、根路径生产构建及完整生产预览 Chromium E2E 253/253 通过；本地专项、正式域名和部署别名线上专项各 2/2，两处 HTTP 200。测试提交 `3b402f17dabcf89cb8e2b1857fef062566f22781` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `76c859a4-800d-4471-a8aa-2435278c8795`，源提交 `3b402f1`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)、[部署别名主题页](https://76c859a4.mathphysics-3d.pages.dev/#/topic/junior-newtons-second-law)），复用 152 个既有文件。既有构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 上一批：初中物理牛顿第一定律键盘回归
 
 仅新增 `e2e/junior-newtons-first-law-keyboard.pw.ts` 两项回归：覆盖 320 CSS px 下可聚焦示意图的左右键横移，图形和共享播放/重置/讲解速度/进度、左右力与初速度滑块 Tab 顺序，键盘调节和合力/运动状态读数联动，及播放暂停重置。动画、模型、公式和课程内容未改。
 
