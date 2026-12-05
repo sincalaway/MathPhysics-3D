@@ -118,6 +118,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-regular-triangular-prism',
       'senior-regular-tetrahedron',
       'senior-square-pyramid-volume-surface-area',
+      'senior-square-pyramid-parallel-section',
       'senior-square-pyramid-circumsphere',
       'senior-square-pyramid-insphere',
       'senior-quadratic-secant-tangent-derivative',
@@ -222,7 +223,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {

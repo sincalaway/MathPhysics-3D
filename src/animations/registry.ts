@@ -13,6 +13,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'regular-triangular-prism-3d': lazy(() => import('./RegularTriangularPrismAnimation')),
   'regular-tetrahedron-3d': lazy(() => import('./RegularTetrahedronAnimation')),
   'square-pyramid-volume-surface-area-3d': lazy(() => import('./SquarePyramidVolumeSurfaceAreaAnimation')),
+  'square-pyramid-parallel-section-3d': lazy(() => import('./SquarePyramidParallelSectionAnimation')),
   'senior-square-pyramid-circumsphere-2d': lazy(() => import('./SeniorSquarePyramidCircumsphereAnimation')),
   'senior-square-pyramid-insphere-2d': lazy(() => import('./SeniorSquarePyramidInsphereAnimation')),
   'function-2d': lazy(() => import('./LinearFunctionAnimation')),
