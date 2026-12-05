@@ -15,6 +15,7 @@ import { seniorParabolaTangentsFromPointTopic } from './parabola-tangents-from-p
 import { seniorRightCylinderVolumeTopic } from './right-cylinder-volume.topic';
 import { seniorRightCylinderSurfaceAreaTopic } from './right-cylinder-surface-area.topic';
 import { seniorRightConeVolumeTopic } from './right-cone-volume.topic';
+import { seniorRightConeSurfaceAreaTopic } from './right-cone-surface-area.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -192,6 +193,7 @@ const seniorMathTopicRecords = [
   seniorRightCylinderVolumeTopic,
   seniorRightCylinderSurfaceAreaTopic,
   seniorRightConeVolumeTopic,
+  seniorRightConeSurfaceAreaTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,

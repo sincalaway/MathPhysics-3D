@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+
+test('直圆锥侧面积与表面积可进入、展示 3-4-5 案例并观察扇形展开', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /直圆锥侧面积与表面积/ }).first().click();
+  await expect(page).toHaveURL(/#\/topic\/senior-right-cone-surface-area$/);
+  await expect(page.getByRole('heading', { name: '直圆锥侧面积与表面积', level: 1 })).toBeVisible();
+  await expect(page.getByText('15π cm²')).toBeVisible();
+  await expect(page.getByText('9π cm²')).toBeVisible();
+  await expect(page.getByText('24π cm²')).toBeVisible();
+  await expect(page.getByText(/扇形角216°。/)).toBeVisible();
+  await expect(page.getByTestId('right-cone-lateral-area')).toContainText('47.12');
+  await expect(page.getByTestId('right-cone-total-area')).toContainText('75.40');
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus();
+  await page.keyboard.press('Home');
+  await expect(page.getByTestId('right-cone-current-area')).toContainText('0%');
+  await expect(page.getByText(/圆心角 0\.00°/)).toBeVisible();
+  await progress.press('End');
+  await expect(page.getByTestId('right-cone-current-area')).toContainText('100%');
+  const radius = page.locator('#parameter-radius');
+  await radius.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(radius).toHaveValue('2.5');
+  await expect(page.getByTestId('right-cone-lateral-area')).toContainText('37.05');
+  await radius.fill('3');
+  await page.locator('#parameter-height').fill('4');
+  await page.locator('#answer-senior-right-cone-surface-area-1').fill('15π cm²');
+  await page.getByRole('button', { name: '检查答案' }).first().click();
+  await expect(page.getByText('答对了')).toBeVisible();
+});
