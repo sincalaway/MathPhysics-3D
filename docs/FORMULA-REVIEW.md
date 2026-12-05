@@ -1,3 +1,13 @@
+## 待发布 Production 草稿公式复核：直圆锥侧面积与表面积
+
+对应专题 ID：`senior-right-cone-surface-area`。
+
+定义域限定为封闭直圆锥 `r>0、h>0`。轴截面为直角三角形，故母线 `l=√(r²+h²)`；侧面沿母线展开为半径 `l` 的扇形。由扇形外弧等于圆锥底圆周，`弧长=2πr`，圆心角 `θ=2πr/l` 弧度（角度制为 `360r/l` 度）。面积关系为 `S侧=πrl`、`S底=πr²`、`S全=S侧+S底=πrl+πr²`。
+
+默认复核 `r=3 cm、h=4 cm`：`l=√(3²+4²)=5 cm`，所以 `S侧=15π cm²`、`S底=9π cm²`、`S全=24π cm²`，扇形圆心角 `2π×3/5=6π/5 rad=216°`。专题不扩展斜圆锥、圆台、材料厚度、内外壁或开放容器。参考 [OpenStax Calculus Volume 1 §6.4](https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area) 与 [Mathwords Right Circular Cone](https://www.mathwords.com/r/right_circular_cone.htm)；教育部通知仅作课程背景，不作为中国教材年级映射证据。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材年级映射、真机触控和读屏验收未完成。
+
+复核记录：严格 TypeScript、`VITE_BASE_PATH=/` Production 构建通过；全量 Vitest **238 文件/1399/1399**；专项 Chromium 初轮 **3/4**（SVG 底圆与标签边界重叠 0.08 单位），修正标签 y=425→432 后 **4/4**；全量根路径 Production 预览 **546/546**。registry **128 个唯一 ID、44 条高中数学**；结构化覆盖 **121/128**，仍缺 7 个历史 ID。保留 Zod 注释警告与 >500KB chunks 警告；生产部署和线上检查尚未执行。
+
 ## 已发布 Production 草稿专题：直圆锥体积与相似比例
 新增 `senior-right-cone-volume`，仅讨论半径 `r>0`、垂直高 `h>0` 的直圆锥；底面积 `B=πr²`，体积 `V=Bh/3=πr²h/3`，为同底同高直圆柱体积的三分之一。专属 SVG 展示从顶点起的相似小圆锥：进度 `p∈[0,1]` 对应高度 `hp`、半径 `rp`，当前体积 `V(p)=Vp³`，而非 `Vp`；半径 1–6 cm、高 2–10 cm 只为演示范围。不纳入斜圆锥、表面积或圆台。
 参考 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 的圆锥与同底同高圆柱体积关系，p³ 为项目基于相似比推导；教育部通知仅作课程背景。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；教材映射、人工学科审核、真机触控和读屏验收均未完成。

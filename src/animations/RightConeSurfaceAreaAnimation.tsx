@@ -53,7 +53,7 @@ export default function RightConeSurfaceAreaAnimation({ params, progress }: Anim
         <line x1={sectorCx} y1={sectorCy} x2={fullStart.split(' ')[0]} y2={fullStart.split(' ')[1]} stroke="#dff6ef" strokeWidth="2" />
         <line x1={sectorCx} y1={sectorCy} x2={fullEnd.split(' ')[0]} y2={fullEnd.split(' ')[1]} stroke="#dff6ef" strokeWidth="2" />
         <circle data-testid="right-cone-net-base" cx="548" cy="340" r={radius * sectorScale} fill="rgba(112,216,192,.32)" stroke="#70d8c0" strokeWidth="2" />
-        <text data-testid="right-cone-sector-caption" x="300" y="425" className="senior-svg-small" textLength="300" lengthAdjust="spacingAndGlyphs">扇形半径 l；外弧长 2πr；底圆半径 r</text>
+        <text data-testid="right-cone-sector-caption" x="300" y="432" className="senior-svg-small" textLength="300" lengthAdjust="spacingAndGlyphs">扇形半径 l；外弧长 2πr；底圆半径 r</text>
       </g>
       <text data-testid="right-cone-surface-footer" x="34" y="462" className="senior-svg-small" textLength="610" lengthAdjust="spacingAndGlyphs">进度 {Math.round(amount * 100)}% · 圆心角 {fmt(model.currentSectorAngleRadians * 180 / Math.PI)}° · 外弧 {fmt(model.currentArcLength)} cm · 当前侧面积 {fmt(model.currentLateralArea)} cm²</text>
     </svg>

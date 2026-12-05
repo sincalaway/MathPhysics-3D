@@ -42,6 +42,7 @@ export const seniorRightConeSurfaceAreaTopic = {
   relatedTopics: ['senior-right-cone-volume', 'senior-right-cylinder-surface-area'], curriculumTags: ['直圆锥', '母线', '侧面积', '底面积', '表面积', '扇形展开'],
   textbookVersions: ['具体教材版本、年级与模块映射待核；不宣称教材映射。'],
   sources: [
+    { label: '教育部 · 普通高中课程方案和语文等学科课程标准（2017年版2020年修订）', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '仅作为普通高中课程背景来源；不据此声称本专题对应特定教材版本、年级或模块。' },
     { label: 'OpenStax Calculus Volume 1 · 6.4 Arc Length of a Curve and Surface Area', url: 'https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area', note: '曲面面积与旋转曲面展开关系的公开数学参考。' },
     { label: 'Mathwords · Right Circular Cone', url: 'https://www.mathwords.com/r/right_circular_cone.htm', note: '直圆锥半径、高、母线及表面积关系参考。' },
   ],

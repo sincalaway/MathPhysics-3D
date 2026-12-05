@@ -1,3 +1,9 @@
+## 待发布 Production 草稿专题覆盖记录：直圆锥侧面积与表面积
+
+新增 `senior-right-cone-surface-area`：封闭直圆锥 `r>0、h>0`，`l=√(r²+h²)`，`S侧=πrl`、`S底=πr²`、`S全=πrl+πr²`；扇形展开半径为 `l`，外弧 `2πr`，圆心角 `2πr/l` 弧度（`360r/l` 度）。默认 `r=3 cm、h=4 cm` 得 `l=5 cm`、`15π/9π/24π cm²`、`216°`。图示为静态等尺度展开，进度仅表示角/弧/侧面积比例，不表示物理折叠。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材年级映射、真机触控和读屏验收未完成。来源：[OpenStax Calculus Volume 1 §6.4](https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area)、[Mathwords](https://www.mathwords.com/r/right_circular_cone.htm)。
+
+结构化索引实数核验：源码 registry **128 个唯一主题 ID**，其中高中数学 **44 条**；本文件主题表原有 **120 条**，加入本条后实际为 **121/128**，仍缺 7 个历史 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、`VITE_BASE_PATH=/` Production 构建通过；全量 Vitest **238 文件/1399 项全通过**；专项 Chromium 初轮 **3/4**（SVG 底圆与标签边界重叠 0.08 单位），标签 y=425→432 后 **4/4**；全量根路径 Production 预览 **546/546**。保留 Zod 注释警告与 >500KB chunks 警告；生产部署和线上检查尚未执行，不得称为已发布。
+
 ## 已发布 Production 草稿专题：直圆锥体积与相似比例
 新增 `senior-right-cone-volume`，仅讨论半径 `r>0`、垂直高 `h>0` 的直圆锥；底面积 `B=πr²`，体积 `V=Bh/3=πr²h/3`，为同底同高直圆柱体积的三分之一。专属 SVG 展示从顶点起的相似小圆锥：进度 `p∈[0,1]` 对应高度 `hp`、半径 `rp`，当前体积 `V(p)=Vp³`，而非 `Vp`；半径 1–6 cm、高 2–10 cm 只为演示范围。不纳入斜圆锥、表面积或圆台。
 参考 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 的圆锥与同底同高圆柱体积关系，p³ 为项目基于相似比推导；教育部通知仅作课程背景。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；教材映射、人工学科审核、真机触控和读屏验收均未完成。
@@ -790,6 +796,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-right-cylinder-volume` | 直圆柱体积：底面积与高 | 高中数学主题；模块与年级待核 | `B=πr²`、`V=Bh=πr²h` | 草稿 | 仅直圆柱；演示进度填充与总体积区分，交互 SVG 与练习 |
 | `senior-right-cylinder-surface-area` | 直圆柱侧面积与表面积 | 高中数学主题；模块与年级待核 | `S侧=2πrh`、`S全=2πrh+2πr²` | 草稿 | 仅直圆柱；分离展示同尺度侧面与两个底面，进度控制侧面宽度与底面显示强度，交互 SVG 与练习 |
 | `senior-right-cone-volume` | 直圆锥体积：同底同高圆柱的三分之一 | 高中数学主题；模块与年级待核 | `V=πr²h/3`、`V(p)=V·p³` | 草稿 | 仅直圆锥；顶点起高度比例 p 的相似小圆锥半径和高均按 p 缩放，体积按 p³ 缩放；交互 SVG 与练习 |
+| `senior-right-cone-surface-area` | 直圆锥侧面积与表面积 | 高中数学主题；模块与年级待核 | `l=√(r²+h²)`；`S侧=πrl`、`S底=πr²`、`S全=πrl+πr²`；扇形角 `2πr/l` | 草稿 | 静态等尺度扇形展开与直圆锥示意；进度仅对应角/弧/侧面积比例，不表示物理折叠；默认 3,4 得 `15π/24π` 与 `216°`；交互 SVG 与练习 |
 | `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
 | `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |

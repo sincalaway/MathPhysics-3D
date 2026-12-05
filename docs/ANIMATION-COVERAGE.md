@@ -1,3 +1,9 @@
+## 待发布 Production 草稿动画覆盖：直圆锥侧面积与表面积
+
+对应专题 ID：`senior-right-cone-surface-area`。新增懒加载 `RightConeSurfaceAreaAnimation`，SVG 同时展示直圆锥轴截面、半径 `l` 的扇形展开和底圆；文字明确这是**静态等尺度示意**，不是物理折叠动画。进度 `p∈[0,1]` 只按比例推进扇形圆心角、外弧长 `2πr` 与当前侧面积 `pS侧`，不表示时间或真实运动。默认 `r=3、h=4` 显示 `l=5`、`S侧=15π`、`S底=9π`、`S全=24π`、角 `216°`；外弧、标签与可访问说明同步更新。
+
+交互覆盖参数变化、进度 0/50/100%、播放/暂停/重置、练习、SVG accessible name/说明、窄屏舞台与键盘访问。专项 Chromium 初轮 **3/4**，唯一失败为 SVG 底圆与标签边界重叠 **0.08 单位**；标签 y 从 **425 调整为 432** 后复测 **4/4**。最终严格 TypeScript、`VITE_BASE_PATH=/` 根路径 Production 构建通过；全量 Vitest **238 文件/1399 项全通过**；全量本地根路径 Production 预览 **546/546**。保留 Zod 注释警告与 >500KB chunks 警告；主题保持 `draft`、`lastReviewed=null`，人工学科审核、中国教材年级映射、真机触控和读屏验收未完成。生产部署和线上检查尚未执行。
+
 ## 已发布 Production 草稿专题：直圆锥体积与相似比例
 新增 `senior-right-cone-volume`，仅讨论半径 `r>0`、垂直高 `h>0` 的直圆锥；底面积 `B=πr²`，体积 `V=Bh/3=πr²h/3`，为同底同高直圆柱体积的三分之一。专属 SVG 展示从顶点起的相似小圆锥：进度 `p∈[0,1]` 对应高度 `hp`、半径 `rp`，当前体积 `V(p)=Vp³`，而非 `Vp`；半径 1–6 cm、高 2–10 cm 只为演示范围。不纳入斜圆锥、表面积或圆台。
 参考 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 的圆锥与同底同高圆柱体积关系，p³ 为项目基于相似比推导；教育部通知仅作课程背景。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；教材映射、人工学科审核、真机触控和读屏验收均未完成。
