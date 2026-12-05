@@ -5,8 +5,8 @@ const stageFor = (page: Page) => page.getByTestId('negative-binomial-second-head
 
 test('首页计数、第二次正面负二项主题、草稿状态与来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('114');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('30');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('115');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('31');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '公平硬币第二次出现正面的试验次数：负二项分布', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

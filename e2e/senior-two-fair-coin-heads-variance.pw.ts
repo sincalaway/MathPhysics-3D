@@ -11,10 +11,10 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('两次公平抛硬币方差动画区域不可由键盘到达');
 }
 
-test('首页统计为114个主题和30个高中数学专题，新主题保持草稿', async ({ page }) => {
+test('首页统计为115个主题和31个高中数学专题，新主题保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('114');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('30');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('115');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('31');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两次独立公平抛硬币正面次数的方差与标准差', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
