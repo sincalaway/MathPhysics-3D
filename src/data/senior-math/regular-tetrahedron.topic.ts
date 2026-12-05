@@ -1,0 +1,56 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorRegularTetrahedronTopic = {
+  id: 'senior-regular-tetrahedron',
+  title: '正四面体的表面积、高与体积',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中数学主题；教材模块与年级待核',
+  chapter: '立体几何 · 正四面体',
+  formulaLatex: String.raw`a>0,
+\quad S_{\rm 面}=\frac{\sqrt{3}}{4}a^2,
+\quad S=\sqrt{3}a^2,
+\quad h=\frac{\sqrt{6}}{3}a,
+\quad V=\frac{\sqrt{2}}{12}a^3`,
+  summary: '只讨论边长为 a 的正四面体，观察单面面积、总表面积、顶点到底面的高和体积随边长的变化。',
+  variables: [
+    { symbol: 'a', name: '正四面体边长', unit: 'cm；a>0' },
+    { symbol: 'S面', name: '一个正三角形面的面积', unit: 'cm²' },
+    { symbol: 'S', name: '正四面体总表面积', unit: 'cm²' },
+    { symbol: 'h', name: '顶点到底面的高', unit: 'cm' },
+    { symbol: 'V', name: '正四面体体积', unit: 'cm³' },
+  ],
+  conditions: [
+    '严格限定为正四面体：四个面都是全等正三角形，所有六条棱长均为 a，且 a>0。',
+    '单面面积 S面=√3a²/4；四个全等面相加得到总表面积 S=√3a²。',
+    '高 h 指一个顶点到底面所在平面的垂距，h=√6a/3；体积 V=S面h/3=√2a³/12。',
+    '动画进度 p 表示顶点截取的相似小正四面体的线性比例，其体积为 p³V；二维投影不是实际三维测量。',
+    '参数范围仅为有限演示范围；来源仅用于公式核对，不声称中国教材映射或人工学科审核，reviewStatus 保持 draft。',
+  ],
+  derivation: [
+    '每个面是边长 a 的正三角形，由正三角形高为 √3a/2 得 S面=(1/2)a(√3a/2)=√3a²/4；四个面相加得 S=√3a²。',
+    '从一个顶点向对面作高，底面重心到其顶点的距离为 a/√3；由勾股关系 h²=a²−(a/√3)²=2a²/3，故 h=√6a/3。',
+    '正四面体体积等于底面积乘高再除以 3：V=(1/3)(√3a²/4)(√6a/3)=√2a³/12；当 a=4 时 V=16√2/3 cm³。',
+  ],
+  parameters: [{ key: 'side', label: '边长 a（演示范围）', min: 1, max: 8, step: 1, initial: 4, unit: 'cm' }],
+  animationType: 'regular-tetrahedron-3d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '当 a=4 cm 时，正四面体的总表面积、高和体积分别是多少？',
+    answer: '16√3 cm²；4√6/3 cm；16√2/3 cm³',
+    explanation: '代入 S=√3a²、h=√6a/3、V=√2a³/12，分别得到 16√3 cm²、4√6/3 cm 和 16√2/3 cm³。',
+  }],
+  exercises: [
+    { id: 'senior-regular-tetrahedron-1', prompt: '正四面体边长 a=4 cm，求总表面积（用 √3 表示）。', answer: '16√3 cm²', explanation: '四个正三角形面的总面积为 S=√3a²=√3×4²=16√3 cm²。' },
+    { id: 'senior-regular-tetrahedron-2', prompt: '正四面体边长 a=4 cm，求体积（用 √2 表示）。', answer: '16√2/3 cm³', explanation: 'V=√2a³/12=√2×4³/12=16√2/3 cm³。' },
+  ],
+  relatedTopics: ['senior-regular-triangular-prism', 'senior-right-cone-volume'],
+  curriculumTags: ['正四面体', '立体几何', '表面积', '高', '体积', '相似体积'],
+  textbookVersions: ['具体教材版本、年级与模块映射待核；不宣称教材映射。'],
+  sources: [
+    { label: 'Wolfram MathWorld · Regular Tetrahedron', url: 'https://mathworld.wolfram.com/RegularTetrahedron.html', note: '正四面体表面积、高与体积公式核对，不作中国教材映射。' },
+    { label: 'Curtin University · Surface Area, Volume and Density', url: 'https://uniskills.library.curtin.edu.au/numeracy/geometry-and-trigonometry/surface-area-volume-density/', note: '表面积与体积关系核对，不作人工学科审核。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;
