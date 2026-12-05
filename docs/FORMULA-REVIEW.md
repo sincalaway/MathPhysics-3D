@@ -1,13 +1,15 @@
-## 本批：高中数学两枚公平六面骰点数和的理论方差与标准差（草稿，待部署）
+## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的理论方差与标准差
 设两枚相互独立且公平的六面骰为 `D₁,D₂`，保留顺序的样本空间 `Ω={(i,j):1≤i,j≤6}` 含 36 个等可能结果，`S=D₁+D₂`。沿用项目既有和分布 `N_s=(1,2,3,4,5,6,5,4,3,2,1)`，其均值为 `μ=E(S)=7`。按离散随机变量方差公式
 
 `Var(S)=Σₛ(s−μ)²P(S=s)=Σₛ(s−7)²N_s/36`。
 
 11 项加权平方差分子（按 `s=2,…,12`）依次为 `25,32,27,16,5,0,5,16,27,32,25`，总和为 `210`，所以 `Var(S)=210/36=35/6≈5.8333`（点数²），`SD(S)=√(Var(S))=√(35/6)≈2.415`（点数）。这是理论分布的离散程度，不是样本方差、样本标准差、实测频率或单次两骰结果预测；不据此推出正态分布或抽样结论。
 
-一般“偏差平方乘概率后求和、再开方”的公式与解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 及 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。两骰分布及上述完整 11 项数值为项目推导，不声称来源原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`；动画贡献进度按 11 项推进，部署和线上校验待完成。
+一般“偏差平方乘概率后求和、再开方”的公式与解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 及 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。两骰分布及上述完整 11 项数值为项目推导，不声称来源原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`；动画贡献进度按 11 项推进，教材映射、人工学科审核、真机触控和读屏未完成。
 
-核验记录：检查覆盖索引增加该 ID 并核对 104/104，其中高中数学 20 条；严格 TypeScript 通过，Vitest 181 文件/1115 项通过，根路径 Production 构建通过，本专题 E2E 5/5。完整 E2E 首轮 376 通过、59 失败，系旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，系动画未完成就断言；修正测试等待进度到 100 后 5/5 通过。部署和线上校验未完成。
+核验记录：检查覆盖索引增加该 ID 并核对 104/104，其中高中数学 20 条；严格 TypeScript 通过，Vitest 181 文件/1115 项通过，根路径 Production 构建通过，本专题 E2E 5/5。完整 E2E 首轮 376 通过、59 失败，系旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，系动画未完成就断言；修正测试等待进度到 100 后 5/5 通过。
+
+源码构建提交 `55103ce194787922276529676065fc9f34512700` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 直接上传 `dist`，Production、`main`，部署 ID `608abd91-4374-42bd-a58a-9b373a783c01`；上传 108、复用 64。正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-dice-sum-variance) 与[部署别名](https://608abd91.mathphysics-3d.pages.dev/#/topic/senior-two-fair-dice-sum-variance)线上专项各 5/5、0 失败。六次 GET（两端各 HTML、主 JS、动画 JS）均 HTTP 200，SHA-256 完全匹配本地：`index.html` `64aca0ff746202f2dc1a792b812640a083b5bafa2f190066e6f608b92045d397`；`assets/index-DrgpHwdq.js` `66c686f132840f06fe8dce73706786c411098a349f4c68881a07e490ff0317d4`；`assets/FairTwoDiceSumVarianceAnimation-mGp790Y6.js` `06bc7714b6bfc637d0a0eb0686b716d62b82ce50c307072bb096055869f4135d`。部署元数据 Source `55103ce`；该构建源提交独立由本地建立，不仅据元数据推断。
 
 ## 已完成 Production 发布与线上验证：两枚公平六面骰点数和的期望值
 设两枚独立公平六面骰的有序结果为 `Ω={(d₁,d₂):d₁,d₂∈{1,…,6}}`，共 36 个等可能结果；`S=D₁+D₂` 只取 `s=2,…,12`。从既有计数 `N_s=(1,2,3,4,5,6,5,4,3,2,1)` 得 `P(S=s)=N_s/36`，因此

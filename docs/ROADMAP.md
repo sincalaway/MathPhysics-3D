@@ -1,8 +1,9 @@
-## 本批：高中数学两枚公平六面骰点数和的理论方差与标准差（草稿，待部署）
+## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的理论方差与标准差
 - 新增主题 `senior-two-fair-dice-sum-variance`，复用两枚独立公平六面骰的 36 个等可能有序结果及 11 个和的精确分布；以均值 `μ=7` 逐项计算 `(s−7)²P(S=s)`。11 项加权平方差分子为 `25,32,27,16,5,0,5,16,27,32,25`，合计 `210`，故 `Var(S)=210/36=35/6`、`SD(S)=√(35/6)≈2.415`。模型来自项目对既有两骰和分布的推导，不声称教材映射或教材原例；不扩展偏骰、更多骰子或抽样推断。
-- 一般方差/标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。主题保持 `draft`、`lastReviewed=null`；动画贡献进度按 11 项推进。部署和线上校验待完成，不作 Production 或线上验证声明。
+- 一般方差/标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控和读屏未完成。动画贡献进度按 11 项推进。
 - 检查覆盖索引增加该 ID，并核对 104/104；高中数学 20 条。严格 TypeScript、Vitest 181 文件/1115/1115、根路径构建、本专题 E2E 5/5 均通过。完整 E2E 首轮 376 通过、59 失败，系旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，系动画未完成即断言；修正测试等待进度到 100 后 5/5 通过。
-- 下一步：完成部署与线上校验后再补记真实证据；在此之前不提前写入部署 ID、线上 URL、HTTP 或哈希结果。
+- 源码构建提交 `55103ce194787922276529676065fc9f34512700` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 直接上传 `dist`，Production、`main`，部署 ID `608abd91-4374-42bd-a58a-9b373a783c01`；上传 108、复用 64。正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-dice-sum-variance) 与[部署别名](https://608abd91.mathphysics-3d.pages.dev/#/topic/senior-two-fair-dice-sum-variance)线上专项各 5/5、0 失败。六次 GET（两端各 HTML、主 JS、动画 JS）均 HTTP 200，SHA-256 完全匹配本地：`index.html` `64aca0ff746202f2dc1a792b812640a083b5bafa2f190066e6f608b92045d397`；`assets/index-DrgpHwdq.js` `66c686f132840f06fe8dce73706786c411098a349f4c68881a07e490ff0317d4`；`assets/FairTwoDiceSumVarianceAnimation-mGp790Y6.js` `06bc7714b6bfc637d0a0eb0686b716d62b82ce50c307072bb096055869f4135d`。部署元数据 Source `55103ce`；该构建源提交独立由本地建立，不仅据元数据推断。
+- 下一有限主题建议：**两次公平抛硬币正面次数的概率分布**，对应 `n=2、p=1/2` 的二项分布；不扩展参数化，区别已完成独立事件专题。开始前先检查是否已有相同主题；若已有则改选其他自然的有限概率主题并报告。
 
 ## 已完成 Production 发布与线上验证：两枚公平六面骰点数和的期望值
 - 新增主题 `senior-two-fair-dice-sum-expected-value`，以 `P(S=s)=N_s/36` 计算 `E(S)=ΣₛsP(S=s)=252/36=7`，并实现 36 项有序结果矩阵、11 项加权贡献的专属进度动画。与先前单骰期望 `3.5` 区分；结果从既有两骰和分布推导，不声称教材原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`。
