@@ -1,0 +1,72 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorHypergeometricUrnRedCountExpectedValueTopic: Topic = {
+  id: 'senior-hypergeometric-urn-red-count-expected-value',
+  title: '无放回抽球红球数的期望值',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 超几何分布的期望值',
+  formulaLatex: 'E(X)=\\sum_{x=0}^{2}xP(X=x)=\\frac{0\\cdot1+1\\cdot6+2\\cdot3}{10}=\\frac{6}{5}=1.2',
+  summary: '沿用固定 3 红 2 蓝、无放回抽取 2 球的超几何分布，按 E(X)=ΣxP(X=x) 得到理论红球数期望 E(X)=6/5=1.2；超几何均值公式 nK/N 也给出 2×3/5=6/5。1.2 是概率加权平均，不是单次抽取可能出现的红球数。',
+  variables: [
+    { symbol: 'X', name: '抽出的两球中红球数量', unit: '个' },
+    { symbol: 'x', name: '红球数随机变量的可能取值', unit: '个' },
+    { symbol: 'P(X=x)', name: '红球数恰为 x 的理论概率', unit: '无量纲' },
+    { symbol: 'N', name: '袋中球的总数', unit: '个' },
+    { symbol: 'K', name: '袋中红球总数', unit: '个' },
+    { symbol: 'n', name: '每次实验抽取的球数', unit: '个' },
+    { symbol: 'E(X)', name: '红球数随机变量的理论期望', unit: '个' },
+  ],
+  conditions: [
+    '每次实验都从固定的 3 个可区分红球和 2 个可区分蓝球中，均匀无放回抽取 2 球；只记录两球中红球的数量 X。',
+    'X 仅可能取 0、1、2；其概率由前置主题确定为 1/10、6/10、3/10。两次抽取在同一实验内不独立。',
+    '期望值按离散概率加权和 E(X)=ΣₓxP(X=x) 计算；固定超几何模型的均值公式 nK/N 在本例中为 2×3/5。',
+    'E(X)=1.2 是理论平均，不是单次实验可取的红球数；单次结果仍只能是 0、1 或 2。',
+    '总体组成与抽取量固定；本主题不实现任意参数计算器，也不扩展方差、标准差或其他颜色配置。',
+    '教材版本、年级及模块映射和人工学科审核未完成；本主题保持草稿状态。',
+  ],
+  derivation: [
+    '沿用前置超几何分布：X=0、1、2 的有利无序球对数分别为 1、6、3，共有 C(5,2)=10 个等可能球对，因此概率分别为 1/10、6/10、3/10。',
+    '按离散随机变量期望定义逐项相乘并求和：E(X)=0×(1/10)+1×(6/10)+2×(3/10)。',
+    '加权分子为 0+6+6=12，故 E(X)=12/10=6/5=1.2 个红球。',
+    '交叉核对超几何均值公式 E(X)=nK/N：本例 n=2、K=3、N=5，故 E(X)=2×3/5=6/5，与逐项加权结果一致。',
+    '因为单次抽取的 X 只能取整数 0、1 或 2，非整数期望 1.2 表示理论概率加权平均，不是一次抽取的结果。',
+  ],
+  parameters: [],
+  animationType: 'senior-hypergeometric-urn-red-count-expected-value-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '从 3 红 2 蓝的袋中无放回抽取 2 球，抽到红球数 X 的理论期望是多少？',
+    answer: '6/5（即 1.2）',
+    explanation: 'X=0、1、2 的概率依次为 1/10、6/10、3/10，因此 E(X)=0×1/10+1×6/10+2×3/10=12/10=6/5=1.2。超几何均值公式也给出 nK/N=2×3/5=6/5。',
+  }],
+  exercises: [{
+    id: 'senior-hypergeometric-urn-red-count-expected-value-1',
+    prompt: '同样从 3 红 2 蓝的袋中无放回抽取 2 球，红球数 X 的理论期望是多少？请输入最简分数。',
+    answer: '6/5',
+    explanation: '按 E(X)=ΣxP(X=x)，加权和为 0×1/10+1×6/10+2×3/10=12/10=6/5。也可用超几何均值公式 nK/N=2×3/5=6/5。',
+  }],
+  relatedTopics: ['senior-hypergeometric-urn-red-count', 'senior-two-fair-dice-sum-expected-value'],
+  curriculumTags: ['概率与统计', '离散随机变量', '数学期望', '超几何分布', '无放回抽样'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对'],
+  sources: [
+    {
+      label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
+      url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html',
+      note: '仅作普通高中课程框架背景，不证明本主题的具体年级、教材版本或模块映射。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.2 Mean or Expected Value and Standard Deviation',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation',
+      note: '核对离散随机变量的期望为各可能值与对应概率的乘积之和，以及长期平均的解释；本例数值由项目代入固定分布计算。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.5 Hypergeometric Distribution',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution',
+      note: '核对无放回两组抽样背景，并参考该节给出的超几何均值公式 μ=nr/(r+b)；在本例中对应 E(X)=nK/N=2×3/5。具体 3 红 2 蓝概率及加权展开由项目核算。',
+    },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};
