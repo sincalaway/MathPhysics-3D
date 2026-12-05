@@ -1,4 +1,15 @@
-## 最新已发布 Production 草稿专题：双曲线焦点—准线距离比与离心率
+## 最新已发布 Production 草稿专题：椭圆焦点—准线距离比与离心率
+
+新增 `senior-ellipse-focus-directrix-eccentricity`，只讨论原点中心、坐标轴平行的非圆标准椭圆，`a>b>0`、`c²=a²−b²`、`e=c/a∈(0,1)`。水平椭圆焦点 `(±c,0)` 配对准线 `x=±a²/c=±a/e`；竖直椭圆交换坐标，准线为 `y=±a/e`。必须把每个焦点与同侧对应准线配对，垂足距离为 `PD`，并验证 `PF/PD=e`。圆因 `e=0` 而无有限 `a/e` 准线；平移/旋转、极坐标、其他圆锥曲线及轨道力学均排除。
+
+水平右焦点 `F=(c,0)` 与准线 `x=a/e` 的证明：椭圆上 `x≤a`，且 `y²=(b²/a²)(a²−x²)`，故 `PF²=(x−c)²+y²=(ex−a)²`。由于 `0<e<1` 且 `x≤a`，`PF=a−ex=e(a/e−x)=e·PD`。左侧与竖直情形由对称和交换坐标得到。一般焦点—准线离心率定义及标准椭圆准线关系参考 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)；`PF/PD=e` 与椭圆范围参考 [OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates)。具体坐标推导和算例由项目完成。
+
+专属懒加载 SVG `EllipseFocusDirectrixAnimation` 可切换水平/竖直长轴及配对焦点侧，调节离心率、半长轴和动画进度，绘出焦点、准线及垂足，并同步显示 `PF`、`PD` 与距离比。交互覆盖参数变化、播放/暂停/重置、练习、键盘控制、320px 窄屏和舞台横向键盘浏览。本批主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；不宣称完成人工学科审核或中国教材映射。
+
+验证：严格 TypeScript、全量 Vitest **213 个文件/1235 项（1235/1235）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **506/506**、根路径 Production 构建均通过；既有 Zod 注释提示和 >500 kB 分块警告仍在。项目注册表 **119 个唯一主题 ID**，高中数学 **35 条**；结构化内容覆盖 **112/119**，仍有 7 个既有 ID 未列入索引。
+
+源码提交 `ff5c103e4a278e056b46517800847faaecc39f36` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 部署为 **Production**、分支 `main`、Source `ff5c103`，部署 ID `2655719f-dd33-426d-ab2b-c67ec60f1d9f`。正式专题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)；部署别名：[2655719f.mathphysics-3d.pages.dev](https://2655719f.mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)。正式域名与别名线上 Chromium 专项各 **6/6、0 失败**。两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：HTML `d62d3bcd925012f5a226d941fc17882bb3ae6968ebb6a93abdd88c4ae6cf2ea8`；入口 JS `ab688fad34cc3fc5c7938f0507a60f7727af57f3366dbd7857cba089209dffd1`；专题动画 JS `247e412688e97af70e2bb7774a7d3a5c8c304607939c05a06256c7384512ddc8`。
+## 前一已发布 Production 草稿专题：双曲线焦点—准线距离比与离心率
 
 新增 `senior-hyperbola-focus-directrix-eccentricity`，只讨论中心在原点、坐标轴平行的水平或竖直标准双曲线。每个分支都与对应焦点和准线配对：`PF/PD=e=c/a>1`；水平准线 `x=±a²/c=±a/e`，竖直准线 `y=±a²/c=±a/e`。由 `c²=a²+b²` 与标准方程推出右支的 `PF=e·PD`，其余分支由对称或交换坐标得到；不扩展极坐标、平移/旋转、其他圆锥曲线或轨道力学。来源：[OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)、[OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates) 与 [OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；不声称完成学科审核或中国教材映射。
 

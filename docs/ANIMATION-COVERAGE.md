@@ -1,4 +1,11 @@
-## 最新 Production 草稿动画：双曲线焦点—准线距离比 SVG
+## 最新 Production 草稿动画：椭圆焦点—准线距离比 SVG
+
+对应专题 ID：`senior-ellipse-focus-directrix-eccentricity`。新增懒加载 `EllipseFocusDirectrixAnimation`，仅展示原点中心、坐标轴平行的非圆标准椭圆。可切换水平/竖直长轴及正/负焦点侧，调节 `a`、`e∈(0,1)` 与曲线点进度；专属 SVG 绘出标准椭圆、同侧配对焦点和准线、垂足，并实时呈现 `PF`、`PD`、`PF/PD=e` 和准线 `x=±a/e` 或 `y=±a/e`。参数和进度是确定性几何讲解，不模拟物理运动。
+
+交互与无障碍覆盖：参数联动、水平/竖直与焦点侧切换、进度键盘、播放/暂停/重置、SVG accessible name/说明、练习，以及 320px 窄屏下无页面横向溢出、舞台可聚焦并支持方向键横移。严格 TypeScript、全量 Vitest **213 个文件/1235 项（1235/1235）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **506/506**、根路径 Production 构建均通过。本批主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；不宣称完成人工学科审核或中国教材映射。 自动化不等同于真机触控、读屏或人工学科审核。
+
+源码提交 `ff5c103e4a278e056b46517800847faaecc39f36` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 部署为 **Production**、分支 `main`、Source `ff5c103`，部署 ID `2655719f-dd33-426d-ab2b-c67ec60f1d9f`。正式专题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)；部署别名：[2655719f.mathphysics-3d.pages.dev](https://2655719f.mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)。正式域名与别名线上 Chromium 专项各 **6/6、0 失败**。两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：HTML `d62d3bcd925012f5a226d941fc17882bb3ae6968ebb6a93abdd88c4ae6cf2ea8`；入口 JS `ab688fad34cc3fc5c7938f0507a60f7727af57f3366dbd7857cba089209dffd1`；专题动画 JS `247e412688e97af70e2bb7774a7d3a5c8c304607939c05a06256c7384512ddc8`。
+## 前一 Production 草稿动画：双曲线焦点—准线距离比 SVG
 
 对应专题 ID：`senior-hyperbola-focus-directrix-eccentricity`。新增懒加载 `HyperbolaFocusDirectrixAnimation` 专属 SVG，仅展示原点中心、坐标轴平行的水平/竖直标准双曲线。可切换实轴方向和左右/上下分支，调整半实轴 `a`、离心率 `e>1` 与点 P 参数；根据分支配对绘制焦点、准线、垂足，实时读取 `PF`、`PD`、`PF/PD=e`，并显示标准式及准线 `x=±a/e` 或 `y=±a/e`。动画参数 t 只表示曲线上的讲解点，不是时间或物理运动。
 

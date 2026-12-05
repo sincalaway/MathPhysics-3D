@@ -1,4 +1,21 @@
-## 最新 Production 草稿公式复核：双曲线焦点—准线距离比与离心率
+## 最新 Production 草稿公式复核：椭圆焦点—准线距离比与离心率
+
+对应专题 ID：`senior-ellipse-focus-directrix-eccentricity`。
+
+仅讨论原点中心、坐标轴平行的非圆标准椭圆：`a>b>0`、`c²=a²−b²`、`e=c/a∈(0,1)`。水平长轴形式 `x²/a²+y²/b²=1` 的焦点为 `F=(±c,0)`，对应准线 `x=±a²/c=±a/e`；竖直形式交换坐标，焦点 `(0,±c)` 对应准线 `y=±a/e`。焦点必须与同侧准线成对，`D` 是点 `P` 到该准线的垂足。
+
+取右焦点 `F=(c,0)`、右准线 `x=a/e`。由椭圆方程可得 `y²=(b²/a²)(a²−x²)`，于是
+
+`PF²=(x−c)²+y²=(c²/a²)x²−2cx+a²=(ex−a)²`。
+
+椭圆上 `−a≤x≤a` 且 `0<e<1`，所以 `a−ex>0`，从而 `PF=a−ex=e(a/e−x)=e·PD`，即 `PF/PD=e`。左焦点由关于 y 轴的对称得到；竖直情形交换 x、y。圆被明确排除，因为 `e=0` 时 `a/e` 不是有限准线；平移/旋转、极坐标、其他圆锥曲线和轨道力学均不在范围内。
+
+定义和标准准线关系参考 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)；一般焦点—准线比定义与椭圆 `0≤e<1` 分类参考 [OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates)。来源支持一般定义/标准关系；坐标证明与数值例题由项目推导。本批主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；不宣称完成人工学科审核或中国教材映射。
+
+复核记录：验证：严格 TypeScript、全量 Vitest **213 个文件/1235 项（1235/1235）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **506/506**、根路径 Production 构建均通过；既有 Zod 注释提示和 >500 kB 分块警告仍在。项目注册表 **119 个唯一主题 ID**，高中数学 **35 条**；结构化内容覆盖 **112/119**，仍有 7 个既有 ID 未列入索引。
+
+源码提交 `ff5c103e4a278e056b46517800847faaecc39f36` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 部署为 **Production**、分支 `main`、Source `ff5c103`，部署 ID `2655719f-dd33-426d-ab2b-c67ec60f1d9f`。正式专题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)；部署别名：[2655719f.mathphysics-3d.pages.dev](https://2655719f.mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)。正式域名与别名线上 Chromium 专项各 **6/6、0 失败**。两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：HTML `d62d3bcd925012f5a226d941fc17882bb3ae6968ebb6a93abdd88c4ae6cf2ea8`；入口 JS `ab688fad34cc3fc5c7938f0507a60f7727af57f3366dbd7857cba089209dffd1`；专题动画 JS `247e412688e97af70e2bb7774a7d3a5c8c304607939c05a06256c7384512ddc8`。
+## 前一 Production 草稿公式复核：双曲线焦点—准线距离比与离心率
 
 对应专题 ID：`senior-hyperbola-focus-directrix-eccentricity`。
 
