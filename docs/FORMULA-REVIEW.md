@@ -1,3 +1,9 @@
+## 已复核并完成 Production 线上验证：高中数学公平六面骰离散随机变量方差与标准差
+对公平六面骰一次结果定义 `X∈{1,2,3,4,5,6}`，六个结果各以 `1/6` 概率出现，均值 `μ=3.5=7/2`。按 `Var(X)=Σ(x−μ)²P(X=x)`，六项分别为 `25/24、9/24、1/24、1/24、9/24、25/24`，合计 `70/24=35/12≈2.9167`（点数²）；`σ=√Var(X)=√(35/12)≈1.7078`（点数）。这是理论分布的离散程度，不是样本方差、样本标准差或实测频率；不作正态分布、68% 规则或其他随机变量的推论。
+
+一般公式与逐项“偏差平方乘概率、求和、再开方”的计算方法参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；骰子数值为项目自建例子，不声称来源原例或中国教材映射。主题仍为 `draft`、`lastReviewed=null`；学科审核、教材映射、真机触控和读屏待完成。严格 TypeScript、Vitest 173 文件/1075 项、完整预览 E2E 415/415 通过；正式域名与别名线上专项各 5/5、0 失败。构建保留既有 Zod 注释和大分块警告。
+提交 `15466f75819985091421e36079f85f849e316543` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `161bbb51-38f4-40ea-8085-8d867b768595`（分支 `main`、源提交 `15466f7`，上传 104、复用 63 个资源）；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-die-variance-standard-deviation) 与[部署别名](https://161bbb51.mathphysics-3d.pages.dev/#/topic/senior-die-variance-standard-deviation)。两端 HTML、主 JS、方差动画 JS 六次 GET 均 HTTP 200，SHA-256 匹配本地 Production 构建：HTML `18da2ea2e659a0114036595ed8775821f090e1a390f8e73d7b2b5ffdc0aee57e`；主 JS `69e20f0c9e06dda7672a072b87fd703169921447fc8befe652df2196e00e0b1e`；动画 JS `c1b4ded8e0cff5c0646fef65867ebec7f8293c5eac2cfcffd49e0c67fae2af40`。
+
 ## 已复核并完成 Production 线上验证：高中数学公平六面骰离散随机变量期望值
 对公平六面骰的一次结果定义离散随机变量 `X∈{1,2,3,4,5,6}`，六种结果等可能，因此 `P(X=x)=1/6`。期望值按离散分布定义为 `E(X)=Σ_x xP(X=x)`，本例逐项为 `(1+2+3+4+5+6)/6=21/6=3.5`。`3.5` 是长期重复试验下的理论平均，不是单次掷骰可出现的结果；有限次试验的样本平均不保证恰为 `3.5`。专属 `FairDieExpectedValueAnimation` 只逐项累加这些理论贡献，不模拟随机投掷或声称实测频率。
 

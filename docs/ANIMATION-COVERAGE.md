@@ -1,3 +1,9 @@
+## 已发布并完成线上验证：公平六面骰离散随机变量方差与标准差动画
+新增懒加载 `FairDieVarianceStandardDeviationAnimation` 专属 SVG，按六个面显示 `P(X=x)=1/6`、偏差 `x−μ`、平方偏差及加权贡献 `(x−μ)²P(X=x)`；播放进度逐项累计至 `Var(X)=35/12≈2.9167`（点数²），末端显示 `σ=√(35/12)≈1.7078`（点数）。解释文字区分理论分布量与有限样本估计，且明确不模拟随机掷骰、不声称正态分布或 68% 规则。
+
+动画组件单测核对六项贡献、完整量值与单位、进度变化和可访问描述；Playwright 专项 5 项覆盖首页计数与草稿主题、六项权重、Home/End 累计、320px 窄屏键盘横移、播放暂停重置及练习。主题 `draft`、`lastReviewed=null`；教材/学科人工审核、真机触控和读屏未完成。全量 Vitest 173 文件/1075 项、完整根路径预览 E2E 415/415 通过；正式域名与部署别名专项各 5/5。
+提交 `15466f75819985091421e36079f85f849e316543` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `161bbb51-38f4-40ea-8085-8d867b768595`，分支 `main`、源提交 `15466f7`，上传 104、复用 63 个文件。正式页 [主题链接](https://mathphysics-3d.pages.dev/#/topic/senior-die-variance-standard-deviation)和[部署别名](https://161bbb51.mathphysics-3d.pages.dev/#/topic/senior-die-variance-standard-deviation)两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200、SHA-256 匹配本地 Production 构建：HTML `18da2ea2e659a0114036595ed8775821f090e1a390f8e73d7b2b5ffdc0aee57e`；主 JS `69e20f0c9e06dda7672a072b87fd703169921447fc8befe652df2196e00e0b1e`；动画 JS `c1b4ded8e0cff5c0646fef65867ebec7f8293c5eac2cfcffd49e0c67fae2af40`。
+
 ## 已发布并完成线上验证：高中数学公平六面骰离散随机变量期望值动画
 新增懒加载 `FairDieExpectedValueAnimation` 专属 SVG：按 `1,2,3,4,5,6` 六种等可能结果逐项显示 `x`、`P(X=x)=1/6` 与贡献 `xP(X=x)`，再逐项累加到 `E(X)=21/6=3.5`。画面明确 `3.5` 仅为长期理论平均，单掷不会得到该数，有限次不保证平均值恰为 `3.5`；播放是确定性的理论累加，不是随机投掷模拟或频率实验。
 
