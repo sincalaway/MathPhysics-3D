@@ -6,6 +6,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'cuboid-3d': lazy(() => import('./CuboidVolumeAnimation')),
   'function-2d': lazy(() => import('./LinearFunctionAnimation')),
   'quadratic-function-2d': lazy(() => import('./QuadraticFunctionAnimation')),
+  'exponential-function-2d': lazy(() => import('./ExponentialFunctionAnimation')),
   'physics-motion': lazy(() => import('./UniformMotionAnimation')),
   'fraction-model-2d': lazy(() => import('./FractionComparisonAnimation').then((module) => ({ default: module.FractionComparisonAnimation }))),
   'decimal-number-line-2d': lazy(() => import('./DecimalNumberLineAnimation').then((module) => ({ default: module.DecimalNumberLineAnimation }))),

@@ -18,6 +18,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'simple-line-chart-2d': LineChart,
   'function-2d': FunctionSquare,
   'quadratic-function-2d': FunctionSquare,
+  'exponential-function-2d': FunctionSquare,
   'physics-motion': Waypoints,
   'fraction-model-2d': Circle,
   'decimal-number-line-2d': Waypoints,
@@ -106,6 +107,7 @@ const animationLabels: Record<AnimationType, string> = {
   'simple-line-chart-2d': '按时间观察数据变化的折线图',
   'function-2d': '2D 函数图像',
   'quadratic-function-2d': '二次函数图像与参数',
+  'exponential-function-2d': '指数函数增长图像',
   'physics-motion': '运动过程模拟',
   'fraction-model-2d': '分数条形模型',
   'decimal-number-line-2d': '小数数轴定位',
@@ -337,7 +339,7 @@ export function HomePage() {
           <article className="grade-card">
             <div className="grade-card-heading"><strong>本轮首批</strong><span>已有专属交互</span></div>
             <ul>{seniorMathDirectory.firstSet.map((item) => <li key={item}>{item}</li>)}</ul>
-            <div className="grade-planned"><span>当前记录</span><p>2 条高中数学草稿；均可进入详情页调节参数、观察图形并提交练习。</p></div>
+            <div className="grade-planned"><span>当前记录</span><p>{seniorTopics.length} 条高中数学草稿；均可进入详情页调节参数、观察图形并提交练习。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续路线</strong><span>规划中，不计入已覆盖</span></div>

@@ -89,6 +89,45 @@ const seniorMathTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'senior-exponential-function-growth',
+    title: '指数函数增长图像',
+    subject: 'math',
+    stage: 'senior',
+    grade: '高中（模块与年级待教材映射）',
+    chapter: '函数与模型 · 指数函数',
+    formulaLatex: 'y=a^x,\\quad a>0,\\ a\\ne 1',
+    summary: '调节底数 a，沿有限的 x 区间观察 y=a^x 的增长图像、当前点和函数值；本轮只演示 a=2、3、4 的增长情形。',
+    variables: [
+      { symbol: 'a', name: '指数函数底数', unit: '无量纲' },
+      { symbol: 'x', name: '自变量（本动画图窗）', unit: '无量纲' },
+      { symbol: 'y', name: '函数值 aˣ', unit: '无量纲' },
+    ],
+    conditions: [
+      '一般数学定义要求 a>0 且 a≠1；本动画只选 a=2、3、4，因此专门演示 a>1 时的增长图像，不覆盖 a∈(0,1) 的衰减情形。',
+      '图窗仅展示 x∈[−2,2] 的有限区间；这只是可视化范围，不是指数函数定义域的限制。',
+      '当 a>1 时，y=aˣ 随 x 增大而严格递增，并且 y>0；当前点随播放进度从 x=−2 移动到 x=2。',
+      '年级、章节、教材版本与模块映射尚待核对；本条保持草稿状态，未进行学科审核。',
+    ],
+    derivation: [
+      '对固定底数 a，按指数定义计算每个横坐标的函数值 y=aˣ；本图以连续采样点连成曲线。',
+      '当 a>1 且 x₂>x₁ 时，有 aˣ²>aˣ¹，因此曲线从左向右上升；底数越大，同一 x>0 处的函数值增长越快。',
+      '播放进度 p∈[0,1] 映射到 x=−2+4p，读数点同步显示当前 x 与 aˣ；进度边界分别对应图窗左右端。',
+    ],
+    parameters: [
+      { key: 'base', label: '底数 a（增长演示）', min: 2, max: 4, step: 1, initial: 3, unit: '' },
+    ],
+    animationType: 'exponential-function-2d',
+    difficulty: '基础',
+    examples: [{ prompt: '当 a=3、x=2 时，指数函数 y=aˣ 的函数值是多少？', answer: '9', explanation: '代入 y=3ˣ，得 y=3²=9。' }],
+    exercises: [{ id: 'senior-exponential-function-growth-1', prompt: '当底数 a=2、x=3 时，y=aˣ 等于多少？请输入数值。', answer: '8', explanation: 'y=2³=8。这里的底数 2 属于本动画展示的增长范围；一般指数函数定义仍要求 a>0 且 a≠1。' }],
+    relatedTopics: ['linear-function', 'junior-quadratic-function'],
+    curriculumTags: ['函数与模型', '指数函数', '增长', '函数图像'],
+    textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对'],
+    sources: [curriculumSource, { label: 'OpenStax College Algebra 2e · Graphs of Exponential Functions', url: 'https://openstax.org/books/college-algebra-2e/pages/6-2-graphs-of-exponential-functions', note: '增长、衰减图像及坐标特征的公开数学参考，不用于中国教材年级映射。' }],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));

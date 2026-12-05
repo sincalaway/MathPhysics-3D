@@ -26,3 +26,10 @@ export function arithmeticSequence(firstTerm: number, difference: number, count:
 export function arithmeticSequenceSum(firstTerm: number, lastTerm: number, count: number): number {
   return count * (firstTerm + lastTerm) / 2;
 }
+
+/** The value model used by the bounded exponential-growth demonstration. */
+export function exponentialValue(base: number, exponent: number): number {
+  if (!Number.isFinite(base) || base <= 0 || base === 1) throw new RangeError('指数函数底数必须满足 a>0 且 a≠1');
+  if (!Number.isFinite(exponent)) throw new RangeError('指数函数自变量必须为有限数');
+  return base ** exponent;
+}

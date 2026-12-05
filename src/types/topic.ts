@@ -4,6 +4,7 @@ export const AnimationTypeSchema = z.enum([
   'cuboid-3d',
   'function-2d',
   'quadratic-function-2d',
+  'exponential-function-2d',
   'physics-motion',
   'fraction-model-2d',
   'decimal-number-line-2d',

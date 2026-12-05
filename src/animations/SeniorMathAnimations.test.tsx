@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArithmeticSequenceAnimation from './ArithmeticSequenceAnimation';
+import ExponentialFunctionAnimation from './ExponentialFunctionAnimation';
 import UnitCircleTrigAnimation from './UnitCircleTrigAnimation';
 import type { AnimationProps } from './types';
 
@@ -32,5 +33,18 @@ describe('阶段四高中数学专属动画', () => {
     render(<ArithmeticSequenceAnimation {...baseProps} progress={0.4} params={{ firstTerm: 2, difference: 3, termCount: 5 }} />);
     expect(screen.getByText('a₃ = 2 + (3 − 1) × 3 = 8')).toBeInTheDocument();
     expect(screen.getByText('S₅ = 5 × (2 + 14) ÷ 2 = 40')).toBeInTheDocument();
+  });
+
+  it('指数函数在不同底数和进度边界显示正确函数值与增长范围声明', () => {
+    render(<ExponentialFunctionAnimation {...baseProps} params={{ base: 3 }} progress={1} />);
+    expect(screen.getByRole('img', { name: /指数函数 y 等于 3 的 x 次方；当前 x 2，函数值 9/ })).toBeInTheDocument();
+    expect(screen.getByText('x = 2，y = 3^2 = 9')).toBeInTheDocument();
+    expect(screen.getByText('100% · 到达本演示区间右端 x = 2')).toBeInTheDocument();
+    expect(screen.getByText(/一般数学定义：a > 0 且 a ≠ 1/)).toBeInTheDocument();
+    const { rerender } = render(<ExponentialFunctionAnimation {...baseProps} params={{ base: 2 }} progress={0} />);
+    expect(screen.getByRole('img', { name: /底数 2 大于 1/ })).toBeInTheDocument();
+    expect(screen.getByText('x = -2，y = 2^-2 = 0.25')).toBeInTheDocument();
+    rerender(<ExponentialFunctionAnimation {...baseProps} params={{ base: 4 }} progress={0.5} />);
+    expect(screen.getByText('x = 0，y = 4^0 = 1')).toBeInTheDocument();
   });
 });
