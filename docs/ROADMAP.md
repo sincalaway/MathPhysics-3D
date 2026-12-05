@@ -1,8 +1,9 @@
-## 本批：两次公平硬币投掷中的独立事件（发布待完成）
+## 已发布并完成线上验证：两次公平硬币投掷中的独立事件
 - 新增 `senior-independent-events-coin-tosses`、四结果精确概率模型和专属 SVG。假设两次公平投掷相互独立，Ω={HH,HT,TH,TT}，A=首掷正面、B=次掷正面；P(A)=P(B)=1/2、P(A∩B)=1/4=P(A)P(B)，P(B|A)=1/2。播放进度仅逐项高亮既有结果，不模拟投掷。补充有限对照：3 红 2 蓝无放回例中首红 A、次蓝 B 的 P(B|A)=1/2、P(B)=2/5，因此依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 - 主题为 `draft`、`lastReviewed=null`；教材版本/年级映射、教师或学科人工审核、真机触控及读屏检查未完成。全项目 98 条结构化记录，其中高中数学 14 条。最终严格 TypeScript 通过；Vitest 171 文件、1069/1069 通过；`VITE_BASE_PATH=/ npm run build` 成功；完整根路径生产预览 Chromium E2E 401/401 通过，含本专题 6 项。构建保留既有 Zod 注释和大分块警告。
-- 功能提交、指定仓库推送、Cloudflare Pages Production 部署和线上验证仍待完成。
-- 正式发布和核验后，下一有界批次为独立事件主题的键盘与窄屏专项增强；不改变内容和主题数量。
+- 功能提交 `df08684ad0982b6abf935e019bac332eb3cb70a3` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。最终严格 TypeScript、Vitest 171 文件/1069 项、根路径 Production 构建、完整预览 E2E 401/401 均通过；本专题本地和线上专项均 6/6。
+- Cloudflare Pages Production 部署 ID `c3b3ca53-ee42-488a-a3f1-1f89cc5caff5`，环境 Production、分支 `main`、源提交 `df08684`。正式域名 [主题页](https://mathphysics-3d.pages.dev/#/topic/senior-independent-events-coin-tosses) 与[部署别名](https://c3b3ca53.mathphysics-3d.pages.dev/#/topic/senior-independent-events-coin-tosses)线上 Chromium 各 6/6、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地构建一致：HTML `521a98e8c07e7fadd2a01c5f4e64d6d5232266dd801d35d4fc2134182d3eeb15`；主 JS `7b689ffdf07dc87f9a3c4016ad23ff31d24685c6d9d10455c00e3a4e34ad999d`；动画 JS `9f9f39316092f0d37efa1e17a5dde07c567469476d855663f9ed6b78ea14ccf5`。
+- 下一有界批次为独立事件主题的键盘与窄屏专项增强；不改变内容和主题数量。
 
 ## 最新已发布批次：高中数学无放回抽球条件概率（Production 已验证）
 - 新增 `senior-conditional-probability-urn`、有序结果枚举模型及专属 SVG 动画。模型固定 3 个可区分红球、2 个可区分蓝球，随机、不放回、依次抽 2 球；20 个等可能结果中，首红条件空间 12 项、首红次蓝 6 项，`P(B|A)=P(A∩B)/P(A)=6/12=1/2`。首蓝条件下有 8 项，其中 2 项满足次球蓝，故为 `1/4`。教材年级映射、人工学科审核待核，主题保持 `draft`、`lastReviewed=null`。
