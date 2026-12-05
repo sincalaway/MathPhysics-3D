@@ -1,3 +1,8 @@
+## 当前批次已完成实现与本地验证：两枚公平六面骰点数和的期望值
+- 新增主题 `senior-two-fair-dice-sum-expected-value`，以 `P(S=s)=N_s/36` 计算 `E(S)=ΣₛsP(S=s)=252/36=7`，并实现 36 项有序结果矩阵、11 项加权贡献的专属进度动画。与先前单骰期望 `3.5` 区分；结果从既有两骰和分布推导，不声称教材原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、全量 Vitest 179 文件/1104 项、根路径 Production 构建、本专题专项 5/5、完整 Production 预览 Chromium E2E 430/430 通过。Cloudflare Pages Production 发布、正式域名/部署别名线上专项与 HTML/JS/动画资源哈希核验待执行；完成后再记录真实部署结果。
+- 下一有界主题：**两枚公平六面骰点数和的理论方差与标准差**，复用同一离散分布，逐项计算 `(s−7)²P(S=s)` 并报告 `Var(S)=35/6` 与 `σ=√(35/6)`；不扩展至偏骰、更多骰子或样本估计。
+
 ## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的累积分布函数
 - 新增 `senior-two-fair-dice-sum-cumulative` 与专属 `FairTwoDiceSumCumulativeAnimation`：令两枚独立公平六面骰点数为 `D₁,D₂`，`S=D₁+D₂`，`F_S(x)=P(S≤x)`。整数阈值 2–12 的累计计数为 `1,3,6,10,15,21,26,30,33,35,36`，对应精确概率 `1/36,1/12,1/6,5/18,5/12,7/12,13/18,5/6,11/12,35/36,1`。右连续阶梯在 `x<2` 为 0、`x≥12` 为 1；以 6×6 有序样本空间构成专属动画。来源：[OpenStax Introductory Statistics 2e 第 5 章复习](https://openstax.org/books/introductory-statistics-2e/pages/5-chapter-review)核对 CDF 定义、[§4.1](https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable)核对离散分布条件、[OpenStax Contemporary Mathematics §7.9](https://openstax.org/books/contemporary-mathematics/pages/7-9-conditional-probability-and-the-multiplication-rule)核对两骰有序结果语境；具体计数为项目推导，不声称教材原例或中国教材映射。
 - 主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控与读屏未完成。当前 102 条结构化记录、高中数学 18 条。严格 TypeScript、Vitest 177 文件/1095 项、根路径 Production 构建、CDF 专项 5/5、完整生产预览 Chromium E2E 425/425 均通过；保留既有 Zod 注释位置与大分块警告。

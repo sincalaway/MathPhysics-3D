@@ -433,6 +433,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .fair-die-expected-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .fair-die-variance-stage .fair-die-variance-svg { min-width: 860px; max-height: none; }
 .fair-die-variance-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.fair-two-dice-expected-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.fair-two-dice-expected-svg { min-width: 1020px; max-height: none; }
+.fair-two-dice-expected-readout { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .independent-coin-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .independent-coin-svg { max-height: none; }
 .conditional-probability-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }

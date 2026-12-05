@@ -1,3 +1,7 @@
+## 已完成本地实现与验证：两枚公平六面骰点数和期望值 SVG 动画
+新增懒加载 `FairTwoDiceSumExpectedValueAnimation`：左侧以 6×6 矩阵呈现 36 个保留顺序的骰面组合；右侧 11 个柱依次显示 `sP(S=s)=sN_s/36` 的加权贡献，并显示每一步的累计值。动画进度逐项将分子从 0 累加到 252、分母保持 36，终点读数为 `252/36=7`。贡献完成/当前/待计算以不同视觉状态区分；舞台提供含 11 项概率和贡献的 SVG 可访问描述，可聚焦并用左右方向键横向查看，320px 下页面无横向溢出。
+组件测试 5 项覆盖 36 个结果、11 项精确分数、逐项累计、终点和可访问描述；专题 Playwright 5/5 覆盖 103/19 首页数量、草稿提示、贡献矩阵、Home/End 及半程累计、320px 键盘横移、播放重置和练习。全量 Vitest 179 文件/1104 项、严格 TypeScript、根路径 Production 构建与完整 Production 预览 E2E 430/430 通过。主题保持 `draft`、`lastReviewed=null`；真机触控、读屏与人工学科审核未完成。Cloudflare Production 发布和线上资源核验待执行。
+
 ## 已发布并完成线上验证：两枚公平六面骰点数和 CDF SVG 动画
 新增懒加载 `FairTwoDiceSumCumulativeAnimation` 专属 SVG：以 6×6 矩阵呈现 36 个有序骰面结果，旁侧绘出 `F_S(x)=P(S≤x)` 的右连续阶梯；阈值 2–12 共 11 个点标出累计计数和精确概率。进度控件确定性地浏览已枚举结果，播放、暂停和重置不涉及随机投掷。SVG 辅助描述、读数与当前阈值同步；320px 窄屏下页面不横向溢出，动画舞台可聚焦并由方向键横向查看。
 模型和动画单测验证 36 个有序结果、阈值累计计数与概率、边界及 `NaN` 错误处理、阶梯可访问描述和交互状态。CDF 专项 Playwright 5 项覆盖首页 102/18 计数及草稿标记、36 项枚举与 11 个阈值、Home/End、320px 键盘滚动、播放暂停重置与练习；本地专项 5/5，完整根路径 Production 预览 425/425 通过。主题保持 `draft`、`lastReviewed=null`；课程/学科人工审核、真机触控及读屏未完成。来源：[OpenStax Introductory Statistics 2e 第 5 章复习](https://openstax.org/books/introductory-statistics-2e/pages/5-chapter-review)、[§4.1](https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable)。
