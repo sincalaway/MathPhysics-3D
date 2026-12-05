@@ -11,6 +11,7 @@ export const AnimationTypeSchema = z.enum([
   'regular-triangular-prism-3d',
   'regular-tetrahedron-3d',
   'square-pyramid-volume-surface-area-3d',
+  'senior-square-pyramid-circumsphere-2d',
   'function-2d',
   'quadratic-function-2d',
   'exponential-function-2d',
