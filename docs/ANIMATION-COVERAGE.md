@@ -2,9 +2,11 @@
 
 对应主题 ID：`senior-negative-binomial-second-head`。新增懒加载 `NegativeBinomialSecondHeadAnimation` 专属 SVG。固定独立公平硬币 `r=2、p=1/2`；当前 `n` 显示所有“末次为 H、前 `n−1` 次恰有一个 H”的 `n−1` 条路径，并以每条路径概率 `2⁻ⁿ` 合成点概率 `P(N=n)=(n−1)/2ⁿ`。概率柱覆盖 `n=2…7`，同步呈现当前累计概率与尾概率；单独显示无限尾部桶 `N>7=1/16`，避免有限窗口被误读为完整有限分布。
 
+公式定义、独立 Bernoulli 条件与试验编号 PMF 参考 [Penn State STAT 414 Lesson 11 §11.4](https://online.stat.psu.edu/stat414/Lesson11.html)；组合计数证明及“试验编号/成功前失败次数”两种参数约定参考 [Siegrist / LibreTexts §11.4](https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/11%3A_Bernoulli_Trials/11.04%3A_The_Negative_Binomial_Distribution)。来源仅用于定义和参数约定核对，不构成本主题的教材映射或人工审核。
+
 舞台支持聚焦后的键盘横向浏览，随全局动画控件播放、暂停与重置；主题练习核对 `N>4=5/16`。组件及端到端检查包括公式和路径、概率值、窗口尾部、播放/暂停/重置、练习及 320px 窄屏。严格 TypeScript 通过；目标模型/动画/注册及路线 Vitest 38/38，全量 Vitest 189 个文件/1141 项，完整 Production 预览 Chromium E2E 453/453，主题专项 5/5。注册表 108 个唯一 ID、高中数学 24 条；覆盖表 101/108。主题仍为 `draft`、`lastReviewed=null`，人工审核、真实触控与屏幕阅读器检查未完成。
 
-Production 与线上验证尚待执行：本地根路径构建通过，但源码提交/推送、Cloudflare Pages Production 部署、正式域名和部署别名线上专项、HTML/主 JS/动画 JS 的 HTTP 状态及 SHA-256 匹配均未核验。
+源码提交 `ba246c9c94db25702239d70e9c088684e8fb228a` 已推送至公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 已部署为 Production、分支 `main`、Source `ba246c9`，部署 ID `76c6d84e-2858-441e-bb8c-e3894df1d2a2`，本次直接上传 112 项、复用 64 项。正式主题页：[mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head](https://mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head)，部署别名主题页：[76c6d84e.mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head](https://76c6d84e.mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head)。正式域名与部署别名线上 Chromium 专项各 5/5 通过、0 失败。两端 HTML、主 JS、负二项动画 JS 共六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建匹配：`index.html` `91bd95e6b61793b6a923f716be99a9789c6a8804eb9608dc7fc93bb30593ca46`；`assets/index-DvPNBDWM.js` `110ac1413b268e34b855af44c9dbf1ee9e3ffa5a9e00b54ab1f1c8f22064c5eb`；`assets/NegativeBinomialSecondHeadAnimation-DEZfLofu.js` `aca5f1ec63e7858244d209e83056158f84e58fb63481b01cb4e74390208a6df7`。
 
 ## 前一已归档草稿动画：高中数学公平硬币首次正面等待时间 SVG
 

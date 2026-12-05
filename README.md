@@ -6,7 +6,7 @@
 
 专属 `NegativeBinomialSecondHeadAnimation` SVG 展示各 `n` 的全部 `n−1` 条符合条件的路径、概率柱、当前点概率/累计概率/尾概率，并把 `N>7` 单列。支持键盘舞台浏览、播放、暂停、重置与练习。严格 TypeScript 通过；目标模型/动画/注册及路线 Vitest 38/38；全量 Vitest 189 个文件、1141/1141 通过；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；完整 Production 预览 Chromium E2E 453/453 通过，专题专项 5/5。构建保留既有 Zod 注释位置及 >500kB 分块警告。
 
-Vite 实际注册表为 108 个唯一 ID、高中数学 24 条；本文件“当前结构化记录”表新增本主题后为 101/108，仍未列出 7 条既有 ID（详见内容覆盖归档）。本次源码尚未提交/推送，Cloudflare Pages Production 尚未部署；部署别名、线上专项及 HTML/主 JS/动画 JS 的 HTTP 状态和 SHA-256 均待核验。
+Vite 实际注册表为 108 个唯一 ID、高中数学 24 条；本文件“当前结构化记录”表新增本主题后为 101/108，仍未列出 7 条既有 ID（详见内容覆盖归档）。源码提交 `ba246c9c94db25702239d70e9c088684e8fb228a` 已推送至公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 已部署为 Production、分支 `main`、Source `ba246c9`，部署 ID `76c6d84e-2858-441e-bb8c-e3894df1d2a2`，本次直接上传 112 项、复用 64 项。正式主题页：[mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head](https://mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head)，部署别名主题页：[76c6d84e.mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head](https://76c6d84e.mathphysics-3d.pages.dev/#/topic/senior-negative-binomial-second-head)。正式域名与部署别名线上 Chromium 专项各 5/5 通过、0 失败。两端 HTML、主 JS、负二项动画 JS 共六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建匹配：`index.html` `91bd95e6b61793b6a923f716be99a9789c6a8804eb9608dc7fc93bb30593ca46`；`assets/index-DvPNBDWM.js` `110ac1413b268e34b855af44c9dbf1ee9e3ffa5a9e00b54ab1f1c8f22064c5eb`；`assets/NegativeBinomialSecondHeadAnimation-DEZfLofu.js` `aca5f1ec63e7858244d209e83056158f84e58fb63481b01cb4e74390208a6df7`。
 
 ## 前一已归档草稿：高中数学公平硬币首次出现正面的几何分布
 
