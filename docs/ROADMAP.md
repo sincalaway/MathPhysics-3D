@@ -1,6 +1,13 @@
 # 开发路线图
 
-## 下一批：初中物理竖直上抛主题键盘回归
+## 下一批：初中物理竖直上抛下降阶段主题键盘回归
+- 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，竖直上抛之后为既有 `junior-vertical-upward-descent`（竖直上抛：最高点返回抛出高度）。下一批仅新增有界 Playwright 键盘 E2E，核对现有控件与读数联动；不改物理模型、公式、课程内容或审核字段。
+
+## 已完成阶段十小批次：初中物理竖直上抛主题键盘回归
+- 仅新增 `e2e/junior-vertical-upward-throw-keyboard.pw.ts` 两项有界键盘回归：在 320px 窄屏核验无页面横向溢出和播放、重置、速度、进度、初速度及重力滑块的 Tab 顺序；以键盘操作两参数并覆盖低/高边界，检查最高点时间、高度、零速度、仍向下的加速度、速度箭头消失、重力箭头方向及 SVG 可访问描述；另一流程覆盖 Enter/Space 播放暂停、键盘调速、最高点讲解进度及参数重置。未改应用实现、物理内容、公式/模型、课程字段、分类或审核状态；主题仍为 `draft`、`lastReviewed=null`。
+- 严格 TypeScript、Vitest 151 文件/954 项、根路径 Production 构建及完整生产预览 Chromium E2E 317/317 通过；本地专项、正式域名和部署别名线上专项各 2/2，两个地址均 HTTP 200。测试提交 `dfca5c89e5ab6b57fe5b822e4f8e41cb7e305c82` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `9de3e532-0bd1-4c7c-b855-5b1f6025cf43`，环境 Production、分支 `main`、源提交 `dfca5c8`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)、[部署别名主题页](https://9de3e532.mathphysics-3d.pages.dev/#/topic/junior-vertical-upward-throw)），复用 152 个既有文件、上传 0 个。既有 Zod 注释和大分块构建警告保留；自动化不等同真机、辅助技术/读屏或人工学科审核。
+
+## 已完成阶段九小批次：初中物理竖直自由落体主题键盘回归
 - 按 `src/data/junior-physics/junior-physics.test.ts` 当前主题顺序，竖直自由落体之后为既有 `junior-vertical-upward-throw`（竖直上抛：速度变化与最大高度）。下一批仅新增有界 Playwright 键盘 E2E，核对现有控件与读数联动；不改物理模型、公式、课程内容或审核字段。
 
 ## 已完成阶段九小批次：初中物理竖直自由落体主题键盘回归
