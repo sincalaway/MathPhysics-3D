@@ -1,4 +1,14 @@
-## 最新草稿：高中数学公平硬币第二次出现正面的负二项等待分布
+## 最新已发布草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数超几何分布
+
+新增 `senior-hypergeometric-urn-red-count`。袋中固定 3 个可区分红球、2 个可区分蓝球，均匀无放回抽 2 球；以无序球对构成 `C(5,2)=10` 个等可能结果，令 `X` 为红球数，`P(X=x)=C(3,x)C(2,2−x)/C(5,2)`（`x=0,1,2`）。计数为 `1、6、3`，概率为 `1/10、6/10、3/10`。该随机变量分布与原有有序条件概率主题不同，不互相替代。
+
+来源：[OpenStax Introductory Statistics 2e §4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution) 与 [Penn State STAT 414 Lesson 7 §7.4](https://online.stat.psu.edu/stat414/Lesson07.html)，用于核对无放回抽样、关注群体个数及组合计数结构。网页文本抽取没有保留通用 PMF 公式；本例公式由固定样本空间组合计数独立推导。主题保持 `draft`、`lastReviewed=null`，不声称教材映射或人工学科审核完成。
+
+覆盖核验：Vite 实际注册表 109/109 个唯一 ID，其中高中数学 25 条；“当前结构化记录”表增加本行后为 102/109，仍未列出 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest 191 文件/1148 项、根路径 Production 构建、本地主题 Chromium 专项 4/4、完整 Production 预览 E2E 457/457 通过；保留既有 Zod 注释位置及 >500kB 分块警告。
+
+源码提交 `962a0764fd0a14aeb3b3e709f508a5e8a900f5b1` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 已部署为 Production、分支 `main`、Source `962a076`，部署 ID `f0a54434-12fb-458d-9470-12d5a8130716`，上传 112 项、复用 65 项。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)，[部署别名主题页](https://f0a54434.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)。正式域名及部署别名线上 Chromium 专项各 4/4 通过、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200 且与本地 SHA-256 匹配：HTML `c51a1450d30d3b33a288094c436d371d59a0a246935389bbd1ca06b2bd5c2452`；主 JS `249bb880bd318b969d40b680245e2664a88a5ee6dc57f9d211da930de4b90bb1`；动画 JS `3ed7f55d1f624a87b53dc5e7a29a97dd73f3bd4b6f3446bda1d851126ff78cc8`。
+
+## 前一已归档草稿：高中数学公平硬币第二次出现正面的负二项等待分布
 
 新增 `senior-negative-binomial-second-head`。固定独立公平硬币 `r=2、p=1/2`，令 `N` 为第二次正面所在的抛掷编号；`P(N=n)=C(n−1,1)(1/2)^2(1/2)^(n−2)=(n−1)/2^n`（`n≥2`）。对整数 `m≥0`，`N>m` 表示前 `m` 次中有 0 或 1 个正面，故 `P(N>m)=[C(m,0)+C(m,1)]/2^m=(m+1)/2^m`，`P(N≤m)=1−(m+1)/2^m`。动画窗口 `n=2…7` 的质量总和为 `15/16`，`N>7` 的无限尾部为 `1/16`。不把试验编号变量误写成第二次成功前失败次数，也不声称课程映射完成。
 
@@ -596,6 +606,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-complementary-events-die` | 补事件概率 | 高中数学主题；模块与年级待核 | `P(Aᶜ)=1−P(A)` | 草稿 | 单枚公平六面骰一次投掷；与一般补事件恒等式区分等可能计数条件 |
 | `senior-die-union-probability` | 两事件并集概率 | 高中数学主题；模块与年级待核 | `P(A∪B)=P(A)+P(B)−P(A∩B)` | 草稿 | 单枚公平六面骰一次投掷；互斥/互补/重叠/空事件预设 |
 | `senior-conditional-probability-urn` | 无放回抽球条件概率 | 高中数学主题；模块与年级待核 | `P(B|A)=P(A∩B)/P(A)`（`P(A)>0`） | 草稿 | 3 红 2 蓝、依次无放回抽两球；显示 20/12/6 结果和首蓝条件 8/2；OpenStax §§3.1、3.3 为一般公式参考，例子为项目构造 |
+| `senior-hypergeometric-urn-red-count` | 3 红 2 蓝无放回抽 2 球的红球数超几何分布 | 高中数学主题；模块与年级待教材映射 | `P(X=x)=C(3,x)C(2,2−x)/C(5,2)`（`x=0,1,2`） | 草稿 | 10 个等可能无序球对按红球数分为 `1、6、3` 项，概率 `1/10、6/10、3/10`；专属 SVG、键盘/播放/暂停/重置、练习；严格 TypeScript、Vitest 1148/1148、完整预览 E2E 457/457；正式域名与别名专项各 4/4；两端三项关键资源 HTTP 200、SHA-256 与本地构建匹配；部署 `f0a54434-12fb-458d-9470-12d5a8130716` |
 | `senior-independent-events-coin-tosses` | 两次公平硬币投掷中的独立事件 | 高中数学主题；模块与年级待核 | `P(A∩B)=P(A)P(B)` | 草稿 | 两次公平且独立的有序投掷；四结果理论枚举；进度仅浏览结果 |
 | `senior-three-fair-coin-heads-binomial` | 三次公平硬币正面次数的二项分布 | 高中数学主题；模块与年级待核 | `P(X=k)=C(3,k)(1/2)^3`（`k=0,1,2,3`） | 草稿 | 8 个等可能有序结果；正面次数 `X=0,1,2,3` 的计数 `1,3,3,1`、概率 `1/8,3/8,3/8,1/8`；专属 SVG、键盘/播放/暂停/重置；E2E 与真实文本标签布局回归 4/4 |
 | `senior-geometric-first-head` | 公平硬币首次出现正面的等待次数 | 高中数学主题；教材模块与年级待核 | `P(T=k)=2^{-k}`（`k≥1`）；`P(T>m)=2^{-m}`；`P(T≤m)=1−2^{-m}` | 草稿 | 首正面前六路径及 `63/64` 累计、保留 `1/64` 尾部；专属 SVG、键盘/播放/暂停/重置；1 道练习 |

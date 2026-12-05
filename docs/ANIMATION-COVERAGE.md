@@ -1,4 +1,12 @@
-## 最新草稿动画：高中数学公平硬币第二次正面等待时间 SVG
+## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球超几何分布 SVG
+
+对应主题 ID：`senior-hypergeometric-urn-red-count`。新增懒加载 `SeniorHypergeometricUrnRedCountAnimation` 专属 SVG，在固定 3 红 2 蓝总体中展示 10 个等可能无序球对；依红球数随机变量 `X` 将结果分成 `X=0、1、2` 三组，计数 `1、6、3`，概率 `1/10、6/10、3/10`。逐步浏览结果时同步高亮球对与所属分组、显示当前概率质量，并保留超几何组合计数公式和总概率为 1 的读数；这是对既有球对的确定性枚举，不模拟随机抽取或实测频率。
+
+交互包括动画进度滑块 Home/End、播放/暂停/重置、聚焦后 320px 窄屏舞台方向键横向查看及 1 道练习。组件和端到端测试核对 10 个球对、3 个分组及各自计数/概率、公式、归一化、首尾状态、控件、练习和页面溢出。严格 TypeScript 通过；Vitest 191 个文件、1148/1148 项通过；本地专属 Production 预览专项 4/4，完整 Production 预览 E2E 457/457。正式域名 `https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count` 与[部署别名](https://f0a54434.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)线上 Chromium 专项各 4/4、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200、SHA-256 与本地 Production 构建相同：HTML `c51a1450d30d3b33a288094c436d371d59a0a246935389bbd1ca06b2bd5c2452`；主 JS `249bb880bd318b969d40b680245e2664a88a5ee6dc57f9d211da930de4b90bb1`；动画 JS `3ed7f55d1f624a87b53dc5e7a29a97dd73f3bd4b6f3446bda1d851126ff78cc8`。主题仍为 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控与屏幕阅读器检查待完成。
+
+Cloudflare Pages `mathphysics-3d` Production 部署 ID `f0a54434-12fb-458d-9470-12d5a8130716`，分支 `main`、源提交 `962a076`；源码提交 `962a0764fd0a14aeb3b3e709f508a5e8a900f5b1` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。本次上传 112 项、复用 65 项。
+
+## 前一已归档草稿动画：高中数学公平硬币第二次正面等待时间 SVG
 
 对应主题 ID：`senior-negative-binomial-second-head`。新增懒加载 `NegativeBinomialSecondHeadAnimation` 专属 SVG。固定独立公平硬币 `r=2、p=1/2`；当前 `n` 显示所有“末次为 H、前 `n−1` 次恰有一个 H”的 `n−1` 条路径，并以每条路径概率 `2⁻ⁿ` 合成点概率 `P(N=n)=(n−1)/2ⁿ`。概率柱覆盖 `n=2…7`，同步呈现当前累计概率与尾概率；单独显示无限尾部桶 `N>7=1/16`，避免有限窗口被误读为完整有限分布。
 

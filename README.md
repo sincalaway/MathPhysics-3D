@@ -1,4 +1,14 @@
-## 最新草稿归档：高中数学公平硬币第二次出现正面的负二项等待分布
+## 最新发布草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数超几何分布
+
+新增 `senior-hypergeometric-urn-red-count`。袋中有 3 个可区分红球和 2 个可区分蓝球，均匀无放回抽取 2 球；按无序球对计有 `C(5,2)=10` 个等可能结果。令 `X` 为红球数，则 `P(X=x)=C(3,x)C(2,2−x)/C(5,2)`（`x=0,1,2`），计数为 `1、6、3`，概率为 `1/10、6/10、3/10`，总和为 1。此处按随机变量的无放回抽样分布聚合，不重复既有主题所研究的有序条件概率；条件概率公式不变，只有模型和问题不同。
+
+一般超几何抽样概念参考 [OpenStax Introductory Statistics 2e §4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution) 与 [Penn State STAT 414 Lesson 7 §7.4](https://online.stat.psu.edu/stat414/Lesson07.html)。来源网页的文本抽取未保留通用 PMF 公式；本主题固定样本空间的组合计数公式由项目独立推导，不将其误引为来源原文，也不声称中国教材映射。主题保持 `draft`、`lastReviewed=null`，人工学科审核与教材映射待核。
+
+专属 `SeniorHypergeometricUrnRedCountAnimation` SVG 列出 10 个无序球对，并按 `X=0/1/2` 分组，逐步联动当前结果、概率质量、播放/暂停/重置与 1 道练习；320px 下检验页面无横向溢出、动画舞台可键盘横移。严格 TypeScript 通过；Vitest 191 个文件、1148/1148 项通过；根路径 Production 构建通过；本地专题 Chromium 4/4、完整 Production 预览 E2E 457/457 通过。保留既有 Zod 注释位置及大于 500kB 分块警告。注册表为 109 个唯一 ID、高中数学 25 条；“当前结构化记录”表为 102/109，仍有 7 个旧 ID 未列入，清单见内容覆盖归档。
+
+源码提交 `962a0764fd0a14aeb3b3e709f508a5e8a900f5b1` 已推送至公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 已部署至 Production、分支 `main`，部署 ID `f0a54434-12fb-458d-9470-12d5a8130716`、Source `962a076`，本次上传 112 项、复用 65 项。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)；[部署别名主题页](https://f0a54434.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)。正式域名与部署别名线上 Chromium 专项各 4/4 通过、0 失败；两端 HTML、主 JS、超几何动画 JS 六次 GET 均 HTTP 200 且 SHA-256 与本地 Production 构建完全一致：`index.html` `c51a1450d30d3b33a288094c436d371d59a0a246935389bbd1ca06b2bd5c2452`；`assets/index-Cyr1I6Yf.js` `249bb880bd318b969d40b680245e2664a88a5ee6dc57f9d211da930de4b90bb1`；`assets/SeniorHypergeometricUrnRedCountAnimation-tyZJzbbd.js` `3ed7f55d1f624a87b53dc5e7a29a97dd73f3bd4b6f3446bda1d851126ff78cc8`。
+
+## 前一已归档草稿：高中数学公平硬币第二次出现正面的负二项等待分布
 
 新增 `senior-negative-binomial-second-head`，固定相互独立的公平硬币 `r=2、p=1/2`。令 `N` 为第二次正面所在的抛掷编号，则 `P(N=n)=C(n−1,1)(1/2)^2(1/2)^(n−2)=(n−1)/2^n`（`n≥2`）；对整数 `m≥0`，`P(N>m)=[C(m,0)+C(m,1)]/2^m=(m+1)/2^m`，`P(N≤m)=1−(m+1)/2^m`。动画展示 `n=2…7` 六项概率质量，合计 `15/16`，并保留 `N>7` 无限尾部 `1/16`。`N` 是试验编号，不是第二次正面前的反面次数；不提供通用 `r,p` 计算器。
 

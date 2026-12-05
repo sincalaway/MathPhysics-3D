@@ -1,4 +1,18 @@
-## 最新草稿公式复核：高中数学公平硬币第二次出现正面的负二项等待分布
+## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数超几何分布
+
+对应主题 ID：`senior-hypergeometric-urn-red-count`。
+
+模型限定袋中 3 个可区分红球、2 个可区分蓝球，并从全部 5 球中均匀无放回抽取 2 球。按无序球对计共有 `C(5,2)=10` 个等可能结果；若按依次抽取的有序结果理解，每个无序球对恰对应 2 种抽取顺序，故仍等可能。令 `X` 为抽到的红球数，则支持集为 `x=0,1,2`。固定样本空间中，含 `x` 个红球的球对数是先从 3 个红球中选 `x` 个，再从 2 个蓝球中选 `2−x` 个：
+
+`P(X=x)=C(3,x)C(2,2−x)/C(5,2),  x=0,1,2`。
+
+逐项核算：`P(X=0)=C(3,0)C(2,2)/10=1/10`；`P(X=1)=C(3,1)C(2,1)/10=6/10=3/5`；`P(X=2)=C(3,2)C(2,0)/10=3/10`。计数 `1+6+3=10`，概率和 `1/10+6/10+3/10=1`；若 `x` 不在支持集内，概率为 0。该公式只针对本批固定的总体构成与样本量，不实现任意参数分布计算器。
+
+一般无放回超几何抽样概念参考 [OpenStax Introductory Statistics 2e §4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution) 与 [Penn State STAT 414 Lesson 7 §7.4](https://online.stat.psu.edu/stat414/Lesson07.html)。两网页的文本抽取未保留完整通用 PMF 符号公式，因此本条不把固定式子归为来源原文；以上式子独立由等可能组合计数得到。既有 `senior-conditional-probability-urn` 研究有序抽球事件的条件概率，本条研究无序样本中红球数 `X` 的离散分布，不声称中国教材映射。主题保持 `draft`、`lastReviewed=null`；人工学科审核待核。
+
+复核记录：全项目 109 个唯一 ID、高中数学 25 条；覆盖表 102/109。严格 TypeScript、Vitest 191 文件/1148 项、根路径 Production 构建、专题本地 E2E 4/4、完整生产预览 E2E 457/457 通过；正式域名与部署别名线上专项各 4/4。Cloudflare Pages Production 部署 ID `f0a54434-12fb-458d-9470-12d5a8130716`、分支 `main`、Source `962a076`。两端 HTML、主 JS、动画 JS 的六次 GET 均 HTTP 200 且 SHA-256 与本地匹配：HTML `c51a1450d30d3b33a288094c436d371d59a0a246935389bbd1ca06b2bd5c2452`；主 JS `249bb880bd318b969d40b680245e2664a88a5ee6dc57f9d211da930de4b90bb1`；动画 JS `3ed7f55d1f624a87b53dc5e7a29a97dd73f3bd4b6f3446bda1d851126ff78cc8`。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+
+## 前一已归档草稿公式复核：高中数学公平硬币第二次出现正面的负二项等待分布
 
 对应主题 ID：`senior-negative-binomial-second-head`。
 

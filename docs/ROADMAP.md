@@ -1,4 +1,12 @@
-## 最新草稿批次：高中数学公平硬币第二次出现正面的负二项等待分布
+## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数超几何分布
+
+- 新增 `senior-hypergeometric-urn-red-count`。固定 3 个可区分红球、2 个可区分蓝球，均匀无放回抽 2 球；10 个等可能无序球对按红球数 `X=0,1,2` 分为 `1、6、3` 项，`P(X=x)=C(3,x)C(2,2−x)/C(5,2)`，概率为 `1/10、6/10、3/10`。这是随机变量的概率质量分布，与已有 3 红 2 蓝有序条件概率主题的问题定义不同。
+- 来源：[OpenStax Introductory Statistics 2e §4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)、[Penn State STAT 414 Lesson 7 §7.4](https://online.stat.psu.edu/stat414/Lesson07.html)，核对无放回抽样、关注类别个数与组合计数思路。网页文本抽取未保留通用 PMF 公式；本例公式由项目对固定样本空间独立推导，不作中国教材映射。主题保持 `draft`、`lastReviewed=null`；人工学科审核待核。
+- 验收：严格 TypeScript、Vitest 191 文件/1148 项、根路径 Production 构建、本地专题 E2E 4/4、完整 Production 预览 Chromium E2E 457/457 均通过。注册表 109 个唯一 ID、高中数学 25 项；覆盖表 102/109，仍缺 7 个既有 ID，详见内容覆盖归档。构建保留既有 Zod 注释位置与 >500kB 分块警告。
+- 源码提交 `962a0764fd0a14aeb3b3e709f508a5e8a900f5b1` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`，部署 ID `f0a54434-12fb-458d-9470-12d5a8130716`、Source `962a076`，上传 112、复用 65。正式页与[部署别名](https://f0a54434.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count)线上 Chromium 专项各 4/4、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 全 HTTP 200、哈希匹配本地：HTML `c51a1450d30d3b33a288094c436d371d59a0a246935389bbd1ca06b2bd5c2452`；主 JS `249bb880bd318b969d40b680245e2664a88a5ee6dc57f9d211da930de4b90bb1`；动画 JS `3ed7f55d1f624a87b53dc5e7a29a97dd73f3bd4b6f3446bda1d851126ff78cc8`。
+- 本批发布后按既有授权继续高中数学概率统计路线中的下一项有界主题；不将草稿标记改为已审核，也不扩成完整单元。
+
+## 前一已归档批次：高中数学公平硬币第二次出现正面的负二项等待分布
 
 - 新增 `senior-negative-binomial-second-head`，固定独立公平硬币 `r=2、p=1/2`；令 `N` 为第二次正面所在试验编号，`P(N=n)=(n−1)/2^n`（`n≥2`），`P(N>m)=(m+1)/2^m`（整数 `m≥0`）。显示 `n=2…7` 的六项概率 `15/16` 并保留尾部 `N>7=1/16`；明确不与“失败次数”版本混淆，也不推广任意参数。
 - 来源：[Penn State STAT 414 Lesson 11 §11.4](https://online.stat.psu.edu/stat414/Lesson11.html) 与 [Siegrist / LibreTexts §11.4](https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/11%3A_Bernoulli_Trials/11.04%3A_The_Negative_Binomial_Distribution)，用于核对独立 Bernoulli 前提、PMF、组合计数与参数约定，不声称中国教材映射。主题仍为 `draft`、`lastReviewed=null`。
