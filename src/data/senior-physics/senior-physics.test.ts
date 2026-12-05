@@ -13,6 +13,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-impulse-momentum-1d',
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
+      'senior-simple-harmonic-motion',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -37,6 +38,7 @@ describe('阶段六高中物理首批内容', () => {
     const impulse = seniorPhysicsTopics[5];
     const circular = seniorPhysicsTopics[6];
     const electricField = seniorPhysicsTopics[7];
+    const shm = seniorPhysicsTopics[8];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -112,6 +114,16 @@ describe('阶段六高中物理首批内容', () => {
     expect(electricField.conditions.join(' ')).toContain('边缘场');
     expect(electricField.conditions.join(' ')).toContain('碰板事件');
     expect(electricField.sources.some((source) => source.url?.includes('/18-4-electric-field-concept-of-a-field-revisited'))).toBe(true);
+    expect(shm.animationType).toBe('simple-harmonic-motion-2d');
+    expect(shm.formulaLatex).toContain('x=A\\cos');
+    expect(shm.conditions.join(' ')).toContain('无外部驱动力');
+    expect(shm.conditions.join(' ')).toContain('竖直重力与支持力平衡');
+    expect(shm.conditions.join(' ')).toContain('不表示运动终止');
+    expect(shm.summary).not.toContain('同相位');
+    expect(shm.conditions.join(' ')).toContain('加速度与位移反相');
+    expect(shm.conditions.join(' ')).toContain('相差四分之一周期');
+    expect(shm.sources.some((source) => source.url === 'https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion')).toBe(true);
+    expect(shm.reviewStatus).toBe('draft'); expect(shm.lastReviewed).toBeNull();
   });
 
   it('平抛主题覆盖零水平速度边界、分量练习和用户提供的课标材料', () => {

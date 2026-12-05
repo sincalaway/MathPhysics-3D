@@ -142,6 +142,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'impulse-momentum-1d': Waypoints,
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
+  'simple-harmonic-motion-2d': Waypoints,
   'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
   'junior-gravity-weight-2d': Scale,
@@ -282,6 +283,7 @@ const animationLabels: Record<AnimationType, string> = {
   'impulse-momentum-1d': '平均合力矩形图与动量变化',
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
+  'simple-harmonic-motion-2d': '一维理想水平弹簧—质点简谐运动',
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
   'junior-gravity-weight-2d': '地球与月球表面的重量对比',
@@ -490,7 +492,7 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批八项</h2>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批九项</h2>
             <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
@@ -513,7 +515,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；八条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；九条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">
@@ -545,7 +547,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、冲量与动量变化、动量守恒、一维理想弹性碰撞、匀速圆周运动和匀强电场中的带电粒子运动八个代表主题；冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、冲量与动量变化、动量守恒、一维理想弹性碰撞、匀速圆周运动和匀强电场中的带电粒子运动九个代表主题（含一维简谐运动）；冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );

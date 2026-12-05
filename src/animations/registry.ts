@@ -130,6 +130,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'impulse-momentum-1d': lazy(() => import('./ImpulseMomentumAnimation')),
   'uniform-circular-motion-2d': lazy(() => import('./UniformCircularMotionAnimation')),
   'uniform-electric-field-2d': lazy(() => import('./UniformElectricFieldAnimation')),
+  'simple-harmonic-motion-2d': lazy(() => import('./SimpleHarmonicMotionAnimation')),
   'movable-pulley-2d': lazy(() => import('./MovablePulleyAnimation')),
   'fixed-pulley-2d': lazy(() => import('./FixedPulleyAnimation')),
   'pulley-system-2d': lazy(() => import('./PulleySystemAnimation')),

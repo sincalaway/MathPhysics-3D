@@ -450,4 +450,48 @@ const seniorPhysicsRecords = [
   },
 ] satisfies Topic[];
 
-export const seniorPhysicsTopics: Topic[] = seniorPhysicsRecords.map((topic) => TopicSchema.parse(topic));
+const simpleHarmonicMotionTopic: Topic = {
+  id: 'senior-simple-harmonic-motion', title: '一维理想水平弹簧—质点简谐运动', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动',
+  formulaLatex: String.raw`x=A\cos(\omega t),\quad v=-A\omega\sin(\omega t),\quad a=-\omega^2x,\quad \omega=\sqrt{k/m},\quad T=2\pi/\omega`,
+  summary: '在平衡位置 x=0 的一维理想水平弹簧—质点模型中，从最大正位移释放，观察一个周期内位移、速度和加速度的变化及相位关系。',
+  variables: [
+    { symbol: 'A', name: '振幅', unit: 'm；A>0' }, { symbol: 'm', name: '质点质量', unit: 'kg；m>0' },
+    { symbol: 'k', name: '弹簧劲度系数', unit: 'N/m；k>0' }, { symbol: 'x', name: '相对平衡位置位移', unit: 'm' },
+    { symbol: 'v', name: '一维速度', unit: 'm/s' }, { symbol: 'a', name: '一维加速度', unit: 'm/s²' },
+    { symbol: 'ω', name: '角频率', unit: 'rad/s' }, { symbol: 'T', name: '周期', unit: 's' },
+  ],
+  conditions: [
+    '只讨论一维理想水平弹簧—质点系统，平衡位置定义为 x=0；水平无摩擦、无外部驱动力，竖直重力与支持力平衡，且 k>0、m>0。',
+    '初始相位取 φ=0：t=0 时质点在最大正位移 x=A 处由静止释放，即 v=0、a=−ω²A，正方向向右；加速度与位移反相，速度相对位移相差四分之一周期。',
+    '模型使用 x=A cos(ωt)、v=−Aω sin(ωt)、a=−ω²x、ω=√(k/m)、T=2π/ω；读数与图中方向按同一 x 轴约定。',
+    '进度 p∈[0,1] 映射一个周期的无量纲比例 t/T；p=0 与 p=1 是同一相位，有限窗口到 100% 不表示运动终止，也不播放真实秒数。',
+    '参数控件仅提供有限展示范围（默认 A=0.05 m、m=1 kg、k=40 N/m），不限制公式定义域；二维图示仅表达质点、弹簧、平衡位置及方向。',
+    '不覆盖静态胡克定律、势能、阻尼、驱动、共振、非线性、碰撞、单摆、波动或三维模型；教材映射与学科人工审核尚未完成，保持 draft。',
+  ],
+  derivation: [
+    '理想弹簧—质点的回复力沿位移反向，满足 m d²x/dt²=−kx，因此角频率为 ω=√(k/m)。',
+    'φ=0 的初始条件为 x(0)=A、v(0)=0，代入简谐解得到 x=A cos(ωt) 与 v=−Aω sin(ωt)。',
+    '对位移再求导得到 a=−Aω² cos(ωt)=−ω²x；当 x=0 时 a=0，当 x=±A 时 v=0，方向与读数同步。',
+    '一个完整相位变化为 2π，因此 T=2π/ω；演示进度只把 t/T 映射到 [0,1]，不是把运动截断在周期末。',
+  ],
+  parameters: [
+    { key: 'amplitudeM', label: '振幅 A（演示范围）', min: 0.01, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' },
+    { key: 'massKg', label: '质量 m（演示范围）', min: 0.2, max: 2, step: 0.1, initial: 1, unit: 'kg' },
+    { key: 'springConstantNPerM', label: '劲度系数 k（演示范围）', min: 10, max: 80, step: 1, initial: 40, unit: 'N/m' },
+  ],
+  animationType: 'simple-harmonic-motion-2d', difficulty: '基础',
+  examples: [{ prompt: 'A=0.05 m、m=1 kg、k=40 N/m 时，ω、T 以及 t=T/4 的 x、v、a 是什么？', answer: 'ω≈6.325 rad/s；T≈0.993 s；x=0、v≈−0.316 m/s、a=0', explanation: 'ω=√(40/1)≈6.325，T=2π/ω≈0.993；四分之一周期时相位为 π/2，代入三式得到 x=0、v=−Aω、a=0。'}],
+  exercises: [{ id: 'senior-simple-harmonic-motion-1', prompt: '默认参数下，进度 1/2 时位移 x 是多少米？请输入带符号数值。', answer: '-0.05', explanation: '进度 1/2 对应 t=T/2、相位 π，x=A cosπ=−A=−0.05 m；此时速度为 0，加速度指向正方向。'}, { id: 'senior-simple-harmonic-motion-2', prompt: '默认参数下，进度 1/4 时加速度 a 是多少 m/s²？请输入带符号数值。', answer: '0', explanation: '四分之一周期位于平衡位置 x=0，因此 a=−ω²x=0；速度为负，指向左方。'}],
+  relatedTopics: ['senior-uniform-circular-motion', 'senior-newton-second-law'],
+  curriculumTags: ['力学', '简谐运动', '弹簧—质点', '周期运动', '角频率'],
+  textbookVersions: ['普通高中物理（课程标准修订版与具体教材模块待映射）'],
+  sources: [
+    ...curriculumSources,
+    { label: 'OpenStax《Physics》§5.5 Simple Harmonic Motion', url: 'https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion', note: '用于核对回复力和平衡点、周期及水平弹簧—质点模型。' },
+    { label: 'OpenStax《University Physics Volume 1》§15.1 Simple Harmonic Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion', note: '用于核对简谐运动位移、速度、加速度、角频率与周期关系；不声称完成中国教材映射或学科审核。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic].map((topic) => TopicSchema.parse(topic));
