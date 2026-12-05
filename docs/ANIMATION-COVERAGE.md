@@ -1008,3 +1008,15 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 ## 历史批次：大气压与托里拆利水银气压计
 
 `AtmosphericPressureAnimation` 经 `atmospheric-pressure-2d` 独立懒加载，读数由 `src/lib/atmosphericPressure.ts` 纯函数计算。SVG 画出浸入槽内的封闭管、近似真空的管顶、槽面大气压力箭头和两液面之间的垂直高度差；公式区说明 `p_atm=p_top+ρgh≈ρgh`。默认标准大气压下显示 `759.47 mm Hg` 与 `10.33 m` 等效水柱；压强控件和“水银/水（等效比较）”按钮同步更新高度和当前液体读数。水银与水的剖面高度为概念示意、不按真实比例绘制。播放进度是讲解步骤，不是实际实验时间。图示和说明明确指出这是大气绝对压强的理想测量、不代表表压，也不模拟天气、海拔、管顶汞蒸气压、毛细效应、温度和读数误差。主题含三道练习，仍为 `draft`、`lastReviewed=null`。
+
+
+## 待发布动画覆盖：正三棱柱的体积、侧面积与表面积（2026-12-06）
+新增 `senior-regular-triangular-prism` 与动画注册项 `regular-triangular-prism-3d`。范围限定为两个全等正三角形底面、侧棱垂直底面的正三棱柱，`s>0、h>0`；`B=√3s²/4`、`V=Bh`、`S侧=3sh`、`S全=2B+3sh`。默认 `s=4 cm、h=6 cm` 时，`B=4√3 cm²`、`V=24√3 cm³`、`S侧=72 cm²`、`S全=(72+8√3) cm²`。
+
+动画几何已统一前后底面与柱高向量；进度 `p` 表示从底面沿柱高方向截取的高度比例，截取子棱柱体积为 `pV`，不是时间。`p=0` 时不显示子棱柱；图形为二维 SVG 标注示意，不代表真实折叠、三维测量或物理运动，也不以透明度冒充体积/面积。
+
+主题固定为 `reviewStatus: 'draft'`、`lastReviewed: null`。参考链接：[OpenStax Contemporary Mathematics §10.7](https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area)、[OpenStax Formula Review](https://openstax.org/books/contemporary-mathematics/pages/10-formula-review)；教育部课程背景：[教育部通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。这些链接仅作公式与课程背景参考，不声称教材映射或人工学科审核；正式发布、线上验证、真机触控与读屏验收均待完成。
+
+验证历史保留如下：全量 Vitest 初轮 **1408/1413**，另轮 **1410/1413**，随后 **1413/1413**；最终修正几何后 **244 文件、1416/1416**。严格 `typecheck` 与根路径 Production 构建通过；专项最初旧版 **2/2**，修正后独立端口现版 **4/4**。全量 Playwright 曾误连旧预览，结果 **0/552**，因测试环境错误不能称为通过；其后一次重跑卡住并中止，未得到完整结果；随后在独立 **4187** 端口全量运行时发现 22 条旧首页高中数学数量断言仍为 45（当前真实为 46），主动中止，实报 **168 通过、4 中断、382 未运行、0 失败**，不计作全量通过；该轮后已仅精确修正这 22 条断言，完整回归在独立端口重跑 **554/554 通过、0 失败**。额外桌面 Chromium 320px 视口检查：页面无横向溢出，动画区域可聚焦并用方向键横向滚动；这不是触控或读屏验收。
+
+动画验收范围包括参数变化、进度边界、播放/暂停/重置、练习、SVG 可访问说明与窄屏键盘访问；自动化结果不等同真机触控、读屏或人工学科审核。

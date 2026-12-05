@@ -1251,3 +1251,14 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 - 固定轴理想滑轮仅改变施力方向：`F=T=G=mg`、`s_rope=h`、机械优势为 1、`W_in=Fh=mgh=W_useful`。默认 `m=5 kg、g=9.8 m/s²、h=0.50 m`，得 `F=49 N`、绳端移动 `0.50 m`、输入/有用功均为 `24.5 J`。假设绳轻且不可伸长、滑轮无质量无摩擦、无打滑且匀速/准静态提升；不模拟实际摩擦、转动惯量、起停或加速度。
 - 配有专属懒加载 SVG、纯计算边界检查和三道练习。来源：[OpenStax Physics §9.3](https://openstax.org/books/physics/pages/9-3-simple-machines) 关于支撑负载绳段数和理想输入/输出功，[Oregon State §5.4](https://lipa.physics.oregonstate.edu/sec_ideal-pulleys.html) 关于无质量无摩擦理想滑轮，以及 [UCSB Pulleys](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html) 对固定滑轮 1:1 力、等距离和改向的说明；只作物理关系核对，不表示中国教材映射或学科审核。
 - 本批本地验收通过：严格 TypeScript 检查；Vitest 110 个文件、694 项；根路径 Production 构建；根路径生产预览 Chromium E2E 144/144。入口 JS 705.70 kB（gzip 212.66 kB），定滑轮懒加载块 7.94 kB（gzip 3.09 kB）；保留 Zod 注释位置及超过 500 kB 的 Three.js 分块警告。提交 `a5ad479100999746ac26f1fe5f8d0d271308dc08` 已推送公开 `main`，并部署 Cloudflare Pages Production（ID `49fd35c2-38f9-4d3f-8935-322ce37a2462`；[部署别名](https://49fd35c2.mathphysics-3d.pages.dev)；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-fixed-pulley)）。正式域名和部署别名的线上 Chromium 专项验收各 3/3 通过，覆盖首页 69/34 计数、草稿、默认/调整读数、三道练习、Hash 深链、320 px 窄屏和刷新恢复。自动化不等同真机、触控、读屏或学科审核。
+
+
+## 待发布批次：正三棱柱的体积、侧面积与表面积（2026-12-06）
+新增 `senior-regular-triangular-prism` 与动画注册项 `regular-triangular-prism-3d`。范围限定为两个全等正三角形底面、侧棱垂直底面的正三棱柱，`s>0、h>0`；`B=√3s²/4`、`V=Bh`、`S侧=3sh`、`S全=2B+3sh`。默认 `s=4 cm、h=6 cm` 时，`B=4√3 cm²`、`V=24√3 cm³`、`S侧=72 cm²`、`S全=(72+8√3) cm²`。
+
+动画几何已统一前后底面与柱高向量；进度 `p` 表示从底面沿柱高方向截取的高度比例，截取子棱柱体积为 `pV`，不是时间。`p=0` 时不显示子棱柱；图形为二维 SVG 标注示意，不代表真实折叠、三维测量或物理运动，也不以透明度冒充体积/面积。
+
+主题固定为 `reviewStatus: 'draft'`、`lastReviewed: null`。参考链接：[OpenStax Contemporary Mathematics §10.7](https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area)、[OpenStax Formula Review](https://openstax.org/books/contemporary-mathematics/pages/10-formula-review)；教育部课程背景：[教育部通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。这些链接仅作公式与课程背景参考，不声称教材映射或人工学科审核；正式发布、线上验证、真机触控与读屏验收均待完成。
+
+验证历史保留如下：全量 Vitest 初轮 **1408/1413**，另轮 **1410/1413**，随后 **1413/1413**；最终修正几何后 **244 文件、1416/1416**。严格 `typecheck` 与根路径 Production 构建通过；专项最初旧版 **2/2**，修正后独立端口现版 **4/4**。全量 Playwright 曾误连旧预览，结果 **0/552**，因测试环境错误不能称为通过；其后一次重跑卡住并中止，未得到完整结果；随后在独立 **4187** 端口全量运行时发现 22 条旧首页高中数学数量断言仍为 45（当前真实为 46），主动中止，实报 **168 通过、4 中断、382 未运行、0 失败**，不计作全量通过；该轮后已仅精确修正这 22 条断言，完整回归在独立端口重跑 **554/554 通过、0 失败**。额外桌面 Chromium 320px 视口检查：页面无横向溢出，动画区域可聚焦并用方向键横向滚动；这不是触控或读屏验收。
+下一步：完成正式发布与线上验证后再补记结果。

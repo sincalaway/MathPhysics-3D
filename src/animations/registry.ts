@@ -9,6 +9,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'right-cone-volume-3d': lazy(() => import('./RightConeVolumeAnimation')),
   'right-cone-surface-area-3d': lazy(() => import('./RightConeSurfaceAreaAnimation')),
   'sphere-volume-3d': lazy(() => import('./SphereVolumeAnimation')),
+  'regular-triangular-prism-3d': lazy(() => import('./RegularTriangularPrismAnimation')),
   'function-2d': lazy(() => import('./LinearFunctionAnimation')),
   'quadratic-function-2d': lazy(() => import('./QuadraticFunctionAnimation')),
   'exponential-function-2d': lazy(() => import('./ExponentialFunctionAnimation')),

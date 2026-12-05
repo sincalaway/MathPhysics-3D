@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest';
+import { TopicSchema } from '../../types/topic';
+import { seniorRegularTriangularPrismTopic } from './regular-triangular-prism.topic';
+describe('正三棱柱专题数据', () => { it('schema、默认值、范围、来源和草稿状态正确', () => { const topic = TopicSchema.parse(seniorRegularTriangularPrismTopic); expect(topic.id).toBe('senior-regular-triangular-prism'); expect(topic.animationType).toBe('regular-triangular-prism-3d'); expect(topic.reviewStatus).toBe('draft'); expect(topic.lastReviewed).toBeNull(); expect(topic.parameters.map(p => p.initial)).toEqual([4, 6]); expect(topic.formulaLatex).toContain('2B+3sh'); expect(topic.exercises).toHaveLength(2); expect(topic.sources.map(s => s.url)).toEqual(expect.arrayContaining(['https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area', 'https://openstax.org/books/contemporary-mathematics/pages/10-formula-review'])); }); });

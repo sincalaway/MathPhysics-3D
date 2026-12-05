@@ -20,6 +20,7 @@ const explanationAnimationTypes = new Set<string>([
   'parabola-normals-from-point-2d',
   'ratio-allocation-2d',
   'decimal-integer-division-2d',
+  'regular-triangular-prism-3d',
 ]);
 
 function numberText(value: number, step = 1): string {
