@@ -1,3 +1,8 @@
+## 本地验收完成、待 Production 部署：高中数学古典概率
+新增 `senior-classical-probability-die`（`src/data/senior-math/classical-probability.topic.ts`）：只讨论一枚公平六面骰的一次投掷，样本空间 Ω={1,2,3,4,5,6}，事件 A={x∈Ω:x≥k}，k∈{1,…,6}。当且仅当结果等可能时使用 P(A)=|A|/|Ω|；例如 k=5 时 A={5,6}，概率为 2/6=1/3。专属 SVG 按阈值突出有利结果并逐项显示理论样本点；不声称是实际投掷频率，也不覆盖偏骰、复合事件、条件概率、独立性或统计推断。来源：[OpenStax Introductory Statistics 2e §3.1 Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)，用于核对样本空间、事件、等可能和古典概率规则，不用于中国教材年级映射。主题为 `draft`、`lastReviewed=null`，教材映射与教师/学科审核待完成。
+
+源码主题注册与覆盖索引本地核对为 94/94；全项目 94 条结构化记录，其中高中数学 10 条。严格 TypeScript 检查、Vitest 165 文件/1033 项、根路径 Production 构建、本地概率专题 E2E 6/6 和完整生产预览 E2E 370/370 均通过。Production 部署与线上核验信息待补录。
+
 ## 已发布并完成 Production 线上验证：二次函数导数专题键盘回归
 仅新增 `e2e/senior-quadratic-secant-tangent-derivative-keyboard.pw.ts` 三项测试：核对真实 Tab 次序、步长从负侧跨过 0 至正侧时的差商、割线与 Q 点及 SVG 可访问说明联动；检查 360px 窄屏横向查看、播放暂停、速度、进度与重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控及读屏仍待完成。
 

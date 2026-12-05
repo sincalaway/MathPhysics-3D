@@ -1,3 +1,8 @@
+## 本地验收完成、待 Production 部署：公平六面骰古典概率动画
+新增懒加载 `ClassicalProbabilityDieAnimation` 专属 SVG，展示六个骰面及等可能样本空间；阈值 k=1…6 改变事件 A={x:x≥k}，绿色标示全部有利结果，金色边框随逐结果进度移动。下方读数同步列出样本空间、事件集合、有利结果数/总数及既约概率；区域可聚焦并水平查看，SVG 提供事件、概率与当前进度的可访问名称。界面说明只有结果等可能时才可用有利结果数除以总数，且展示的是理论枚举而非实测频率。数学来源为 [OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)。组件与模型覆盖边界、阈值端点、动画进度、访问性文本及窄屏键盘交互。
+
+严格 TypeScript、Vitest 165 文件/1033 项、根路径 Production 构建、本地概率动画专题 E2E 6/6、完整根路径生产预览 E2E 370/370 均通过。源码动画注册与覆盖索引当前 94/94；主题仍为 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控与读屏检查待完成。Cloudflare Pages Production 部署与线上资源核验待补录。
+
 ## 已发布并完成 Production 线上验证：二次函数导数专题键盘回归
 仅新增 `e2e/senior-quadratic-secant-tangent-derivative-keyboard.pw.ts` 三项测试：核对真实 Tab 次序、步长从负侧跨过 0 至正侧时的差商、割线与 Q 点及 SVG 可访问说明联动；检查 360px 窄屏横向查看、播放暂停、速度、进度与重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控及读屏仍待完成。
 

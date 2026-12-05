@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArithmeticSequenceAnimation from './ArithmeticSequenceAnimation';
+import ClassicalProbabilityDieAnimation from './ClassicalProbabilityDieAnimation';
 import ExponentialFunctionAnimation from './ExponentialFunctionAnimation';
 import UnitCircleTrigAnimation from './UnitCircleTrigAnimation';
 import type { AnimationProps } from './types';
@@ -49,5 +50,12 @@ describe('阶段四高中数学专属动画', () => {
     expect(screen.getByText(/0 < a < 1，图像严格递减/)).toBeInTheDocument();
     rerender(<ExponentialFunctionAnimation {...baseProps} params={{ base: 4 }} progress={0.5} />);
     expect(screen.getByText('x = 0，y = 4^0 = 1')).toBeInTheDocument();
+  });
+
+  it('公平骰阈值事件同步显示六个样本结果与逐项浏览进度', () => {
+    render(<ClassicalProbabilityDieAnimation {...baseProps} params={{ threshold: 4 }} progress={0.5} />);
+    expect(screen.getByText('{4, 5, 6}')).toBeInTheDocument();
+    expect(screen.getByText('3/6 = 1/2')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /当前进度正在核查结果 4/ })).toBeInTheDocument();
   });
 });

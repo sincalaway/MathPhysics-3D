@@ -4,11 +4,11 @@ const topicPath = '/#/topic/senior-elastic-collision-1d';
 const title = '动量与动能守恒：一维理想弹性碰撞';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 93 条记录、8 条高中物理，并可进入弹性碰撞主题', async ({ page }) => {
+test('首页显示 94 条记录、8 条高中物理，并可进入弹性碰撞主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('93');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('94');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('08');
   await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批八项');
   const topicLink = page.locator('#senior-physics-catalog').getByRole('link', { name: title }).first();

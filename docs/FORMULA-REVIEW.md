@@ -1,3 +1,8 @@
+## 本地验收完成、待 Production 部署：古典概率与等可能结果
+本批只研究一枚公平六面骰的一次投掷：Ω={1,2,3,4,5,6}，六个结果等可能。阈值 k∈{1,2,3,4,5,6}，事件 A={x∈Ω:x≥k}={k,k+1,…,6}，因此有利结果数 |A|=7−k，总样本点数 |Ω|=6，且 P(A)=|A|/|Ω|=(7−k)/6。示例 k=5：A={5,6}，P(A)=2/6=1/3。计算模型保留有利数和总数并输出既约分数；一般概率关系仅在等可能条件满足时适用，不能直接套用于偏骰。动画枚举的是理论结果，不是重复实验频率；不覆盖复合事件、条件概率、独立性或统计推断。
+
+来源：[OpenStax Introductory Statistics 2e §3.1 Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)，核对样本空间、事件、等可能结果和有利结果数/总数的概率规则。该来源不用于中国教材年级映射；主题仍为 `draft`、`lastReviewed=null`，教师/学科审核未完成。边界、最简分数、阈值端点和主题审核字段已由单元测试覆盖。Production 部署与线上验证待补录。
+
 ## 已发布并完成 Production 线上验证：二次函数导数专题键盘回归
 仅新增 `e2e/senior-quadratic-secant-tangent-derivative-keyboard.pw.ts` 三项测试：核对真实 Tab 次序、步长从负侧跨过 0 至正侧时的差商、割线与 Q 点及 SVG 可访问说明联动；检查 360px 窄屏横向查看、播放暂停、速度、进度与重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控及读屏仍待完成。
 

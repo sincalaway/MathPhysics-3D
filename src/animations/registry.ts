@@ -44,6 +44,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'hyperbola-standard-form-2d': lazy(() => import('./HyperbolaStandardFormAnimation')),
   'parabola-standard-form-2d': lazy(() => import('./ParabolaStandardFormAnimation')),
   'quadratic-secant-tangent-2d': lazy(() => import('./QuadraticSecantTangentAnimation')),
+  'classical-probability-die-2d': lazy(() => import('./ClassicalProbabilityDieAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),

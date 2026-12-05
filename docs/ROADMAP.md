@@ -1,3 +1,9 @@
+## 已完成本地验收、待 Production 部署：高中数学等可能有限样本空间概率
+- 新增 `senior-classical-probability-die` 草稿主题与公平六面骰 SVG 动画：Ω={1,2,3,4,5,6}，事件 A={x∈Ω:x≥k}，k 为 1–6 的整数；仅在六个结果等可能时使用 P(A)=|A|/|Ω|。主题解释有利结果数和样本空间总数、最简分数，并明确理论枚举不是实测频率。参考 [OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)，仅用于核对概率概念，不证明中国教材模块/年级映射。保持 `draft`、`lastReviewed=null`，教材映射与教师/学科审核待核。
+- 全项目目前 94 条结构化记录、高中数学 10 条；源码主题 ID 与内容覆盖索引已核对 94/94。严格 TypeScript 通过；Vitest 165 个文件、1033/1033 项通过；`VITE_BASE_PATH=/ npm run build` 通过；本地概率专项 E2E 6/6、完整根路径 Production 预览 Chromium E2E 370/370 通过。构建保留依赖注释提示和既有大分块警告。
+- 当前应用代码尚待推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并部署到 Cloudflare Pages Production；线上 HTTP、主题专项与构建资源 SHA-256 结果待实测补录。
+- 下一有界候选：同一公平六面骰事件的互补事件与补事件概率关系；仍限制在单次投掷、等可能样本空间，不扩展到条件概率或复合试验。
+
 ## 已发布并完成 Production 线上验证：二次函数导数专题键盘回归
 仅新增 `e2e/senior-quadratic-secant-tangent-derivative-keyboard.pw.ts` 三项测试：核对真实 Tab 次序、步长从负侧跨过 0 至正侧时的差商、割线与 Q 点及 SVG 可访问说明联动；检查 360px 窄屏横向查看、播放暂停、速度、进度与重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控及读屏仍待完成。
 
