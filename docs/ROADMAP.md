@@ -1,3 +1,10 @@
+## 最新已发布 Production 草稿专题：三次独立公平抛硬币正面次数的累积分布函数
+
+- 新增 `senior-three-fair-coin-heads-cumulative`，固定 `n=3、p=1/2`。样本空间 8 个等可能有序结果；正面数 `X=0、1、2、3` 的 PMF 为 `1/8、3/8、3/8、1/8`。定义 `F_X(x)=P(X≤x)`，五段为 `x<0:0`、`0≤x<1:1/8`、`1≤x<2:1/2`、`2≤x<3:7/8`、`x≥3:1`，明确右连续及端点包含关系。来源：[Penn State STAT 414 §7.3](https://online.stat.psu.edu/stat414/Lesson07.html)、[OpenStax Introductory Statistics 2e 第 5 章复习](https://openstax.org/books/introductory-statistics-2e/pages/5-chapter-review) 和 [§4.1](https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable)；数值由项目推导，不声称中国教材映射或人工审核。主题保持 `draft`、`lastReviewed=null`。
+- 验收：严格 TypeScript、目标 Vitest 5 文件/65 项（65/65）、全量 Vitest 205 文件/1206 项（1206/1206）、本地 CDF 专项 5/5、完整根路径 Production 预览 Chromium E2E 488/488、根路径 Production 构建均通过；保留既有 Zod 注释警告与 >500 kB 分块警告。注册表 116 个唯一 ID、高中数学 32 条；覆盖归档 109/116，仍缺 7 个既有 ID。
+- 源码提交 `d4bc255c873655054223f3d66a3d49ac560ffc2d` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` **Production**、`main`、Source `d4bc255`，部署 ID `0cf00f32-56a8-4b2d-a7c5-0069c8f8eb1f`，上传 119、复用 70。正式页：[CDF 专题](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative)；部署别名：[CDF 专题](https://0cf00f32.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative)。正式域名与别名线上 Chromium 专项各 5/5、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地 Production 构建匹配：HTML `184ec2e6b146aa96d2f61cfd6b04028f9e38192d5cc26b3337ab3a0a272a1004`；主 JS `0049b9603593ea3c432cc3700463a571584ff3c213f7a19321e9040286541906`；动画 JS `06495dfdf96621d9bf9776f8f7e30e6cfb1de8e59d7495816790c092bbb170e3`。
+- 本专题归档后，按后续路线“圆锥曲线其余内容与立体几何”继续下一个不重复的有界专题：原点中心、坐标轴平行标准双曲线的离心率与半轴比关系；先核来源，再按小批次验证、归档与发布。
+
 ## 最新已发布 Production 草稿专题：三次独立公平抛硬币正面次数的理论方差与标准差
 
 - 新增 `senior-three-fair-coin-heads-variance`，固定 `n=3、p=1/2`。正面次数 `X=0、1、2、3` 的概率为 `1/8、3/8、3/8、1/8`，`E(X)=3/2`；四项平方离差贡献 `9/32、3/32、3/32、9/32` 相加得 `Var(X)=24/32=3/4`，`σ=√3/2≈0.8660`。二项公式 `np(1−p)=3/4` 只作交叉核验；不使用样本方差 `n−1` 分母，也不推广其他参数。理论均值和标准差不是单次结果。

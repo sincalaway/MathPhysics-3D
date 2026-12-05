@@ -1,3 +1,25 @@
+## 最新已发布 Production 草稿公式复核：三次独立公平抛硬币正面次数的累积分布函数
+
+对应专题 ID：`senior-three-fair-coin-heads-cumulative`。
+
+固定三次相互独立、正面概率均为 `1/2` 的抛掷。八个等可能有序结果按正面次数 `X` 分组：`X=0` 有 `TTT` 1 项，`X=1` 有 `HTT、THT、TTH` 3 项，`X=2` 有 `HHT、HTH、THH` 3 项，`X=3` 有 `HHH` 1 项。因此 `P(X=0,1,2,3)=1/8、3/8、3/8、1/8`，总和为 1。
+
+累积分布函数定义为 `F_X(x)=P(X≤x)`。由于 `X` 仅取整数 `0、1、2、3`，任意实数阈值的分段结果是：
+
+- `x<0`：没有可能值满足 `X≤x`，故 `F_X(x)=0`；
+- `0≤x<1`：只有 `X=0`，故 `F_X(x)=1/8`；
+- `1≤x<2`：包含 `X=0,1`，故 `F_X(x)=1/8+3/8=4/8=1/2`；
+- `2≤x<3`：包含 `X=0,1,2`，故 `F_X(x)=1/8+3/8+3/8=7/8`；
+- `x≥3`：包含全部支持集，故 `F_X(x)=1`。
+
+整数端点的值分别为 `F_X(0)=1/8`、`F_X(1)=1/2`、`F_X(2)=7/8`、`F_X(3)=1`。每个跳跃右端点包含新增概率质量，所以 CDF 右连续、单调不减，始终位于 `[0,1]`，并在两端趋于 0 与 1。练习明确区分 `P(X≤a)` 与 `P(X<a)`。本专题限定固定 `n=3、p=1/2`，不做任意参数计算器。
+
+CDF 定义及端点语义参考 [Penn State STAT 414 Lesson 7 §7.3](https://online.stat.psu.edu/stat414/Lesson07.html)；一般 CDF 定义交叉参考 [OpenStax Introductory Statistics 2e 第 5 章复习](https://openstax.org/books/introductory-statistics-2e/pages/5-chapter-review)；离散 PMF 条件参考 [OpenStax §4.1](https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable)。来源只支持一般定义和 PMF 约束，固定硬币样本空间与所有分段数值均为项目从 PMF 独立推导；不声称来源原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+复核记录：严格 TypeScript、目标 Vitest 5 文件/65 项（65/65）、全量 Vitest 205 文件/1206 项（1206/1206）、本地 CDF Chromium E2E 5/5、完整根路径 Production 预览 Chromium E2E 488/488 与根路径 Production 构建全部通过。项目注册表 116 个唯一 ID、高中数学 32 条；覆盖归档 109/116，7 个既有 ID 仍未列入。保留既有 Zod 注释警告与 >500 kB 分块警告。
+
+源码提交 `d4bc255c873655054223f3d66a3d49ac560ffc2d` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `d4bc255`、部署 ID `0cf00f32-56a8-4b2d-a7c5-0069c8f8eb1f`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative) 与[部署别名](https://0cf00f32.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative)线上 Chromium 专项各 5/5、0 失败。两端 HTML、主 JS、CDF 动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地 Production 构建一致：HTML `184ec2e6b146aa96d2f61cfd6b04028f9e38192d5cc26b3337ab3a0a272a1004`；主 JS `0049b9603593ea3c432cc3700463a571584ff3c213f7a19321e9040286541906`；动画 JS `06495dfdf96621d9bf9776f8f7e30e6cfb1de8e59d7495816790c092bbb170e3`。
+
 ## 最新已发布 Production 草稿公式复核：高中数学三次独立公平抛硬币正面次数的理论方差与标准差
 
 对应专题 ID：`senior-three-fair-coin-heads-variance`。

@@ -1,3 +1,11 @@
+## 最新已发布 Production 草稿动画：高中数学三次独立公平抛硬币正面次数 CDF SVG
+
+对应专题 ID：`senior-three-fair-coin-heads-cumulative`。新增懒加载 `ThreeFairCoinHeadsCumulativeAnimation` 专属 SVG，确定性展示 8 个有序硬币结果，按正面数 `X=0、1、2、3` 聚合，并列出各跳跃的累计样本数 `1、4、7、8` 与精确 CDF 值 `1/8、1/2、7/8、1`。舞台同时提供全部五个实数区间：`x<0`、`0≤x<1`、`1≤x<2`、`2≤x<3`、`x≥3`。动画不模拟真实投掷或显示实测频率；进度只代表讲解状态。
+
+交互和可访问性覆盖进度 Home/End 与方向键、播放/暂停/重置、可访问 SVG 说明、严格小于与 `≤` 练习，以及 320px 下页面无横向溢出、动画舞台可聚焦并由方向键横向查看。目标 Vitest 5 个文件/65 项（65/65）；CDF 本地 Chromium 专项 5/5；完整根路径 Production 预览 Chromium E2E 488/488；严格 TypeScript 与根路径 Production 构建通过。全项目 Vitest 205 文件/1206 项（1206/1206）。保留既有 Zod 注释警告与 >500 kB 分块警告。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控和读屏验收尚未完成。
+
+源码提交 `d4bc255c873655054223f3d66a3d49ac560ffc2d` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `d4bc255`、部署 ID `0cf00f32-56a8-4b2d-a7c5-0069c8f8eb1f`；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative)，[部署别名主题页](https://0cf00f32.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-cumulative)。正式域名和别名线上 Chromium CDF 专项各 5/5、0 失败；两端 HTML、主 JS、CDF 动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建相同：HTML `184ec2e6b146aa96d2f61cfd6b04028f9e38192d5cc26b3337ab3a0a272a1004`；主 JS `0049b9603593ea3c432cc3700463a571584ff3c213f7a19321e9040286541906`；动画 JS `06495dfdf96621d9bf9776f8f7e30e6cfb1de8e59d7495816790c092bbb170e3`。主题动画及发布流程的依据分别归档于 [公式复核](FORMULA-REVIEW.md) 与 [路线图](ROADMAP.md)。
+
 ## 最新已发布 Production 草稿动画：高中数学三次独立公平抛硬币方差与标准差 SVG
 
 对应专题 ID：`senior-three-fair-coin-heads-variance`。新增懒加载 `ThreeFairCoinHeadsVarianceAnimation` 专属 SVG；背景展示 8 个等可能有序结果，按正面数 `X=0、1、2、3` 聚合为四组，显示概率 `1/8、3/8、3/8、1/8`、理论均值 `E(X)=3/2` 和平方离差贡献 `9/32、3/32、3/32、9/32`。贡献逐项累加到 `24/32=3/4=0.75`，末端显示 `σ=√3/2≈0.8660`，并以 `3×1/2×1/2=3/4` 交叉核验。动画是确定性理论计算，不模拟投掷或实测频率；进度代表讲解步骤，不代表物理时间。
