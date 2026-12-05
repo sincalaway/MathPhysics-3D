@@ -1,9 +1,8 @@
-## 本轮动画覆盖：高中数学公平六面骰离散随机变量期望值（待验收）
+## 已发布并完成线上验证：高中数学公平六面骰离散随机变量期望值动画
 新增懒加载 `FairDieExpectedValueAnimation` 专属 SVG：按 `1,2,3,4,5,6` 六种等可能结果逐项显示 `x`、`P(X=x)=1/6` 与贡献 `xP(X=x)`，再逐项累加到 `E(X)=21/6=3.5`。画面明确 `3.5` 仅为长期理论平均，单掷不会得到该数，有限次不保证平均值恰为 `3.5`；播放是确定性的理论累加，不是随机投掷模拟或频率实验。
 
-主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏未完成。当前全项目 99 条结构化记录，其中高中数学 15 条。严格 TypeScript 通过；Vitest 首轮 1069 通过、3 失败（旧总数断言未更新），修正后 172 文件、1072/1072 通过；新专题开发 E2E 首两轮均 4/5（断言问题），修复后 5/5；Production 根路径构建成功；完整生产预览 E2E 410/410 通过、0 失败。构建保留既有 Zod 注释及大分块警告。本轮仅修改指定文档，尚未提交、推送、部署或线上验证。
-
-定义和解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；公平骰为项目自建示例，不据此声称中国教材映射。
+主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏未完成。当前全项目 99 条结构化记录，其中高中数学 15 条。严格 TypeScript、Vitest 172 文件/1072 项、完整生产预览 E2E 410/410 均通过；正式域名和部署别名线上专项各 5/5、0 失败。构建保留既有 Zod 注释及大分块警告。定义和解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；公平骰为项目自建示例，不据此声称中国教材映射。
+提交 `66274a6f55b2dd736f62cc37da883cb805a0fa0b` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 `ba0f4e95-8243-4463-9674-83fe5e823dbf`（分支 `main`、源提交 `66274a6`；上传 0、复用 166 个文件）；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-die-expected-value)与[部署别名](https://ba0f4e95.mathphysics-3d.pages.dev/#/topic/senior-die-expected-value)专项各 5/5。首次尝试 `32fb2854-8744-42c2-a347-b91d14198fac` 为 Failure、错误为 Unknown internal error，别名 HTTP 404；确认未替换正式站后重试成功。两端 HTML、主 JS、动画 JS 六次 GET 全部 HTTP 200，SHA-256 与本地构建匹配：HTML `95592bee34a8b748051d3fd39e0bdddd66b5d61baa3e0391c3c1ba06678c1b0b`；主 JS `43d6239aba67283ec976e68d6c2122a60799a91cc77bb9cf444f58fd75cdc45d`；动画 JS `8f649614d6d76b0d0233e6ecd7434dab061a1f1c13d4dc6ec7e86a36b81e863b`。
 
 ## 已发布并完成线上验证：独立公平硬币投掷的四结果 SVG
 新增懒加载 `IndependentEventsCoinTossesAnimation`：2×2 网格显示 HH、HT、TH、TT，标识 A、B 及交集，联动集合和精确概率读数；白色描边按播放进度浏览既有结果，不采样、不模拟频率。舞台区域可聚焦和水平滚动，SVG 有含公式与当前结果的可访问名称。专项覆盖首页数量与草稿、事件成员、概率和假设、进度端点、320px 键盘滚动、播放暂停重置及练习。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
