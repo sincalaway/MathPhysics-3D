@@ -107,7 +107,7 @@ const animationLabels: Record<AnimationType, string> = {
   'simple-line-chart-2d': '按时间观察数据变化的折线图',
   'function-2d': '2D 函数图像',
   'quadratic-function-2d': '二次函数图像与参数',
-  'exponential-function-2d': '指数函数增长图像',
+  'exponential-function-2d': '指数函数增长与衰减图像',
   'physics-motion': '运动过程模拟',
   'fraction-model-2d': '分数条形模型',
   'decimal-number-line-2d': '小数数轴定位',

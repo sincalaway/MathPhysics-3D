@@ -35,15 +35,18 @@ describe('阶段四高中数学专属动画', () => {
     expect(screen.getByText('S₅ = 5 × (2 + 14) ÷ 2 = 40')).toBeInTheDocument();
   });
 
-  it('指数函数在不同底数和进度边界显示正确函数值与增长范围声明', () => {
+  it('指数函数在增长与衰减底数和进度边界显示正确函数值与分类声明', () => {
     render(<ExponentialFunctionAnimation {...baseProps} params={{ base: 3 }} progress={1} />);
     expect(screen.getByRole('img', { name: /指数函数 y 等于 3 的 x 次方；当前 x 2，函数值 9/ })).toBeInTheDocument();
     expect(screen.getByText('x = 2，y = 3^2 = 9')).toBeInTheDocument();
     expect(screen.getByText('100% · 到达本演示区间右端 x = 2')).toBeInTheDocument();
-    expect(screen.getByText(/一般数学定义：a > 0 且 a ≠ 1/)).toBeInTheDocument();
-    const { rerender } = render(<ExponentialFunctionAnimation {...baseProps} params={{ base: 2 }} progress={0} />);
-    expect(screen.getByRole('img', { name: /底数 2 大于 1/ })).toBeInTheDocument();
-    expect(screen.getByText('x = -2，y = 2^-2 = 0.25')).toBeInTheDocument();
+    expect(screen.getByText(/一般定义要求 a > 0 且 a ≠ 1/)).toBeInTheDocument();
+    const { rerender } = render(<ExponentialFunctionAnimation {...baseProps} params={{ base: 0.25 }} progress={0} />);
+    expect(screen.getByRole('img', { name: /底数 0\.25 在 0 与 1 之间，图像严格递减/ })).toBeInTheDocument();
+    expect(screen.getByText('x = -2，y = 0.25^-2 = 16')).toBeInTheDocument();
+    rerender(<ExponentialFunctionAnimation {...baseProps} params={{ base: 0.5 }} progress={0.5} />);
+    expect(screen.getByText('x = 0，y = 0.5^0 = 1')).toBeInTheDocument();
+    expect(screen.getByText(/0 < a < 1，图像严格递减/)).toBeInTheDocument();
     rerender(<ExponentialFunctionAnimation {...baseProps} params={{ base: 4 }} progress={0.5} />);
     expect(screen.getByText('x = 0，y = 4^0 = 1')).toBeInTheDocument();
   });
