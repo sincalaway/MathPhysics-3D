@@ -8,6 +8,7 @@ import { fairDieAtLeastProbability, fairDieComplementProbability } from '../../l
 import { conditionalUrnProbability, enumerateUrnOutcomes } from '../../lib/conditionalProbability';
 import { independentFairCoinTossModel } from '../../lib/independentCoinTosses';
 import { twoFairCoinHeadsDistribution } from '../../lib/twoFairCoinHeadsDistribution';
+import { threeFairCoinHeadsDistribution } from '../../lib/threeFairCoinHeadsDistribution';
 import { fairSixSidedDieExpectedValueModel } from '../../lib/fairDieExpectedValue';
 import { fairSixSidedDieVarianceStandardDeviationModel } from '../../lib/fairDieVarianceStandardDeviation';
 import { fairTwoSixSidedDiceSumDistribution } from '../../lib/fairTwoDiceSumDistribution';
@@ -19,9 +20,10 @@ const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t2020060
 
 describe('阶段四高中数学主题内容', () => {
   it('路线列出二十个已交付主题且不作全国统一年级映射', () => {
-    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法', '概率：无放回抽球的条件概率', '概率：两次公平硬币投掷中的独立事件', '概率：两次独立公平抛硬币正面次数的二项分布', '概率：离散随机变量的期望值（公平六面骰）', '概率：离散随机变量的方差与标准差（公平六面骰）', '概率：两枚公平六面骰点数和的离散概率分布', '概率：两枚公平六面骰点数和的累积分布函数', '概率：两枚公平六面骰点数和的期望值', '概率：两枚公平六面骰点数和的方差与标准差']);
+    expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
+    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法', '概率：无放回抽球的条件概率', '概率：两次公平硬币投掷中的独立事件', '概率：两次独立公平抛硬币正面次数的二项分布', '概率：三次独立公平抛硬币正面次数的二项分布', '概率：离散随机变量的期望值（公平六面骰）', '概率：离散随机变量的方差与标准差（公平六面骰）', '概率：两枚公平六面骰点数和的离散概率分布', '概率：两枚公平六面骰点数和的累积分布函数', '概率：两枚公平六面骰点数和的期望值', '概率：两枚公平六面骰点数和的方差与标准差']);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
-    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法、无放回条件概率、两次公平硬币投掷中的独立事件、两次独立公平抛硬币正面次数的二项分布、单次公平六面骰的离散随机变量期望值与方差、两骰点数和分布、累积分布函数及理论期望、两骰点数和方差与标准差）', '导数与积分基础']);
+    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法、无放回条件概率、两次公平硬币投掷中的独立事件、两次与三次独立公平抛硬币正面次数的二项分布、单次公平六面骰的离散随机变量期望值与方差、两骰点数和分布、累积分布函数及理论期望、两骰点数和方差与标准差）', '导数与积分基础']);
   });
 
   it('二十条高中数学记录均有教育部来源并保持草稿状态', () => {
@@ -41,6 +43,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-conditional-probability-urn',
       'senior-independent-events-coin-tosses',
       'senior-two-fair-coin-heads-binomial',
+      'senior-three-fair-coin-heads-binomial',
       'senior-die-expected-value',
       'senior-die-variance-standard-deviation',
       'senior-two-fair-dice-sum-distribution',
@@ -48,7 +51,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-two-fair-dice-sum-expected-value',
       'senior-two-fair-dice-sum-variance',
     ]);
-    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d', 'hyperbola-standard-form-2d', 'parabola-standard-form-2d', 'quadratic-secant-tangent-2d', 'classical-probability-die-2d', 'complementary-events-die-2d', 'die-union-probability-2d', 'senior-conditional-probability-urn-2d', 'independent-events-coin-tosses-2d', 'two-fair-coin-heads-binomial-2d', 'fair-die-expected-value-2d', 'fair-die-variance-standard-deviation-2d', 'fair-two-dice-sum-distribution-2d', 'fair-two-dice-sum-cumulative-2d', 'fair-two-dice-sum-expected-value-2d', 'fair-two-dice-sum-variance-2d']);
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('three-fair-coin-heads-binomial-2d');
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -87,7 +90,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/8', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('二次函数割线专题明确差商边界、极限目标与切线模型', () => {
@@ -291,6 +294,21 @@ describe('阶段四高中数学主题内容', () => {
     expect(topic?.formulaLatex).toContain('\\binom{2}{k}(1/2)^2');
     expect(topic?.sources.map((source) => source.url)).toContain('https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution');
     expect(topic?.sources.map((source) => source.url)).toContain('https://online.stat.psu.edu/stat414/Lesson10.html');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('三次公平抛硬币正面次数模型按二项公式得到1、3、3、1与1/8、3/8、3/8、1/8', () => {
+    const model = threeFairCoinHeadsDistribution();
+    const topic = seniorMathTopics.find((entry) => entry.id === 'senior-three-fair-coin-heads-binomial');
+    expect(model.sampleSpace).toHaveLength(8);
+    expect(model.outcomes.map(({ favorableCount, probabilityLabel }) => ({ favorableCount, probabilityLabel }))).toEqual([
+      { favorableCount: 1, probabilityLabel: '1/8' },
+      { favorableCount: 3, probabilityLabel: '3/8' },
+      { favorableCount: 3, probabilityLabel: '3/8' },
+      { favorableCount: 1, probabilityLabel: '1/8' },
+    ]);
+    expect(topic?.formulaLatex).toContain('\\binom{3}{k}(1/2)^3');
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

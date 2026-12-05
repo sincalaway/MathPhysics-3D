@@ -1,3 +1,8 @@
+## 最新草稿批次：高中数学三次独立公平抛硬币正面次数的二项分布
+- 新增 `senior-three-fair-coin-heads-binomial`：固定 `n=3、p=1/2`，8 个等可能有序结果 `HHH、HHT、HTH、THH、HTT、THT、TTH、TTT` 各为 `1/8`；按正面次数 `X` 聚合后，`X=0,1,2,3` 的计数为 `1,3,3,1`，概率为 `1/8、3/8、3/8、1/8`，并用 `P(X=k)=C(3,k)(1/2)^3` 表示。该专题只研究正面次数分布，不扩展参数化，也不复述 A/B 独立事件判据。
+- [OpenStax Introductory Statistics 2e §4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅用于一般二项分布定义和独立 Bernoulli 前提核对；本例的 8 项枚举、计数、概率与动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、真实触控、读屏和学科审核待核。
+- 专属动画展示四组概率柱、8 项组合、进度与分组高亮，并支持键盘、播放、暂停和重置。专题 E2E 4/4、目标单测 34/34、严格 TypeScript（tsc）和根路径 Production 构建通过；最终 Vitest 185 个文件、1127/1127 通过；完整 Production 预览 Chromium E2E 443/443 通过（该全量运行先于后加的标签布局断言），随后加入真实文本框不重叠断言并以专题复测 4/4 通过。项目当前总数 106、高中数学 22；本批部署、线上专项和线上资源哈希尚未核实，不宣称已部署或线上通过。此前二次硬币批的线上结果单独归档。
+
 ## 最新草稿批次：高中数学两次独立公平抛硬币正面次数的二项分布
 - 新增 `senior-two-fair-coin-heads-binomial`：固定两次独立公平抛硬币 `n=2、p=1/2`，保留顺序的 `Ω={HH,HT,TH,TT}` 四项各为 `1/4`；按正面次数 `X` 聚合后，`X=0,1,2` 的计数为 `1,2,1`，概率为 `1/4、1/2、1/4`，并用 `P(X=k)=C(2,k)(1/2)^2` 表示。它不同于已有独立事件主题：本批研究随机变量 `X` 的离散概率质量，不研究 A/B 交集、条件概率或独立判据。
 - 仅以 [OpenStax Introductory Statistics 2e §4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 核对二项分布定义和独立性前提；四结果、计数和动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、真实触控、读屏和学科审核待核。

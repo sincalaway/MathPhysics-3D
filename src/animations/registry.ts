@@ -50,6 +50,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-conditional-probability-urn-2d': lazy(() => import('./SeniorConditionalProbabilityUrnAnimation')),
   'independent-events-coin-tosses-2d': lazy(() => import('./IndependentEventsCoinTossesAnimation')),
   'two-fair-coin-heads-binomial-2d': lazy(() => import('./TwoFairCoinHeadsDistributionAnimation')),
+  'three-fair-coin-heads-binomial-2d': lazy(() => import('./ThreeFairCoinHeadsDistributionAnimation')),
   'fair-die-expected-value-2d': lazy(() => import('./FairDieExpectedValueAnimation')),
   'fair-die-variance-standard-deviation-2d': lazy(() => import('./FairDieVarianceStandardDeviationAnimation')),
   'fair-two-dice-sum-distribution-2d': lazy(() => import('./FairTwoDiceSumDistributionAnimation')),

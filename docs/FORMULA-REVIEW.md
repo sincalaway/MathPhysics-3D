@@ -1,3 +1,15 @@
+## 最新草稿公式复核：高中数学三次独立公平抛硬币正面次数的二项分布
+对应专题 ID：`senior-three-fair-coin-heads-binomial`。
+固定三次相互独立且每次正面概率 `p=1/2` 的抛掷，`n=3`。保留顺序的样本空间为 `Ω={HHH,HHT,HTH,THH,HTT,THT,TTH,TTT}`，共 8 个等可能结果，各有概率 `1/8`。令 `X` 为三次中的正面次数，则 `X=0,1,2,3` 的有序结果计数分别为 `1,3,3,1`，对应概率分别为 `1/8、3/8、3/8、1/8`。
+
+`P(X=k)=C(3,k)(1/2)^k(1/2)^(3-k)=C(3,k)(1/2)^3,\quad k=0,1,2,3`。
+
+逐项为 `P(X=0)=1/8`、`P(X=1)=3/8`、`P(X=2)=3/8`、`P(X=3)=1/8`，总和为 `1`。组合系数和参数只用于固定 `n=3、p=1/2` 的本例；不扩展任意 `n`、任意 `p` 的参数化计算器，也不把本条误写成事件独立判据。
+
+[OpenStax Introductory Statistics 2e §4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅作二项分布定义、固定试验次数、成功概率和独立 Bernoulli 条件的交叉核对；Ω、分组计数和完整算例为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材/学科人工审核、真实触控和读屏待完成。
+
+复核记录：项目注册表共 106 个唯一主题 ID、高中数学 22。严格 TypeScript、根路径 Production 构建通过；最终 Vitest 185 个文件、1127/1127 通过；完整 Production 预览 Chromium E2E 443/443 通过（运行先于后加的标签布局断言），随后含真实文本框不重叠断言的专题复测 4/4 通过，目标单测 34/34。此批 Production 部署、线上专项和线上资源哈希尚未核实；不宣称线上通过。
+
 ## 最新草稿公式复核：高中数学两次独立公平抛硬币正面次数的二项分布
 令两次抛掷相互独立且每次正面概率为 `p=1/2`，固定试验次数 `n=2`。保留顺序的样本空间为 `Ω={HH,HT,TH,TT}`，公平与独立使四个结果各有概率 `1/4`。令 `X` 为两次中正面的次数，则 `TT`、`HT/TH`、`HH` 分别对应 `X=0、1、2`，计数为 `1、2、1`，故
 
