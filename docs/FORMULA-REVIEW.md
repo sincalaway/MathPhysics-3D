@@ -1,4 +1,11 @@
 # 公式审核清单
+## 已发布：高中数学复数的代数形式与复平面
+关系记录：`i²=−1`；`z=a+bi`（`a,b∈R`）；`Re(z)=a`，`Im(z)=b`（虚部是系数 `b`，不是 `bi`）；复平面点为 `(a,b)`；共轭 `z̄=a−bi`；模长 `|z|=√(a²+b²)`，且 `z·z̄=|z|²`。分类条件分别为 `a=b=0`（零）、`b=0,a≠0`（纯实）、`a=0,b≠0`（纯虚）和 `a≠0,b≠0`（一般复数）。默认 `3+4i` 对应 `(3,4)`、共轭 `3−4i`、模长 5。整数滑块 −5 至 5 和 SVG 图窗仅为交互演示范围，不限制实数系数的一般定义；非整数结果以“≈”标示。
+
+数学关系参考 [OpenStax College Algebra 2e §2.4 Complex Numbers](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5 Polar Form of Complex Numbers](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)。教育部普通高中课程标准通知只作课程背景，未证明教材版本、模块或年级映射。该记录为 `draft`、`lastReviewed=null`，教师/学科审核待完成。严格 TypeScript、Vitest 155 文件/978 项、根路径构建、完整生产预览 E2E 338/338 均通过；复数专项本地及线上两端各 4/4。
+
+功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`、源提交 `80731a9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)，[部署别名主题页](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)）；两端 HTML、主 JS、复数动画 JS 共六个 GET 均 HTTP 200，SHA-256 与本地构建一致：HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`。
+
 ## 已发布：高中数学平面向量数量积
 记录的核心关系为 `u=(a,b), v=(c,d), u·v=ac+bd`；当 u、v 均非零时，`u·v=|u||v|cosθ`，夹角 θ∈[0°,180°]，并有 `|u|=√(a²+b²)`、`|v|=√(c²+d²)`。若两向量非零且点积为 0，则 θ=90°、两向量垂直；零向量仍适用分量点积公式，但角度关系无定义，不能用点积为零单独宣称垂直。实现对计算 arccos 的浮点比值裁剪到 [−1,1]；演示整数输入的共线边界用二维行列式判别，避免舍入误判；近似读数明确写“≈”。
 数学来源：[OpenStax Precalculus 2e · Vectors](https://openstax.org/books/precalculus-2e/pages/8-8-vectors)；[OpenStax Calculus Volume 3 · The Dot Product](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product)。[教育部高中课程标准印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)仅提供课程背景，不作为教材模块/年级映射或学科审核证明。主题仍为 `draft`、`lastReviewed=null`；尚待教师/学科专家复核。严格 TypeScript、Vitest 153 文件/965 项、根路径构建和完整生产预览 Chromium E2E 334/334 通过。
@@ -399,7 +406,7 @@
 
 ## 当前结论
 
-较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 86 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 2 条、初中物理 44 条、高中物理 8 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。所有记录的 `lastReviewed` 仍为空。
+较早历史快照曾记录 59 条结构化知识；不代表当前统计。当前共 89 条记录，均为 `draft`，没有任何条目达到 `checked` 或 `verified`：小学数学 28 条、初中数学 4 条、高中数学 5 条、初中物理 44 条、高中物理 8 条，工程演示 0 条；原匀速直线运动工程示例已迁入小学数学。自动化检查仅说明代码和数值一致性，不等同于教材版本核验、课程模块映射或教师/学科专家审查。所有记录的 `lastReviewed` 仍为空。
 
 课程来源：小学与初中数学目录按教育部[《义务教育数学课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)组织；阶段五初中物理也参照同一版《义务教育课程方案和课程标准》中的物理课程标准。以上仅作课程范围参照，具体知识点、教材版本、年级和单元映射仍需逐项核对。高中数学版本参考[教育部普通高中课程标准（2017年版2020年修订）印发通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。阶段六物理另记录了[华南师范大学课程教材研究所的 2017 版 2025 年修订信息页](https://pmc.scnu.edu.cn/a/20251127/25.html)作为版本提示，但它不是课程标准原文；教育部 2020 年印发通知只对应 2017 版 2020 年修订，课程模块映射仍待依据标准原文核实。
 
@@ -458,6 +465,9 @@
 | `junior-quadratic-function` | `y=ax²+bx+c`（a≠0）；`x=-b/(2a)`；`Δ=b²−4ac` | a≠0 才是二次函数；Δ>0/＝0/<0 对应 2/1/0 个实数零点；a=0 时退化为一次或常值函数，顶点/对称轴/二次判别式不适用；OpenStax 关系参考，不用于中国教材映射 | 草稿 |
 | `senior-unit-circle-trigonometry` | `P=(cos θ, sin θ)`；`cos²θ + sin²θ = 1` | θ 控件用角度制 0°–360°；计算换算为弧度；点在单位圆上，横纵坐标分别为余弦、正弦 | 草稿 |
 | `senior-arithmetic-sequence` | `aₙ=a₁+(n−1)d`；`Sₙ=n(a₁+aₙ)/2` | d 为相邻项的恒定差，n 为正整数；演示首项、公差取正整数，项数限 4–10，不是公式本身的限制 | 草稿 |
+| `senior-exponential-function-growth` | `y=aˣ`；`a>0、a≠1` | 指数函数一般定义域为实数；a>1 时递增，0<a<1 时递减；底数按钮和图窗是动画演示值，不是一般定义限制 | 草稿 |
+| `senior-plane-vector-dot-product` | `u=(a,b)、v=(c,d)`；`u·v=ac+bd`；非零向量 `u·v=|u||v|cosθ` | 分量点积适用于零向量；夹角只对非零向量定义；两个向量非零且点积为零才判垂直 | 草稿 |
+| `senior-complex-plane` | `i²=−1`；`z=a+bi`；`Re(z)=a`、`Im(z)=b`；`z̄=a−bi`；`|z|=√(a²+b²)` | `a,b∈R`；虚部是系数 b；复平面点 `(a,b)`；分类条件与演示范围说明见上文 | 草稿 |
 | `junior-free-fall` | `h=½gt²`；`v=gt` | 仅限物体从静止释放、竖直向下为正且空气阻力可忽略的近地面匀加速模型；`g=9.8 m/s²` 为代表值，`t≥0` 且输入/结果需有限；动画 `t=0–4 s` 是演示范围，不是公式定义限制；不适用于任意初速度，也不模拟地面、碰撞、反弹或真实实验计时。默认 `t=2 s` 得 `h=19.6 m、v=19.6 m/s`。来源：[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)；课程范围参考[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；年级/教材映射与学科审核待核 | 草稿 |
 | `junior-vertical-upward-throw` | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 向上为正、`v₀>0`、近地恒定正值 `g`、忽略空气阻力；主题只定义上升域 `0≤t≤v₀/g`。最高点 `v=0` 但 `a=−g` 仍向下；`h` 相对抛出位置，不表示离地高度。默认 `v₀=20 m/s、g=9.8 m/s²→t_apex≈2.04 s、h_max≈20.41 m`；输入范围仅为动画示例，不限制公式。来源 OpenStax College Physics 2e §2.5/§2.7；教育部课程标准仅作课程范围参照；具体年级/教材映射与学科审核未完成 | 草稿 |
 | `junior-vertical-upward-descent` | `a=−g`；`h=hmax−½gτ²`；`v=−gτ` | 向上为正、以最高点为 `τ=0`、`v₀>0`、近地恒定正值 `g`、忽略空气阻力；主题只定义下降域 `0≤τ≤v₀/g`，且 `hmax=v₀²/(2g)`。在 `τ=v₀/g` 时回到抛出高度、速度为 `−v₀`；不含地面、碰撞或反弹。具体年级/教材映射与课程/学科审核未完成；记录为 `draft`、`lastReviewed=null` | 草稿 |

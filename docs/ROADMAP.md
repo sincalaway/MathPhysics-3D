@@ -1,9 +1,16 @@
 # 开发路线图
+## 已发布：高中数学复数的代数形式与复平面
+- 新增 `senior-complex-plane` 专属二维 SVG 交互：以 `z=a+bi` 映射 `(a,b)`，显示实部 `a`、虚部系数 `b`、共轭 `a−bi`、模长 `√(a²+b²)`，并区分零、纯实、纯虚和一般复数。滑块整数范围 −5 至 5 仅为演示范围；非整数模长标“≈”。默认 `3+4i` 对应 `(3,4)`、共轭 `3−4i`、模长 5。
+- 关系参考 [OpenStax College Algebra 2e §2.4](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)；教育部普通高中课程标准通知只作课程背景引用。主题保留 `draft`、`lastReviewed=null`，教材版本、模块、年级映射与教师/学科审核待核。
+- 严格 TypeScript、Vitest 155 文件/978 项、根路径 Production 构建和完整根路径生产预览 Chromium E2E 338/338 通过；复数专项本地 4/4，正式域名及部署别名线上专项各 4/4。
+- 功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`，Production、分支 `main`、源提交 `80731a9`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)及[部署别名主题页](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)。两端 HTML、主 JS、复数动画 JS 共六次 GET 均 HTTP 200，三项文件 SHA-256 均与根路径构建一致（HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`）。
+- 高中数学已实现 5 项；本批后按 `laterAreas` 继续“圆锥曲线与立体几何”，仍逐批开发、不一次补齐。自动测试不代替学科审核、真机或屏幕阅读器检查。
+
 ## 已发布：高中数学平面向量坐标与数量积
 - 新增 `senior-plane-vector-dot-product` 专属交互：调节 u、v 的四个整数分量（各限 −5 至 5），同步观察向量图、u·v、长度、非零向量夹角及垂直关系。该分量范围和 SVG 图窗仅是演示约束；零向量点积仍可算，但角度未定义、不能据此称垂直；共线特殊角用整数行列式精确识别，浮点 arccos 输入裁剪至 [−1,1]，近似值标“≈”。
 - 数学参考为 [OpenStax Precalculus 2e §8.8](https://openstax.org/books/precalculus-2e/pages/8-8-vectors) 和 [OpenStax Calculus Volume 3 §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product)；教育部课程标准通知只作高中课程背景引用，不声称完成中国教材模块/年级映射。内容保留 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、Vitest 153 文件/965 项、根路径 Production 构建及完整生产预览 Chromium E2E 334/334 均已通过（向量专项 4/4）。
-- 下一有界批次按高中数学 `laterAreas` 顺序从复数基础开始：代数形式、复平面、共轭与模长，课程映射及学科审核仍需人工核验。
+- 本向量批次之后按路线图规划的复数专题已完成，见本文顶部最新批次记录；课程映射和学科审核仍需人工核验。
 
 功能提交 `10c3b94383a23ce9353acad005dbf30afe35d351` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages 部署 ID `5bbee5b9-9fc6-40df-9045-2b9ff2aa1b89`，环境 Production、分支 `main`、源提交 `10c3b94`，154 个文件中上传 91 个、复用 63 个。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-plane-vector-dot-product)和[部署别名主题页](https://5bbee5b9.mathphysics-3d.pages.dev/#/topic/senior-plane-vector-dot-product)的向量专项 Chromium 各 4 通过、0 失败。两地址的 HTML、主 JS、向量动画 JS 共六次 GET 均为 HTTP 200，SHA-256 分别与该提交的本地根路径构建一致（HTML `813e3c5507c46100d0f62fbd4571d283ff18fecf8f622dfd11d0d2c4e2c3c8f7`；主 JS `390d44f1024cb2ec1d3ebf82ad181a3fef342e19236c5e066f0366e633ea69b1`；动画 JS `2fbc6ae0df2b9d3799bf18ed51ddf4091301f0d1f48f9a9737728f252d34a62b`）。既有 Zod 注释和大分块构建警告保留；自动测试不代替教师/学科审核、真机或屏幕阅读器检查。
 
@@ -424,8 +431,8 @@
 - 建立有限范围的高中数学主题路线，不绑定全国统一年级、册次或教学顺序；后续方向只作规划提示，不计入已覆盖知识点。
 - 首批新增 2 条结构化记录：**单位圆上的三角函数**与**等差数列通项和前 n 项和**。两条记录均有专属 SVG 交互、参数驱动读数、推导、数值示例、可提交练习及教育部普通高中课程标准印发通知来源。
 - 三角函数演示联动单位圆坐标投影与正弦曲线；等差数列演示由首项、公差、项数生成数列并展示对称项配对求和。
-- 当前高中条目仍为 `draft`；教材版本与课程模块映射、教师/学科专家审核尚未完成。函数与模型、向量与复数、圆锥曲线、立体几何、概率统计、导数与积分基础仅列后续宽泛方向。
-- 阶段四未扩展物理课程、未批量生成高中公式或动画，也未执行远程发布。
+- 阶段四首批两条及后续实现的指数增长/衰减、平面向量、复数主题仍为 `draft`；教材版本、模块映射与教师/学科专家审核尚未完成。圆锥曲线、立体几何、概率统计、导数与积分基础仍是后续方向。
+- 阶段四首批交付当时未扩展物理课程、未批量生成所有高中公式或动画，也未远程发布；其后续主题按路线图另行分批交付。
 - 官方来源：[教育部关于印发普通高中课程方案和学科课程标准（2017年版2020年修订）的通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)。该通知确认课程标准版本；具体知识点与教材模块的对应仍需单独核验。
 
 ## 阶段五：初中物理首批交付

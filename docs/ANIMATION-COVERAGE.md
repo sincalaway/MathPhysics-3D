@@ -1,4 +1,9 @@
 # 动画覆盖清单
+## 已发布：高中数学复数的代数形式与复平面专属动画
+新增懒加载 `ComplexPlaneAnimation` SVG：复数 `z=a+bi` 以点 `(a,b)` 呈现在实轴/虚轴坐标系上，控制实部与虚部系数，联动显示共轭点 `(a,−b)`、模长、分类说明和示例。默认 `3+4i` 显示共轭 `3−4i`、模长 5；虚部明确显示为系数 b。零复数、纯实、纯虚和一般复数分别呈现；整数滑块 −5 至 5 只是交互演示范围，非整数模长读数标“≈”。
+
+严格 TypeScript 通过，Vitest 155 个文件/978 项通过，`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过，完整根路径生产预览 Chromium E2E 338/338 通过；复数专项本地 4/4，正式域名和部署别名线上各 4/4。功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`、源提交 `80731a9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)，[部署别名主题页](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)）。两端 HTML、主 JS、动画 JS 共六个 GET 均 HTTP 200，SHA-256 匹配本地构建（HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`）。该主题仍为 `draft`，课程映射、教师/学科审核、真机及读屏检查待完成。
+
 ## 已发布：高中数学平面向量数量积专属动画
 新增 `PlaneVectorDotProductAnimation` 二维 SVG 图：四个分量滑块、坐标轴与两条向量箭头，以及实时分量、点积、模长、夹角和关系判断。默认 u=(3,2)、v=(−2,3)，点积为 0、夹角 90°。每个非零向量各自绘制方向箭头；只有两个向量均非零才判定垂直。零向量不画箭头，角度显示未定义且不判为垂直。对非整数长度/角度用“≈”，特殊角用等号；动画区域可聚焦并用方向键横向查看。
 本地验证：严格 TypeScript 通过；Vitest 153 文件/965 项通过；`VITE_BASE_PATH=/ npm run build` 通过；完整根路径 Production 预览 E2E 334/334 通过，其中 `senior-plane-vector-dot-product` 专项 4/4（正交默认值、正负点积与方向、零向量、非整数近似读数、控件和窄屏键盘）。

@@ -1,4 +1,11 @@
 ## 项目状态
+## 已发布：高中数学复数的代数形式与复平面
+新增 `senior-complex-plane` 草稿主题：默认 `z=3+4i` 映射到复平面点 `(3,4)`，显示共轭 `3−4i` 与模长 `5`，并联动分类零、纯实、纯虚及一般复数。明确虚部是系数 `b`（不是 `bi`）；实部/虚部整数滑块 −5 至 5 仅为演示范围。数学关系参考 [OpenStax College Algebra 2e §2.4 Complex Numbers](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)；教育部通知仅作高中课程背景，不代表教材模块或年级映射已核。主题仍为 `draft`、`lastReviewed=null`。
+
+严格 TypeScript 检查、Vitest 155 文件/978 项、根路径 Production 构建及完整根路径生产预览 Chromium E2E 338/338 通过；复数专项本地 4/4，正式域名和部署别名线上专项各 4/4。新增后全项目 89 条记录，其中高中数学 5 条。
+
+功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`，Production、分支 `main`、源提交 `80731a9`；部署别名为 [3e4351f7.mathphysics-3d.pages.dev](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)，正式主题页为 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)。两端 HTML、主 JS 与复数动画 JS 共六个 GET 均为 HTTP 200，且 SHA-256 均匹配本次根路径构建：HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`。课程映射与教师/学科审核待完成。
+
 ## 已发布：高中数学平面向量坐标与数量积
 新增 `senior-plane-vector-dot-product` 草稿主题：使用专属二维向量图，联动显示分量、数量积、模长、非零向量夹角和垂直判定；四个整数分量的交互范围均为 −5 至 5，仅作演示。明确零向量可参与分量点积，但夹角未定义且不据此判定垂直；浮点夹角作区间裁剪，近似读数标“≈”。公式与数学关系参考 [OpenStax Vectors](https://openstax.org/books/precalculus-2e/pages/8-8-vectors) 和 [OpenStax The Dot Product](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product)；教育部通知仅记录高中课程标准背景，不代表年级或教材映射已核。
 
@@ -356,7 +363,7 @@
 
 严格 TypeScript、Vitest 151 个文件/948 项、根路径 Production 构建、完整生产预览 Chromium E2E 199/199 通过。修复提交 `43cca49` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `b311e906-8bd9-4706-8406-a9c4288d2684`，源提交 `43cca49`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)、[部署别名主题页](https://b311e906.mathphysics-3d.pages.dev/#/topic/senior-elastic-collision-1d)）。正式域名和部署别名上的弹性碰撞/冲量专项各 7/7 通过。自动化视口不是实机验收，也不代表读屏、课程映射或学科审核。
 
-阶段一工程基础已完成；阶段二至七持续分批推进。当前仍有 86 条结构化知识记录：小学数学 28、初中数学 4、高中数学 2、初中物理 44、高中物理 8；本批不新增主题。所有主题均保持草稿，课程映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
+阶段一工程基础已完成；阶段二至七持续分批推进。当前有 89 条结构化知识记录：小学数学 28、初中数学 4、高中数学 5、初中物理 44、高中物理 8；工程演示 0 条。所有主题均保持草稿，课程映射与学科审核待核。详见[内容覆盖](docs/CONTENT-COVERAGE.md)和[公式审核](docs/FORMULA-REVIEW.md)。
 
 ## 上一批：高中物理——一维冲量与动量变化
 
