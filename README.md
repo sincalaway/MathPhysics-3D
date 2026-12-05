@@ -1,10 +1,12 @@
-## 最新待发布草稿专题：原点顶点标准抛物线通径长度
+## 最新已发布 Production 草稿专题：原点顶点标准抛物线通径长度
 
 新增 `senior-parabola-latus-rectum`，范围仅限顶点在原点、坐标轴平行、正向开口且 `p>0` 的两种形式。右开口 `y²=4px` 的焦点为 `(p,0)`、准线为 `x=−p`；通径在 `x=p`，代入得到端点 `(p,±2p)` 与长度 `L=4p`。上开口 `x²=4py` 的焦点为 `(0,p)`、准线为 `y=−p`；通径在 `y=p`，端点 `(±2p,p)`，长度同为 `4p`。不扩展平移、旋转、左/下开口或一般焦点弦。
 
 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 用于核对标准位置、焦点/准线及通径定义；本专题端点坐标与 `4p` 长度由项目将通径直线代入方程自行推导，不将其误称为来源逐字原式。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`，不声称完成教师学科审核或中国教材映射。
 
-专属懒加载 SVG 对比水平右开口与竖直上开口，调节 `p` 和讲解进度，联动显示方程、焦点、通径端点及 `4p` 长度；还覆盖播放/暂停/重置、窄屏舞台键盘横移与练习。验收：严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径 Production 构建均通过；保留既有 Zod 注释提示与 >500 kB 分块警告。注册表 **120 个唯一主题 ID**，高中数学 **36 条**；覆盖归档 **113/120**，仍有 7 个既有 ID 未列入。Cloudflare Production 部署、两端线上 E2E 和资源哈希核验当前待完成，不在完成前记为通过。
+专属懒加载 SVG 对比水平右开口与竖直上开口，调节 `p` 和讲解进度，联动显示方程、焦点、通径端点及 `4p` 长度；还覆盖播放/暂停/重置、窄屏舞台键盘横移与练习。验收：严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径 Production 构建均通过；保留既有 Zod 注释提示与 >500 kB 分块警告。注册表 **120 个唯一主题 ID**，高中数学 **36 条**；覆盖归档 **113/120**，仍有 7 个既有 ID 未列入。
+
+源码提交 `ef558f0dba9401b35a258ed4f148f4ee85cfd20b` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 已核对一致。Cloudflare 控制台选中 **Production** 直接上传根路径构建，194/194 文件上传成功；项目概览显示环境 **Production**、分支 `main`、部署 ID `b9ce8b0e-8197-42f8-9cea-33d2966552a3`。直接上传的部署元数据未显示源码提交，因此源码构建提交单独记录为 `ef558f0`，不将其冒充 Cloudflare 所列提交。正式专题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)；部署别名：[链接](https://b9ce8b0e.mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)。正式域名与部署别名线上 Chromium 专项分别 **6/6、0 失败**。两端 HTML、入口 JS、专题动画 JS 六次 GET 均 **HTTP 200**，SHA-256 与本地 Production 构建逐项匹配：`index.html` `3cf5feec6182f16ea0e5ef839b52e139c2d0206a214a09839fbe6511ef6543f3`；`assets/index-BteJIf36.js` `d363b7a52cc935d25d313de946544918356ab967d6d8bf91a6c10f9b16abe6f4`；`assets/ParabolaLatusRectumAnimation-obpPgYs1.js` `2722dde8accf899e59d058644f42ebb7287d8ecb9ef505a67b5acf3b1d3cb40b`。
 
 ## 最新已发布 Production 草稿专题：椭圆焦点—准线距离比与离心率
 

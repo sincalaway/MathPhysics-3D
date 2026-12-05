@@ -1,8 +1,10 @@
-## 最新待发布草稿动画：标准抛物线通径 SVG
+## 最新 Production 草稿动画：标准抛物线通径 SVG
 
 对应专题 ID：`senior-parabola-latus-rectum`。新增懒加载 `ParabolaLatusRectumAnimation`，在独立 SVG 舞台对比原点顶点、`p>0` 的水平右开口 `y²=4px` 和竖直上开口 `x²=4py`。调整 `p` 与开口方向时同步显示标准式、焦点、完整通径辅助线、从焦点向两端展开的活动线段、端点坐标和 `L=4p` 数值读数；动画进度表示讲解展开比例，不代表物理时间。
 
-交互/可访问性覆盖：方向切换、参数更新、进度端点与半程、播放/暂停/重置、SVG accessible name、练习，以及 320px 下页面无横向溢出、舞台可聚焦并以方向键横向查看。严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 Chromium E2E **512/512** 和根路径 Production 构建均通过。既有 Zod 注释提示与 >500 kB 分块警告仍在。主题保持 `draft`、`lastReviewed=null`；人工学科审核、中国教材映射、真机触控与读屏验收尚未完成。Cloudflare Production 和两端线上验证待完成。
+交互/可访问性覆盖：方向切换、参数更新、进度端点与半程、播放/暂停/重置、SVG accessible name、练习，以及 320px 下页面无横向溢出、舞台可聚焦并以方向键横向查看。严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 Chromium E2E **512/512** 和根路径 Production 构建均通过。既有 Zod 注释提示与 >500 kB 分块警告仍在。主题保持 `draft`、`lastReviewed=null`；人工学科审核、中国教材映射、真机触控与读屏验收尚未完成。
+
+源码提交 `ef558f0dba9401b35a258ed4f148f4ee85cfd20b` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 已核对一致。Cloudflare 控制台选中 **Production** 直接上传根路径构建，194/194 文件上传成功；项目概览显示环境 **Production**、分支 `main`、部署 ID `b9ce8b0e-8197-42f8-9cea-33d2966552a3`。直接上传的部署元数据未显示源码提交，因此源码构建提交单独记录为 `ef558f0`，不将其冒充 Cloudflare 所列提交。正式专题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)；部署别名：[链接](https://b9ce8b0e.mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)。正式域名与部署别名线上 Chromium 专项分别 **6/6、0 失败**。两端 HTML、入口 JS、专题动画 JS 六次 GET 均 **HTTP 200**，SHA-256 与本地 Production 构建逐项匹配：`index.html` `3cf5feec6182f16ea0e5ef839b52e139c2d0206a214a09839fbe6511ef6543f3`；`assets/index-BteJIf36.js` `d363b7a52cc935d25d313de946544918356ab967d6d8bf91a6c10f9b16abe6f4`；`assets/ParabolaLatusRectumAnimation-obpPgYs1.js` `2722dde8accf899e59d058644f42ebb7287d8ecb9ef505a67b5acf3b1d3cb40b`。
 
 ## 最新 Production 草稿动画：椭圆焦点—准线距离比 SVG
 

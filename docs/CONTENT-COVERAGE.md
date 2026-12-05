@@ -1,8 +1,10 @@
-## 最新待发布草稿专题覆盖记录：原点顶点标准抛物线通径长度
+## 最新 Production 草稿专题覆盖记录：原点顶点标准抛物线通径长度
 
 新增 `senior-parabola-latus-rectum`，范围限于原点顶点、坐标轴平行、正向开口的 `y²=4px` 与 `x²=4py`（`p>0`）。焦点分别为 `(p,0)`、`(0,p)`；通径线分别为 `x=p`、`y=p`，代入方程得到端点 `(p,±2p)`、`(±2p,p)`，长度均为 `4p`。来源 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 支持通径定义和标准位置；端点与长度是本项目的代入推导。主题仍为 `draft`、`lastReviewed=null`，不宣称中国教材映射或人工学科审核。
 
-覆盖核验：Vite 注册表 **120/120 个唯一 ID**，其中高中数学 **36 条**；本覆盖归档新增本专题后为 **113/120**，仍未列入 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest **215 文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径构建均通过；保留既有 Zod 注释提示及 >500 kB 分块警告。Production 与线上核验待完成。
+覆盖核验：Vite 注册表 **120/120 个唯一 ID**，其中高中数学 **36 条**；本覆盖归档新增本专题后为 **113/120**，仍未列入 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest **215 文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径构建均通过；保留既有 Zod 注释提示及 >500 kB 分块警告。
+
+源码提交 `ef558f0dba9401b35a258ed4f148f4ee85cfd20b` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 已核对一致。Cloudflare 控制台选中 **Production** 直接上传根路径构建，194/194 文件上传成功；项目概览显示环境 **Production**、分支 `main`、部署 ID `b9ce8b0e-8197-42f8-9cea-33d2966552a3`。直接上传的部署元数据未显示源码提交，因此源码构建提交单独记录为 `ef558f0`，不将其冒充 Cloudflare 所列提交。正式专题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)；部署别名：[链接](https://b9ce8b0e.mathphysics-3d.pages.dev/#/topic/senior-parabola-latus-rectum)。正式域名与部署别名线上 Chromium 专项分别 **6/6、0 失败**。两端 HTML、入口 JS、专题动画 JS 六次 GET 均 **HTTP 200**，SHA-256 与本地 Production 构建逐项匹配：`index.html` `3cf5feec6182f16ea0e5ef839b52e139c2d0206a214a09839fbe6511ef6543f3`；`assets/index-BteJIf36.js` `d363b7a52cc935d25d313de946544918356ab967d6d8bf91a6c10f9b16abe6f4`；`assets/ParabolaLatusRectumAnimation-obpPgYs1.js` `2722dde8accf899e59d058644f42ebb7287d8ecb9ef505a67b5acf3b1d3cb40b`。
 
 ## 最新 Production 草稿专题覆盖记录：椭圆焦点—准线距离比与离心率
 
