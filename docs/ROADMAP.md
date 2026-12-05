@@ -1,3 +1,7 @@
+## 当前批次：高中数学两事件的并与概率加法（待提交、部署与线上验证）
+- 新增 `senior-die-union-probability`：限定一枚公平六面骰的一次投掷，四组 A/B 预设覆盖互斥非互补、互补、交集 `{4,6}` 与空 A。统一展示 `P(A∪B)=P(A)+P(B)−P(A∩B)`；互斥仅是交集为 0 的简化条件，互斥不等于互补。个数除以 6 只适用于公平等可能结果，动画为理论枚举而非频率；不扩展偏骰、条件概率、独立性或多次投掷。公式、示例、练习、独立模型与动画来自已审阅源码。参考 [OpenStax Introductory Statistics 2e §3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 与 [§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)，不用于中国教材映射。
+- 主题为 `draft`、`lastReviewed=null`；教材映射、学科审核、真实触屏与读屏未完成。总 96 条结构化记录、高中数学 12 条。严格 TypeScript、Vitest 168 文件/1060/1060、根路径 Production build、新专题 dev Chromium E2E 6/6 已通过；完整生产预览 Chromium E2E 386/386 通过、0 失败。构建保留 Zod 注释与分块警告；Git 提交推送、Cloudflare Production 部署及线上测试待完成。
+
 ## 最新已发布批次：高中数学互补事件主题键盘与窄屏回归（已完成提交、推送、Production 发布及线上验证）
 仅新增 `e2e/senior-complementary-events-die-keyboard.pw.ts`，共 4 项：320px 页面无横向溢出、动画区键盘双向滚动与 Tab 顺序；用 Home/ArrowRight/End 验证阈值 1/2/6、补事件概率及六结果互斥覆盖；360px 进度键盘与图形当前结果；Enter/Space 播放暂停、速度修改及键盘重置。未修改应用实现、数学内容、公式、课程映射或审核字段；主题仍为 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控与读屏仍待核。
 - 此前专题生产预览专项 4/4 通过；本批严格 TypeScript、Vitest 166 文件/1043 项通过，根路径构建通过。一次全量生产预览 Chromium 运行报告 377 项通过、3 个旧固体压强测试失败，原因不明/可能为运行时与构建并行干扰；构建结束后不与构建并行的完整生产预览复测为 380/380 通过、0 失败，均为真实记录。项目当前 95 条结构化记录，其中高中数学 11 条；仍保留构建警告。

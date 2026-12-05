@@ -7,6 +7,7 @@ import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.top
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
 import { seniorComplementaryEventsTopic } from './complementary-events.topic';
+import { seniorDieUnionProbabilityTopic } from './die-union-probability.topic';
 
 const curriculumSource = {
   label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
@@ -151,6 +152,7 @@ const seniorMathTopicRecords = [
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,
+  seniorDieUnionProbabilityTopic,
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));

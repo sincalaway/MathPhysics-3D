@@ -11,9 +11,9 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('公平六面骰概率动画区域不可达');
 }
 
-test('首页计数更新到 95 条，概率主题可打开且明确为草稿', async ({ page }) => {
+test('首页计数更新到 96 条，概率主题可打开且明确为草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('95');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('96');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '古典概型：公平六面骰的事件概率', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
