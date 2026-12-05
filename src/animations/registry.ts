@@ -51,6 +51,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'independent-events-coin-tosses-2d': lazy(() => import('./IndependentEventsCoinTossesAnimation')),
   'fair-die-expected-value-2d': lazy(() => import('./FairDieExpectedValueAnimation')),
   'fair-die-variance-standard-deviation-2d': lazy(() => import('./FairDieVarianceStandardDeviationAnimation')),
+  'fair-two-dice-sum-distribution-2d': lazy(() => import('./FairTwoDiceSumDistributionAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),
