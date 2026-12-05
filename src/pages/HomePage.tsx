@@ -46,6 +46,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'pythagorean-proof-2d': Triangle,
   'unit-circle-2d': Circle,
   'arithmetic-sequence-2d': FunctionSquare,
+  'plane-vector-dot-product-2d': Waypoints,
   'density-measure-2d': Box,
   'reflection-2d': Waypoints,
   'plane-mirror-image-2d': Waypoints,
@@ -136,6 +137,7 @@ const animationLabels: Record<AnimationType, string> = {
   'pythagorean-proof-2d': '勾股面积证明',
   'unit-circle-2d': '单位圆与正弦曲线',
   'arithmetic-sequence-2d': '数列项与配对求和',
+  'plane-vector-dot-product-2d': '平面向量坐标与数量积',
   'density-measure-2d': '天平与排水法测密度',
   'reflection-2d': '平面镜光路与法线',
   'plane-mirror-image-2d': '平面镜成像光路与物像对称',
@@ -331,7 +333,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR MATHEMATICS · STAGE 04</span>
             <h2 id="senior-catalog-heading">高中数学 · 分批建设</h2>
-            <p>先交付三角函数与数列两个专属演示，其他主题继续按知识点逐项建设。</p>
+            <p>当前已交付 {seniorTopics.length} 个专属演示，其他主题继续按知识点逐项建设。</p>
           </div>
           <span className="result-count">{String(seniorTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
@@ -342,7 +344,7 @@ export function HomePage() {
             <div className="grade-planned"><span>当前记录</span><p>{seniorTopics.length} 条高中数学草稿；均可进入详情页调节参数、观察图形并提交练习。</p></div>
           </article>
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>后续路线</strong><span>规划中，不计入已覆盖</span></div>
+            <div className="grade-card-heading"><strong>后续路线</strong><span>规划中，尚未覆盖</span></div>
             <ul>{seniorMathDirectory.laterAreas.map((item) => <li key={item}>{item}</li>)}</ul>
             <div className="grade-planned"><span>范围说明</span><p>这里只列宽泛方向，不表示已经建立完整高中数学目录。</p></div>
           </article>

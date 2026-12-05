@@ -36,6 +36,7 @@ export const AnimationTypeSchema = z.enum([
   'pythagorean-proof-2d',
   'unit-circle-2d',
   'arithmetic-sequence-2d',
+  'plane-vector-dot-product-2d',
   'density-measure-2d',
   'reflection-2d',
   'plane-mirror-image-2d',
