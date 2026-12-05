@@ -1,0 +1,70 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorTwoFairCoinHeadsVarianceTopic: Topic = {
+  id: 'senior-two-fair-coin-heads-variance',
+  title: '两次独立公平抛硬币正面次数的方差与标准差',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 固定二项分布的离散程度',
+  formulaLatex: '\\operatorname{Var}(X)=\\sum_{x=0}^{2}(x-1)^2P(X=x)=\\frac{1}{2},\\quad \\sigma_X=\\sqrt{\\frac{1}{2}}=\\frac{\\sqrt{2}}{2}',
+  summary: '固定二项模型 n=2、p=1/2（两次独立公平抛硬币），将正面次数记为 X；沿用概率 1/4、1/2、1/4 与均值 1，得到理论方差 1/2、标准差 √2/2≈0.7071。',
+  variables: [
+    { symbol: 'X', name: '两次抛掷中出现正面的次数', unit: '次' },
+    { symbol: 'P(X=x)', name: '正面次数恰为 x 的理论概率', unit: '无量纲' },
+    { symbol: 'E(X)', name: '正面次数随机变量的理论均值', unit: '次' },
+    { symbol: 'Var(X)', name: '正面次数随机变量的理论方差', unit: '次²' },
+    { symbol: 'σₓ', name: '正面次数随机变量的理论标准差', unit: '次' },
+  ],
+  conditions: [
+    '只研究两次独立、公平的硬币投掷，固定二项模型 n=2、p=1/2；不推广任意试验次数 n 或任意成功概率 p。',
+    'Ω={HH,HT,TH,TT}，H 表示正面、T 表示反面；公平且独立使四个有序结果各有概率 1/4。',
+    '正面次数 X=0、1、2 的概率分别为 1/4、1/2、1/4；按加权和 E(X)=1。',
+    '方差按 Var(X)=Σ(x−E(X))²P(X=x) 计算，标准差为其非负平方根；本例 Var(X)=1/2，σₓ=√2/2≈0.7071。',
+    '0.7071 是理论标准差，不是单次可出现的正面次数；单次 X 仍只能为 0、1 或 2。所有数值都是理论分布计算，不模拟有限次实测投掷。',
+    '教材版本、年级及模块映射和人工学科审核尚未完成；本主题保持草稿状态。',
+  ],
+  derivation: [
+    '两次独立公平投掷共有四个等可能有序结果 HH、HT、TH、TT；按正面次数分组，X=0、1、2 的概率为 1/4、2/4、1/4。',
+    '期望值 E(X)=0×1/4+1×2/4+2×1/4=1。',
+    '方差的三项平方离差贡献依次为 (0−1)²×1/4=1/4、(1−1)²×2/4=0、(2−1)²×1/4=1/4。',
+    '相加得 Var(X)=1/4+0+1/4=2/4=1/2；以二项方差公式交叉核对，np(1−p)=2×1/2×1/2=1/2。',
+    '标准差为 σₓ=√(1/2)=√2/2≈0.7071 次；它描述理论分布的离散程度，不是一次投掷的结果。',
+  ],
+  parameters: [],
+  animationType: 'two-fair-coin-heads-variance-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '两次独立公平抛硬币的正面次数 X，其方差和标准差分别是多少？',
+    answer: 'Var(X)=1/2；σₓ=√2/2≈0.7071',
+    explanation: 'X=0、1、2 的概率为 1/4、1/2、1/4，均值为 1；Var(X)=1/4+0+1/4=1/2，标准差为 √(1/2)=√2/2≈0.7071。',
+  }],
+  exercises: [{
+    id: 'senior-two-fair-coin-heads-variance-1',
+    prompt: '两次独立公平抛硬币的正面次数 X 的理论方差是多少？请写成最简分数。',
+    answer: '1/2',
+    explanation: '沿用 X=0、1、2 的概率 1/4、1/2、1/4 与均值 1：Var(X)=(0−1)²×1/4+(1−1)²×1/2+(2−1)²×1/4=1/2。',
+  }],
+  relatedTopics: ['senior-two-fair-coin-heads-binomial', 'senior-three-fair-coin-heads-binomial', 'senior-two-fair-dice-sum-variance'],
+  curriculumTags: ['概率与统计', '离散随机变量', '方差', '标准差', '二项分布', '独立试验'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本、模块与年级待核对'],
+  sources: [
+    {
+      label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
+      url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html',
+      note: '仅用于课程框架背景；不证明本主题的具体教材版本、模块或年级映射。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.3 Binomial Distribution',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution',
+      note: '核对固定试验次数、两类结果、独立且成功概率恒定的二项试验条件，以及 μ=np、σ²=npq；代入 n=2、p=q=1/2 得 Var(X)=1/2。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.2 Mean or Expected Value and Standard Deviation',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation',
+      note: '核对离散分布方差的平方离差加权和及标准差为方差的平方根；本例样本空间、概率与数值由项目枚举计算。',
+    },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

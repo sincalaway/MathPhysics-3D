@@ -1498,11 +1498,16 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .two-coin-heads-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .two-coin-heads-svg { min-width: 760px; max-height: none; }
 .two-coin-heads-readout { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.two-fair-coin-variance-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.two-fair-coin-variance-svg { min-width: 920px; max-height: none; }
+.two-fair-coin-variance-readout { grid-template-columns: repeat(4, minmax(0,1fr)); }
 @media (max-width: 760px) {
   .two-coin-heads-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .two-fair-coin-variance-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 470px) {
   .two-coin-heads-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .two-fair-coin-variance-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 .three-coin-heads-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .three-coin-heads-svg { min-width: 980px; max-height: none; }
