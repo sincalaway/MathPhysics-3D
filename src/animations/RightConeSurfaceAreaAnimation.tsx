@@ -19,6 +19,8 @@ export default function RightConeSurfaceAreaAnimation({ params, progress }: Anim
   const sectorScale = Math.min(72 / radius, 125 / model.slantHeight);
   const sectorRadius = model.slantHeight * sectorScale;
   const sectorCx = 420;
+  // Keep the base circle in a separate lower band: at the largest radius its
+  // stroke must not collide with the caption or the progress footer.
   const sectorCy = 224;
   const startAngle = -Math.PI / 2 - model.sectorAngleRadians / 2;
   const endAngle = startAngle + model.sectorAngleRadians;
@@ -32,7 +34,7 @@ export default function RightConeSurfaceAreaAnimation({ params, progress }: Anim
   const currentSectorPath = amount > 0 ? `M ${sectorCx} ${sectorCy} L ${fullStart} A ${sectorRadius} ${sectorRadius} 0 ${currentLargeArc} 1 ${currentEndPoint} Z` : '';
   const aria = `直圆锥侧面积与表面积，半径 r=${radius} 厘米，高 h=${height} 厘米，母线 l=${fmt(model.slantHeight)} 厘米；侧面积 ${fmt(model.lateralArea)} 平方厘米，底面积 ${fmt(model.baseArea)} 平方厘米，总表面积 ${fmt(model.totalArea)} 平方厘米；扇形半径 l，完整圆心角 ${fmt(model.sectorAngleDegrees)} 度，当前展开 ${Math.round(amount * 100)}%`;
   return <div className="senior-animation-stage right-cone-surface-area-stage" role="region" aria-label="直圆锥表面积：扇形展开互动动画" tabIndex={0}>
-    <svg className="senior-svg right-cone-surface-area-svg" viewBox="0 0 680 450" role="img" aria-label={aria}>
+      <svg className="senior-svg right-cone-surface-area-svg" viewBox="0 0 680 480" role="img" aria-label={aria}>
       <text x="34" y="30" className="senior-svg-kicker" textLength="610" lengthAdjust="spacingAndGlyphs">直圆锥表面积 · S侧=πrl，S全=πrl+πr²</text>
       <text data-testid="right-cone-surface-subtitle" x="34" y="54" className="senior-svg-small" textLength="610" lengthAdjust="spacingAndGlyphs">左：直圆锥与轴截面；右：侧面展开为半径 l 的扇形（静态等尺度表示）</text>
       <g data-testid="right-cone-solid">
@@ -50,10 +52,10 @@ export default function RightConeSurfaceAreaAnimation({ params, progress }: Anim
         <path data-testid="right-cone-sector" d={currentSectorPath} fill="rgba(240,198,111,.72)" stroke="#f0c66f" strokeWidth="2" />
         <line x1={sectorCx} y1={sectorCy} x2={fullStart.split(' ')[0]} y2={fullStart.split(' ')[1]} stroke="#dff6ef" strokeWidth="2" />
         <line x1={sectorCx} y1={sectorCy} x2={fullEnd.split(' ')[0]} y2={fullEnd.split(' ')[1]} stroke="#dff6ef" strokeWidth="2" />
-        <circle data-testid="right-cone-net-base" cx="548" cy="365" r={radius * sectorScale} fill="rgba(112,216,192,.32)" stroke="#70d8c0" strokeWidth="2" />
-        <text data-testid="right-cone-sector-caption" x="300" y="392" className="senior-svg-small" textLength="300" lengthAdjust="spacingAndGlyphs">扇形半径 l；外弧长 2πr；底圆半径 r</text>
+        <circle data-testid="right-cone-net-base" cx="548" cy="340" r={radius * sectorScale} fill="rgba(112,216,192,.32)" stroke="#70d8c0" strokeWidth="2" />
+        <text data-testid="right-cone-sector-caption" x="300" y="425" className="senior-svg-small" textLength="300" lengthAdjust="spacingAndGlyphs">扇形半径 l；外弧长 2πr；底圆半径 r</text>
       </g>
-      <text data-testid="right-cone-surface-footer" x="34" y="424" className="senior-svg-small" textLength="610" lengthAdjust="spacingAndGlyphs">进度 {Math.round(amount * 100)}% · 圆心角 {fmt(model.currentSectorAngleRadians * 180 / Math.PI)}° · 外弧 {fmt(model.currentArcLength)} cm · 当前侧面积 {fmt(model.currentLateralArea)} cm²</text>
+      <text data-testid="right-cone-surface-footer" x="34" y="462" className="senior-svg-small" textLength="610" lengthAdjust="spacingAndGlyphs">进度 {Math.round(amount * 100)}% · 圆心角 {fmt(model.currentSectorAngleRadians * 180 / Math.PI)}° · 外弧 {fmt(model.currentArcLength)} cm · 当前侧面积 {fmt(model.currentLateralArea)} cm²</text>
     </svg>
     <div className="senior-animation-readout right-cone-surface-area-readout" data-testid="right-cone-surface-area-readout">
       <span>底面半径<strong>r = {fmt(radius)} cm</strong></span><span>圆锥高<strong>h = {fmt(height)} cm</strong></span><span>母线<strong>l = √(r²+h²) = {fmt(model.slantHeight)} cm</strong></span>
