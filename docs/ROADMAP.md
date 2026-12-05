@@ -1,3 +1,10 @@
+## 最新已发布有界主题：椭圆离心率与扁圆程度
+
+- 新增 `senior-ellipse-eccentricity`，限定中心原点、长轴水平的标准椭圆。由 `c²=a²−b²`、`e=c/a` 推得 `e=√(1−(b/a)²)`，`0≤e<1`；圆对应 `b/a=1、e=0`，轴比减小时 `e` 增大。动画从圆过渡到所选 `b/a`，联动显示焦点、焦距与离心率，不扩展其他圆锥曲线或轨道力学。
+- 来源：[OpenStax College Algebra 2e §8.1](https://openstax.org/books/college-algebra-2e/pages/8-1-the-ellipse) 与 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)；公式结合两轴焦距关系由项目推导。主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核未完成。
+- 验收：严格 TypeScript 通过；Vitest 193 文件/1,157 项；根路径 Production 构建通过；本地专题 4/4、完整 Production 预览 Chromium E2E 461/461 通过。保留既有 Zod 注释位置和 >500kB 分块警告。注册表 110 个唯一 ID、高中数学 26 条；内容覆盖表 103/110，仍缺 7 个既有 ID。
+- 提交 `0e47da622199bb6e2514e2fa43ecf8a7d6c14c07` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`，部署 ID `b7bfe462-5413-43de-8326-ffc9914079b9`、Source `0e47da6`，上传 114、复用 65。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity)，部署别名：[b7bfe462.mathphysics-3d.pages.dev](https://b7bfe462.mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity)。正式域名与别名线上专项各 4/4、0 失败；两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200 且 SHA-256 匹配本地：HTML `5d30d1686a18712820027e09d265047f202bca0ed274aa98175668a9add1ab1f`；主 JS `7f3833467a103d894e7bc8370a866a7c76042c9248446dcfbc4228a5779e0b25`；动画 JS `b0ef5c620f4a581880e1a05e0bc5b2056998d2662e035521d6079cf651f9bf71`。
+
 ## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数超几何分布
 
 - 新增 `senior-hypergeometric-urn-red-count`。固定 3 个可区分红球、2 个可区分蓝球，均匀无放回抽 2 球；10 个等可能无序球对按红球数 `X=0,1,2` 分为 `1、6、3` 项，`P(X=x)=C(3,x)C(2,2−x)/C(5,2)`，概率为 `1/10、6/10、3/10`。这是随机变量的概率质量分布，与已有 3 红 2 蓝有序条件概率主题的问题定义不同。

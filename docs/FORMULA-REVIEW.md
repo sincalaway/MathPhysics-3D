@@ -1,3 +1,17 @@
+## 最新草稿公式复核：高中数学椭圆离心率与扁圆程度
+
+对应主题 ID：`senior-ellipse-eccentricity`。
+
+范围限定于中心在原点、长轴水平的标准椭圆 `x²/a²+y²/b²=1`，其中 `a≥b>0`；焦点为 `(±c,0)`。半轴直角三角形给出 `c²=a²−b²`，焦点到中心的距离与半长轴之比定义为椭圆离心率 `e=c/a`。由于 `a>0` 且 `c≥0`，两边除以 `a²` 后取非负平方根：
+
+`e=√(1−(b/a)²),   0<b/a≤1`。
+
+故 `0≤e<1`。若 `b=a`，则 `c=0`、两个焦点重合，椭圆是圆且 `e=0`；当 `b/a` 减小时，`e` 增大并趋近 1，但只要 `b>0`，就不会等于 1。公式只依赖轴比 `b/a`，同时按同一正比例缩放 `a、b、c` 不会改变离心率。示例 `x²/25+y²/9=1`：`a=5、b=3、c=4`，所以 `e=4/5=0.8`。
+
+标准形式与焦距关系参考 [OpenStax College Algebra 2e §8.1 The Ellipse](https://openstax.org/books/college-algebra-2e/pages/8-1-the-ellipse)；焦点距离定义、圆 `e=0` 与椭圆 `e<1` 参考 [OpenStax Calculus Volume 2 §7.5 Conic Sections](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)。`e=√(1−(b/a)²)` 是项目将来源核对的关系代入后推导的式子，不冒称为该来源原文。主题保持 `draft`、`lastReviewed=null`；教材版本/年级映射与人工学科审核尚未完成。本专题不涵盖双曲线/抛物线离心率、旋转/平移椭圆、准线、极坐标或轨道力学。
+
+复核记录：严格 TypeScript 通过；Vitest 193 个文件、1,157/1,157 项通过；根路径 Production 构建、本地椭圆 Chromium 专项 4/4、完整 Production 预览 E2E 461/461 通过。注册表 110 个唯一 ID、高中数学 26 条；覆盖表 103/110，7 个既有 ID 仍未列入。构建保留既有 Zod 注释位置及 >500kB 分块警告。源码提交 `0e47da622199bb6e2514e2fa43ecf8a7d6c14c07` 已推送至公开 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `0e47da6`，部署 ID `b7bfe462-5413-43de-8326-ffc9914079b9`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity) 与[部署别名](https://b7bfe462.mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity)。两端线上 Chromium 专项各 4/4、0 失败。HTML、主 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 全部匹配本地 Production 构建：HTML `5d30d1686a18712820027e09d265047f202bca0ed274aa98175668a9add1ab1f`；入口 JS `7f3833467a103d894e7bc8370a866a7c76042c9248446dcfbc4228a5779e0b25`；动画 JS `b0ef5c620f4a581880e1a05e0bc5b2056998d2662e035521d6079cf651f9bf71`。
+
 ## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数超几何分布
 
 对应主题 ID：`senior-hypergeometric-urn-red-count`。

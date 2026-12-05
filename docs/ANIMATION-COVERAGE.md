@@ -1,3 +1,11 @@
+## 最新草稿动画：高中数学椭圆离心率专属 SVG
+
+对应主题 ID：`senior-ellipse-eccentricity`。新增懒加载 `EllipseEccentricityAnimation`，以中心原点、水平长轴的标准椭圆为范围，从圆形起始状态逐步过渡到所选目标短长半轴比 `b/a`。动画同步呈现椭圆轮廓、半长轴 `a`、半短轴 `b`、焦点 `(±c,0)`、焦距 `c`、轴比和无量纲离心率 `e=c/a`；圆时明确显示重合焦点 `F₁=F₂=O`。变化仅是确定性几何演示，不采样或模拟物理运动；整体缩放不改变离心率。
+
+交互覆盖目标轴比 `0.2、0.4、0.6、0.8、1（圆）`、半长轴选择、进度滑块、播放/暂停/重置、焦点与公式读数、练习，以及 320px 下页面无横向溢出和动画舞台键盘横移。单元测试覆盖模型边界、轴比公式、缩放不变性与 SVG 读数。本地椭圆专题 Chromium 4/4，完整 Production 预览 E2E 461/461 通过；正式域名与部署别名线上专题各 4/4、0 失败。主题保持 `draft`、`lastReviewed=null`；人工学科审核、教材映射、真机触控与读屏未完成。
+
+源码提交 `0e47da622199bb6e2514e2fa43ecf8a7d6c14c07` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `0e47da6`，部署 ID `b7bfe462-5413-43de-8326-ffc9914079b9`，上传 114、复用 65。正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity) 与[部署别名](https://b7bfe462.mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity) 两端专项均 4/4。两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建完全一致：HTML `5d30d1686a18712820027e09d265047f202bca0ed274aa98175668a9add1ab1f`；主 JS `7f3833467a103d894e7bc8370a866a7c76042c9248446dcfbc4228a5779e0b25`；动画 JS `b0ef5c620f4a581880e1a05e0bc5b2056998d2662e035521d6079cf651f9bf71`。严格 TypeScript 与 Vitest 193 文件/1,157 项通过；根路径构建保留既有 Zod 注释位置和 >500kB 分块警告。现有总数 110 个唯一主题、高中数学 26 条；覆盖表 103/110，仍缺 7 个既有 ID。
+
 ## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球超几何分布 SVG
 
 对应主题 ID：`senior-hypergeometric-urn-red-count`。新增懒加载 `SeniorHypergeometricUrnRedCountAnimation` 专属 SVG，在固定 3 红 2 蓝总体中展示 10 个等可能无序球对；依红球数随机变量 `X` 将结果分成 `X=0、1、2` 三组，计数 `1、6、3`，概率 `1/10、6/10、3/10`。逐步浏览结果时同步高亮球对与所属分组、显示当前概率质量，并保留超几何组合计数公式和总概率为 1 的读数；这是对既有球对的确定性枚举，不模拟随机抽取或实测频率。

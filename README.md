@@ -1,3 +1,13 @@
+## 最新已发布草稿：高中数学椭圆离心率与扁圆程度
+
+新增 `senior-ellipse-eccentricity`。限定中心在原点、长轴水平的标准椭圆 `x²/a²+y²/b²=1`，`0<b≤a`、焦点 `(±c,0)`；由 `c²=a²−b²` 与 `e=c/a` 得 `e=√(1−(b/a)²)`、`0≤e<1`。圆 `b=a` 时两个焦点重合且 `e=0`；轴比越小，椭圆越扁、离心率越接近 1。专属 SVG 动画从圆逐步过渡到所选轴比，同步呈现半轴、焦点、焦距和离心率；缩放整体尺寸不会改变 `e`。不扩展其他圆锥曲线或轨道力学。
+
+公式核对参考 [OpenStax College Algebra 2e §8.1](https://openstax.org/books/college-algebra-2e/pages/8-1-the-ellipse) 与 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)；离心率轴比形式由项目结合 `c²=a²−b²` 推导。教材版本、年级映射和人工学科审核未完成，主题保持 `draft`、`lastReviewed=null`。
+
+验收：严格 TypeScript 通过；Vitest 193 个文件、1,157/1,157 项通过；根路径 Production 构建通过；椭圆专题本地 Chromium 4/4，完整根路径 Production 预览 Chromium E2E 461/461 通过。构建保留既有 Zod 注释位置与 >500kB 分块警告。注册表现为 110 个唯一 ID、高中数学 26 条；内容覆盖表为 103/110，仍有 7 个旧 ID 未列入，详见覆盖归档。
+
+源码提交 `0e47da622199bb6e2514e2fa43ecf8a7d6c14c07` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 已部署 Production、分支 `main`、Source `0e47da6`，部署 ID `b7bfe462-5413-43de-8326-ffc9914079b9`，本次上传 114 项、复用 65 项。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity)，部署别名主题页：[b7bfe462.mathphysics-3d.pages.dev](https://b7bfe462.mathphysics-3d.pages.dev/#/topic/senior-ellipse-eccentricity)。正式域名和部署别名线上 Chromium 专项各 4/4 通过、0 失败；两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地 Production 构建完全匹配：`index.html` `5d30d1686a18712820027e09d265047f202bca0ed274aa98175668a9add1ab1f`；`assets/index-GRAVYDGh.js` `7f3833467a103d894e7bc8370a866a7c76042c9248446dcfbc4228a5779e0b25`；`assets/EllipseEccentricityAnimation-C8FJgqeh.js` `b0ef5c620f4a581880e1a05e0bc5b2056998d2662e035521d6079cf651f9bf71`。
+
 ## 最新发布草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数超几何分布
 
 新增 `senior-hypergeometric-urn-red-count`。袋中有 3 个可区分红球和 2 个可区分蓝球，均匀无放回抽取 2 球；按无序球对计有 `C(5,2)=10` 个等可能结果。令 `X` 为红球数，则 `P(X=x)=C(3,x)C(2,2−x)/C(5,2)`（`x=0,1,2`），计数为 `1、6、3`，概率为 `1/10、6/10、3/10`，总和为 1。此处按随机变量的无放回抽样分布聚合，不重复既有主题所研究的有序条件概率；条件概率公式不变，只有模型和问题不同。
