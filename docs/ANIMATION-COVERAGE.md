@@ -1,3 +1,8 @@
+## 本地完成、待发布：二次函数导数专题键盘回归
+仅新增 `e2e/senior-quadratic-secant-tangent-derivative-keyboard.pw.ts` 三项测试：核对真实 Tab 次序、步长从负侧跨过 0 至正侧时的差商、割线与 Q 点及 SVG 可访问说明联动；检查 360px 窄屏横向查看、播放暂停、速度、进度与重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控及读屏仍待完成。
+
+严格 TypeScript 检查通过；Vitest 163 文件、1022/1022 项通过；根路径 Production 构建通过；本地键盘专项 3/3、完整根路径生产预览 Chromium E2E 364/364 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+
 ## 已发布：二次函数割线趋近切线动画
 `senior-quadratic-secant-tangent-derivative` 使用懒加载的 `QuadraticSecantTangentAnimation` 二维 SVG：切点 a 滑块 −4…4、步长 h 滑块 −2…2，显示抛物线、点、割线、切线及相应读数；播放展示 h 趋近 0。h=0 显示极限目标，不计算或声称存在差商。有限滑块和图窗仅用于演示。数学来源：[OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；主题仍为 `draft`、`lastReviewed=null`，教材与年级映射、教师/学科审核、真机及读屏检查待完成。
 
