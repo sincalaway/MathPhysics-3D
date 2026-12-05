@@ -9,10 +9,10 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-test('首页计数更新为 89 条和初中物理四十四项，可进入动滑轮草稿', async ({ page }) => {
+test('首页计数更新为 90 条和初中物理四十四项，可进入动滑轮草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('89');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('90');
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('44');
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

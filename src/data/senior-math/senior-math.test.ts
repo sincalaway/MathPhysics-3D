@@ -6,22 +6,23 @@ import { dotProduct, vectorAngleDegrees } from '../../lib/planeVector';
 
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
-describe('阶段四高中数学首批内容', () => {
+describe('阶段四高中数学主题内容', () => {
   it('路线列出五个首批主题且不作全国统一年级映射', () => {
     expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面']);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
     expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线与立体几何', '概率与统计', '导数与积分基础']);
   });
 
-  it('五条高中数学记录均有教育部来源并保持草稿状态', () => {
+  it('六条高中数学记录均有教育部来源并保持草稿状态', () => {
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
       'senior-exponential-function-growth',
       'senior-plane-vector-dot-product',
       'senior-complex-plane',
+      'senior-ellipse-standard-form',
     ]);
-    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d']);
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d']);
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -60,7 +61,7 @@ describe('阶段四高中数学首批内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)']);
   });
   it('数量积专题保持边界声明、来源和默认例题自洽', () => {
     const topic = seniorMathTopics.find((entry) => entry.id === 'senior-plane-vector-dot-product');
@@ -102,5 +103,24 @@ describe('阶段四高中数学首批内容', () => {
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
     expect(topic?.exercises).toHaveLength(1);
+  });
+
+  it('椭圆专题声明标准位置方程、焦点关系、圆边界与课程审核状态', () => {
+    const topic = seniorMathTopics.find((entry) => entry.id === 'senior-ellipse-standard-form');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('ellipse-standard-form-2d');
+    expect(topic?.formulaLatex).toContain('c^2=a^2-b^2');
+    expect(topic?.formulaLatex).toContain('PF_1+PF_2=2a');
+    expect(topic?.parameters).toEqual([
+      { key: 'minor', label: '短半轴 b', min: 1, max: 5, step: 1, initial: 3, unit: '坐标单位' },
+      { key: 'orientation', label: '长轴方向', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '水平长轴' }, { value: 1, label: '竖直长轴' }] },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('中心在原点');
+    expect(topic?.conditions.join(' ')).toContain('b=a');
+    expect(topic?.conditions.join(' ')).toContain('有限演示取值');
+    expect(topic?.sources.map((source) => source.url)).toContain('https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+    expect(topic?.exercises[0].answer).toBe('(−4,0)，(4,0)');
   });
 });

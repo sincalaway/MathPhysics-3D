@@ -1,5 +1,6 @@
 import { TopicSchema, type Topic } from '../../types/topic';
 import { seniorComplexPlaneTopic } from './complex-plane.topic';
+import { seniorEllipseStandardFormTopic } from './ellipse.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 
 const curriculumSource = {
@@ -139,6 +140,7 @@ const seniorMathTopicRecords = [
   },
   seniorPlaneVectorDotProductTopic,
   seniorComplexPlaneTopic,
+  seniorEllipseStandardFormTopic,
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));
