@@ -1,7 +1,7 @@
 ## 本地验收通过：高中数学无放回抽球条件概率（Production 发布待完成）
 新增 `senior-conditional-probability-urn` 与专属 SVG 动画：3 个可区分红球、2 个可区分蓝球，随机依次不放回抽两球；20 个等可能有序结果中，首红条件空间有 12 项，首红次蓝有 6 项，故 `P(B|A)=P(A∩B)/P(A)=6/12=1/2`。切换为首蓝条件时动态呈现 `2/8=1/4`。OpenStax Introductory Statistics 2e §§3.1、3.3 用于核对条件概率定义与乘法规则；3 红 2 蓝枚举为项目自行构造的例子，不声称来自教材。主题仍为 `draft`、`lastReviewed=null`，教材映射与学科人工审核未完成。
 当前全项目 97 条结构化记录，其中高中数学 13 条。严格 TypeScript 检查、Vitest 169 文件/1064 项、根路径 Production 构建和完整根路径预览 Chromium E2E 395/395 均通过（新专题专项 5/5）；既有 Zod 注释和大分块警告保留。
-代码与档案即将推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署及正式域名、部署别名线上专项和 SHA-256 核验尚未执行，不把本批描述为已发布。
+功能提交 `cf86b05eb5a04449f963fa308a42ed3840dbd87a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `2313cb7b-1ddd-4d65-b678-1813a2155ad5`，环境 Production、分支 `main`、源提交 `cf86b05`；正式主题页 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)，部署别名[主题页](https://2313cb7b.mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)。正式域名和别名线上 Chromium 专项各 5/5 通过、0 失败；两端 HTML、主 JS、条件概率动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地构建一致：HTML `d192677d363819ebf17a25a5cf33a7dc940db9a7601d21a651278842cefb0f56`；主 JS `82e22f397be5d2d23c67642caf53ba559af0d1d948f5ef6d0fd9aa21f700c02c`；条件概率动画 JS `63304bd5c3ffaad005af1fcae0ecdb74367a1374a2964983c03d6af407adea0f`。
 发布后下一有界候选：高中数学独立事件，用两次独立公平硬币投掷的四个有序结果对照无放回抽球的依赖情形；仍逐批开展，不扩展为完整概率统计单元。
 
 ## 已发布：高中数学两事件的并与概率加法

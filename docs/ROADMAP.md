@@ -1,7 +1,7 @@
-## 最新批次：高中数学无放回抽球条件概率（本地验收通过，Production 发布待完成）
+## 最新已发布批次：高中数学无放回抽球条件概率（Production 已验证）
 - 新增 `senior-conditional-probability-urn`、有序结果枚举模型及专属 SVG 动画。模型固定 3 个可区分红球、2 个可区分蓝球，随机、不放回、依次抽 2 球；20 个等可能结果中，首红条件空间 12 项、首红次蓝 6 项，`P(B|A)=P(A∩B)/P(A)=6/12=1/2`。首蓝条件下有 8 项，其中 2 项满足次球蓝，故为 `1/4`。教材年级映射、人工学科审核待核，主题保持 `draft`、`lastReviewed=null`。
 - 来源：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology) 的条件概率定义及缩小后的条件样本空间；[§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 的乘法规则。3 红 2 蓝是本项目独立构造的可数样本空间例子；随机且每一步从剩余球中等概率抽取是等可能计数前提，不将本例当作教材原例，不推广到其他抽取机制。
-- 本地验收：严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、新专题预览专项 5/5、完整根路径 Production 预览 Chromium E2E 395/395 全部通过；保留既有 Zod 注释与大分块警告。全项目 97 条结构化记录，其中高中数学 13 条。代码提交、Cloudflare Pages Production 部署与线上验证尚待完成。
+- 本地验收：严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、新专题预览专项 5/5、完整根路径 Production 预览 Chromium E2E 395/395 全部通过；保留既有 Zod 注释与大分块警告。全项目 97 条结构化记录，其中高中数学 13 条。提交 `cf86b05eb5a04449f963fa308a42ed3840dbd87a` 已推送至指定公开 `main`。Cloudflare Pages Production 部署 ID `2313cb7b-1ddd-4d65-b678-1813a2155ad5`，分支 `main`、源提交 `cf86b05`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)与[部署别名主题页](https://2313cb7b.mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)线上 Chromium 专项各 5/5、0 失败。两端 HTML、主 JS、条件概率动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地构建一致：HTML `d192677d363819ebf17a25a5cf33a7dc940db9a7601d21a651278842cefb0f56`；主 JS `82e22f397be5d2d23c67642caf53ba559af0d1d948f5ef6d0fd9aa21f700c02c`；动画 JS `63304bd5c3ffaad005af1fcae0ecdb74367a1374a2964983c03d6af407adea0f`。
 - 本批 Production 发布完成后，下一有界专题拟为**独立事件**：仅用两次独立公平硬币投掷的四个有序结果，展示 `P(A∩B)=P(A)P(B)` 并与本次无放回抽球的依赖情形作有限对照；独立试验数量及定义保持明确，不扩展完整概率统计单元。
 
 ## 最新已发布批次：高中数学两事件的并与概率加法

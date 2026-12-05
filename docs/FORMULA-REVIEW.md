@@ -1,7 +1,7 @@
-## 本地公式复核：高中数学无放回抽球条件概率（Production 发布待完成）
+## 已发布并核验：高中数学无放回抽球条件概率
 固定 3 个可区分红球 R₁–R₃ 与 2 个可区分蓝球 B₁–B₂，每一步在剩余球中均匀随机抽取并保留先后顺序。总结果数 `|Ω|=5×4=20` 且等可能。令 `A=首球红`、`B=次球蓝`：`|A|=3×4=12`，`|A∩B|=3×2=6`；故 `P(A)=12/20=3/5`、`P(A∩B)=6/20=3/10`，并有 `P(B|A)=P(A∩B)/P(A)=(6/20)/(12/20)=6/12=1/2`。若条件改为首球蓝，条件空间有 `2×4=8` 个有序结果，首蓝次蓝有 `2×1=2` 个，条件概率为 `2/8=1/4`。
 来源：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology) 核对给定事件发生后的缩小样本空间及 `P(B|A)=P(A∩B)/P(A)`（要求 `P(A)>0`）；[§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 用于交叉核对乘法规则。具体 3 红 2 蓝数字由项目自行构造并逐项推导，不冒称来源原例。若不满足随机均匀抽取假设，不能仅以结果数相除；无放回改变了第二次抽取时的袋内组成，本例不把两次抽取视为独立，也不外推至其他机制。
-主题为 `draft`、`lastReviewed=null`；课程教材映射和人工学科审核待完成。严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、专项 5/5 与完整生产预览 Chromium E2E 395/395 通过。构建保留既有 Zod 注释位置和大分块警告；本批代码推送、正式 Production 部署与线上核验待完成。
+主题为 `draft`、`lastReviewed=null`；课程教材映射和人工学科审核待完成。严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、专项 5/5 与完整生产预览 Chromium E2E 395/395 通过。功能提交 `cf86b05eb5a04449f963fa308a42ed3840dbd87a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `2313cb7b-1ddd-4d65-b678-1813a2155ad5`，分支 `main`、源提交 `cf86b05`；正式域名和[部署别名](https://2313cb7b.mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)线上 Chromium 专项各 5/5 通过、0 失败。两端 HTML、主 JS、条件概率动画 JS 六次 GET 均 HTTP 200，SHA-256 均与本地构建一致：HTML `d192677d363819ebf17a25a5cf33a7dc940db9a7601d21a651278842cefb0f56`；主 JS `82e22f397be5d2d23c67642caf53ba559af0d1d948f5ef6d0fd9aa21f700c02c`；动画 JS `63304bd5c3ffaad005af1fcae0ecdb74367a1374a2964983c03d6af407adea0f`。构建保留既有 Zod 注释位置和大分块警告。
 
 ## 已完成源码复核并发布：高中数学两事件的并与概率加法
 本批只研究一枚公平六面骰的一次投掷，Ω={1,…,6} 且六个结果等可能。四组 A/B 预设覆盖互斥非互补、互补、`A∩B={4,6}` 与 `A=∅`；一般公式为 `P(A∪B)=P(A)+P(B)−P(A∩B)`。互斥仅表示 `A∩B=∅`，此时公式才简化为相加；互斥不等于互补，互补还要求 `A∪B=Ω`。仅公平等可能骰可按结果个数除以 6；动画为理论枚举，不是频率估计。
