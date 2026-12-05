@@ -47,6 +47,7 @@ export const AnimationTypeSchema = z.enum([
   'die-union-probability-2d',
   'senior-conditional-probability-urn-2d',
   'independent-events-coin-tosses-2d',
+  'two-fair-coin-heads-binomial-2d',
   'fair-die-expected-value-2d',
   'fair-die-variance-standard-deviation-2d',
   'fair-two-dice-sum-distribution-2d',

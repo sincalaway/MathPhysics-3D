@@ -1492,3 +1492,12 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
   .formula-card--decimal-subtraction .formula .katex { font-size: .78em; }
   .formula-card--decimal-integer-multiplication .formula .katex { font-size: .88em; }
 }
+.two-coin-heads-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.two-coin-heads-svg { min-width: 760px; max-height: none; }
+.two-coin-heads-readout { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 760px) {
+  .two-coin-heads-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 470px) {
+  .two-coin-heads-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

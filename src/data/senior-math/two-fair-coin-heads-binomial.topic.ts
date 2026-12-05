@@ -1,0 +1,48 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorTwoFairCoinHeadsBinomialTopic: Topic = {
+  id: 'senior-two-fair-coin-heads-binomial',
+  title: '两次独立公平抛硬币正面次数的离散概率分布',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 二项分布（固定 n=2,p=1/2）',
+  formulaLatex: 'P(X=k)=\\binom{2}{k}(1/2)^2,\\quad k=0,1,2',
+  summary: '把两次独立公平抛硬币的正面次数记为 X，枚举 Ω={HH,HT,TH,TT} 并按正面次数分组，得到计数 1、2、1 与概率 1/4、1/2、1/4。',
+  variables: [
+    { symbol: 'Ω', name: '两次抛掷的有序样本空间', unit: '个结果' },
+    { symbol: 'X', name: '两次抛掷中出现正面的次数', unit: '次' },
+    { symbol: 'k', name: 'X 的可能取值', unit: '0、1、2' },
+    { symbol: 'n', name: '固定试验次数', unit: 'n=2' },
+    { symbol: 'p', name: '每次出现正面的概率', unit: 'p=1/2' },
+    { symbol: 'P(X=k)', name: '正面次数为 k 的理论模型概率', unit: '无量纲' },
+  ],
+  conditions: [
+    '固定二项模型 n=2、p=1/2：只研究两次独立、公平抛掷，不把本主题扩展为任意 n 或任意 p 的参数计算器。',
+    'Ω={HH,HT,TH,TT}，H 表示正面、T 表示反面；公平且独立使四个有序结果各有概率 1/4。',
+    '按正面次数 X 分组：X=0 对应 TT（1 个），X=1 对应 HT、TH（2 个），X=2 对应 HH（1 个）。',
+    '真实公式为 P(X=k)=C(2,k)(1/2)^2，因此概率依次为 1/4、1/2、1/4，且总和为 1；这是理论概率，不是有限次实测频率。',
+    '具体 Ω、计数、动画与练习是项目自建例子；来源用于核对二项分布定义与独立试验条件，不声称中国教材映射，也未核实教材年级。',
+  ],
+  derivation: [
+    '两次独立公平抛掷产生 2²=4 个等可能有序结果：HH、HT、TH、TT，每项概率为 (1/2)²=1/4。',
+    '数每个结果中的 H：TT 有 0 个，HT 与 TH 各有 1 个，HH 有 2 个，所以 X=0、1、2 的计数为 1、2、1。',
+    '二项公式给出 P(X=k)=C(2,k)(1/2)^k(1/2)^(2-k)=C(2,k)(1/2)^2；C(2,0)、C(2,1)、C(2,2)=1、2、1。',
+    '因此 P(X=0)=1/4，P(X=1)=2/4=1/2，P(X=2)=1/4，三项相加为 1。',
+  ],
+  parameters: [],
+  animationType: 'two-fair-coin-heads-binomial-2d',
+  difficulty: '基础',
+  examples: [{ prompt: '两次独立公平抛硬币恰好出现一次正面的概率是多少？', answer: '1/2', explanation: 'HT、TH 两个有序结果各为 1/4，共 2 个，所以 P(X=1)=2/4=1/2；二项公式同样给出 C(2,1)(1/2)^2=1/2。' }],
+  exercises: [{ id: 'senior-two-fair-coin-heads-binomial-1', prompt: '两次独立公平抛硬币恰好出现两次正面的概率是多少？请写成最简分数。', answer: '1/4', explanation: '只有 HH 满足 X=2，四个等可能有序结果中有利结果数为 1，因此 P(X=2)=1/4；公式为 C(2,2)(1/2)^2=1/4。' }],
+  relatedTopics: ['senior-independent-events-coin-tosses', 'senior-two-fair-dice-sum-distribution'],
+  curriculumTags: ['概率与统计', '离散随机变量', '二项分布', '独立试验', '公平抛硬币'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本、模块与年级待核对'],
+  sources: [
+    { label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '仅用于课程框架背景；不证明本主题的具体教材版本、模块或年级映射。' },
+    { label: 'OpenStax Introductory Statistics 2e · 4.3 Binomial Distribution', url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution', note: '用于核对二项分布的固定试验次数、成功概率、独立条件与组合公式；本例 Ω、计数和交互演示为项目自建。' },
+    { label: 'Penn State STAT 414 · Lesson 10: Binomial Distribution', url: 'https://online.stat.psu.edu/stat414/Lesson10.html', note: '用于交叉核对二项分布定义和独立 Bernoulli 试验条件；不用于中国教材年级映射。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

@@ -11,10 +11,10 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('两枚公平六面骰点数和方差动画区域不可达');
 }
 
-test('首页统计为104条主题和20条高中数学，新两骰和方差主题保持草稿', async ({ page }) => {
+test('首页统计为105条主题和21条高中数学，新两骰和方差主题保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('104');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('20');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('105');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('21');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两枚公平六面骰点数和的方差与标准差', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

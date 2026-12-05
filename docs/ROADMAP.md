@@ -1,3 +1,9 @@
+## 最新草稿批次：高中数学两次独立公平抛硬币正面次数的二项分布
+- 新增 `senior-two-fair-coin-heads-binomial`：固定两次独立公平抛硬币 `n=2、p=1/2`，保留顺序的 `Ω={HH,HT,TH,TT}` 四项各为 `1/4`；按正面次数 `X` 聚合后，`X=0,1,2` 的计数为 `1,2,1`，概率为 `1/4、1/2、1/4`，并用 `P(X=k)=C(2,k)(1/2)^2` 表示。它不同于已有独立事件主题：本批研究随机变量 `X` 的离散概率质量，不研究 A/B 交集、条件概率或独立判据。
+- 仅以 [OpenStax Introductory Statistics 2e §4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 核对二项分布定义和独立性前提；四结果、计数和动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、真实触控、读屏和学科审核待核。
+- 专属 `TwoFairCoinHeadsDistributionAnimation` SVG 展示四有序结果分组、概率柱、进度分组高亮，并支持可访问键盘窄屏、播放/暂停/重置。严格 TypeScript、Production 构建通过；Vitest 初轮 180 个文件通过、2 个文件失败；1115 项测试通过、3 项测试失败（历史全局计数断言旧 104/20），修正后最终 183 文件、1122/1122 通过；开发模式单项 E2E 4/4。完整生产预览 E2E 439/439 通过、0 失败（含本专题 4/4）；正式部署和线上测试待完成。
+- 项目当前总数 105、高中数学 21；源码主题 ID 与内容覆盖索引实际核对 105/105。正式部署及线上验证待完成。
+
 ## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的理论方差与标准差
 - 新增主题 `senior-two-fair-dice-sum-variance`，复用两枚独立公平六面骰的 36 个等可能有序结果及 11 个和的精确分布；以均值 `μ=7` 逐项计算 `(s−7)²P(S=s)`。11 项加权平方差分子为 `25,32,27,16,5,0,5,16,27,32,25`，合计 `210`，故 `Var(S)=210/36=35/6`、`SD(S)=√(35/6)≈2.415`。模型来自项目对既有两骰和分布的推导，不声称教材映射或教材原例；不扩展偏骰、更多骰子或抽样推断。
 - 一般方差/标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控和读屏未完成。动画贡献进度按 11 项推进。
