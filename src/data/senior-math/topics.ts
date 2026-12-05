@@ -11,6 +11,7 @@ import { seniorDieUnionProbabilityTopic } from './die-union-probability.topic';
 import { seniorConditionalProbabilityUrnTopic } from './conditional-probability-urn.topic';
 import { seniorIndependentEventsCoinTossesTopic } from './independent-events-coin-tosses.topic';
 import { seniorDieExpectedValueTopic } from './die-expected-value.topic';
+import { seniorDieVarianceStandardDeviationTopic } from './die-variance-standard-deviation.topic';
 
 const curriculumSource = {
   label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
@@ -159,6 +160,7 @@ const seniorMathTopicRecords = [
   seniorConditionalProbabilityUrnTopic,
   seniorIndependentEventsCoinTossesTopic,
   seniorDieExpectedValueTopic,
+  seniorDieVarianceStandardDeviationTopic,
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));
