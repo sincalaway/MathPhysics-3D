@@ -39,6 +39,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'unit-circle-2d': lazy(() => import('./UnitCircleTrigAnimation')),
   'arithmetic-sequence-2d': lazy(() => import('./ArithmeticSequenceAnimation')),
   'plane-vector-dot-product-2d': lazy(() => import('./PlaneVectorDotProductAnimation')),
+  'complex-plane-2d': lazy(() => import('./ComplexPlaneAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),
