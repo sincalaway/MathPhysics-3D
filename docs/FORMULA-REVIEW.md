@@ -1,4 +1,4 @@
-## 待发布 Production 草稿公式复核：直圆锥侧面积与表面积
+## 已发布 Production 草稿公式复核：直圆锥侧面积与表面积
 
 对应专题 ID：`senior-right-cone-surface-area`。
 
@@ -6,8 +6,17 @@
 
 默认复核 `r=3 cm、h=4 cm`：`l=√(3²+4²)=5 cm`，所以 `S侧=15π cm²`、`S底=9π cm²`、`S全=24π cm²`，扇形圆心角 `2π×3/5=6π/5 rad=216°`。专题不扩展斜圆锥、圆台、材料厚度、内外壁或开放容器。参考 [OpenStax Calculus Volume 1 §6.4](https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area) 与 [Mathwords Right Circular Cone](https://www.mathwords.com/r/right_circular_cone.htm)；教育部通知仅作课程背景，不作为中国教材年级映射证据。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材年级映射、真机触控和读屏验收未完成。
 
-复核记录：严格 TypeScript、`VITE_BASE_PATH=/` Production 构建通过；全量 Vitest **238 文件/1399/1399**；专项 Chromium 初轮 **3/4**（SVG 底圆与标签边界重叠 0.08 单位），修正标签 y=425→432 后 **4/4**；全量根路径 Production 预览 **546/546**。registry **128 个唯一 ID、44 条高中数学**；结构化覆盖 **121/128**，仍缺 7 个历史 ID。保留 Zod 注释警告与 >500KB chunks 警告；生产部署和线上检查尚未执行。
+复核记录：严格 TypeScript、`VITE_BASE_PATH=/` Production 构建通过；全量 Vitest **238 文件/1399/1399**；专项 Chromium 初轮 **3/4**（SVG 底圆与标签边界重叠 0.08 单位），修正标签 y=425→432 后 **4/4**；全量根路径 Production 预览 **546/546**。registry **128 个唯一 ID、44 条高中数学**；结构化覆盖 **121/128**，仍缺 7 个历史 ID。保留 Zod 注释警告与 >500KB chunks 警告。
 
+源码构建对应本地提交 `cd70f0362e5f7826abf0c595da50da31e08c05b0`，已推送 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 直接上传 Production，状态 `success`，上传 **202** 个文件；部署 ID `a63814cd-73ec-42a3-bca2-7fa1fb210cbb`。正式域名 [https://mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，实际部署别名 [https://a63814cd.mathphysics-3d.pages.dev](https://a63814cd.mathphysics-3d.pages.dev)；Cloudflare 总览标示 **Production / main**。直接上传元数据不证明源码 commit，源码提交以上述本地构建记录为准。
+
+正式域名线上专题 Chromium **4/4 通过、0 失败**，部署别名 **4/4 通过、0 失败**。两域名下以下三个 GET 均为 HTTP **200**，并与本地 `dist` 对应文件逐字节一致：
+
+| 资源 | SHA-256 |
+| --- | --- |
+| `index.html` | `5484c91cbeb8d20f87c143b721c4981667c0045b81999cb87abfa36bc71c0a12` |
+| `assets/index-DIjJwTVK.js` | `b299520831ae9ee19e77703b265feb319e08f06ce81a459493a3564253ace3dd` |
+| `assets/RightConeSurfaceAreaAnimation-CTG7Gizi.js` | `1eff389d14910d928a6a6d531bea3e3aa72383b5bc6baad8aa5da8e323781622` |
 ## 已发布 Production 草稿专题：直圆锥体积与相似比例
 新增 `senior-right-cone-volume`，仅讨论半径 `r>0`、垂直高 `h>0` 的直圆锥；底面积 `B=πr²`，体积 `V=Bh/3=πr²h/3`，为同底同高直圆柱体积的三分之一。专属 SVG 展示从顶点起的相似小圆锥：进度 `p∈[0,1]` 对应高度 `hp`、半径 `rp`，当前体积 `V(p)=Vp³`，而非 `Vp`；半径 1–6 cm、高 2–10 cm 只为演示范围。不纳入斜圆锥、表面积或圆台。
 参考 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 的圆锥与同底同高圆柱体积关系，p³ 为项目基于相似比推导；教育部通知仅作课程背景。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；教材映射、人工学科审核、真机触控和读屏验收均未完成。
