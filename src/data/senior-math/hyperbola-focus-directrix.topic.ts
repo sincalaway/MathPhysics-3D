@@ -1,0 +1,62 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorHyperbolaFocusDirectrixTopic = {
+  id: 'senior-hyperbola-focus-directrix-eccentricity',
+  title: '双曲线焦点—准线距离比与离心率',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中数学主题；教材模块与年级待核',
+  chapter: '圆锥曲线 · 双曲线焦点与准线',
+  formulaLatex: '\\frac{PF}{PD}=e=\\frac{c}{a}>1,\\quad x=\\pm\\frac{a^2}{c}=\\pm\\frac{a}{e}\\;\\text{或}\\;y=\\pm\\frac{a^2}{c}=\\pm\\frac{a}{e}',
+  summary: '在原点中心、坐标轴平行的水平或竖直标准双曲线上，选择一个分支及其对应焦点和准线，观察点到焦点距离与到准线垂直距离之比恒为离心率 e。',
+  variables: [
+    { symbol: 'a', name: '半实轴长度', unit: '坐标单位；a>0' },
+    { symbol: 'b', name: '半共轭轴长度', unit: '坐标单位；b>0' },
+    { symbol: 'c', name: '中心到对应焦点的距离，c=√(a²+b²)', unit: '坐标单位；c>a' },
+    { symbol: 'e', name: '双曲线离心率，e=c/a', unit: '无量纲；e>1' },
+    { symbol: 'P', name: '双曲线所选分支上的点', unit: '平面点' },
+    { symbol: 'F', name: '与所选分支相对应的焦点', unit: '平面点' },
+    { symbol: 'D', name: '从 P 向对应准线作垂线的垂足', unit: '平面点' },
+    { symbol: 'PF、PD', name: '点到焦点的距离、点到准线的垂直距离', unit: '坐标单位；PD>0' },
+  ],
+  conditions: [
+    '只讨论中心在原点、实轴与共轭轴分别平行坐标轴、没有平移或旋转的水平/竖直标准双曲线；a>0、b>0，c²=a²+b²，e=c/a>1。',
+    '水平标准式 x²/a²−y²/b²=1 的两条准线为 x=±a²/c=±a/e；竖直标准式 y²/a²−x²/b²=1 的两条准线为 y=±a²/c=±a/e。准线距离中心为 a/e<a，位于中心与同号顶点之间。',
+    '水平右支 x≥a 对应焦点 F=(c,0) 和准线 x=a/e；左支 x≤−a 对应 F=(−c,0) 和 x=−a/e。竖直上支 y≥a 对应 F=(0,c) 和 y=a/e；下支 y≤−a 对应 F=(0,−c) 和 y=−a/e。',
+    'D 是 P 到所选分支对应准线的垂足，PD 为点到直线的垂直距离；对每一支上的任意 P，PF/PD=e。不能把另一支的焦点或准线任意替换进该对应关系。',
+    '双曲线参数 t 仅用于动画沿曲线移动示例点，不是时间或物理运动；动画有限范围不限制标准双曲线、点 P 或公式的数学定义域。',
+    '本专题不扩展极坐标表示、平移/旋转双曲线、一般二次曲线配方、轨道力学或椭圆/抛物线焦点准线关系；具体教材映射及人工学科审核待完成。',
+  ],
+  derivation: [
+    '先看水平右支。令 P=(x,y) 满足 x²/a²−y²/b²=1，焦点 F=(c,0)，对应准线 x=a²/c=a/e；因 x≥a 且 e>1，准线到 P 的垂直距离为 PD=x−a/e。',
+    '由双曲线方程，y²=(b²/a²)(x²−a²)。利用 c²=a²+b² 与 e=c/a，得 PF²=(x−c)²+y²=(e x−a)²。由于 x≥a、e>1，PF=e x−a=e(x−a/e)=e·PD，因此 PF/PD=e。',
+    '左支关于 y 轴对称，配对焦点 F=(−c,0) 和准线 x=−a/e，距离关系不变。将水平情形的 x、y 互换，即得到竖直上支与下支的对应焦点、准线及同一距离比。',
+    'OpenStax 将双曲线离心率定义为焦点距离与到相应准线垂直距离之比，并给出 e=c/a>1 以及标准双曲线准线位置；本专题的分支配对、坐标化证明与动画数值由项目据标准方程推导。',
+  ],
+  parameters: [
+    { key: 'transverseSemiAxis', label: '半实轴 a', min: 2, max: 4, step: 1, initial: 3, unit: '坐标单位' },
+    { key: 'eccentricity', label: '离心率 e', min: 1.25, max: 2.5, step: 0.25, initial: 1.75, unit: '' },
+    { key: 'orientation', label: '实轴方向', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '水平实轴' }, { value: 1, label: '竖直实轴' }] },
+    { key: 'branch', label: '所选分支', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: -1, label: '左／下支' }, { value: 1, label: '右／上支' }] },
+    { key: 'pointParameter', label: '点 P 的终点参数 t', min: 0.25, max: 1.25, step: 0.25, initial: 0.75, unit: '无量纲' },
+  ],
+  animationType: 'hyperbola-focus-directrix-2d',
+  difficulty: '基础',
+  examples: [
+    { prompt: '双曲线 x²/9−y²/16=1 上取 P=(5,16/3)，求右支对应的焦点—准线距离比。', answer: 'F=(5,0)，准线 x=9/5；PF=16/3，PD=16/5，PF/PD=5/3=e', explanation: 'a=3、b=4，c=5、e=c/a=5/3。右支配对焦点 F=(5,0) 与准线 x=a²/c=9/5。P 满足双曲线方程；PF=16/3，垂直准线距离 PD=5−9/5=16/5，所以 PF/PD=(16/3)/(16/5)=5/3=e。' },
+  ],
+  exercises: [
+    { id: 'senior-hyperbola-focus-directrix-eccentricity-1', prompt: '竖直双曲线 y²/4−x²/12=1 的上支取 P=(6,4)。求对应焦点、准线和 PF/PD。', answer: 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', explanation: 'a=2、b²=12，所以 c²=16、c=4、e=c/a=2。上支对应焦点 F=(0,4) 与准线 y=a²/c=1。P=(6,4) 在双曲线上，PF=6、PD=|4−1|=3，故 PF/PD=6/3=2=e。' },
+  ],
+  relatedTopics: ['senior-hyperbola-standard-form', 'senior-hyperbola-eccentricity'],
+  curriculumTags: ['圆锥曲线', '双曲线', '焦点', '准线', '离心率', '焦点—准线定义'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）仅作课程背景；具体教材版本、年级与模块映射待核对。'],
+  sources: [
+    { label: '教育部普通高中课程方案和学科课程标准印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '只作高中课程标准版本背景，不据此推断本专题的年级、教材或模块映射。' },
+    { label: 'OpenStax Calculus Volume 2 §7.5 Conic Sections', url: 'https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections', note: '核对双曲线焦点—准线离心率定义、e=c/a>1 与水平准线 x=±a²/c；竖直式由交换坐标得到。' },
+    { label: 'OpenStax College Algebra 2e §8.5 Conic Sections in Polar Coordinates', url: 'https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates', note: '仅用于核对焦点—准线距离比 PF/PD=e 的定义及 e>1 对应双曲线；本专题不采用该节的极坐标表达式。' },
+    { label: 'OpenStax Precalculus 2e §10.2 The Hyperbola', url: 'https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola', note: '核对中心在原点、坐标轴平行的水平/竖直标准式、c²=a²+b² 与焦点位置。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;

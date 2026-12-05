@@ -42,6 +42,7 @@ export const AnimationTypeSchema = z.enum([
   'ellipse-eccentricity-2d',
   'hyperbola-standard-form-2d',
   'hyperbola-eccentricity-2d',
+  'hyperbola-focus-directrix-2d',
   'parabola-standard-form-2d',
   'quadratic-secant-tangent-2d',
   'classical-probability-die-2d',

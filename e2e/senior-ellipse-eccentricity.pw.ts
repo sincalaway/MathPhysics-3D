@@ -5,8 +5,8 @@ const stageFor = (page: Page) => page.getByTestId('ellipse-eccentricity-stage');
 
 test('首页计数、椭圆离心率主题、草稿状态与教材来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('117');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('33');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('118');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('34');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '椭圆离心率与扁圆程度', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

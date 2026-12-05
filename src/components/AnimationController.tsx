@@ -13,6 +13,7 @@ const explanationAnimationTypes = new Set<string>([
   'newtons-first-law-2d',
   'junior-newtons-second-law-2d',
   'free-fall-2d',
+  'hyperbola-focus-directrix-2d',
   'ratio-allocation-2d',
   'decimal-integer-division-2d',
 ]);

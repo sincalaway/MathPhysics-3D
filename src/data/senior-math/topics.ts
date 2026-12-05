@@ -3,6 +3,7 @@ import { seniorComplexPlaneTopic } from './complex-plane.topic';
 import { seniorEllipseEccentricityTopic } from './ellipse-eccentricity.topic';
 import { seniorEllipseStandardFormTopic } from './ellipse.topic';
 import { seniorHyperbolaEccentricityTopic } from './hyperbola-eccentricity.topic';
+import { seniorHyperbolaFocusDirectrixTopic } from './hyperbola-focus-directrix.topic';
 import { seniorHyperbolaStandardFormTopic } from './hyperbola.topic';
 import { seniorParabolaStandardFormTopic } from './parabola.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
@@ -170,6 +171,7 @@ const seniorMathTopicRecords = [
   seniorEllipseStandardFormTopic,
   seniorEllipseEccentricityTopic,
   seniorHyperbolaEccentricityTopic,
+  seniorHyperbolaFocusDirectrixTopic,
   seniorHyperbolaStandardFormTopic,
   seniorParabolaStandardFormTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
