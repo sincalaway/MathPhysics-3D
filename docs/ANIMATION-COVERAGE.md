@@ -1,8 +1,18 @@
-## 待发布 Production 草稿动画覆盖：实心球体积与半径三次方关系
+## 已发布 Production 草稿动画覆盖：实心球体积与半径三次方关系
 
 对应专题 ID：`senior-sphere-volume`；新增懒加载 `SphereVolumeAnimation`，使用二维 SVG 示意三维实心球。舞台显示球面边界、直径 `d=2r`、半径 `r`、总体积 `V=4πr³/3=πd³/6`，以及同心相似球；默认 `r=3 cm` 时示例显示 `36π cm³≈113.10 cm³`，舞台读数显示 `113.10 cm³`。进度 `p∈[0,1]` 改变同心相似球的半径 `rp`，当前体积为 `V·p³`，不表示高度线性填充、真实折叠/测量或物理运动，也不以颜色透明度冒充体积；`p=0` 时当前球不渲染，`p=1` 时与外轮廓重合。动画说明明确仅讨论实心球，不涉及半球、球冠、球壳、椭球或球面面积。
 
-交互覆盖半径演示范围 `1…6 cm`、进度 0/50/100%、键盘操作、二维示意说明、读数与两道练习。专项 Chromium 初轮 **2/4**；失败是测试错误断言 `36π` 在读数显示区且零进度球仍可见，修正断言后复测 **4/4**。全量 Vitest **241 文件/1405 项通过**，严格 TypeScript 与 `VITE_BASE_PATH=/` Production 构建通过；保留 Zod 注释与 >500KB chunk 警告。本地根路径 Production 预览全量 Chromium **550/550 通过**；线上部署和资源校验尚未执行，**待发布**。主题保持 `draft`、`lastReviewed=null`；自动化不等同真机触控、读屏或人工学科审核。
+交互覆盖半径演示范围 `1…6 cm`、进度 0/50/100%、键盘操作、二维示意说明、读数与两道练习。专项 Chromium 初轮 **2/4**；失败是测试错误断言 `36π` 在读数显示区且零进度球仍可见，修正断言后复测 **4/4**。全量 Vitest **241 文件/1405 项通过**，严格 TypeScript 与 `VITE_BASE_PATH=/` Production 构建通过；保留 Zod 注释与 >500KB chunk 警告。本地根路径 Production 预览全量 Chromium **550/550 通过**；线上部署与资源校验结果见下。主题保持 `draft`、`lastReviewed=null`；自动化不等同真机触控、读屏或人工学科审核。
+
+
+源码构建对应本地提交 `a06084da468ceb1966be9ec8fd9ce9235fc5617d`，已推送 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 直接上传 Production，状态 `success`，上传 **203** 个文件；部署 ID `a1cf525a-ee22-47dd-b01c-ec501b32d480`。正式域名 [https://mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，实际部署别名 [https://a1cf525a.mathphysics-3d.pages.dev](https://a1cf525a.mathphysics-3d.pages.dev)；项目总览标示 **Production / main**。直接上传元数据不证明源码 commit，源码提交以上述本地构建记录为准。
+正式域名线上专题 Chromium **4/4 通过、0 失败**；部署别名 **4/4 通过、0 失败**。两域名下以下三个 GET 均为 HTTP **200**，并与本地 `dist` 对应文件逐字节一致：
+
+| 资源 | SHA-256 |
+| --- | --- |
+| `index.html` | `53bd74ab1c8ca5cf94783a6501dab182e0866d7eb2cb2cd5880f4164389fc744` |
+| `assets/index-DJRD_swX.js` | `b15e85923e91ce4a4221f4605d4e3a66d813c34f8cf654a29c7824a7fd86a742` |
+| `assets/SphereVolumeAnimation-TdGAjobB.js` | `c483f5ea41fb68d354195ea07490065bfe032a99578f957c8cc9de379b4f6a06` |
 
 ## 已发布 Production 草稿动画覆盖：直圆锥侧面积与表面积
 

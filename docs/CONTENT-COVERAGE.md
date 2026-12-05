@@ -1,4 +1,4 @@
-## 待发布 Production 草稿专题覆盖记录：实心球体积与半径三次方关系
+## 已发布 Production 草稿专题覆盖记录：实心球体积与半径三次方关系
 
 新增 `senior-sphere-volume`：仅讨论 `r>0` 的实心球，`V=4πr³/3=πd³/6`、`d=2r`；默认 `r=3 cm` 得 `36π cm³≈113.10 cm³`。球面是边界，体积包含内部，单位为立方长度；排除半球、球冠、球壳、椭球、密度、非欧空间和表面积。二维 SVG 示意同心相似球，进度 `p` 是半径比，体积比 `p³`，不是高度线性填充，也不是透明度代表体积。来源：[NASA Glenn Research Center · Volume](https://www.grc.nasa.gov/www/k-12/airplane/volume.html)、[MathWorld · Sphere](https://mathworld.wolfram.com/Sphere.html)；教育部仅作课程背景。保持 `draft`、`lastReviewed=null`，未完成中国教材映射与人工学科审核。
 
@@ -10,7 +10,17 @@
 
 独立核验：源码 registry **129 个唯一 ID**，其中高中数学 **45 条**；本文件结构化索引加入上述条目后实际 **122/129 条**，仍缺 **7 个历史 ID**：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。这项统计是表的实际索引条数，不把段落重复计数。
 
-验证实报：全量 Vitest **241 文件/1405 项通过**；严格 TypeScript 与 `VITE_BASE_PATH=/` Production 构建通过；保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，错误断言了读数区的 `36π` 且预期零进度球仍可见；修正断言后复测 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**；线上部署和资源校验尚未执行，**待发布**。
+验证实报：全量 Vitest **241 文件/1405 项通过**；严格 TypeScript 与 `VITE_BASE_PATH=/` Production 构建通过；保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，错误断言了读数区的 `36π` 且预期零进度球仍可见；修正断言后复测 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**；线上部署与资源校验结果见下。
+
+
+源码构建对应本地提交 `a06084da468ceb1966be9ec8fd9ce9235fc5617d`，已推送 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 直接上传 Production，状态 `success`，上传 **203** 个文件；部署 ID `a1cf525a-ee22-47dd-b01c-ec501b32d480`。正式域名 [https://mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，实际部署别名 [https://a1cf525a.mathphysics-3d.pages.dev](https://a1cf525a.mathphysics-3d.pages.dev)；项目总览标示 **Production / main**。直接上传元数据不证明源码 commit，源码提交以上述本地构建记录为准。
+正式域名线上专题 Chromium **4/4 通过、0 失败**；部署别名 **4/4 通过、0 失败**。两域名下以下三个 GET 均为 HTTP **200**，并与本地 `dist` 对应文件逐字节一致：
+
+| 资源 | SHA-256 |
+| --- | --- |
+| `index.html` | `53bd74ab1c8ca5cf94783a6501dab182e0866d7eb2cb2cd5880f4164389fc744` |
+| `assets/index-DJRD_swX.js` | `b15e85923e91ce4a4221f4605d4e3a66d813c34f8cf654a29c7824a7fd86a742` |
+| `assets/SphereVolumeAnimation-TdGAjobB.js` | `c483f5ea41fb68d354195ea07490065bfe032a99578f957c8cc9de379b4f6a06` |
 
 ## 已发布 Production 草稿专题覆盖记录：直圆锥侧面积与表面积
 

@@ -1,10 +1,20 @@
-## 待发布 Production 草稿专题：实心球体积与半径三次方关系
+## 已发布 Production 草稿专题：实心球体积与半径三次方关系
 
 新增 `senior-sphere-volume`，仅讨论半径 `r>0` 的实心球：`V=4πr³/3=πd³/6`、`d=2r`。默认 `r=3 cm` 得 `V=36π cm³≈113.10 cm³`（精确数值约 `113.0973 cm³`）。球面只是边界，体积包含内部，单位为立方长度；不扩展半球、球冠、球壳、椭球、密度、非欧空间或球面面积。专属 `SphereVolumeAnimation` 是二维 SVG 对三维球的示意，不是真实三维测量、折叠或切割；进度 `p∈[0,1]` 表示同心相似球的半径比，当前体积为 `V(p)=V·p³`，不是高度线性填充，也不以颜色透明度冒充体积。滑块 `r=1…6 cm` 仅为演示范围。
 
 来源核对：[NASA Glenn Research Center · Volume](https://www.grc.nasa.gov/www/k-12/airplane/volume.html) 与 [MathWorld · Sphere](https://mathworld.wolfram.com/Sphere.html)；教育部通知仅作课程背景，不作中国教材、年级或模块映射。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；中国教材映射与人工学科审核未完成，不宣称真机触控或读屏验收。
 
-本批已实报：全量 Vitest **241 个文件/1405 项通过**；严格 TypeScript 检查通过；`VITE_BASE_PATH=/` Production 构建通过，保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，失败因测试错误断言 `36π` 在读数显示区以及零进度球仍可见；修正断言后复测 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**。线上部署和资源校验尚未执行，明确**待发布**。
+本批已实报：全量 Vitest **241 个文件/1405 项通过**；严格 TypeScript 检查通过；`VITE_BASE_PATH=/` Production 构建通过，保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，失败因测试错误断言 `36π` 在读数显示区以及零进度球仍可见；修正断言后复测 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**。线上部署与资源校验结果见下。
+
+
+源码构建对应本地提交 `a06084da468ceb1966be9ec8fd9ce9235fc5617d`，已推送 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 直接上传 Production，状态 `success`，上传 **203** 个文件；部署 ID `a1cf525a-ee22-47dd-b01c-ec501b32d480`。正式域名 [https://mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，实际部署别名 [https://a1cf525a.mathphysics-3d.pages.dev](https://a1cf525a.mathphysics-3d.pages.dev)；项目总览标示 **Production / main**。直接上传元数据不证明源码 commit，源码提交以上述本地构建记录为准。
+正式域名线上专题 Chromium **4/4 通过、0 失败**；部署别名 **4/4 通过、0 失败**。两域名下以下三个 GET 均为 HTTP **200**，并与本地 `dist` 对应文件逐字节一致：
+
+| 资源 | SHA-256 |
+| --- | --- |
+| `index.html` | `53bd74ab1c8ca5cf94783a6501dab182e0866d7eb2cb2cd5880f4164389fc744` |
+| `assets/index-DJRD_swX.js` | `b15e85923e91ce4a4221f4605d4e3a66d813c34f8cf654a29c7824a7fd86a742` |
+| `assets/SphereVolumeAnimation-TdGAjobB.js` | `c483f5ea41fb68d354195ea07490065bfe032a99578f957c8cc9de379b4f6a06` |
 
 ## 已发布 Production 草稿专题：直圆锥侧面积与表面积
 
