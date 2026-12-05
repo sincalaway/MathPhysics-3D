@@ -1,0 +1,51 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorSquarePyramidVolumeSurfaceAreaTopic = {
+  id: 'senior-square-pyramid-volume-surface-area',
+  title: '正四棱锥的体积与表面积',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中数学专题；教材模块与年级待核',
+  chapter: '立体几何 · 正四棱锥',
+  formulaLatex: String.raw`a>0,\ h>0,\quad \ell=\sqrt{h^2+\left(\frac a2\right)^2},\quad V=\frac{a^2h}{3},\quad S_{侧}=2a\ell,\quad S_{总}=a^2+2a\ell`,
+  summary: '只讨论底面为正方形、顶点在底面中心正上方的正四棱锥，区分垂直高 h 与侧面斜高 ℓ，观察体积、侧面积和总表面积。',
+  variables: [
+    { symbol: 'a', name: '底面正方形边长', unit: 'cm；a>0' },
+    { symbol: 'h', name: '顶点到底面的垂直高', unit: 'cm；h>0' },
+    { symbol: 'ℓ', name: '侧面斜高（侧面等腰三角形的高）', unit: 'cm' },
+    { symbol: 'V', name: '正四棱锥体积', unit: 'cm³' },
+    { symbol: 'S侧', name: '侧面积', unit: 'cm²' },
+    { symbol: 'S总', name: '总表面积', unit: 'cm²' },
+  ],
+  conditions: [
+    '严格限定为正四棱锥：底面是边长 a 的正方形，顶点在底面中心的正上方，且 a>0、h>0。',
+    'ℓ 是侧面等腰三角形的斜高，不是顶点到底面中心的垂直高 h；由底心到边中点的距离 a/2 得 ℓ=√(h²+(a/2)²)。',
+    '体积 V=a²h/3；四个全等侧三角形的侧面积为 2aℓ；总表面积为 a²+2aℓ。',
+    '动画使用统一二维投影；进度 p 表示从顶点沿四条侧棱的相似小锥线性比例，当前体积为 p³V。图形示意不代表真实运动或测量，明确区分可见棱与隐藏棱。',
+    '本专题不扩展到斜四棱锥、一般四棱锥或棱台；来源用于公式核对，不声称中国教材映射或学科审核，reviewStatus 保持 draft。',
+  ],
+  derivation: [
+    '取顶点、底心和一条底边中点构成直角三角形，直角边为 h 与 a/2，故 ℓ²=h²+(a/2)²。',
+    '底面面积为 a²，棱锥体积等于底面积乘垂直高再除以 3，得到 V=a²h/3。',
+    '每个侧面面积为 aℓ/2，四个全等侧面相加为 S侧=2aℓ；加上底面得到 S总=a²+2aℓ。',
+    '从顶点沿四条侧棱按线性比例 p 截取相似小锥，线性比为 p、体积比为 p³；p=0 时体积为 0，p=1 时恢复完整模型。',
+  ],
+  parameters: [
+    { key: 'side', label: '底面边长 a', min: 1, max: 10, step: 1, initial: 6, unit: 'cm' },
+    { key: 'height', label: '垂直高 h', min: 1, max: 10, step: 1, initial: 4, unit: 'cm' },
+  ],
+  animationType: 'square-pyramid-volume-surface-area-3d',
+  difficulty: '基础',
+  examples: [{ prompt: '正四棱锥底面边长 a=6 cm、垂直高 h=4 cm，求斜高、体积、侧面积和总表面积。', answer: 'ℓ=5 cm；V=48 cm³；S侧=60 cm²；S总=96 cm²', explanation: 'ℓ=√(4²+3²)=5；V=6²×4/3=48；S侧=2×6×5=60；S总=6²+60=96。' }],
+  exercises: [{ id: 'senior-square-pyramid-volume-surface-area-1', prompt: '底面边长 a=6 cm、垂直高 h=4 cm 的正四棱锥，求总表面积。', answer: '96 cm²', explanation: '斜高 ℓ=√(4²+3²)=5 cm，故 S总=a²+2aℓ=36+60=96 cm²。' }],
+  relatedTopics: ['senior-right-cone-volume', 'senior-right-cone-surface-area'],
+  curriculumTags: ['正四棱锥', '立体几何', '体积', '表面积', '斜高', '相似体积'],
+  textbookVersions: ['具体教材版本、年级与模块映射待核；不宣称教材映射。'],
+  sources: [
+    { label: 'Wolfram MathWorld · Square Pyramid', url: 'https://mathworld.wolfram.com/SquarePyramid.html', note: '正四棱锥体积与表面积公式核对，不作中国教材映射。' },
+    { label: 'Mathwords · Square Pyramid', url: 'https://www.mathwords.com/s/square_pyramid.htm', note: '正四棱锥术语与斜高关系核对。' },
+    { label: 'OpenStax Calculus Volume 1 · Determining Volumes by Slicing', url: 'https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing', note: '棱锥体积与截面/相似思想的公开参考，不作学科审核。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;

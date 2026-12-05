@@ -1,3 +1,17 @@
+## 待发布草稿公式复核：正四棱锥的体积、侧面积与总表面积（2026-12-06）
+
+对应专题 ID：`senior-square-pyramid-volume-surface-area`。
+
+定义域限定为正方形底面的正四棱锥，底面边长 `a>0`、底面垂直高 `h>0`；不扩展到斜四棱锥、一般四棱锥或棱台。底面中心到边中点的距离为 `a/2`，故侧面斜高为 `ℓ=√(h²+(a/2)²)`。四个全等三角形侧面的侧面积为 `S侧=4·(aℓ/2)=2aℓ`，底面积为 `a²`，总表面积为 `S全=a²+2aℓ`；体积为 `V=(1/3)a²h`。
+
+默认复核 `a=6 cm、h=4 cm`：`ℓ=√(4²+3²)=5 cm`，`V=6²×4/3=48 cm³`，`S侧=2×6×5=60 cm²`，`S全=36+60=96 cm²`。控件 `a=1…10 cm、h=1…10 cm` 仅为演示范围。二维斜投影不是真实三维测量；进度 `p` 从顶点沿四条侧棱按线性比例截取相似小棱锥，因此当前体积为 `V(p)=p³V`，不是 `pV`。
+
+来源核对：[MathWorld · Square Pyramid](https://mathworld.wolfram.com/SquarePyramid.html)、[Mathwords · Square Pyramid](https://www.mathwords.com/s/square_pyramid.htm)、[OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)。来源仅作公式与定义参考，不作为中国教材年级映射证据。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、教材映射、真机触控和读屏验收未完成。
+
+独立审查记录：已修复隐藏棱错误、斜高实线/虚线问题和数值范围问题，并完成单测回归。全量 Vitest **253 个文件、1470 项通过**；严格 TypeScript 检查通过。初次 `pnpm` 被 esbuild ignored-builds 策略阻止；初测单测 **43/46 通过、3 失败**，修复后通过。浏览器初版 **2/5 通过、3 失败**，原因是首页选择器不存在、面积误期望 `300` 而实际为 `323.61`、以及 `p³` 位置断言错误，均已修正。源码推送、Production 部署和线上核验**待完成，不记为通过**。当前运行时主题 **133**、高中数学 **49**；结构化索引 **126/133**。
+
+
+最终本地验证：修正后 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本地预览首页与 `dist/index.html` 的 SHA-256 一致且逐字节相同。专项 Chromium **5/5 通过、0 失败**，无重试；独立全量 Chromium **569/569 通过、0 失败**，3 worker、无重试。首次整合测试脚本在专项通过后退出码处理错误而终止，全量回归随后单独运行，未将该脚本错误记为通过。320/390px 是桌面视口模拟，不等于真机触控或读屏验收。构建保留 Zod 注释及大于 500 kB 分块警告。
 ## 已发布 Production 草稿公式复核：实心球体积与半径三次方关系
 
 对应专题 ID：`senior-sphere-volume`。
