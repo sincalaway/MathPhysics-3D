@@ -3,7 +3,8 @@
 
 可访问性与交互覆盖包括分组当前状态、概率和公式的 SVG 说明、键盘进度端点、播放/暂停/重置以及 320px 窄屏舞台滚动。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真实触控和读屏仍待完成。
 
-测试记录：严格 TypeScript 通过；Vitest 初轮 180 个文件通过、2 个文件失败；1115 项测试通过、3 项测试失败，原因是历史全局计数断言仍为 104/20；修正后最终 183 个文件、1122/1122 通过。开发模式专题 E2E 4/4 通过；Production 构建通过；完整 Production 预览 E2E 439/439 通过、0 失败（含本专题 4/4）；正式部署及线上测试待完成。项目总计 105 条结构化记录、高中数学 21 条；源码主题 ID 与内容覆盖索引实际核对 105/105。
+测试记录：严格 TypeScript 通过；Vitest 初轮 180 个文件通过、2 个文件失败；1115 项测试通过、3 项测试失败，原因是历史全局计数断言仍为 104/20；修正后最终 183 个文件、1122/1122 通过。开发模式专题 E2E 4/4 通过；Production 构建通过；完整 Production 预览 E2E 439/439 通过、0 失败（含本专题 4/4）；线上专项和资源哈希尚未验证。项目总计 105 条结构化记录、高中数学 21 条；源码主题 ID 与内容覆盖索引实际核对 105/105。
+部署与线上证据：本地构建源提交 `57e6dff6efe02bdf1c2ba7107fda7afabdec305b` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 按 `main` 执行直接上传，前两次在项目 GET 阶段因网络失败、未创建新部署；第三次 CLI 报告上传 109 项、复用 64 项并返回[部署别名](https://c2f5cb51.mathphysics-3d.pages.dev)。完整部署 ID、管理界面的 Production 状态和提交元数据尚未独立核实：部署列表查询及浏览器刷新因网络失败。独立网页提取（正式站加缓存避让查询参数及部署别名）均显示 105 个知识点和硬币分布目录项；这只是首页内容证据，不等于专题交互测试通过，也不等于逐文件哈希核验。线上 Chromium 专项：正式域名 0 通过、4 失败，别名 0 通过、4 失败；均在 `page.goto` 30 秒加载超时，故功能状态未验证。对两端各 `index.html`、`assets/index-Bz1jDfZl.js`、`assets/TwoFairCoinHeadsDistributionAnimation-C-iC9cZJ.js` 共六次 curl 检查均连接超时，HTTP `000`（非服务器 HTTP 状态），curl 退出码 28，线上 SHA-256 未获得、无法比较；待网络恢复后重测。用于比较的本地 Production SHA-256：HTML `1836db1d0c92dc77cd4e3c14ecb2ac06558ea8b408e84a7df7cecd6241a22625`；主 JS `a5413ea758ff196887a9c08865916880d38ed3fb08ba515042c246c32e3c0e28`；硬币动画 JS `6dbe61f2ace9ee74bfe2c78c237d64b9e63580eb9cd83cad44a192200e41e54e`。
 
 ## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的理论方差与标准差 SVG 动画
 新增懒加载 `FairTwoDiceSumVarianceAnimation` 专属 SVG：沿用 6×6 矩阵呈现 36 个保留顺序的骰面组合，并按和 `s=2,…,12` 展示 11 项 `(s−7)²P(S=s)` 加权平方差贡献。动画贡献进度严格按 11 项推进，逐项累计分子 `0→210`，终点显示 `Var(S)=210/36=35/6` 与 `SD(S)=√(35/6)≈2.415`；不模拟投掷或实测频率。主题保持 `draft`、`lastReviewed=null`，教材/学科人工审核、真机触控和读屏未完成。

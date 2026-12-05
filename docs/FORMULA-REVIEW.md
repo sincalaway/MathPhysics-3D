@@ -7,7 +7,8 @@
 
 [OpenStax Introductory Statistics 2e §4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅作二项分布定义、固定试验次数、成功概率及独立 Bernoulli 试验条件的交叉核对；Ω、分组计数和完整算例为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材/学科人工审核、真实触控和读屏待完成。
 
-复核记录：项目总数 105、高中数学 21；源码主题 ID 与内容覆盖索引实际核对 105/105。严格 TypeScript、Production 构建通过；Vitest 初轮 180 个文件通过、2 个文件失败；1115 项测试通过、3 项测试失败（历史全局计数断言旧 104/20），修正后最终 183 文件、1122/1122 通过；开发模式单项 E2E 4/4。完整生产预览 E2E 439/439 通过、0 失败（含本专题 4/4）；正式部署及线上测试待完成。
+复核记录：项目总数 105、高中数学 21；源码主题 ID 与内容覆盖索引实际核对 105/105。严格 TypeScript、Production 构建通过；Vitest 初轮 180 个文件通过、2 个文件失败；1115 项测试通过、3 项测试失败（历史全局计数断言旧 104/20），修正后最终 183 文件、1122/1122 通过；开发模式单项 E2E 4/4。完整生产预览 E2E 439/439 通过、0 失败（含本专题 4/4）；线上专项和资源哈希尚未验证。
+部署与线上证据：本地构建源提交 `57e6dff6efe02bdf1c2ba7107fda7afabdec305b` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 按 `main` 执行直接上传，前两次在项目 GET 阶段因网络失败、未创建新部署；第三次 CLI 报告上传 109 项、复用 64 项并返回[部署别名](https://c2f5cb51.mathphysics-3d.pages.dev)。完整部署 ID、管理界面的 Production 状态和提交元数据尚未独立核实：部署列表查询及浏览器刷新因网络失败。独立网页提取（正式站加缓存避让查询参数及部署别名）均显示 105 个知识点和硬币分布目录项；这只是首页内容证据，不等于专题交互测试通过，也不等于逐文件哈希核验。线上 Chromium 专项：正式域名 0 通过、4 失败，别名 0 通过、4 失败；均在 `page.goto` 30 秒加载超时，故功能状态未验证。对两端各 `index.html`、`assets/index-Bz1jDfZl.js`、`assets/TwoFairCoinHeadsDistributionAnimation-C-iC9cZJ.js` 共六次 curl 检查均连接超时，HTTP `000`（非服务器 HTTP 状态），curl 退出码 28，线上 SHA-256 未获得、无法比较；待网络恢复后重测。用于比较的本地 Production SHA-256：HTML `1836db1d0c92dc77cd4e3c14ecb2ac06558ea8b408e84a7df7cecd6241a22625`；主 JS `a5413ea758ff196887a9c08865916880d38ed3fb08ba515042c246c32e3c0e28`；硬币动画 JS `6dbe61f2ace9ee74bfe2c78c237d64b9e63580eb9cd83cad44a192200e41e54e`。
 
 ## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的理论方差与标准差
 设两枚相互独立且公平的六面骰为 `D₁,D₂`，保留顺序的样本空间 `Ω={(i,j):1≤i,j≤6}` 含 36 个等可能结果，`S=D₁+D₂`。沿用项目既有和分布 `N_s=(1,2,3,4,5,6,5,4,3,2,1)`，其均值为 `μ=E(S)=7`。按离散随机变量方差公式
