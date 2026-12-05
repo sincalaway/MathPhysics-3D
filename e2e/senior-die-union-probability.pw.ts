@@ -15,10 +15,10 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('公平六面骰事件并集动画区域不可达');
 }
 
-test('首页总数为 109、包含 25 条高中数学，主题可打开且标为草稿', async ({ page }) => {
+test('首页总数为 109、包含 26 条高中数学，主题可打开且标为草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('109');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('25');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('110');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('26');
 
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两事件的并与概率加法', level: 1 })).toBeVisible();

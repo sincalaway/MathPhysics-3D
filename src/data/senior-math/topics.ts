@@ -1,5 +1,6 @@
 import { TopicSchema, type Topic } from '../../types/topic';
 import { seniorComplexPlaneTopic } from './complex-plane.topic';
+import { seniorEllipseEccentricityTopic } from './ellipse-eccentricity.topic';
 import { seniorEllipseStandardFormTopic } from './ellipse.topic';
 import { seniorHyperbolaStandardFormTopic } from './hyperbola.topic';
 import { seniorParabolaStandardFormTopic } from './parabola.topic';
@@ -160,6 +161,7 @@ const seniorMathTopicRecords = [
   seniorPlaneVectorDotProductTopic,
   seniorComplexPlaneTopic,
   seniorEllipseStandardFormTopic,
+  seniorEllipseEccentricityTopic,
   seniorHyperbolaStandardFormTopic,
   seniorParabolaStandardFormTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
