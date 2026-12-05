@@ -1,3 +1,10 @@
+## 本批：高中数学两枚公平六面骰点数和的理论方差与标准差（草稿，待部署）
+新增 `senior-two-fair-dice-sum-variance`。在两枚相互独立且公平的六面骰模型中，保留 36 个等可能有序结果，和 `S=2,…,12` 的计数为 `1,2,3,4,5,6,5,4,3,2,1`，均值为 `μ=7`。11 个和对应的加权平方差分子为 `25,32,27,16,5,0,5,16,27,32,25`，和为 `210`，因此 `Var(S)=210/36=35/6`、`SD(S)=√(35/6)≈2.415`。数值是项目由既有两骰和分布推导的理论结果，不是实测频率或样本估计；不声称教材原例或中国教材映射。
+
+一般方差与标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 及 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)，来源仅用于一般公式核对。主题为 `draft`、`lastReviewed=null`；教材/学科人工审核、真机触控和读屏未完成。动画贡献进度按 11 项推进，部署和线上校验待完成。
+
+覆盖索引已增加该 ID，并与源码核对为 104/104，无缺项或额外项；其中高中数学 20 条。严格 TypeScript 通过；Vitest 181 个文件、1115/1115 通过；根路径 Production 构建通过；本专题 E2E 5/5 通过。完整 E2E 首轮 376 通过、59 失败，原因是旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，原因是动画未完成就断言；修正测试等待进度到 100 后 5/5 通过。部署和线上校验未完成，当前不记录 Production 或线上证据。
+
 ## 已完成 Production 发布与线上验证：高中数学两枚公平六面骰点数和的期望值
 主题 `senior-two-fair-dice-sum-expected-value` 接续既有两骰和离散分布与 CDF，定义 `S=D₁+D₂`，沿用 36 个等可能有序结果。点数和 `s=2,…,12` 的计数 `N_s=(1,2,3,4,5,6,5,4,3,2,1)`，逐项求 `sP(S=s)=sN_s/36`，加权分子合计 252，因此 `E(S)=252/36=7`。该期望值属于两骰点数和，不同于已完成的单骰期望 `3.5`；7 虽为可能和，但不是每次投掷的保证值。
 一般离散期望与长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，36 个两骰有序结果语境参考 [OpenStax Contemporary Mathematics §7.9](https://openstax.org/books/contemporary-mathematics/pages/7-9-conditional-probability-and-the-multiplication-rule)。两骰完整加权表由项目对既有分布逐项推导，不将其称为教材原例。主题 `draft`、`lastReviewed=null`；教材模块映射、人工学科审核、真机触控和读屏仍未完成。

@@ -54,6 +54,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'fair-two-dice-sum-distribution-2d': lazy(() => import('./FairTwoDiceSumDistributionAnimation')),
   'fair-two-dice-sum-cumulative-2d': lazy(() => import('./FairTwoDiceSumCumulativeAnimation')),
   'fair-two-dice-sum-expected-value-2d': lazy(() => import('./FairTwoDiceSumExpectedValueAnimation')),
+  'fair-two-dice-sum-variance-2d': lazy(() => import('./FairTwoDiceSumVarianceAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),

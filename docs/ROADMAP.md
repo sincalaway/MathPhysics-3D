@@ -1,3 +1,9 @@
+## 本批：高中数学两枚公平六面骰点数和的理论方差与标准差（草稿，待部署）
+- 新增主题 `senior-two-fair-dice-sum-variance`，复用两枚独立公平六面骰的 36 个等可能有序结果及 11 个和的精确分布；以均值 `μ=7` 逐项计算 `(s−7)²P(S=s)`。11 项加权平方差分子为 `25,32,27,16,5,0,5,16,27,32,25`，合计 `210`，故 `Var(S)=210/36=35/6`、`SD(S)=√(35/6)≈2.415`。模型来自项目对既有两骰和分布的推导，不声称教材映射或教材原例；不扩展偏骰、更多骰子或抽样推断。
+- 一般方差/标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)。主题保持 `draft`、`lastReviewed=null`；动画贡献进度按 11 项推进。部署和线上校验待完成，不作 Production 或线上验证声明。
+- 检查覆盖索引增加该 ID，并核对 104/104；高中数学 20 条。严格 TypeScript、Vitest 181 文件/1115/1115、根路径构建、本专题 E2E 5/5 均通过。完整 E2E 首轮 376 通过、59 失败，系旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，系动画未完成即断言；修正测试等待进度到 100 后 5/5 通过。
+- 下一步：完成部署与线上校验后再补记真实证据；在此之前不提前写入部署 ID、线上 URL、HTTP 或哈希结果。
+
 ## 已完成 Production 发布与线上验证：两枚公平六面骰点数和的期望值
 - 新增主题 `senior-two-fair-dice-sum-expected-value`，以 `P(S=s)=N_s/36` 计算 `E(S)=ΣₛsP(S=s)=252/36=7`，并实现 36 项有序结果矩阵、11 项加权贡献的专属进度动画。与先前单骰期望 `3.5` 区分；结果从既有两骰和分布推导，不声称教材原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`。
 - 严格 TypeScript、全量 Vitest 179 文件/1104 项、根路径 Production 构建、本专题专项 5/5、完整 Production 预览 Chromium E2E 430/430 通过。Production 已发布：Cloudflare Pages 项目 `mathphysics-3d`，环境 Production、分支 `main`，部署 ID `43a97093-4f4a-44a7-a66e-9239402e1f19`，正式域名 https://mathphysics-3d.pages.dev ，部署别名 https://43a97093.mathphysics-3d.pages.dev 。本次为直接上传，构建源提交单独记录为 `65c7427eee6ddb488129efa7d00a4ec56c286e6a`，不以部署元数据推断源提交。正式域名和部署别名的两骰期望专项 Chromium E2E 各 5 通过、0 失败；两域名上的 HTML、主 JS 和专属动画 JS 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：`index.html` `85c0470aada2604b18c0726eb49648ffbe33a74f5dd6dd2aa9cae658bbd9b347`；`assets/index-DF-f-DiM.js` `270f97ec44d2ad731f2302e8cff150414bc47ac8679b85f6978e177ccbebf437`；`assets/FairTwoDiceSumExpectedValueAnimation-D2atGrVm.js` `744a186c718fcbf99b1246b1b3b9346a29a970f354362e2cb398af913127b30a`。

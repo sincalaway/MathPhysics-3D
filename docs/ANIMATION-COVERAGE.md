@@ -1,3 +1,10 @@
+## 本批：高中数学两枚公平六面骰点数和的理论方差与标准差 SVG 动画（草稿，待部署）
+新增懒加载 `FairTwoDiceSumVarianceAnimation` 专属 SVG：沿用 6×6 矩阵呈现 36 个保留顺序的骰面组合，并按和 `s=2,…,12` 展示 11 项 `(s−7)²P(S=s)` 加权平方差贡献。动画贡献进度严格按 11 项推进，逐项累计分子 `0→210`，终点显示 `Var(S)=210/36=35/6` 与 `SD(S)=√(35/6)≈2.415`；不模拟投掷或实测频率。主题保持 `draft`、`lastReviewed=null`，教材/学科人工审核、真机触控和读屏未完成，部署和线上校验待完成。
+
+测试记录：严格 TypeScript 通过；Vitest 181 个文件、1115/1115 通过；根路径 Production 构建通过；本专题 E2E 5/5 通过。完整 E2E 首轮 376 通过、59 失败，原因是旧首页总数 103 断言；修正后 435/435 通过。早期本专题 E2E 首次 1 通过、4 失败，原因是动画尚未完成就断言；修正测试等待进度到 100 后 5/5 通过。检查覆盖索引已增加该 ID，并核对为 104/104，其中高中数学 20 条。部署和线上校验待完成，不提前记录线上 URL、HTTP 或哈希证据。
+
+公式依据：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [Penn State STAT 414 Lesson 24](https://online.stat.psu.edu/stat414/Lesson24.html)；两骰完整模型和 11 项贡献由项目推导，不声称教材映射。
+
 ## 已完成 Production 发布与线上验证：两枚公平六面骰点数和期望值 SVG 动画
 新增懒加载 `FairTwoDiceSumExpectedValueAnimation`：左侧以 6×6 矩阵呈现 36 个保留顺序的骰面组合；右侧 11 个柱依次显示 `sP(S=s)=sN_s/36` 的加权贡献，并显示每一步的累计值。动画进度逐项将分子从 0 累加到 252、分母保持 36，终点读数为 `252/36=7`。贡献完成/当前/待计算以不同视觉状态区分；舞台提供含 11 项概率和贡献的 SVG 可访问描述，可聚焦并用左右方向键横向查看，320px 下页面无横向溢出。
 组件测试 5 项覆盖 36 个结果、11 项精确分数、逐项累计、终点和可访问描述；专题 Playwright 5/5 覆盖 103/19 首页数量、草稿提示、贡献矩阵、Home/End 及半程累计、320px 键盘横移、播放重置和练习。全量 Vitest 179 文件/1104 项、严格 TypeScript、根路径 Production 构建与完整 Production 预览 E2E 430/430 通过。主题保持 `draft`、`lastReviewed=null`；真机触控、读屏与人工学科审核未完成。Production 已发布：Cloudflare Pages 项目 `mathphysics-3d`，环境 Production、分支 `main`，部署 ID `43a97093-4f4a-44a7-a66e-9239402e1f19`，正式域名 https://mathphysics-3d.pages.dev ，部署别名 https://43a97093.mathphysics-3d.pages.dev 。本次为直接上传，构建源提交单独记录为 `65c7427eee6ddb488129efa7d00a4ec56c286e6a`，不以部署元数据推断源提交。正式域名和部署别名的两骰期望专项 Chromium E2E 各 5 通过、0 失败；两域名上的 HTML、主 JS 和专属动画 JS 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：`index.html` `85c0470aada2604b18c0726eb49648ffbe33a74f5dd6dd2aa9cae658bbd9b347`；`assets/index-DF-f-DiM.js` `270f97ec44d2ad731f2302e8cff150414bc47ac8679b85f6978e177ccbebf437`；`assets/FairTwoDiceSumExpectedValueAnimation-D2atGrVm.js` `744a186c718fcbf99b1246b1b3b9346a29a970f354362e2cb398af913127b30a`。

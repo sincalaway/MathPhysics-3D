@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { topics } from '../data/topics';
 import { TopicSchema } from '../types/topic';
+import { fairTwoSixSidedDiceSumVarianceModel } from './fairTwoDiceSumVariance';
 
 describe('阶段一演示与阶段二小学知识点数据', () => {
   it('所有记录符合结构化 Schema，且 ID 唯一', () => {
@@ -52,6 +53,20 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(TopicSchema.safeParse(withConditions([{ parameterKey: 'precisionMode', value: 0 }, { parameterKey: 'hundredthsA', value: 0 }])).success).toBe(false);
   });
 
+  it('两骰和方差主题已接入Schema、模型与全局主题集合', () => {
+    const topic = topics.find((entry) => entry.id === 'senior-two-fair-dice-sum-variance');
+    expect(topic).toMatchObject({
+      id: 'senior-two-fair-dice-sum-variance',
+      animationType: 'fair-two-dice-sum-variance-2d',
+      stage: 'senior',
+      subject: 'math',
+    });
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+    const model = fairTwoSixSidedDiceSumVarianceModel();
+    expect(model.varianceLabel).toContain('35/6');
+    expect(model.standardDeviationLabel).toContain('√(35/6)');
+  });
+
   it('每条相关知识链接都指向已存在的知识条目', () => {
     const ids = new Set(topics.map((topic) => topic.id));
     for (const topic of topics) {
@@ -60,11 +75,11 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(103);
+    expect(topics).toHaveLength(104);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(8);
-    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(19);
+    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(20);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
       id: 'primary-map-scale',

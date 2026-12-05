@@ -52,6 +52,7 @@ export const AnimationTypeSchema = z.enum([
   'fair-two-dice-sum-distribution-2d',
   'fair-two-dice-sum-cumulative-2d',
   'fair-two-dice-sum-expected-value-2d',
+  'fair-two-dice-sum-variance-2d',
   'density-measure-2d',
   'reflection-2d',
   'plane-mirror-image-2d',
