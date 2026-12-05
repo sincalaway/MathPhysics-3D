@@ -1,7 +1,9 @@
-## 本批次待发布：高中数学双曲线标准方程与焦点
+## 已发布：高中数学双曲线标准方程与焦点
 本批次公式记录对应 `src/data/senior-math/hyperbola.topic.ts` 中的 `senior-hyperbola-standard-form`。范围限定为中心在原点、实轴和共轭轴平行坐标轴的标准位置，且 `a>0`、`b>0` 相互独立。水平实轴：`x²/a²−y²/b²=1`，焦点 `F₁=(−c,0)`、`F₂=(c,0)`，渐近线 `y=±(b/a)x`；竖直实轴：`y²/a²−x²/b²=1`，焦点 `F₁=(0,−c)`、`F₂=(0,c)`，渐近线 `y=±(a/b)x`。两种方向均有 `c²=a²+b²`、`c>a`；双曲线定义给出每一支上 `|PF₁−PF₂|=2a`。动画 a、b 的 1–5 整数范围和有限参数曲线仅是演示取值，不是一般定义限制。
 
-数学来源：[OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。该来源用于核对标准式、焦点、渐近线及焦点距离差，不用于中国教材年级映射。主题为 `draft`、`lastReviewed=null`；教材模块/年级映射与教师、学科人工审核尚未完成。Vitest 159 个文件/1000 项全部通过、根路径 Production 构建通过；完整根路径生产预览 E2E 350/350、双曲线本地专项 6/6 通过；Cloudflare Production 发布/线上核验待进行。自动测试不代替人工学科审核。
+数学来源：[OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。该来源用于核对标准式、焦点、渐近线及焦点距离差，不用于中国教材年级映射。主题为 `draft`、`lastReviewed=null`；教材模块/年级映射与教师、学科人工审核尚未完成。Vitest 159 个文件/1000 项全部通过、根路径 Production 构建通过；完整根路径生产预览 E2E 350/350、双曲线本地专项 6/6 通过。自动测试不代替人工学科审核。
+
+Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，分支 `main`，本地构建源提交 `410e99c942b04cf09f3d2db56fd3a0c0b0c7a30a`，推送至公开仓库 `sincalaway/MathPhysics-3D`。正式域名 [主题页](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-standard-form)与[部署别名主题页](https://af784a89.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-standard-form)各 6/6 项线上 Chromium 专项通过（0 失败）。两端 HTML、主 JS、双曲线动画 JS 共六次 GET 均 HTTP 200，且 SHA-256 与本地根路径构建一致：HTML `30c5d18ac6371ae51bc43cb38383a1fabf6167bea03099a2afe202cb522bbbcf`；主 JS `f41e8054fdb967ba0df925d3845b01fa95812d8e2e73dee27f06056c9894fd41`；动画 JS `24744723fee823b639c97e115f9298a3bf7c50d09abb03f59c66b4ead83ea44e`。上述自动化不替代真机触控、屏幕阅读器或教师/学科人工审核。
 
 # 公式审核清单
 ## 已发布：高中数学椭圆标准方程与焦点

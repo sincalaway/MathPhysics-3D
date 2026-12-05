@@ -1,7 +1,7 @@
-## 本批次待发布：高中数学双曲线标准方程与焦点
+## 已发布：高中数学双曲线标准方程与焦点
 新增 `senior-hyperbola-standard-form` 草稿主题及专属二维 SVG 交互：独立调节半实轴 a、半共轭轴 b，在水平/竖直标准位置间切换，观察双曲线分支、渐近线、焦点与焦点距离差。主题源码为 `src/data/senior-math/hyperbola.topic.ts`；数学关系参考 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，该来源不用于中国教材年级映射。教材模块/年级映射及教师、学科人工审核仍待核，自动测试不代替人工学科审核。
 
-当前全项目 91 条结构化记录，其中高中数学 7 条。源码主题 ID 与覆盖归档已核对为 91/91，无缺项或额外项。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350 和双曲线本地专项 6/6 通过；Cloudflare Production 发布与线上核验待进行。小批次下一个候选为“抛物线标准方程与焦点”。
+当前全项目 91 条结构化记录，其中高中数学 7 条。源码主题 ID 与覆盖归档已核对为 91/91，无缺项或额外项。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350 和双曲线本地专项 6/6 通过。下一小批次为“抛物线标准方程与焦点”。
 
 ## 项目状态
 ## 已发布：高中数学椭圆标准方程与焦点
@@ -626,6 +626,8 @@ Playwright 浏览器测试需要 Chromium。若本机尚未安装，可运行 `n
 本项目当前**尚未指定开源许可证**，仓库中也没有 `LICENSE` 文件。请勿将本项目视为已按 MIT 或其他许可证授权；代码、知识内容、引用来源与可能新增的素材许可核验完成后，再确定公开许可。
 
 ---
+
+Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，分支 `main`，本地构建源提交 `410e99c942b04cf09f3d2db56fd3a0c0b0c7a30a`，推送至公开仓库 `sincalaway/MathPhysics-3D`。正式域名 [主题页](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-standard-form)与[部署别名主题页](https://af784a89.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-standard-form)各 6/6 项线上 Chromium 专项通过（0 失败）。两端 HTML、主 JS、双曲线动画 JS 共六次 GET 均 HTTP 200，且 SHA-256 与本地根路径构建一致：HTML `30c5d18ac6371ae51bc43cb38383a1fabf6167bea03099a2afe202cb522bbbcf`；主 JS `f41e8054fdb967ba0df925d3845b01fa95812d8e2e73dee27f06056c9894fd41`；动画 JS `24744723fee823b639c97e115f9298a3bf7c50d09abb03f59c66b4ead83ea44e`。上述自动化不替代真机触控、屏幕阅读器或教师/学科人工审核。
 
 # MathPhysics 3D (English)
 
