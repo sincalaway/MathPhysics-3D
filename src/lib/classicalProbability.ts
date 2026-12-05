@@ -10,6 +10,20 @@ export type FairDieThresholdResult = {
   reducedFraction: string;
 };
 
+export type FairDieComplementResult = {
+  threshold: number;
+  sampleSpace: readonly number[];
+  eventOutcomes: number[];
+  complementOutcomes: number[];
+  eventFavorableCount: number;
+  complementFavorableCount: number;
+  totalCount: number;
+  eventProbability: number;
+  complementProbability: number;
+  eventReducedFraction: string;
+  complementReducedFraction: string;
+};
+
 function greatestCommonDivisor(a: number, b: number): number {
   let left = Math.abs(a);
   let right = Math.abs(b);
@@ -41,5 +55,30 @@ export function fairDieAtLeastProbability(threshold: number): FairDieThresholdRe
     totalCount,
     probability: favorableCount / totalCount,
     reducedFraction: `${favorableCount / divisor}/${totalCount / divisor}`,
+  };
+}
+
+/**
+ * Complement rule for A = {x: x >= threshold} in one fair six-sided die roll.
+ * The complement contains exactly the sample-space outcomes with x < threshold.
+ */
+export function fairDieComplementProbability(threshold: number): FairDieComplementResult {
+  const event = fairDieAtLeastProbability(threshold);
+  const complementOutcomes = event.sampleSpace.filter((outcome) => outcome < threshold);
+  const complementFavorableCount = complementOutcomes.length;
+  const complementDivisor = greatestCommonDivisor(complementFavorableCount, event.totalCount);
+
+  return {
+    threshold,
+    sampleSpace: event.sampleSpace,
+    eventOutcomes: event.eventOutcomes,
+    complementOutcomes,
+    eventFavorableCount: event.favorableCount,
+    complementFavorableCount,
+    totalCount: event.totalCount,
+    eventProbability: event.probability,
+    complementProbability: complementFavorableCount / event.totalCount,
+    eventReducedFraction: event.reducedFraction,
+    complementReducedFraction: `${complementFavorableCount / complementDivisor}/${event.totalCount / complementDivisor}`,
   };
 }

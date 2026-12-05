@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ArithmeticSequenceAnimation from './ArithmeticSequenceAnimation';
+import ClassicalProbabilityComplementAnimation from './ClassicalProbabilityComplementAnimation';
 import ClassicalProbabilityDieAnimation from './ClassicalProbabilityDieAnimation';
 import ExponentialFunctionAnimation from './ExponentialFunctionAnimation';
 import UnitCircleTrigAnimation from './UnitCircleTrigAnimation';
@@ -56,6 +57,18 @@ describe('阶段四高中数学专属动画', () => {
     render(<ClassicalProbabilityDieAnimation {...baseProps} params={{ threshold: 4 }} progress={0.5} />);
     expect(screen.getByText('{4, 5, 6}')).toBeInTheDocument();
     expect(screen.getByText('3/6 = 1/2')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /当前进度正在核查结果 4/ })).toBeInTheDocument();
+  });
+
+  it('互补事件动画同时展示 A、Aᶜ、补概率公式和当前结果', () => {
+    render(<ClassicalProbabilityComplementAnimation {...baseProps} params={{ threshold: 5 }} progress={0.5} />);
+    expect(screen.getByText('{5, 6}')).toBeInTheDocument();
+    expect(screen.getByText('{1, 2, 3, 4}')).toBeInTheDocument();
+    expect(screen.getByText('2/6 = 1/3')).toBeInTheDocument();
+    expect(screen.getByText('4/6 = 2/3')).toBeInTheDocument();
+    expect(document.querySelectorAll('.complement-probability-readout')).toHaveLength(1);
+    expect(document.querySelectorAll('.classical-probability-face[data-complement="true"]')).toHaveLength(4);
+    expect(screen.getByRole('img', { name: /P\(A\^c\)=4\/6 = 2\/3，等于 1−P\(A\)/ })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /当前进度正在核查结果 4/ })).toBeInTheDocument();
   });
 });

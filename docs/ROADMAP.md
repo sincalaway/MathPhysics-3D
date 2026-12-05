@@ -1,3 +1,8 @@
+## 最新批次：高中数学互补事件与补事件概率（待发布）
+- 新增 `senior-complementary-events-die` 与专属 `ClassicalProbabilityComplementAnimation`：一次公平六面骰投掷 Ω={1…6}，k∈{1,…,6}，A={x≥k}、Aᶜ={x<k}，A∩Aᶜ=∅ 且 A∪Aᶜ=Ω；P(A)=(7−k)/6、P(Aᶜ)=(k−1)/6=1−P(A)，默认 k=5，k=1 为空补事件。等可能计数仅用于公平骰，补事件恒等式一般概率模型也适用；不扩展偏骰、条件概率、多次投掷、独立性或复合试验。来源：[OpenStax College Algebra 2e §9.7](https://openstax.org/books/college-algebra-2e/pages/9-7-probability)（文字支撑补事件与总概率，标准式据文字推导）及 [OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)（公平骰与等可能计数）；不用于中国教材年级映射。主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科人工审核、真机触控与读屏检查待完成。
+- 当前全项目 95 条结构化记录、高中数学 11 条。严格 TypeScript 通过；Vitest 166 个文件、1043/1043 项通过；根路径构建通过；补事件 Chromium E2E 6/6、完整根路径生产预览 Chromium E2E 376/376 通过。前轮 6 项旧测试失败系错误数值替换（小数乘法、压强、电能、声强、液体压强练习），校对公式后恢复正确测试值，未改旧实现。构建保留 Zod 注释位置警告及 >500kB 分块警告。
+- 功能提交、远端推送、Cloudflare Production 及线上专项尚未完成，当前绝不可声称已部署。待本批发布成功后，下一有界批次才开始互补事件现有主题的键盘/窄屏专项测试增强；不额外生成新主题。
+
 ## 已发布并完成 Production 线上验证：高中数学等可能有限样本空间概率
 - 新增 `senior-classical-probability-die` 草稿主题与公平六面骰 SVG 动画：Ω={1,2,3,4,5,6}，事件 A={x∈Ω:x≥k}，k 为 1–6 的整数；仅在六个结果等可能时使用 P(A)=|A|/|Ω|。主题说明有利结果数与样本空间总数、最简分数，并明确理论枚举不是实测频率。来源：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)，用于核对概率概念，不证明中国教材模块/年级映射；主题保持 `draft`、`lastReviewed=null`。
 - 全项目 94 条结构化记录、高中数学 10 条；源码 ID 与覆盖索引核对 94/94。严格 TypeScript 通过；Vitest 165 个文件、1033/1033 项通过；根路径 Production 构建通过；本地专项 6/6、完整生产预览 E2E 370/370 通过。构建仍提示依赖注释位置及超过 500 kB 的分块警告。教材映射、教师/学科审核、真机触控与屏幕阅读器检查待完成。
