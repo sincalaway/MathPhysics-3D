@@ -30,6 +30,17 @@ describe('基础练习', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('纯数字答案使用小数键盘，包含 π 和单位时使用文字键盘', () => {
+    const { rerender } = render(<PracticeCard exercises={exercises} />);
+    expect(screen.getByRole('textbox', { name: '练习答案' })).toHaveAttribute('inputmode', 'decimal');
+    rerender(<PracticeCard exercises={[{ id: 'cylinder', prompt: '求侧面积', answer: '8π cm²', explanation: '侧面积为 8π cm²。' }]} />);
+    const input = screen.getByRole('textbox', { name: '练习答案' });
+    expect(input).toHaveAttribute('inputmode', 'text');
+    fireEvent.change(input, { target: { value: '8π cm²' } });
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
+
   it('比题允许中文冒号，并使用支持输入冒号的文字键盘模式', () => {
     render(<PracticeCard exercises={[{ id: 'ratio', prompt: '写出红:蓝的比', answer: '6:4', explanation: '保持顺序。' }]} />);
     const input = screen.getByRole('textbox', { name: '练习答案' });

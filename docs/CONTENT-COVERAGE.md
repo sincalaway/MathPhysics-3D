@@ -1,3 +1,8 @@
+## 待发布 Production 草稿专题：直圆柱侧面积与表面积
+新增 `senior-right-cylinder-surface-area`，仅讨论底面为圆、轴线垂直底面的直圆柱，`r>0`、`h>0`。沿母线展开侧面为长方形，其宽 `2πr`、高 `h`，故侧面积 `S侧=2πrh`；总表面积包含两个圆底面：`S全=2πrh+2πr²`。仅讨论数学表面，不涉及材料厚度、内外壁、开放容器、斜柱或圆锥。专属 SVG 用同一比例显示侧面长方形与分离的两个圆底面；进度 `p∈[0,1]` 表示侧面展开宽度比例、已展开侧面积 `pS侧`，及两个底面的显示强度，透明度不代表已显示表面积；`r=1…5 cm`、`h=2…10 cm` 仅为演示范围，不限制数学定义域。
+参考 [OpenStax Contemporary Mathematics §10.7](https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area) 和 [OpenStax Prealgebra 2e §9.6](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area) 的直圆柱侧面展开和表面积；教育部通知仅作课程背景。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；学科审核、中国教材及年级映射、真机触控与读屏验收均未完成。
+本批首轮全量 Vitest **1348/1350 通过、2 失败**，均为首页搜索和学习进度的旧总数断言，修正后通过；核对并同步了浏览器中的 79 处总数及 22 处高中数学计数断言。期间发现原动画的底圆比例与进度读数可能误导，已统一几何比例、明确显示强度与面积的区别，增加四组参数极值和进度边界测试。另修复练习答案含 π 或单位时移动键盘不提供文本输入的问题；在此修改前主动中断一次旧构建的完整浏览器回归，实际 **50 通过、4 中断、484 未运行**，不计作通过。
+最终严格 TypeScript 通过；全量 Vitest **232 文件、1368/1368、0 失败**；根路径 Production 构建通过，保留 Zod 注释位置提示及 >500 kB 分块警告；新专题 Chromium **4/4、0 失败**，完整根路径 Production 预览 Chromium **538/538、0 失败**。注册表 **126 个唯一 ID**，高中数学 **42 条**；结构化覆盖 **119/126**，保留 7 个历史缺项。Cloudflare Production 与正式域名、部署别名线上验收待完成。
 ## 已发布 Production 草稿专题：直圆柱体积：底面积与高
 新增 `senior-right-cylinder-volume`，仅讨论底面为圆、轴线垂直底面的直圆柱，半径 `r>0`、高 `h>0`；底面积 `B=πr²`，总体积 `V=Bh=πr²h`。不纳入斜柱、表面积或其他体积公式。专属 SVG 随半径和高调整形状，进度 `p∈[0,1]` 仅代表填充高度比例，当前填充体积 `V(p)=Bhp` 与总体积明确区分；滑块 `r=1…5 cm`、`h=2…10 cm` 只用于演示，不是数学定义域。
 参考 [OpenStax Contemporary Mathematics §10.7](https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area) 的直圆柱底面积乘高，及 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing) 的截面叠加解释；圆面积代入、算例及填充模型由项目推导。教育部通知仅作课程背景。保留 `reviewStatus: 'draft'`、`lastReviewed: null`；学科审核、教材年级映射、真机触控与读屏验收均未完成。
@@ -772,6 +777,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-parabola-normals-from-point` | 给定平面点作抛物线的法线 | 高中数学主题；模块与年级待核 | `pt³+(2p−h)t−k=0`、`Δ=[4(h−2p)³−27pk²]/p³` | 草稿 | 限原点顶点右开口 `y²=4px`；区分不同实法线和根的重数，临界数值不确定；动态图与练习 |
 | `senior-parabola-tangents-from-point` | 给定点作标准抛物线切线的条数与参数 | 高中数学主题；模块与年级待核 | `pt²−kt+h=0`、`S=k²−4ph` | 草稿 | 限原点顶点右开口 `y²=4px`；区分二、一、零条切线；顶点竖直切线、临界数值不确定；动态图与练习 |
 | `senior-right-cylinder-volume` | 直圆柱体积：底面积与高 | 高中数学主题；模块与年级待核 | `B=πr²`、`V=Bh=πr²h` | 草稿 | 仅直圆柱；演示进度填充与总体积区分，交互 SVG 与练习 |
+| `senior-right-cylinder-surface-area` | 直圆柱侧面积与表面积 | 高中数学主题；模块与年级待核 | `S侧=2πrh`、`S全=2πrh+2πr²` | 草稿 | 仅直圆柱；分离展示同尺度侧面与两个底面，进度控制侧面宽度与底面显示强度，交互 SVG 与练习 |
 | `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
 | `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |

@@ -35,7 +35,7 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
               <input
                 id={`answer-${exercise.id}`}
                 type="text"
-                inputMode={/[/:()（）]/.test(exercise.answer) ? 'text' : 'decimal'}
+                inputMode={/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(exercise.answer.trim()) ? 'decimal' : 'text'}
                 autoComplete="off"
                 value={answers[exercise.id] ?? ''}
                 onChange={(event) => {

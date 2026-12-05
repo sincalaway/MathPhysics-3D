@@ -14,6 +14,7 @@ type Filter = 'all' | 'math' | 'physics' | 'favorites' | 'completed';
 const icons: Record<AnimationType, typeof Box> = {
   'cuboid-3d': Box,
   'right-cylinder-volume-3d': Circle,
+  'right-cylinder-surface-area-3d': Circle,
   'average-2d': Square,
   'simple-bar-chart-2d': Square,
   'simple-line-chart-2d': LineChart,
@@ -141,6 +142,7 @@ const icons: Record<AnimationType, typeof Box> = {
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
   'right-cylinder-volume-3d': '直圆柱底面积与体积',
+  'right-cylinder-surface-area-3d': '直圆柱侧面积与表面积',
   'average-2d': '算术平均数均分示意图',
   'simple-bar-chart-2d': '分类数据条形统计图',
   'simple-line-chart-2d': '按时间观察数据变化的折线图',

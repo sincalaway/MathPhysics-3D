@@ -5,6 +5,7 @@ import type { AnimationProps } from './types';
 export const animationRegistry: Record<AnimationType, LazyExoticComponent<ComponentType<AnimationProps>>> = {
   'cuboid-3d': lazy(() => import('./CuboidVolumeAnimation')),
   'right-cylinder-volume-3d': lazy(() => import('./RightCylinderVolumeAnimation')),
+  'right-cylinder-surface-area-3d': lazy(() => import('./RightCylinderSurfaceAreaAnimation')),
   'function-2d': lazy(() => import('./LinearFunctionAnimation')),
   'quadratic-function-2d': lazy(() => import('./QuadraticFunctionAnimation')),
   'exponential-function-2d': lazy(() => import('./ExponentialFunctionAnimation')),

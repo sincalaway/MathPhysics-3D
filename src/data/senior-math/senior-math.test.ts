@@ -27,7 +27,7 @@ import { hypergeometricUrnRedCountVarianceModel } from '../../lib/hypergeometric
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
 describe('阶段四高中数学主题内容', () => {
-  it('路线列出四十一个已交付主题且不作全国统一年级映射', () => {
+  it('路线列出四十二个已交付主题且不作全国统一年级映射', () => {
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的理论期望值');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币首次正面等待时间的几何分布');
@@ -53,6 +53,7 @@ describe('阶段四高中数学主题内容', () => {
       '圆锥曲线：给定平面点作抛物线的法线',
       '圆锥曲线：给定点作标准抛物线切线的条数与参数',
       '立体几何：直圆柱底面积与体积',
+      '立体几何：直圆柱侧面积与表面积',
       '函数与导数：二次函数割线趋近切线与导数',
       '概率：等可能有限样本空间与事件概率',
       '概率：互补事件与补事件概率',
@@ -82,7 +83,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathDirectory.laterAreas[1]).toContain('3 红 2 蓝无放回抽 2 球的超几何红球数分布');
   });
 
-  it('四十一条高中数学记录均有教育部来源并保持草稿状态', () => {
+  it('四十二条高中数学记录均有教育部来源并保持草稿状态', () => {
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -102,6 +103,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-parabola-normals-from-point',
       'senior-parabola-tangents-from-point',
       'senior-right-cylinder-volume',
+      'senior-right-cylinder-surface-area',
       'senior-quadratic-secant-tangent-derivative',
       'senior-classical-probability-die',
       'senior-complementary-events-die',
@@ -179,7 +181,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {
