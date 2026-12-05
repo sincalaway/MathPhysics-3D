@@ -1,7 +1,7 @@
-## 本地完成、待发布：二次函数差商和导数
+## 已发布：二次函数差商和导数
 对于固定 f(x)=x²，且 h≠0：`(f(a+h)−f(a))/h=2a+h`；`f′(a)=lim(h→0)(2a+h)=2a`；切线 `y=2a(x−a)+a²`。h=0 的差商无定义，界面只将其作为极限目标；模型对非零 h 使用等价式避免微小差值相减的数值消减。可调范围只用于演示，不限制数学定义。来源：[OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；未完成中国教材年级映射与教师/学科审核，主题保持 `draft`、`lastReviewed=null`。
 
-本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。功能提交 `9a66c8feeb62c326e426228285817f9fd4c17ed1` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `5d54b7f5-981d-4adc-a70a-906c75453d8b`，分支 `main`，源提交 `9a66c8f`；上传 96 个文件、复用 63 个。 [正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-quadratic-secant-tangent-derivative)和[部署别名主题页](https://5d54b7f5.mathphysics-3d.pages.dev/#/topic/senior-quadratic-secant-tangent-derivative)的线上 Chromium 专项各 5 通过、0 失败。两端 HTML、主 JS、导数动画 JS 六次 GET 均为 HTTP 200，且 SHA-256 与本地构建匹配：HTML `001febfbc8225a2ecd78b3f2134ca2876699d15919083995ad46bf5c47faa458`；主 JS `48705598131e2838ad6c8c63a755a8bf8f674b36543dd9f6d575894f82099af0`；动画 JS `44177ad1530e1d6d7d70c7418c8d5b0f48c9f9f431fbbf3a95df9086e8d17a30`。
 
 ## 已发布：高中数学抛物线标准方程与焦点
 本批次公式记录对应 `src/data/senior-math/parabola.topic.ts` 中的 `senior-parabola-standard-form`。范围限定为顶点在原点且 `p>0` 的标准位置：水平向右为 `y²=4px`，焦点 `F=(p,0)`、准线 `x=-p`；竖直向上为 `x²=4py`，焦点 `F=(0,p)`、准线 `y=-p`。抛物线定义为点到焦点与准线的距离相等。动画的有限参数和图窗仅是示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。
