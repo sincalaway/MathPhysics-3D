@@ -50,6 +50,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'pythagorean-proof-2d': lazy(() => import('./PythagoreanProofAnimation')),
   'unit-circle-2d': lazy(() => import('./UnitCircleTrigAnimation')),
   'arithmetic-sequence-2d': lazy(() => import('./ArithmeticSequenceAnimation')),
+  'geometric-sequence-2d': lazy(() => import('./GeometricSequenceAnimation')),
   'plane-vector-dot-product-2d': lazy(() => import('./PlaneVectorDotProductAnimation')),
   'complex-plane-2d': lazy(() => import('./ComplexPlaneAnimation')),
   'ellipse-standard-form-2d': lazy(() => import('./EllipseStandardFormAnimation')),

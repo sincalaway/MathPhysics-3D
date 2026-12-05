@@ -27,7 +27,8 @@ import { hypergeometricUrnRedCountVarianceModel } from '../../lib/hypergeometric
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
 describe('阶段四高中数学主题内容', () => {
-  it('路线列出五十个已交付主题且不作全国统一年级映射', () => {
+  it('路线精选目录数量准确且不作全国统一年级映射', () => {
+    expect(seniorMathDirectory.firstSet).toHaveLength(50);
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的理论期望值');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币首次正面等待时间的几何分布');
@@ -37,6 +38,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathDirectory.firstSet).toEqual([
       '三角函数：单位圆表示',
       '数列：等差通项与前 n 项和',
+      '数列：等比通项与增长/衰减',
       '函数与模型：指数函数增长与衰减图像',
       '平面向量：坐标与数量积',
       '复数：代数形式与复平面',
@@ -90,10 +92,12 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathDirectory.laterAreas[1]).toContain('3 红 2 蓝无放回抽 2 球的超几何红球数分布');
   });
 
-  it('五十条高中数学记录保持草稿状态并覆盖课程或公式来源', () => {
+  it('高中数学记录保持草稿状态并覆盖课程或公式来源', () => {
+    expect(seniorMathTopics).toHaveLength(53);
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
+      'senior-geometric-sequence',
       'senior-exponential-function-growth',
       'senior-plane-vector-dot-product',
       'senior-complex-plane',
@@ -145,6 +149,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-two-fair-dice-sum-expected-value',
       'senior-two-fair-dice-sum-variance',
     ]);
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('geometric-sequence-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('two-fair-coin-heads-variance-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('three-fair-coin-heads-binomial-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('three-fair-coin-heads-expected-value-2d');
@@ -205,7 +210,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(() => exponentialValue(0, 2)).toThrow(RangeError);
     expect(() => exponentialValue(1, 2)).toThrow(RangeError);
     expect(() => exponentialValue(-2, 2)).toThrow(RangeError);
-    const exponential = seniorMathTopics[2];
+    const exponential = seniorMathTopics.find((topic) => topic.id === 'senior-exponential-function-growth')!;
     expect(exponential.conditions.join(' ')).toContain('a>0 且 a≠1');
     expect(exponential.conditions.join(' ')).toContain('a=0.25、0.5、0.75、2、3、4');
     expect(exponential.reviewStatus).toBe('draft');
@@ -215,7 +220,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(exponential.parameters[0].choices?.map((choice) => choice.value)).not.toContain(1);
   });
 
-  it('单位圆角度制计算和等差数列首末项求和数值自洽', () => {
+  it('单位圆角度制、等差数列和等比数列数值自洽', () => {
     expect(unitCircleCoordinates(0)).toEqual({ x: 1, y: 0 });
     expect(unitCircleCoordinates(90)).toEqual({ x: 0, y: 1 });
     expect(unitCircleCoordinates(180)).toEqual({ x: -1, y: 0 });
@@ -223,7 +228,16 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    const geometric = seniorMathTopics.find((topic) => topic.id === 'senior-geometric-sequence');
+    expect(geometric?.formulaLatex).toContain('a_n=a_1r^{n-1}');
+    expect(geometric?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'firstTerm', min: 1, max: 8, initial: 3 }),
+      expect.objectContaining({ key: 'ratio', min: 0.5, max: 3, initial: 2 }),
+      expect.objectContaining({ key: 'termCount', min: 1, max: 8, initial: 6 }),
+    ]));
+    expect(geometric?.conditions.join(' ')).toContain('不覆盖级数、无穷和、概率几何分布、复数或连续自变量');
+    expect(geometric?.sources.map((source) => source.url)).toContain('https://openstax.org/books/college-algebra-2e/pages/9-3-geometric-sequences');
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {
