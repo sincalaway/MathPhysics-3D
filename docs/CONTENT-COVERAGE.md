@@ -1,3 +1,9 @@
+## 待发布 Production 草稿专题：给定平面点作抛物线的法线
+新增 `senior-parabola-normals-from-point`，仅限原点顶点、右开口 `y²=4px`、`p>0`，给定实平面点 `Q=(h,k)`。切点参数 `t` 满足 `pt³+(2p−h)t−k=0`，对应法线为 `y+tx−pt(t²+2)=0`。归一化三次判别式 `Δ=[4(h−2p)³−27pk²]/p³`；正时有三条不同实法线，负时有一条，零时为三重根的一条或双根加单根的两条；代数重数总计 3 包含复根，并非一定有三条实法线。临近重根时因浮点误差只标数值估计和分类不确定，不把极小非零判别式显示为零。
+标准抛物线参考 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，交换坐标可从 [AMSI 参数法线](https://amsi.org.au/ESA_Senior_Years/SeniorTopic2/2a/2a_2content_12.html) 得到该法线；给定点三次式与判别式为项目推导。动画显示 Q、切点及随进度逐条出现的法线并动态调整视窗；`p=1…5`、`h=−4…16`、`k=−12…12` 的整数控件仅供演示，不限制公式数学范围。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；未完成学科审核、中国教材映射、真机触控或读屏验收。
+最终代码严格 TypeScript 通过，全量 Vitest **223 文件、1312/1312** 通过（本专题模型 11、组件 6、专题数据 1 项）；根路径 Production 构建通过，保留既有 Zod 注释位置提示及 >500 kB 分块警告。本专题 Chromium **3/3** 通过；全量 Chromium 首次稳定构建后 **505/527 通过、22 失败**，均为旧高中数学计数断言仍为 38 而实际为 39；修正 22 处断言后完整根路径 Production 预览重跑 **527/527 通过、0 失败**。注册表 **123 个唯一 ID**、高中数学 **39 条**；结构化索引 **116/123**，仍缺 7 个历史 ID。
+尚未推送或部署本批；Cloudflare Production、正式域名与部署别名的线上专项和资源哈希均待验证。
+
 ## 已发布 Production 草稿专题：标准抛物线法线方程与切点参数
 
 新增 `senior-parabola-normal-equation`，范围仅限顶点在原点、`p>0` 的水平右开口 `y²=4px` 与竖直上开口 `x²=4py`。参数切点分别为 `T=(pt²,2pt)`、`T=(2pt,pt²)`，法线分别为 `y+tx−pt(t²+2)=0`、`x+ty−pt(t²+2)=0`；两式对任意 `t∈R` 成立。动画中 `p=1…5`、`t=−1.5…1.5` 只是演示范围，不限制公式定义域。不纳入平移、旋转、左/下开口或一般圆锥曲线。
@@ -730,6 +736,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-parabola-latus-rectum` | 标准抛物线通径长度 | 高中数学主题；模块与年级待核 | `L=4p`（`p>0`） | 草稿 | 原点顶点、水平向右或竖直向上开口；端点与长度 SVG、练习 |
 | `senior-parabola-tangent-equation` | 标准抛物线切线方程与切点参数 | 高中数学主题；模块与年级待核 | `P=(pt²,2pt)`、`x−ty+pt²=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；参数点和切线 SVG、练习；显示范围不限制公式域 |
 | `senior-parabola-normal-equation` | 标准抛物线法线方程与切点参数 | 高中数学主题；模块与年级待核 | `T=(pt²,2pt)`、`y+tx−pt(t²+2)=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；法线 SVG、两方向及顶点参数练习；显示范围不限制公式域 |
+| `senior-parabola-normals-from-point` | 给定平面点作抛物线的法线 | 高中数学主题；模块与年级待核 | `pt³+(2p−h)t−k=0`、`Δ=[4(h−2p)³−27pk²]/p³` | 草稿 | 限原点顶点右开口 `y²=4px`；区分不同实法线和根的重数，临界数值不确定；动态图与练习 |
 | `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
 | `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |

@@ -1,0 +1,12 @@
+import { describe, expect, it } from 'vitest';
+import { parabolaNormalsFromPoint } from './parabolaNormalsFromPoint';
+describe('parabolaNormalsFromPoint', () => {
+  it('p=3,Q=(9,0) has three distinct roots', () => { const m = parabolaNormalsFromPoint(3, 9, 0); expect(m.distinctRootCount).toBe(3); expect(m.roots.map(r => r.t)).toEqual([-1, 0, 1]); expect(m.roots.every(r => Math.abs(r.residual) < 1e-10)).toBe(true); });
+  it('p=3,Q=(6,0) preserves triple multiplicity but one line', () => { const m = parabolaNormalsFromPoint(3, 6, 0); expect(m.distinctRootCount).toBe(1); expect(m.roots[0]).toMatchObject({ t: 0, multiplicity: 3 }); });
+  it('p=3,Q=(9,3) has one real root near 1.3247', () => { const m = parabolaNormalsFromPoint(3, 9, 3); expect(m.distinctRootCount).toBe(1); expect(m.roots[0].t).toBeCloseTo(1.324717957, 7); });
+  it('keeps a non-triple double-root boundary distinct from the simple root', () => { const m = parabolaNormalsFromPoint(1, 5, 2); expect(m.discriminant).toBe(0); expect(m.discriminantStatus).toBe('zero'); expect(m.distinctRootCount).toBe(2); expect(m.roots.map(r => [r.t, r.multiplicity])).toEqual([[-1, 2], [2, 1]]); });
+  it('does not swallow small distinct roots around the triple-root point', () => { const above = parabolaNormalsFromPoint(1, 2.000001, 0); const below = parabolaNormalsFromPoint(1, 1.999999, 0); expect(above.discriminant).toBeGreaterThan(0); expect(above.discriminantStatus).toBe('positive'); expect(above.distinctRootCount).toBe(3); expect(above.roots[0].t).toBeCloseTo(-0.001, 8); expect(above.roots[1].t).toBe(0); expect(above.roots[2].t).toBeCloseTo(0.001, 8); expect(below.discriminant).toBeLessThan(0); expect(below.discriminantStatus).toBe('negative'); expect(below.distinctRootCount).toBe(1); });
+  it.each([2 - 1e-12, 2 + 1e-12])('reports near-double boundary as numerically uncertain without claiming zero (%s)', (k) => { const m = parabolaNormalsFromPoint(1, 5, k); expect(m.discriminant).not.toBe(0); expect(m.discriminantStatus).toBe('uncertain'); expect(m.roots.every(r => Math.abs(r.residual) < 1e-9)).toBe(true); });
+  it('keeps residuals small and returns distinct points for three normals', () => { const m = parabolaNormalsFromPoint(3, 9, 0); expect(new Set(m.roots.map(r => `${r.point.x},${r.point.y}`)).size).toBe(3); expect(Math.max(...m.roots.map(r => Math.abs(r.residual)))).toBeLessThan(1e-10); });
+  it.each([[0, 1, 1], [-1, 1, 1], [1, Infinity, 1]])('rejects invalid p or point: %s', (p,h,k) => expect(() => parabolaNormalsFromPoint(p,h,k)).toThrow(RangeError));
+});

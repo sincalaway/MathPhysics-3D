@@ -48,6 +48,7 @@ export const AnimationTypeSchema = z.enum([
   'parabola-latus-rectum-2d',
   'parabola-tangent-2d',
   'parabola-normal-2d',
+  'parabola-normals-from-point-2d',
   'quadratic-secant-tangent-2d',
   'classical-probability-die-2d',
   'complementary-events-die-2d',
