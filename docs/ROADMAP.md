@@ -1,3 +1,9 @@
+## 本地完成、待发布：二次函数割线、切线与导数
+- 新增 `senior-quadratic-secant-tangent-derivative`，固定 f(x)=x²，专属 SVG 展示差商和切线；h=0 是极限目标，不计算差商。来源：[OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；教材版本、年级映射与教师/学科审核待核，主题保持 `draft`、`lastReviewed=null`。
+- 全项目 93 条、高中数学 9 条。本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+
+- 下一有界批次拟选既有导数专题的窄屏与键盘交互补充回归，保持数学内容和审核字段不变；待本批正式部署与核验完成后开始。
+
 ## 已发布：高中数学抛物线标准方程与焦点
 - 新增 `senior-parabola-standard-form` 草稿主题：限定顶点在原点、`p>0` 的标准位置，演示水平向右式 `y²=4px`（焦点 `(p,0)`、准线 `x=-p`）和竖直向上式 `x²=4py`（焦点 `(0,p)`、准线 `y=-p`），并展示点到焦点与准线等距的定义。
 - 示教范围仅覆盖上述两种方向、有限参数和图窗，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`；教材映射/教师学科人工审核待完成，自动测试不能替代真机触控及读屏。

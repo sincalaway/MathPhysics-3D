@@ -1,3 +1,8 @@
+## 本地完成、待发布：二次函数割线、切线与导数
+新增 `senior-quadratic-secant-tangent-derivative`（`src/data/senior-math/secant-tangent-derivative.topic.ts`）：仅讨论 f(x)=x² 的差商、割线趋于切线与导数；h=0 不计算差商。数学关系参考 [OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)，不用于中国教材年级映射。全项目 93 条结构化记录、高中数学 9 条；源码主题 ID 在本档案中均可找到，覆盖 93/93；主题为 `draft`、`lastReviewed=null`，教材版本/年级映射和教师、学科审核待完成。自动测试不替代真机或读屏检查。
+
+本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+
 ## 已发布：高中数学抛物线标准方程与焦点
 新增 `senior-parabola-standard-form` 草稿主题（源码：`src/data/senior-math/parabola.topic.ts`）。范围限定为顶点在原点、`p>0` 的标准位置：`y²=4px` 时焦点为 `(p,0)`、准线为 `x=-p`；`x²=4py` 时焦点为 `(0,p)`、准线为 `y=-p`。定义为抛物线上任一点到焦点与准线等距。有限参数、图窗和两种正向开口仅为示教范围，不限制一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`，教材映射/教师学科人工审核待完成；自动测试不能替代真机触控及读屏检查。
 

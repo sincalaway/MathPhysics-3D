@@ -14,7 +14,7 @@ describe('searchTopics', () => {
 
   it('支持搜索公式和变量符号', () => {
     expect(searchTopics(topics, 's=vt').map((topic) => topic.id)).toEqual(['uniform-motion']);
-    expect(searchTopics(topics, '斜率').map((topic) => topic.id)).toEqual(['linear-function']);
+    expect(searchTopics(topics, '斜率').map((topic) => topic.id)).toEqual(['linear-function', 'senior-quadratic-secant-tangent-derivative']);
   });
 
   it('支持按小学数学常见年级范围搜索', () => {

@@ -41,6 +41,7 @@ export const AnimationTypeSchema = z.enum([
   'ellipse-standard-form-2d',
   'hyperbola-standard-form-2d',
   'parabola-standard-form-2d',
+  'quadratic-secant-tangent-2d',
   'density-measure-2d',
   'reflection-2d',
   'plane-mirror-image-2d',

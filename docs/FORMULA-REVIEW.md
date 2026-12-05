@@ -1,3 +1,8 @@
+## 本地完成、待发布：二次函数差商和导数
+对于固定 f(x)=x²，且 h≠0：`(f(a+h)−f(a))/h=2a+h`；`f′(a)=lim(h→0)(2a+h)=2a`；切线 `y=2a(x−a)+a²`。h=0 的差商无定义，界面只将其作为极限目标；模型对非零 h 使用等价式避免微小差值相减的数值消减。可调范围只用于演示，不限制数学定义。来源：[OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；未完成中国教材年级映射与教师/学科审核，主题保持 `draft`、`lastReviewed=null`。
+
+本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+
 ## 已发布：高中数学抛物线标准方程与焦点
 本批次公式记录对应 `src/data/senior-math/parabola.topic.ts` 中的 `senior-parabola-standard-form`。范围限定为顶点在原点且 `p>0` 的标准位置：水平向右为 `y²=4px`，焦点 `F=(p,0)`、准线 `x=-p`；竖直向上为 `x²=4py`，焦点 `F=(0,p)`、准线 `y=-p`。抛物线定义为点到焦点与准线的距离相等。动画的有限参数和图窗仅是示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。
 

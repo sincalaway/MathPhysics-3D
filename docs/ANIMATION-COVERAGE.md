@@ -1,3 +1,8 @@
+## 本地完成、待发布：二次函数割线趋近切线动画
+`senior-quadratic-secant-tangent-derivative` 使用懒加载的 `QuadraticSecantTangentAnimation` 二维 SVG：切点 a 滑块 −4…4、步长 h 滑块 −2…2，显示抛物线、点、割线、切线及相应读数；播放展示 h 趋近 0。h=0 显示极限目标，不计算或声称存在差商。有限滑块和图窗仅用于演示。数学来源：[OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；主题仍为 `draft`、`lastReviewed=null`，教材与年级映射、教师/学科审核、真机及读屏检查待完成。
+
+本地验证：严格 TypeScript 检查通过；Vitest 163 个文件、1022/1022 项通过；根路径 Production 构建通过；导数专题专项 5/5、完整根路径生产预览 Chromium E2E 361/361 通过。构建保留既有 Zod 注释及大分块警告。推送与 Cloudflare Pages Production 部署及线上核验尚待完成。
+
 ## 已发布：高中数学抛物线标准方程与焦点专属动画
 新增 `senior-parabola-standard-form` 的专属二维 SVG 动画，源码主题位于 `src/data/senior-math/parabola.topic.ts`：以 `p>0` 演示顶点在原点的水平向右 `y²=4px`（焦点 `(p,0)`、准线 `x=-p`）和竖直向上 `x²=4py`（焦点 `(0,p)`、准线 `y=-p`），联动显示参数点、焦点、准线及到焦点/准线等距关系。有限参数、图窗和两种正向开口仅为示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)。主题仍为 `draft`、`lastReviewed=null`，教材映射及教师、学科人工审核待完成，自动测试不能替代真机触控及读屏检查。
 
