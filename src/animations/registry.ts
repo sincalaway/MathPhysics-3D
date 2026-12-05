@@ -41,6 +41,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'plane-vector-dot-product-2d': lazy(() => import('./PlaneVectorDotProductAnimation')),
   'complex-plane-2d': lazy(() => import('./ComplexPlaneAnimation')),
   'ellipse-standard-form-2d': lazy(() => import('./EllipseStandardFormAnimation')),
+  'hyperbola-standard-form-2d': lazy(() => import('./HyperbolaStandardFormAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),

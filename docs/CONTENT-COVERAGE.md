@@ -1,6 +1,11 @@
+## 本批次待发布：高中数学双曲线标准方程与焦点
+新增 `senior-hyperbola-standard-form` 草稿主题（源码：`src/data/senior-math/hyperbola.topic.ts`）。覆盖中心在原点、实轴/共轭轴平行坐标轴的标准位置双曲线：水平式 `x²/a²−y²/b²=1`、竖直式 `y²/a²−x²/b²=1`，其中 `a>0`、`b>0`、`c²=a²+b²`；焦点分别位于 `(±c,0)` 或 `(0,±c)`，渐近线分别为 `y=±(b/a)x` 或 `y=±(a/b)x`，每一支满足 `|PF₁−PF₂|=2a`。动画将 a、b 取 1–5 的整数并绘制有限曲线片段，这些是可视化范围而非一般定义限制。数学来源为 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`，教材映射与教师/学科人工审核待核；自动测试不代替人工学科审核。
+
+覆盖索引复核：源码主题 ID 与本覆盖归档当前均为 91/91，一一匹配，无缺项或额外项。当前全项目 91 条结构化记录，其中高中数学 7 条。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350、双曲线本地专项 6/6 通过；Cloudflare Production 发布/线上核验待进行。下一小批次候选为“抛物线标准方程与焦点”。
+
 # 知识内容覆盖清单
 ## 最新已发布：高中数学椭圆标准方程与焦点
-新增 `senior-ellipse-standard-form` 草稿主题；当前全项目 90 条结构化记录、高中数学 6 条。动画演示中心在原点、长短轴与坐标轴平行的椭圆：水平长轴为 x²/25+y²/b²=1、焦点 (±c,0)；竖直长轴为 x²/b²+y²/25=1、焦点 (0,±c)，其中 c²=25−b²。椭圆上任一点满足 PF₁+PF₂=2a；b=a 时 c=0、两个焦点重合，按圆处理。a=5、b=1–5 是演示范围，不是一般定义限制。数学参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)；教育部课程标准通知只作课程背景。主题为 `draft`、`lastReviewed=null`，教材映射和学科审核待核。
+新增 `senior-ellipse-standard-form` 草稿主题；椭圆批次当时全项目 90 条结构化记录、高中数学 6 条。动画演示中心在原点、长短轴与坐标轴平行的椭圆：水平长轴为 x²/25+y²/b²=1、焦点 (±c,0)；竖直长轴为 x²/b²+y²/25=1、焦点 (0,±c)，其中 c²=25−b²。椭圆上任一点满足 PF₁+PF₂=2a；b=a 时 c=0、两个焦点重合，按圆处理。a=5、b=1–5 是演示范围，不是一般定义限制。数学参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)；教育部课程标准通知只作课程背景。主题为 `draft`、`lastReviewed=null`，教材映射和学科审核待核。
 
 覆盖索引复核：源码注册表 90/90 个 ID 唯一；本清单去重后与注册表 90/90 一一匹配，无缺项或额外项。此次补入此前未以 ID 记载的既有 `cuboid-volume`（长方体与正方体的体积）和 `linear-function`（一次函数图像）。
 

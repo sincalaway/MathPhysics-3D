@@ -7,13 +7,13 @@ import { dotProduct, vectorAngleDegrees } from '../../lib/planeVector';
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
 describe('阶段四高中数学主题内容', () => {
-  it('路线列出五个首批主题且不作全国统一年级映射', () => {
-    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面']);
+  it('路线列出七个已交付主题且不作全国统一年级映射', () => {
+    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点']);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
-    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线与立体几何', '概率与统计', '导数与积分基础']);
+    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计', '导数与积分基础']);
   });
 
-  it('六条高中数学记录均有教育部来源并保持草稿状态', () => {
+  it('七条高中数学记录均有教育部来源并保持草稿状态', () => {
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -21,8 +21,9 @@ describe('阶段四高中数学主题内容', () => {
       'senior-plane-vector-dot-product',
       'senior-complex-plane',
       'senior-ellipse-standard-form',
+      'senior-hyperbola-standard-form',
     ]);
-    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d']);
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d', 'hyperbola-standard-form-2d']);
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -61,7 +62,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)']);
   });
   it('数量积专题保持边界声明、来源和默认例题自洽', () => {
     const topic = seniorMathTopics.find((entry) => entry.id === 'senior-plane-vector-dot-product');
@@ -122,5 +123,27 @@ describe('阶段四高中数学主题内容', () => {
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
     expect(topic?.exercises[0].answer).toBe('(−4,0)，(4,0)');
+  });
+
+  it('双曲线专题同时列出两方向标准式、焦点与渐近线且不排序半轴', () => {
+    const topic = seniorMathTopics.find((entry) => entry.id === 'senior-hyperbola-standard-form');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('hyperbola-standard-form-2d');
+    expect(topic?.formulaLatex).toContain('\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1');
+    expect(topic?.formulaLatex).toContain('\\frac{y^2}{a^2}-\\frac{x^2}{b^2}=1');
+    expect(topic?.formulaLatex).toContain('c^2=a^2+b^2');
+    expect(topic?.formulaLatex).toContain('|PF_1-PF_2|=2a');
+    expect(topic?.parameters.slice(0, 2)).toEqual([
+      { key: 'major', label: '半实轴 a', min: 1, max: 5, step: 1, initial: 3, unit: '坐标单位' },
+      { key: 'conjugate', label: '半共轭轴 b', min: 1, max: 5, step: 1, initial: 4, unit: '坐标单位' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('不要求 a≥b 或 b≥a');
+    expect(topic?.conditions.join(' ')).toContain('|PF₁−PF₂|=2a');
+    expect(topic?.conditions.join(' ')).toContain('y=±(b/a)x');
+    expect(topic?.conditions.join(' ')).toContain('y=±(a/b)x');
+    expect(topic?.sources.map((source) => source.url)).toContain('https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+    expect(topic?.exercises[0].answer).toBe('(−5,0)，(5,0)');
   });
 });

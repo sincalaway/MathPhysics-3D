@@ -23,7 +23,7 @@ async function expectFormulaFullyVisible(page: import('@playwright/test').Page) 
 test('首页总量与初中物理数量正确，连通器主题入口保持草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('90');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('91');
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('44');
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

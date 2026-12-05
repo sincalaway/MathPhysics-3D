@@ -1,16 +1,22 @@
+## 本批次待发布：高中数学双曲线标准方程与焦点
+- 新增 `senior-hyperbola-standard-form` 草稿主题，源码为 `src/data/senior-math/hyperbola.topic.ts`：覆盖中心在原点、轴与坐标轴平行的水平/竖直标准位置，独立调节 a、b，展示分支、渐近线、焦点及 `|PF₁−PF₂|=2a`。交互参数范围只是可视化取值，不限制一般定义；主题仍为 `draft`、`lastReviewed=null`。
+- 数学来源为 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，不用于中国教材年级映射；教材模块/年级映射与教师、学科人工审核待核，自动测试不代替人工学科审核。
+- 当前全项目 91 条结构化记录、高中数学 7 条。源码主题 ID 与覆盖归档已核对 91/91。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350、双曲线本地专项 6/6 通过；Cloudflare Production 发布/线上核验待进行。
+- 下一小批次候选：**抛物线标准方程与焦点**；继续按小批次开发，不一次补齐圆锥曲线板块。
+
 # 开发路线图
 ## 已发布：高中数学椭圆标准方程与焦点
 - 新增 `senior-ellipse-standard-form` 专属 SVG 交互，以原点为中心、轴平行坐标轴的标准位置椭圆为范围；固定 a=5，调节 b=1…5，显示水平/竖直方程、顶点、焦点与 PF₁+PF₂=2a。b=a 明确作为圆处理；演示范围不限制一般定义。参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)。教材版本、模块/年级映射及教师/学科审核待核。
 - 修正竖直方向短轴标签锚点，并移除播放时高频变化读数的 `aria-live` 播报；组件、边界与数据审核测试通过。严格 TypeScript、Vitest 157 文件/990 项、根路径 Production 构建、完整生产预览 Chromium E2E 344/344 均通过；椭圆本地专项及两端线上专项均 6/6。
 - 功能提交 `d4bc557e189b2b48fcec4657c35ad07c60c54b8a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `a89f6991-926f-41d4-bb9d-70c7ce719d5f`，源提交 `d4bc557`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)、[部署别名主题页](https://a89f6991.mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)）。两端 HTML、主 JS、椭圆动画 JS 共六次 GET 均 HTTP 200，且 SHA-256 与本地构建一致：HTML `325af97b3e486ff6d2650b6f9dff3288bf05db3aff97f51dca6591fc41286329`；主 JS `bdcaa8c4dd64e70e39a3da8765e8d668854d377055cec94caedac849d86f78c6`；动画 JS `ab1cd12929539b53ba7a4903f286f82e164f1ef474579520995a1799224d7aa3`。该主题仍为 `draft`、`lastReviewed=null`；自动化不替代真机、屏幕阅读器或人工学科审核。
-- 全项目当前 90 条结构化记录、高中数学 6 条；圆锥曲线板块下一项继续“**双曲线标准方程与焦点**”，仍逐批开发，不一次补齐。
+- 椭圆批次当时为 90 条结构化记录、高中数学 6 条；圆锥曲线板块当时下一项继续“**双曲线标准方程与焦点**”，仍逐批开发，不一次补齐。
 
 ## 已发布：高中数学复数的代数形式与复平面
 - 新增 `senior-complex-plane` 专属二维 SVG 交互：以 `z=a+bi` 映射 `(a,b)`，显示实部 `a`、虚部系数 `b`、共轭 `a−bi`、模长 `√(a²+b²)`，并区分零、纯实、纯虚和一般复数。滑块整数范围 −5 至 5 仅为演示范围；非整数模长标“≈”。默认 `3+4i` 对应 `(3,4)`、共轭 `3−4i`、模长 5。
 - 关系参考 [OpenStax College Algebra 2e §2.4](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)；教育部普通高中课程标准通知只作课程背景引用。主题保留 `draft`、`lastReviewed=null`，教材版本、模块、年级映射与教师/学科审核待核。
 - 严格 TypeScript、Vitest 155 文件/978 项、根路径 Production 构建和完整根路径生产预览 Chromium E2E 338/338 通过；复数专项本地 4/4，正式域名及部署别名线上专项各 4/4。
 - 功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`，Production、分支 `main`、源提交 `80731a9`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)及[部署别名主题页](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)。两端 HTML、主 JS、复数动画 JS 共六次 GET 均 HTTP 200，三项文件 SHA-256 均与根路径构建一致（HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`）。
-- 高中数学当前已实现 6 项；椭圆之后在 `laterAreas` 的“圆锥曲线与立体几何”板块继续双曲线，仍逐批开发、不一次补齐。自动测试不代替学科审核、真机或屏幕阅读器检查。
+- 椭圆批次当时高中数学已实现 6 项；椭圆之后在 `laterAreas` 的“圆锥曲线与立体几何”板块继续双曲线，仍逐批开发、不一次补齐。自动测试不代替学科审核、真机或屏幕阅读器检查。
 
 ## 已发布：高中数学平面向量坐标与数量积
 - 新增 `senior-plane-vector-dot-product` 专属交互：调节 u、v 的四个整数分量（各限 −5 至 5），同步观察向量图、u·v、长度、非零向量夹角及垂直关系。该分量范围和 SVG 图窗仅是演示约束；零向量点积仍可算，但角度未定义、不能据此称垂直；共线特殊角用整数行列式精确识别，浮点 arccos 输入裁剪至 [−1,1]，近似值标“≈”。

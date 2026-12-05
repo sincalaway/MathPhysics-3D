@@ -1,3 +1,8 @@
+## 本批次待发布：高中数学双曲线标准方程与焦点专属动画
+新增 `senior-hyperbola-standard-form` 的专属二维 SVG 动画，源码主题位于 `src/data/senior-math/hyperbola.topic.ts`：独立调节半实轴 a 与半共轭轴 b，切换水平/竖直实轴及左/下、右/上分支，联动显示标准方程、焦点、渐近线、c 与 `|PF₁−PF₂|=2a`。动画仅绘制有限参数曲线片段；a、b 的 1–5 整数控件是演示范围，不代表一般双曲线定义。数学来源为 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。主题仍为 `draft`、`lastReviewed=null`，教材映射及教师、学科人工审核待核，自动测试不代替人工学科审核。
+
+当前全项目 91 条结构化记录，其中高中数学 7 条；源码主题 ID 与动画覆盖归档已核对 91/91。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350、双曲线本地专项 6/6 通过；Cloudflare Production 发布/线上核验待进行。下一小批次候选为“抛物线标准方程与焦点”。
+
 # 动画覆盖清单
 ## 已发布：高中数学椭圆标准方程与焦点专属动画
 新增懒加载 `EllipseStandardFormAnimation` SVG：短半轴滑块 b=1…5、水平/竖直长轴切换、参数点播放与重置，联动标准方程、顶点、焦点、c 和 PF₁+PF₂≈2a 读数；b=a 时不重复绘制重合焦点。修正竖直椭圆短轴端点标签位置；读数随播放变化不再作为高频 `aria-live` 内容播报。测试覆盖默认值、方向切换、圆边界、b=1 两向焦点、焦点距离和、标签坐标、320px 窄屏和键盘控制。

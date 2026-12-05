@@ -1,3 +1,8 @@
+## 本批次待发布：高中数学双曲线标准方程与焦点
+新增 `senior-hyperbola-standard-form` 草稿主题及专属二维 SVG 交互：独立调节半实轴 a、半共轭轴 b，在水平/竖直标准位置间切换，观察双曲线分支、渐近线、焦点与焦点距离差。主题源码为 `src/data/senior-math/hyperbola.topic.ts`；数学关系参考 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，该来源不用于中国教材年级映射。教材模块/年级映射及教师、学科人工审核仍待核，自动测试不代替人工学科审核。
+
+当前全项目 91 条结构化记录，其中高中数学 7 条。源码主题 ID 与覆盖归档已核对为 91/91，无缺项或额外项。Vitest 159 个文件/1000 项全部通过，根路径 Production 构建通过；完整根路径生产预览 E2E 350/350 和双曲线本地专项 6/6 通过；Cloudflare Production 发布与线上核验待进行。小批次下一个候选为“抛物线标准方程与焦点”。
+
 ## 项目状态
 ## 已发布：高中数学椭圆标准方程与焦点
 新增 `senior-ellipse-standard-form` 草稿主题及专属 SVG 交互：固定 a=5，调节 b=1…5 并切换水平/竖直长轴，联动标准方程、顶点、焦点与椭圆定义 PF₁+PF₂=2a。只讨论中心在原点、轴与坐标轴平行的标准位置；b=a 显式按圆处理，有限滑块不是数学定义域。关系参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)，课程年级映射及教师/学科审核仍待核。
