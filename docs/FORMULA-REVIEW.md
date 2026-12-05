@@ -1,3 +1,7 @@
+## 本批：两次公平硬币投掷中的独立事件（发布待完成）
+假设每次投掷公平且两次独立，保留顺序，Ω={HH,HT,TH,TT} 四结果各为 1/4。A={HH,HT}、B={HH,TH}、A∩B={HH}；P(A)=P(B)=2/4=1/2，P(A∩B)=1/4=P(A)P(B)，P(B|A)=(1/4)/(1/2)=1/2=P(B)。公平与独立是前提，不是单靠列举结果得出的实验结论。对照上一批：3 红 2 蓝均匀无放回抽两球，首红 A 与次蓝 B：P(B|A)=6/12=1/2，P(B)=8/20=2/5，故两事件依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
+主题为 `draft`、`lastReviewed=null`；课程映射、人工学科审核、真机触控及读屏检查未完成。严格 TypeScript 通过；Vitest 171 文件、1069/1069 通过；根路径 Production 构建成功；完整生产预览 Chromium E2E 401/401 通过（含本专题 6 项）。构建保留既有 Zod 注释和大分块警告。功能提交、指定仓库推送、Cloudflare Pages Production 部署和线上验证仍待完成。
+
 ## 已发布并核验：高中数学无放回抽球条件概率
 固定 3 个可区分红球 R₁–R₃ 与 2 个可区分蓝球 B₁–B₂，每一步在剩余球中均匀随机抽取并保留先后顺序。总结果数 `|Ω|=5×4=20` 且等可能。令 `A=首球红`、`B=次球蓝`：`|A|=3×4=12`，`|A∩B|=3×2=6`；故 `P(A)=12/20=3/5`、`P(A∩B)=6/20=3/10`，并有 `P(B|A)=P(A∩B)/P(A)=(6/20)/(12/20)=6/12=1/2`。若条件改为首球蓝，条件空间有 `2×4=8` 个有序结果，首蓝次蓝有 `2×1=2` 个，条件概率为 `2/8=1/4`。
 来源：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology) 核对给定事件发生后的缩小样本空间及 `P(B|A)=P(A∩B)/P(A)`（要求 `P(A)>0`）；[§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 用于交叉核对乘法规则。具体 3 红 2 蓝数字由项目自行构造并逐项推导，不冒称来源原例。若不满足随机均匀抽取假设，不能仅以结果数相除；无放回改变了第二次抽取时的袋内组成，本例不把两次抽取视为独立，也不外推至其他机制。

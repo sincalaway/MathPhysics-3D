@@ -1,4 +1,10 @@
-## 本地验收通过：高中数学无放回抽球条件概率（Production 发布待完成）
+## 本批：两次公平硬币投掷中的独立事件（发布待完成）
+新增 `senior-independent-events-coin-tosses` 与专属 SVG：假设两次投掷公平且独立，枚举 Ω={HH, HT, TH, TT}；A 为首掷正面、B 为次掷正面，P(A)=P(B)=1/2，P(A∩B)=1/4=P(A)P(B)，P(B|A)=1/2。播放只浏览并高亮四个既有结果，不是实际投掷或实测频率。有限对照上一批 3 红 2 蓝不放回抽球：首红 A、次蓝 B 时 P(B|A)=1/2 而 P(B)=2/5，二者依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
+主题为 `draft`、`lastReviewed=null`；教材版本/年级映射、教师或学科人工审核、真机触控及读屏检查未完成。全项目 98 条结构化记录，其中高中数学 14 条。
+最终验收：严格 TypeScript 通过；Vitest 171 文件、1069/1069 通过；`VITE_BASE_PATH=/ npm run build` 成功；完整根路径生产预览 Chromium E2E 401/401 通过（含本专题 6 项）。构建保留既有 Zod 注释和大分块警告。功能提交、指定仓库推送、Cloudflare Pages Production 部署和线上验证仍待完成。
+下一有界批次拟为该独立事件主题的键盘和窄屏回归增强，不新增主题。
+
+## 已发布：高中数学无放回抽球条件概率（Production 已验证）
 新增 `senior-conditional-probability-urn` 与专属 SVG 动画：3 个可区分红球、2 个可区分蓝球，随机依次不放回抽两球；20 个等可能有序结果中，首红条件空间有 12 项，首红次蓝有 6 项，故 `P(B|A)=P(A∩B)/P(A)=6/12=1/2`。切换为首蓝条件时动态呈现 `2/8=1/4`。OpenStax Introductory Statistics 2e §§3.1、3.3 用于核对条件概率定义与乘法规则；3 红 2 蓝枚举为项目自行构造的例子，不声称来自教材。主题仍为 `draft`、`lastReviewed=null`，教材映射与学科人工审核未完成。
 当前全项目 97 条结构化记录，其中高中数学 13 条。严格 TypeScript 检查、Vitest 169 文件/1064 项、根路径 Production 构建和完整根路径预览 Chromium E2E 395/395 均通过（新专题专项 5/5）；既有 Zod 注释和大分块警告保留。
 功能提交 `cf86b05eb5a04449f963fa308a42ed3840dbd87a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `2313cb7b-1ddd-4d65-b678-1813a2155ad5`，环境 Production、分支 `main`、源提交 `cf86b05`；正式主题页 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)，部署别名[主题页](https://2313cb7b.mathphysics-3d.pages.dev/#/topic/senior-conditional-probability-urn)。正式域名和别名线上 Chromium 专项各 5/5 通过、0 失败；两端 HTML、主 JS、条件概率动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地构建一致：HTML `d192677d363819ebf17a25a5cf33a7dc940db9a7601d21a651278842cefb0f56`；主 JS `82e22f397be5d2d23c67642caf53ba559af0d1d948f5ef6d0fd9aa21f700c02c`；条件概率动画 JS `63304bd5c3ffaad005af1fcae0ecdb74367a1374a2964983c03d6af407adea0f`。
