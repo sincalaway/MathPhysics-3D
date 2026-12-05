@@ -24,6 +24,7 @@ const explanationAnimationTypes = new Set<string>([
   'regular-tetrahedron-3d',
   'square-pyramid-volume-surface-area-3d',
   'senior-square-pyramid-circumsphere-2d',
+  'senior-square-pyramid-insphere-2d',
 ]);
 
 function numberText(value: number, step = 1): string {

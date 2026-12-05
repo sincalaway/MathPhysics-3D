@@ -22,6 +22,7 @@ import { seniorRegularTriangularPrismTopic } from './regular-triangular-prism.to
 import { seniorRegularTetrahedronTopic } from './regular-tetrahedron.topic';
 import { seniorSquarePyramidVolumeSurfaceAreaTopic } from './square-pyramid-volume-surface-area.topic';
 import { seniorSquarePyramidCircumsphereTopic } from './senior-square-pyramid-circumsphere.topic';
+import { seniorSquarePyramidInsphereTopic } from './senior-square-pyramid-insphere.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -206,6 +207,7 @@ const seniorMathTopicRecords = [
   seniorRegularTetrahedronTopic,
   seniorSquarePyramidVolumeSurfaceAreaTopic,
   seniorSquarePyramidCircumsphereTopic,
+  seniorSquarePyramidInsphereTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,
