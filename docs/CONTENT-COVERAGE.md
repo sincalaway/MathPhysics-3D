@@ -1,3 +1,15 @@
+## 当前待发布草稿专题覆盖记录：标准抛物线切线方程与切点参数
+
+新增 `senior-parabola-tangent-equation`，范围仅限顶点在原点、坐标轴平行且 `p>0` 的标准抛物线：水平右开口 `y²=4px` 的切点为 `P=(pt²,2pt)`、切线为 `x−ty+pt²=0`；竖直上开口 `x²=4py` 的切点为 `P=(2pt,pt²)`、切线为 `y−tx+pt²=0`，其中 `t∈R`。代入分别得到 `(y−2pt)²=0` 和 `(x−2pt)²=0`；`t=0` 时分别为 `x=0` 和 `y=0`。不扩展平移、旋转、左/下开口、其他圆锥或一般焦点弦。
+
+标准式与切线定义参考 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)；参数化、切线方程与二重根验证由项目推导。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`，不声称完成学科人工审核或中国教材映射。
+
+专属懒加载 SVG 支持方向及 `p=1…5` 交互；进度映射 `t=−1.5…1.5`，仅为演示范围，不限制公式的 `t∈R`。模型包含 20 项测试、组件 4 项测试；方向切换、切点/切线、顶点、控件、练习和窄屏键盘访问均有覆盖。严格 TypeScript、根路径 Production 构建、全量 Vitest **217 文件/1272 项（1272/1272）**、专题本地 Chromium **7/7**、最终构建完整 Production 预览 Chromium E2E **519/519** 均通过。既有 Zod 注释提示和 >500 kB 分块警告仍在；真机触控、读屏与人工学科审核未完成。
+
+注册表 **121 个唯一主题 ID**、高中数学 **37 条**。内容覆盖索引核对为 **114/121**，尚缺 7 个历史 ID；此前若干历史条目仅有段落而未实际列入结构化表，本次一并补入并按实际表项统计。
+
+本批源码、Production 发布及线上专项/资源哈希核验**尚待完成**，不以本地预览结果代替线上结果。
+
 ## 最新 Production 草稿专题覆盖记录：原点顶点标准抛物线通径长度
 
 新增 `senior-parabola-latus-rectum`，范围限于原点顶点、坐标轴平行、正向开口的 `y²=4px` 与 `x²=4py`（`p>0`）。焦点分别为 `(p,0)`、`(0,p)`；通径线分别为 `x=p`、`y=p`，代入方程得到端点 `(p,±2p)`、`(±2p,p)`，长度均为 `4p`。来源 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 支持通径定义和标准位置；端点与长度是本项目的代入推导。主题仍为 `draft`、`lastReviewed=null`，不宣称中国教材映射或人工学科审核。
@@ -693,6 +705,13 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-ellipse-eccentricity` | 椭圆离心率与扁圆程度 | 高中数学主题；教材模块与年级待核 | `e=c/a=√(1−(b/a)²)`；`0≤e<1` | 草稿 | 固定中心与水平长轴的标准椭圆；专属 SVG 联动轴比、焦点、焦距和离心率；轴比选项为演示值；1 道练习 |
 | `senior-hyperbola-focus-directrix-eccentricity` | 双曲线焦点—准线距离比与离心率 | 高中数学主题；教材模块与年级待核 | `PF/PD=e=c/a>1`；`x=±a/e` 或 `y=±a/e` | 草稿 | 原点中心、坐标轴平行标准双曲线；分支与对应焦点/准线配对；专属 SVG、方向/分支/a/e/t 交互；Vitest 1227/1227、完整预览 E2E 500/500、本地及正式/别名专题各 6/6；两端关键资源均 HTTP 200 且哈希匹配；Production 部署 `3c1b4f39-baad-4bef-b784-6eb9a460adcd`；学科审核与教材映射待核 |
 | `senior-hyperbola-standard-form` | 双曲线标准方程与焦点 | 高中数学主题；模块与年级待核 | `x²/a²−y²/b²=1` 或 `y²/a²−x²/b²=1`；`c²=a²+b²` | 草稿 | 专属 SVG；分支、焦点、渐近线及距离差；参数范围仅为示例 |
+| `senior-ellipse-focus-directrix-eccentricity` | 椭圆焦点—准线距离比与离心率 | 高中数学主题；模块与年级待核 | `PF/PD=e=c/a`（`a>b>0`） | 草稿 | 原点中心、坐标轴平行的非圆标准椭圆；同侧焦点准线配对；专属 SVG 与练习 |
+| `senior-hyperbola-eccentricity` | 双曲线离心率与半轴比关系 | 高中数学主题；模块与年级待核 | `e=√(1+(b/a)²)>1` | 草稿 | 原点中心、坐标轴平行标准双曲线；半轴比交互与 SVG、练习 |
+| `senior-parabola-latus-rectum` | 标准抛物线通径长度 | 高中数学主题；模块与年级待核 | `L=4p`（`p>0`） | 草稿 | 原点顶点、水平向右或竖直向上开口；端点与长度 SVG、练习 |
+| `senior-parabola-tangent-equation` | 标准抛物线切线方程与切点参数 | 高中数学主题；模块与年级待核 | `P=(pt²,2pt)`、`x−ty+pt²=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；参数点和切线 SVG、练习；显示范围不限制公式域 |
+| `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
+| `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
+| `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-parabola-standard-form` | 抛物线标准方程与焦点 | 高中数学主题；模块与年级待核 | `y²=4px` 或 `x²=4py`；焦点参数为 p | 草稿 | 专属 SVG；仅原点顶点、向右/向上开口及等距关系 |
 | `senior-quadratic-secant-tangent-derivative` | 二次函数割线、切线与导数 | 高中数学主题；模块与年级待核 | `f(x)=x²`；差商 `2a+h`；`f′(a)=2a` | 草稿 | 专属 SVG 展示 h 趋近 0、割线到切线；h=0 不计算差商 |
 | `senior-classical-probability-die` | 公平骰子的古典概率 | 高中数学主题；模块与年级待核 | 等可能有限 Ω：`P(A)=|A|/|Ω|` | 草稿 | 单枚公平六面骰、一次投掷；阈值事件与有利结果计数 |

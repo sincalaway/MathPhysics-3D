@@ -13,8 +13,8 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页统计为 120 条主题和 36 条高中数学，能打开条件概率草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('120');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('36');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('121');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('37');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '无放回抽球的条件概率', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();
