@@ -1,13 +1,24 @@
-## 待发布草稿批次：正四棱锥的体积、侧面积与总表面积（2026-12-06）
+## 已发布 Production 草稿批次：正四棱锥的体积、侧面积与总表面积（2026-12-06）
 
 - 新增 `senior-square-pyramid-volume-surface-area` 与动画注册项 `square-pyramid-volume-surface-area-3d`。范围限定正方形底面的正四棱锥，`a>0、h>0`；不扩展斜四棱锥、一般四棱锥或棱台。`ℓ=√(h²+(a/2)²)`、`V=a²h/3`、`S侧=2aℓ`、`S全=a²+2aℓ`。默认 `a=6 cm、h=4 cm`，得 `ℓ=5 cm`、`V=48 cm³`、`S侧=60 cm²`、`S全=96 cm²`；控件范围 `a=1…10 cm、h=1…10 cm` 仅为演示范围。
 - 动画是二维斜投影示意，不用于真实三维测量、折叠或物理运动；隐藏棱用虚线。进度 `p∈[0,1]` 表示从顶点沿四条侧棱截取的相似小棱锥线性比例，当前体积为 `V(p)=V·p³`；投影不用于真实测量。独立审查发现并修复隐藏棱错误、斜高实线/虚线问题和数值范围问题。
 - 来源：[MathWorld · Square Pyramid](https://mathworld.wolfram.com/SquarePyramid.html)、[Mathwords · Square Pyramid](https://www.mathwords.com/s/square_pyramid.htm)、[OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)。仅作公式核对；主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`，教材映射、人工学科审核、真机触控和读屏验收未完成。
-- 验证记录：严格 TypeScript 通过；全量 Vitest **253 文件、1470 项通过**。初次 `pnpm` 被 esbuild ignored-builds 策略阻止；初测单测 **43/46 通过、3 失败**，已修复并完成单测回归。浏览器初版 **2/5 通过、3 失败**，失败原因是首页选择器不存在、面积误期望 `300`（实际 `323.61`）和 `p³` 位置断言错误，均已修正；源码推送、Production 部署和线上核验**待完成，不记为通过**。
-- 当前运行时主题 **133**，高中数学 **49**；结构化索引 **126/133**，仍缺 7 个历史主题 ID。不要以本条推断尚未完成的推送、部署或线上核验状态。
+- 验证记录：严格 TypeScript 通过；全量 Vitest **253 文件、1470 项通过**。初次 `pnpm` 被 esbuild ignored-builds 策略阻止；初测单测 **43/46 通过、3 失败**，已修复并完成单测回归。浏览器初版 **2/5 通过、3 失败**，失败原因是首页选择器不存在、面积误期望 `300`（实际 `323.61`）和 `p³` 位置断言错误，均已修正；源码推送、Production 部署和线上核验结果见下。
+- 当前运行时主题 **133**，高中数学 **49**；结构化索引 **126/133**，仍缺 7 个历史主题 ID。发布与核验结果见下。
 
 
 最终本地验证：修正后 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本地预览首页与 `dist/index.html` 的 SHA-256 一致且逐字节相同。专项 Chromium **5/5 通过、0 失败**，无重试；独立全量 Chromium **569/569 通过、0 失败**，3 worker、无重试。首次整合测试脚本在专项通过后退出码处理错误而终止，全量回归随后单独运行，未将该脚本错误记为通过。320/390px 是桌面视口模拟，不等于真机触控或读屏验收。构建保留 Zod 注释及大于 500 kB 分块警告。
+
+正四棱锥源码构建提交 `69cabb12cc20793e00d8e7709d4a819f852d827f` 已推送授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 项目 `mathphysics-3d` 直接上传 **207/207** 个文件至 **Production**；部署详情为 `success`，部署 ID `65e2472e-3c9f-4e40-980f-9148698a69b8`，部署列表标示 Production / main。直接上传元数据不证明源码提交，构建提交是单独的本地记录。
+
+[正式域名](https://mathphysics-3d.pages.dev)线上专项 Chromium **5 通过、0 失败**；[实际部署别名](https://65e2472e.mathphysics-3d.pages.dev)线上专项 **5 通过、0 失败**，均为单 worker、无重试。两域名下以下三项 GET 均为 **HTTP 200**（共六次），其 SHA-256 均与本地 `dist` 对应文件逐字节一致：
+
+| 资源 | SHA-256 |
+| --- | --- |
+| `index.html` | `3b74443b16961fd12e3cf6c2b720b74cbff6c8dda4ea87fbb7a1c62dfd7f7f12` |
+| `assets/index-BGBnikNH.js` | `c896c0f21a97b46b5f02b6d7e4ea7b2b9acc6dceb0fbe3d6d94f9995382b17f3` |
+| `assets/SquarePyramidVolumeSurfaceAreaAnimation-BlkZiCgk.js` | `b4cde397d40db3a8e10c5dc081b7dfb8eaf0897905d38ab28751ffaa07b2cde0` |
+
 ## 已发布 Production 草稿专题：实心球体积与半径三次方关系
 
 - 新增 `senior-sphere-volume`，限定实心球 `r>0`，只用 `V=4πr³/3=πd³/6`、`d=2r`。默认 `r=3 cm` 为 `36π cm³≈113.10 cm³`（约 `113.0973 cm³`）。球面是边界，体积含内部，单位为立方长度；排除半球、球冠、球壳、椭球、密度、非欧空间和表面积。进度 `p` 表示同心相似球的半径比，体积比为 `p³`；这是二维示意，不是高度线性填充，也不是颜色透明度代表体积。
