@@ -8,7 +8,9 @@
 
 [OpenStax Introductory Statistics 2e §4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅作二项分布定义、固定试验次数、成功概率和独立 Bernoulli 条件的交叉核对；Ω、分组计数和完整算例为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材/学科人工审核、真实触控和读屏待完成。
 
-复核记录：项目注册表共 106 个唯一主题 ID、高中数学 22。严格 TypeScript、根路径 Production 构建通过；最终 Vitest 185 个文件、1127/1127 通过；完整 Production 预览 Chromium E2E 443/443 通过（运行先于后加的标签布局断言），随后含真实文本框不重叠断言的专题复测 4/4 通过，目标单测 34/34。此批 Production 部署、线上专项和线上资源哈希尚未核实；不宣称线上通过。
+复核记录：项目注册表共 106 个唯一主题 ID、高中数学 22。严格 TypeScript、根路径 Production 构建通过；最终 Vitest 185 个文件、1127/1127 通过；完整 Production 预览 Chromium E2E 443/443 通过（运行先于后加的标签布局断言），随后含真实文本框不重叠断言的专题复测 4/4 通过，目标单测 34/34。
+
+Production 部署与线上检查：已推送源码提交 `4bbc40ed082cb6e13f5daeb6a110f5878e8bf494`。Cloudflare Pages `mathphysics-3d` 为 Production、`main`，部署 ID `6017cb35-f15c-483e-9429-77054b86144e`、Source `4bbc40e`，上传 110 项、复用 64 项（[部署别名](https://6017cb35.mathphysics-3d.pages.dev)）。正式域名线上 Chromium 首轮 3/4（一次 `page.goto` 30 秒超时），完整串行复测 4/4；部署别名 4/4。两端 HTML、主 JS、三次硬币动画 JS 六次 GET 全为 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：HTML `f3003bff7af4cfbd64a422893c46a95ffcfa0d47b61e58d1d8b539648870cd71`；主 JS `9864b49846e8dfc3badb1d9f5b673c05d2ea324567053caf45b539c24cdd256a`；动画 JS `d1450549354e0fd5098f394488cbcd3a958a2be3a379f89aab74510b94bd0e6a`。
 
 ## 最新草稿公式复核：高中数学两次独立公平抛硬币正面次数的二项分布
 令两次抛掷相互独立且每次正面概率为 `p=1/2`，固定试验次数 `n=2`。保留顺序的样本空间为 `Ω={HH,HT,TH,TT}`，公平与独立使四个结果各有概率 `1/4`。令 `X` 为两次中正面的次数，则 `TT`、`HT/TH`、`HH` 分别对应 `X=0、1、2`，计数为 `1、2、1`，故

@@ -3,7 +3,9 @@
 
 定义与独立 Bernoulli 试验前提仅以 [OpenStax Introductory Statistics 2e §4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 和 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 交叉核对；8 项结果、分组计数、概率表和动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、教师/学科人工审核、真实触控和读屏待完成。
 
-专属动画展示 `X=0/1/2/3` 四组精确概率柱、8 项有序组合、逐步进度与分组高亮，并支持可聚焦键盘、播放、暂停和重置。严格 TypeScript（tsc）通过；全量 Vitest 185 个文件、1127/1127 通过；根路径 Production 构建通过；完整 Production 预览 E2E 443/443 通过（该整套回归先于后加的标签布局断言）；随后加入真实文本框不重叠断言，专题复测 4/4 通过，目标单测 34/34。项目当前共 106 条结构化记录，其中高中数学 22 条。此批 Production 部署、线上专项与线上资源哈希尚未核实，不能宣称已部署或线上验证通过；此前二次硬币批线上结果单独记录于下方历史归档。
+专属动画展示 `X=0/1/2/3` 四组精确概率柱、8 项有序组合、逐步进度与分组高亮，并支持可聚焦键盘、播放、暂停和重置。严格 TypeScript（tsc）通过；全量 Vitest 185 个文件、1127/1127 通过；根路径 Production 构建通过；完整 Production 预览 E2E 443/443 通过（先于后加的标签布局断言）；随后加入真实文本框不重叠断言，专题复测 4/4 通过，目标单测 34/34。项目当前共 106 条结构化记录，其中高中数学 22 条。
+
+源码构建提交 `4bbc40ed082cb6e13f5daeb6a110f5878e8bf494` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 已部署至 Production、分支 `main`，源提交 `4bbc40e`，部署 ID `6017cb35-f15c-483e-9429-77054b86144e`，上传 110 个文件、复用 64 个；部署别名为 [6017cb35.mathphysics-3d.pages.dev](https://6017cb35.mathphysics-3d.pages.dev)。正式域名线上 Chromium 专项首轮 3/4，第三项在 `page.goto` 30 秒超时；完整串行复测 4/4。部署别名专项 4/4。两端 `index.html`、主 JS、三次硬币动画 JS 六次 GET 均 HTTP 200，SHA-256 全部匹配本地 Production 构建：HTML `f3003bff7af4cfbd64a422893c46a95ffcfa0d47b61e58d1d8b539648870cd71`；主 JS `9864b49846e8dfc3badb1d9f5b673c05d2ea324567053caf45b539c24cdd256a`；动画 JS `d1450549354e0fd5098f394488cbcd3a958a2be3a379f89aab74510b94bd0e6a`。自动化未替代真机触控、读屏或教师/学科审核。
 
 ## 最新草稿归档：高中数学两次独立公平抛硬币正面次数的二项分布
 新增主题 `senior-two-fair-coin-heads-binomial`，研究两次独立公平抛硬币中正面次数 `X` 的离散分布。保留顺序的样本空间为 `Ω={HH,HT,TH,TT}`，四个结果各有概率 `1/4`；按 `X` 分组，`X=0,1,2` 的有序结果计数为 `1,2,1`，概率为 `1/4、1/2、1/4`，总和为 1。固定 `n=2、p=1/2`，二项公式为 `P(X=k)=C(2,k)(1/2)^2`（`k=0,1,2`）。本主题与已有“独立事件”主题区分：不研究事件 A/B 的交集、条件概率或独立判据，而是把二次独立试验的结果按正面次数这个随机变量聚合为概率质量分布。具体样本空间、分组计数、动画与练习均为项目自建，不声称教材已映射。
