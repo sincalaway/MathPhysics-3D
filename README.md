@@ -1,4 +1,14 @@
-## 最新 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数期望值
+## 最新 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+
+新增 `senior-hypergeometric-urn-red-count-variance`。范围固定为 3 个红球、2 个蓝球、均匀无放回抽 2 球；沿用红球数 `X=0,1,2` 的概率 `1/10、6/10、3/10` 与均值 `μ=6/5`。按 `Σ(x−μ)²P(X=x)`，三项平方离差贡献为 `36/250、6/250、48/250`，故 `Var(X)=90/250=9/25=0.36`、`σ=3/5=0.6`。不扩展其他总体、抽样量或推断；单次红球数仍只可能为 0、1、2。
+
+一般定义参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，无放回超几何抽样语义参考 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。本例按固定分布推导，不声称中国教材映射或人工学科审核；主题保持 `draft`、`lastReviewed=null`。
+
+专属懒加载 SVG 逐步累加 3 项贡献，并提供播放、暂停、重置、练习、键盘控制和窄屏舞台浏览。严格 TypeScript 检查、目标测试 5 个文件/60 项、全量 Vitest 197 文件/1174 项、根路径 Production 构建、本地专题 E2E 4/4 与完整 Production 预览 E2E 469/469 均通过。全量浏览器测试首轮因 16 项旧首页统计断言失败；更新旧断言后复测 469/469 通过。构建保留既有 Zod 注释提示和 >500kB 分块警告。
+
+源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 部署于 **Production**、分支 `main`，Source `9cf4a9b`，部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`，别名 `https://3fbea49c.mathphysics-3d.pages.dev`。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)；[部署别名主题页](https://3fbea49c.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)。正式域名和部署别名线上 Chromium 专项各 4/4 通过、0 失败。两端 HTML、主 JS、方差动画 JS 六次 GET 全为 HTTP 200，SHA-256 均与本地根路径 Production 构建匹配：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。注册表现有 112 个唯一主题 ID，其中高中数学 28 条；结构化内容覆盖 105/112，仍有 7 个既有 ID 未列入，详见[内容覆盖归档](docs/CONTENT-COVERAGE.md)。
+
+## 前一已归档 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数期望值
 
 新增 `senior-hypergeometric-urn-red-count-expected-value`。固定 3 个可区分红球、2 个可区分蓝球，均匀无放回抽 2 球；红球数 `X=0,1,2` 的概率分别为 `1/10、6/10、3/10`，故 `E(X)=0×1/10+1×6/10+2×3/10=12/10=6/5=1.2`。以超几何均值 `nK/N=2×3/5` 交叉核验。`1.2` 是长期理论平均，不是单次抽球可出现的红球数；单次只能为 0、1 或 2。范围不推广其他球数，也不扩展方差或标准差。
 

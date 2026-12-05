@@ -1,4 +1,12 @@
-## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球的红球数期望值 SVG
+## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差 SVG
+
+对应主题 ID：`senior-hypergeometric-urn-red-count-variance`。新增懒加载 `SeniorHypergeometricUrnRedCountVarianceAnimation`，以固定 3 红 2 蓝总体的 10 个等可能无序球对为背景，沿用红球数分布 `1/10、6/10、3/10` 和均值 `μ=6/5`，逐项展示 `x=0、1、2` 的平方离差加权贡献 `36/250、6/250、48/250`。播放进度累加到 `90/250=9/25=0.36`，最终开方显示 `σ=3/5=0.6`。动画是确定性分布计算，不模拟抽取或实测频率；严格限定固定袋球组成和抽样量。
+
+交互和测试覆盖模型、动画组件和专题端到端路径共 5 个测试文件/60 项；包括三项精确贡献、总方差与标准差、公式与读数、进度端点、播放/暂停/重置、练习、键盘操作、320px 窄屏无页面横向溢出及动画舞台键盘浏览。严格 TypeScript 通过；全量 Vitest 197 文件/1174 项，完整 Production 预览 Chromium E2E 469/469，本地专题 4/4。浏览器全量测试首轮有 16 项旧首页计数断言失败，更新为当前计数后复测全绿。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控及读屏未完成。构建保留 Zod 注释提示与 >500kB 分块警告。
+
+Cloudflare Pages `mathphysics-3d` Production 部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`、分支 `main`、Source `9cf4a9b`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)与[部署别名主题页](https://3fbea49c.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)线上 Chromium 专项各 4/4、0 失败。两端 HTML、主 JS、方差动画 JS 的六次 GET 全部 HTTP 200，SHA-256 均匹配本地根路径 Production 构建：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。注册表 112 个唯一主题、高中数学 28 条；覆盖表 105/112，7 个旧 ID 仍未列出。
+
+## 前一批草稿动画：高中数学 3 红 2 蓝无放回抽 2 球红球数期望值 SVG
 
 对应主题 ID：`senior-hypergeometric-urn-red-count-expected-value`。新增懒加载 `SeniorHypergeometricUrnRedCountExpectedValueAnimation`，固定 3 红 2 蓝总体，以 10 个等可能无序球对展示 `X=0、1、2` 三组及 `1/10、6/10、3/10` 概率；逐步累加加权贡献 `0、6/10、12/10`，终点读数为 `E(X)=6/5=1.2`，并与 `nK/N=2×3/5` 一致。动画是既定样本空间的确定性枚举，不模拟抽取或实测频率；明确 1.2 是期望而非一次抽球结果。
 

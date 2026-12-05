@@ -1,4 +1,12 @@
-## 最新 Production 草稿：高中数学无放回抽球的红球数期望值
+## 最新 Production 草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+
+新增 `senior-hypergeometric-urn-red-count-variance`：固定 3 红 2 蓝总体，均匀无放回抽 2 球；红球数分布保持 `P(X=0,1,2)=1/10、6/10、3/10`，`E(X)=6/5`。三项平方离差加权贡献为 `36/250、6/250、48/250`，因此 `Var(X)=9/25=0.36`、`σ=3/5=0.6`。来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)，只核对一般公式与无放回抽样语义；不声称中国教材映射或人工学科审核，主题保持 `draft`、`lastReviewed=null`。
+
+覆盖核验：Vite 注册表为 112/112 个唯一 ID，其中高中数学 28 条；本文件“当前结构化记录”表新增本行后为 105/112，仍有 7 个既有 ID 未列入：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、目标测试 5 文件/60 项、Vitest 197 文件/1174 项、根路径 Production 构建、完整 Production 预览 E2E 469/469、本地专题 E2E 4/4 通过；主题仍为草稿，构建保留既有 Zod 注释提示和 >500kB 分块警告。
+
+源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `9cf4a9b`、部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`。正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)；[部署别名](https://3fbea49c.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)。两端线上 Chromium 专项各 4/4、0 失败；HTML、主 JS、动画 JS 六次 GET 均 HTTP 200 且 SHA-256 与本地根路径 Production 构建匹配：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；方差动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。
+
+## 前一批 Production 草稿：高中数学无放回抽球的红球数期望值
 
 新增 `senior-hypergeometric-urn-red-count-expected-value`：固定 3 红 2 蓝，均匀无放回抽 2 球，红球数 `X` 取 `0、1、2`，概率分别为 `1/10、6/10、3/10`。因此 `E(X)=ΣxP(X=x)=6/5=1.2`，与超几何均值 `nK/N=2×3/5` 一致。`1.2` 是长期理论平均，不是一次抽取可出现的红球数；不拓展总体参数、方差或标准差。概念来源为 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)，不用于证明中国教材映射或人工学科审核。
 
@@ -617,6 +625,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-plane-vector-dot-product` | 平面向量坐标与数量积 | 高中数学主题；教材模块与年级待核 | `u=(a,b)、v=(c,d)`；`u·v=ac+bd`；非零向量 `u·v=|u||v|cosθ` | 草稿 | 二维向量图联动分量、点积、模长、夹角/垂直；零向量角度未定义；1 道练习 |
 | `senior-complex-plane` | 复数的代数形式与复平面 | 高中数学主题；教材模块与年级待核 | `i²=−1`；`z=a+bi`；`Re(z)=a`、`Im(z)=b`；`z̄=a−bi`；`|z|=√(a²+b²)` | 草稿 | 复平面点、共轭点与模长联动；虚部是系数 b；−5 至 5 仅为演示范围；1 道练习 |
 | `senior-ellipse-standard-form` | 椭圆标准方程与焦点 | 高中数学主题；模块与年级待核 | `x²/a²+y²/b²=1` 或 `x²/b²+y²/a²=1`；`c²=a²−b²` | 草稿 | 专属 SVG；水平/竖直方向、焦点及距离和；参数范围仅为示例 |
+| `senior-ellipse-eccentricity` | 椭圆离心率与扁圆程度 | 高中数学主题；教材模块与年级待核 | `e=c/a=√(1−(b/a)²)`；`0≤e<1` | 草稿 | 固定中心与水平长轴的标准椭圆；专属 SVG 联动轴比、焦点、焦距和离心率；轴比选项为演示值；1 道练习 |
 | `senior-hyperbola-standard-form` | 双曲线标准方程与焦点 | 高中数学主题；模块与年级待核 | `x²/a²−y²/b²=1` 或 `y²/a²−x²/b²=1`；`c²=a²+b²` | 草稿 | 专属 SVG；分支、焦点、渐近线及距离差；参数范围仅为示例 |
 | `senior-parabola-standard-form` | 抛物线标准方程与焦点 | 高中数学主题；模块与年级待核 | `y²=4px` 或 `x²=4py`；焦点参数为 p | 草稿 | 专属 SVG；仅原点顶点、向右/向上开口及等距关系 |
 | `senior-quadratic-secant-tangent-derivative` | 二次函数割线、切线与导数 | 高中数学主题；模块与年级待核 | `f(x)=x²`；差商 `2a+h`；`f′(a)=2a` | 草稿 | 专属 SVG 展示 h 趋近 0、割线到切线；h=0 不计算差商 |
@@ -625,6 +634,9 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-die-union-probability` | 两事件并集概率 | 高中数学主题；模块与年级待核 | `P(A∪B)=P(A)+P(B)−P(A∩B)` | 草稿 | 单枚公平六面骰一次投掷；互斥/互补/重叠/空事件预设 |
 | `senior-conditional-probability-urn` | 无放回抽球条件概率 | 高中数学主题；模块与年级待核 | `P(B|A)=P(A∩B)/P(A)`（`P(A)>0`） | 草稿 | 3 红 2 蓝、依次无放回抽两球；显示 20/12/6 结果和首蓝条件 8/2；OpenStax §§3.1、3.3 为一般公式参考，例子为项目构造 |
 | `senior-hypergeometric-urn-red-count` | 3 红 2 蓝无放回抽 2 球的红球数超几何分布 | 高中数学主题；模块与年级待教材映射 | `P(X=x)=C(3,x)C(2,2−x)/C(5,2)`（`x=0,1,2`） | 草稿 | 10 个等可能无序球对按红球数分为 `1、6、3` 项，概率 `1/10、6/10、3/10`；专属 SVG、键盘/播放/暂停/重置、练习；严格 TypeScript、Vitest 1148/1148、完整预览 E2E 457/457；正式域名与别名专项各 4/4；两端三项关键资源 HTTP 200、SHA-256 与本地构建匹配；部署 `f0a54434-12fb-458d-9470-12d5a8130716` |
+| `senior-hypergeometric-urn-red-count-expected-value` | 3 红 2 蓝无放回抽 2 球的红球数期望值 | 高中数学主题；模块与年级待教材映射 | `E(X)=ΣxP(X=x)=6/5=1.2`；`nK/N=2×3/5` | 草稿 | 固定 3 红 2 蓝、抽 2 球；`P(X=0,1,2)=1/10、6/10、3/10`；专属 SVG 展示球对分组、概率与加权贡献，含播放/暂停/重置、练习及键盘/窄屏浏览 |
+| `senior-hypergeometric-urn-red-count-variance` | 3 红 2 蓝无放回抽 2 球的红球数方差与标准差 | 高中数学主题；模块与年级待教材映射 | `Var(X)=Σ(x−6/5)²P(X=x)=9/25`；`σ=3/5` | 草稿 | 固定 3 红 2 蓝、抽 2 球；贡献 `36/250、6/250、48/250`；专属 SVG 逐项累加、播放/暂停/重置、练习和键盘/窄屏浏览；严格 TypeScript、Vitest 1174/1174、完整预览 E2E 469/469；正式域名与别名线上专项各 4/4；六次资源 GET 均 HTTP 200、SHA-256 与本地 Production 构建匹配；部署 `3fbea49c-5db7-49a9-a43b-56f24c96d27d` |
+
 | `senior-independent-events-coin-tosses` | 两次公平硬币投掷中的独立事件 | 高中数学主题；模块与年级待核 | `P(A∩B)=P(A)P(B)` | 草稿 | 两次公平且独立的有序投掷；四结果理论枚举；进度仅浏览结果 |
 | `senior-three-fair-coin-heads-binomial` | 三次公平硬币正面次数的二项分布 | 高中数学主题；模块与年级待核 | `P(X=k)=C(3,k)(1/2)^3`（`k=0,1,2,3`） | 草稿 | 8 个等可能有序结果；正面次数 `X=0,1,2,3` 的计数 `1,3,3,1`、概率 `1/8,3/8,3/8,1/8`；专属 SVG、键盘/播放/暂停/重置；E2E 与真实文本标签布局回归 4/4 |
 | `senior-geometric-first-head` | 公平硬币首次出现正面的等待次数 | 高中数学主题；教材模块与年级待核 | `P(T=k)=2^{-k}`（`k≥1`）；`P(T>m)=2^{-m}`；`P(T≤m)=1−2^{-m}` | 草稿 | 首正面前六路径及 `63/64` 累计、保留 `1/64` 尾部；专属 SVG、键盘/播放/暂停/重置；1 道练习 |

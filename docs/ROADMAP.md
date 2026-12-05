@@ -1,4 +1,11 @@
-## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数期望值
+## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+
+- 新增 `senior-hypergeometric-urn-red-count-variance`，限定固定 3 红 2 蓝、均匀无放回抽 2 球。沿用 `P(X=0,1,2)=(1/10,6/10,3/10)` 与 `μ=6/5`；三项 `(x−μ)²P(X=x)` 贡献为 `36/250、6/250、48/250`，所以 `Var(X)=90/250=9/25=0.36`、`σ=3/5=0.6`。本条不改动先前期望值专题范围，也不推广总体或抽样参数。一般方差/标准差定义参考 [OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；无放回抽样语义参考 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。主题保持 `draft`、`lastReviewed=null`，中国教材映射与人工学科审核未完成。
+- 验收：严格 TypeScript、目标测试 5 文件/60 项、全量 Vitest 197 文件/1174 项、根路径 Production 构建通过；本地专题 E2E 4/4，完整 Production 预览 Chromium E2E 469/469。首轮全量 E2E 有 16 项旧首页主题计数断言失败，更新断言后复测全绿。注册表 112 个唯一 ID、高中数学 28 条；覆盖表 105/112，仍有 7 个既有 ID 未列入；保留既有 Zod 注释提示与 >500kB 分块警告。
+- 源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `9cf4a9b`，部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`；正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)，部署别名：[链接](https://3fbea49c.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)。正式域名和别名线上专项各 4/4、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200 且 SHA-256 匹配本地 Production 构建：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。
+- 本批归档推送后，继续下一项高中数学概率统计有界主题：固定两次独立公平硬币投掷，研究正面次数的方差与标准差；不扩展任意试验次数或成功概率。
+
+## 前一已归档有界主题：3 红 2 蓝无放回抽 2 球的红球数期望值
 
 - 新增 `senior-hypergeometric-urn-red-count-expected-value`，固定 3 红 2 蓝总体、均匀无放回抽 2 球。`X=0,1,2` 的概率为 `1/10、6/10、3/10`，`E(X)=ΣxP(X=x)=6/5=1.2`，并以超几何均值 `nK/N=2×3/5` 交叉核验。`1.2` 是理论长期平均，不是单次抽取可能的红球数；不扩展其他总体、方差或标准差。来源：[OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。主题保持 `draft`、`lastReviewed=null`；中国教材映射与人工学科审核未完成。
 - 验收：严格 TypeScript、Vitest 195 文件/1165 项、根路径 Production 构建通过；完整 Production 预览 Chromium E2E 465/465，本专题 4/4。全量单测初轮 3 项失败为旧计数/进度断言，修正为 111 个主题、27 个高中数学主题后复测全绿。覆盖表为 104/111，仍有 7 个旧 ID 未列入；构建保留既有 Zod 注释及 >500kB 分块警告。

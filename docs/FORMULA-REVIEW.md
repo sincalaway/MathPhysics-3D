@@ -1,4 +1,24 @@
-## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数期望值
+## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+
+对应主题 ID：`senior-hypergeometric-urn-red-count-variance`。
+
+模型固定为 3 个可区分红球、2 个可区分蓝球，均匀无放回抽取 2 球。沿用红球数 `X` 的精确分布：`P(X=0)=1/10`、`P(X=1)=6/10`、`P(X=2)=3/10`，且 `E(X)=6/5`。离散随机变量的方差为偏差平方的期望：
+
+`Var(X)=Σₓ(x−E(X))²P(X=x)`。
+
+逐项贡献为：
+
+- `x=0`：`(0−6/5)²×1/10=36/250`；
+- `x=1`：`(1−6/5)²×6/10=6/250`；
+- `x=2`：`(2−6/5)²×3/10=48/250`。
+
+故 `Var(X)=(36+6+48)/250=90/250=9/25=0.36`（红球数²），标准差 `σ=√Var(X)=3/5=0.6`（红球数）。交叉核验 `E(X²)=0²×1/10+1²×6/10+2²×3/10=9/5`，因此 `E(X²)−[E(X)]²=9/5−36/25=9/25`。方差是理论分布量，不是有限样本估计；单次 `X` 仍只能取 `0、1、2`。本主题严格限于此袋球组成和抽取量，不实现通用超几何参数计算器。
+
+偏差平方加权定义与标准差开方关系参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；无放回抽样语义参考 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。来源用于一般定义核对；本专题所有固定分布数值由项目逐项计算，不声称教材原例、中国教材映射或人工学科审核已完成。主题保持 `draft`、`lastReviewed=null`。
+
+复核记录：严格 TypeScript、目标测试 5 文件/60 项、全量 Vitest 197 文件/1174 项、根路径 Production 构建、完整预览 E2E 469/469、本地专题 E2E 4/4 通过。注册表 112 个唯一 ID、高中数学 28 条，覆盖表 105/112，仍缺 7 个既有 ID。源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`，Source `9cf4a9b`。正式域名和部署别名线上 Chromium 专项各 4/4、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，哈希与本地 Production 构建匹配：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。构建保留既有 Zod 注释提示与 >500kB 分块警告。
+
+## 前一批草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数期望值
 
 对应主题 ID：`senior-hypergeometric-urn-red-count-expected-value`。
 
