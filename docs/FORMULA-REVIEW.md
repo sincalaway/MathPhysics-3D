@@ -1,7 +1,7 @@
-## 已实现并测试：高中数学抛物线标准方程与焦点（Production 待发布）
+## 已发布：高中数学抛物线标准方程与焦点
 本批次公式记录对应 `src/data/senior-math/parabola.topic.ts` 中的 `senior-parabola-standard-form`。范围限定为顶点在原点且 `p>0` 的标准位置：水平向右为 `y²=4px`，焦点 `F=(p,0)`、准线 `x=-p`；竖直向上为 `x²=4py`，焦点 `F=(0,p)`、准线 `y=-p`。抛物线定义为点到焦点与准线的距离相等。动画的有限参数和图窗仅是示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。
 
-数学来源：[OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，用于核对标准式、焦点、准线与等距定义，不用于中国教材年级映射。主题为 `draft`、`lastReviewed=null`；教材映射与教师、学科人工审核尚未完成。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过。Cloudflare Pages Production 尚待发布。自动化不替代真机触控、屏幕阅读器或人工学科审核。
+数学来源：[OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，用于核对标准式、焦点、准线与等距定义，不用于中国教材年级映射。主题为 `draft`、`lastReviewed=null`；教材映射与教师、学科人工审核尚未完成。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过。Cloudflare Pages Production 部署 ID `2c25f822-1339-4e77-b489-4c942e222149`，分支 `main`、源提交 `206ccb7`；正式域名与[部署别名](https://2c25f822.mathphysics-3d.pages.dev/#/topic/senior-parabola-standard-form)线上专项各 6/6、0 失败。两端 HTML、主 JS、抛物线动画 JS 六次 GET 均 HTTP 200，哈希均匹配本地构建：HTML `ce7ccd498f5ce1b68753ef145c6b3e7fcba67bef865dc73607d24d2ecf9fc73f`；主 JS `2d5c7919a5b438ba4399bd63cf87035c126aecc62aec6df6919589c754bc06d1`；动画 JS `988979b6e48b0f51e472aeaabfbcd6ae2cb3854c8b7b6c30c8b1c7b236de47d3`。自动化不替代真机触控、屏幕阅读器或人工学科审核。
 
 ## 已发布：高中数学双曲线标准方程与焦点
 本批次公式记录对应 `src/data/senior-math/hyperbola.topic.ts` 中的 `senior-hyperbola-standard-form`。范围限定为中心在原点、实轴和共轭轴平行坐标轴的标准位置，且 `a>0`、`b>0` 相互独立。水平实轴：`x²/a²−y²/b²=1`，焦点 `F₁=(−c,0)`、`F₂=(c,0)`，渐近线 `y=±(b/a)x`；竖直实轴：`y²/a²−x²/b²=1`，焦点 `F₁=(0,−c)`、`F₂=(0,c)`，渐近线 `y=±(a/b)x`。两种方向均有 `c²=a²+b²`、`c>a`；双曲线定义给出每一支上 `|PF₁−PF₂|=2a`。动画 a、b 的 1–5 整数范围和有限参数曲线仅是演示取值，不是一般定义限制。

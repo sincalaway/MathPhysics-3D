@@ -1,8 +1,9 @@
-## 已实现并测试：高中数学抛物线标准方程与焦点（Production 待发布）
+## 已发布：高中数学抛物线标准方程与焦点
 - 新增 `senior-parabola-standard-form` 草稿主题：限定顶点在原点、`p>0` 的标准位置，演示水平向右式 `y²=4px`（焦点 `(p,0)`、准线 `x=-p`）和竖直向上式 `x²=4py`（焦点 `(0,p)`、准线 `y=-p`），并展示点到焦点与准线等距的定义。
 - 示教范围仅覆盖上述两种方向、有限参数和图窗，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`；教材映射/教师学科人工审核待完成，自动测试不能替代真机触控及读屏。
-- 当前全项目 92 条结构化记录、高中数学 8 条；源码主题 ID 与覆盖档案已核对 92/92。模型组件专题 17/17。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过；Cloudflare Pages Production 尚待发布。教材映射、教师/学科审核、真机触控和读屏仍待完成。
-- 本批正式发布后自动继续下一有界专题：二次函数 `y=x²` 在 `x=a` 处的割线趋于切线并引出导数，仅覆盖该固定函数和差商极限，不扩展到一般求导规则、积分或物理应用。数学来源已核对为 OpenStax Calculus Volume 1 §§2.1、3.1；不声称中国教材年级映射。
+- 当前全项目 92 条结构化记录、高中数学 8 条；源码主题 ID 与覆盖档案已核对 92/92。模型组件专题 17/17。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过。主题仍为 `draft`、`lastReviewed=null`，教材映射、教师/学科审核、真机触控和读屏仍待完成。
+- Cloudflare Pages **Production** 部署 ID `2c25f822-1339-4e77-b489-4c942e222149`，分支 `main`、源提交 `206ccb7`，上传 96 个文件、复用 62 个。正式主题页与[部署别名](https://2c25f822.mathphysics-3d.pages.dev/#/topic/senior-parabola-standard-form)线上专项各 6/6、0 失败；两端 HTML、主 JS、抛物线动画 JS 六次 GET 均 HTTP 200，SHA-256 均匹配本地构建（HTML `ce7ccd498f5ce1b68753ef145c6b3e7fcba67bef865dc73607d24d2ecf9fc73f`；主 JS `2d5c7919a5b438ba4399bd63cf87035c126aecc62aec6df6919589c754bc06d1`；动画 JS `988979b6e48b0f51e472aeaabfbcd6ae2cb3854c8b7b6c30c8b1c7b236de47d3`）。
+- 下一有界专题：二次函数 `y=x²` 在 `x=a` 处的割线趋于切线并引出导数，仅覆盖该固定函数和差商极限，不扩展到一般求导规则、积分或物理应用。数学来源为 [OpenStax Calculus Volume 1 §2.1](https://openstax.org/books/calculus-volume-1/pages/2-1-a-preview-of-calculus) 与 [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)；不声称中国教材年级映射。
 
 ## 已发布：高中数学双曲线标准方程与焦点
 - 新增 `senior-hyperbola-standard-form` 草稿主题，源码为 `src/data/senior-math/hyperbola.topic.ts`：覆盖中心在原点、轴与坐标轴平行的水平/竖直标准位置，独立调节 a、b，展示分支、渐近线、焦点及 `|PF₁−PF₂|=2a`。交互参数范围只是可视化取值，不限制一般定义；主题仍为 `draft`、`lastReviewed=null`。
