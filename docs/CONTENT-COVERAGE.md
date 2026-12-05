@@ -1,3 +1,13 @@
+## 本批待发布 Production 草稿专题：标准抛物线法线方程与切点参数
+
+新增 `senior-parabola-normal-equation`，范围仅限顶点在原点、`p>0` 的水平右开口 `y²=4px` 与竖直上开口 `x²=4py`。参数切点分别为 `T=(pt²,2pt)`、`T=(2pt,pt²)`，法线分别为 `y+tx−pt(t²+2)=0`、`x+ty−pt(t²+2)=0`；两式对任意 `t∈R` 成立。动画中 `p=1…5`、`t=−1.5…1.5` 只是演示范围，不限制公式定义域。不纳入平移、旋转、左/下开口或一般圆锥曲线。
+
+标准抛物线与切线定义参考 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)；法线参数式为项目推导。专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`，教材版本、模块/年级映射与人工学科审核待核。
+
+验证结果：模型、专题数据、动画组件专项共 3 个 Vitest 文件/22 项；全量 Vitest **220 文件、1294/1294**；严格 TypeScript 检查通过；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；本专题 Chromium **5/5**；完整根路径 Production 预览 E2E **524/524**。此前全量 Vitest 首轮有 5 项旧主题计数、课程目录与练习答案断言失败，更新目录及相关断言后复测通过。构建仍有 Zod 注释位置提示和超过 500 kB 分块警告。真机触控、读屏及人工学科审核未完成。
+
+当前注册表为 **122 个唯一主题 ID**，高中数学 **38 条**；内容覆盖结构化索引加入本专题后为 **115/122**，仍有 7 个既有 ID 未列入。代码与归档已完成本地验收，Cloudflare Production 发布及正式域名/部署别名线上 E2E、资源 HTTP 状态和哈希核验尚待完成。
+
 ## 已发布 Production 草稿专题覆盖记录：标准抛物线切线方程与切点参数
 
 新增 `senior-parabola-tangent-equation`，范围仅限顶点在原点、坐标轴平行且 `p>0` 的标准抛物线：水平右开口 `y²=4px` 的切点为 `P=(pt²,2pt)`、切线为 `x−ty+pt²=0`；竖直上开口 `x²=4py` 的切点为 `P=(2pt,pt²)`、切线为 `y−tx+pt²=0`，其中 `t∈R`。代入分别得到 `(y−2pt)²=0` 和 `(x−2pt)²=0`；`t=0` 时分别为 `x=0` 和 `y=0`。不扩展平移、旋转、左/下开口、其他圆锥或一般焦点弦。
@@ -709,6 +719,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-hyperbola-eccentricity` | 双曲线离心率与半轴比关系 | 高中数学主题；模块与年级待核 | `e=√(1+(b/a)²)>1` | 草稿 | 原点中心、坐标轴平行标准双曲线；半轴比交互与 SVG、练习 |
 | `senior-parabola-latus-rectum` | 标准抛物线通径长度 | 高中数学主题；模块与年级待核 | `L=4p`（`p>0`） | 草稿 | 原点顶点、水平向右或竖直向上开口；端点与长度 SVG、练习 |
 | `senior-parabola-tangent-equation` | 标准抛物线切线方程与切点参数 | 高中数学主题；模块与年级待核 | `P=(pt²,2pt)`、`x−ty+pt²=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；参数点和切线 SVG、练习；显示范围不限制公式域 |
+| `senior-parabola-normal-equation` | 标准抛物线法线方程与切点参数 | 高中数学主题；模块与年级待核 | `T=(pt²,2pt)`、`y+tx−pt(t²+2)=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；法线 SVG、两方向及顶点参数练习；显示范围不限制公式域 |
 | `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
 | `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |

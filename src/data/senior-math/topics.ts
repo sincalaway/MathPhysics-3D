@@ -9,6 +9,7 @@ import { seniorHyperbolaStandardFormTopic } from './hyperbola.topic';
 import { seniorParabolaStandardFormTopic } from './parabola.topic';
 import { seniorParabolaLatusRectumTopic } from './parabola-latus-rectum.topic';
 import { seniorParabolaTangentTopic } from './parabola-tangent.topic';
+import { seniorParabolaNormalTopic } from './parabola-normal.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -180,6 +181,7 @@ const seniorMathTopicRecords = [
   seniorParabolaStandardFormTopic,
   seniorParabolaLatusRectumTopic,
   seniorParabolaTangentTopic,
+  seniorParabolaNormalTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,
