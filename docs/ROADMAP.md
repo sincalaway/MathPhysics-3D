@@ -1,9 +1,15 @@
+## 最新待发布 Production 草稿专题：原点顶点标准抛物线通径长度
+
+- 新增 `senior-parabola-latus-rectum`，限定 `y²=4px` 与 `x²=4py`、`p>0`。通径经过焦点且平行准线：右开口时令 `x=p`，得到端点 `(p,±2p)`；上开口时令 `y=p`，得到端点 `(±2p,p)`；两种情况下长度均为 `4p`。依据 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 核对定义与标准位置；坐标代入和端点长度由项目推导。主题保持 `draft`、`lastReviewed=null`，不声称完成人工学科审核或中国教材映射，也不涉及平移/旋转、左/下开口和一般焦点弦。
+- 验收：严格 TypeScript、全量 Vitest **215 文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径 Production 构建均通过；既有 Zod 注释提示与 >500 kB 分块警告仍在。注册表 **120 个唯一 ID**、高中数学 **36 条**，内容覆盖 **113/120**，仍有 7 个既有 ID 未列入。
+- 当前仅记录本地验收；源码提交/推送、Cloudflare Pages Production 部署、正式域名与部署别名线上 E2E 及 HTML/入口 JS/专题动画 JS 哈希核验均待实际完成。失败或超时不会记为通过。
+
 ## 最新已发布 Production 草稿专题：椭圆焦点—准线距离比与离心率
 
 - 新增 `senior-ellipse-focus-directrix-eccentricity`，只讨论原点中心、坐标轴平行的非圆标准椭圆，`a>b>0`、`c²=a²−b²`、`e=c/a∈(0,1)`。水平椭圆焦点 `(±c,0)` 配对准线 `x=±a²/c=±a/e`；竖直椭圆交换坐标，准线为 `y=±a/e`。必须把每个焦点与同侧对应准线配对，垂足距离为 `PD`，并验证 `PF/PD=e`。圆因 `e=0` 而无有限 `a/e` 准线；平移/旋转、极坐标、其他圆锥曲线及轨道力学均排除。 水平右焦点 `F=(c,0)` 与准线 `x=a/e` 的证明：椭圆上 `x≤a`，且 `y²=(b²/a²)(a²−x²)`，故 `PF²=(x−c)²+y²=(ex−a)²`。由于 `0<e<1` 且 `x≤a`，`PF=a−ex=e(a/e−x)=e·PD`。左侧与竖直情形由对称和交换坐标得到。一般焦点—准线离心率定义及标准椭圆准线关系参考 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)；`PF/PD=e` 与椭圆范围参考 [OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates)。具体坐标推导和算例由项目完成。
 - 验证：严格 TypeScript、全量 Vitest **213 个文件/1235 项（1235/1235）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **506/506**、根路径 Production 构建均通过；既有 Zod 注释提示和 >500 kB 分块警告仍在。项目注册表 **119 个唯一主题 ID**，高中数学 **35 条**；结构化内容覆盖 **112/119**，仍有 7 个既有 ID 未列入索引。
 - 源码提交 `ff5c103e4a278e056b46517800847faaecc39f36` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 部署为 **Production**、分支 `main`、Source `ff5c103`，部署 ID `2655719f-dd33-426d-ab2b-c67ec60f1d9f`。正式专题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)；部署别名：[2655719f.mathphysics-3d.pages.dev](https://2655719f.mathphysics-3d.pages.dev/#/topic/senior-ellipse-focus-directrix-eccentricity)。正式域名与别名线上 Chromium 专项各 **6/6、0 失败**。两端 HTML、入口 JS、椭圆动画 JS 六次 GET 均 HTTP 200，SHA-256 均与本地根路径 Production 构建一致：HTML `d62d3bcd925012f5a226d941fc17882bb3ae6968ebb6a93abdd88c4ae6cf2ea8`；入口 JS `ab688fad34cc3fc5c7938f0507a60f7727af57f3366dbd7857cba089209dffd1`；专题动画 JS `247e412688e97af70e2bb7774a7d3a5c8c304607939c05a06256c7384512ddc8`。
-- 下一明确有界专题：**原点顶点、坐标轴平行且正向开口标准抛物线的通径长度**。限定 `y²=4px` 与 `x²=4py`、`p>0`，展示过焦点且垂直对称轴的弦长为 `4p`；只讨论此通径性质，不扩展平移/旋转、其他开口方向或一般焦点弦。已有抛物线标准方程专题覆盖焦点、准线和等距定义，但未覆盖通径，已检查未发现重复主题。
+- 当前交接批次为**原点顶点标准抛物线通径长度**；实现已完成，正在补齐验证、归档、推送和 Cloudflare Pages Production/线上核验。所有线上结论以实际测试结果为准。
 
 ## 前一已发布 Production 草稿专题：双曲线焦点—准线距离比与离心率
 

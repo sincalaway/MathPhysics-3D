@@ -47,6 +47,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'hyperbola-eccentricity-2d': lazy(() => import('./HyperbolaEccentricityAnimation')),
   'hyperbola-focus-directrix-2d': lazy(() => import('./HyperbolaFocusDirectrixAnimation')),
   'parabola-standard-form-2d': lazy(() => import('./ParabolaStandardFormAnimation')),
+  'parabola-latus-rectum-2d': lazy(() => import('./ParabolaLatusRectumAnimation')),
   'quadratic-secant-tangent-2d': lazy(() => import('./QuadraticSecantTangentAnimation')),
   'classical-probability-die-2d': lazy(() => import('./ClassicalProbabilityDieAnimation')),
   'complementary-events-die-2d': lazy(() => import('./ClassicalProbabilityComplementAnimation')),

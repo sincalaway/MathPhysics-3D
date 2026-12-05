@@ -1,3 +1,9 @@
+## 最新待发布草稿专题覆盖记录：原点顶点标准抛物线通径长度
+
+新增 `senior-parabola-latus-rectum`，范围限于原点顶点、坐标轴平行、正向开口的 `y²=4px` 与 `x²=4py`（`p>0`）。焦点分别为 `(p,0)`、`(0,p)`；通径线分别为 `x=p`、`y=p`，代入方程得到端点 `(p,±2p)`、`(±2p,p)`，长度均为 `4p`。来源 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 支持通径定义和标准位置；端点与长度是本项目的代入推导。主题仍为 `draft`、`lastReviewed=null`，不宣称中国教材映射或人工学科审核。
+
+覆盖核验：Vite 注册表 **120/120 个唯一 ID**，其中高中数学 **36 条**；本覆盖归档新增本专题后为 **113/120**，仍未列入 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest **215 文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 E2E **512/512**、根路径构建均通过；保留既有 Zod 注释提示及 >500 kB 分块警告。Production 与线上核验待完成。
+
 ## 最新 Production 草稿专题覆盖记录：椭圆焦点—准线距离比与离心率
 
 新增 `senior-ellipse-focus-directrix-eccentricity`，只讨论原点中心、坐标轴平行的非圆标准椭圆，`a>b>0`、`c²=a²−b²`、`e=c/a∈(0,1)`。水平椭圆焦点 `(±c,0)` 配对准线 `x=±a²/c=±a/e`；竖直椭圆交换坐标，准线为 `y=±a/e`。必须把每个焦点与同侧对应准线配对，垂足距离为 `PD`，并验证 `PF/PD=e`。圆因 `e=0` 而无有限 `a/e` 准线；平移/旋转、极坐标、其他圆锥曲线及轨道力学均排除。

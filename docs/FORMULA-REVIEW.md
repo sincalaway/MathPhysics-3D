@@ -1,3 +1,17 @@
+## 最新待发布草稿公式复核：原点顶点标准抛物线通径长度
+
+对应专题 ID：`senior-parabola-latus-rectum`。
+
+范围限定原点为顶点、坐标轴平行、正向开口且 `p>0`。对水平右开口 `y²=4px`，焦点为 `F=(p,0)`，准线 `x=−p`。通径经过焦点且平行准线，因此通径直线为 `x=p`。代入方程：
+
+`y²=4p·p=4p²`，因 `p>0`，`y=±2p`，端点为 `(p,−2p)` 与 `(p,2p)`，所以 `L=|2p−(−2p)|=4p`。
+
+对竖直上开口 `x²=4py`，焦点为 `F=(0,p)`，准线 `y=−p`，通径直线为 `y=p`。代入得 `x²=4p²`，端点 `(−2p,p)`、`(2p,p)`，故 `L=|2p−(−2p)|=4p`。两者只是在坐标交换下的同一推导；正参数条件使 `√(4p²)=2p`。滑块 `p=1…5` 是动画展示范围，不限制公式对任意正 `p` 的成立。
+
+[OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola) 用于核对焦点、准线、标准位置和通径定义；端点坐标与 `4p` 长度为本专题按方程代入所得，不将其标为来源原文公式。本专题不扩展平移/旋转、左/下开口、其他圆锥曲线或一般焦点弦；保持 `reviewStatus: 'draft'`、`lastReviewed: null`，不声称人工学科审核或中国教材映射。
+
+复核记录：严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 Chromium E2E **512/512**、根路径 Production 构建均通过。注册表 **120 个唯一 ID**、覆盖归档 **113/120**；既有 Zod 注释提示与 >500 kB 分块警告仍在。Cloudflare Production 与正式域名/部署别名的线上 E2E、HTTP 状态和 SHA-256 对比待完成。
+
 ## 最新 Production 草稿公式复核：椭圆焦点—准线距离比与离心率
 
 对应专题 ID：`senior-ellipse-focus-directrix-eccentricity`。

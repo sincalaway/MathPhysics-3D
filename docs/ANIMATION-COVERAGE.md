@@ -1,3 +1,9 @@
+## 最新待发布草稿动画：标准抛物线通径 SVG
+
+对应专题 ID：`senior-parabola-latus-rectum`。新增懒加载 `ParabolaLatusRectumAnimation`，在独立 SVG 舞台对比原点顶点、`p>0` 的水平右开口 `y²=4px` 和竖直上开口 `x²=4py`。调整 `p` 与开口方向时同步显示标准式、焦点、完整通径辅助线、从焦点向两端展开的活动线段、端点坐标和 `L=4p` 数值读数；动画进度表示讲解展开比例，不代表物理时间。
+
+交互/可访问性覆盖：方向切换、参数更新、进度端点与半程、播放/暂停/重置、SVG accessible name、练习，以及 320px 下页面无横向溢出、舞台可聚焦并以方向键横向查看。严格 TypeScript、全量 Vitest **215 个文件/1247 项（1247/1247）**、本地专题 Chromium **6/6**、完整根路径 Production 预览 Chromium E2E **512/512** 和根路径 Production 构建均通过。既有 Zod 注释提示与 >500 kB 分块警告仍在。主题保持 `draft`、`lastReviewed=null`；人工学科审核、中国教材映射、真机触控与读屏验收尚未完成。Cloudflare Production 和两端线上验证待完成。
+
 ## 最新 Production 草稿动画：椭圆焦点—准线距离比 SVG
 
 对应专题 ID：`senior-ellipse-focus-directrix-eccentricity`。新增懒加载 `EllipseFocusDirectrixAnimation`，仅展示原点中心、坐标轴平行的非圆标准椭圆。可切换水平/竖直长轴及正/负焦点侧，调节 `a`、`e∈(0,1)` 与曲线点进度；专属 SVG 绘出标准椭圆、同侧配对焦点和准线、垂足，并实时呈现 `PF`、`PD`、`PF/PD=e` 和准线 `x=±a/e` 或 `y=±a/e`。参数和进度是确定性几何讲解，不模拟物理运动。

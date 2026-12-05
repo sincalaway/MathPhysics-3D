@@ -7,6 +7,7 @@ import { seniorHyperbolaEccentricityTopic } from './hyperbola-eccentricity.topic
 import { seniorHyperbolaFocusDirectrixTopic } from './hyperbola-focus-directrix.topic';
 import { seniorHyperbolaStandardFormTopic } from './hyperbola.topic';
 import { seniorParabolaStandardFormTopic } from './parabola.topic';
+import { seniorParabolaLatusRectumTopic } from './parabola-latus-rectum.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -176,6 +177,7 @@ const seniorMathTopicRecords = [
   seniorHyperbolaFocusDirectrixTopic,
   seniorHyperbolaStandardFormTopic,
   seniorParabolaStandardFormTopic,
+  seniorParabolaLatusRectumTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,
