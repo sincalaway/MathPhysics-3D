@@ -11,6 +11,7 @@ import { seniorParabolaLatusRectumTopic } from './parabola-latus-rectum.topic';
 import { seniorParabolaTangentTopic } from './parabola-tangent.topic';
 import { seniorParabolaNormalTopic } from './parabola-normal.topic';
 import { seniorParabolaNormalsFromPointTopic } from './parabola-normals-from-point.topic';
+import { seniorParabolaTangentsFromPointTopic } from './parabola-tangents-from-point.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -184,6 +185,7 @@ const seniorMathTopicRecords = [
   seniorParabolaTangentTopic,
   seniorParabolaNormalTopic,
   seniorParabolaNormalsFromPointTopic,
+  seniorParabolaTangentsFromPointTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,
