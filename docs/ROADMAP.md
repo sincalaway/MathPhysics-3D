@@ -1,4 +1,11 @@
-## 最新草稿批次：高中数学三次独立公平抛硬币正面次数的二项分布
+## 最新草稿批次：高中数学公平硬币首次出现正面的几何分布
+
+- 新增 `senior-geometric-first-head`：`T` 表示公平硬币首次出现正面的抛掷编号，`P(T=k)=2^{-k}`（`k≥1`），`P(T>m)=2^{-m}`，`P(T≤m)=1−2^{-m}`。专属 SVG 展示前六条路径累计 `63/64` 与窗口外 `1/64` 尾部；不混淆试验编号和失败次数，也不把无限支持集截断为有限分布。
+- 来源：[OpenStax Introductory Statistics 2e §4.4](https://openstax.org/books/introductory-statistics-2e/pages/4-4-geometric-distribution)、[Penn State STAT 414 Lesson 11](https://online.stat.psu.edu/stat414/Lesson11.html)。来源只核对几何分布定义、独立试验前提与首次成功编号；具体公平硬币展示为项目推导，不声称教材映射。主题保持 `draft`、`lastReviewed=null`，教材映射、人工审核、真机触控与读屏待完成。
+- 验证：严格 TypeScript 与根路径 Production 构建通过；Vitest 187/187 文件、1134/1134 项通过（首轮唯一的旧总数断言失败已修正）；完整 Production 预览 Chromium E2E 448/448 通过；注册表 107 个唯一 ID、高中数学 23 项。内容覆盖明细当前 100/107，明确仍缺 7 项。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+- 提交 `b1d110e4b99e922bf47f0a308293f06ffe7ef719` 已推送授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`，部署 ID `3427c8d2-8f2b-4364-af5f-71fee646f9ab`、Source `b1d110e`、上传 111/复用 64；正式主题页与[部署别名主题页](https://3427c8d2.mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head)线上专项各 5/5、0 失败。两端 HTML、主 JS、几何动画 JS 的六次 GET 均 HTTP 200，SHA-256 完全匹配本地 Production 构建：HTML `77e092a3b377522c9493134360738cf758a8804eb16c567bf66f56b35d08b71b`；主 JS `8b52bd8a1146b5f66ad5e63b87f1f9674e34b0dae28c33e45f5b0085bb068327`；动画 JS `48b46ac710c705d520af3d506d60b4b7e96ed93569bb2a79d3ee7875a948da3e`。
+
+## 前一已归档草稿批次：高中数学三次独立公平抛硬币正面次数的二项分布
 - 新增 `senior-three-fair-coin-heads-binomial`：固定 `n=3、p=1/2`，8 个等可能有序结果 `HHH、HHT、HTH、THH、HTT、THT、TTH、TTT` 各为 `1/8`；按正面次数 `X` 聚合后，`X=0,1,2,3` 的计数为 `1,3,3,1`，概率为 `1/8、3/8、3/8、1/8`，并用 `P(X=k)=C(3,k)(1/2)^3` 表示。该专题只研究正面次数分布，不扩展参数化，也不复述 A/B 独立事件判据。
 - [OpenStax Introductory Statistics 2e §4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅用于一般二项分布定义和独立 Bernoulli 前提核对；本例的 8 项枚举、计数、概率与动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、真实触控、读屏和学科审核待核。
 - 专属动画展示四组概率柱、8 项组合、进度与分组高亮，并支持键盘、播放、暂停和重置。专题 E2E 4/4、目标单测 34/34、严格 TypeScript（tsc）和根路径 Production 构建通过；最终 Vitest 185 个文件、1127/1127 通过；完整 Production 预览 Chromium E2E 443/443 通过（该全量运行先于后加的标签布局断言），随后加入真实文本框不重叠断言并以专题复测 4/4 通过。项目当前总数 106、高中数学 22；人工课程映射、真机触控和读屏仍待核。

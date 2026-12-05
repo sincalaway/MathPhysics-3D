@@ -1,4 +1,14 @@
-## 最新草稿：高中数学三次独立公平抛硬币正面次数的二项分布
+## 最新草稿：高中数学公平硬币首次出现正面的几何分布
+
+新增 `senior-geometric-first-head`。令 `T` 为首次出现正面的抛掷编号（1 起算），公平独立硬币下 `P(T=k)=2^{-k}`（`k≥1`）、`P(T≤m)=1−2^{-m}`、`P(T>m)=2^{-m}`；`m=0` 时尾概率为 1。动画仅展示 `k=1…6` 的前六项，累计 `63/64`，并单独保留 `T>6` 尾部 `1/64`。不要把显示窗口当作完整有限支持集，也不要把从 0 起算的失败次数当成同一变量。
+
+来源：[OpenStax Introductory Statistics 2e §4.4](https://openstax.org/books/introductory-statistics-2e/pages/4-4-geometric-distribution) 与 [Penn State STAT 414 Lesson 11](https://online.stat.psu.edu/stat414/Lesson11.html) 用于核对独立 Bernoulli 条件、首次成功编号及 PMF/CDF。六项样本路径和公平硬币应用是项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材/年级映射、教师/学科人工审核、真机触控和读屏待完成。
+
+覆盖核验：通过 Vite 实际加载 `src/data/topics.ts`，注册表 107/107 个唯一 ID，其中高中数学 23 条。本文件“当前结构化记录”表新增本主题行后为 100/107；无额外或重复 ID，仍未列出 7 条：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript 通过；Vitest 187 文件/1134 项全过；根路径 Production 构建通过；完整 Production 预览 E2E 448/448 通过。全量单测首轮 1 文件、1 项失败，旧主题总数断言 106；更新为 107 后复测通过。构建保留既有 Zod 注释位置与 >500kB 分块警告。
+
+Production 与线上证据：源码提交 `b1d110e4b99e922bf47f0a308293f06ffe7ef719` 已推送授权公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 为 Production、分支 `main`，部署 ID `3427c8d2-8f2b-4364-af5f-71fee646f9ab`、Source `b1d110e`，上传 111、复用 64 个，别名 `https://3427c8d2.mathphysics-3d.pages.dev`。正式域名与部署别名线上专项各 5/5、0 失败；两端 HTML、主 JS、几何动画 JS 六次 GET 均 HTTP 200，哈希均匹配本地：HTML `77e092a3b377522c9493134360738cf758a8804eb16c567bf66f56b35d08b71b`；主 JS `8b52bd8a1146b5f66ad5e63b87f1f9674e34b0dae28c33e45f5b0085bb068327`；动画 JS `48b46ac710c705d520af3d506d60b4b7e96ed93569bb2a79d3ee7875a948da3e`。
+
+## 前一已归档草稿：高中数学三次独立公平抛硬币正面次数的二项分布
 新增 `senior-three-fair-coin-heads-binomial`。固定 `n=3、p=1/2`，8 个等可能有序结果为 `HHH、HHT、HTH、THH、HTT、THT、TTH、TTT`，每项概率 `1/8`。令 `X` 为正面次数，`X=0,1,2,3` 的分组计数为 `1,3,3,1`，概率为 `1/8、3/8、3/8、1/8`，且 `P(X=k)=C(3,k)(1/2)^3`。这是固定参数的二项分布归档，不是已有独立事件主题的 A/B 交集或条件概率复述。
 
 来源 [OpenStax Introductory Statistics 2e §4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 与 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 仅用于一般定义和独立 Bernoulli 前提核对；完整枚举、计数、概率与动画为项目自建，不声称教材或年级映射。主题为 `draft`、`lastReviewed=null`；教师/学科审核、真实触控与读屏待完成。
@@ -580,6 +590,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-conditional-probability-urn` | 无放回抽球条件概率 | 高中数学主题；模块与年级待核 | `P(B|A)=P(A∩B)/P(A)`（`P(A)>0`） | 草稿 | 3 红 2 蓝、依次无放回抽两球；显示 20/12/6 结果和首蓝条件 8/2；OpenStax §§3.1、3.3 为一般公式参考，例子为项目构造 |
 | `senior-independent-events-coin-tosses` | 两次公平硬币投掷中的独立事件 | 高中数学主题；模块与年级待核 | `P(A∩B)=P(A)P(B)` | 草稿 | 两次公平且独立的有序投掷；四结果理论枚举；进度仅浏览结果 |
 | `senior-three-fair-coin-heads-binomial` | 三次公平硬币正面次数的二项分布 | 高中数学主题；模块与年级待核 | `P(X=k)=C(3,k)(1/2)^3`（`k=0,1,2,3`） | 草稿 | 8 个等可能有序结果；正面次数 `X=0,1,2,3` 的计数 `1,3,3,1`、概率 `1/8,3/8,3/8,1/8`；专属 SVG、键盘/播放/暂停/重置；E2E 与真实文本标签布局回归 4/4 |
+| `senior-geometric-first-head` | 公平硬币首次出现正面的等待次数 | 高中数学主题；教材模块与年级待核 | `P(T=k)=2^{-k}`（`k≥1`）；`P(T>m)=2^{-m}`；`P(T≤m)=1−2^{-m}` | 草稿 | 首正面前六路径及 `63/64` 累计、保留 `1/64` 尾部；专属 SVG、键盘/播放/暂停/重置；1 道练习 |
 | `junior-free-fall` | 竖直自由落体：下落距离与速度 | 七至九年级（常见编排参考）；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `h=½gt²`；`v=gt` | 草稿 | `src/lib/freeFall.ts` 计算从静止释放且忽略空气阻力时的下落距离与速度；默认 `g=9.8 m/s²`、`t=2 s` 得 `h=19.6 m、v=19.6 m/s`；动画目标时间 `0–4 s`，进度映射计算时刻，不是实验计时；三道练习；来源[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)与[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)，仅作课程范围/关系参考；课程映射与学科审核待核；`lastReviewed=null` |
 | `junior-vertical-upward-throw` | 竖直上抛：速度变化与最大高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 草稿 | 只计算从抛出至最高点的上升阶段 `0≤t≤v₀/g`，向上为正且忽略阻力；默认 `v₀=20 m/s、g=9.8 m/s²` 得 `t_apex≈2.04 s、h_max≈20.41 m`；演示参数 `v₀=4–30 m/s、g=9.0–10.6 m/s²`；最高点 `v=0` 但 `a=−g` 仍向下；不模拟下降、地面或碰撞，进度不是计时；三道练习；来源 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 与教育部课程范围参照；年级映射、学科审核待核；`lastReviewed=null` |
 | `junior-vertical-upward-descent` | 竖直上抛：最高点返回抛出高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`h=hmax−½gτ²`；`v=−gτ` | 草稿 | 以最高点为 `τ=0`，只计算最高点后的下降阶段 `0≤τ≤v₀/g`；向上为正且忽略空气阻力；默认沿用 `v₀=20 m/s、g=9.8 m/s²`，下降域终点回到抛出高度；不含地面、碰撞或反弹；课程/学科审核待完成；`lastReviewed=null` |

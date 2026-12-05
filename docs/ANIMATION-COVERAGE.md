@@ -1,4 +1,12 @@
-## 最新草稿动画：高中数学三次独立公平抛硬币正面次数的二项分布 SVG
+## 最新草稿动画：高中数学公平硬币首次正面等待时间 SVG
+
+对应主题 ID：`senior-geometric-first-head`。新增懒加载 `GeometricFirstHeadAnimation` 专属 SVG，确定性展示 `k=1…6` 六个首次正面路径 `H、TH、TTH、TTTH、TTTTH、TTTTTH`；路径概率分别为 `1/2、1/4、1/8、1/16、1/32、1/64`，并显示当前点、概率质量、累计 `P(T≤k)` 和尾概率 `P(T>k)`。第六项后显示累计 `63/64`，剩余 `1/64` 另列尾部桶，避免把有限视窗伪装成有限分布或漏掉概率质量。
+
+交互包括进度滑块 Home/End 与方向键、播放/暂停、重置、可聚焦 SVG 说明及 320px 窄屏动画舞台方向键横向查看；页面本身无横向溢出。组件测试覆盖路径、质量/累计/尾概率读数和无障碍标记。专题 Playwright 5 项覆盖首页 107/23 计数、来源与草稿状态、六条概率和 1/64 尾部、进度/播放/暂停/重置、前三次均反面的 1/8 练习答案及窄屏键盘浏览。严格 TypeScript 通过；全量 Vitest 187 文件、1134/1134；完整 Production 预览 Chromium E2E 448/448；正式域名和部署别名各 5/5。人工教材/学科审核、真实触控和屏幕阅读器检查仍待完成。
+
+Production 发布与资源核验：Cloudflare Pages `mathphysics-3d` Production、`main`，源提交 `b1d110e`，部署 ID `3427c8d2-8f2b-4364-af5f-71fee646f9ab`。正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head)，[部署别名主题页](https://3427c8d2.mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head)。两端 HTML、主 JS、几何动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建完全匹配：HTML `77e092a3b377522c9493134360738cf758a8804eb16c567bf66f56b35d08b71b`；主 JS `8b52bd8a1146b5f66ad5e63b87f1f9674e34b0dae28c33e45f5b0085bb068327`；动画 JS `48b46ac710c705d520af3d506d60b4b7e96ed93569bb2a79d3ee7875a948da3e`。主题仍为 `draft`、`lastReviewed=null`，来源不构成教材映射或人工学科审核。
+
+## 前一已归档草稿动画：高中数学三次独立公平抛硬币正面次数的二项分布 SVG
 对应专题 ID：`senior-three-fair-coin-heads-binomial`。
 新增懒加载 `ThreeFairCoinHeadsDistributionAnimation` 专属 SVG：展示 8 项保留顺序的 `HHH、HHT、HTH、THH、HTT、THT、TTH、TTT` 组合，并按正面次数 `X=0、1、2、3` 分成 `1、3、3、1` 四组；四组概率柱精确表示 `1/8、3/8、3/8、1/8`，同步显示 `P(X=k)=C(3,k)(1/2)^3`。进度按组合/分组确定性高亮，不模拟实际抛掷或实测频率。
 

@@ -1,4 +1,14 @@
-## 最新草稿归档：高中数学三次独立公平抛硬币正面次数的二项分布
+## 最新草稿归档：高中数学公平硬币首次出现正面的几何分布
+
+新增 `senior-geometric-first-head`。令 `T` 为独立公平硬币首次出现正面的抛掷编号（从 1 起），则 `P(T=k)=2^{-k}`（`k≥1`），`P(T≤m)=1−2^{-m}`、`P(T>m)=2^{-m}`（`m≥0`）。动画有限展示 `k=1…6` 的六条路径，前六项累计为 `63/64`，并显式保留 `T>6` 的尾部 `1/64`；不把有限窗口误说成完整有限分布，也不与“失败次数从 0 起算”的另一几何变量约定混淆。此等待时间分布不同于固定试验次数下的二项分布。
+
+定义与索引约定参考 [OpenStax Introductory Statistics 2e §4.4](https://openstax.org/books/introductory-statistics-2e/pages/4-4-geometric-distribution) 和 [Penn State STAT 414 Lesson 11](https://online.stat.psu.edu/stat414/Lesson11.html)。两来源用于核对独立 Bernoulli 前提、首次成功试验编号和几何分布公式；公平硬币六项枚举为项目自建，不声称中国教材模块/年级映射。主题保持 `draft`、`lastReviewed=null`；教材映射、教师/学科人工审核、真机触控和读屏未完成。
+
+专属 `GeometricFirstHeadAnimation` SVG 展示六条首正面路径、概率质量、累计概率及未显示尾部，支持键盘进度浏览、播放、暂停、重置和 320px 窄屏舞台横向查看。严格 TypeScript 通过；Vitest 最终 187 文件、1134/1134 通过；最终根路径 Production 构建通过；完整 Production 预览 Chromium E2E 448/448 通过。全量单测首轮 186 文件通过、1 文件失败（1133/1134），唯一失败是全局主题数仍断言 106；更新为 107 后复测全绿。构建保留既有 Zod 注释位置和大于 500kB 分块警告。实际 Vite 注册表为 107 个唯一 ID、高中数学 23 项；内容覆盖表 100/107，尚缺 7 项：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。
+
+源码提交 `b1d110e4b99e922bf47f0a308293f06ffe7ef719` 已推送至公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 已部署为 Production、分支 `main`、Source `b1d110e`，部署 ID `3427c8d2-8f2b-4364-af5f-71fee646f9ab`；本次上传 111 个文件、复用 64 个。正式主题页：[mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head](https://mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head)，部署别名主题页：[3427c8d2.mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head](https://3427c8d2.mathphysics-3d.pages.dev/#/topic/senior-geometric-first-head)。正式域名和部署别名在线 Chromium 专项各 5/5 通过、0 失败。两端 HTML、主 JS、几何动画 JS 共六次 GET 均 HTTP 200，SHA-256 均匹配最终本地 Production 构建：`index.html` `77e092a3b377522c9493134360738cf758a8804eb16c567bf66f56b35d08b71b`；`assets/index-DEpLjvbd.js` `8b52bd8a1146b5f66ad5e63b87f1f9674e34b0dae28c33e45f5b0085bb068327`；`assets/GeometricFirstHeadAnimation-DhcsBAGn.js` `48b46ac710c705d520af3d506d60b4b7e96ed93569bb2a79d3ee7875a948da3e`。
+
+## 前一已归档草稿归档：高中数学三次独立公平抛硬币正面次数的二项分布
 新增主题 `senior-three-fair-coin-heads-binomial`，固定三次独立公平抛硬币 `n=3、p=1/2`。保留顺序的样本空间有 8 个等可能结果：`HHH、HHT、HTH、THH、HTT、THT、TTH、TTT`，每项概率均为 `1/8`。令 `X` 为正面次数，按 `X=0,1,2,3` 分组后的有序结果计数为 `1,3,3,1`，概率为 `1/8、3/8、3/8、1/8`，并满足 `P(X=k)=C(3,k)(1/2)^3`。本主题研究正面次数随机变量的二项分布，不复述已有独立事件主题的 A/B 交集、条件概率或独立判据。
 
 定义与独立 Bernoulli 试验前提仅以 [OpenStax Introductory Statistics 2e §4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 和 [Penn State STAT 414 Lesson 10](https://online.stat.psu.edu/stat414/Lesson10.html) 交叉核对；8 项结果、分组计数、概率表和动画为项目自建，不声称教材映射。主题保持 `draft`、`lastReviewed=null`；教材映射、教师/学科人工审核、真实触控和读屏待完成。
