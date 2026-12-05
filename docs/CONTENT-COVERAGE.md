@@ -1,3 +1,11 @@
+## 最新 Production 草稿：高中数学无放回抽球的红球数期望值
+
+新增 `senior-hypergeometric-urn-red-count-expected-value`：固定 3 红 2 蓝，均匀无放回抽 2 球，红球数 `X` 取 `0、1、2`，概率分别为 `1/10、6/10、3/10`。因此 `E(X)=ΣxP(X=x)=6/5=1.2`，与超几何均值 `nK/N=2×3/5` 一致。`1.2` 是长期理论平均，不是一次抽取可出现的红球数；不拓展总体参数、方差或标准差。概念来源为 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)，不用于证明中国教材映射或人工学科审核。
+
+覆盖核验：Vite 注册表 111/111 个唯一 ID，其中高中数学 27 条；本文件结构化记录表新增本行后为 104/111，仍缺 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest 195 文件/1165 项、根路径 Production 构建、完整生产预览 E2E 465/465、本专题本地 E2E 4/4 通过。主题保持 `draft`、`lastReviewed=null`；构建保留既有 Zod 注释位置及 >500kB 分块警告。
+
+源码提交 `5eb7a2a79c09077a82a386b6005fbd8bcbd2f9e6` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、`main`、Source `5eb7a2a`，部署 ID `b34a0bc5-3a45-41d1-b84c-f599d2e0492e`，上传 115 项、复用 66 项。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)；[部署别名](https://b34a0bc5.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)。两端线上专项各 4/4、0 失败；HTML、主 JS、动画 JS 六次 GET 全部 HTTP 200 且哈希匹配本地 Production 构建：HTML `e4a26067d2427efabdb251052ee931ec9125ce5e561037b7b1b28762826c927d`；主 JS `b5fc923ec0da846efefb3fcb46b97c948fbde00601e2cfaf99e8dfb0e2492aa9`；动画 JS `19f9a485d2e2b4fff0ca9241bf6c2fe654db7f3a310f4578eac7d009b07660f5`。
+
 ## 最新已发布草稿：高中数学椭圆离心率与扁圆程度
 
 新增 `senior-ellipse-eccentricity`：仅讨论中心在原点、长轴水平的标准椭圆 `x²/a²+y²/b²=1`，`0<b≤a`，焦点为 `(±c,0)`。半轴关系 `c²=a²−b²` 与离心率定义 `e=c/a` 给出 `e=√(1−(b/a)²)`，因此 `0≤e<1`；圆时 `b/a=1`、焦点重合、`e=0`。专属动画逐步改变轴比并显示焦点、焦距和离心率；不扩展到其他圆锥曲线、准线或轨道力学。

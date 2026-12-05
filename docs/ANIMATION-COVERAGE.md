@@ -1,3 +1,11 @@
+## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球的红球数期望值 SVG
+
+对应主题 ID：`senior-hypergeometric-urn-red-count-expected-value`。新增懒加载 `SeniorHypergeometricUrnRedCountExpectedValueAnimation`，固定 3 红 2 蓝总体，以 10 个等可能无序球对展示 `X=0、1、2` 三组及 `1/10、6/10、3/10` 概率；逐步累加加权贡献 `0、6/10、12/10`，终点读数为 `E(X)=6/5=1.2`，并与 `nK/N=2×3/5` 一致。动画是既定样本空间的确定性枚举，不模拟抽取或实测频率；明确 1.2 是期望而非一次抽球结果。
+
+交互和测试覆盖模型 2 项、动画组件 5 项、专题 Chromium 4 项；含概率分组与归一化、加权累计、公式、进度端点、播放/暂停/重置、练习、可访问读数，以及 320px 窄屏键盘横向浏览。严格 TypeScript、Vitest 195 文件/1165 项、根路径 Production 构建、完整 Production 预览 Chromium E2E 465/465 通过。主题保持 `draft`、`lastReviewed=null`；中国教材映射、人工学科审核、真实触控与屏幕阅读器未完成。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+
+源码提交 `5eb7a2a79c09077a82a386b6005fbd8bcbd2f9e6` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `5eb7a2a`，部署 ID `b34a0bc5-3a45-41d1-b84c-f599d2e0492e`；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)，[部署别名](https://b34a0bc5.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)两端线上专项各 4/4、0 失败。HTML、主 JS、期望值动画 JS 六次 GET 均 HTTP 200、SHA-256 与本地根路径 Production 构建匹配：HTML `e4a26067d2427efabdb251052ee931ec9125ce5e561037b7b1b28762826c927d`；主 JS `b5fc923ec0da846efefb3fcb46b97c948fbde00601e2cfaf99e8dfb0e2492aa9`；动画 JS `19f9a485d2e2b4fff0ca9241bf6c2fe654db7f3a310f4578eac7d009b07660f5`。
+
 ## 最新草稿动画：高中数学椭圆离心率专属 SVG
 
 对应主题 ID：`senior-ellipse-eccentricity`。新增懒加载 `EllipseEccentricityAnimation`，以中心原点、水平长轴的标准椭圆为范围，从圆形起始状态逐步过渡到所选目标短长半轴比 `b/a`。动画同步呈现椭圆轮廓、半长轴 `a`、半短轴 `b`、焦点 `(±c,0)`、焦距 `c`、轴比和无量纲离心率 `e=c/a`；圆时明确显示重合焦点 `F₁=F₂=O`。变化仅是确定性几何演示，不采样或模拟物理运动；整体缩放不改变离心率。

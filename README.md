@@ -1,3 +1,13 @@
+## 最新 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数期望值
+
+新增 `senior-hypergeometric-urn-red-count-expected-value`。固定 3 个可区分红球、2 个可区分蓝球，均匀无放回抽 2 球；红球数 `X=0,1,2` 的概率分别为 `1/10、6/10、3/10`，故 `E(X)=0×1/10+1×6/10+2×3/10=12/10=6/5=1.2`。以超几何均值 `nK/N=2×3/5` 交叉核验。`1.2` 是长期理论平均，不是单次抽球可出现的红球数；单次只能为 0、1 或 2。范围不推广其他球数，也不扩展方差或标准差。
+
+概念来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 核对离散期望的加权求和与长期平均；[§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution) 核对无放回两组抽样及超几何均值公式。本专题公式由固定分布计算并交叉核验，不声称中国教材映射或人工学科审核完成；主题保持 `draft`、`lastReviewed=null`。
+
+专属懒加载 `SeniorHypergeometricUrnRedCountExpectedValueAnimation` SVG 逐项展示 10 个等可能无序球对、三组概率及加权贡献，支持进度、播放/暂停/重置、练习和 320px 键盘横向浏览。最终验收：严格 TypeScript、Vitest 195 个文件/1165 项、根路径 Production 构建通过；完整 Production 预览 Chromium E2E 465/465，其中本专题 4/4。首轮全量 Vitest 的 3 项失败是旧主题总数/进度断言，更新至 111/27 后全绿。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+
+源码提交 `5eb7a2a79c09077a82a386b6005fbd8bcbd2f9e6` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `5eb7a2a`，部署 ID `b34a0bc5-3a45-41d1-b84c-f599d2e0492e`，上传 115 项、66 项复用。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)；部署别名：[b34a0bc5.mathphysics-3d.pages.dev](https://b34a0bc5.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)。两端线上 Chromium 专项各 4/4、0 失败；HTML、入口 JS、动画 JS 六次 GET 均 HTTP 200、SHA-256 全部匹配本地 Production 构建：HTML `e4a26067d2427efabdb251052ee931ec9125ce5e561037b7b1b28762826c927d`；主 JS `b5fc923ec0da846efefb3fcb46b97c948fbde00601e2cfaf99e8dfb0e2492aa9`；动画 JS `19f9a485d2e2b4fff0ca9241bf6c2fe654db7f3a310f4578eac7d009b07660f5`。注册表 111 个唯一 ID、高中数学 27 条；覆盖明细 104/111，仍有 7 个旧 ID 未列入，见内容覆盖归档。
+
 ## 最新已发布草稿：高中数学椭圆离心率与扁圆程度
 
 新增 `senior-ellipse-eccentricity`。限定中心在原点、长轴水平的标准椭圆 `x²/a²+y²/b²=1`，`0<b≤a`、焦点 `(±c,0)`；由 `c²=a²−b²` 与 `e=c/a` 得 `e=√(1−(b/a)²)`、`0≤e<1`。圆 `b=a` 时两个焦点重合且 `e=0`；轴比越小，椭圆越扁、离心率越接近 1。专属 SVG 动画从圆逐步过渡到所选轴比，同步呈现半轴、焦点、焦距和离心率；缩放整体尺寸不会改变 `e`。不扩展其他圆锥曲线或轨道力学。

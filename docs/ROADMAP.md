@@ -1,3 +1,9 @@
+## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数期望值
+
+- 新增 `senior-hypergeometric-urn-red-count-expected-value`，固定 3 红 2 蓝总体、均匀无放回抽 2 球。`X=0,1,2` 的概率为 `1/10、6/10、3/10`，`E(X)=ΣxP(X=x)=6/5=1.2`，并以超几何均值 `nK/N=2×3/5` 交叉核验。`1.2` 是理论长期平均，不是单次抽取可能的红球数；不扩展其他总体、方差或标准差。来源：[OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。主题保持 `draft`、`lastReviewed=null`；中国教材映射与人工学科审核未完成。
+- 验收：严格 TypeScript、Vitest 195 文件/1165 项、根路径 Production 构建通过；完整 Production 预览 Chromium E2E 465/465，本专题 4/4。全量单测初轮 3 项失败为旧计数/进度断言，修正为 111 个主题、27 个高中数学主题后复测全绿。覆盖表为 104/111，仍有 7 个旧 ID 未列入；构建保留既有 Zod 注释及 >500kB 分块警告。
+- 源码提交 `5eb7a2a79c09077a82a386b6005fbd8bcbd2f9e6` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `5eb7a2a`，部署 ID `b34a0bc5-3a45-41d1-b84c-f599d2e0492e`，上传 115 项、复用 66 项。正式页：[专题](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)；部署别名：[专题](https://b34a0bc5.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)。两端线上 Chromium 专项各 4/4、0 失败；两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200、SHA-256 与本地 Production 构建匹配：HTML `e4a26067d2427efabdb251052ee931ec9125ce5e561037b7b1b28762826c927d`；主 JS `b5fc923ec0da846efefb3fcb46b97c948fbde00601e2cfaf99e8dfb0e2492aa9`；动画 JS `19f9a485d2e2b4fff0ca9241bf6c2fe654db7f3a310f4578eac7d009b07660f5`。
+
 ## 最新已发布有界主题：椭圆离心率与扁圆程度
 
 - 新增 `senior-ellipse-eccentricity`，限定中心原点、长轴水平的标准椭圆。由 `c²=a²−b²`、`e=c/a` 推得 `e=√(1−(b/a)²)`，`0≤e<1`；圆对应 `b/a=1、e=0`，轴比减小时 `e` 增大。动画从圆过渡到所选 `b/a`，联动显示焦点、焦距与离心率，不扩展其他圆锥曲线或轨道力学。

@@ -1,3 +1,17 @@
+## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数期望值
+
+对应主题 ID：`senior-hypergeometric-urn-red-count-expected-value`。
+
+限定袋中 3 个可区分红球和 2 个可区分蓝球，均匀无放回抽取 2 球。沿用该固定模型的红球数分布：`P(X=0)=1/10`、`P(X=1)=6/10`、`P(X=2)=3/10`，且三者之和为 1。离散期望按“取值乘以概率后求和”计算：
+
+`E(X)=0×1/10+1×6/10+2×3/10=12/10=6/5=1.2`。
+
+独立交叉核对：超几何模型均值为 `nK/N`，本例抽样量 `n=2`、红球数 `K=3`、总体数 `N=5`，故 `E(X)=2×3/5=6/5`。`1.2` 是重复相同抽样时的理论平均，不是单次抽取可能出现的红球数（单次只能取 `0、1、2`）；不将期望值四舍五入后当成结果。主题只覆盖这组固定参数，不实现通用计算器，也不扩展方差、标准差或其他总体组成。
+
+离散期望的加权定义和长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；超几何无放回抽样语义及均值公式参考 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。来源支持一般定义/公式；固定 3 红 2 蓝的概率和期望由项目按既有有限分布计算，不声称教材原例或中国教材映射。主题保持 `draft`、`lastReviewed=null`；人工学科审核尚未完成。
+
+复核记录：严格 TypeScript、Vitest 195 文件/1165 项、根路径 Production 构建、完整生产预览 Chromium E2E 465/465 及专题本地专项 4/4 通过。源码提交 `5eb7a2a79c09077a82a386b6005fbd8bcbd2f9e6` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `5eb7a2a`，部署 ID `b34a0bc5-3a45-41d1-b84c-f599d2e0492e`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value) 与[部署别名](https://b34a0bc5.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-expected-value)线上专项各 4/4、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，哈希匹配本地 Production 构建：HTML `e4a26067d2427efabdb251052ee931ec9125ce5e561037b7b1b28762826c927d`；主 JS `b5fc923ec0da846efefb3fcb46b97c948fbde00601e2cfaf99e8dfb0e2492aa9`；动画 JS `19f9a485d2e2b4fff0ca9241bf6c2fe654db7f3a310f4578eac7d009b07660f5`。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+
 ## 最新草稿公式复核：高中数学椭圆离心率与扁圆程度
 
 对应主题 ID：`senior-ellipse-eccentricity`。
