@@ -52,6 +52,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'two-fair-coin-heads-binomial-2d': lazy(() => import('./TwoFairCoinHeadsDistributionAnimation')),
   'three-fair-coin-heads-binomial-2d': lazy(() => import('./ThreeFairCoinHeadsDistributionAnimation')),
   'geometric-first-head-2d': lazy(() => import('./GeometricFirstHeadAnimation')),
+  'negative-binomial-second-head-2d': lazy(() => import('./NegativeBinomialSecondHeadAnimation')),
   'fair-die-expected-value-2d': lazy(() => import('./FairDieExpectedValueAnimation')),
   'fair-die-variance-standard-deviation-2d': lazy(() => import('./FairDieVarianceStandardDeviationAnimation')),
   'fair-two-dice-sum-distribution-2d': lazy(() => import('./FairTwoDiceSumDistributionAnimation')),

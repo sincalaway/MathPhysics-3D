@@ -1,4 +1,22 @@
-## 最新草稿公式复核：高中数学公平硬币首次出现正面的几何分布
+## 最新草稿公式复核：高中数学公平硬币第二次出现正面的负二项等待分布
+
+对应主题 ID：`senior-negative-binomial-second-head`。
+
+模型固定每次抛掷相互独立且出现正面的概率为 `p=1/2`，停止成功数 `r=2`。令 `N` 表示第二次正面出现的试验编号，支持集为 `n=2,3,…`。事件 `N=n` 等价于第 `n` 次为正面且前 `n−1` 次恰有一次正面：此前正面可放在 `n−1` 个位置中的任一个，共 `C(n−1,1)=n−1` 条互斥路径；每条长度为 `n` 的公平硬币路径概率为 `(1/2)^n`。因此
+
+`P(N=n)=C(n−1,1)(1/2)^2(1/2)^(n−2)=(n−1)/2^n,  n=2,3,…`。
+
+对整数 `m≥0`，`N>m` 当且仅当前 `m` 次出现 0 个或 1 个正面，等可能路径数为 `C(m,0)+C(m,1)=1+m`，总路径数 `2^m`，故
+
+`P(N>m)=[C(m,0)+C(m,1)]/2^m=(m+1)/2^m`，`P(N≤m)=1−(m+1)/2^m`。
+
+边界 `m=0` 给出尾概率 1、累计概率 0。窗口 `n=2…7` 的点概率依次为 `1/4、1/4、3/16、1/8、5/64、3/64`，和为 `15/16`；`P(N>7)=8/128=1/16`，补回尾部后总概率为 1。变量 `N` 与“第二次成功前失败数”相差固定的 2，后者的支持集从 0 起；两种参数约定不可混写。
+
+独立 Bernoulli 试验与以第 `r` 次成功所在编号定义的 PMF 参考 [Penn State STAT 414 Lesson 11 §11.4](https://online.stat.psu.edu/stat414/Lesson11.html)；组合计数证明及两种参数化的明确区分参考 [Siegrist / LibreTexts §11.4](https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/11%3A_Bernoulli_Trials/11.04%3A_The_Negative_Binomial_Distribution)。本项目固定 `r=2、p=1/2`，不声称中国教材映射；主题为 `draft`、`lastReviewed=null`，人工学科审核待核。
+
+复核记录：注册表 108 个唯一主题、高中数学 24 条；内容覆盖表 101/108。严格 TypeScript、目标 Vitest 38/38、全量 Vitest 189 文件/1141 项、根路径 Production 构建与完整 Production 预览 E2E 453/453 均通过，专题专项 5/5。构建保留既有 Zod 注释位置及 >500kB 分块警告。源码推送、Cloudflare Production 部署、正式域名/别名线上专项与 HTML/主 JS/动画 JS 哈希核验尚待完成。
+
+## 前一已归档草稿公式复核：高中数学公平硬币首次出现正面的几何分布
 
 对应主题 ID：`senior-geometric-first-head`。
 

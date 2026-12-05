@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { topics } from '../data/topics';
 import { TopicSchema } from '../types/topic';
 import { fairTwoSixSidedDiceSumVarianceModel } from './fairTwoDiceSumVariance';
+import { negativeBinomialSecondHeadDistribution } from './negativeBinomialSecondHead';
 
 describe('阶段一演示与阶段二小学知识点数据', () => {
   it('所有记录符合结构化 Schema，且 ID 唯一', () => {
@@ -67,6 +68,20 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(model.standardDeviationLabel).toContain('√(35/6)');
   });
 
+  it('第二次正面负二项主题已接入Schema，模型保留窗口尾部', () => {
+    const topic = topics.find((entry) => entry.id === 'senior-negative-binomial-second-head');
+    expect(topic).toMatchObject({
+      id: 'senior-negative-binomial-second-head',
+      animationType: 'negative-binomial-second-head-2d',
+      stage: 'senior',
+      subject: 'math',
+    });
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+    const model = negativeBinomialSecondHeadDistribution();
+    expect(model.outcomes[2]).toMatchObject({ trials: 4, probabilityLabel: '3/16', cumulativeProbabilityLabel: '11/16' });
+    expect(model.totalProbabilityLabel).toBe('15/16 + 1/16 = 1');
+  });
+
   it('每条相关知识链接都指向已存在的知识条目', () => {
     const ids = new Set(topics.map((topic) => topic.id));
     for (const topic of topics) {
@@ -75,11 +90,11 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(107);
+    expect(topics).toHaveLength(108);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(8);
-    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(23);
+    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(24);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
       id: 'primary-map-scale',

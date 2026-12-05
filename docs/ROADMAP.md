@@ -1,4 +1,11 @@
-## 最新草稿批次：高中数学公平硬币首次出现正面的几何分布
+## 最新草稿批次：高中数学公平硬币第二次出现正面的负二项等待分布
+
+- 新增 `senior-negative-binomial-second-head`，固定独立公平硬币 `r=2、p=1/2`；令 `N` 为第二次正面所在试验编号，`P(N=n)=(n−1)/2^n`（`n≥2`），`P(N>m)=(m+1)/2^m`（整数 `m≥0`）。显示 `n=2…7` 的六项概率 `15/16` 并保留尾部 `N>7=1/16`；明确不与“失败次数”版本混淆，也不推广任意参数。
+- 来源：[Penn State STAT 414 Lesson 11 §11.4](https://online.stat.psu.edu/stat414/Lesson11.html) 与 [Siegrist / LibreTexts §11.4](https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/11%3A_Bernoulli_Trials/11.04%3A_The_Negative_Binomial_Distribution)，用于核对独立 Bernoulli 前提、PMF、组合计数与参数约定，不声称中国教材映射。主题仍为 `draft`、`lastReviewed=null`。
+- 验证：严格 TypeScript、目标 Vitest 38/38、全量 Vitest 189 文件/1141 项、根路径 Production 构建及完整 Production 预览 Chromium E2E 453/453 均通过；专题浏览器专项 5/5。首轮全量 Vitest 的两个旧主题总数断言已由 107 更新至 108 后复测全绿。构建保留既有 Zod 注释位置和 >500kB 分块警告。
+- 注册表 108 个唯一 ID、高中数学 24 项；内容覆盖表为 101/108，仍有 7 个既有 ID 未列入表，详见下方覆盖核验。代码/归档尚未提交、推送或部署；Production 线上验证与资源 SHA-256 待执行。
+
+## 前一已归档草稿批次：高中数学公平硬币首次出现正面的几何分布
 
 - 新增 `senior-geometric-first-head`：`T` 表示公平硬币首次出现正面的抛掷编号，`P(T=k)=2^{-k}`（`k≥1`），`P(T>m)=2^{-m}`，`P(T≤m)=1−2^{-m}`。专属 SVG 展示前六条路径累计 `63/64` 与窗口外 `1/64` 尾部；不混淆试验编号和失败次数，也不把无限支持集截断为有限分布。
 - 来源：[OpenStax Introductory Statistics 2e §4.4](https://openstax.org/books/introductory-statistics-2e/pages/4-4-geometric-distribution)、[Penn State STAT 414 Lesson 11](https://online.stat.psu.edu/stat414/Lesson11.html)。来源只核对几何分布定义、独立试验前提与首次成功编号；具体公平硬币展示为项目推导，不声称教材映射。主题保持 `draft`、`lastReviewed=null`，教材映射、人工审核、真机触控与读屏待完成。

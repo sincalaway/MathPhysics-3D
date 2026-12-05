@@ -1513,3 +1513,10 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 @media (max-width: 760px) {
   .geometric-first-head-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+
+.negative-binomial-second-head-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.negative-binomial-second-head-svg { min-width: 1120px; max-height: none; }
+.negative-binomial-second-head-readout { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 760px) {
+  .negative-binomial-second-head-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

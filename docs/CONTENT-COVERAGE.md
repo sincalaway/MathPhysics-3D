@@ -1,4 +1,10 @@
-## 最新草稿：高中数学公平硬币首次出现正面的几何分布
+## 最新草稿：高中数学公平硬币第二次出现正面的负二项等待分布
+
+新增 `senior-negative-binomial-second-head`。固定独立公平硬币 `r=2、p=1/2`，令 `N` 为第二次正面所在的抛掷编号；`P(N=n)=C(n−1,1)(1/2)^2(1/2)^(n−2)=(n−1)/2^n`（`n≥2`）。对整数 `m≥0`，`N>m` 表示前 `m` 次中有 0 或 1 个正面，故 `P(N>m)=[C(m,0)+C(m,1)]/2^m=(m+1)/2^m`，`P(N≤m)=1−(m+1)/2^m`。动画窗口 `n=2…7` 的质量总和为 `15/16`，`N>7` 的无限尾部为 `1/16`。不把试验编号变量误写成第二次成功前失败次数，也不声称课程映射完成。
+
+覆盖核验：Vite 实际注册表 108/108 个唯一 ID，其中高中数学 24 条；“当前结构化记录”表增加本行后为 101/108，仍未列出 7 项：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、全量 Vitest 189 文件/1141 项、根路径 Production 构建和完整 Production 预览 E2E 453/453 通过；专题专项 5/5。部署、线上专项与资源哈希待核验。
+
+## 前一已归档草稿：高中数学公平硬币首次出现正面的几何分布
 
 新增 `senior-geometric-first-head`。令 `T` 为首次出现正面的抛掷编号（1 起算），公平独立硬币下 `P(T=k)=2^{-k}`（`k≥1`）、`P(T≤m)=1−2^{-m}`、`P(T>m)=2^{-m}`；`m=0` 时尾概率为 1。动画仅展示 `k=1…6` 的前六项，累计 `63/64`，并单独保留 `T>6` 尾部 `1/64`。不要把显示窗口当作完整有限支持集，也不要把从 0 起算的失败次数当成同一变量。
 
@@ -591,6 +597,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-independent-events-coin-tosses` | 两次公平硬币投掷中的独立事件 | 高中数学主题；模块与年级待核 | `P(A∩B)=P(A)P(B)` | 草稿 | 两次公平且独立的有序投掷；四结果理论枚举；进度仅浏览结果 |
 | `senior-three-fair-coin-heads-binomial` | 三次公平硬币正面次数的二项分布 | 高中数学主题；模块与年级待核 | `P(X=k)=C(3,k)(1/2)^3`（`k=0,1,2,3`） | 草稿 | 8 个等可能有序结果；正面次数 `X=0,1,2,3` 的计数 `1,3,3,1`、概率 `1/8,3/8,3/8,1/8`；专属 SVG、键盘/播放/暂停/重置；E2E 与真实文本标签布局回归 4/4 |
 | `senior-geometric-first-head` | 公平硬币首次出现正面的等待次数 | 高中数学主题；教材模块与年级待核 | `P(T=k)=2^{-k}`（`k≥1`）；`P(T>m)=2^{-m}`；`P(T≤m)=1−2^{-m}` | 草稿 | 首正面前六路径及 `63/64` 累计、保留 `1/64` 尾部；专属 SVG、键盘/播放/暂停/重置；1 道练习 |
+| `senior-negative-binomial-second-head` | 公平硬币第二次出现正面的等待时间：负二项分布 | 高中数学主题；模块与年级待教材映射 | `P(N=n)=(n−1)/2ⁿ`（`n≥2`）；`P(N>m)=(m+1)/2ᵐ`（`m≥0`） | 草稿 | 固定独立公平硬币 `r=2、p=1/2`；每个 `n` 有 `n−1` 条路径；显示 `n=2…7` 六项质量 `15/16` 并保留 `N>7` 尾部 `1/16`；专属 SVG、键盘/播放/暂停/重置、1 道练习；目标 Vitest 38/38、完整 Vitest 1141/1141、Production 预览 E2E 453/453；线上验收待部署；学科审核待核 |
 | `junior-free-fall` | 竖直自由落体：下落距离与速度 | 七至九年级（常见编排参考）；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `h=½gt²`；`v=gt` | 草稿 | `src/lib/freeFall.ts` 计算从静止释放且忽略空气阻力时的下落距离与速度；默认 `g=9.8 m/s²`、`t=2 s` 得 `h=19.6 m、v=19.6 m/s`；动画目标时间 `0–4 s`，进度映射计算时刻，不是实验计时；三道练习；来源[教育部义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)与[OpenStax College Physics 2e §2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects)，仅作课程范围/关系参考；课程映射与学科审核待核；`lastReviewed=null` |
 | `junior-vertical-upward-throw` | 竖直上抛：速度变化与最大高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`v=v₀−gt`；`h=v₀t−½gt²`；`t_apex=v₀/g`；`h_max=v₀²/(2g)` | 草稿 | 只计算从抛出至最高点的上升阶段 `0≤t≤v₀/g`，向上为正且忽略阻力；默认 `v₀=20 m/s、g=9.8 m/s²` 得 `t_apex≈2.04 s、h_max≈20.41 m`；演示参数 `v₀=4–30 m/s、g=9.0–10.6 m/s²`；最高点 `v=0` 但 `a=−g` 仍向下；不模拟下降、地面或碰撞，进度不是计时；三道练习；来源 [OpenStax College Physics 2e §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[§2.7](https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects) 与教育部课程范围参照；年级映射、学科审核待核；`lastReviewed=null` |
 | `junior-vertical-upward-descent` | 竖直上抛：最高点返回抛出高度 | 七至九年级主题方向参考；章节“运动和力 · 重力作用下的运动”，具体教材/单元待核 | `a=−g`；`h=hmax−½gτ²`；`v=−gτ` | 草稿 | 以最高点为 `τ=0`，只计算最高点后的下降阶段 `0≤τ≤v₀/g`；向上为正且忽略空气阻力；默认沿用 `v₀=20 m/s、g=9.8 m/s²`，下降域终点回到抛出高度；不含地面、碰撞或反弹；课程/学科审核待完成；`lastReviewed=null` |

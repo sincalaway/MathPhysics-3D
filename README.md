@@ -1,4 +1,14 @@
-## 最新草稿归档：高中数学公平硬币首次出现正面的几何分布
+## 最新草稿归档：高中数学公平硬币第二次出现正面的负二项等待分布
+
+新增 `senior-negative-binomial-second-head`，固定相互独立的公平硬币 `r=2、p=1/2`。令 `N` 为第二次正面所在的抛掷编号，则 `P(N=n)=C(n−1,1)(1/2)^2(1/2)^(n−2)=(n−1)/2^n`（`n≥2`）；对整数 `m≥0`，`P(N>m)=[C(m,0)+C(m,1)]/2^m=(m+1)/2^m`，`P(N≤m)=1−(m+1)/2^m`。动画展示 `n=2…7` 六项概率质量，合计 `15/16`，并保留 `N>7` 无限尾部 `1/16`。`N` 是试验编号，不是第二次正面前的反面次数；不提供通用 `r,p` 计算器。
+
+定义、独立 Bernoulli 条件与试验编号 PMF 参考 [Penn State STAT 414 Lesson 11 §11.4](https://online.stat.psu.edu/stat414/Lesson11.html)；组合计数证明及两种负二项变量参数化的差异交叉参考 [Siegrist / LibreTexts §11.4](https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/11%3A_Bernoulli_Trials/11.04%3A_The_Negative_Binomial_Distribution)。来源用于数学定义核对，不表示中国教材映射或学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+专属 `NegativeBinomialSecondHeadAnimation` SVG 展示各 `n` 的全部 `n−1` 条符合条件的路径、概率柱、当前点概率/累计概率/尾概率，并把 `N>7` 单列。支持键盘舞台浏览、播放、暂停、重置与练习。严格 TypeScript 通过；目标模型/动画/注册及路线 Vitest 38/38；全量 Vitest 189 个文件、1141/1141 通过；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；完整 Production 预览 Chromium E2E 453/453 通过，专题专项 5/5。构建保留既有 Zod 注释位置及 >500kB 分块警告。
+
+Vite 实际注册表为 108 个唯一 ID、高中数学 24 条；本文件“当前结构化记录”表新增本主题后为 101/108，仍未列出 7 条既有 ID（详见内容覆盖归档）。本次源码尚未提交/推送，Cloudflare Pages Production 尚未部署；部署别名、线上专项及 HTML/主 JS/动画 JS 的 HTTP 状态和 SHA-256 均待核验。
+
+## 前一已归档草稿：高中数学公平硬币首次出现正面的几何分布
 
 新增 `senior-geometric-first-head`。令 `T` 为独立公平硬币首次出现正面的抛掷编号（从 1 起），则 `P(T=k)=2^{-k}`（`k≥1`），`P(T≤m)=1−2^{-m}`、`P(T>m)=2^{-m}`（`m≥0`）。动画有限展示 `k=1…6` 的六条路径，前六项累计为 `63/64`，并显式保留 `T>6` 的尾部 `1/64`；不把有限窗口误说成完整有限分布，也不与“失败次数从 0 起算”的另一几何变量约定混淆。此等待时间分布不同于固定试验次数下的二项分布。
 
