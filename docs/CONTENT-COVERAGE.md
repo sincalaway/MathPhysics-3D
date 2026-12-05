@@ -1,3 +1,9 @@
+## 待发布 Production 草稿专题：直圆柱体积：底面积与高
+新增 `senior-right-cylinder-volume`，仅讨论底面为圆、轴线垂直底面的直圆柱，半径 `r>0`、高 `h>0`；底面积 `B=πr²`，总体积 `V=Bh=πr²h`。不纳入斜柱、表面积或其他体积公式。专属 SVG 随半径和高调整形状，进度 `p∈[0,1]` 仅代表填充高度比例，当前填充体积 `V(p)=Bhp` 与总体积明确区分；滑块 `r=1…5 cm`、`h=2…10 cm` 只用于演示，不是数学定义域。
+参考 [OpenStax Contemporary Mathematics §10.7](https://openstax.org/books/contemporary-mathematics/pages/10-7-volume-and-surface-area) 的直圆柱底面积乘高，及 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing) 的截面叠加解释；圆面积代入、算例及填充模型由项目推导。教育部通知仅作课程背景。保留 `reviewStatus: 'draft'`、`lastReviewed: null`；学科审核、教材年级映射、真机触控与读屏验收均未完成。
+初始专项 Vitest **9/9**、浏览器 **2/2** 通过；首轮全量 Vitest **1333/1339 通过、6 失败**：两项首页搜索/进度旧总数、两项主题 ID/总数、两项高中主题列表/答案断言；关联 ID 有一处无效。修复引用、教育部背景、目录、计数与答案断言，动画改为按半径和高共同缩放，统一进度符号 `V(p)`，并补充参数极值、几何与键盘测试。修复后严格 TypeScript 通过、全量 Vitest **229 文件、1341/1341、0 失败**；局部关联专项 **69/69**、本专题 Chromium **2/2** 通过。此前尝试 pnpm 命令被本机构建脚本安全策略阻止，后以本地依赖及 npm 运行，不将阻止当成测试通过。
+注册表 **125 个唯一 ID**、高中数学 **41 条**；结构化内容覆盖 **118/125**，仍缺 7 个历史 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。根路径 Production 构建通过；保留 Zod 注释位置提示与 >500 kB 分块警告。完整根路径 Production 预览 Chromium **534/534 通过、0 失败**；Cloudflare Production、正式域名及部署别名待发布和核验。
+
 ## 已发布 Production 草稿专题：给定点作标准抛物线切线的条数与参数
 新增 `senior-parabola-tangents-from-point`，只讨论原点顶点、右开口 `y²=4px`、`p>0` 和给定点 `Q=(h,k)`。切点 `T=(pt²,2pt)` 的切线为 `x−ty+pt²=0`，过 Q 时 `pt²−kt+h=0`；判别式 `S=k²−4ph` 正、零、负分别对应两条、一条、零条不同实切线。`t=0` 是顶点竖直切线 `x=0`，不能称为水平。专属 SVG 根据进度显示切点及切线，滑块的 `p=1…5`、`h=−4…16`、`k=−12…12` 仅为演示范围，不限制数学定义域；临近判别边界的非零数值标为分类不确定和数值估计。数值求根采用避免两大相近数相减的形式并以根的乘积求另一根。
 标准式参考 [OpenStax College Algebra 2e §8.3](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，参数切线交叉参考 [Simply.science](https://www.simply.science/popups/Parabola_new_theorems_proofs.html) 和 [MathWorld](https://mathworld.wolfram.com/Parabola.html)；过点二次方程与判别式结论由项目推导。教育部通知仅作课程背景；专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`，学科审核、教材及年级映射、真机触控与读屏验收均未完成。
@@ -757,6 +763,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-parabola-normal-equation` | 标准抛物线法线方程与切点参数 | 高中数学主题；模块与年级待核 | `T=(pt²,2pt)`、`y+tx−pt(t²+2)=0`；交换坐标得竖直式 | 草稿 | 限 `p>0`、`t∈R` 与原点顶点正向标准式；法线 SVG、两方向及顶点参数练习；显示范围不限制公式域 |
 | `senior-parabola-normals-from-point` | 给定平面点作抛物线的法线 | 高中数学主题；模块与年级待核 | `pt³+(2p−h)t−k=0`、`Δ=[4(h−2p)³−27pk²]/p³` | 草稿 | 限原点顶点右开口 `y²=4px`；区分不同实法线和根的重数，临界数值不确定；动态图与练习 |
 | `senior-parabola-tangents-from-point` | 给定点作标准抛物线切线的条数与参数 | 高中数学主题；模块与年级待核 | `pt²−kt+h=0`、`S=k²−4ph` | 草稿 | 限原点顶点右开口 `y²=4px`；区分二、一、零条切线；顶点竖直切线、临界数值不确定；动态图与练习 |
+| `senior-right-cylinder-volume` | 直圆柱体积：底面积与高 | 高中数学主题；模块与年级待核 | `B=πr²`、`V=Bh=πr²h` | 草稿 | 仅直圆柱；演示进度填充与总体积区分，交互 SVG 与练习 |
 | `senior-two-fair-coin-heads-variance` | 两次独立公平抛硬币正面次数的方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=1/2`、`σ=√2/2` | 草稿 | 固定两次公平独立试验；理论加权平方偏差 SVG 与练习 |
 | `senior-three-fair-coin-heads-expected-value` | 三次独立公平抛硬币正面次数的理论期望值 | 高中数学主题；模块与年级待核 | `E(X)=3/2` | 草稿 | 固定三次公平独立试验；理论期望加权贡献 SVG 与练习 |
 | `senior-three-fair-coin-heads-variance` | 三次独立公平抛硬币正面次数的理论方差与标准差 | 高中数学主题；模块与年级待核 | `Var(X)=3/4`、`σ=√3/2` | 草稿 | 固定三次公平独立试验；理论加权平方偏差 SVG 与练习 |
