@@ -47,6 +47,7 @@ test('角度滑块以 Home、End 和方向键同步单位圆坐标与正弦曲�
   const progress = page.getByRole('slider', { name: '动画进度' });
   const visual = page.getByRole('img', { name: /单位圆角度/ });
   const readout = page.locator('.senior-animation-readout');
+  const sinePoint = page.locator('.sine-curve-point');
 
   await angle.focus();
   await angle.press('Home');
@@ -58,6 +59,8 @@ test('角度滑块以 Home、End 和方向键同步单位圆坐标与正弦曲�
   await expect(readout).toContainText('θ = 0.0°');
   await expect(readout).toContainText('cos θ = 1.000');
   await expect(readout).toContainText('sin θ = 0.000');
+  await expect(sinePoint).toHaveAttribute('cx', '365');
+  await expect(sinePoint).toHaveAttribute('cy', '165');
 
   await angle.focus();
   for (let step = 0; step < 6; step += 1) await page.keyboard.press('ArrowRight');
@@ -65,17 +68,23 @@ test('角度滑块以 Home、End 和方向键同步单位圆坐标与正弦曲�
   await expect(visual).toHaveAttribute('aria-label', '单位圆角度 90.0 度，余弦 0.000，正弦 1.000');
   await expect(readout).toContainText('cos θ = 0.000');
   await expect(readout).toContainText('sin θ = 1.000');
+  await expect(sinePoint).toHaveAttribute('cx', '441.25');
+  await expect(sinePoint).toHaveAttribute('cy', '83');
 
   for (let step = 0; step < 6; step += 1) await page.keyboard.press('ArrowRight');
   await expect(angle).toHaveValue('180');
   await expect(visual).toHaveAttribute('aria-label', '单位圆角度 180.0 度，余弦 -1.000，正弦 0.000');
   await expect(readout).toContainText('cos θ = -1.000');
   await expect(readout).toContainText('sin θ = 0.000');
+  await expect(sinePoint).toHaveAttribute('cx', '517.5');
+  await expect(sinePoint).toHaveAttribute('cy', '165');
 
   await angle.press('End');
   await expect(angle).toHaveValue('360');
   await expect(visual).toHaveAttribute('aria-label', '单位圆角度 360.0 度，余弦 1.000，正弦 0.000');
   await expect(readout).toContainText('θ = 360.0°');
+  await expect(sinePoint).toHaveAttribute('cx', '670');
+  await expect(sinePoint).toHaveAttribute('cy', '165');
 });
 
 test('播放暂停、讲解速度和重置都可键盘操作并恢复默认参数', async ({ page }) => {
