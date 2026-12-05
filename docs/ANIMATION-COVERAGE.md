@@ -1,8 +1,10 @@
-## 最新草稿动画：三次独立公平抛硬币正面次数理论期望值 SVG
+## 最新已发布 Production 草稿动画：三次独立公平抛硬币正面次数理论期望值 SVG
 
 对应专题 ID：`senior-three-fair-coin-heads-expected-value`。新增懒加载 `ThreeFairCoinHeadsExpectedValueAnimation` 专属 SVG，背景列出 8 个保留顺序的等可能结果，并按正面数 `X=0、1、2、3` 聚合成四组，逐项展示概率 `1/8、3/8、3/8、1/8` 和贡献 `0、3/8、3/4、3/8`；最终读数为 `E(X)=12/8=3/2=1.5`，同时以 `μ=np=3/2` 核对。动画确定性地累计理论分布，不模拟实际投掷或显示实测频率。
 
-交互覆盖进度端点 Home/End、播放/暂停/重置、期望值练习、SVG 可访问说明，以及 320px 下无页面级横向溢出和动画舞台聚焦/键盘横移。严格 TypeScript、核心 Vitest 59/59、全量 Vitest 201 文件/1188 项、专题 E2E 4/4、完整根路径 Production 预览 Chromium E2E 478/478（0 失败）及 Production 构建均通过；首轮全量 E2E 的 72 个失败为旧计数断言，修正后全绿。保留既有 Zod 注释和 >500kB 分块警告。主题保持 `draft`、`lastReviewed=null`；学科人工审核、教材映射、真机触控和读屏验收未完成。Cloudflare Production 专项和资源哈希待核验。
+交互覆盖进度端点 Home/End、播放/暂停/重置、期望值练习、SVG 可访问说明，以及 320px 下无页面级横向溢出和动画舞台聚焦/键盘横移。严格 TypeScript、核心 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本地专题 E2E 4/4、完整根路径 Production 预览 Chromium E2E 478/478（0 失败）及 Production 构建均通过；全量 E2E 首轮 406 通过、72 失败，均为旧首页计数断言，修正后 478/478 全通过。保留既有 Zod 注释和 >500kB 分块警告。主题保持 `draft`、`lastReviewed=null`；学科人工审核、教材映射、真机触控和读屏验收未完成。
+
+源码提交 `c12fd1ad6c7fbffe41f0ddde2b0336d0e3fdefab` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `c12fd1a`，部署 ID `e8a2c335-ef6c-4629-a4bc-3dbfcd15dc81`。正式专题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)；部署别名：[链接](https://e8a2c335.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)。两端线上 Chromium 专项各 4/4、0 失败；两端 HTML、主 JS、专题动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建匹配：HTML `366504877eb61138850eb7349ee214a77a195e0a06df65680a9781a5b4386992`；主 JS `99dc97db9fba7624d39dafe961ecc04cbeaa6b753dc27aeaabbfa7e902109c4d`；动画 JS `397c5fe9b63d4a2da241d6234ba5c8f3e037eea83e33fa9706653dfe85f887a3`。
 
 ## 最新 Production 草稿动画：高中数学两次独立公平抛硬币正面次数的方差与标准差 SVG
 

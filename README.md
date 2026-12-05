@@ -1,10 +1,12 @@
-## 最新草稿批次：高中数学三次独立公平抛硬币正面次数的理论期望值
+## 最新已发布 Production 草稿批次：高中数学三次独立公平抛硬币正面次数的理论期望值
 
 新增 `senior-three-fair-coin-heads-expected-value`。固定三次相互独立且公平的抛掷（`n=3、p=1/2`），沿用正面次数 `X=0、1、2、3` 的概率 `1/8、3/8、3/8、1/8`。四项加权贡献为 `0、3/8、3/4、3/8`，总和 `12/8=3/2=1.5`；并以二项模型 `μ=np=3×1/2=3/2` 交叉核对。1.5 是理论长期平均，不是单次可能的正面次数；不推广其他 `n、p`，也不扩展方差或标准差。
 
 离散期望的加权求和与长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定次数二项模型与 `μ=np` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。概念来源用于一般定义核对；本固定算例由项目对既有分布逐项推导，不声称来源原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
 
-专属懒加载 SVG 动画逐项显示四种正面次数、概率及加权贡献，支持 Home/End 进度、播放/暂停/重置、期望值练习和 320px 窄屏舞台横向浏览。严格 TypeScript、核心专项 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本专题 Chromium E2E 4/4、完整根路径 Production 预览 E2E 478/478（0 失败）及根路径 Production 构建均通过。旧计数断言曾造成全量 E2E 72 项失败，更新历史首页总数/高中数学数后复测全绿。构建保留既有 Zod 注释提示与 >500kB 分块警告。注册表现有 114 个唯一主题 ID、高中数学 30 条；覆盖索引 107/114，仍有 7 个旧 ID 未列入，见[内容覆盖归档](docs/CONTENT-COVERAGE.md)。GitHub 推送与 Cloudflare Pages Production 部署、线上专项和资源哈希待核验。
+专属懒加载 SVG 动画逐项显示四种正面次数、概率及加权贡献，支持 Home/End 进度、播放/暂停/重置、期望值练习和 320px 窄屏舞台横向浏览。严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本专题 Chromium E2E 4/4、完整根路径 Production 预览 E2E 478/478（0 失败）及根路径 Production 构建均通过。全量 E2E 首轮 406 通过、72 失败，均为历史首页计数断言；修正后 478/478 通过。构建保留既有 Zod 注释提示与 >500kB 分块警告。注册表现有 114 个唯一主题 ID、高中数学 30 条；覆盖索引 107/114，仍有 7 个旧 ID 未列入，见[内容覆盖归档](docs/CONTENT-COVERAGE.md)。
+
+源码提交 `c12fd1ad6c7fbffe41f0ddde2b0336d0e3fdefab` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 与本地一致。Cloudflare Pages 项目 `mathphysics-3d` 为 **Production**、分支 `main`、Source `c12fd1a`，部署 ID `e8a2c335-ef6c-4629-a4bc-3dbfcd15dc81`。正式专题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)；部署别名：[e8a2c335.mathphysics-3d.pages.dev](https://e8a2c335.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)。两端线上 Chromium 专项各 4/4、0 失败；两端 HTML、主 JS、专题动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建完全匹配：`index.html` `366504877eb61138850eb7349ee214a77a195e0a06df65680a9781a5b4386992`；`assets/index-kfZ_8Nok.js` `99dc97db9fba7624d39dafe961ecc04cbeaa6b753dc27aeaabbfa7e902109c4d`；`assets/ThreeFairCoinHeadsExpectedValueAnimation-B6PgmVc1.js` `397c5fe9b63d4a2da241d6234ba5c8f3e037eea83e33fa9706653dfe85f887a3`。
 
 ## 最新已部署 Production 草稿专题：高中数学两次独立公平抛硬币正面次数的方差与标准差
 

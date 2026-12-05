@@ -1,4 +1,4 @@
-## 最新草稿公式复核：三次独立公平抛硬币正面次数的理论期望值
+## 最新已发布 Production 草稿公式复核：三次独立公平抛硬币正面次数的理论期望值
 
 对应专题 ID：`senior-three-fair-coin-heads-expected-value`。
 
@@ -10,7 +10,9 @@
 
 离散期望定义与长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定独立二项模型和 `μ=np` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般公式核对；本专题固定概率表和加权计算为项目推导，不声称来源原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
 
-复核记录：严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188）、本专题 Chromium E2E 4/4、完整 Production 预览 E2E 478/478（0 失败）、根路径 Production 构建均通过。首轮完整 E2E 为 406 通过、72 失败，均由历史总数断言过期造成；调整旧断言后复测 478/478。注册表 114 个唯一 ID、高中数学 30 条；内容覆盖 107/114，仍有 7 个既有 ID 未列入。保留既有 Zod 注释提示及 >500kB 分块警告；正式部署、线上专项和资源哈希待核验。
+复核记录：严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本专题 Chromium E2E 4/4、完整 Production 预览 E2E 478/478（0 失败）及根路径 Production 构建均通过。首轮完整 E2E 为 406 通过、72 失败，均由历史首页计数断言过期造成；更新后复测 478/478。注册表 114 个唯一 ID、高中数学 30 条；内容覆盖 107/114，仍有 7 个既有 ID 未列入。保留既有 Zod 注释提示及 >500kB 分块警告。
+
+源码提交 `c12fd1ad6c7fbffe41f0ddde2b0336d0e3fdefab` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `c12fd1a`，部署 ID `e8a2c335-ef6c-4629-a4bc-3dbfcd15dc81`；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)，部署别名 [链接](https://e8a2c335.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-expected-value)。两端线上 Chromium 专项各 4/4、0 失败。两端 HTML、主 JS、专题动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建匹配：HTML `366504877eb61138850eb7349ee214a77a195e0a06df65680a9781a5b4386992`；主 JS `99dc97db9fba7624d39dafe961ecc04cbeaa6b753dc27aeaabbfa7e902109c4d`；动画 JS `397c5fe9b63d4a2da241d6234ba5c8f3e037eea83e33fa9706653dfe85f887a3`。
 
 ## 最新草稿公式复核：高中数学两次独立公平抛硬币正面次数的方差与标准差
 
