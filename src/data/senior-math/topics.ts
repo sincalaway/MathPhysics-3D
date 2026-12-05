@@ -1,6 +1,7 @@
 import { TopicSchema, type Topic } from '../../types/topic';
 import { seniorComplexPlaneTopic } from './complex-plane.topic';
 import { seniorEllipseEccentricityTopic } from './ellipse-eccentricity.topic';
+import { seniorEllipseFocusDirectrixTopic } from './ellipse-focus-directrix.topic';
 import { seniorEllipseStandardFormTopic } from './ellipse.topic';
 import { seniorHyperbolaEccentricityTopic } from './hyperbola-eccentricity.topic';
 import { seniorHyperbolaFocusDirectrixTopic } from './hyperbola-focus-directrix.topic';
@@ -170,6 +171,7 @@ const seniorMathTopicRecords = [
   seniorComplexPlaneTopic,
   seniorEllipseStandardFormTopic,
   seniorEllipseEccentricityTopic,
+  seniorEllipseFocusDirectrixTopic,
   seniorHyperbolaEccentricityTopic,
   seniorHyperbolaFocusDirectrixTopic,
   seniorHyperbolaStandardFormTopic,

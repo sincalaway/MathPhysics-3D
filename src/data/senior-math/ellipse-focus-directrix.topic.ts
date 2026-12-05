@@ -1,0 +1,62 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorEllipseFocusDirectrixTopic = {
+  id: 'senior-ellipse-focus-directrix-eccentricity',
+  title: '椭圆焦点—准线距离比与离心率',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中数学主题；教材模块与年级待核',
+  chapter: '圆锥曲线 · 椭圆焦点与准线',
+  formulaLatex: '\\frac{PF}{PD}=e=\\frac{c}{a},\\quad 0<e<1,\\quad x=\\pm\\frac{a^2}{c}=\\pm\\frac{a}{e}\\;\\text{或}\\;y=\\pm\\frac{a^2}{c}=\\pm\\frac{a}{e}',
+  summary: '在原点中心、坐标轴平行的非圆水平或竖直标准椭圆上，把点 P 与同侧焦点 F、准线配对；点到焦点距离与到准线垂直距离之比恒等于椭圆离心率 e。',
+  variables: [
+    { symbol: 'a', name: '半长轴长度', unit: '坐标单位；a>0' },
+    { symbol: 'b', name: '半短轴长度', unit: '坐标单位；0<b<a' },
+    { symbol: 'c', name: '中心到焦点的距离，c=√(a²−b²)', unit: '坐标单位；0<c<a' },
+    { symbol: 'e', name: '椭圆离心率，e=c/a', unit: '无量纲；0<e<1' },
+    { symbol: 'P', name: '标准椭圆上的点', unit: '平面点' },
+    { symbol: 'F', name: '与准线同侧对应的焦点', unit: '平面点' },
+    { symbol: 'D', name: '从 P 向对应准线作垂线的垂足', unit: '平面点' },
+    { symbol: 'PF、PD', name: '点到焦点的距离、点到准线的垂直距离', unit: '坐标单位；PD>0' },
+  ],
+  conditions: [
+    '只讨论中心在原点、长轴与短轴分别平行坐标轴、没有平移或旋转的水平/竖直非圆标准椭圆；a>b>0，c²=a²−b²，e=c/a∈(0,1)。',
+    '水平标准式 x²/a²+y²/b²=1，焦点 F=(±c,0)，对应准线 x=±a²/c=±a/e；竖直标准式 y²/a²+x²/b²=1，焦点 F=(0,±c)，对应准线 y=±a²/c=±a/e。准线到中心距离 a/e>a，位于椭圆外侧。',
+    '点 P 可取椭圆上的任意点；选取正侧焦点时配正侧准线，选取负侧焦点时配负侧准线。D 为 P 到该准线的垂足，PF/PD=e。',
+    '圆被排除：圆的 e=0 且焦点重合，公式 a/e 不给出有限准线；本专题假设非圆椭圆，因此 0<e<1。',
+    '动画参数角 θ 仅用于沿椭圆移动示例点，不是时间或物理运动；交互滑块取值有限，仅为可视化范围，不改变数学关系的定义域。',
+    '不扩展到圆、平移或旋转椭圆、极坐标表示、抛物线/双曲线或轨道力学；具体教材映射及人工学科审核待完成。',
+  ],
+  derivation: [
+    '先取水平椭圆右焦点 F=(c,0) 及对应准线 x=a/e。设 P=(x,y) 在 x²/a²+y²/b²=1 上，则 −a≤x≤a，且 y²=(b²/a²)(a²−x²)。',
+    '由距离公式及 c²=a²−b²、e=c/a，得 PF²=(x−c)²+y²=(c²/a²)x²−2cx+a²=(ex−a)²。因 x≤a 且 0<e<1，a−ex>0，于是 PF=a−ex。',
+    '右侧准线在椭圆外，PD=a/e−x；故 e·PD=a−ex=PF，得到 PF/PD=e。',
+    '对于左焦点 F=(−c,0) 与准线 x=−a/e，同理 PF²=(ex+a)²；因 x≥−a 且 e<1，PF=a+ex=e(x+a/e)=e·PD，因此比值仍为 e。',
+    '把水平情形中的 x、y 互换，可得竖直椭圆上下焦点与同侧准线的关系。OpenStax 用焦点距离与到相应准线距离的比定义圆锥曲线离心率，并给出非圆椭圆的标准焦点和准线关系；上述坐标证明和数值动画由项目据标准方程推导。',
+  ],
+  parameters: [
+    { key: 'majorSemiAxis', label: '半长轴 a', min: 3, max: 5, step: 1, initial: 5, unit: '坐标单位' },
+    { key: 'eccentricity', label: '离心率 e', min: 0.5, max: 0.8, step: 0.1, initial: 0.6, unit: '' },
+    { key: 'orientation', label: '长轴方向', min: 0, max: 1, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '水平长轴' }, { value: 1, label: '竖直长轴' }] },
+    { key: 'focusSide', label: '所选焦点与准线侧', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: -1, label: '左／下侧' }, { value: 1, label: '右／上侧' }] },
+    { key: 'pointAngle', label: '点 P 的终点参数角 θ', min: 0.4, max: 2.8, step: 0.4, initial: 1.6, unit: '弧度' },
+  ],
+  animationType: 'ellipse-focus-directrix-2d',
+  difficulty: '基础',
+  examples: [
+    { prompt: '椭圆 x²/25+y²/16=1 上取 P=(0,4)，求右焦点对应的准线及 PF/PD。', answer: 'F=(3,0)，准线 x=25/3；D=(25/3,4)，PF=5，PD=25/3，PF/PD=3/5=e', explanation: 'a=5、b=4，c=√(25−16)=3，e=c/a=3/5。右焦点 F=(3,0) 对应准线 x=a²/c=25/3。对 P=(0,4)，PF=5，垂足 D=(25/3,4)，PD=25/3，所以 PF/PD=5÷(25/3)=3/5=e。' },
+  ],
+  exercises: [
+    { id: 'senior-ellipse-focus-directrix-eccentricity-1', prompt: '竖直椭圆 y²/16+x²/12=1 上取 P=(3,2)，求上焦点对应的准线及 PF/PD。', answer: 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', explanation: 'a=4、b²=12，c=√(16−12)=2，e=c/a=1/2。上焦点 F=(0,2) 对应准线 y=a²/c=8。P=(3,2) 满足椭圆方程；PF=3，D=(3,8)，PD=6，因此 PF/PD=1/2=e。' },
+  ],
+  relatedTopics: ['senior-ellipse-standard-form', 'senior-ellipse-eccentricity'],
+  curriculumTags: ['圆锥曲线', '椭圆', '焦点', '准线', '离心率', '焦点—准线定义'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）仅作课程背景；具体教材版本、年级与模块映射待核对。'],
+  sources: [
+    { label: '教育部普通高中课程方案和学科课程标准印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '仅作高中课程标准版本背景，不据此推断专题的年级、教材或模块映射。' },
+    { label: 'OpenStax Calculus Volume 2 §7.5 Conic Sections', url: 'https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections', note: '核对离心率的焦点—准线距离比定义、非圆椭圆的焦点及标准准线 x=±a²/c；竖直情形由交换坐标得到。' },
+    { label: 'OpenStax College Algebra 2e §8.5 Conic Sections in Polar Coordinates', url: 'https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates', note: '仅核对 PF/PD=e 的圆锥曲线定义及 0≤e<1 对应椭圆；不采用该节极坐标公式，且本专题排除 e=0 的圆。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+} satisfies Topic;
