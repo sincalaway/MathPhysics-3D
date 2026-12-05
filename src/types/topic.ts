@@ -6,6 +6,7 @@ export const AnimationTypeSchema = z.enum([
   'right-cylinder-surface-area-3d',
   'right-cone-volume-3d',
   'right-cone-surface-area-3d',
+  'sphere-volume-3d',
   'function-2d',
   'quadratic-function-2d',
   'exponential-function-2d',

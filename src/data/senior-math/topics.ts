@@ -16,6 +16,7 @@ import { seniorRightCylinderVolumeTopic } from './right-cylinder-volume.topic';
 import { seniorRightCylinderSurfaceAreaTopic } from './right-cylinder-surface-area.topic';
 import { seniorRightConeVolumeTopic } from './right-cone-volume.topic';
 import { seniorRightConeSurfaceAreaTopic } from './right-cone-surface-area.topic';
+import { seniorSphereVolumeTopic } from './sphere-volume.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 import { seniorQuadraticSecantTangentDerivativeTopic } from './secant-tangent-derivative.topic';
 import { seniorClassicalProbabilityDieTopic } from './classical-probability.topic';
@@ -194,6 +195,7 @@ const seniorMathTopicRecords = [
   seniorRightCylinderSurfaceAreaTopic,
   seniorRightConeVolumeTopic,
   seniorRightConeSurfaceAreaTopic,
+  seniorSphereVolumeTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
   seniorClassicalProbabilityDieTopic,
   seniorComplementaryEventsTopic,

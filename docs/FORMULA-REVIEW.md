@@ -1,3 +1,15 @@
+## 待发布 Production 草稿公式复核：实心球体积与半径三次方关系
+
+对应专题 ID：`senior-sphere-volume`。
+
+定义域限定为半径 `r>0` 的实心球。球面只是边界，体积包含内部，单位为立方长度，不与球面面积混同。公式严格限定为
+
+`V=4πr³/3=πd³/6`，其中 `d=2r`；不扩展半球、球冠、球壳、椭球、密度、非欧空间或表面积。默认复核 `r=3 cm`：`V=4π×3³/3=36π cm³≈113.10 cm³`（约 `113.0973 cm³`）。同心相似球将所有长度按半径比 `p` 缩放，因此体积比是 `p³`，当前体积 `V(p)=V·p³`；这不是按高度线性填充。图形仅为二维 SVG 示意，不声称真实三维测量、折叠或切割。
+
+来源核对：[NASA Glenn Research Center · Volume](https://www.grc.nasa.gov/www/k-12/airplane/volume.html) 与 [MathWorld · Sphere](https://mathworld.wolfram.com/Sphere.html)。教育部通知仅作高中课程背景，不作为中国教材、年级或模块映射证据。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材映射、真机触控和读屏验收未完成。
+
+复核记录：全量 Vitest **241 文件/1405 项通过**；严格 TypeScript 检查通过；`VITE_BASE_PATH=/` Production 构建通过，保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，失败源于测试错误断言 `36π` 在读数显示区与零进度球仍可见；修正断言后 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**；线上部署和资源校验尚未执行，**待发布**。
+
 ## 已发布 Production 草稿公式复核：直圆锥侧面积与表面积
 
 对应专题 ID：`senior-right-cone-surface-area`。

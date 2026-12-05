@@ -1,3 +1,11 @@
+## 待发布 Production 草稿专题：实心球体积与半径三次方关系
+
+新增 `senior-sphere-volume`，仅讨论半径 `r>0` 的实心球：`V=4πr³/3=πd³/6`、`d=2r`。默认 `r=3 cm` 得 `V=36π cm³≈113.10 cm³`（精确数值约 `113.0973 cm³`）。球面只是边界，体积包含内部，单位为立方长度；不扩展半球、球冠、球壳、椭球、密度、非欧空间或球面面积。专属 `SphereVolumeAnimation` 是二维 SVG 对三维球的示意，不是真实三维测量、折叠或切割；进度 `p∈[0,1]` 表示同心相似球的半径比，当前体积为 `V(p)=V·p³`，不是高度线性填充，也不以颜色透明度冒充体积。滑块 `r=1…6 cm` 仅为演示范围。
+
+来源核对：[NASA Glenn Research Center · Volume](https://www.grc.nasa.gov/www/k-12/airplane/volume.html) 与 [MathWorld · Sphere](https://mathworld.wolfram.com/Sphere.html)；教育部通知仅作课程背景，不作中国教材、年级或模块映射。保持 `reviewStatus: 'draft'`、`lastReviewed: null`；中国教材映射与人工学科审核未完成，不宣称真机触控或读屏验收。
+
+本批已实报：全量 Vitest **241 个文件/1405 项通过**；严格 TypeScript 检查通过；`VITE_BASE_PATH=/` Production 构建通过，保留 Zod 注释与 >500KB chunk 警告。专项 Chromium 初轮 **2/4**，失败因测试错误断言 `36π` 在读数显示区以及零进度球仍可见；修正断言后复测 **4/4**。本地根路径 Production 预览全量 Chromium **550/550 通过**。线上部署和资源校验尚未执行，明确**待发布**。
+
 ## 已发布 Production 草稿专题：直圆锥侧面积与表面积
 
 新增 `senior-right-cone-surface-area`，范围限定封闭直圆锥 `r>0、h>0`，母线 `l=√(r²+h²)`；`S侧=πrl`、`S底=πr²`、`S全=πrl+πr²`。侧面展开为半径 `l` 的扇形，外弧长为 `2πr`，圆心角为 `2πr/l` 弧度（`360r/l` 度）。默认 `r=3 cm、h=4 cm` 得 `l=5 cm`、`S侧=15π cm²`、`S底=9π cm²`、`S全=24π cm²`、扇形角 `216°`。动画为静态等尺度展开示意；进度对应圆心角、弧长和侧面积比例，不表示物理折叠或真实运动。不扩展斜圆锥、圆台、材料厚度或开放容器。
