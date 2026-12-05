@@ -1,8 +1,8 @@
-## 最新已发布批次：高中数学两事件并集专题键盘与窄屏回归
-- 仅新增 `e2e/senior-die-union-probability-keyboard.pw.ts` 四项专项：320px 页面无横向溢出、动画区双向键盘横移和实际 Tab 顺序；用 Enter/Space 键选择预设并核对事件、交集与并集概率；360px 下用 Home/End/ArrowLeft 检查进度与当前骰面；用 Enter/Space 控制播放暂停、键盘修改速度/预设/进度并验证重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题仍为 `draft`、`lastReviewed=null`，教材映射、学科人工审核、真机触屏及读屏仍待完成。
-- 严格 TypeScript 检查、Vitest 168 文件/1060 项、根路径 Production 构建通过；新专题本地 Chromium 专项 4/4、完整根路径生产预览 E2E 390/390 通过、0 失败。生产构建仍有既有 Zod 注释和大分块警告。
-- 专项测试提交 `74eb32f2df33d3136ae473d19b6f5b676bc9b661` 已推送到公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages **Production** 部署 ID `bad864fd-2ea7-4a27-9493-615434eb0ec9`，`main` 分支、源提交 `74eb32f`，163 个资源均复用、上传 0 个。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)；[部署别名主题页](https://bad864fd.mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)。正式域名与别名线上 Chromium 键盘/窄屏专项各 4/4 通过、0 失败；两端 HTML、主 JS 与动画 JS 的六次 GET 均 HTTP 200，SHA-256 均匹配本地正式构建：HTML `fdcd16e6d72e1ba7fba28fb0a50b92ee4e64c97f45367ff1b4c54348c8f90e8e`；主 JS `ebcc95f67cbcd454264ca9b847e5d48e323ff96f42d7c5b04a6829037f301318`；并事件动画 JS `f29bdfe6e0a50de116de63ad8517231d6d864ac4a7e5e1e6f0981ae9b82c0613`。
-- 下一批继续路线图中的下一个未完成有界内容专题；逐批实施，不一次补全整块内容。
+## 最新批次：高中数学无放回抽球条件概率（本地验收通过，Production 发布待完成）
+- 新增 `senior-conditional-probability-urn`、有序结果枚举模型及专属 SVG 动画。模型固定 3 个可区分红球、2 个可区分蓝球，随机、不放回、依次抽 2 球；20 个等可能结果中，首红条件空间 12 项、首红次蓝 6 项，`P(B|A)=P(A∩B)/P(A)=6/12=1/2`。首蓝条件下有 8 项，其中 2 项满足次球蓝，故为 `1/4`。教材年级映射、人工学科审核待核，主题保持 `draft`、`lastReviewed=null`。
+- 来源：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology) 的条件概率定义及缩小后的条件样本空间；[§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 的乘法规则。3 红 2 蓝是本项目独立构造的可数样本空间例子；随机且每一步从剩余球中等概率抽取是等可能计数前提，不将本例当作教材原例，不推广到其他抽取机制。
+- 本地验收：严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、新专题预览专项 5/5、完整根路径 Production 预览 Chromium E2E 395/395 全部通过；保留既有 Zod 注释与大分块警告。全项目 97 条结构化记录，其中高中数学 13 条。代码提交、Cloudflare Pages Production 部署与线上验证尚待完成。
+- 本批 Production 发布完成后，下一有界专题拟为**独立事件**：仅用两次独立公平硬币投掷的四个有序结果，展示 `P(A∩B)=P(A)P(B)` 并与本次无放回抽球的依赖情形作有限对照；独立试验数量及定义保持明确，不扩展完整概率统计单元。
 
 ## 最新已发布批次：高中数学两事件的并与概率加法
 - 新增 `senior-die-union-probability`：限定一枚公平六面骰的一次投掷，四组 A/B 预设覆盖互斥非互补、互补、交集 `{4,6}` 与空 A。统一展示 `P(A∪B)=P(A)+P(B)−P(A∩B)`；互斥仅是交集为 0 的简化条件，互斥不等于互补。个数除以 6 只适用于公平等可能结果，动画为理论枚举而非频率；不扩展偏骰、条件概率、独立性或多次投掷。来源：[OpenStax Introductory Statistics 2e §3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 与 [§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)，不用于中国教材映射。

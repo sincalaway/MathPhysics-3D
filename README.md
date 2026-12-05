@@ -1,7 +1,8 @@
-## 已发布测试批次：高中数学两事件并集专题键盘与窄屏回归
-仅新增 `e2e/senior-die-union-probability-keyboard.pw.ts` 四项专项：320px 页面无横向溢出、动画区双向键盘横移和实际 Tab 顺序；用 Enter/Space 键选择预设并核对事件、交集与并集概率；360px 下用 Home/End/ArrowLeft 检查进度与当前骰面；用 Enter/Space 控制播放暂停、键盘修改速度/预设/进度并验证重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题仍为 `draft`、`lastReviewed=null`，教材映射、学科人工审核、真机触屏及读屏仍待完成。
-严格 TypeScript 检查、Vitest 168 文件/1060 项、根路径 Production 构建通过；新专题本地 Chromium 专项 4/4、完整根路径生产预览 E2E 390/390 通过、0 失败。生产构建仍有既有 Zod 注释和大分块警告。
-专项测试提交 `74eb32f2df33d3136ae473d19b6f5b676bc9b661` 已推送到公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages **Production** 部署 ID `bad864fd-2ea7-4a27-9493-615434eb0ec9`，`main` 分支、源提交 `74eb32f`，163 个资源均复用、上传 0 个。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)；[部署别名主题页](https://bad864fd.mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)。正式域名与别名线上 Chromium 键盘/窄屏专项各 4/4 通过、0 失败；两端 HTML、主 JS 与动画 JS 的六次 GET 均 HTTP 200，SHA-256 均匹配本地正式构建：HTML `fdcd16e6d72e1ba7fba28fb0a50b92ee4e64c97f45367ff1b4c54348c8f90e8e`；主 JS `ebcc95f67cbcd454264ca9b847e5d48e323ff96f42d7c5b04a6829037f301318`；并事件动画 JS `f29bdfe6e0a50de116de63ad8517231d6d864ac4a7e5e1e6f0981ae9b82c0613`。
+## 本地验收通过：高中数学无放回抽球条件概率（Production 发布待完成）
+新增 `senior-conditional-probability-urn` 与专属 SVG 动画：3 个可区分红球、2 个可区分蓝球，随机依次不放回抽两球；20 个等可能有序结果中，首红条件空间有 12 项，首红次蓝有 6 项，故 `P(B|A)=P(A∩B)/P(A)=6/12=1/2`。切换为首蓝条件时动态呈现 `2/8=1/4`。OpenStax Introductory Statistics 2e §§3.1、3.3 用于核对条件概率定义与乘法规则；3 红 2 蓝枚举为项目自行构造的例子，不声称来自教材。主题仍为 `draft`、`lastReviewed=null`，教材映射与学科人工审核未完成。
+当前全项目 97 条结构化记录，其中高中数学 13 条。严格 TypeScript 检查、Vitest 169 文件/1064 项、根路径 Production 构建和完整根路径预览 Chromium E2E 395/395 均通过（新专题专项 5/5）；既有 Zod 注释和大分块警告保留。
+代码与档案即将推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署及正式域名、部署别名线上专项和 SHA-256 核验尚未执行，不把本批描述为已发布。
+发布后下一有界候选：高中数学独立事件，用两次独立公平硬币投掷的四个有序结果对照无放回抽球的依赖情形；仍逐批开展，不扩展为完整概率统计单元。
 
 ## 已发布：高中数学两事件的并与概率加法
 新增 `senior-die-union-probability`：仅研究一枚公平六面骰的一次投掷，提供四组 A/B 预设——互斥非互补、互补、交集为 `{4,6}`、空 A——并用逐结果枚举说明 `P(A∪B)=P(A)+P(B)−P(A∩B)`；互斥只是在交集为零时的简化条件，互斥不等于互补。只有公平且六个结果等可能时才可用个数除以 6，动画展示理论枚举而非频率实验。参考：[OpenStax Introductory Statistics 2e §3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 与 [§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)，仅作概念核对，不用于中国教材映射。

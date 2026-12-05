@@ -1,8 +1,6 @@
-## 已完成并发布：两事件并集动画键盘与窄屏回归
-本批不增加或修改动画实现，仅为现有 `FairDieUnionAnimation` 增加真实浏览器键盘与窄屏专项测试。
-仅新增 `e2e/senior-die-union-probability-keyboard.pw.ts` 四项专项：320px 页面无横向溢出、动画区双向键盘横移和实际 Tab 顺序；用 Enter/Space 键选择预设并核对事件、交集与并集概率；360px 下用 Home/End/ArrowLeft 检查进度与当前骰面；用 Enter/Space 控制播放暂停、键盘修改速度/预设/进度并验证重置。未改应用实现、数学内容、公式、课程映射或审核字段；主题仍为 `draft`、`lastReviewed=null`，教材映射、学科人工审核、真机触屏及读屏仍待完成。
-严格 TypeScript 检查、Vitest 168 文件/1060 项、根路径 Production 构建通过；新专题本地 Chromium 专项 4/4、完整根路径生产预览 E2E 390/390 通过、0 失败。生产构建仍有既有 Zod 注释和大分块警告。
-专项测试提交 `74eb32f2df33d3136ae473d19b6f5b676bc9b661` 已推送到公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages **Production** 部署 ID `bad864fd-2ea7-4a27-9493-615434eb0ec9`，`main` 分支、源提交 `74eb32f`，163 个资源均复用、上传 0 个。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)；[部署别名主题页](https://bad864fd.mathphysics-3d.pages.dev/#/topic/senior-die-union-probability)。正式域名与别名线上 Chromium 键盘/窄屏专项各 4/4 通过、0 失败；两端 HTML、主 JS 与动画 JS 的六次 GET 均 HTTP 200，SHA-256 均匹配本地正式构建：HTML `fdcd16e6d72e1ba7fba28fb0a50b92ee4e64c97f45367ff1b4c54348c8f90e8e`；主 JS `ebcc95f67cbcd454264ca9b847e5d48e323ff96f42d7c5b04a6829037f301318`；并事件动画 JS `f29bdfe6e0a50de116de63ad8517231d6d864ac4a7e5e1e6f0981ae9b82c0613`。
+## 本地动画验收：高中数学无放回抽球条件概率（Production 发布待完成）
+新增懒加载 `SeniorConditionalProbabilityUrnAnimation` SVG：逐项绘出 20 个“第一球、第二球”有序抽取结果，默认以首红为条件时保留并高亮 12 个条件结果，再强调其中 6 个首红次蓝成功结果；切换首蓝时更新为 8 个条件结果与 2 个成功结果。进度控制只移动当前结果边框，不改变条件概率读数；球身份和抽取顺序均可见。用数据标记暴露总体/条件/成功结果，舞台有可聚焦区域与可见键盘焦点，并在窄屏让图形区域水平滚动、页面本身不横向溢出。
+专项 `e2e/senior-conditional-probability-urn.pw.ts` 共 5 项：首页总量与草稿状态；20/12/6 结果计数和概率读数；首蓝 8/2 与键盘按钮切换；320px 窄屏、区域焦点及左右键滚动；Home/End 首尾结果高亮且概率保持不变。严格 TypeScript、Vitest 169 文件/1064 项、根路径 Production 构建、新主题专项 5/5、完整生产预览 Chromium E2E 395/395 通过。主题保持 `draft`、`lastReviewed=null`；教材映射、学科审核、真机触控与读屏尚未核验，Production 发布和线上测试待完成。
 
 ## 已发布并完成线上验证：公平六面骰两事件并集动画
 新增懒加载 `FairDieUnionAnimation` 专属 SVG，限定一枚公平六面骰的一次投掷，提供互斥非互补、互补、`A∩B={4,6}`、空 A 四组 A/B 预设。动画逐项显示 Ω={1,…,6}、A、B、交集与并集，并同步展示 `P(A∪B)=P(A)+P(B)−P(A∩B)`；只有六个结果公平等可能时才按个数除以 6，画面呈现理论枚举而非频率实验。参考：[OpenStax Introductory Statistics 2e §3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) 与 [§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)，不用于中国教材映射。

@@ -47,6 +47,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'classical-probability-die-2d': lazy(() => import('./ClassicalProbabilityDieAnimation')),
   'complementary-events-die-2d': lazy(() => import('./ClassicalProbabilityComplementAnimation')),
   'die-union-probability-2d': lazy(() => import('./FairDieUnionAnimation')),
+  'senior-conditional-probability-urn-2d': lazy(() => import('./SeniorConditionalProbabilityUrnAnimation')),
   'density-measure-2d': lazy(() => import('./DensityMeasurementAnimation')),
   'reflection-2d': lazy(() => import('./PlaneMirrorReflectionAnimation')),
   'plane-mirror-image-2d': lazy(() => import('./PlaneMirrorImageAnimation')),

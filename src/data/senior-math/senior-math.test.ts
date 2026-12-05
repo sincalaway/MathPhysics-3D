@@ -5,17 +5,18 @@ import { arithmeticSequence, arithmeticSequenceSum, arithmeticTerm, exponentialV
 import { dotProduct, vectorAngleDegrees } from '../../lib/planeVector';
 import { quadraticSecantSlope, quadraticTangentSlope, quadraticTangentY, quadraticValue } from '../../lib/quadraticDerivative';
 import { fairDieAtLeastProbability, fairDieComplementProbability } from '../../lib/classicalProbability';
+import { conditionalUrnProbability, enumerateUrnOutcomes } from '../../lib/conditionalProbability';
 
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
 describe('阶段四高中数学主题内容', () => {
-  it('路线列出十二个已交付主题且不作全国统一年级映射', () => {
-    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法']);
+  it('路线列出十三个已交付主题且不作全国统一年级映射', () => {
+    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法', '概率：无放回抽球的条件概率']);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
-    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法）', '导数与积分基础']);
+    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法、无放回条件概率）', '导数与积分基础']);
   });
 
-  it('十二条高中数学记录均有教育部来源并保持草稿状态', () => {
+  it('十三条高中数学记录均有教育部来源并保持草稿状态', () => {
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -29,8 +30,9 @@ describe('阶段四高中数学主题内容', () => {
       'senior-classical-probability-die',
       'senior-complementary-events-die',
       'senior-die-union-probability',
+      'senior-conditional-probability-urn',
     ]);
-    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d', 'hyperbola-standard-form-2d', 'parabola-standard-form-2d', 'quadratic-secant-tangent-2d', 'classical-probability-die-2d', 'complementary-events-die-2d', 'die-union-probability-2d']);
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toEqual(['unit-circle-2d', 'arithmetic-sequence-2d', 'exponential-function-2d', 'plane-vector-dot-product-2d', 'complex-plane-2d', 'ellipse-standard-form-2d', 'hyperbola-standard-form-2d', 'parabola-standard-form-2d', 'quadratic-secant-tangent-2d', 'classical-probability-die-2d', 'complementary-events-die-2d', 'die-union-probability-2d', 'senior-conditional-probability-urn-2d']);
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -69,7 +71,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3', '1/4']);
   });
 
   it('二次函数割线专题明确差商边界、极限目标与切线模型', () => {
@@ -236,5 +238,20 @@ describe('阶段四高中数学主题内容', () => {
     expect(topic?.sources.map((source) => source.url)).toContain('https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability');
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('条件概率专题明确等可能有序无放回模型，并核对条件样本空间与来源', () => {
+    const topic = seniorMathTopics.find((entry) => entry.id === 'senior-conditional-probability-urn');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('senior-conditional-probability-urn-2d');
+    expect(topic?.formulaLatex).toContain('P(B\\mid A)');
+    expect(topic?.conditions.join(' ')).toContain('20 个有序结果等可能');
+    expect(topic?.conditions.join(' ')).toContain('不把两次抽取当作独立事件');
+    expect(topic?.sources.map((source) => source.url)).toContain('https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+    expect(enumerateUrnOutcomes()).toHaveLength(20);
+    expect(conditionalUrnProbability('red')).toMatchObject({ conditionOutcomeCount: 12, successCount: 6, conditionalProbability: '6/12 = 1/2' });
+    expect(conditionalUrnProbability('blue')).toMatchObject({ conditionOutcomeCount: 8, successCount: 2, conditionalProbability: '2/8 = 1/4' });
   });
 });
