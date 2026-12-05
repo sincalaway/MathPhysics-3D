@@ -1,4 +1,9 @@
 # 动画覆盖清单
+## 已发布：高中数学椭圆标准方程与焦点专属动画
+新增懒加载 `EllipseStandardFormAnimation` SVG：短半轴滑块 b=1…5、水平/竖直长轴切换、参数点播放与重置，联动标准方程、顶点、焦点、c 和 PF₁+PF₂≈2a 读数；b=a 时不重复绘制重合焦点。修正竖直椭圆短轴端点标签位置；读数随播放变化不再作为高频 `aria-live` 内容播报。测试覆盖默认值、方向切换、圆边界、b=1 两向焦点、焦点距离和、标签坐标、320px 窄屏和键盘控制。
+
+严格 TypeScript 通过；Vitest 157 文件/990 项通过；`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；完整生产预览 Chromium E2E 344/344 通过，椭圆本地专项 6/6。功能提交 `d4bc557e189b2b48fcec4657c35ad07c60c54b8a` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `a89f6991-926f-41d4-bb9d-70c7ce719d5f`，源提交 `d4bc557`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)、[部署别名主题页](https://a89f6991.mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)）。两端 HTML、主 JS、椭圆动画 JS 共六次 GET 均 HTTP 200，SHA-256 与本地根路径构建一致：HTML `325af97b3e486ff6d2650b6f9dff3288bf05db3aff97f51dca6591fc41286329`；主 JS `bdcaa8c4dd64e70e39a3da8765e8d668854d377055cec94caedac849d86f78c6`；动画 JS `ab1cd12929539b53ba7a4903f286f82e164f1ef474579520995a1799224d7aa3`。正式域名和部署别名线上专项各 6/6；课程映射、人工学科审核、真机及读屏检查待完成。
+
 ## 已发布：高中数学复数的代数形式与复平面专属动画
 新增懒加载 `ComplexPlaneAnimation` SVG：复数 `z=a+bi` 以点 `(a,b)` 呈现在实轴/虚轴坐标系上，控制实部与虚部系数，联动显示共轭点 `(a,−b)`、模长、分类说明和示例。默认 `3+4i` 显示共轭 `3−4i`、模长 5；虚部明确显示为系数 b。零复数、纯实、纯虚和一般复数分别呈现；整数滑块 −5 至 5 只是交互演示范围，非整数模长读数标“≈”。
 

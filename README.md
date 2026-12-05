@@ -1,4 +1,11 @@
 ## 项目状态
+## 已发布：高中数学椭圆标准方程与焦点
+新增 `senior-ellipse-standard-form` 草稿主题及专属 SVG 交互：固定 a=5，调节 b=1…5 并切换水平/竖直长轴，联动标准方程、顶点、焦点与椭圆定义 PF₁+PF₂=2a。只讨论中心在原点、轴与坐标轴平行的标准位置；b=a 显式按圆处理，有限滑块不是数学定义域。关系参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)，课程年级映射及教师/学科审核仍待核。
+
+严格 TypeScript 通过；Vitest 157 文件/990 项通过；根路径 Production 构建通过；完整根路径生产预览 Chromium E2E 344/344 通过。椭圆本地专项 6/6，正式域名和部署别名线上专项各 6/6。全项目 90 条结构化记录，其中高中数学 6 条。
+
+功能提交 `d4bc557e189b2b48fcec4657c35ad07c60c54b8a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production 部署 ID `a89f6991-926f-41d4-bb9d-70c7ce719d5f`，源提交 `d4bc557`，上传 93 个文件、复用 63 个；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)及[部署别名主题页](https://a89f6991.mathphysics-3d.pages.dev/#/topic/senior-ellipse-standard-form)。两端 HTML、主 JS、椭圆动画 JS 共六次 GET 均 HTTP 200，SHA-256 与本地根路径构建一致（HTML `325af97b3e486ff6d2650b6f9dff3288bf05db3aff97f51dca6591fc41286329`；主 JS `bdcaa8c4dd64e70e39a3da8765e8d668854d377055cec94caedac849d86f78c6`；动画 JS `ab1cd12929539b53ba7a4903f286f82e164f1ef474579520995a1799224d7aa3`）。
+
 ## 已发布：高中数学复数的代数形式与复平面
 新增 `senior-complex-plane` 草稿主题：默认 `z=3+4i` 映射到复平面点 `(3,4)`，显示共轭 `3−4i` 与模长 `5`，并联动分类零、纯实、纯虚及一般复数。明确虚部是系数 `b`（不是 `bi`）；实部/虚部整数滑块 −5 至 5 仅为演示范围。数学关系参考 [OpenStax College Algebra 2e §2.4 Complex Numbers](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)；教育部通知仅作高中课程背景，不代表教材模块或年级映射已核。主题仍为 `draft`、`lastReviewed=null`。
 

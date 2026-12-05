@@ -1,5 +1,10 @@
 # 知识内容覆盖清单
-## 最新已发布：高中数学复数的代数形式与复平面
+## 最新已发布：高中数学椭圆标准方程与焦点
+新增 `senior-ellipse-standard-form` 草稿主题；当前全项目 90 条结构化记录、高中数学 6 条。动画演示中心在原点、长短轴与坐标轴平行的椭圆：水平长轴为 x²/25+y²/b²=1、焦点 (±c,0)；竖直长轴为 x²/b²+y²/25=1、焦点 (0,±c)，其中 c²=25−b²。椭圆上任一点满足 PF₁+PF₂=2a；b=a 时 c=0、两个焦点重合，按圆处理。a=5、b=1–5 是演示范围，不是一般定义限制。数学参考 [OpenStax Precalculus 2e §10.2 The Ellipse（LibreTexts 镜像）](https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/10%3A_Analytic_Geometry/10.02%3A_The_Ellipse)；教育部课程标准通知只作课程背景。主题为 `draft`、`lastReviewed=null`，教材映射和学科审核待核。
+
+覆盖索引复核：源码注册表 90/90 个 ID 唯一；本清单去重后与注册表 90/90 一一匹配，无缺项或额外项。此次补入此前未以 ID 记载的既有 `cuboid-volume`（长方体与正方体的体积）和 `linear-function`（一次函数图像）。
+
+## 已发布：高中数学复数的代数形式与复平面
 新增 `senior-complex-plane` 草稿主题，当前全项目 89 条结构化记录、高中数学 5 条。定义 `z=a+bi` 时，实部是 `a`、虚部是系数 `b`，复平面坐标为 `(a,b)`；记录共轭 `a−bi` 与模长 `√(a²+b²)`，并在交互中区分零、纯实、纯虚和一般复数。整数滑块 −5 至 5 仅为演示范围。数学关系参考 [OpenStax College Algebra 2e §2.4](https://openstax.org/books/college-algebra-2e/pages/2-4-complex-numbers) 与 [OpenStax Precalculus 2e §8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers)；教育部普通高中课程标准通知仅作课程背景，教材模块/年级映射与教师/学科审核仍待核。主题为 `draft`、`lastReviewed=null`。
 
 严格 TypeScript、Vitest 155 文件/978 项、根路径 Production 构建和完整根路径生产预览 Chromium E2E 338/338 通过；复数专项本地及正式域名、部署别名线上各 4/4。功能提交 `80731a973e735ac7224b92bdabf79bfab787103f` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `3e4351f7-e0be-4693-8e90-adef189ef9b5`，源提交 `80731a9`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-complex-plane)，[部署别名主题页](https://3e4351f7.mathphysics-3d.pages.dev/#/topic/senior-complex-plane)）。两端 HTML、主 JS、复数动画 JS 共六个 GET 均 HTTP 200，SHA-256 与本地构建一致（HTML `ce775a95bbb6cf2602caccd67360e682049a3eef7f6003863ab640d33674361f`；主 JS `bae962abdd1528dcf1b3c21ed37a1feb501e4841e8d171800f3f4e6384aa58eb`；动画 JS `0d942cf08cde945f210de2c8984d82c82454142d0f60136b1f459030b9264696`）。
