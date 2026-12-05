@@ -17,6 +17,7 @@ import { seniorRightCylinderSurfaceAreaTopic } from './right-cylinder-surface-ar
 import { seniorRightConeVolumeTopic } from './right-cone-volume.topic';
 import { seniorRightConeSurfaceAreaTopic } from './right-cone-surface-area.topic';
 import { seniorSphereVolumeTopic } from './sphere-volume.topic';
+import { seniorSphereSurfaceAreaTopic } from './sphere-surface-area.topic';
 import { seniorRegularTriangularPrismTopic } from './regular-triangular-prism.topic';
 import { seniorRegularTetrahedronTopic } from './regular-tetrahedron.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
@@ -198,6 +199,7 @@ const seniorMathTopicRecords = [
   seniorRightConeVolumeTopic,
   seniorRightConeSurfaceAreaTopic,
   seniorSphereVolumeTopic,
+  seniorSphereSurfaceAreaTopic,
   seniorRegularTriangularPrismTopic,
   seniorRegularTetrahedronTopic,
   seniorQuadraticSecantTangentDerivativeTopic,
