@@ -1,9 +1,9 @@
 ## 已发布并完成线上验证：两次公平硬币投掷中的独立事件
 新增 `senior-independent-events-coin-tosses` 与专属 SVG：假设两次投掷公平且独立，枚举 Ω={HH, HT, TH, TT}；A 为首掷正面、B 为次掷正面，P(A)=P(B)=1/2，P(A∩B)=1/4=P(A)P(B)，P(B|A)=1/2。播放只浏览并高亮四个既有结果，不是实际投掷或实测频率。有限对照上一批 3 红 2 蓝不放回抽球：首红 A、次蓝 B 时 P(B|A)=1/2 而 P(B)=2/5，二者依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 主题为 `draft`、`lastReviewed=null`；教材版本/年级映射、教师或学科人工审核、真机触控及读屏检查未完成。全项目 98 条结构化记录，其中高中数学 14 条。
-最终验收：严格 TypeScript 通过；Vitest 171 文件、1069/1069 通过；`VITE_BASE_PATH=/ npm run build` 成功；完整根路径生产预览 Chromium E2E 401/401 通过，本专题 6/6 通过。构建保留既有 Zod 注释和大分块警告。
+最终验收：严格 TypeScript 通过；Vitest 171 文件、1069/1069 通过；`VITE_BASE_PATH=/ npm run build` 成功；完整根路径生产预览 Chromium E2E 405/405 通过。本专题基础专项 6/6，新增键盘/窄屏维护专项 4/4（320–414px 页面溢出、动画舞台滚动、进度键盘操作及播放暂停重置）；维护批次未改应用逻辑或公式。构建保留既有 Zod 注释和大分块警告。
 功能提交 `df08684ad0982b6abf935e019bac332eb3cb70a3` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages **Production** 部署 ID `c3b3ca53-ee42-488a-a3f1-1f89cc5caff5`，环境 Production、分支 `main`、源提交 `df08684`；正式主题页 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-independent-events-coin-tosses)，[部署别名主题页](https://c3b3ca53.mathphysics-3d.pages.dev/#/topic/senior-independent-events-coin-tosses)。正式域名和别名线上 Chromium 专项各 6/6 通过、0 失败；两端 HTML、主 JS、独立事件动画 JS 六次 GET 均 HTTP 200，SHA-256 均匹配本地 Production 构建：HTML `521a98e8c07e7fadd2a01c5f4e64d6d5232266dd801d35d4fc2134182d3eeb15`；主 JS `7b689ffdf07dc87f9a3c4016ad23ff31d24685c6d9d10455c00e3a4e34ad999d`；动画 JS `9f9f39316092f0d37efa1e17a5dde07c567469476d855663f9ed6b78ea14ccf5`。
-下一有界批次拟为该独立事件主题的键盘和窄屏回归增强，不新增主题。
+该独立事件主题的键盘和窄屏回归增强已完成；未增加主题或变更数学模型。
 
 ## 已发布：高中数学无放回抽球条件概率（Production 已验证）
 新增 `senior-conditional-probability-urn` 与专属 SVG 动画：3 个可区分红球、2 个可区分蓝球，随机依次不放回抽两球；20 个等可能有序结果中，首红条件空间有 12 项，首红次蓝有 6 项，故 `P(B|A)=P(A∩B)/P(A)=6/12=1/2`。切换为首蓝条件时动态呈现 `2/8=1/4`。OpenStax Introductory Statistics 2e §§3.1、3.3 用于核对条件概率定义与乘法规则；3 红 2 蓝枚举为项目自行构造的例子，不声称来自教材。主题仍为 `draft`、`lastReviewed=null`，教材映射与学科人工审核未完成。
