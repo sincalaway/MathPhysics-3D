@@ -1,3 +1,11 @@
+## 最新 Production 草稿动画：双曲线焦点—准线距离比 SVG
+
+对应专题 ID：`senior-hyperbola-focus-directrix-eccentricity`。新增懒加载 `HyperbolaFocusDirectrixAnimation` 专属 SVG，仅展示原点中心、坐标轴平行的水平/竖直标准双曲线。可切换实轴方向和左右/上下分支，调整半实轴 `a`、离心率 `e>1` 与点 P 参数；根据分支配对绘制焦点、准线、垂足，实时读取 `PF`、`PD`、`PF/PD=e`，并显示标准式及准线 `x=±a/e` 或 `y=±a/e`。动画参数 t 只表示曲线上的讲解点，不是时间或物理运动。
+
+交互/可访问性验收包括方向与分支切换、参数更新、进度键盘、播放/暂停/重置、SVG accessible name/说明、练习及 320px 窄屏下页面无横向溢出、动画舞台可聚焦并支持方向键横移。严格 TypeScript、全量 Vitest 211 文件/1227 项（1227/1227）、本地专题 Chromium 6/6、完整根路径 Production 预览 Chromium 500/500、根路径 Production 构建通过。保留既有 Zod 注释提示和 >500 kB 分块警告。主题为 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材映射、真机触控及读屏验收尚未完成。
+
+源码提交 `ffe61bda8f2f0ad6a2fd2101fe026f9464313bc9` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `ffe61bd`，部署 ID `3c1b4f39-baad-4bef-b784-6eb9a460adcd`。正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-focus-directrix-eccentricity)；部署别名：[链接](https://3c1b4f39.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-focus-directrix-eccentricity)。正式域名与部署别名线上 Chromium 专项各 6/6、0 失败；两端 HTML、入口 JS、双曲线动画 JS 六次 GET 均 HTTP 200 且 SHA-256 匹配本地根路径 Production 构建：HTML `e0868a5e4eabd33b8a7e8ef0f762e5319209d619bb158442abb43c5a38f00d69`；入口 JS `9e5c91536993df9a25c2740a1867cdadbc5c3170ff6c78f166f8b4a0495eb15f`；动画 JS `42f33640417a30c32276388b7dd2a8d23f1a320244e23079ad138504ce90a482`。
+
 ## 最新已发布 Production 草稿动画：高中数学标准双曲线离心率 SVG
 
 对应专题 ID：`senior-hyperbola-eccentricity`。新增懒加载 `HyperbolaEccentricityAnimation` 专属 SVG，仅展示原点中心、水平或竖直实轴的标准双曲线。舞台切换实轴方向、调节半实轴 `a` 和目标比 `b/a`，同步绘制两支曲线、焦点、渐近线、标准方程、`c²=a²+b²` 以及 `e=c/a=√(1+(b/a)²)>1` 和反算 `b/a=√(e²−1)`。比值只提供有限交互示例，数学定义域为所有正数且没有有限上界。动画为确定性几何演示，不采样或模拟物理运动。

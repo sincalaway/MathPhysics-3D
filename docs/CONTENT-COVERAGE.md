@@ -1,3 +1,11 @@
+## 最新 Production 草稿专题覆盖记录：双曲线焦点—准线距离比与离心率
+
+新增 `senior-hyperbola-focus-directrix-eccentricity`。范围仅限原点中心、坐标轴平行的水平/竖直标准双曲线：`PF/PD=e=c/a>1`，水平准线 `x=±a²/c=±a/e`，竖直准线 `y=±a²/c=±a/e`。分支焦点和准线须配对；本专题证明右支，再由对称与交换坐标覆盖其他方向和分支。来源：[OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)、[OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates)、[OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。主题保持草稿，教材模块/年级映射与学科审核待核；不纳入极坐标、平移/旋转或轨道力学。
+
+覆盖核验：Vite 注册表 **118/118 个唯一 ID**，高中数学 34 条；结构化覆盖索引本条加入后为 **111/118**，仍未列入 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、Vitest 211 文件/1227 项（1227/1227）、本地专题 E2E 6/6、完整根路径 Production 预览 E2E 500/500、根路径 Production 构建通过；保留既有 Zod 注释提示和 >500 kB 分块警告。
+
+源码提交 `ffe61bda8f2f0ad6a2fd2101fe026f9464313bc9` 已推送授权公开 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `ffe61bd`、部署 ID `3c1b4f39-baad-4bef-b784-6eb9a460adcd`。正式专题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-focus-directrix-eccentricity)；部署别名：[链接](https://3c1b4f39.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-focus-directrix-eccentricity)。两端线上 Chromium 专项各 6/6、0 失败；两端 HTML、入口 JS、动画 JS 六次 GET 均 HTTP 200 且 SHA-256 匹配本地 Production 构建：HTML `e0868a5e4eabd33b8a7e8ef0f762e5319209d619bb158442abb43c5a38f00d69`；入口 JS `9e5c91536993df9a25c2740a1867cdadbc5c3170ff6c78f166f8b4a0495eb15f`；专题动画 JS `42f33640417a30c32276388b7dd2a8d23f1a320244e23079ad138504ce90a482`。
+
 ## 最新已发布 Production 草稿专题覆盖记录：原点中心标准双曲线离心率与半轴比
 
 新增 `senior-hyperbola-eccentricity`。范围限定为原点中心、实轴/共轭轴平行坐标轴的水平或竖直标准双曲线。由 `c²=a²+b²` 与 `e=c/a` 得 `e=√(1+(b/a)²)>1`，反算 `b/a=√(e²−1)`；数学定义域 `b/a>0`，没有有限上界，动画示例不代表定义域。来源：[OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola) 核对标准式及焦点关系；[OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections) 核对离心率定义和 `e>1`。关系式由项目结合来源推导；不声称中国教材映射或人工学科审核，主题保持 `draft`、`lastReviewed=null`。
@@ -666,6 +674,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-complex-plane` | 复数的代数形式与复平面 | 高中数学主题；教材模块与年级待核 | `i²=−1`；`z=a+bi`；`Re(z)=a`、`Im(z)=b`；`z̄=a−bi`；`|z|=√(a²+b²)` | 草稿 | 复平面点、共轭点与模长联动；虚部是系数 b；−5 至 5 仅为演示范围；1 道练习 |
 | `senior-ellipse-standard-form` | 椭圆标准方程与焦点 | 高中数学主题；模块与年级待核 | `x²/a²+y²/b²=1` 或 `x²/b²+y²/a²=1`；`c²=a²−b²` | 草稿 | 专属 SVG；水平/竖直方向、焦点及距离和；参数范围仅为示例 |
 | `senior-ellipse-eccentricity` | 椭圆离心率与扁圆程度 | 高中数学主题；教材模块与年级待核 | `e=c/a=√(1−(b/a)²)`；`0≤e<1` | 草稿 | 固定中心与水平长轴的标准椭圆；专属 SVG 联动轴比、焦点、焦距和离心率；轴比选项为演示值；1 道练习 |
+| `senior-hyperbola-focus-directrix-eccentricity` | 双曲线焦点—准线距离比与离心率 | 高中数学主题；教材模块与年级待核 | `PF/PD=e=c/a>1`；`x=±a/e` 或 `y=±a/e` | 草稿 | 原点中心、坐标轴平行标准双曲线；分支与对应焦点/准线配对；专属 SVG、方向/分支/a/e/t 交互；Vitest 1227/1227、完整预览 E2E 500/500、本地及正式/别名专题各 6/6；两端关键资源均 HTTP 200 且哈希匹配；Production 部署 `3c1b4f39-baad-4bef-b784-6eb9a460adcd`；学科审核与教材映射待核 |
 | `senior-hyperbola-standard-form` | 双曲线标准方程与焦点 | 高中数学主题；模块与年级待核 | `x²/a²−y²/b²=1` 或 `y²/a²−x²/b²=1`；`c²=a²+b²` | 草稿 | 专属 SVG；分支、焦点、渐近线及距离差；参数范围仅为示例 |
 | `senior-parabola-standard-form` | 抛物线标准方程与焦点 | 高中数学主题；模块与年级待核 | `y²=4px` 或 `x²=4py`；焦点参数为 p | 草稿 | 专属 SVG；仅原点顶点、向右/向上开口及等距关系 |
 | `senior-quadratic-secant-tangent-derivative` | 二次函数割线、切线与导数 | 高中数学主题；模块与年级待核 | `f(x)=x²`；差商 `2a+h`；`f′(a)=2a` | 草稿 | 专属 SVG 展示 h 趋近 0、割线到切线；h=0 不计算差商 |

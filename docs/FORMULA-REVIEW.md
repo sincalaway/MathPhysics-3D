@@ -1,3 +1,21 @@
+## 最新 Production 草稿公式复核：双曲线焦点—准线距离比与离心率
+
+对应专题 ID：`senior-hyperbola-focus-directrix-eccentricity`。
+
+本专题仅讨论中心在原点、坐标轴平行的水平或竖直标准双曲线，`a>0、b>0`，焦距参数 `c=√(a²+b²)`，离心率 `e=c/a>1`。水平双曲线的准线为 `x=±a²/c=±a/e`；竖直双曲线把坐标互换，准线为 `y=±a²/c=±a/e`。每个分支必须配对本支同侧焦点和准线。
+
+以水平右支为例，`P=(x,y)` 满足 `x²/a²−y²/b²=1`、`x≥a`，对应 `F=(c,0)` 与 `x=a/e`，故 `PD=x−a/e`。由 `y²=(b²/a²)(x²−a²)` 和 `c²=a²+b²`：
+
+`PF²=(x−c)²+y²=(c²/a²)x²−2cx+a²=(ex−a)²`。
+
+因为 `x≥a` 且 `e>1`，`PF=ex−a=e(x−a/e)=e·PD`，于是 `PF/PD=e`。左支由关于 y 轴的对称得到；竖直双曲线交换 x、y 即得同一关系。注意 `D` 是 P 到对应准线的垂足，不能任意替换成另一支焦点或准线。
+
+概念与标准关系核对来源：[OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)（焦点—准线距离比、`e=c/a`、双曲线准线位置）、[OpenStax College Algebra 2e §8.5](https://openstax.org/books/college-algebra-2e/pages/8-5-conic-sections-in-polar-coordinates)（一般定义）与 [OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)（原点中心标准式与焦点关系）。坐标证明为项目推导；不声称中国教材映射或人工学科审核，`reviewStatus: 'draft'`、`lastReviewed: null`。不扩展极坐标、平移/旋转双曲线、一般二次曲线或轨道力学。
+
+复核记录：严格 TypeScript、全量 Vitest 211 个文件/1227 项（1227/1227）、本地专题 E2E 6/6、完整根路径 Production 预览 Chromium E2E 500/500、根路径 Production 构建均通过。注册表 118 个唯一 ID、覆盖索引 111/118；保留既有 Zod 注释提示及 >500 kB 分块警告。
+
+源码提交 `ffe61bda8f2f0ad6a2fd2101fe026f9464313bc9` 已推送授权公开 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `ffe61bd`、部署 ID `3c1b4f39-baad-4bef-b784-6eb9a460adcd`；正式域名与部署别名线上 Chromium 专项各 6/6、0 失败。两端 HTML、入口 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 匹配本地根路径 Production 构建：HTML `e0868a5e4eabd33b8a7e8ef0f762e5319209d619bb158442abb43c5a38f00d69`；入口 JS `9e5c91536993df9a25c2740a1867cdadbc5c3170ff6c78f166f8b4a0495eb15f`；专题动画 JS `42f33640417a30c32276388b7dd2a8d23f1a320244e23079ad138504ce90a482`。
+
 ## 最新已发布 Production 草稿公式复核：原点中心标准双曲线离心率与半轴比
 
 对应专题 ID：`senior-hyperbola-eccentricity`。
