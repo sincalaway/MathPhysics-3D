@@ -1,3 +1,19 @@
+## 最新已发布 Production 草稿公式复核：原点中心标准双曲线离心率与半轴比
+
+对应专题 ID：`senior-hyperbola-eccentricity`。
+
+只讨论中心在原点、实轴与共轭轴分别平行于坐标轴的两种标准双曲线：水平 `x²/a²−y²/b²=1` 或竖直 `y²/a²−x²/b²=1`，其中半实轴 `a>0`、半共轭轴 `b>0`。两种方向均有焦点到中心距离 `c` 满足 `c²=a²+b²`，离心率按定义为 `e=c/a`。令 `r=b/a>0`，则 `e²=c²/a²=1+r²`，取正平方根得
+
+`e=√(1+(b/a)²)>1`，且 `b/a=√(e²−1)`。
+
+反算式的输入域是 `e>1`；`b/a` 可任意增大，没有有限上界。`r→0+` 时 `e→1+`，但任何非退化 `b>0` 都使 `e>1`。同比例缩放 `a、b、c` 不改变 `e`；切换水平/竖直实轴只交换方程变量，不改变焦距关系。动画滑块所覆盖的有限示例值不限制公式域。
+
+标准双曲线范围、焦点与 `c²=a²+b²` 参考 [OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)；离心率定义 `e=c/a` 和双曲线 `e>1` 参考 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)。两来源用于定义和标准关系核对；`e=√(1+(b/a)²)` 与反算式由项目联立推导，不称为来源逐字原式。主题保持 `draft`、`lastReviewed=null`；不声称中国教材映射或人工学科审核。本专题不涉及平移/旋转双曲线、准线、一般二次曲线配方或轨道力学。
+
+复核记录：严格 TypeScript、全量 Vitest 208 个文件/1215 项（1215/1215）、本地专题 Chromium E2E 6/6、完整根路径 Production 预览 Chromium E2E 494/494 与根路径 Production 构建均通过。保留既有 Zod 注释提示与 >500 kB 分块警告；注册表 117 个唯一 ID，覆盖归档 110/117，仍有 7 个既有 ID 未列入。
+
+源码提交 `9ecd87fe94632a2c9d15b7c91a2b78ee8035aab0` 已推送授权公开 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `9ecd87f`、部署 ID `fa81c38e-39a9-481f-9f3b-fabf25c2a1b3`；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity)，部署别名 [链接](https://fa81c38e.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity)。正式域名与别名线上 Chromium 专项各 6/6、0 失败。两端 HTML、入口 JS、双曲线动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建一致：HTML `eca36f3a42690a21c4d10811f58ffe97d5267242295cd1ec4595d244c0755a2d`；入口 JS `e63fc404d85156c8444975d943c726d5634844faa094640a57f1f97b34ce515c`；动画 JS `2d8a49c5ab5937f6dc1bc067a796d7708288fb50da072160b89365b24560c485`。
+
 ## 最新已发布 Production 草稿公式复核：三次独立公平抛硬币正面次数的累积分布函数
 
 对应专题 ID：`senior-three-fair-coin-heads-cumulative`。

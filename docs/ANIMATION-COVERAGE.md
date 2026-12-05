@@ -1,3 +1,11 @@
+## 最新已发布 Production 草稿动画：高中数学标准双曲线离心率 SVG
+
+对应专题 ID：`senior-hyperbola-eccentricity`。新增懒加载 `HyperbolaEccentricityAnimation` 专属 SVG，仅展示原点中心、水平或竖直实轴的标准双曲线。舞台切换实轴方向、调节半实轴 `a` 和目标比 `b/a`，同步绘制两支曲线、焦点、渐近线、标准方程、`c²=a²+b²` 以及 `e=c/a=√(1+(b/a)²)>1` 和反算 `b/a=√(e²−1)`。比值只提供有限交互示例，数学定义域为所有正数且没有有限上界。动画为确定性几何演示，不采样或模拟物理运动。
+
+交互与可访问性验收包括水平/竖直切换、参数变化、整体缩放不改变 `e`、Home/End 与方向键进度、播放/暂停/重置、练习、SVG 读数及 320px 窄屏页面无横向溢出和动画舞台键盘横移。严格 TypeScript、全量 Vitest 208 文件/1215 项（1215/1215）、本地专题 Chromium 6/6、完整根路径 Production 预览 E2E 494/494、根路径 Production 构建均通过。构建保留既有 Zod 注释提示与 >500 kB 分块警告。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控和读屏验收尚未完成。
+
+源码提交 `9ecd87fe94632a2c9d15b7c91a2b78ee8035aab0` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `9ecd87f`、部署 ID `fa81c38e-39a9-481f-9f3b-fabf25c2a1b3`，上传 121、复用 70。正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity) 与[部署别名](https://fa81c38e.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity)线上 Chromium 专项各 6/6、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建匹配：HTML `eca36f3a42690a21c4d10811f58ffe97d5267242295cd1ec4595d244c0755a2d`；主 JS `e63fc404d85156c8444975d943c726d5634844faa094640a57f1f97b34ce515c`；双曲线动画 JS `2d8a49c5ab5937f6dc1bc067a796d7708288fb50da072160b89365b24560c485`。
+
 ## 最新已发布 Production 草稿动画：高中数学三次独立公平抛硬币正面次数 CDF SVG
 
 对应专题 ID：`senior-three-fair-coin-heads-cumulative`。新增懒加载 `ThreeFairCoinHeadsCumulativeAnimation` 专属 SVG，确定性展示 8 个有序硬币结果，按正面数 `X=0、1、2、3` 聚合，并列出各跳跃的累计样本数 `1、4、7、8` 与精确 CDF 值 `1/8、1/2、7/8、1`。舞台同时提供全部五个实数区间：`x<0`、`0≤x<1`、`1≤x<2`、`2≤x<3`、`x≥3`。动画不模拟真实投掷或显示实测频率；进度只代表讲解状态。

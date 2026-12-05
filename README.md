@@ -1,3 +1,11 @@
+## 最新已发布 Production 草稿专题：双曲线离心率与半轴比关系
+
+新增 `senior-hyperbola-eccentricity`，限定原点为中心、实轴和共轭轴分别平行坐标轴的水平/竖直标准双曲线。令半实轴 `a>0`、半共轭轴 `b>0`、焦距参数 `c>0`，由 `c²=a²+b²` 与定义 `e=c/a` 得 `e=√(1+(b/a)²)>1`，反算为 `b/a=√(e²−1)`。公式定义域为任意 `b/a>0`，没有有限上界；动画滑块范围仅为示例。教材核对来源：[OpenStax Precalculus 2e §10.2](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola) 与 [OpenStax Calculus Volume 2 §7.5](https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections)。主题保持 `draft`、`lastReviewed=null`，不声称中国教材映射或人工学科审核。
+
+专属懒加载 SVG 可切换水平/竖直实轴、改变 `b/a` 和 `a`，展示焦点、标准方程、`c` 与 `e`；支持播放、暂停、重置、键盘进度、练习及 320px 窄屏键盘浏览。严格 TypeScript、Vitest 208 个文件/1215 项（1215/1215）、本地专题 E2E 6/6、完整根路径 Production 预览 E2E 494/494、根路径 Production 构建均通过；保留既有 Zod 注释提示及 >500 kB 分块警告。注册表 117 个唯一主题 ID，覆盖归档 110/117，仍有 7 个既有 ID 未列入：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。
+
+源码提交 `9ecd87fe94632a2c9d15b7c91a2b78ee8035aab0` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `9ecd87f`，部署 ID `fa81c38e-39a9-481f-9f3b-fabf25c2a1b3`；本次上传 121 个文件、复用 70 个。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity)；部署别名：[fa81c38e.mathphysics-3d.pages.dev](https://fa81c38e.mathphysics-3d.pages.dev/#/topic/senior-hyperbola-eccentricity)。两端线上 Chromium 专项各 6/6、0 失败。两端 HTML、入口 JS、双曲线动画 JS 共六次 GET 全部 HTTP 200，SHA-256 均匹配本地根路径 Production 构建：`index.html` `eca36f3a42690a21c4d10811f58ffe97d5267242295cd1ec4595d244c0755a2d`；`assets/index-DFxCay23.js` `e63fc404d85156c8444975d943c726d5634844faa094640a57f1f97b34ce515c`；`assets/HyperbolaEccentricityAnimation-BcrfNvDk.js` `2d8a49c5ab5937f6dc1bc067a796d7708288fb50da072160b89365b24560c485`。
+
 ## 最新已发布 Production 草稿专题：高中数学三次独立公平抛硬币正面次数的累积分布函数
 
 新增 `senior-three-fair-coin-heads-cumulative`，固定三次相互独立的公平抛掷（`n=3、p=1/2`）。八个等可能有序结果 `HHH、HHT、HTH、THH、HTT、THT、TTH、TTT` 按正面数 `X=0、1、2、3` 分组，概率为 `1/8、3/8、3/8、1/8`。定义 `F_X(x)=P(X≤x)`，则 `x<0` 时为 0，`0≤x<1` 时为 `1/8`，`1≤x<2` 时为 `1/2`，`2≤x<3` 时为 `7/8`，`x≥3` 时为 1；这是右连续阶梯，整数端点取到该点的概率质量，不把 `≤` 写成 `<`。
