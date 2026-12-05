@@ -1,0 +1,71 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorHypergeometricUrnRedCountVarianceTopic: Topic = {
+  id: 'senior-hypergeometric-urn-red-count-variance',
+  title: '无放回抽球红球数的方差与标准差',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 固定超几何分布的离散程度',
+  formulaLatex: '\\operatorname{Var}(X)=\\sum_{x=0}^{2}(x-\\frac{6}{5})^2P(X=x)=\\frac{9}{25}=0.36,\\quad \\sigma_X=\\sqrt{\\operatorname{Var}(X)}=\\frac{3}{5}=0.6',
+  summary: '沿用固定 3 红 2 蓝、均匀无放回抽 2 球的红球数分布，以均值 6/5 计算平方离差加权和，得到理论方差 9/25=0.36、标准差 3/5=0.6 个红球；不推广其他总体或抽样量。',
+  variables: [
+    { symbol: 'X', name: '抽出的两球中红球数量', unit: '个' },
+    { symbol: 'x', name: '红球数随机变量的可能取值', unit: '个' },
+    { symbol: 'P(X=x)', name: '红球数恰为 x 的理论概率', unit: '无量纲' },
+    { symbol: 'E(X)', name: '红球数随机变量的理论均值', unit: '个' },
+    { symbol: 'Var(X)', name: '红球数随机变量的理论方差', unit: '红球数²' },
+    { symbol: 'σₓ', name: '红球数随机变量的理论标准差', unit: '个红球' },
+  ],
+  conditions: [
+    '每次实验都从固定的 3 个可区分红球和 2 个可区分蓝球中，均匀无放回抽取 2 球；只记录两球中红球数量 X。',
+    '沿用前置分布：X=0、1、2 的概率分别为 1/10、6/10、3/10，均值为 E(X)=6/5；同一实验内两次抽取不独立。',
+    '离散方差按 Var(X)=Σ(x−E(X))²P(X=x) 计算，标准差为非负平方根 σₓ=√Var(X)。',
+    '固定分布的方差为 9/25=0.36（红球数²），标准差为 3/5=0.6 个红球；0.6 不是单次抽取的红球数，单次 X 仍只能为 0、1 或 2。',
+    '本主题单独讨论方差与标准差；总体组成与抽取量固定，不实现通用参数计算器，不扩展其他总体、参数公式或抽样估计。',
+    '教材版本、年级及模块映射和人工学科审核未完成；本主题保持草稿状态。',
+  ],
+  derivation: [
+    '沿用前置主题的固定分布：P(X=0)=1/10、P(X=1)=6/10、P(X=2)=3/10；期望值 E(X)=6/5。',
+    '按离散方差定义逐项计算平方离差贡献：X=0 时 (0−6/5)²×1/10=36/250；X=1 时 (1−6/5)²×6/10=6/250；X=2 时 (2−6/5)²×3/10=48/250。',
+    '把三个非负贡献相加：Var(X)=(36+6+48)/250=90/250=9/25=0.36（红球数²）。',
+    '标准差是方差的非负平方根：σₓ=√(9/25)=3/5=0.6 个红球。',
+    '期望值和标准差都可以是非整数理论量，不代表单次抽球结果；本模型单次红球数仅可能为 0、1、2。',
+  ],
+  parameters: [],
+  animationType: 'senior-hypergeometric-urn-red-count-variance-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '从 3 红 2 蓝的袋中无放回抽 2 球，红球数 X 的方差与标准差分别是多少？',
+    answer: 'Var(X)=9/25；σₓ=3/5',
+    explanation: 'E(X)=6/5。平方离差贡献为 36/250、6/250、48/250，合计 Var(X)=90/250=9/25；开平方得 σₓ=3/5。',
+  }],
+  exercises: [{
+    id: 'senior-hypergeometric-urn-red-count-variance-1',
+    prompt: '同样从 3 红 2 蓝的袋中无放回抽取 2 球，红球数 X 的理论方差是多少？请输入最简分数。',
+    answer: '9/25',
+    explanation: '沿用均值 6/5 与概率 1/10、6/10、3/10：Var(X)=36/250+6/250+48/250=90/250=9/25。',
+  }],
+  relatedTopics: ['senior-hypergeometric-urn-red-count', 'senior-hypergeometric-urn-red-count-expected-value', 'senior-two-fair-dice-sum-variance'],
+  curriculumTags: ['概率与统计', '离散随机变量', '方差', '标准差', '超几何分布', '无放回抽样'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对'],
+  sources: [
+    {
+      label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
+      url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html',
+      note: '仅作普通高中课程框架背景，不证明本主题的具体年级、教材版本或模块映射。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.2 Mean or Expected Value and Standard Deviation',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation',
+      note: '核对离散分布逐项计算平方离差乘概率、求和后开平方得到标准差的定义；本例数值按固定分布计算。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 4.5 Hypergeometric Distribution',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution',
+      note: '核对有限两组总体无放回抽样、抽取不独立及 X 表示关注类别个数；本主题沿用项目已验证的固定 3 红 2 蓝分布。',
+    },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

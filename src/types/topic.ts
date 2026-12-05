@@ -54,6 +54,7 @@ export const AnimationTypeSchema = z.enum([
   'negative-binomial-second-head-2d',
   'senior-hypergeometric-urn-red-count-2d',
   'senior-hypergeometric-urn-red-count-expected-value-2d',
+  'senior-hypergeometric-urn-red-count-variance-2d',
   'fair-die-expected-value-2d',
   'fair-die-variance-standard-deviation-2d',
   'fair-two-dice-sum-distribution-2d',

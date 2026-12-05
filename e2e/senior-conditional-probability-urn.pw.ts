@@ -11,10 +11,10 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('无放回抽球条件概率动画区域不可达');
 }
 
-test('首页统计为 111 条主题和 27 条高中数学，能打开条件概率草稿', async ({ page }) => {
+test('首页统计为 112 条主题和 28 条高中数学，能打开条件概率草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('111');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('27');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('112');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('28');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '无放回抽球的条件概率', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

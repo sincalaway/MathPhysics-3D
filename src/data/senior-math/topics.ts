@@ -17,6 +17,7 @@ import { seniorGeometricFirstHeadTopic } from './geometric-first-head.topic';
 import { seniorNegativeBinomialSecondHeadTopic } from './negative-binomial-second-head.topic';
 import { seniorHypergeometricUrnRedCountTopic } from './hypergeometric-urn-red-count.topic';
 import { seniorHypergeometricUrnRedCountExpectedValueTopic } from './hypergeometric-urn-red-count-expected-value.topic';
+import { seniorHypergeometricUrnRedCountVarianceTopic } from './hypergeometric-urn-red-count-variance.topic';
 import { seniorDieExpectedValueTopic } from './die-expected-value.topic';
 import { seniorDieVarianceStandardDeviationTopic } from './die-variance-standard-deviation.topic';
 import { seniorTwoFairDiceSumDistributionTopic } from './two-fair-dice-sum-distribution.topic';
@@ -177,6 +178,7 @@ const seniorMathTopicRecords = [
   seniorNegativeBinomialSecondHeadTopic,
   seniorHypergeometricUrnRedCountTopic,
   seniorHypergeometricUrnRedCountExpectedValueTopic,
+  seniorHypergeometricUrnRedCountVarianceTopic,
   seniorDieExpectedValueTopic,
   seniorDieVarianceStandardDeviationTopic,
   seniorTwoFairDiceSumDistributionTopic,
