@@ -1,3 +1,8 @@
+## 已实现并测试：高中数学抛物线标准方程与焦点（Production 待发布）
+新增 `senior-parabola-standard-form` 草稿主题（源码：`src/data/senior-math/parabola.topic.ts`）。范围限定为顶点在原点、`p>0` 的标准位置：`y²=4px` 时焦点为 `(p,0)`、准线为 `x=-p`；`x²=4py` 时焦点为 `(0,p)`、准线为 `y=-p`。定义为抛物线上任一点到焦点与准线等距。有限参数、图窗和两种正向开口仅为示教范围，不限制一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`，教材映射/教师学科人工审核待完成；自动测试不能替代真机触控及读屏检查。
+
+覆盖索引复核：源码主题 ID 与本覆盖归档当前均为 92/92，一一匹配，无缺项或额外项。当前全项目 92 条结构化记录，其中高中数学 8 条；模型组件专题 17/17。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过；Cloudflare Pages Production 尚待发布。教材映射、教师/学科审核、真机触控和读屏仍待完成。下一有界专题拟为二次函数 y=x² 的割线、切线与导数。
+
 ## 已发布：高中数学双曲线标准方程与焦点
 新增 `senior-hyperbola-standard-form` 草稿主题（源码：`src/data/senior-math/hyperbola.topic.ts`）。覆盖中心在原点、实轴/共轭轴平行坐标轴的标准位置双曲线：水平式 `x²/a²−y²/b²=1`、竖直式 `y²/a²−x²/b²=1`，其中 `a>0`、`b>0`、`c²=a²+b²`；焦点分别位于 `(±c,0)` 或 `(0,±c)`，渐近线分别为 `y=±(b/a)x` 或 `y=±(a/b)x`，每一支满足 `|PF₁−PF₂|=2a`。动画将 a、b 取 1–5 的整数并绘制有限曲线片段，这些是可视化范围而非一般定义限制。数学来源为 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`，教材映射与教师/学科人工审核待核；自动测试不代替人工学科审核。
 

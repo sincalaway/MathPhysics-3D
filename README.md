@@ -1,3 +1,7 @@
+## 已实现并测试：高中数学抛物线标准方程与焦点（Production 待发布）
+新增 `senior-parabola-standard-form` 草稿主题及专属二维 SVG 交互：限定顶点在原点、`p>0` 的标准位置，仅演示水平向右与竖直向上开口。水平式 `y²=4px` 的焦点为 `(p,0)`、准线为 `x=-p`；竖直式 `x²=4py` 的焦点为 `(0,p)`、准线为 `y=-p`。抛物线按到焦点与准线等距定义，动画参数范围和图窗仅为示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)，不用于中国教材年级映射。主题仍为 `draft`、`lastReviewed=null`；教材映射与教师、学科人工审核待完成，自动测试不能替代真机触控及读屏检查。
+当前全项目 92 条结构化记录，其中高中数学 8 条；源码主题 ID 与覆盖档案已核对为 92/92，无缺项或额外项。模型组件专题 17/17。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6，以及完整根路径生产预览 E2E 356/356 均通过；构建保留既有大分块体积警告。Cloudflare Pages Production 尚待发布。发布后继续下一有界专题“二次函数 y=x² 的割线、切线与导数”，不声称完成教材/年级映射；真机触控、读屏和教师/学科审核仍待完成。
+
 ## 已发布：高中数学双曲线标准方程与焦点
 新增 `senior-hyperbola-standard-form` 草稿主题及专属二维 SVG 交互：独立调节半实轴 a、半共轭轴 b，在水平/竖直标准位置间切换，观察双曲线分支、渐近线、焦点与焦点距离差。主题源码为 `src/data/senior-math/hyperbola.topic.ts`；数学关系参考 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)，该来源不用于中国教材年级映射。教材模块/年级映射及教师、学科人工审核仍待核，自动测试不代替人工学科审核。
 

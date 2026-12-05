@@ -38,4 +38,16 @@ describe('基础练习', () => {
     fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
     expect(screen.getByText('答对了')).toBeInTheDocument();
   });
+
+  it('坐标题提供文字键盘并接受全角括号及常用负号', () => {
+    render(<PracticeCard exercises={[{ id: 'coordinates', prompt: '写出焦点坐标', answer: '(−5,0)，(5,0)', explanation: '左右两个焦点。' }]} />);
+    const input = screen.getByRole('textbox', { name: '练习答案' });
+    expect(input).toHaveAttribute('inputmode', 'text');
+    fireEvent.change(input, { target: { value: '（-50），（50）' } });
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('再想一想')).toBeInTheDocument();
+    fireEvent.change(input, { target: { value: '（-5，0），（5，0）' } });
+    fireEvent.click(screen.getByRole('button', { name: '检查答案' }));
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });
 });

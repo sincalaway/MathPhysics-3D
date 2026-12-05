@@ -4,8 +4,9 @@ import type { Topic } from '../types/topic';
 
 type Exercise = Topic['exercises'][number];
 
-function normalizeAnswer(value: string): string {
-  return value.trim().replace(/[\s，,]/g, '').replace(/：/g, ':').toLocaleLowerCase();
+function normalizeAnswer(value: string, coordinate: boolean): string {
+  const normalized = value.trim().replace(/\s/g, '').replace(/：/g, ':').replace(/（/g, '(').replace(/）/g, ')').replace(/−/g, '-').toLocaleLowerCase();
+  return coordinate ? normalized.replace(/，/g, ',') : normalized.replace(/[，,]/g, '');
 }
 
 export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
@@ -15,7 +16,8 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
 
   const submit = (event: FormEvent<HTMLFormElement>, exercise: Exercise) => {
     event.preventDefault();
-    setChecked((current) => ({ ...current, [exercise.id]: normalizeAnswer(answers[exercise.id] ?? '') === normalizeAnswer(exercise.answer) }));
+    const coordinate = /[()（）]/.test(exercise.answer);
+    setChecked((current) => ({ ...current, [exercise.id]: normalizeAnswer(answers[exercise.id] ?? '', coordinate) === normalizeAnswer(exercise.answer, coordinate) }));
   };
 
   return (
@@ -33,7 +35,7 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
               <input
                 id={`answer-${exercise.id}`}
                 type="text"
-                inputMode={/[/:]/.test(exercise.answer) ? 'text' : 'decimal'}
+                inputMode={/[/:()（）]/.test(exercise.answer) ? 'text' : 'decimal'}
                 autoComplete="off"
                 value={answers[exercise.id] ?? ''}
                 onChange={(event) => {
@@ -43,7 +45,7 @@ export function PracticeCard({ exercises }: { exercises: Exercise[] }) {
                 }}
                 aria-label="练习答案"
                 aria-invalid={result === false}
-                placeholder="输入比、数字或分数"
+                placeholder="输入数字、坐标、比或分数"
               />
               <button type="submit" className="practice-submit">检查答案</button>
             </div>

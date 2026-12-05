@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { juniorMathTopics } from '../data/junior-math/topics';
+import { seniorParabolaStandardFormTopic } from '../data/senior-math/parabola.topic';
 import { FormulaView } from './FormulaView';
 
 describe('FormulaView', () => {
@@ -18,5 +19,12 @@ describe('FormulaView', () => {
       expect(container.querySelector('.katex-error'), topic.id).not.toBeInTheDocument();
       unmount();
     }
+  });
+
+  it('抛物线标准方程的 LaTeX 可渲染而非显示转义错误', async () => {
+    const { container } = render(<FormulaView formula={seniorParabolaStandardFormTopic.formulaLatex} />);
+    await waitFor(() => expect(container.querySelector('.katex')).toBeInTheDocument());
+    expect(container.querySelector('.katex-error')).not.toBeInTheDocument();
+    expect(container.textContent).toContain('准线');
   });
 });

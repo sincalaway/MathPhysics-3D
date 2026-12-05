@@ -535,6 +535,16 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .filter-tabs { flex-wrap: wrap; }
 .filter-tab { min-height: 36px; }
 .senior-animation-stage:focus-visible, .senior-physics-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.parabola-standard-stage { gap: 8px; }
+.parabola-directrix { stroke: #c2baff; stroke-width: 1.8; stroke-dasharray: 7 5; }
+.parabola-focus-segment { stroke: #f0c66f; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.parabola-directrix-perpendicular { stroke: #73c8ff; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.parabola-focus-point { fill: #f0c66f; stroke: #111d2c; stroke-width: 2; }
+.parabola-standard-readout { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.parabola-standard-readout > span { min-width: 0; }
+.parabola-standard-readout strong { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .parabola-standard-readout { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 470px) { .parabola-standard-stage { gap: 6px; }.parabola-standard-readout { gap: 5px; }.parabola-standard-readout strong { font-size: 10px; } }
 input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 99px; }
 @media (max-width: 760px) {
   .filter-tabs { width: 100%; justify-content: flex-start; margin-left: 0; }

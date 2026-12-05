@@ -2,6 +2,7 @@ import { TopicSchema, type Topic } from '../../types/topic';
 import { seniorComplexPlaneTopic } from './complex-plane.topic';
 import { seniorEllipseStandardFormTopic } from './ellipse.topic';
 import { seniorHyperbolaStandardFormTopic } from './hyperbola.topic';
+import { seniorParabolaStandardFormTopic } from './parabola.topic';
 import { seniorPlaneVectorDotProductTopic } from './plane-vector-dot-product.topic';
 
 const curriculumSource = {
@@ -143,6 +144,7 @@ const seniorMathTopicRecords = [
   seniorComplexPlaneTopic,
   seniorEllipseStandardFormTopic,
   seniorHyperbolaStandardFormTopic,
+  seniorParabolaStandardFormTopic,
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));

@@ -1,3 +1,8 @@
+## 已实现并测试：高中数学抛物线标准方程与焦点专属动画（Production 待发布）
+新增 `senior-parabola-standard-form` 的专属二维 SVG 动画，源码主题位于 `src/data/senior-math/parabola.topic.ts`：以 `p>0` 演示顶点在原点的水平向右 `y²=4px`（焦点 `(p,0)`、准线 `x=-p`）和竖直向上 `x²=4py`（焦点 `(0,p)`、准线 `y=-p`），联动显示参数点、焦点、准线及到焦点/准线等距关系。有限参数、图窗和两种正向开口仅为示教范围，不代表一般定义；不覆盖平移、旋转、其他开口方向或一般二次曲线。数学来源为 [OpenStax College Algebra 2e §8.3 The Parabola](https://openstax.org/books/college-algebra-2e/pages/8-3-the-parabola)。主题仍为 `draft`、`lastReviewed=null`，教材映射及教师、学科人工审核待完成，自动测试不能替代真机触控及读屏检查。
+
+当前全项目 92 条结构化记录，其中高中数学 8 条；源码主题 ID 与动画覆盖归档已核对 92/92。模型组件专题 17/17。严格 TypeScript 检查、Vitest 161 个文件/1012 项、根路径 Production 构建、抛物线本地专项 6/6 及完整根路径生产预览 E2E 356/356 均通过；Cloudflare Pages Production 尚待发布。自动化不替代真机触控、屏幕阅读器或教师/学科人工审核。下一批拟研究二次函数 y=x² 的割线、切线与导数。
+
 ## 已发布：高中数学双曲线标准方程与焦点专属动画
 新增 `senior-hyperbola-standard-form` 的专属二维 SVG 动画，源码主题位于 `src/data/senior-math/hyperbola.topic.ts`：独立调节半实轴 a 与半共轭轴 b，切换水平/竖直实轴及左/下、右/上分支，联动显示标准方程、焦点、渐近线、c 与 `|PF₁−PF₂|=2a`。动画仅绘制有限参数曲线片段；a、b 的 1–5 整数控件是演示范围，不代表一般双曲线定义。数学来源为 [OpenStax Precalculus 2e §10.2 The Hyperbola](https://openstax.org/books/precalculus-2e/pages/10-2-the-hyperbola)。主题仍为 `draft`、`lastReviewed=null`，教材映射及教师、学科人工审核待核，自动测试不代替人工学科审核。
 
