@@ -16,20 +16,22 @@ import { fairTwoSixSidedDiceSumDistribution } from '../../lib/fairTwoDiceSumDist
 import { fairTwoSixSidedDiceSumCumulativeAt, fairTwoSixSidedDiceSumCumulativeDistribution } from '../../lib/fairTwoDiceSumCumulative';
 import { fairTwoSixSidedDiceSumExpectedValueModel } from '../../lib/fairTwoDiceSumExpectedValue';
 import { fairTwoSixSidedDiceSumVarianceModel } from '../../lib/fairTwoDiceSumVariance';
+import { hypergeometricUrnRedCountDistribution } from '../../lib/hypergeometricUrnRedCount';
 
 const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html';
 
 describe('阶段四高中数学主题内容', () => {
-  it('路线列出二十四个已交付主题且不作全国统一年级映射', () => {
+  it('路线列出二十五个已交付主题且不作全国统一年级映射', () => {
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币首次正面等待时间的几何分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币第二次正面等待时间的负二项分布');
-    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法', '概率：无放回抽球的条件概率', '概率：两次公平硬币投掷中的独立事件', '概率：两次独立公平抛硬币正面次数的二项分布', '概率：三次独立公平抛硬币正面次数的二项分布', '概率：公平硬币首次正面等待时间的几何分布', '概率：公平硬币第二次正面等待时间的负二项分布', '概率：离散随机变量的期望值（公平六面骰）', '概率：离散随机变量的方差与标准差（公平六面骰）', '概率：两枚公平六面骰点数和的离散概率分布', '概率：两枚公平六面骰点数和的累积分布函数', '概率：两枚公平六面骰点数和的期望值', '概率：两枚公平六面骰点数和的方差与标准差']);
+    expect(seniorMathDirectory.firstSet).toContain('概率：3 红 2 蓝无放回抽 2 球的超几何分布');
+    expect(seniorMathDirectory.firstSet).toEqual(['三角函数：单位圆表示', '数列：等差通项与前 n 项和', '函数与模型：指数函数增长与衰减图像', '平面向量：坐标与数量积', '复数：代数形式与复平面', '圆锥曲线：椭圆标准方程与焦点', '圆锥曲线：双曲线标准方程与焦点', '圆锥曲线：抛物线标准方程与焦点', '函数与导数：二次函数割线趋近切线与导数', '概率：等可能有限样本空间与事件概率', '概率：互补事件与补事件概率', '概率：两事件的并与概率加法', '概率：无放回抽球的条件概率', '概率：两次公平硬币投掷中的独立事件', '概率：两次独立公平抛硬币正面次数的二项分布', '概率：三次独立公平抛硬币正面次数的二项分布', '概率：公平硬币首次正面等待时间的几何分布', '概率：公平硬币第二次正面等待时间的负二项分布', '概率：3 红 2 蓝无放回抽 2 球的超几何分布', '概率：离散随机变量的期望值（公平六面骰）', '概率：离散随机变量的方差与标准差（公平六面骰）', '概率：两枚公平六面骰点数和的离散概率分布', '概率：两枚公平六面骰点数和的累积分布函数', '概率：两枚公平六面骰点数和的期望值', '概率：两枚公平六面骰点数和的方差与标准差']);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
-    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法、无放回条件概率、两次公平硬币投掷中的独立事件、两次与三次独立公平抛硬币正面次数的二项分布、首次正面等待时间的几何分布、第二次正面等待时间的负二项分布、单次公平六面骰的离散随机变量期望值与方差、两骰点数和分布、累积分布函数及理论期望、两骰点数和方差与标准差）', '导数与积分基础']);
+    expect(seniorMathDirectory.laterAreas).toEqual(['圆锥曲线其余内容与立体几何', '概率与统计（已开始：等可能有限样本空间、互补事件、两事件概率加法、无放回条件概率、两次公平硬币投掷中的独立事件、两次与三次独立公平抛硬币正面次数的二项分布、首次正面等待时间的几何分布、第二次正面等待时间的负二项分布、3 红 2 蓝无放回抽 2 球的超几何红球数分布、单次公平六面骰的离散随机变量期望值与方差、两骰点数和分布、累积分布函数及理论期望、两骰点数和方差与标准差）', '导数与积分基础']);
   });
 
-  it('二十四条高中数学记录均有教育部来源并保持草稿状态', () => {
+  it('二十五条高中数学记录均有教育部来源并保持草稿状态', () => {
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -49,6 +51,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-three-fair-coin-heads-binomial',
       'senior-geometric-first-head',
       'senior-negative-binomial-second-head',
+      'senior-hypergeometric-urn-red-count',
       'senior-die-expected-value',
       'senior-die-variance-standard-deviation',
       'senior-two-fair-dice-sum-distribution',
@@ -59,6 +62,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('three-fair-coin-heads-binomial-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('geometric-first-head-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('negative-binomial-second-head-2d');
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-hypergeometric-urn-red-count-2d');
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -97,7 +101,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(arithmeticSequence(3, 2, 6)).toEqual([3, 5, 7, 9, 11, 13]);
     expect(arithmeticSequenceSum(3, 13, 6)).toBe(48);
     expect(arithmeticSequenceSum(2, 14, 5)).toBe(40);
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/8', '1/8', '5/16', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '0.0625', '1', '2', '(−4,0)，(4,0)', '(−5,0)，(5,0)', '(0,5)', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/8', '1/8', '5/16', '3/10', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('二次函数割线专题明确差商边界、极限目标与切线模型', () => {
@@ -453,6 +457,21 @@ describe('阶段四高中数学主题内容', () => {
     expect(model.standardDeviation).toBeCloseTo(Math.sqrt(35 / 6), 12);
     expect(model.standardDeviationLabel).toBe('√(35/6)');
     expect(model.outcomes.map(({ weightedContributionNumerator }) => weightedContributionNumerator)).toEqual([25, 32, 27, 16, 5, 0, 5, 16, 27, 32, 25]);
+  });
+
+  it('固定球袋红球数超几何分布按十个无序组合计数并保持草稿状态', () => {
+    const topic = seniorMathTopics.find((entry) => entry.id === 'senior-hypergeometric-urn-red-count');
+    const model = hypergeometricUrnRedCountDistribution();
+    expect(topic?.animationType).toBe('senior-hypergeometric-urn-red-count-2d');
+    expect(topic?.formulaLatex).toContain('\\binom{3}{x}');
+    expect(topic?.conditions.join(' ')).toContain('10 个无序球对等可能');
+    expect(topic?.conditions.join(' ')).toContain('不代表已核对具体教材版本');
+    expect(topic?.sources.map((source) => source.url)).toContain('https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution');
+    expect(topic?.sources.map((source) => source.url)).toContain('https://online.stat.psu.edu/stat414/Lesson07.html');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+    expect(model.totalOutcomeCount).toBe(10);
+    expect(model.outcomes.map(({ favorableCount, probabilityLabel }) => [favorableCount, probabilityLabel])).toEqual([[1, '1/10'], [6, '6/10'], [3, '3/10']]);
   });
 
   it('条件概率专题明确等可能有序无放回模型，并核对条件样本空间与来源', () => {

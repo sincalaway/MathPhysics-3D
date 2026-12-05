@@ -3,6 +3,7 @@ import { topics } from '../data/topics';
 import { TopicSchema } from '../types/topic';
 import { fairTwoSixSidedDiceSumVarianceModel } from './fairTwoDiceSumVariance';
 import { negativeBinomialSecondHeadDistribution } from './negativeBinomialSecondHead';
+import { hypergeometricUrnRedCountDistribution } from './hypergeometricUrnRedCount';
 
 describe('阶段一演示与阶段二小学知识点数据', () => {
   it('所有记录符合结构化 Schema，且 ID 唯一', () => {
@@ -82,6 +83,23 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(model.totalProbabilityLabel).toBe('15/16 + 1/16 = 1');
   });
 
+  it('固定球袋红球数超几何主题已接入Schema且概率质量准确', () => {
+    const topic = topics.find((entry) => entry.id === 'senior-hypergeometric-urn-red-count');
+    expect(topic).toMatchObject({
+      id: 'senior-hypergeometric-urn-red-count',
+      animationType: 'senior-hypergeometric-urn-red-count-2d',
+      stage: 'senior',
+      subject: 'math',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+    const model = hypergeometricUrnRedCountDistribution();
+    expect(model.outcomes.map(({ value, favorableCount, probabilityLabel }) => [value, favorableCount, probabilityLabel])).toEqual([
+      [0, 1, '1/10'], [1, 6, '6/10'], [2, 3, '3/10'],
+    ]);
+  });
+
   it('每条相关知识链接都指向已存在的知识条目', () => {
     const ids = new Set(topics.map((topic) => topic.id));
     for (const topic of topics) {
@@ -90,11 +108,11 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(108);
+    expect(topics).toHaveLength(109);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(8);
-    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(24);
+    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(25);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
       id: 'primary-map-scale',
