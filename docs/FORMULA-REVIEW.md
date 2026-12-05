@@ -1,3 +1,17 @@
+## 最新草稿公式复核：三次独立公平抛硬币正面次数的理论期望值
+
+对应专题 ID：`senior-three-fair-coin-heads-expected-value`。
+
+模型固定为三次相互独立且每次正面概率 `p=1/2` 的抛掷。沿用二项分布专题的随机变量 `X`：正面次数 `x=0、1、2、3` 的概率分别为 `1/8、3/8、3/8、1/8`，概率和为 1。按离散随机变量期望定义逐项加权：
+
+`E(X)=Σₓ xP(X=x)=0×1/8+1×3/8+2×3/8+3×1/8=0+3/8+6/8+3/8=12/8=3/2=1.5`。
+
+独立交叉核验：固定次数二项模型的均值 `μ=np`，这里 `n=3、p=1/2`，因此 `μ=3×1/2=3/2`，与概率表加权求和一致。`1.5` 是重复相同模型时的理论平均，不是单次可能的正面数（单次 `X` 只能取整数 `0、1、2、3`）；有限次数的实测平均不保证恰为期望值。本专题只覆盖固定 `n=3、p=1/2`，不推广任意参数，也不扩展方差或标准差。
+
+离散期望定义与长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定独立二项模型和 `μ=np` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般公式核对；本专题固定概率表和加权计算为项目推导，不声称来源原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+复核记录：严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188）、本专题 Chromium E2E 4/4、完整 Production 预览 E2E 478/478（0 失败）、根路径 Production 构建均通过。首轮完整 E2E 为 406 通过、72 失败，均由历史总数断言过期造成；调整旧断言后复测 478/478。注册表 114 个唯一 ID、高中数学 30 条；内容覆盖 107/114，仍有 7 个既有 ID 未列入。保留既有 Zod 注释提示及 >500kB 分块警告；正式部署、线上专项和资源哈希待核验。
+
 ## 最新草稿公式复核：高中数学两次独立公平抛硬币正面次数的方差与标准差
 
 对应专题 ID：`senior-two-fair-coin-heads-variance`。

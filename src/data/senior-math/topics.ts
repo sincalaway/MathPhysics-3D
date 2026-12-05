@@ -14,6 +14,7 @@ import { seniorIndependentEventsCoinTossesTopic } from './independent-events-coi
 import { seniorTwoFairCoinHeadsBinomialTopic } from './two-fair-coin-heads-binomial.topic';
 import { seniorTwoFairCoinHeadsVarianceTopic } from './two-fair-coin-heads-variance.topic';
 import { seniorThreeFairCoinHeadsBinomialTopic } from './three-fair-coin-heads-binomial.topic';
+import { seniorThreeFairCoinHeadsExpectedValueTopic } from './three-fair-coin-heads-expected-value.topic';
 import { seniorGeometricFirstHeadTopic } from './geometric-first-head.topic';
 import { seniorNegativeBinomialSecondHeadTopic } from './negative-binomial-second-head.topic';
 import { seniorHypergeometricUrnRedCountTopic } from './hypergeometric-urn-red-count.topic';
@@ -176,6 +177,7 @@ const seniorMathTopicRecords = [
   seniorTwoFairCoinHeadsBinomialTopic,
   seniorTwoFairCoinHeadsVarianceTopic,
   seniorThreeFairCoinHeadsBinomialTopic,
+  seniorThreeFairCoinHeadsExpectedValueTopic,
   seniorGeometricFirstHeadTopic,
   seniorNegativeBinomialSecondHeadTopic,
   seniorHypergeometricUrnRedCountTopic,

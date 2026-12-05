@@ -108,11 +108,11 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(113);
+    expect(topics).toHaveLength(114);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(8);
-    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(29);
+    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(30);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'primary-map-scale')).toMatchObject({
       id: 'primary-map-scale',

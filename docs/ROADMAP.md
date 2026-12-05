@@ -1,3 +1,10 @@
+## 最新草稿批次：三次独立公平抛硬币正面次数的理论期望值
+
+- 新增 `senior-three-fair-coin-heads-expected-value`，固定 `n=3、p=1/2`，沿用 `X=0、1、2、3` 的概率 `1/8、3/8、3/8、1/8`；加权项 `0、3/8、3/4、3/8` 相加得 `E(X)=12/8=3/2=1.5`，并以 `μ=np=3×1/2=3/2` 交叉核对。1.5 是理论长期平均，不是单次正面次数；不扩展任意参数或方差。
+- 一般离散期望参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定二项模型参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。数值由项目对固定分布推导，不声称中国教材映射或人工学科审核；主题保持 `draft`、`lastReviewed=null`。
+- 验收：严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188）、本专题 Chromium 4/4、完整根路径 Production 预览 E2E 478/478、根路径 Production 构建均通过；全量浏览器首轮 406 通过、72 失败，均为历史首页计数断言，更新后 478/478 通过。保留既有 Zod 注释位置及 >500kB 分块警告。注册表 114 个唯一 ID、高中数学 30 条；内容覆盖 107/114，仍缺 7 个旧 ID。
+- Git 推送、Cloudflare Pages Production 发布及正式域名/部署别名专项与资源 SHA-256 核验尚待完成；本批完成归档后按既有授权继续下一个有界专题。
+
 ## 最新已部署 Production 草稿专题：两次独立公平抛硬币正面次数的方差与标准差
 
 - 新增 `senior-two-fair-coin-heads-variance`，固定两次独立公平投掷 `n=2、p=1/2`。`Ω={HH,HT,TH,TT}`；正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，`E(X)=1`，三项 `(x−1)²P(X=x)` 为 `1/4、0、1/4`，故 `Var(X)=1/2`、`σ=√2/2≈0.7071`。方差和标准差是理论分布量，不是投掷实测值或单次结果；不推广其他 `n、p`。

@@ -1,0 +1,57 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorThreeFairCoinHeadsExpectedValueTopic: Topic = {
+  id: 'senior-three-fair-coin-heads-expected-value',
+  title: '三次独立公平抛硬币正面次数的理论期望值',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 固定二项分布的期望值',
+  formulaLatex: 'E(X)=\\sum_{k=0}^{3}kP(X=k)=\\frac{3}{2}=1.5',
+  summary: '固定三次独立公平抛硬币，沿用正面次数 X=0、1、2、3 的概率 1/8、3/8、3/8、1/8，逐项加权得到理论期望 3/2=1.5 次。',
+  variables: [
+    { symbol: 'X', name: '三次抛掷中出现正面的次数', unit: '次' },
+    { symbol: 'P(X=k)', name: '正面次数恰为 k 的理论概率', unit: '无量纲' },
+    { symbol: 'E(X)', name: '正面次数随机变量的理论期望值', unit: '次' },
+    { symbol: 'n', name: '固定独立试验次数', unit: 'n=3' },
+    { symbol: 'p', name: '每次出现正面的概率', unit: 'p=1/2' },
+  ],
+  conditions: [
+    '只研究固定二项模型 n=3、p=1/2：三次抛掷相互独立，每次硬币公平；不推广任意试验次数 n 或任意成功概率 p。',
+    '沿用八个等可能有序结果聚合出的分布：X=0、1、2、3 的概率依次为 1/8、3/8、3/8、1/8。',
+    '按离散期望定义 E(X)=Σₖ kP(X=k)，逐项加权得到 0×1/8+1×3/8+2×3/8+3×1/8=12/8=3/2=1.5。',
+    '二项均值公式 μ=np 给出 3×1/2=3/2，作为同一固定模型的交叉核验；不把该一般关系推广为本专题的参数计算器。',
+    '1.5 是理论长期平均，并非一次三次投掷的可能正面数；一次结果 X 只能是整数 0、1、2 或 3，动画不模拟实测投掷。',
+    '具体算例为项目基于既有分布的推导；教材版本、模块/年级映射与人工学科审核尚未完成，主题保持草稿。',
+  ],
+  derivation: [
+    '在固定 n=3、p=1/2 且各次独立的模型中，正面次数 X=0、1、2、3 的理论概率为 1/8、3/8、3/8、1/8。',
+    '根据离散随机变量期望定义，把每个可能取值乘以其概率并求和：E(X)=0×1/8+1×3/8+2×3/8+3×1/8。',
+    '四项贡献分别为 0、3/8、6/8=3/4、3/8；总和为 12/8=3/2=1.5 次。',
+    '由二项分布均值 μ=np 交叉核对：3×1/2=3/2；该结果表示长期理论平均，不表示单次一定出现 1.5 个正面。',
+  ],
+  parameters: [],
+  animationType: 'three-fair-coin-heads-expected-value-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '三次独立公平抛硬币的正面次数 X，其理论期望是多少？',
+    answer: '3/2（即 1.5）',
+    explanation: 'X=0、1、2、3 的概率为 1/8、3/8、3/8、1/8，因此 E(X)=0×1/8+1×3/8+2×3/8+3×1/8=12/8=3/2。',
+  }],
+  exercises: [{
+    id: 'senior-three-fair-coin-heads-expected-value-1',
+    prompt: '在三次独立公平抛硬币模型中，正面次数 X 的理论期望是多少？请写成最简分数。',
+    answer: '3/2',
+    explanation: '按现有分布加权：0×1/8+1×3/8+2×3/8+3×1/8=12/8=3/2；亦与 μ=np=3×1/2 相符。',
+  }],
+  relatedTopics: ['senior-three-fair-coin-heads-binomial', 'senior-two-fair-coin-heads-variance'],
+  curriculumTags: ['概率与统计', '离散随机变量', '数学期望', '二项分布', '独立试验'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本、模块与年级待核对'],
+  sources: [
+    { label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '仅用于课程框架背景；不证明本主题的具体教材版本、模块或年级映射。' },
+    { label: 'OpenStax Introductory Statistics 2e · 4.2 Mean or Expected Value and Standard Deviation', url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation', note: '用于核对离散期望 E(X)=ΣxP(X=x) 与长期平均解释；本例固定分布数值由项目逐项计算。' },
+    { label: 'OpenStax Introductory Statistics 2e · 4.3 Binomial Distribution', url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution', note: '用于核对固定次数、独立 Bernoulli 试验及二项均值 μ=np；本例 n=3、p=1/2 的 8 项分布为项目自建。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

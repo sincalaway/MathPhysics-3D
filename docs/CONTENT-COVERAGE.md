@@ -1,3 +1,9 @@
+## 最新草稿专题：三次独立公平抛硬币正面次数的理论期望值
+
+新增 `senior-three-fair-coin-heads-expected-value`。固定三次独立公平抛掷；正面数 `X=0、1、2、3` 的概率沿用 `1/8、3/8、3/8、1/8`，故 `E(X)=0×1/8+1×3/8+2×3/8+3×1/8=12/8=3/2=1.5`。这表示理论长期平均，不是单次结果；固定值与 `μ=np=3×1/2` 一致。来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)、[§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)，只用于一般概念核对，不声称中国教材映射或人工学科审核。主题为 `draft`、`lastReviewed=null`。
+
+覆盖核验：注册表 114/114 个唯一 ID，其中高中数学 30 条；本文件结构化记录覆盖 107/114，仍未列入 7 个既有 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、目标 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本专题 E2E 4/4、完整根路径 Production 预览 E2E 478/478（0 失败）及根路径 Production 构建均通过。首轮浏览器复测 406 通过、72 失败，原因是旧首页主题数断言；修正后 478/478 全通过。保留既有 Zod 注释提示和 >500kB 分块警告。Production 部署、线上结果与资源哈希待核验。
+
 ## 最新已部署 Production 草稿：高中数学两次独立公平抛硬币正面次数的方差与标准差
 
 新增 `senior-two-fair-coin-heads-variance`：固定 `n=2、p=1/2` 的两次独立公平抛掷，样本空间 `Ω={HH,HT,TH,TT}`。正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，`E(X)=1`；`Var(X)=Σ(x−1)²P(X=x)=1/4+0+1/4=1/2`，`σ=√2/2≈0.7071`。结果为理论分布量，不是实测投掷或单次结果，不推广其他参数。方差定义参考 [OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定次数独立二项模型参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。主题保持 `draft`、`lastReviewed=null`，不声称中国教材映射或人工学科审核。

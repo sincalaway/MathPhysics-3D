@@ -1,3 +1,9 @@
+## 最新草稿动画：三次独立公平抛硬币正面次数理论期望值 SVG
+
+对应专题 ID：`senior-three-fair-coin-heads-expected-value`。新增懒加载 `ThreeFairCoinHeadsExpectedValueAnimation` 专属 SVG，背景列出 8 个保留顺序的等可能结果，并按正面数 `X=0、1、2、3` 聚合成四组，逐项展示概率 `1/8、3/8、3/8、1/8` 和贡献 `0、3/8、3/4、3/8`；最终读数为 `E(X)=12/8=3/2=1.5`，同时以 `μ=np=3/2` 核对。动画确定性地累计理论分布，不模拟实际投掷或显示实测频率。
+
+交互覆盖进度端点 Home/End、播放/暂停/重置、期望值练习、SVG 可访问说明，以及 320px 下无页面级横向溢出和动画舞台聚焦/键盘横移。严格 TypeScript、核心 Vitest 59/59、全量 Vitest 201 文件/1188 项、专题 E2E 4/4、完整根路径 Production 预览 Chromium E2E 478/478（0 失败）及 Production 构建均通过；首轮全量 E2E 的 72 个失败为旧计数断言，修正后全绿。保留既有 Zod 注释和 >500kB 分块警告。主题保持 `draft`、`lastReviewed=null`；学科人工审核、教材映射、真机触控和读屏验收未完成。Cloudflare Production 专项和资源哈希待核验。
+
 ## 最新 Production 草稿动画：高中数学两次独立公平抛硬币正面次数的方差与标准差 SVG
 
 对应主题 ID：`senior-two-fair-coin-heads-variance`。新增懒加载 `TwoFairCoinHeadsVarianceAnimation` 专属 SVG，固定 `n=2、p=1/2`，以 `HH、HT、TH、TT` 四个有序等可能结果为背景，按正面数 `X=0、1、2` 展示 `1/4、1/2、1/4` 概率及平方离差加权贡献 `1/4、0、1/4`；逐项累加得到 `E(X)=1`、`Var(X)=1/2` 和 `σ=√2/2≈0.7071`。动画是确定性理论分布计算，不模拟投掷或表示实测频率；不推广其他 `n、p`。

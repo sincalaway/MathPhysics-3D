@@ -1,3 +1,11 @@
+## 最新草稿批次：高中数学三次独立公平抛硬币正面次数的理论期望值
+
+新增 `senior-three-fair-coin-heads-expected-value`。固定三次相互独立且公平的抛掷（`n=3、p=1/2`），沿用正面次数 `X=0、1、2、3` 的概率 `1/8、3/8、3/8、1/8`。四项加权贡献为 `0、3/8、3/4、3/8`，总和 `12/8=3/2=1.5`；并以二项模型 `μ=np=3×1/2=3/2` 交叉核对。1.5 是理论长期平均，不是单次可能的正面次数；不推广其他 `n、p`，也不扩展方差或标准差。
+
+离散期望的加权求和与长期平均解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定次数二项模型与 `μ=np` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。概念来源用于一般定义核对；本固定算例由项目对既有分布逐项推导，不声称来源原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+专属懒加载 SVG 动画逐项显示四种正面次数、概率及加权贡献，支持 Home/End 进度、播放/暂停/重置、期望值练习和 320px 窄屏舞台横向浏览。严格 TypeScript、核心专项 Vitest 59/59、全量 Vitest 201 文件/1188 项（1188/1188、0 失败）、本专题 Chromium E2E 4/4、完整根路径 Production 预览 E2E 478/478（0 失败）及根路径 Production 构建均通过。旧计数断言曾造成全量 E2E 72 项失败，更新历史首页总数/高中数学数后复测全绿。构建保留既有 Zod 注释提示与 >500kB 分块警告。注册表现有 114 个唯一主题 ID、高中数学 30 条；覆盖索引 107/114，仍有 7 个旧 ID 未列入，见[内容覆盖归档](docs/CONTENT-COVERAGE.md)。GitHub 推送与 Cloudflare Pages Production 部署、线上专项和资源哈希待核验。
+
 ## 最新已部署 Production 草稿专题：高中数学两次独立公平抛硬币正面次数的方差与标准差
 
 新增 `senior-two-fair-coin-heads-variance`。范围固定为两次相互独立、各自公平的抛掷（`n=2、p=1/2`）：`Ω={HH,HT,TH,TT}`，正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，均值 `E(X)=1`；平方离差贡献为 `1/4、0、1/4`，故 `Var(X)=1/2`、`σ=√2/2≈0.7071`。这是理论分布量，不是实测投掷或单次可能结果；本专题不推广任意 `n` 或 `p`。

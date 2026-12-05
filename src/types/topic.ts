@@ -51,6 +51,7 @@ export const AnimationTypeSchema = z.enum([
   'two-fair-coin-heads-binomial-2d',
   'two-fair-coin-heads-variance-2d',
   'three-fair-coin-heads-binomial-2d',
+  'three-fair-coin-heads-expected-value-2d',
   'geometric-first-head-2d',
   'negative-binomial-second-head-2d',
   'senior-hypergeometric-urn-red-count-2d',
