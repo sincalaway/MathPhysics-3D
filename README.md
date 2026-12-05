@@ -1,3 +1,8 @@
+## 本轮：高中数学公平六面骰离散随机变量期望值（待验收）
+新增主题 `senior-die-expected-value` 与专属 `FairDieExpectedValueAnimation` SVG：六种等可能结果 `1,2,3,4,5,6`，离散随机变量 `X` 满足 `P(X=x)=1/6`，并逐项累加 `E(X)=Σ xP(X=x)=21/6=3.5`。`3.5` 只是长期理论平均，不是任何一次掷骰的结果；有限次试验不保证平均值恰为 `3.5`。动画逐项累加理论期望，不模拟随机投掷或实测频率。定义和解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；公平骰与主题示例由项目自建，不据此声称中国教材映射。
+主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏均未完成。当前全项目 99 条结构化记录，其中高中数学 15 条。严格 TypeScript 通过；Vitest 首轮 1069 通过、3 失败（旧总数断言未更新），修正后 172 文件、1072/1072 通过；新专题开发 E2E 首两轮均 4/5（断言问题），修复后 5/5；Production 根路径构建成功；完整生产预览 E2E 410/410 通过、0 失败。构建保留既有 Zod 注释及大分块警告。
+本轮仅修改指定文档，尚未提交、推送、部署或线上验证；上述事项均为待办，不得据此声称成功。
+
 ## 已发布并完成线上验证：两次公平硬币投掷中的独立事件
 新增 `senior-independent-events-coin-tosses` 与专属 SVG：假设两次投掷公平且独立，枚举 Ω={HH, HT, TH, TT}；A 为首掷正面、B 为次掷正面，P(A)=P(B)=1/2，P(A∩B)=1/4=P(A)P(B)，P(B|A)=1/2。播放只浏览并高亮四个既有结果，不是实际投掷或实测频率。有限对照上一批 3 红 2 蓝不放回抽球：首红 A、次蓝 B 时 P(B|A)=1/2 而 P(B)=2/5，二者依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 主题为 `draft`、`lastReviewed=null`；教材版本/年级映射、教师或学科人工审核、真机触控及读屏检查未完成。全项目 98 条结构化记录，其中高中数学 14 条。

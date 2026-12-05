@@ -1,3 +1,10 @@
+## 本轮动画覆盖：高中数学公平六面骰离散随机变量期望值（待验收）
+新增懒加载 `FairDieExpectedValueAnimation` 专属 SVG：按 `1,2,3,4,5,6` 六种等可能结果逐项显示 `x`、`P(X=x)=1/6` 与贡献 `xP(X=x)`，再逐项累加到 `E(X)=21/6=3.5`。画面明确 `3.5` 仅为长期理论平均，单掷不会得到该数，有限次不保证平均值恰为 `3.5`；播放是确定性的理论累加，不是随机投掷模拟或频率实验。
+
+主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏未完成。当前全项目 99 条结构化记录，其中高中数学 15 条。严格 TypeScript 通过；Vitest 首轮 1069 通过、3 失败（旧总数断言未更新），修正后 172 文件、1072/1072 通过；新专题开发 E2E 首两轮均 4/5（断言问题），修复后 5/5；Production 根路径构建成功；完整生产预览 E2E 410/410 通过、0 失败。构建保留既有 Zod 注释及大分块警告。本轮仅修改指定文档，尚未提交、推送、部署或线上验证。
+
+定义和解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；公平骰为项目自建示例，不据此声称中国教材映射。
+
 ## 已发布并完成线上验证：独立公平硬币投掷的四结果 SVG
 新增懒加载 `IndependentEventsCoinTossesAnimation`：2×2 网格显示 HH、HT、TH、TT，标识 A、B 及交集，联动集合和精确概率读数；白色描边按播放进度浏览既有结果，不采样、不模拟频率。舞台区域可聚焦和水平滚动，SVG 有含公式与当前结果的可访问名称。专项覆盖首页数量与草稿、事件成员、概率和假设、进度端点、320px 键盘滚动、播放暂停重置及练习。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 主题仍为 `draft`、`lastReviewed=null`；教材映射、教师/学科人工审核、真机触控及读屏未完成。最终严格 TypeScript、Vitest 171 文件/1069 项、根路径 Production 构建、完整生产预览 Chromium E2E 405/405 均通过；基础线上专项两端各 6/6，键盘/窄屏新增专项 4/4，覆盖 320–414px 页面横溢出、舞台方向键滚动、进度滑块、播放/暂停/重置键盘操作。测试维护未改 SVG 或应用逻辑。保留既有构建警告。

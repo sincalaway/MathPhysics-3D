@@ -1,3 +1,8 @@
+## 本轮覆盖：高中数学公平六面骰离散随机变量期望值（待验收）
+新增 `senior-die-expected-value`：六种等可能结果 `1,2,3,4,5,6` 构成离散随机变量 `X`，`P(X=x)=1/6`，覆盖 `E(X)=Σ xP(X=x)=21/6=3.5` 的逐项计算。明确 `3.5` 仅是长期理论平均，不是单掷结果，有限次不保证平均值恰为 `3.5`；专属 `FairDieExpectedValueAnimation` 逐项累加理论期望，不模拟随机投掷。定义和解释参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；公平骰为项目自建示例，不声称中国教材映射。
+
+主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏均未完成。当前全项目 99 条结构化记录，其中高中数学 15 条。严格 TypeScript 通过；Vitest 首轮 1069 通过、3 失败，原因是旧总数断言未更新，修正后 172 文件、1072/1072 通过；新专题开发 E2E 首两轮均 4/5，原因为断言问题，修复后 5/5；Production 根路径构建成功；完整生产预览 E2E 410/410 通过、0 失败。构建保留既有 Zod 注释及大分块警告。本轮未提交、推送、部署或线上验证，均列为待办。
+
 ## 已发布并核验：独立公平硬币投掷中的独立事件
 新增 `senior-independent-events-coin-tosses`：两个独立、公平的有序硬币结果组成 Ω={HH,HT,TH,TT}，展示首掷正面 A、次掷正面 B、交集及概率；与 3 红 2 蓝无放回例子作有限对照。公平性与独立性为模型前提，不代表实物实验已验证；不扩展偏币、相关投掷、多次试验或统计推断。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 主题保持 `draft`、`lastReviewed=null`；教材版本/年级映射、教师或学科人工审核、真机触控及读屏检查未完成。全项目 98 条结构化记录，其中高中数学 14 条。最终严格 TypeScript、Vitest 171 文件/1069 项、根路径 Production 构建和完整生产预览 Chromium E2E 405/405 通过。本专题基础线上专项正式域名与别名各 6/6；后续键盘/窄屏专项 4/4，覆盖多视口与键盘控件，不改数学内容。

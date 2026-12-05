@@ -1,3 +1,8 @@
+## 本轮公式记录：高中数学公平六面骰离散随机变量期望值（待审核）
+对公平六面骰的一次结果定义离散随机变量 `X∈{1,2,3,4,5,6}`，六种结果等可能，因此 `P(X=x)=1/6`。期望值按离散分布定义为 `E(X)=Σ_x xP(X=x)`，本例逐项为 `(1+2+3+4+5+6)/6=21/6=3.5`。`3.5` 是长期重复试验下的理论平均，不是单次掷骰可出现的结果；有限次试验的样本平均不保证恰为 `3.5`。专属 `FairDieExpectedValueAnimation` 只逐项累加这些理论贡献，不模拟随机投掷或声称实测频率。
+
+定义和解释参考 [OpenStax Introductory Statistics 2e §4.2 Mean or Expected Value and Standard Deviation](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)。公平骰与六结果数值是项目自建示例，不据此声称中国教材映射。主题为 `draft`、`lastReviewed=null`；教材/学科审核、真机触控和读屏均未完成。严格 TypeScript 通过；Vitest 首轮 1069 通过、3 失败（旧总数断言未更新），修正后 172 文件、1072/1072 通过；新专题开发 E2E 首两轮均 4/5（断言问题），修复后 5/5；Production 根路径构建成功；完整生产预览 E2E 410/410 通过、0 失败。构建保留既有 Zod 注释及大分块警告；本轮尚未提交、推送、部署或线上验证。
+
 ## 已发布并完成线上验证：两次公平硬币投掷中的独立事件
 假设每次投掷公平且两次独立，保留顺序，Ω={HH,HT,TH,TT} 四结果各为 1/4。A={HH,HT}、B={HH,TH}、A∩B={HH}；P(A)=P(B)=2/4=1/2，P(A∩B)=1/4=P(A)P(B)，P(B|A)=(1/4)/(1/2)=1/2=P(B)。公平与独立是前提，不是单靠列举结果得出的实验结论。对照上一批：3 红 2 蓝均匀无放回抽两球，首红 A 与次蓝 B：P(B|A)=6/12=1/2，P(B)=8/20=2/5，故两事件依赖。数学依据：[OpenStax Introductory Statistics 2e §3.1](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[§3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) 与 [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)。来源用于核对样本空间、独立判据与乘法规则，不证明中国教材年级映射；A/B 组合为项目自建例子。
 主题保持 `draft`、`lastReviewed=null`；课程映射、人工学科审核、真机触控及读屏检查未完成。最终严格 TypeScript、Vitest 171 文件/1069 项、根路径 Production 构建和完整生产预览 Chromium E2E 405/405 均通过；独立事件基础线上专项两端各 6/6，后续键盘/窄屏专项 4/4。维护批次只增加 E2E 测试，不改动概率模型、公式或假设。构建保留既有 Zod 注释和大分块警告。
