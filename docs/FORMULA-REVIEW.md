@@ -1,9 +1,9 @@
-## 最新批次：互补事件与补事件概率（待发布）
+## 最新批次：互补事件与补事件概率（已发布并完成 Production 线上验证）
 本批只研究一枚公平六面骰的一次投掷：Ω={1,…,6}，六个结果等可能；k∈{1,…,6}，A={x≥k}，Aᶜ={x<k}，所以 A∩Aᶜ=∅、A∪Aᶜ=Ω。事件 A 有 7−k 个结果，补事件 Aᶜ 有 k−1 个结果，故 P(A)=(7−k)/6、P(Aᶜ)=(k−1)/6=1−P(A)；默认 k=5，k=1 时 Aᶜ 为空。等可能计数只对公平骰成立，P(Aᶜ)=1−P(A) 的补事件恒等式适用于一般概率模型；不扩展偏骰、条件概率、多次投掷、独立性或复合试验。
 
 来源：[OpenStax College Algebra 2e §9.7 Probability](https://openstax.org/books/college-algebra-2e/pages/9-7-probability) 支撑补事件与总概率；该页文本提取不显示公式，标准式根据文字推导。[OpenStax Introductory Statistics 2e §3.1 Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology) 支撑公平骰与等可能计数。两者均不用于中国教材年级映射。主题保持 `draft`、`lastReviewed=null`，教材映射、教师/学科人工审核、真机触控与读屏检查待完成。
 
-严格 TypeScript 通过；Vitest 166 文件、1043/1043 项通过；根路径构建通过；补事件 Chromium E2E 6/6、完整根路径生产预览 Chromium E2E 376/376 通过。前轮 6 项旧测试失败系错误数值替换（小数乘法、压强、电能、声强、液体压强练习），校对公式后恢复正确测试值，未改旧实现。构建保留 Zod 注释位置警告及 >500kB 分块警告。功能提交、远端推送、Cloudflare Production 及线上专项尚未完成，绝不声称已部署。
+最终修正文案后严格 TypeScript 通过；Vitest 166 文件、1043/1043 项通过；根路径构建、完整生产预览 Chromium E2E 376/376、新专题 6/6 均通过。前轮 6 项旧测试失败系错误数值替换（小数乘法、压强、电能、声强、液体压强练习），校对公式后恢复正确测试值，未改旧实现。构建保留 Zod 注释位置警告及 >500kB 分块警告。功能提交 `27d31f70686a9a116232a3815dd5cdb1e5a06db2` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages 正式 Production（`main`）部署 ID `77cfa8af-e9e5-4da6-a7c0-a14aabf0883a`，源提交 `27d31f7`，162 个资源中上传 99 个、复用 63 个。正式主题页：[https://mathphysics-3d.pages.dev/#/topic/senior-complementary-events-die](https://mathphysics-3d.pages.dev/#/topic/senior-complementary-events-die)；[部署别名主题页](https://77cfa8af.mathphysics-3d.pages.dev/#/topic/senior-complementary-events-die)。两个地址 Chromium 专项各 6/6、0 失败；两端 HTML、主 JS、补事件动画 JS 的六次 GET 均 HTTP 200，SHA-256 均与最终本地构建一致：HTML `8c21dc7158d0fd54b493ed52150be3dc81d95edba77e8535034c464d89c6eacc`；主 JS `05ccb219ae2e299149367de2fdd242aecfd2eb4c9453a002a21b61371098afc3`；补事件动画 JS `3bd6842bb88e6ef955ce4fef214fad4c309e0838c54f856a86dbaf4310a2df12`。主题仍为 `draft`、`lastReviewed=null`，教材映射、学科审核、真实触屏及读屏未验证。下一批为补事件主题的键盘、窄屏专项增强。
 
 ## 已发布并完成 Production 线上验证：古典概率与等可能结果
 本批只研究一枚公平六面骰的一次投掷：Ω={1,2,3,4,5,6}，六个结果等可能。阈值 k∈{1,2,3,4,5,6}，事件 A={x∈Ω:x≥k}={k,k+1,…,6}，因此 |A|=7−k、|Ω|=6，且 P(A)=|A|/|Ω|=(7−k)/6。示例 k=5：A={5,6}，P(A)=2/6=1/3。计算模型输出精确计数与既约分数；若结果不等可能，不能直接套用有利结果数/总数规则。动画展示理论枚举而非重复实验频率，不覆盖复合事件、条件概率、独立性或统计推断。
