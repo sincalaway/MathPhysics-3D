@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 
 const topicUrl = '/#/topic/senior-three-fair-coin-heads-variance';
 
-test('首页统计为115个主题和31个高中数学专题，新主题保持草稿', async ({ page }) => {
+test('首页统计为116个主题和32个高中数学专题，新主题保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('115');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('31');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('116');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('32');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '三次独立公平抛硬币正面次数的理论方差与标准差', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

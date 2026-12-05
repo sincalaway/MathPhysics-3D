@@ -13,8 +13,8 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页显示112 项和28 个高中数学主题，能进入导数草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('115');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('31');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('116');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('32');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '二次函数割线趋近切线与导数', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

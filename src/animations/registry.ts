@@ -55,6 +55,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'three-fair-coin-heads-binomial-2d': lazy(() => import('./ThreeFairCoinHeadsDistributionAnimation')),
   'three-fair-coin-heads-expected-value-2d': lazy(() => import('./ThreeFairCoinHeadsExpectedValueAnimation')),
   'three-fair-coin-heads-variance-2d': lazy(() => import('./ThreeFairCoinHeadsVarianceAnimation')),
+  'three-fair-coin-heads-cumulative-2d': lazy(() => import('./ThreeFairCoinHeadsCumulativeAnimation')),
   'geometric-first-head-2d': lazy(() => import('./GeometricFirstHeadAnimation')),
   'negative-binomial-second-head-2d': lazy(() => import('./NegativeBinomialSecondHeadAnimation')),
   'senior-hypergeometric-urn-red-count-2d': lazy(() => import('./SeniorHypergeometricUrnRedCountAnimation')),

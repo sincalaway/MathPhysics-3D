@@ -1,0 +1,55 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorThreeFairCoinHeadsCumulativeTopic: Topic = {
+  id: 'senior-three-fair-coin-heads-cumulative',
+  title: '三次独立公平抛硬币正面次数的累积分布函数',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 离散随机变量的累积分布函数',
+  formulaLatex: 'F(x)=P(X\\le x)=\\begin{cases}0,&x<0\\\\\\frac18,&0\\le x<1\\\\\\frac12,&1\\le x<2\\\\\\frac78,&2\\le x<3\\\\1,&x\\ge3\\end{cases}',
+  summary: '固定三次相互独立的公平抛硬币，正面次数 X 只取 0、1、2、3；逐步累计 X≤x 的理论概率，得到 0、1/8、1/2、7/8、1 五个平台组成的右连续阶梯函数。',
+  variables: [
+    { symbol: 'X', name: '三次抛掷中出现正面的次数', unit: '次' },
+    { symbol: 'x', name: '累积分布函数的实数阈值', unit: '次' },
+    { symbol: 'P(X=k)', name: '正面次数恰为 k 的理论概率', unit: '无量纲' },
+    { symbol: 'F(x)', name: '正面次数不超过阈值 x 的理论概率', unit: '无量纲' },
+  ],
+  conditions: [
+    '只研究固定模型 n=3、p=1/2：三次抛掷相互独立，每次硬币公平；不扩展为任意 n 或 p 的计算器。',
+    '八个有序序列 HHH、HHT、HTH、THH、HTT、THT、TTH、TTT 等可能，每个序列的模型概率为 1/8；X=0、1、2、3 的概率依次为 1/8、3/8、3/8、1/8。',
+    '累积分布函数定义为 F(x)=P(X≤x)，等号包含正面次数恰好等于阈值的概率质量；不得与 P(X<x) 混淆。',
+    '完整分段为：x<0 时 F(x)=0；0≤x<1 时为 1/8；1≤x<2 时为 1/2；2≤x<3 时为 7/8；x≥3 时为 1。',
+    '在 X 的每个可能整数值处函数向上跳跃，跳跃量等于对应 PMF；整数点取跳跃后的实心点值，左极限用空心点表示，因此该离散 CDF 右连续且非递减。',
+    '动画从理论样本空间逐步累计序列，不模拟实际投掷、不显示实测频率；公平性与独立性均为模型假设。教材版本、年级/模块映射与人工学科审核尚未完成，本条保持草稿。',
+  ],
+  derivation: [
+    '沿用三次独立公平投掷的八个等可能有序序列；按正面次数分组，X=0、1、2、3 的序列数为 1、3、3、1。',
+    '对阈值 x，定义 F(x)=P(X≤x)。当 x<0 时没有可取的 X 满足条件，累计数为 0；当 0≤x<1 时只包括 X=0 的一个序列，所以 F(x)=1/8。',
+    '当 1≤x<2 时累计 X=0、1，共 1+3=4 个序列，F(x)=4/8=1/2；当 2≤x<3 时累计 1+3+3=7 个，F(x)=7/8。',
+    '当 x≥3 时四个可能取值均纳入，累计 8/8=1；相邻平台之间的跳跃依次为 1/8、3/8、3/8、1/8，恰好等于各整数点的 PMF。',
+    '因此整数点 F(0)、F(1)、F(2)、F(3) 分别为 1/8、1/2、7/8、1；非整数阈值保持在对应区间的平台上。',
+  ],
+  parameters: [],
+  animationType: 'three-fair-coin-heads-cumulative-2d',
+  difficulty: '基础',
+  examples: [
+    { prompt: '固定三次独立公平投掷，正面次数 X 不超过 1 的概率是多少？', answer: '1/2', explanation: 'X=0 有 1 个序列、X=1 有 3 个序列；共 4 个有利序列，因此 F(1)=P(X≤1)=4/8=1/2。' },
+    { prompt: '当阈值 x=2.5 时，F(x) 是多少？', answer: '7/8', explanation: 'X 只取整数 0、1、2、3，所以 X≤2.5 等价于 X≤2；累计序列数为 1+3+3=7，概率为 7/8。' },
+  ],
+  exercises: [
+    { id: 'senior-three-fair-coin-heads-cumulative-1', prompt: '三次独立公平投掷中，正面次数 X 不超过 2 的概率是多少？写成最简分数。', answer: '7/8', explanation: 'X=0、1、2 的有序序列数合计 1+3+3=7，八个序列等可能，所以 F(2)=P(X≤2)=7/8。' },
+    { id: 'senior-three-fair-coin-heads-cumulative-2', prompt: '三次独立公平投掷中，正面次数 X 严格小于 2 的概率是多少？写成最简分数。', answer: '1/2', explanation: 'X<2 只包括 X=0 或 X=1，共 1+3=4 个序列，故 P(X<2)=4/8=1/2；这不同于 F(2)=P(X≤2)=7/8。' },
+  ],
+  relatedTopics: ['senior-three-fair-coin-heads-binomial', 'senior-three-fair-coin-heads-expected-value', 'senior-three-fair-coin-heads-variance'],
+  curriculumTags: ['概率与统计', '累积分布函数', '离散随机变量', '二项分布', '独立试验', '公平抛硬币'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对'],
+  sources: [
+    { label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '仅用于课程框架背景；不证明本主题具体教材版本、模块或年级映射。' },
+    { label: 'Penn State STAT 414 · Lesson 7, §7.3 The Cumulative Distribution Function (CDF)', url: 'https://online.stat.psu.edu/stat414/Lesson07.html', note: '用于核对 F(x)=P(X≤x)、CDF 的非递减性与边界性质；该页的三项独立公平二元试验例与本模型同型，三次试验的累计值为 1/8、1/2、7/8、1。本文逐项序列与阶梯动画为项目推导。' },
+    { label: 'OpenStax Introductory Statistics 2e · Chapter Review, Chapter 5', url: 'https://openstax.org/books/introductory-statistics-2e/pages/5-chapter-review', note: '交叉核对 CDF 的一般定义 P(X≤x)；本专题为固定离散硬币变量的项目自建推导。' },
+    { label: 'OpenStax Introductory Statistics 2e · 4.1 Probability Distribution Function for a Discrete Random Variable', url: 'https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable', note: '用于核对离散 PMF 的概率非负、各项不超过 1 且总和为 1；本专题数值由既有固定硬币分布推导。' },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};
