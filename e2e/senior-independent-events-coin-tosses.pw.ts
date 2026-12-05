@@ -11,10 +11,10 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
   throw new Error('独立事件硬币投掷动画区域不可达');
 }
 
-test('首页统计为 106 条主题和 22 条高中数学，独立事件主题可打开且标为草稿', async ({ page }) => {
+test('首页统计为 107 条主题和 23 条高中数学，独立事件主题可打开且标为草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('106');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('22');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('107');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('23');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两次公平硬币投掷中的独立事件', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

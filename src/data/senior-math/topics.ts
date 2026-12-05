@@ -12,6 +12,7 @@ import { seniorConditionalProbabilityUrnTopic } from './conditional-probability-
 import { seniorIndependentEventsCoinTossesTopic } from './independent-events-coin-tosses.topic';
 import { seniorTwoFairCoinHeadsBinomialTopic } from './two-fair-coin-heads-binomial.topic';
 import { seniorThreeFairCoinHeadsBinomialTopic } from './three-fair-coin-heads-binomial.topic';
+import { seniorGeometricFirstHeadTopic } from './geometric-first-head.topic';
 import { seniorDieExpectedValueTopic } from './die-expected-value.topic';
 import { seniorDieVarianceStandardDeviationTopic } from './die-variance-standard-deviation.topic';
 import { seniorTwoFairDiceSumDistributionTopic } from './two-fair-dice-sum-distribution.topic';
@@ -167,6 +168,7 @@ const seniorMathTopicRecords = [
   seniorIndependentEventsCoinTossesTopic,
   seniorTwoFairCoinHeadsBinomialTopic,
   seniorThreeFairCoinHeadsBinomialTopic,
+  seniorGeometricFirstHeadTopic,
   seniorDieExpectedValueTopic,
   seniorDieVarianceStandardDeviationTopic,
   seniorTwoFairDiceSumDistributionTopic,
