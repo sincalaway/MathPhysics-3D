@@ -1,3 +1,30 @@
+## 最新已发布 Production 草稿公式复核：高中数学三次独立公平抛硬币正面次数的理论方差与标准差
+
+对应专题 ID：`senior-three-fair-coin-heads-variance`。
+
+模型固定为三次相互独立、每次正面概率 `p=1/2` 的公平抛掷。八个有序结果各有概率 `1/8`；按正面次数分组，`X=0、1、2、3` 的有序结果数为 `1、3、3、1`，故 `P(X=x)=1/8、3/8、3/8、1/8`，概率和为 1。沿用理论均值：
+
+`E(X)=0×1/8+1×3/8+2×3/8+3×1/8=12/8=3/2`。
+
+离散随机变量方差按平方离差乘对应概率求和：
+
+`Var(X)=Σₓ(x−E(X))²P(X=x)`。
+
+逐项贡献为：
+
+- `x=0`：`(0−3/2)²×1/8=9/32`；
+- `x=1`：`(1−3/2)²×3/8=3/32`；
+- `x=2`：`(2−3/2)²×3/8=3/32`；
+- `x=3`：`(3−3/2)²×1/8=9/32`。
+
+因此 `Var(X)=9/32+3/32+3/32+9/32=24/32=3/4=0.75`（正面次数²）。标准差为方差的非负平方根：`σ=√(3/4)=√3/2≈0.8660`（正面次数）。固定二项模型也给出 `np(1−p)=3×1/2×1/2=3/4`，与逐项计算一致；本专题仍只分析固定 `n=3、p=1/2`。不使用样本方差的 `n−1` 分母。`E(X)=1.5` 与 `σ≈0.8660` 是理论量，不是单次正面数；单次 `X` 只能为整数 0、1、2、3。
+
+离散方差/标准差定义参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；二项分布独立试验条件与 `σ²=np(1−p)` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般概念核对，固定概率和贡献由项目推导；不声称中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+复核记录：严格 TypeScript 通过；目标 Vitest 62/62；全量 Vitest 203 文件/1196 项（1196/1196、0 失败）；专题 Production 预览 Chromium E2E 最终 5/5，完整预览 E2E 483/483；根路径 Production 构建通过。专题 E2E 首轮 4/5，唯一失败为条件断言匹配了摘要而非条件卡片；修正 locator 后复测 5/5。注册表 115 个唯一主题 ID、高中数学 31 条；内容覆盖 108/115，仍有 7 个既有 ID 未列入。保留既有 Zod 注释提示与 >500 kB 分块警告。
+
+源码提交 `5c8d75701d5935f3d4e336c255d68b74c6049d91` 已推送授权公开 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `5c8d757`、部署 ID `5990c19a-2588-4b06-9f5b-b4b78e40056d`；正式主题页 [链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)，部署别名 [链接](https://5990c19a.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)。两端线上 Chromium 专项各 5/5、0 失败。两端 HTML、主 JS、专题动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建一致：HTML `be376dfb489800a56ed180e27dd8892bddb6b40894939e66e8e9f58f4c54c8cb`；入口 JS `96a7b35d0305dd31fbd5670ab4aad2af09bc98d1563ec71b863d99c5bb2baaa0`；动画 JS `1dce50090cd4ff47d013df7bcb1111e01a816eaac886ff3dc39467d30a87a6ab`。
+
 ## 最新已发布 Production 草稿公式复核：三次独立公平抛硬币正面次数的理论期望值
 
 对应专题 ID：`senior-three-fair-coin-heads-expected-value`。

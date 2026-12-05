@@ -1,3 +1,11 @@
+## 最新已发布 Production 草稿专题：三次独立公平抛硬币正面次数的理论方差与标准差
+
+- 新增 `senior-three-fair-coin-heads-variance`，固定 `n=3、p=1/2`。正面次数 `X=0、1、2、3` 的概率为 `1/8、3/8、3/8、1/8`，`E(X)=3/2`；四项平方离差贡献 `9/32、3/32、3/32、9/32` 相加得 `Var(X)=24/32=3/4`，`σ=√3/2≈0.8660`。二项公式 `np(1−p)=3/4` 只作交叉核验；不使用样本方差 `n−1` 分母，也不推广其他参数。理论均值和标准差不是单次结果。
+- 来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源只支持一般定义和二项条件核对；固定算例为项目逐项推导，不声称中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+- 验收：严格 TypeScript 通过；目标 Vitest 62/62；全量 Vitest 203 文件、1196/1196；本专题 Production 预览 Chromium E2E 最终 5/5，完整预览 E2E 483/483；根路径 Production 构建通过。专题 E2E 首轮 4/5，唯一失败为条件断言定位到摘要而非条件卡片；修正 locator 后复测 5/5。既有 Zod 注释提示及 >500 kB 分块警告仍在。注册表 115 个唯一 ID、高中数学 31 条；内容覆盖 108/115，仍有 7 个旧 ID 未列入。
+- 源码提交 `5c8d75701d5935f3d4e336c255d68b74c6049d91` 已推送授权公开 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `5c8d757`，部署 ID `5990c19a-2588-4b06-9f5b-b4b78e40056d`，上传 118、复用 70。正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)；部署别名：[链接](https://5990c19a.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)。两端线上专项各 5/5、0 失败；HTML、主 JS、动画 JS 六次 GET 全 HTTP 200，SHA-256 与本地根路径 Production 构建匹配：HTML `be376dfb489800a56ed180e27dd8892bddb6b40894939e66e8e9f58f4c54c8cb`；主 JS `96a7b35d0305dd31fbd5670ab4aad2af09bc98d1563ec71b863d99c5bb2baaa0`；动画 JS `1dce50090cd4ff47d013df7bcb1111e01a816eaac886ff3dc39467d30a87a6ab`。
+- 本专题归档推送后，继续下一个有界主题：固定三次独立公平抛硬币正面次数的累积分布函数；保持草稿状态、有限范围和逐项线上核验。
+
 ## 最新已发布 Production 草稿专题：三次独立公平抛硬币正面次数的理论期望值
 
 - 新增 `senior-three-fair-coin-heads-expected-value`，固定 `n=3、p=1/2`，沿用 `X=0、1、2、3` 的概率 `1/8、3/8、3/8、1/8`；加权项 `0、3/8、3/4、3/8` 相加得 `E(X)=12/8=3/2=1.5`，并以 `μ=np=3×1/2=3/2` 交叉核对。1.5 是理论长期平均，不是单次正面次数；不扩展任意参数或方差。

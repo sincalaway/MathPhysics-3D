@@ -1,3 +1,13 @@
+## 最新已发布 Production 草稿专题：高中数学三次独立公平抛硬币正面次数的理论方差与标准差
+
+新增 `senior-three-fair-coin-heads-variance`，固定三次相互独立的公平抛掷（`n=3、p=1/2`）。正面次数 `X=0、1、2、3` 的理论概率为 `1/8、3/8、3/8、1/8`，理论均值 `E(X)=3/2`；平方离差加权贡献依次是 `9/32、3/32、3/32、9/32`，合计 `Var(X)=24/32=3/4=0.75`，故 `σ=√3/2≈0.8660`。二项公式 `np(1−p)=3/4` 仅作交叉核对；不使用样本方差的 `n−1` 分母，不推广其他 `n、p`。均值与标准差是理论量，单次正面数只能是 0、1、2 或 3。
+
+方差定义与标准差开方关系参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，二项分布条件与 `σ²=np(1−p)` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般概念核对，固定算例由项目逐项推导；不声称中国教材映射或人工学科审核，主题保持 `draft`、`lastReviewed=null`。
+
+专属懒加载 SVG 展示八个有序结果及四组概率，并逐项累加平方离差贡献；支持进度键盘操作、播放/暂停/重置、练习和 320px 窄屏舞台键盘浏览。严格 TypeScript 检查通过；目标 Vitest 62/62、全量 Vitest 203 个文件/1196 项（1196/1196、0 失败）；专题 Production 预览 E2E 终测 5/5、完整 Production 预览 Chromium E2E 483/483。专题 E2E 首轮 4/5，唯一失败因条件文本断言匹配到摘要而非条件卡片；修正定位后复测 5/5。根路径 Production 构建通过，保留既有 Zod 注释提示与 >500 kB 分块警告。注册表 115 个唯一 ID、高中数学 31 条；结构化覆盖 108/115，仍有 7 个既有 ID 未列入[内容覆盖归档](docs/CONTENT-COVERAGE.md)。
+
+源码提交 `5c8d75701d5935f3d4e336c255d68b74c6049d91` 已推送至授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages 项目 `mathphysics-3d` 为 **Production**、分支 `main`、Source `5c8d757`，部署 ID `5990c19a-2588-4b06-9f5b-b4b78e40056d`；部署上传 118 个文件、复用 70 个。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)；部署别名主题页：[5990c19a.mathphysics-3d.pages.dev](https://5990c19a.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)。两端线上 Chromium 专项均 5/5、0 失败；两端 HTML、入口 JS、专题动画 JS 六次 GET 均 HTTP 200，SHA-256 全部匹配本地根路径 Production 构建：HTML `be376dfb489800a56ed180e27dd8892bddb6b40894939e66e8e9f58f4c54c8cb`；`assets/index-BtU5XVSZ.js` `96a7b35d0305dd31fbd5670ab4aad2af09bc98d1563ec71b863d99c5bb2baaa0`；`assets/ThreeFairCoinHeadsVarianceAnimation-CpOV2aFA.js` `1dce50090cd4ff47d013df7bcb1111e01a816eaac886ff3dc39467d30a87a6ab`.
+
 ## 最新已发布 Production 草稿批次：高中数学三次独立公平抛硬币正面次数的理论期望值
 
 新增 `senior-three-fair-coin-heads-expected-value`。固定三次相互独立且公平的抛掷（`n=3、p=1/2`），沿用正面次数 `X=0、1、2、3` 的概率 `1/8、3/8、3/8、1/8`。四项加权贡献为 `0、3/8、3/4、3/8`，总和 `12/8=3/2=1.5`；并以二项模型 `μ=np=3×1/2=3/2` 交叉核对。1.5 是理论长期平均，不是单次可能的正面次数；不推广其他 `n、p`，也不扩展方差或标准差。

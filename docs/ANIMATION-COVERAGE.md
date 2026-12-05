@@ -1,3 +1,11 @@
+## 最新已发布 Production 草稿动画：高中数学三次独立公平抛硬币方差与标准差 SVG
+
+对应专题 ID：`senior-three-fair-coin-heads-variance`。新增懒加载 `ThreeFairCoinHeadsVarianceAnimation` 专属 SVG；背景展示 8 个等可能有序结果，按正面数 `X=0、1、2、3` 聚合为四组，显示概率 `1/8、3/8、3/8、1/8`、理论均值 `E(X)=3/2` 和平方离差贡献 `9/32、3/32、3/32、9/32`。贡献逐项累加到 `24/32=3/4=0.75`，末端显示 `σ=√3/2≈0.8660`，并以 `3×1/2×1/2=3/4` 交叉核验。动画是确定性理论计算，不模拟投掷或实测频率；进度代表讲解步骤，不代表物理时间。
+
+交互和可访问性覆盖：进度 Home/End 与方向键、播放/暂停/重置、方差/标准差/贡献/概率和练习、SVG 文本说明，以及 320px 下页面无横向溢出并可聚焦舞台用方向键浏览。严格 TypeScript、目标 Vitest 62/62、全量 Vitest 203 文件/1196 项（1196/1196、0 失败）、专题 Production 预览 E2E 最终 5/5、完整预览 Chromium E2E 483/483；根路径 Production 构建通过。专题 E2E 首轮 4/5，唯一失败因条件断言定位到摘要而非条件卡片；修正定位后复测 5/5。保留既有 Zod 注释提示与 >500 kB 分块警告。主题保持 `draft`、`lastReviewed=null`；教材映射、人工学科审核、真机触控和读屏验收尚未完成。
+
+源码提交 `5c8d75701d5935f3d4e336c255d68b74c6049d91` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `5c8d757`、部署 ID `5990c19a-2588-4b06-9f5b-b4b78e40056d`。正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)；部署别名：[链接](https://5990c19a.mathphysics-3d.pages.dev/#/topic/senior-three-fair-coin-heads-variance)。两端线上 Chromium 专项均 5/5、0 失败；两端 HTML、入口 JS、方差动画 JS 六次 GET 均 HTTP 200，SHA-256 全部匹配本地根路径 Production 构建：HTML `be376dfb489800a56ed180e27dd8892bddb6b40894939e66e8e9f58f4c54c8cb`；主 JS `96a7b35d0305dd31fbd5670ab4aad2af09bc98d1563ec71b863d99c5bb2baaa0`；动画 JS `1dce50090cd4ff47d013df7bcb1111e01a816eaac886ff3dc39467d30a87a6ab`。
+
 ## 最新已发布 Production 草稿动画：三次独立公平抛硬币正面次数理论期望值 SVG
 
 对应专题 ID：`senior-three-fair-coin-heads-expected-value`。新增懒加载 `ThreeFairCoinHeadsExpectedValueAnimation` 专属 SVG，背景列出 8 个保留顺序的等可能结果，并按正面数 `X=0、1、2、3` 聚合成四组，逐项展示概率 `1/8、3/8、3/8、1/8` 和贡献 `0、3/8、3/4、3/8`；最终读数为 `E(X)=12/8=3/2=1.5`，同时以 `μ=np=3/2` 核对。动画确定性地累计理论分布，不模拟实际投掷或显示实测频率。
