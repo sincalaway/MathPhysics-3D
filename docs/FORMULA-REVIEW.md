@@ -1,4 +1,30 @@
-## 最新草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+## 最新草稿公式复核：高中数学两次独立公平抛硬币正面次数的方差与标准差
+
+对应专题 ID：`senior-two-fair-coin-heads-variance`。
+
+模型固定为两次相互独立的公平硬币抛掷，`n=2、p=1/2`。保留顺序的样本空间是 `Ω={HH,HT,TH,TT}`，每个有序结果概率为 `1/4`。令 `X` 为正面数，则 `X=0` 对应 `TT`，`X=1` 对应 `HT、TH`，`X=2` 对应 `HH`，故概率依次为 `1/4、1/2、1/4`，总和为 1。
+
+`E(X)=0×1/4+1×1/2+2×1/4=1`。
+
+按离散随机变量方差定义：
+
+`Var(X)=Σₓ(x−E(X))²P(X=x)`。
+
+逐项贡献为：
+
+- `x=0`：`(0−1)²×1/4=1/4`；
+- `x=1`：`(1−1)²×1/2=0`；
+- `x=2`：`(2−1)²×1/4=1/4`。
+
+因此 `Var(X)=1/4+0+1/4=1/2`（正面次数²），标准差 `σ=√Var(X)=√(1/2)=√2/2≈0.7071`（正面次数）。交叉核验 `E(X²)=0²×1/4+1²×1/2+2²×1/4=3/2`，所以 `E(X²)−[E(X)]²=3/2−1=1/2`。标准差是整体理论分布的离散程度，不是单次可能结果；单次正面数只能为 0、1 或 2。本专题不推广任意试验次数 `n` 或成功概率 `p`。
+
+一般离散方差与标准差公式参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；独立 Bernoulli 试验及二项模型的 `μ=np、σ²=npq` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般概念核对；固定四结果与数值由项目逐项推导，不声称教材原例、中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+
+复核记录：严格 TypeScript、核心专项 Vitest 51/51、专题 Chromium 5/5、全量 Vitest 199 文件/1182 项（1182/1182、0 失败）、完整 Chromium E2E 474/474（0 失败）、根路径 Production 构建通过。旧首页目录断言曾使用 112/28，现已改为 113/29；构建保留既有 Zod 注释提示及 >500kB 分块警告。注册表 113 个唯一 ID、高中数学 29 条；覆盖表 106/113，仍有 7 个旧 ID 未列入。
+
+源码提交 `865ef757ee5d38973f9ebb4978337b4bcdf2b8bc` 已推送公开 `main`，远端 HEAD 一致。Cloudflare Pages Production 部署 ID `e5d495c2-210d-4fe7-a82b-258c34eda9db`、分支 `main`、Source `865ef75`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance) 与[部署别名](https://e5d495c2.mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)线上 Chromium 专项各 5/5、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 匹配本地 Production 构建：HTML `5817fdb174c92c111afbfaad67eb44ba4f9616a64797655230c2dc82c0d43b31`；主 JS `7332eddfbfd619ba19d77b54172ce63e9719d14e6cbd5130afc9584f94a9004e`；动画 JS `1271d39a8e3802d913bcd19b9ff9d8c3cf1ee46fcc448df12c163d96e4d4d010`。
+
+## 前一批草稿公式复核：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
 
 对应主题 ID：`senior-hypergeometric-urn-red-count-variance`。
 

@@ -1,9 +1,17 @@
-## 最新已发布有界主题：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+## 最新已部署 Production 草稿专题：两次独立公平抛硬币正面次数的方差与标准差
+
+- 新增 `senior-two-fair-coin-heads-variance`，固定两次独立公平投掷 `n=2、p=1/2`。`Ω={HH,HT,TH,TT}`；正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，`E(X)=1`，三项 `(x−1)²P(X=x)` 为 `1/4、0、1/4`，故 `Var(X)=1/2`、`σ=√2/2≈0.7071`。方差和标准差是理论分布量，不是投掷实测值或单次结果；不推广其他 `n、p`。
+- 概念来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 的离散方差/标准差定义，以及 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) 的独立二项试验；来源不代表中国教材映射或人工学科审核。主题保持 `draft`、`lastReviewed=null`。
+- 验收：严格 TypeScript、核心 Vitest 51/51、专题 Chromium 5/5、全量 Vitest 199 文件/1182 项（1182/1182、0 失败）、完整 Chromium E2E 474/474（0 失败）、根路径 Production 构建通过。旧首页目录断言曾使用 112/28，已更新为 113/29；保留既有 Zod 注释提示和 >500kB 分块警告。注册表 113 个唯一 ID、高中数学 29 条；覆盖 106/113，仍缺 7 个旧 ID。
+- 源码提交 `865ef757ee5d38973f9ebb4978337b4bcdf2b8bc` 已推送授权公开 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` **Production**、`main`、Source `865ef75`，部署 ID `e5d495c2-210d-4fe7-a82b-258c34eda9db`。正式页：[专题](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)；部署别名：[专题](https://e5d495c2.mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)。两端线上 Chromium 专项各 5/5、0 失败；HTML、主 JS、动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地 Production 构建匹配：HTML `5817fdb174c92c111afbfaad67eb44ba4f9616a64797655230c2dc82c0d43b31`；主 JS `7332eddfbfd619ba19d77b54172ce63e9719d14e6cbd5130afc9584f94a9004e`；动画 JS `1271d39a8e3802d913bcd19b9ff9d8c3cf1ee46fcc448df12c163d96e4d4d010`。
+- 本批后按既有授权继续下一个有界专题，仍以小批次开发和验证；不因此将本专题草稿改为已审核。
+
+## 前一已部署 Production 草稿专题：3 红 2 蓝无放回抽 2 球的红球数方差与标准差
 
 - 新增 `senior-hypergeometric-urn-red-count-variance`，限定固定 3 红 2 蓝、均匀无放回抽 2 球。沿用 `P(X=0,1,2)=(1/10,6/10,3/10)` 与 `μ=6/5`；三项 `(x−μ)²P(X=x)` 贡献为 `36/250、6/250、48/250`，所以 `Var(X)=90/250=9/25=0.36`、`σ=3/5=0.6`。本条不改动先前期望值专题范围，也不推广总体或抽样参数。一般方差/标准差定义参考 [OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；无放回抽样语义参考 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)。主题保持 `draft`、`lastReviewed=null`，中国教材映射与人工学科审核未完成。
 - 验收：严格 TypeScript、目标测试 5 文件/60 项、全量 Vitest 197 文件/1174 项、根路径 Production 构建通过；本地专题 E2E 4/4，完整 Production 预览 Chromium E2E 469/469。首轮全量 E2E 有 16 项旧首页主题计数断言失败，更新断言后复测全绿。注册表 112 个唯一 ID、高中数学 28 条；覆盖表 105/112，仍有 7 个既有 ID 未列入；保留既有 Zod 注释提示与 >500kB 分块警告。
 - 源码提交 `9cf4a9b16b5f5e01789a5d8fcd5851fb022e5b11` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `9cf4a9b`，部署 ID `3fbea49c-5db7-49a9-a43b-56f24c96d27d`；正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)，部署别名：[链接](https://3fbea49c.mathphysics-3d.pages.dev/#/topic/senior-hypergeometric-urn-red-count-variance)。正式域名和别名线上专项各 4/4、0 失败。两端 HTML、主 JS、动画 JS 六次 GET 均 HTTP 200 且 SHA-256 匹配本地 Production 构建：HTML `5d2a69acc00bc13374bcba73d93b8ec1aa11d0a63a7b6da3861dff947ff23fde`；主 JS `79deb3f0ed1a20d357e19209890dc312edb8c88912b6739e66a861a4cada725a`；动画 JS `8e41659994f2d54ac427a4d474f74f5d41348ca28384732a66fb72ab850c4e86`。
-- 本批归档推送后，继续下一项高中数学概率统计有界主题：固定两次独立公平硬币投掷，研究正面次数的方差与标准差；不扩展任意试验次数或成功概率。
+- 本批归档推送后，按既有授权继续下一个有界专题；仍按小批次开发、验证和归档，不扩大本专题范围。
 
 ## 前一已归档有界主题：3 红 2 蓝无放回抽 2 球的红球数期望值
 

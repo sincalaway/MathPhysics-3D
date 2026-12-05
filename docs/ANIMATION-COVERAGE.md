@@ -1,4 +1,12 @@
-## 最新草稿动画：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差 SVG
+## 最新 Production 草稿动画：高中数学两次独立公平抛硬币正面次数的方差与标准差 SVG
+
+对应主题 ID：`senior-two-fair-coin-heads-variance`。新增懒加载 `TwoFairCoinHeadsVarianceAnimation` 专属 SVG，固定 `n=2、p=1/2`，以 `HH、HT、TH、TT` 四个有序等可能结果为背景，按正面数 `X=0、1、2` 展示 `1/4、1/2、1/4` 概率及平方离差加权贡献 `1/4、0、1/4`；逐项累加得到 `E(X)=1`、`Var(X)=1/2` 和 `σ=√2/2≈0.7071`。动画是确定性理论分布计算，不模拟投掷或表示实测频率；不推广其他 `n、p`。
+
+交互覆盖进度滑块 Home/End 和方向键、播放/暂停/重置、方差练习、SVG 可访问说明（包括样本空间）、舞台键盘浏览及 320px 下无页面横向溢出。严格 TypeScript、核心专项 Vitest 51/51、专题 Chromium E2E 5/5、全量 Vitest 199 文件/1182 项（1182/1182、0 失败）、完整 Chromium E2E 474/474（0 失败）均通过；根路径 Production 构建成功。首轮专题检查发现 SVG 无障碍说明缺少样本空间信息，已修复并复测通过。首页旧目录断言曾使用 112/28，现已改为 113/29；最终完整 E2E 474/474、0 失败。主题仍为 `draft`、`lastReviewed=null`；中国教材映射、人工学科审核、真机触控及读屏未完成。构建保留既有 Zod 注释提示与 >500kB 分块警告。
+
+源码提交 `865ef757ee5d38973f9ebb4978337b4bcdf2b8bc` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` **Production**、分支 `main`、Source `865ef75`、部署 ID `e5d495c2-210d-4fe7-a82b-258c34eda9db`；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance) 与[部署别名主题页](https://e5d495c2.mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)线上 Chromium 专项各 5/5、0 失败。两端 HTML、主 JS、方差动画 JS 六次 GET 全部 HTTP 200，SHA-256 均匹配本地根路径 Production 构建：HTML `5817fdb174c92c111afbfaad67eb44ba4f9616a64797655230c2dc82c0d43b31`；主 JS `7332eddfbfd619ba19d77b54172ce63e9719d14e6cbd5130afc9584f94a9004e`；动画 JS `1271d39a8e3802d913bcd19b9ff9d8c3cf1ee46fcc448df12c163d96e4d4d010`。注册表 113 个唯一主题、高中数学 29 条；覆盖 106/113，仍有 7 个旧 ID 未列出。
+
+## 前一批草稿动画：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差 SVG
 
 对应主题 ID：`senior-hypergeometric-urn-red-count-variance`。新增懒加载 `SeniorHypergeometricUrnRedCountVarianceAnimation`，以固定 3 红 2 蓝总体的 10 个等可能无序球对为背景，沿用红球数分布 `1/10、6/10、3/10` 和均值 `μ=6/5`，逐项展示 `x=0、1、2` 的平方离差加权贡献 `36/250、6/250、48/250`。播放进度累加到 `90/250=9/25=0.36`，最终开方显示 `σ=3/5=0.6`。动画是确定性分布计算，不模拟抽取或实测频率；严格限定固定袋球组成和抽样量。
 

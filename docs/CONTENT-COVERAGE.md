@@ -1,4 +1,12 @@
-## 最新 Production 草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+## 最新已部署 Production 草稿：高中数学两次独立公平抛硬币正面次数的方差与标准差
+
+新增 `senior-two-fair-coin-heads-variance`：固定 `n=2、p=1/2` 的两次独立公平抛掷，样本空间 `Ω={HH,HT,TH,TT}`。正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，`E(X)=1`；`Var(X)=Σ(x−1)²P(X=x)=1/4+0+1/4=1/2`，`σ=√2/2≈0.7071`。结果为理论分布量，不是实测投掷或单次结果，不推广其他参数。方差定义参考 [OpenStax §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)，固定次数独立二项模型参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。主题保持 `draft`、`lastReviewed=null`，不声称中国教材映射或人工学科审核。
+
+覆盖核验：Vite 注册表为 113/113 个唯一 ID，其中高中数学 29 条；本文件结构化记录新增本专题后覆盖 106/113，仍有 7 个既有 ID 未列入：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。严格 TypeScript、核心 Vitest 51/51、专题 E2E 5/5、全量 Vitest 199 文件/1182 项（1182/1182、0 失败）、完整 E2E 474/474（0 失败）及根路径 Production 构建通过。旧首页目录断言曾使用 112/28，已更新为 113/29；保留既有 Zod 注释提示和 >500kB 分块警告。
+
+源码提交 `865ef757ee5d38973f9ebb4978337b4bcdf2b8bc` 已推送公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 一致。Cloudflare Pages `mathphysics-3d` Production、分支 `main`、Source `865ef75`、部署 ID `e5d495c2-210d-4fe7-a82b-258c34eda9db`。正式主题页：[链接](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)；[部署别名](https://e5d495c2.mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)。两端线上 Chromium 专项各 5/5、0 失败；HTML、主 JS、方差动画 JS 六次 GET 均 HTTP 200，SHA-256 与本地根路径 Production 构建匹配：HTML `5817fdb174c92c111afbfaad67eb44ba4f9616a64797655230c2dc82c0d43b31`；主 JS `7332eddfbfd619ba19d77b54172ce63e9719d14e6cbd5130afc9584f94a9004e`；动画 JS `1271d39a8e3802d913bcd19b9ff9d8c3cf1ee46fcc448df12c163d96e4d4d010`。
+
+## 前一已部署 Production 草稿：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
 
 新增 `senior-hypergeometric-urn-red-count-variance`：固定 3 红 2 蓝总体，均匀无放回抽 2 球；红球数分布保持 `P(X=0,1,2)=1/10、6/10、3/10`，`E(X)=6/5`。三项平方离差加权贡献为 `36/250、6/250、48/250`，因此 `Var(X)=9/25=0.36`、`σ=3/5=0.6`。来源：[OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) 与 [§4.5](https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution)，只核对一般公式与无放回抽样语义；不声称中国教材映射或人工学科审核，主题保持 `draft`、`lastReviewed=null`。
 

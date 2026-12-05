@@ -1,4 +1,16 @@
-## 最新 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
+## 最新已部署 Production 草稿专题：高中数学两次独立公平抛硬币正面次数的方差与标准差
+
+新增 `senior-two-fair-coin-heads-variance`。范围固定为两次相互独立、各自公平的抛掷（`n=2、p=1/2`）：`Ω={HH,HT,TH,TT}`，正面数 `X=0,1,2` 的概率为 `1/4、1/2、1/4`，均值 `E(X)=1`；平方离差贡献为 `1/4、0、1/4`，故 `Var(X)=1/2`、`σ=√2/2≈0.7071`。这是理论分布量，不是实测投掷或单次可能结果；本专题不推广任意 `n` 或 `p`。
+
+离散方差与标准差定义参考 [OpenStax Introductory Statistics 2e §4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation)；独立二项试验及 `μ=np、σ²=npq` 参考 [§4.3](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)。来源用于一般概念核对，固定算例为项目逐项推导；不声称中国教材映射或人工学科审核，主题保持 `draft`、`lastReviewed=null`。
+
+专属懒加载 SVG 逐步列出 4 个有序结果、三组概率和平方离差贡献，支持进度、播放/暂停/重置、键盘控制、练习及 320px 窄屏舞台浏览。严格 TypeScript 检查、核心专项 Vitest 51/51、专题 Chromium E2E 5/5、全量 Vitest 199 文件/1182 项（1182/1182、0 失败）、完整 Chromium E2E 474/474（0 失败）及根路径 Production 构建均通过。旧首页目录断言曾使用 112/28，已更新为 113/29；最终完整 Chromium E2E 474/474、0 失败。构建保留既有 Zod 注释提示与 >500kB 分块警告。
+
+源码提交 `865ef757ee5d38973f9ebb4978337b4bcdf2b8bc` 已推送授权公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`，远端 HEAD 与本地一致。Cloudflare Pages `mathphysics-3d` 为 **Production**、分支 `main`、Source `865ef75`，部署 ID `e5d495c2-210d-4fe7-a82b-258c34eda9db`。正式主题页：[mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)；部署别名：[e5d495c2.mathphysics-3d.pages.dev](https://e5d495c2.mathphysics-3d.pages.dev/#/topic/senior-two-fair-coin-heads-variance)。正式域名与别名线上 Chromium 专项各 5/5、0 失败；两端 HTML、主 JS、专题动画 JS 六次 GET 全 HTTP 200，SHA-256 均匹配本地根路径 Production 构建：`index.html` `5817fdb174c92c111afbfaad67eb44ba4f9616a64797655230c2dc82c0d43b31`；`assets/index-BvCB7FQy.js` `7332eddfbfd619ba19d77b54172ce63e9719d14e6cbd5130afc9584f94a9004e`；`assets/TwoFairCoinHeadsVarianceAnimation-C7NcS17-.js` `1271d39a8e3802d913bcd19b9ff9d8c3cf1ee46fcc448df12c163d96e4d4d010`。
+
+注册表共 113 个唯一主题 ID，其中高中数学 29 条；结构化覆盖为 106/113，仍有 7 个旧 ID 未列入，详见[内容覆盖归档](docs/CONTENT-COVERAGE.md)。
+
+## 前一已归档 Production 草稿批次：高中数学 3 红 2 蓝无放回抽 2 球的红球数方差与标准差
 
 新增 `senior-hypergeometric-urn-red-count-variance`。范围固定为 3 个红球、2 个蓝球、均匀无放回抽 2 球；沿用红球数 `X=0,1,2` 的概率 `1/10、6/10、3/10` 与均值 `μ=6/5`。按 `Σ(x−μ)²P(X=x)`，三项平方离差贡献为 `36/250、6/250、48/250`，故 `Var(X)=90/250=9/25=0.36`、`σ=3/5=0.6`。不扩展其他总体、抽样量或推断；单次红球数仍只可能为 0、1、2。
 
