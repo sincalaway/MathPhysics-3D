@@ -121,6 +121,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'work-energy-theorem-2d': lazy(() => import('./WorkEnergyTheoremAnimation')),
   'linear-force-work-2d': lazy(() => import('./LinearForceWorkAnimation')),
   'piecewise-force-work-2d': lazy(() => import('./PiecewiseForceWorkAnimation')),
+  'rough-incline-work-2d': lazy(() => import('./RoughInclineWorkAnimation')),
   'mechanical-power-2d': lazy(() => import('./MechanicalPowerAnimation')),
   'mechanical-efficiency-2d': lazy(() => import('./MechanicalEfficiencyAnimation')),
   'projectile-motion-2d': lazy(() => import('./HorizontalProjectileAnimation')),

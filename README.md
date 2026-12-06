@@ -1,3 +1,9 @@
+## 已实现待核验专题：粗糙斜面做功（2026-12-06）
+
+新增高中物理专题 `senior-rough-incline-work` 与二维 SVG 动画 `rough-incline-work-2d`。源码模型取沿固定斜面向下为正，物体以沿坡向下的正初速度运动；`g=9.8 m/s²`，质量、倾角、动摩擦因数和请求总位移在一次扫描中保持不变。`F_g=mg sinθ`、`N=mg cosθ`、`f_k=μ_kN`，支持力垂直位移且不做功，`W_g=F_gs`、`W_f=−f_ks`、`W_net=ΔK`，`K_i=mv_i²/2`、`K=K_i+W_net`、`v=√(2K/m)`。进度是请求位移比例而非时间；若净功使动能首次降至零，实际位移、功、动能和速率在首停位置截断，不模拟停后静摩擦、重新启动或反向运动。参数窗口为 `m=1…10 kg`、`v_i=1…8 m/s`、`θ=0…80°`、`μ_k=0…1.5`、`L=1…10 m`；默认 `m=2 kg、v_i=3 m/s、θ=30°、μ_k=0.8、L=6 m`。默认请求 1 m 时 `W_g=9.80 J`、`W_f≈−13.58 J`、`W_net≈−3.78 J`、`K≈5.22 J`；请求 3 m 时首停约 `2.381 m`。
+
+专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`。OpenStax [College Physics 2e §5.1 Friction](https://openstax.org/books/college-physics-2e/pages/5-1-friction) 与 [§7.2 Kinetic Energy and the Work-Energy Theorem](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 已作为源码来源记录；这不等于人工学科审核或中国教材映射。严格 TypeScript、`VITE_BASE_PATH=/` 根路径生产构建已成功；Vitest **284 文件、1634/1634 通过**；定向专题验证 **28/28 通过**；生产预览专题 E2E **5/5 通过**。首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。Cloudflare Production 尚未部署，线上核验待进行，不作线上通过声明。当前运行时主题 **149**，其中高中物理 **20**；结构化内容索引计入本专题后 **142/149**，仍缺 7 个历史 ID。
+
 ## 已发布 Production 草稿批次：一维分段变力做功（2026-12-06）
 
 新增高中物理专题 `senior-piecewise-force-work` 与动画 `piecewise-force-work-2d`。模型限于恒质量、一维沿 +x 初速度为正、三段等长位移及四个相邻共享、允许带符号的净力节点，每段线性插值。`W(s)=∫₀ˢF(u)du`，完整一段 `Wⱼ=(Fⱼ+Fⱼ₊₁)Δs/2`；`K=mvᵢ²/2+W`。实际位移截停于第一个 `K=0`，之后不累计不可达区域，亦不模拟反向或停后再启动；进度是请求位移比例而不是时间。默认 `m=2 kg、vᵢ=3 m/s、L=6 m、F=[4,−2,−8,−8] N`，请求 3 m 时 `W=−1.5 J、K=7.5 J`；请求全程时首停 `4.125 m`，`W=−9 J、K=0`。参考 [OpenStax College Physics 2e §7.2](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 与 [University Physics Volume 1 §7.3](https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem)。

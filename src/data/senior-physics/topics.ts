@@ -858,4 +858,46 @@ const piecewiseForceWorkTopic: Topic = {
   ],
   reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic].map((topic) => TopicSchema.parse(topic));
+const roughInclineWorkTopic: Topic = {
+  id: 'senior-rough-incline-work', title: '粗糙斜面做功：重力与摩擦力的功—能变化', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 功与能',
+  formulaLatex: String.raw`F_g=mg\sin\theta,\quad N=mg\cos\theta,\quad f_k=\mu_kN,\quad W_g=F_gs,\quad W_f=-f_ks,\quad W_{net}=\Delta K`,
+  summary: '沿固定斜面向下取正，分别计算重力正功与动摩擦负功，再用功—能定理更新动能和速率；进度扫描的是位移而不是时间。',
+  variables: [
+    { symbol: 'm', name: '物体质量', unit: 'kg' }, { symbol: 'v_i、v', name: '初始速率、当前速率', unit: 'm/s' },
+    { symbol: 'θ', name: '斜面倾角', unit: '°' }, { symbol: 'μ_k', name: '动摩擦因数', unit: '无量纲' },
+    { symbol: 's、L', name: '实际位移、请求总位移', unit: 'm' }, { symbol: 'W_g、W_f、W_{net}', name: '重力功、摩擦功、净功', unit: 'J' },
+    { symbol: 'K_i、K', name: '初动能、当前动能', unit: 'J' },
+  ],
+  conditions: [
+    '取沿斜面向下为正，物体初速沿向下方向；g=9.8 m/s²，质量、角度、动摩擦因数和总位移在一次扫描中保持不变。',
+    '支持力 N=mg cosθ 垂直斜面且不做功；重力沿斜面分量 F_g=mg sinθ 的功不为负。滑动时若 f_k=μ_kN>0，动摩擦力向上坡并做负功；μ_k=0 时摩擦力和摩擦功均为零。',
+    '进度只表示请求位移 sᵣ/L，不代表时间；按 0 到 L 扫描位置，不模拟时间历程、静摩擦平衡或停止后的重新启动/反向运动。',
+    '若净功使 K 首次降至零，实际位移只取 0 到 L 内的首停位置；之后不可达区域不继续累计功，首停处力箭头是滑动时的极限。参数范围是本交互的演示窗口。',
+  ],
+  derivation: [
+    '分解重力并用斜面法向平衡得 F_g=mg sinθ、N=mg cosθ；动摩擦大小为 f_k=μ_kN。',
+    '沿位移方向，W_g=F_gs、W_f=−f_ks，故 W_net=(F_g−f_k)s；支持力与位移垂直，功为零。',
+    '由功—能定理 W_net=K−K_i 且 K_i=mv_i²/2，得到 K=K_i+W_net、v=√(2K/m)；K 首次为零时截停。',
+  ],
+  parameters: [
+    { key: 'massKg', label: '质量 m', min: 1, max: 10, step: 0.5, initial: 2, unit: 'kg' },
+    { key: 'initialSpeed', label: '初速度 vᵢ（沿坡向下）', min: 1, max: 8, step: 0.5, initial: 3, unit: 'm/s' },
+    { key: 'angleDeg', label: '斜面角度 θ', min: 0, max: 80, step: 1, initial: 30, unit: '°' },
+    { key: 'frictionCoefficient', label: '动摩擦因数 μₖ', min: 0, max: 1.5, step: 0.05, initial: 0.8, unit: '' },
+    { key: 'totalDistanceM', label: '请求总位移 L', min: 1, max: 10, step: 0.5, initial: 6, unit: 'm' },
+  ],
+  animationType: 'rough-incline-work-2d', difficulty: '进阶',
+  examples: [{ prompt: '默认参数 m=2 kg、vᵢ=3 m/s、θ=30°、μₖ=0.8、L=6 m，请求位移 1 m 时重力功、摩擦功、净功和动能是多少？', answer: 'W_g=9.80 J；W_f=−13.58 J；W_net=−3.78 J；K=5.22 J', explanation: 'F_g=2×9.8×sin30°=9.8 N，N=2×9.8×cos30°≈16.97 N，f_k=0.8N≈13.58 N。初动能 K_i=9 J；走 1 m 时 W_g=9.8 J、W_f≈−13.58 J，故 W_net≈−3.78 J、K≈5.22 J。' }],
+  exercises: [
+    { id: 'senior-rough-incline-work-1', prompt: '默认参数下，初动能 K_i 是多少 J？请输入数值。', answer: '9', explanation: 'K_i=mvᵢ²/2=2×3²/2=9 J。' },
+    { id: 'senior-rough-incline-work-2', prompt: '默认参数下，走过 1 m 时重力做功是多少 J？请输入数值。', answer: '9.8', explanation: 'F_g=mg sin30°=9.8 N，所以 W_g=F_gs=9.8×1=9.8 J。' },
+    { id: 'senior-rough-incline-work-3', prompt: '默认参数下，走过 1 m 时摩擦做功约是多少 J？请输入保留两位小数的数值。', answer: '-13.58', explanation: 'N=mg cos30°≈16.97 N，f_k=0.8N≈13.58 N；摩擦方向与位移相反，W_f=−f_ks≈−13.58 J。' },
+  ],
+  relatedTopics: ['senior-work-energy-theorem', 'senior-piecewise-force-work'], curriculumTags: ['力学', '功与能', '动摩擦', '斜面', '功—能定理'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《College Physics 2e》§5.1 Friction', url: 'https://openstax.org/books/college-physics-2e/pages/5-1-friction', note: '已查阅：动摩擦力大小 f_k=μ_kN，方向与相对运动相反；本专题不模拟静摩擦。' },
+    { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：净功等于动能变化，摩擦力可做负功并使物体减速；本专题沿斜面分解力后应用。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic].map((topic) => TopicSchema.parse(topic));

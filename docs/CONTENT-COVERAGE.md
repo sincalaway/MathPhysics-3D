@@ -1,3 +1,15 @@
+## 已实现待核验专题：粗糙斜面做功（2026-12-06）
+
+源码新增 `senior-rough-incline-work`：沿固定斜面向下取正，恒质量、恒 `g=9.8 m/s²`、恒倾角、恒动摩擦因数和一维位移扫描；覆盖 `F_g=mg sinθ`、`N=mg cosθ`、`f_k=μ_kN`、`W_g=F_gs`、`W_f=−f_ks`、`W_net=ΔK` 及首停截断。进度表示请求位移比例，不是时间；不覆盖静摩擦平衡、停后重新启动、反向运动或时间动力学。源码默认值为 `m=2 kg、v_i=3 m/s、θ=30°、μ_k=0.8、L=6 m`，参数范围按专题定义保留为演示窗口。
+
+严格 TypeScript、根路径构建、Vitest **284 文件 1634/1634**、定向验证 **28/28** 和生产预览专题 E2E **5/5** 已完成记录；首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。Cloudflare Production 未部署，线上核验待进行。按当前运行时集合与本文件表格首列集合核对，运行时主题 **149**，结构化覆盖 **142/149**，仍缺 7 个历史 ID。
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-rough-incline-work` | 粗糙斜面做功：重力与摩擦力的功—能变化 | 高中物理 | `draft` |
+
+缺失 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。
+
 ## 已发布 Production 草稿批次：一维分段变力做功（2026-12-06）
 
 新增高中物理专题 `senior-piecewise-force-work` 与动画 `piecewise-force-work-2d`。模型限于恒质量、一维沿 +x 初速度为正、三段等长位移及四个相邻共享、允许带符号的净力节点，每段线性插值。`W(s)=∫₀ˢF(u)du`，完整一段 `Wⱼ=(Fⱼ+Fⱼ₊₁)Δs/2`；`K=mvᵢ²/2+W`。实际位移截停于第一个 `K=0`，之后不累计不可达区域，亦不模拟反向或停后再启动；进度是请求位移比例而不是时间。默认 `m=2 kg、vᵢ=3 m/s、L=6 m、F=[4,−2,−8,−8] N`，请求 3 m 时 `W=−1.5 J、K=7.5 J`；请求全程时首停 `4.125 m`，`W=−9 J、K=0`。参考 [OpenStax College Physics 2e §7.2](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 与 [University Physics Volume 1 §7.3](https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem)。

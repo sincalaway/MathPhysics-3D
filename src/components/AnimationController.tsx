@@ -5,6 +5,7 @@ import type { Quality } from '../animations/types';
 import type { Topic } from '../types/topic';
 import { linearForceWorkState, workEnergyTheoremState } from '../lib/physics';
 import { piecewiseForceWorkState } from '../lib/physics.piecewise-force';
+import { roughInclineWorkState } from '../lib/physics.rough-incline';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
 const explanationAnimationTypes = new Set<string>([
@@ -62,7 +63,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const [quality, setQuality] = useState<Quality>('medium');
   const Animation = animationRegistry[topic.animationType];
   const isExplanationAnimation = explanationAnimationTypes.has(topic.animationType);
-  const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d', 'piecewise-force-work-2d'].includes(topic.animationType);
+  const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d', 'piecewise-force-work-2d', 'rough-incline-work-2d'].includes(topic.animationType);
   const linearForceProgress = topic.animationType === 'linear-force-work-2d'
     ? linearForceWorkState(params.massKg ?? 2, params.initialSpeed ?? 1, params.force0N ?? 2, params.force1N ?? 6, params.totalDistanceM ?? 4, progress)
     : null;
@@ -71,6 +72,9 @@ export function AnimationController({ topic }: { topic: Topic }) {
     : null;
   const piecewiseForceProgress = topic.animationType === 'piecewise-force-work-2d'
     ? piecewiseForceWorkState(params.massKg ?? 2, params.initialSpeed ?? 3, [params.force0N ?? 4, params.force1N ?? -2, params.force2N ?? -8, params.force3N ?? -8], params.totalDistanceM ?? 6, progress)
+    : null;
+  const roughInclineProgress = topic.animationType === 'rough-incline-work-2d'
+    ? roughInclineWorkState(params.massKg ?? 2, params.initialSpeed ?? 3, params.angleDeg ?? 30, params.frictionCoefficient ?? 0.8, params.totalDistanceM ?? 6, progress)
     : null;
 
   useEffect(() => {
@@ -143,9 +147,9 @@ export function AnimationController({ topic }: { topic: Topic }) {
 
       <label className="timeline-control">
           <span>{topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : isDisplacementAnimation ? '位移进度' : topic.animationType === 'uniform-electric-potential-2d' ? '位置/讲解进度' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
-        <input aria-label={workEnergyProgress || piecewiseForceProgress || topic.animationType === 'linear-force-work-2d' ? '位移进度' : '动画进度'} aria-valuetext={workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : piecewiseForceProgress ? `${Math.round(progress * 100)}%；请求位移 ${piecewiseForceProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${piecewiseForceProgress.displacement.toFixed(2)} 米；累计净功 ${piecewiseForceProgress.work.toFixed(2)} 焦耳；动能 ${piecewiseForceProgress.kineticEnergy.toFixed(2)} 焦耳${piecewiseForceProgress.stopped ? '；已停止' : piecewiseForceProgress.stoppingDisplacement === null ? '；无停止点' : `；预计首停 ${piecewiseForceProgress.stoppingDisplacement.toFixed(2)} 米`}` : undefined} aria-describedby={workEnergyProgress || piecewiseForceProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
+        <input aria-label={workEnergyProgress || piecewiseForceProgress || roughInclineProgress || topic.animationType === 'linear-force-work-2d' ? '位移进度' : '动画进度'} aria-valuetext={roughInclineProgress ? `${Math.round(progress * 100)}%；请求位移 ${roughInclineProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${roughInclineProgress.displacement.toFixed(2)} 米；净功 ${roughInclineProgress.netWork.toFixed(2)} 焦耳；动能 ${roughInclineProgress.kineticEnergy.toFixed(2)} 焦耳${roughInclineProgress.stopped ? '；已停止' : ''}` : workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : piecewiseForceProgress ? `${Math.round(progress * 100)}%；请求位移 ${piecewiseForceProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${piecewiseForceProgress.displacement.toFixed(2)} 米；累计净功 ${piecewiseForceProgress.work.toFixed(2)} 焦耳；动能 ${piecewiseForceProgress.kineticEnergy.toFixed(2)} 焦耳${piecewiseForceProgress.stopped ? '；已停止' : piecewiseForceProgress.stoppingDisplacement === null ? '；无停止点' : `；预计首停 ${piecewiseForceProgress.stoppingDisplacement.toFixed(2)} 米`}` : undefined} aria-describedby={workEnergyProgress || piecewiseForceProgress || roughInclineProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
-        {(workEnergyProgress || piecewiseForceProgress) && <span id="work-energy-progress-description" className="sr-only">进度表示请求位移比例而不是时间；使用有符号净功计算动能，首次 K=0 时实际位移截停，后续不可达区域不继续累计功。</span>}
+        {(workEnergyProgress || piecewiseForceProgress || roughInclineProgress) && <span id="work-energy-progress-description" className="sr-only">进度表示请求位移比例而不是时间；使用有符号净功计算动能，首次 K=0 时实际位移截停，后续不可达区域不继续累计功。</span>}
       </label>
 
       <div className="parameter-panel">

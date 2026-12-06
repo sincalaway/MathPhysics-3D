@@ -1,3 +1,11 @@
+## 已实现待核验专题：粗糙斜面做功（2026-12-06）
+
+路线图中上一批指定的下一有界专题已实现为 `senior-rough-incline-work`，动画为 `rough-incline-work-2d`。最小模型固定斜面、沿坡向下正方向、正初速度、恒质量、恒倾角、恒 `μ_k` 和一维位移扫描；分别展示重力、支持力、动摩擦力、重力正功、摩擦负功、净功、动能和速率。净力为负且动能首次降至零时，按源码将可达位移截断在首停点，不延伸到停后反向或重新启动；后续路线不应把该专题误扩展为静摩擦平衡或完整时间动力学。
+
+验收状态：`reviewStatus: 'draft'`、`lastReviewed: null` 保持不变。严格 TypeScript、根路径构建、Vitest **284 文件 1634/1634**、定向验证 **28/28** 和生产预览专题 E2E **5/5** 已记录；首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。Cloudflare Production 尚未部署，线上核验待进行。当前运行时主题 **149**、高中物理 **20**；结构化索引为 **142/149**，仍缺 7 个历史 ID。
+
+后续建议按有界范围推进：先补齐 7 个历史结构化 ID 的表格映射，再对粗糙斜面专题进行人工学科审核、中国教材版本映射、真实手机触控和真实读屏验收；若扩展物理范围，应另立专题并明确区分静摩擦、时间历程、停后重启、反向运动或倾角变化，不能修改本专题的现有限制。
+
 ## 已发布 Production 草稿批次：一维分段变力做功（2026-12-06）
 
 新增高中物理专题 `senior-piecewise-force-work` 与动画 `piecewise-force-work-2d`。模型限于恒质量、一维沿 +x 初速度为正、三段等长位移及四个相邻共享、允许带符号的净力节点，每段线性插值。`W(s)=∫₀ˢF(u)du`，完整一段 `Wⱼ=(Fⱼ+Fⱼ₊₁)Δs/2`；`K=mvᵢ²/2+W`。实际位移截停于第一个 `K=0`，之后不累计不可达区域，亦不模拟反向或停后再启动；进度是请求位移比例而不是时间。默认 `m=2 kg、vᵢ=3 m/s、L=6 m、F=[4,−2,−8,−8] N`，请求 3 m 时 `W=−1.5 J、K=7.5 J`；请求全程时首停 `4.125 m`，`W=−9 J、K=0`。参考 [OpenStax College Physics 2e §7.2](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 与 [University Physics Volume 1 §7.3](https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem)。

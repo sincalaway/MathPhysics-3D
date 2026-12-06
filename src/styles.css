@@ -252,6 +252,21 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* Rough incline: keep the complete gravity vector distinct from its incline component. */
+.rough-incline-reference { stroke: #71899a; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.rough-incline-force--component { stroke: #70d8c0; }
+#rough-incline-arrow-component path { fill: #70d8c0; }
+.rough-incline-force-label--component { fill: #70d8c0; font-size: 9px; }
+.rough-incline-force-label { paint-order: stroke; stroke: #111d2c; stroke-width: 3px; stroke-linejoin: round; }
+.rough-incline-stage { overflow-x: auto; }
+.rough-incline-svg { overflow: hidden; }
+.rough-incline-block circle { display: none; }
+
+@media (max-width: 760px) {
+  .rough-incline-stage { min-height: 350px; }
+  .rough-incline-svg { width: max(680px, 100%); min-width: 680px; }
+}
+
 .scene-label-overlay { position: absolute; top: 15px; right: 16px; pointer-events: none; }
 .scene-readout small { color: #91a3b6; font: 9px 'DM Mono',monospace; }
 
@@ -1563,3 +1578,42 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .magnetic-wire-force-stage .magnetic-force-vector.is-highlighted circle[fill="#edc879"] { fill:#edc879; }
 
 .energy-work-negative-bar { fill: #ff907c; stroke: #ffd0c7; stroke-width: 1.2; }
+
+
+/* Rough incline work animation */
+.rough-incline-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
+.rough-incline-svg { display: block; width: max(680px, 100%); min-width: 680px; max-height: none; margin: 0 auto; overflow: visible; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.rough-incline-subtitle, .rough-incline-caption { fill: #91a5b7; font-size: 11px; }
+.rough-incline-base { fill: #1c3040; stroke: #557084; stroke-width: 1.2; }
+.rough-incline-surface { stroke: #b3c8d5; stroke-width: 5; stroke-linecap: round; }
+.rough-incline-surface { stroke-dasharray: 2 11; }
+.rough-incline-angle { stroke: #edc879; stroke-width: 1.5; fill: none; }
+.rough-incline-label, .rough-incline-small { fill: #b7c8d3; font: 11px 'DM Mono', monospace; }
+.rough-incline-requested { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .9; }
+.rough-incline-stop { stroke: #ff907c; stroke-width: 2; stroke-dasharray: 4 3; }
+.rough-incline-displacement { stroke: #70d8c0; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .9; }
+.rough-incline-block rect { fill: #70d8c0; stroke: #d1fff3; stroke-width: 1.4; }
+.rough-incline-block circle { fill: #172532; stroke: #a7c3c9; stroke-width: 1; }
+.rough-incline-force { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.rough-incline-force--gravity { stroke: #edc879; }
+.rough-incline-force--normal { stroke: #73c8ff; }
+.rough-incline-force--friction { stroke: #a299ff; }
+.rough-incline-force--gravity marker-end, .rough-incline-force--normal marker-end, .rough-incline-force--friction marker-end { color: currentColor; }
+#rough-incline-arrow-gravity path { fill: #edc879; }
+#rough-incline-arrow-normal path { fill: #73c8ff; }
+#rough-incline-arrow-friction path { fill: #a299ff; }
+.rough-incline-force-label { font-size: 10px; }
+.rough-incline-force-label--gravity { fill: #edc879; }
+.rough-incline-force-label--normal { fill: #73c8ff; }
+.rough-incline-force-label--friction { fill: #a299ff; }
+.rough-incline-legend { fill: #aebdca; font-size: 10px; }
+.rough-incline-legend-line { fill: none; stroke-width: 2.5; }
+.rough-incline-readouts { grid-template-columns: repeat(3, minmax(130px, 1fr)); }
+.rough-incline-readouts div { border-color: rgba(190,213,239,.1); }
+.rough-incline-readouts strong { font-family: 'DM Mono', monospace; }
+.rough-incline-positive { color: #70d8c0; }
+.rough-incline-negative { color: #a299ff; }
+@media (max-width: 600px) {
+  .rough-incline-stage { padding-inline: 8px; }
+  .rough-incline-readouts { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+}

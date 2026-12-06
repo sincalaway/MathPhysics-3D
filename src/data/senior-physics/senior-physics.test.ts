@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入十九个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -24,6 +24,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-work-energy-theorem',
       'senior-linear-force-work',
       'senior-piecewise-force-work',
+      'senior-rough-incline-work',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -246,6 +247,27 @@ describe('阶段六高中物理首批内容', () => {
     expect(topic?.sources.some(({ url }) => url?.endsWith('/7-2-kinetic-energy-and-the-work-energy-theorem'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/7-3-work-energy-theorem'))).toBe(true);
     expect(topic?.grade).toContain('课程模块与教材版本待映射');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('粗糙斜面专题明确正方向、动摩擦负功、范围和来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-rough-incline-work');
+    expect(topic?.animationType).toBe('rough-incline-work-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`mg\sin\theta`);
+    expect(topic?.formulaLatex).toContain(String.raw`mg\cos\theta`);
+    expect(topic?.parameters.map(({ key }) => key)).toEqual(['massKg', 'initialSpeed', 'angleDeg', 'frictionCoefficient', 'totalDistanceM']);
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'massKg', min: 1, max: 10, initial: 2 }), expect.objectContaining({ key: 'initialSpeed', min: 1, max: 8, initial: 3 }),
+      expect.objectContaining({ key: 'angleDeg', min: 0, max: 80, initial: 30 }), expect.objectContaining({ key: 'frictionCoefficient', min: 0, max: 1.5, initial: 0.8 }), expect.objectContaining({ key: 'totalDistanceM', min: 1, max: 10, initial: 6 }),
+    ]));
+    expect(topic?.conditions.join(' ')).toContain('沿斜面向下为正');
+    expect(topic?.conditions.join(' ')).toContain('进度只表示请求位移');
+    expect(topic?.conditions.join(' ')).toContain('不模拟时间历程、静摩擦平衡或停止后的重新启动/反向运动');
+    expect(topic?.examples[0].answer).toContain('W_f=−13.58 J');
+    expect(topic?.exercises).toHaveLength(3);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/5-1-friction'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/7-2-kinetic-energy-and-the-work-energy-theorem'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

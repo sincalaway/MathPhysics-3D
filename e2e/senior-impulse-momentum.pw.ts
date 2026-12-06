@@ -5,12 +5,12 @@ const title = '一维冲量与动量变化';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const readouts = (page: import('@playwright/test').Page) => page.getByTestId('impulse-momentum-readout');
 
-test('首页显示 148 条记录、19 条高中物理，并可进入冲量主题', async ({ page }) => {
+test('首页显示 149 条记录、20 条高中物理，并可进入冲量主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('148');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('19');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批十九项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('149');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('20');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十项');
   const topicLink = page.locator('#senior-physics-catalog').getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();
