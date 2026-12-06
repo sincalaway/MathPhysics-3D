@@ -22,8 +22,8 @@ export default function UniformElectricPotentialAnimation({ params, progress }: 
   const state = uniformElectricPotentialState(separationM, fieldY_NPerC, chargeMicroC, s);
   const yPx = BOTTOM - s * (BOTTOM - TOP);
   const fieldSign = Math.sign(fieldY_NPerC);
-  const upper = fieldSign > 0 ? 'B（高电势）' : fieldSign < 0 ? 'B（低电势）' : 'B（V=0）';
-  const lower = fieldSign > 0 ? 'A（低电势，V=0）' : fieldSign < 0 ? 'A（高电势，V=0）' : 'A（V=0）';
+  const upper = fieldSign > 0 ? 'B（低电势）' : fieldSign < 0 ? 'B（高电势）' : 'B（V=0）';
+  const lower = fieldSign > 0 ? 'A（高电势，V=0）' : fieldSign < 0 ? 'A（低电势，V=0）' : 'A（V=0）';
   const aria = `理想平行板间匀强电场电势示意：位置进度 ${fmt(s * 100, 0)}%，y=${fmt(state.y, 3)} 米，电势 ${signed(state.potentialV, 2)} 伏，电势差 ΔV_AB=${signed(state.deltaVAB, 2)} 伏，电势能 ${signed(state.potentialEnergyMicroJ, 2)} 微焦，电场力 ${signed(state.forceMilliN, 2)} 毫牛；参考 V_A=0`;
   return <div className="senior-physics-stage electric-potential-stage" role="region" aria-label="平行板间电势示意图，可横向滚动查看；聚焦后使用左右方向键" tabIndex={0}>
     <svg className="senior-physics-svg electric-potential-svg" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={aria}>

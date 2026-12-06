@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 const topicUrl = '/#/topic/senior-standing-wave-string';
 test('驻波专题目录、公式来源和默认读数', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('143');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('14');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('144');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('15');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '两端固定均匀弦的驻波正常模' }).click();
   await expect(page.getByRole('heading', { name: '两端固定均匀弦的驻波正常模', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

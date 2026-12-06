@@ -149,6 +149,8 @@ describe('匀强电场电势专属动画', () => {
   it('默认位置与单位读数正确，并把播放进度解释为位置扫描', () => {
     render(<UniformElectricPotentialAnimation {...baseProps} params={{ separationM: 0.08, fieldY_NPerC: 500, chargeMicroC: 2 }} progress={0.5} />);
     expect(screen.getByRole('img', { name: /位置进度 50%，y=0\.040 米，电势 -20\.00 伏.*电势能 -40\.00 微焦.*电场力 \+1\.00 毫牛/ })).toBeInTheDocument();
+    expect(screen.getByText('B（低电势）')).toBeInTheDocument();
+    expect(screen.getByText('A（高电势，V=0）')).toBeInTheDocument();
     expect(screen.getByText('-20.00 V')).toBeInTheDocument();
     expect(screen.getByText('-40.00 μJ')).toBeInTheDocument();
     expect(screen.getByText('+1.00 mN')).toBeInTheDocument();
@@ -157,10 +159,14 @@ describe('匀强电场电势专属动画', () => {
   it('负场、负电荷、零场和两个位置端点均保持符号与无箭头约定', () => {
     const { container, rerender } = render(<UniformElectricPotentialAnimation {...baseProps} params={{ separationM: 0.08, fieldY_NPerC: -1000, chargeMicroC: -2 }} progress={1} />);
     expect(screen.getAllByText('+80.00 V')).toHaveLength(2);
+    expect(screen.getByText('B（高电势）')).toBeInTheDocument();
+    expect(screen.getByText('A（低电势，V=0）')).toBeInTheDocument();
     expect(screen.getByText('-160.00 μJ')).toBeInTheDocument();
     expect(container.querySelectorAll('line[marker-end="url(#potential-arrow)"]').length).toBeGreaterThan(0);
     rerender(<UniformElectricPotentialAnimation {...baseProps} params={{ separationM: 0.08, fieldY_NPerC: 0, chargeMicroC: 2 }} progress={0} />);
     expect(screen.getByText('Eᵧ=0：无箭头，板间电势处处相同')).toBeInTheDocument();
+    expect(screen.getByText('B（V=0）')).toBeInTheDocument();
+    expect(screen.getByText('A（V=0）')).toBeInTheDocument();
     expect(screen.getAllByText('0.00 V')).toHaveLength(2);
   });
 });

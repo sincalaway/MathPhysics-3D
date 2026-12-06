@@ -15,5 +15,6 @@ test('负场参数改变高低电势板与符号读数', async ({ page }) => {
   const field = page.getByRole('slider', { name: '竖直电场分量 Eᵧ' });
   await field.fill('-1000');
   await expect(page.getByText('+80.00 V')).toBeVisible();
-  await expect(page.getByText('B（低电势）')).toBeVisible();
+  await expect(page.getByText('B（高电势）')).toBeVisible();
+  await expect(page.getByText('A（低电势，V=0）')).toBeVisible();
 });

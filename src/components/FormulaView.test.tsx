@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { juniorMathTopics } from '../data/junior-math/topics';
 import { seniorParabolaStandardFormTopic } from '../data/senior-math/parabola.topic';
+import { seniorPhysicsTopics } from '../data/senior-physics/topics';
 import { FormulaView } from './FormulaView';
 
 describe('FormulaView', () => {
@@ -26,5 +27,16 @@ describe('FormulaView', () => {
     await waitFor(() => expect(container.querySelector('.katex')).toBeInTheDocument());
     expect(container.querySelector('.katex-error')).not.toBeInTheDocument();
     expect(container.textContent).toContain('准线');
+  });
+
+  it('匀强电场电势的 Delta 命令完整渲染为公式', async () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-uniform-electric-potential');
+    expect(topic).toBeDefined();
+    if (!topic) return;
+    const { container } = render(<FormulaView formula={topic.formulaLatex} />);
+    await waitFor(() => expect(container.querySelector('.katex')).toBeInTheDocument());
+    expect(container.querySelector('.katex-error')).not.toBeInTheDocument();
+    expect(container.querySelector('.katex')).toHaveTextContent('ΔV');
+    expect(container.querySelector('.katex')).toHaveTextContent('ΔU');
   });
 });

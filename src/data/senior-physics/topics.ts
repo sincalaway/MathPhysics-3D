@@ -452,7 +452,7 @@ const seniorPhysicsRecords = [
     id: 'senior-uniform-electric-potential',
     title: '平行板间匀强电场的电势与电势能', subject: 'physics', stage: 'senior',
     grade: '高中（课程模块与教材版本待映射）', chapter: '电磁学 · 电势与电势能',
-    formulaLatex: 'V(y)=-E_y y,\quad \Delta V_{AB}=-E_y d,\quad \Delta U=qV,\quad W=-\Delta U,\quad F_y=qE_y',
+    formulaLatex: String.raw`V(y)=-E_y y,\quad \Delta V_{AB}=-E_y d,\quad \Delta U=qV,\quad W=-\Delta U,\quad F_y=qE_y`,
     summary: '在忽略边缘效应的理想平行板内部扫描位置，比较电势、电势能、电场做功和受力方向。',
     variables: [
       { symbol: 'y', name: '从下板 A 向上为正的竖直坐标', unit: 'm；y=sd' },

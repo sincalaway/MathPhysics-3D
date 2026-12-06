@@ -127,6 +127,8 @@ describe('阶段六高中物理首批内容', () => {
     expect(electricField.sources.some((source) => source.url?.includes('/18-4-electric-field-concept-of-a-field-revisited'))).toBe(true);
     expect(electricPotential.animationType).toBe('uniform-electric-potential-2d');
     expect(electricPotential.conditions.join(' ')).toContain('q=0 不意味着电场为零');
+    expect(electricPotential.formulaLatex).toContain(String.raw`\quad \Delta V_{AB}`);
+    expect(electricPotential.formulaLatex).toContain(String.raw`\quad \Delta U=qV`);
     expect(electricPotential.sources.some((source) => source.url?.endsWith('/19-2-electric-potential-in-a-uniform-electric-field'))).toBe(true);
     expect(damped.animationType).toBe('damped-harmonic-motion-2d');
     expect(damped.conditions.join(' ')).toContain('不讨论共振');
