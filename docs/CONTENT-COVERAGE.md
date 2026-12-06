@@ -1,3 +1,20 @@
+## 本地验证完成、Production 待部署：理想平行板电容器的电容与储能（2026-12-06）
+
+新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。
+
+专题继续保持 `reviewStatus: 'draft'`、`lastReviewed: null`；自动化测试与独立代码复核不等同人工学科审核。中国教材映射、真实手机触控和真实读屏验收均未完成；390px 为桌面视口模拟。静态专题不显示播放、进度和画质控件，保留参数调节和重置。独立审查后修复方向键双重滚动、图像无障碍名称缺失场向或零场提示、零电压极板颜色误示带电，增加组件和 Chromium 断言。
+
+**本地验证**：运行时主题 **153**、高中物理 **24**，结构化索引 **153/153**；完整 Vitest **292 文件、1673 通过、0 失败**，退出码 0；严格 TypeScript 及 `VITE_BASE_PATH=/` 生产构建退出码 0（构建有大于 500 kB 的分块警告）。生产预览专题 Chromium **4 通过、0 失败、0 超时**，全站 Chromium **656 通过、0 失败、0 超时**（4 workers、无重试），退出码 0。首次严格 TypeScript 因测试文件数组展开类型报错退出码 2，构建未执行，修复后重跑通过；此前旧 4173 预览地址未响应，Playwright 随后自行启动生产预览并完成测试，不把旧服务不可用算作通过。
+
+**Production 状态**：本批尚未部署，正式域名和实际部署别名的线上 Chromium、HTTP、哈希与本地字节比对均待实测；不能将上一批结果当成本批通过。
+
+下一有界专题候选：理想单电源 RC 串联电路从未充电状态的充电过程；仅固定正 R、C 与恒定直流电源，限定 0 至 5RC 的演示窗口并明确进度与时间的映射，不覆盖放电、交流、非理想器件或网络。
+
+### 本批新增结构化主题索引
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-parallel-plate-capacitor-energy` | 理想平行板电容器的电容与储能 | 高中物理 | `draft` |
+
 ## 已发布 Production 草稿批次：固定线圈在匀强磁场中的电磁感应（2026-12-06）
 
 新增高中物理专题 `senior-uniform-field-induction` 与动画 `senior-uniform-field-induction-2d`。固定线圈在垂直匀强磁场的线性变化窗口内使用 `Φ=BA`、`ε=−NA·dB/dt`、`I=ε/R`；正环向定义为从屏幕正面观察逆时针，楞次定律抗磁通变化。B=0 不绘制点叉方向符号；跨零时仍按 dB/dt 判定感应场的正/负法向。仅覆盖固定线圈，不含运动线圈、动生电动势、自感/互感或非匀强场。

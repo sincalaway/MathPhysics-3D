@@ -959,4 +959,45 @@ const uniformMagneticFieldParticleTopic: Topic = {
   sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 2》§11.3 Motion of a Charged Particle in a Magnetic Field', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field', note: '核对垂直磁场时圆周运动、半径、周期及磁力不做功。' }, { label: 'OpenStax《College Physics 2e》§22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field', url: 'https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field', note: '核对 F=qv×B、力与速度垂直以及电荷符号/场方向对方向的影响。' }], reviewStatus: 'draft', lastReviewed: null,
 };
 const seniorUniformFieldInductionTopic: Topic = { id: 'senior-uniform-field-induction', title: '固定线圈在匀强磁场中的电磁感应', subject: 'physics', stage: 'senior', grade: '高中（课程模块与教材版本待映射）', chapter: '电磁感应 · 法拉第定律与楞次定律', formulaLatex: String.raw`B(t)=B_0+\frac{B_1-B_0}{\Delta t}t,\quad \Phi=BA,\quad \varepsilon=-NA\frac{B_1-B_0}{\Delta t},\quad I=\frac{\varepsilon}{R}`, summary: '固定面积线圈在垂直匀强磁场线性变化窗口内的电磁感应。', variables: [{symbol:'N',name:'匝数',unit:'匝'},{symbol:'A',name:'固定面积',unit:'m²'},{symbol:'B₀、B₁',name:'起止有符号磁场',unit:'T'},{symbol:'Δt',name:'线性窗口',unit:'s'},{symbol:'R',name:'闭合电阻',unit:'Ω'}], conditions: ['线圈固定、A>0、N≥1、R>0；磁场垂直线圈平面并沿固定法向有符号。','仅在0≤t≤Δt线性窗口内使用，进度映射模型时间而非实际播放时间。','Φ=BA，ε=−NA(B₁−B₀)/Δt，I=ε/R；楞次定律反抗磁通变化，不是反抗磁场本身；B₁=B₀时方向不存在。','排除运动线圈、动生电动势、RL自感/互感、交流、发电机变压器、热效应和非匀强场。'], derivation: ['固定面积使Φ=BA，线性窗口内dB/dt=(B₁−B₀)/Δt。','法拉第定律给出ε=−NA dB/dt，固定电阻给出I=ε/R。'], parameters: [{key:'turns',label:'匝数 N',min:1,max:50,step:1,initial:20,unit:'匝'},{key:'areaM2',label:'固定面积 A',min:.01,max:.1,step:.01,initial:.02,unit:'m²'},{key:'initialFieldT',label:'起始磁场 B₀',min:-1,max:1,step:.1,initial:.1,unit:'T'},{key:'finalFieldT',label:'终止磁场 B₁',min:-1,max:1,step:.1,initial:.5,unit:'T'},{key:'durationS',label:'线性窗口 Δt',min:.1,max:2,step:.1,initial:.5,unit:'s'},{key:'resistanceOhm',label:'闭合电阻 R',min:1,max:20,step:1,initial:5,unit:'Ω'}], animationType:'senior-uniform-field-induction-2d', difficulty:'基础', examples:[{prompt:'默认参数求感应电动势和电流。',answer:'ε=−0.32 V，I=−0.064 A',explanation:'dB/dt=.8 T/s，代入公式。'}], exercises:[{id:'senior-uniform-field-induction-1',prompt:'默认参数下感应电动势是多少 V？',answer:'-0.32',explanation:'ε=−NA(B₁−B₀)/Δt。'},{id:'senior-uniform-field-induction-2',prompt:'若B₁=B₀，电流是多少 A？',answer:'0',explanation:'磁通不变。'},{id:'senior-uniform-field-induction-3',prompt:'将B₀与B₁对调，电流是多少 A？',answer:'0.064',explanation:'变化率反号。'}], relatedTopics:[], curriculumTags:['电磁感应','法拉第定律','楞次定律','磁通量'], textbookVersions:['普通高中物理（课程模块与教材版本待映射）'], sources:[{label:'OpenStax §23.1',url:'https://openstax.org/books/college-physics-2e/pages/23-1-induced-emf-and-magnetic-flux',note:'磁通与感应电动势。'},{label:'OpenStax §23.2',url:'https://openstax.org/books/college-physics-2e/pages/23-2-faradays-law-of-induction-lenzs-law',note:'法拉第与楞次定律。'},{label:'OpenStax §13.2',url:'https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law',note:'反抗磁通变化。'}], reviewStatus:'draft', lastReviewed:null };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic].map((topic) => TopicSchema.parse(topic));
+const seniorParallelPlateCapacitorTopic: Topic = {
+  id: 'senior-parallel-plate-capacitor-energy',
+  title: '理想平行板电容器的电容与储能',
+  subject: 'physics', stage: 'senior', grade: '高中（课程模块与教材版本待映射）', chapter: '静电学 · 电容与能量',
+  formulaLatex: String.raw`C=\frac{\varepsilon_0 A}{d},\quad Q=CV,\quad U=\frac{1}{2}CV^2=\frac{1}{2}QV=\frac{Q^2}{2C}`,
+  summary: '比较理想真空平行板的面积、间距和电压对电容、带电量与储能的影响。',
+  variables: [
+    { symbol:'A',name:'两极板的重叠面积',unit:'m²' }, { symbol:'d',name:'板间距离',unit:'m' },
+    { symbol:'V',name:'正、负极板电势差（非负）',unit:'V' }, { symbol:'C',name:'电容',unit:'F' },
+    { symbol:'Q',name:'一极板上的电荷量大小',unit:'C' }, { symbol:'U',name:'储存的静电场能量',unit:'J' },
+  ],
+  conditions: [
+    '两板平行且正对，真空介质（空气可近似真空），忽略边缘效应；A>0、d>0，固定 ε₀=8.8541878128×10⁻¹² F/m。',
+    'V≥0 为两板电势差；Q 是单板电荷量的大小，正负极板分别带 +Q 和 −Q。V=0 时电荷和场均为零，但几何电容不为零。',
+    '仅比较不同静态平衡状态，滑块指定 V，不代表断开电源后固定 Q 的变化过程；进度不是物理时间，图形不按比例。',
+    '不模拟充放电或 RC 时间响应、串并联网络、介质插入力学、边缘场、漏电、击穿或真实器件寄生效应。',
+  ],
+  derivation: [
+    '理想平行板间的均匀场满足 E=V/d；由面电荷密度 σ=Q/A 与真空场关系 E=σ/ε₀ 得 Q=ε₀AV/d。',
+    '由 C=Q/V（V>0，零电压时由几何关系延拓），得到 C=ε₀A/d；进而 Q=CV。',
+    '由准静态充电时电压随电荷从 0 线性增加，储能 U=∫₀^Q V(q)dq=½QV；等价于 ½CV² 和 Q²/(2C)。',
+  ],
+  parameters: [
+    { key:'areaM2',label:'极板面积 A',min:.02,max:.2,step:.01,initial:.1,unit:'m²' },
+    { key:'separationMm',label:'板间距离 d',min:.5,max:5,step:.5,initial:1,unit:'mm' },
+    { key:'voltageV',label:'电势差 V',min:0,max:100,step:10,initial:10,unit:'V' },
+  ],
+  animationType:'senior-parallel-plate-capacitor-energy-2d', difficulty:'基础',
+  examples: [{prompt:'A=0.1 m²、d=1 mm、V=10 V，取 ε₀≈8.854×10⁻¹² F/m，求 C、Q 与 U。',answer:'C≈885.42 pF；Q≈8.85 nC；U≈44.27 nJ',explanation:'d=0.001 m，C=ε₀A/d≈8.854×10⁻¹⁰ F，Q=CV≈8.854×10⁻⁹ C，U=½CV²≈4.427×10⁻⁸ J。'}],
+  exercises: [
+    {id:'senior-parallel-plate-capacitor-energy-1',prompt:'板间距离不变、极板面积加倍时，电容变为原来的多少倍？',answer:'2',explanation:'C=ε₀A/d，C 正比于 A。'},
+    {id:'senior-parallel-plate-capacitor-energy-2',prompt:'几何不变、板间电压加倍时，储能变为原来的多少倍？',answer:'4',explanation:'几何不变时 C 恒定，U=½CV²。'},
+    {id:'senior-parallel-plate-capacitor-energy-3',prompt:'面积与电压不变、板间距离加倍时，电容变为原来的多少倍？',answer:'0.5',explanation:'C=ε₀A/d，C 反比于 d。'},
+  ],
+  relatedTopics: ['senior-uniform-electric-field-particle-motion'], curriculumTags:['电容器','平行板','电容','静电场能量'],
+  textbookVersions:['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label:'OpenStax《College Physics 2e》§19.5 Capacitors and Dielectrics',url:'https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics',note:'平行板电容及理想化边界。'},
+    { label:'OpenStax《University Physics Volume 2》§8.3 Energy Stored in a Capacitor',url:'https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor',note:'电容器储能公式。'},
+  ], reviewStatus:'draft', lastReviewed:null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic].map((topic) => TopicSchema.parse(topic));

@@ -64,6 +64,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const [quality, setQuality] = useState<Quality>('medium');
   const Animation = animationRegistry[topic.animationType];
   const isExplanationAnimation = explanationAnimationTypes.has(topic.animationType);
+  const isStaticCapacitor = topic.animationType === 'senior-parallel-plate-capacitor-energy-2d';
   const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d', 'piecewise-force-work-2d', 'rough-incline-work-2d'].includes(topic.animationType);
   const linearForceProgress = topic.animationType === 'linear-force-work-2d'
     ? linearForceWorkState(params.massKg ?? 2, params.initialSpeed ?? 1, params.force0N ?? 2, params.force1N ?? 6, params.totalDistanceM ?? 4, progress)
@@ -109,16 +110,16 @@ export function AnimationController({ topic }: { topic: Topic }) {
       <div className="experiment-heading">
         <div>
           <span className="eyebrow"><span className="live-dot" /> INTERACTIVE MODEL</span>
-          <h2 id="experiment-heading">动态演示</h2>
+          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : '动态演示'}</h2>
         </div>
-        <div className="quality-control" role="group" aria-label="画质">
+        {!isStaticCapacitor && <div className="quality-control" role="group" aria-label="画质">
           <Gauge size={15} aria-hidden="true" />
           {(['low', 'medium', 'high'] as Quality[]).map((level) => (
             <button key={level} type="button" className={quality === level ? 'quality-button is-active' : 'quality-button'} aria-pressed={quality === level} onClick={() => setQuality(level)}>
               {qualityLabels[level]}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       <div className="animation-viewport" onKeyDown={handleAnimationViewportKeyDown}>
@@ -127,6 +128,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
         </Suspense>
       </div>
 
+      {isStaticCapacitor ? <div className="playback-controls"><button className="icon-button" type="button" onClick={reset} aria-label="重置参数"><RotateCcw size={17} /></button><span>静态参数对照，不模拟充放电过程</span></div> : <>
       <div className="playback-controls">
         <div className="playback-buttons">
           <button className="play-button" type="button" onClick={togglePlayback} aria-label={playing ? '暂停动画' : '播放动画'}>
@@ -151,7 +153,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
         <input aria-label={workEnergyProgress || piecewiseForceProgress || roughInclineProgress || topic.animationType === 'linear-force-work-2d' ? '位移进度' : topic.animationType === 'universal-gravitation-2d' ? '讲解进度' : '动画进度'} aria-valuetext={topic.animationType === 'universal-gravitation-2d' ? `${Math.round(progress * 100)}%；静态示意箭头呈现进度，不表示时间、力大小比例或真实运动` : roughInclineProgress ? `${Math.round(progress * 100)}%；请求位移 ${roughInclineProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${roughInclineProgress.displacement.toFixed(2)} 米；净功 ${roughInclineProgress.netWork.toFixed(2)} 焦耳；动能 ${roughInclineProgress.kineticEnergy.toFixed(2)} 焦耳${roughInclineProgress.stopped ? '；已停止' : ''}` : workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : piecewiseForceProgress ? `${Math.round(progress * 100)}%；请求位移 ${piecewiseForceProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${piecewiseForceProgress.displacement.toFixed(2)} 米；累计净功 ${piecewiseForceProgress.work.toFixed(2)} 焦耳；动能 ${piecewiseForceProgress.kineticEnergy.toFixed(2)} 焦耳${piecewiseForceProgress.stopped ? '；已停止' : piecewiseForceProgress.stoppingDisplacement === null ? '；无停止点' : `；预计首停 ${piecewiseForceProgress.stoppingDisplacement.toFixed(2)} 米`}` : undefined} aria-describedby={workEnergyProgress || piecewiseForceProgress || roughInclineProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
         {(workEnergyProgress || piecewiseForceProgress || roughInclineProgress) && <span id="work-energy-progress-description" className="sr-only">进度表示请求位移比例而不是时间；使用有符号净功计算动能，首次 K=0 时实际位移截停，后续不可达区域不继续累计功。</span>}
-      </label>
+      </label></>}
 
       <div className="parameter-panel">
         <div className="parameter-heading"><SlidersHorizontal size={16} /><span>调整参数</span><small>画面与计算同步变化</small></div>

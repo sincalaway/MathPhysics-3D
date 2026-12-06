@@ -5,7 +5,7 @@ const stageFor = (page: Page) => page.getByTestId('hypergeometric-expected-stage
 
 test('首页计数、期望值主题、草稿状态与来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('152');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('153');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '无放回抽球红球数的期望值', level: 1 })).toBeVisible();
