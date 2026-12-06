@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const topicUrl = '/#/topic/senior-two-fair-coin-heads-binomial';
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
-  for (let index = 0; index < 140; index += 1) {
+  for (let index = 0; index < 141; index += 1) {
     if (await target.evaluate((element) => element === document.activeElement)) return;
     await page.keyboard.press('Tab');
   }

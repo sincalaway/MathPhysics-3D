@@ -14,6 +14,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
       'senior-simple-harmonic-motion',
+      'senior-simple-harmonic-energy',
       'senior-simple-pendulum',
       'senior-finite-amplitude-pendulum',
     ]);
@@ -41,7 +42,8 @@ describe('阶段六高中物理首批内容', () => {
     const circular = seniorPhysicsTopics[6];
     const electricField = seniorPhysicsTopics[7];
     const shm = seniorPhysicsTopics[8];
-    const pendulum = seniorPhysicsTopics[9];
+    const energyTopic = seniorPhysicsTopics[9];
+    const pendulum = seniorPhysicsTopics[10];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -127,6 +129,12 @@ describe('阶段六高中物理首批内容', () => {
     expect(shm.conditions.join(' ')).toContain('相差四分之一周期');
     expect(shm.sources.some((source) => source.url === 'https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion')).toBe(true);
     expect(shm.reviewStatus).toBe('draft'); expect(shm.lastReviewed).toBeNull();
+    expect(energyTopic.animationType).toBe('simple-harmonic-energy-2d');
+    expect(energyTopic.formulaLatex).toContain('U=\\frac12kx^2');
+    expect(energyTopic.conditions.join(' ')).toContain('无摩擦、无阻尼、无外驱动力');
+    expect(energyTopic.conditions.join(' ')).toContain('A=0');
+    expect(energyTopic.sources.some((source) => source.url?.endsWith('/15-2-simple-harmonic-motion'))).toBe(true);
+    expect(energyTopic.reviewStatus).toBe('draft'); expect(energyTopic.lastReviewed).toBeNull();
     expect(pendulum.animationType).toBe('simple-pendulum-2d');
     expect(pendulum.formulaLatex).toContain('\\theta');
     expect(pendulum.conditions.join(' ')).toContain('15°');

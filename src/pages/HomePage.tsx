@@ -143,6 +143,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
   'simple-harmonic-motion-2d': Waypoints,
+  'simple-harmonic-energy-2d': Waypoints,
   'simple-pendulum-2d': Waypoints,
   'finite-pendulum-2d': Waypoints,
   'newtons-first-law-2d': Waypoints,
@@ -286,6 +287,7 @@ const animationLabels: Record<AnimationType, string> = {
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
   'simple-harmonic-motion-2d': '一维理想水平弹簧—质点简谐运动',
+  'simple-harmonic-energy-2d': '简谐运动中的动能、弹性势能与机械能转化',
   'simple-pendulum-2d': '理想小角度单摆',
   'finite-pendulum-2d': '有限振幅单摆周期与小角度比较',
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
@@ -496,14 +498,14 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十一项</h2>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十二项</h2>
             <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>本轮首批</strong><span>八种专属交互</span></div>
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>十二种专属交互</span></div>
             <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
             <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
           </article>
@@ -519,7 +521,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；九条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；十二条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学、波动和近代物理等内容留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">

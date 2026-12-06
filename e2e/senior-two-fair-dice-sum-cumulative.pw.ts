@@ -4,7 +4,7 @@ const topicUrl = '/#/topic/senior-two-fair-dice-sum-cumulative';
 const readout = (page: Page) => page.locator('.fair-two-dice-cdf-readout');
 
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
-  for (let index = 0; index < 140; index += 1) {
+  for (let index = 0; index < 141; index += 1) {
     if (await target.evaluate((element) => element === document.activeElement)) return;
     await page.keyboard.press('Tab');
   }
@@ -13,7 +13,7 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页统计为120 条主题和36 条高中数学，新CDF主题保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('140');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('141');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两枚公平六面骰点数和的累积分布函数', level: 1 })).toBeVisible();

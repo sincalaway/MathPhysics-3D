@@ -6,13 +6,13 @@ test('首页总数、目录数量与单摆详情入口', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('140');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('11');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批十一项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('141');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('12');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批十二项');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '理想小角度单摆' }).click();
 
   await expect(page.getByRole('heading', { name: '理想小角度单摆', level: 1 })).toBeVisible();
-  await expect(page.getByText('当前目录共 140 条演示知识点')).toBeVisible();
+  await expect(page.getByText('当前目录共 141 条演示知识点')).toBeVisible();
 });
 
 test('默认读数、四个关键相位与循环端点', async ({ page }) => {

@@ -1532,3 +1532,9 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 @media (max-width: 760px) {
   .negative-binomial-second-head-readout { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+.harmonic-energy-stage { gap: 8px; }
+.harmonic-energy-readouts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.harmonic-energy-readouts > div:nth-child(3) strong { color: #a299ff; }
+.harmonic-energy-readouts > div:nth-child(4) strong { color: #70d8c0; }
+.harmonic-energy-readouts > div:nth-child(5) strong { color: #edc879; }
+@media (max-width: 760px) { .harmonic-energy-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }

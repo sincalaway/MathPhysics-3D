@@ -495,6 +495,24 @@ const simpleHarmonicMotionTopic: Topic = {
 };
 
 
+const simpleHarmonicEnergyTopic: Topic = {
+  id: 'senior-simple-harmonic-energy', title: '简谐运动中的动能、弹性势能与机械能转化', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动 · 能量',
+  formulaLatex: String.raw`x=A\cos(\omega t),\quad v=-A\omega\sin(\omega t),\quad U=\frac12kx^2,\quad K=\frac12mv^2,\quad E=\frac12kA^2`,
+  summary: '在一维水平理想弹簧—质点简谐运动中，观察一个周期内动能、弹性势能的相互转化与机械能守恒。',
+  variables: [{ symbol: 'A', name: '振幅', unit: 'm；A≥0' }, { symbol: 'm', name: '质点质量', unit: 'kg；m>0' }, { symbol: 'k', name: '劲度系数', unit: 'N/m；k>0' }, { symbol: 'x', name: '相对平衡位置位移', unit: 'm' }, { symbol: 'v', name: '速度', unit: 'm/s' }, { symbol: 'U', name: '弹性势能', unit: 'J' }, { symbol: 'K', name: '动能', unit: 'J' }, { symbol: 'E', name: '机械能', unit: 'J' }, { symbol: 'T', name: '模型特征周期', unit: 's' }],
+  conditions: ['仅限固定水平轻弹簧与正质量质点，平衡位置 x=0；无摩擦、无阻尼、无外驱动力，且 k>0。', '从最大正位移释放，采用 x=A cos(ωt)、v=−Aω sin(ωt)、ω=√(k/m)；U=kx²/2、K=mv²/2、E=kA²/2。', '只观察一个周期；100% 暂停不表示运动结束，进度 p 仅表示 t/T。A=0 时质点在平衡位置静止且 E=0，T 仍是模型特征周期。', '二维弹簧—质点图只作示意，能量条和读数来自公式计算；参数范围仅用于演示，不声称教材映射或学科审核。'],
+  derivation: ['由简谐运动解得到 x=A cos(ωt)、v=−Aω sin(ωt)，其中 ω=√(k/m)。', '将 x、v 代入 U=kx²/2 与 K=mv²/2，利用 sin²θ+cos²θ=1，得到 U+K=kA²/2=E。', '最大位移处 v=0、K=0、U=E；平衡位置处 x=0、U=0、K=E，能量在两者之间连续转化而总机械能不变。'],
+  parameters: [{ key: 'amplitudeM', label: '振幅 A（演示范围）', min: 0, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' }, { key: 'massKg', label: '质量 m（演示范围）', min: 0.2, max: 2, step: 0.1, initial: 1, unit: 'kg' }, { key: 'springConstantNPerM', label: '劲度系数 k（演示范围）', min: 10, max: 80, step: 1, initial: 40, unit: 'N/m' }],
+  animationType: 'simple-harmonic-energy-2d', difficulty: '基础',
+  examples: [{ prompt: '默认参数下，四分之一周期的 U、K、E 分别是多少？', answer: 'U=0 J；K=0.050 J；E=0.050 J', explanation: '四分之一周期位于 x=0，故 U=0；由机械能守恒 K=E=kA²/2=0.050 J。' }],
+  exercises: [{ id: 'senior-simple-harmonic-energy-1', prompt: '默认参数下，最大位移处动能 K 是多少焦？', answer: '0', explanation: '最大位移处速度为 0，所以 K=mv²/2=0。' }, { id: 'senior-simple-harmonic-energy-2', prompt: '若 A=0，机械能 E 与周期 T 如何变化？', answer: 'E=0；T 仍为 2π√(m/k)', explanation: '零振幅对应平衡位置静止，能量为零；T 是模型由 m、k 决定的特征周期。'}],
+  relatedTopics: ['senior-simple-harmonic-motion', 'senior-mechanical-energy-conservation'], curriculumTags: ['力学', '简谐运动', '动能', '弹性势能', '机械能守恒'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§15.2 Energy in Simple Harmonic Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-2-simple-harmonic-motion', note: '用于核对简谐运动中动能、势能与机械能关系；不声称教材映射或学科审核。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+
+
 const simplePendulumTopic: Topic = {
   id: 'senior-simple-pendulum', title: '理想小角度单摆', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动 · 单摆',
@@ -570,4 +588,4 @@ const finitePendulumTopic: Topic = {
     { label: 'NIST Digital Library of Mathematical Functions §19.2', url: 'https://dlmf.nist.gov/19.2', note: '核对第一类完全椭圆积分 K(k) 的定义与记号；周期表达式结合单摆能量积分推导。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));

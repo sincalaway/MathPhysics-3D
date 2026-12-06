@@ -4,7 +4,7 @@ const topicUrl = '/#/topic/senior-two-fair-coin-heads-variance';
 const readout = (page: Page) => page.getByTestId('two-fair-coin-variance-readout');
 
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
-  for (let index = 0; index < 140; index += 1) {
+  for (let index = 0; index < 141; index += 1) {
     if (await target.evaluate((element) => element === document.activeElement)) return;
     await page.keyboard.press('Tab');
   }
@@ -13,7 +13,7 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页统计为120个主题和36个高中数学专题，新主题保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('140');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('141');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '两次独立公平抛硬币正面次数的方差与标准差', level: 1 })).toBeVisible();
