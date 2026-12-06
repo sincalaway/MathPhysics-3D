@@ -1,8 +1,19 @@
-## 已实现待核验专题：粗糙斜面做功（2026-12-06）
+## 已发布 Production 草稿批次：粗糙斜面做功（2026-12-06）
 
 新增高中物理专题 `senior-rough-incline-work` 与二维 SVG 动画 `rough-incline-work-2d`。源码模型取沿固定斜面向下为正，物体以沿坡向下的正初速度运动；`g=9.8 m/s²`，质量、倾角、动摩擦因数和请求总位移在一次扫描中保持不变。`F_g=mg sinθ`、`N=mg cosθ`、`f_k=μ_kN`，支持力垂直位移且不做功，`W_g=F_gs`、`W_f=−f_ks`、`W_net=ΔK`，`K_i=mv_i²/2`、`K=K_i+W_net`、`v=√(2K/m)`。进度是请求位移比例而非时间；若净功使动能首次降至零，实际位移、功、动能和速率在首停位置截断，不模拟停后静摩擦、重新启动或反向运动。参数窗口为 `m=1…10 kg`、`v_i=1…8 m/s`、`θ=0…80°`、`μ_k=0…1.5`、`L=1…10 m`；默认 `m=2 kg、v_i=3 m/s、θ=30°、μ_k=0.8、L=6 m`。默认请求 1 m 时 `W_g=9.80 J`、`W_f≈−13.58 J`、`W_net≈−3.78 J`、`K≈5.22 J`；请求 3 m 时首停约 `2.381 m`。
 
-专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`。OpenStax [College Physics 2e §5.1 Friction](https://openstax.org/books/college-physics-2e/pages/5-1-friction) 与 [§7.2 Kinetic Energy and the Work-Energy Theorem](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 已作为源码来源记录；这不等于人工学科审核或中国教材映射。严格 TypeScript、`VITE_BASE_PATH=/` 根路径生产构建已成功；Vitest **284 文件、1634/1634 通过**；定向专题验证 **28/28 通过**；生产预览专题 E2E **5/5 通过**。首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。Cloudflare Production 尚未部署，线上核验待进行，不作线上通过声明。当前运行时主题 **149**，其中高中物理 **20**；结构化内容索引计入本专题后 **142/149**，仍缺 7 个历史 ID。
+专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`。OpenStax [College Physics 2e §5.1 Friction](https://openstax.org/books/college-physics-2e/pages/5-1-friction) 与 [§7.2 Kinetic Energy and the Work-Energy Theorem](https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem) 已作为源码来源记录；这不等于人工学科审核或中国教材映射。严格 TypeScript、`VITE_BASE_PATH=/` 根路径生产构建已成功；Vitest **284 文件、1634/1634 通过**；定向专题验证 **28/28 通过**；生产预览专题 E2E **5/5 通过**。首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。当前运行时主题 **149**，其中高中物理 **20**；结构化内容索引计入本专题后 **142/149**，仍缺 7 个历史 ID。
+
+
+**Production 发布与线上实测**：Cloudflare Pages 项目 `mathphysics-3d`，Production / `main` 状态 `success`，部署 ID `99021462-6bb7-4110-8081-d503a7ca8101`，共 **222** 个文件；正式域名 https://mathphysics-3d.pages.dev ，本次实际部署别名 https://99021462.mathphysics-3d.pages.dev 。上传产物来自本地构建源码提交 `7bbcab8159e32664b62f24bc1b7ac4b9e640837b`；直接上传的面板来源字段不等同于源码哈希证明。
+
+两域名分别独立运行专题 Chromium：正式域名 **5 通过、0 失败、0 超时**，退出码 0；部署别名 **5 通过、0 失败、0 超时**，退出码 0。下列每一行在**两个域名均为 HTTP 200、curl 退出码 0、SHA-256 相同且与本地 `dist` 字节匹配**：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `index.html` | `6e3dd236d2873062e4c5371575239a511e9641bdd913f7d74657408069dd16e3` |
+| `assets/index-CrQTdASq.js` | `c449e134112dfa7b92daaefddf022a6d896668b844faca793f05795f4181988d` |
+| `assets/RoughInclineWorkAnimation-Ceo4YRh2.js` | `0c9f5ff08c9fe999ca79cdd5aaddb0963c1af5fce9f10a4dfa706d392aa32ce5` |
 
 ## 已发布 Production 草稿批次：一维分段变力做功（2026-12-06）
 

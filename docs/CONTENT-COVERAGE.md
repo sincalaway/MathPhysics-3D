@@ -1,14 +1,25 @@
-## 已实现待核验专题：粗糙斜面做功（2026-12-06）
+## 已发布 Production 草稿批次：粗糙斜面做功（2026-12-06）
 
 源码新增 `senior-rough-incline-work`：沿固定斜面向下取正，恒质量、恒 `g=9.8 m/s²`、恒倾角、恒动摩擦因数和一维位移扫描；覆盖 `F_g=mg sinθ`、`N=mg cosθ`、`f_k=μ_kN`、`W_g=F_gs`、`W_f=−f_ks`、`W_net=ΔK` 及首停截断。进度表示请求位移比例，不是时间；不覆盖静摩擦平衡、停后重新启动、反向运动或时间动力学。源码默认值为 `m=2 kg、v_i=3 m/s、θ=30°、μ_k=0.8、L=6 m`，参数范围按专题定义保留为演示窗口。
 
-严格 TypeScript、根路径构建、Vitest **284 文件 1634/1634**、定向验证 **28/28** 和生产预览专题 E2E **5/5** 已完成记录；首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。Cloudflare Production 未部署，线上核验待进行。按当前运行时集合与本文件表格首列集合核对，运行时主题 **149**，结构化覆盖 **142/149**，仍缺 7 个历史 ID。
+严格 TypeScript、根路径构建、Vitest **284 文件 1634/1634**、定向验证 **28/28** 和生产预览专题 E2E **5/5** 已完成记录；首次全站 Chromium E2E 634/638 通过、4 项失败（均为首页高中物理标题仍断言“十九项”）；已将断言更新为实际“二十项”：四个相关文件回归 15/15 通过；完整回归重测 **638/638 通过、0 失败**，退出码 0。按当前运行时集合与本文件表格首列集合核对，运行时主题 **149**，结构化覆盖 **142/149**，仍缺 7 个历史 ID。
 
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
 | `senior-rough-incline-work` | 粗糙斜面做功：重力与摩擦力的功—能变化 | 高中物理 | `draft` |
 
 缺失 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。
+
+
+**Production 发布与线上实测**：Cloudflare Pages 项目 `mathphysics-3d`，Production / `main` 状态 `success`，部署 ID `99021462-6bb7-4110-8081-d503a7ca8101`，共 **222** 个文件；正式域名 https://mathphysics-3d.pages.dev ，本次实际部署别名 https://99021462.mathphysics-3d.pages.dev 。上传产物来自本地构建源码提交 `7bbcab8159e32664b62f24bc1b7ac4b9e640837b`；直接上传的面板来源字段不等同于源码哈希证明。
+
+两域名分别独立运行专题 Chromium：正式域名 **5 通过、0 失败、0 超时**，退出码 0；部署别名 **5 通过、0 失败、0 超时**，退出码 0。下列每一行在**两个域名均为 HTTP 200、curl 退出码 0、SHA-256 相同且与本地 `dist` 字节匹配**：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `index.html` | `6e3dd236d2873062e4c5371575239a511e9641bdd913f7d74657408069dd16e3` |
+| `assets/index-CrQTdASq.js` | `c449e134112dfa7b92daaefddf022a6d896668b844faca793f05795f4181988d` |
+| `assets/RoughInclineWorkAnimation-Ceo4YRh2.js` | `0c9f5ff08c9fe999ca79cdd5aaddb0963c1af5fce9f10a4dfa706d392aa32ce5` |
 
 ## 已发布 Production 草稿批次：一维分段变力做功（2026-12-06）
 
