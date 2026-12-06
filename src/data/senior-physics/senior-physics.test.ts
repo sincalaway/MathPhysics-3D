@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入十三个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入十五个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -13,6 +13,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-impulse-momentum-1d',
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
+      'senior-uniform-electric-potential',
       'senior-damped-harmonic-motion',
       'senior-simple-harmonic-motion',
       'senior-simple-harmonic-energy',
@@ -43,11 +44,12 @@ describe('阶段六高中物理首批内容', () => {
     const impulse = seniorPhysicsTopics[5];
     const circular = seniorPhysicsTopics[6];
     const electricField = seniorPhysicsTopics[7];
-    const damped = seniorPhysicsTopics[8];
-    const shm = seniorPhysicsTopics[9];
-    const energyTopic = seniorPhysicsTopics[10];
-    const pendulum = seniorPhysicsTopics[11];
-    const standing = seniorPhysicsTopics[13];
+    const electricPotential = seniorPhysicsTopics[8];
+    const damped = seniorPhysicsTopics[9];
+    const shm = seniorPhysicsTopics[10];
+    const energyTopic = seniorPhysicsTopics[11];
+    const pendulum = seniorPhysicsTopics[12];
+    const standing = seniorPhysicsTopics[14];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -123,6 +125,9 @@ describe('阶段六高中物理首批内容', () => {
     expect(electricField.conditions.join(' ')).toContain('边缘场');
     expect(electricField.conditions.join(' ')).toContain('碰板事件');
     expect(electricField.sources.some((source) => source.url?.includes('/18-4-electric-field-concept-of-a-field-revisited'))).toBe(true);
+    expect(electricPotential.animationType).toBe('uniform-electric-potential-2d');
+    expect(electricPotential.conditions.join(' ')).toContain('q=0 不意味着电场为零');
+    expect(electricPotential.sources.some((source) => source.url?.endsWith('/19-2-electric-potential-in-a-uniform-electric-field'))).toBe(true);
     expect(damped.animationType).toBe('damped-harmonic-motion-2d');
     expect(damped.conditions.join(' ')).toContain('不讨论共振');
     expect(damped.conditions.join(' ')).toContain('A=0');

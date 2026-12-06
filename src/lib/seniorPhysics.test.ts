@@ -168,3 +168,30 @@ describe('阶段六高中物理数值模型', () => {
     expect(() => uniformElectricFieldState(Number.MIN_VALUE, Number.MAX_VALUE, Number.MAX_VALUE, 1, 0.5)).toThrow(RangeError);
   });
 });
+
+describe('匀强电场电势模型', () => {
+  it('按 V=-E_y y、U=qV、W=-U、F_y=qE_y 计算并完成单位换算', async () => {
+    const { uniformElectricPotentialState } = await import('./physics');
+    const state = uniformElectricPotentialState(0.08, 500, 2, 0.5);
+    expect(state.y).toBeCloseTo(0.04, 12);
+    expect(state.potentialV).toBe(-20);
+    expect(state.deltaVAB).toBe(-40);
+    expect(state.potentialEnergyMicroJ).toBe(-40);
+    expect(state.workMicroJ).toBe(40);
+    expect(state.forceMilliN).toBe(1);
+  });
+  it('覆盖 E、q、位置端点的零值和负号边界', async () => {
+    const { uniformElectricPotentialState } = await import('./physics');
+    const lower = uniformElectricPotentialState(0.08, -1000, -2, 0);
+    expect(lower.y).toBe(0); expect(lower.potentialV).toBe(0); expect(lower.forceMilliN).toBe(2);
+    const upper = uniformElectricPotentialState(0.08, -1000, -2, 1);
+    expect(upper.potentialV).toBe(80); expect(upper.potentialEnergyMicroJ).toBe(-160); expect(upper.workMicroJ).toBe(160);
+    const zeroField = uniformElectricPotentialState(0.08, 0, 2, 1);
+    const neutral = uniformElectricPotentialState(0.08, 500, 0, 0.5);
+    expect(zeroField.deltaVAB).toBeCloseTo(0); expect(zeroField.potentialV).toBeCloseTo(0); expect(zeroField.forceMilliN).toBeCloseTo(0);
+    expect(neutral.potentialEnergyMicroJ).toBeCloseTo(0); expect(neutral.forceMilliN).toBeCloseTo(0); expect(neutral.potentialV).toBe(-20);
+    expect(() => uniformElectricPotentialState(0, 1, 1, 0)).toThrow(RangeError);
+    expect(() => uniformElectricPotentialState(0.08, 1, 1, -0.01)).toThrow(RangeError);
+    expect(() => uniformElectricPotentialState(0.08, 1, 1, 1.01)).toThrow(RangeError);
+  });
+});

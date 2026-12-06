@@ -372,6 +372,39 @@ export function uniformElectricFieldState(
 }
 
 
+
+export type UniformElectricPotentialState = {
+  y: number;
+  potentialV: number;
+  deltaVAB: number;
+  potentialEnergyMicroJ: number;
+  workMicroJ: number;
+  forceMilliN: number;
+};
+
+/** Ideal parallel-plate uniform-field potential model. Inputs use d in m, E in N/C, q in μC. */
+export function uniformElectricPotentialState(
+  separationM: number,
+  fieldY_NPerC: number,
+  chargeMicroC: number,
+  progress: number,
+): UniformElectricPotentialState {
+  if (![separationM, fieldY_NPerC, chargeMicroC, progress].every(Number.isFinite)
+    || separationM <= 0 || progress < 0 || progress > 1) {
+    throw new RangeError('板间距必须为正，电场强度与电荷可带符号，位置进度必须在 0 到 1 之间');
+  }
+  const y = progress * separationM;
+  const potentialV = -fieldY_NPerC * y;
+  const deltaVAB = -fieldY_NPerC * separationM;
+  const chargeC = chargeMicroC * 1e-6;
+  const potentialEnergyMicroJ = chargeC * potentialV * 1e6;
+  const workMicroJ = -potentialEnergyMicroJ;
+  const forceMilliN = chargeC * fieldY_NPerC * 1e3;
+  const results = [y, potentialV, deltaVAB, potentialEnergyMicroJ, workMicroJ, forceMilliN];
+  if (!results.every(Number.isFinite)) throw new RangeError('电势模型计算结果超出有限数值范围');
+  return { y, potentialV, deltaVAB, potentialEnergyMicroJ, workMicroJ, forceMilliN };
+}
+
 export type SeriesParallelCircuitMode = 'series' | 'parallel';
 
 export type SeriesParallelCircuitState = {

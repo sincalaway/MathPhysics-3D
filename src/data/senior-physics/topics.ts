@@ -448,6 +448,47 @@ const seniorPhysicsRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'senior-uniform-electric-potential',
+    title: '平行板间匀强电场的电势与电势能', subject: 'physics', stage: 'senior',
+    grade: '高中（课程模块与教材版本待映射）', chapter: '电磁学 · 电势与电势能',
+    formulaLatex: 'V(y)=-E_y y,\quad \Delta V_{AB}=-E_y d,\quad \Delta U=qV,\quad W=-\Delta U,\quad F_y=qE_y',
+    summary: '在忽略边缘效应的理想平行板内部扫描位置，比较电势、电势能、电场做功和受力方向。',
+    variables: [
+      { symbol: 'y', name: '从下板 A 向上为正的竖直坐标', unit: 'm；y=sd' },
+      { symbol: 's', name: '位置/讲解进度，不是时间', unit: '无量纲；0≤s≤1' },
+      { symbol: 'd', name: '两板间距', unit: 'm' }, { symbol: 'E_y', name: '竖直电场分量', unit: 'N/C（等价于 V/m）' },
+      { symbol: 'q', name: '测试电荷（带符号）', unit: 'μC；模型内换算为 C' },
+      { symbol: 'V、ΔV_AB', name: '电势与 A 到 B 的电势差', unit: 'V' },
+      { symbol: 'U、W、F_y', name: '电势能、电场做功、竖直电场力', unit: 'μJ；μJ；mN' },
+    ],
+    conditions: [
+      '只讨论二维示意中的理想平行板内部匀强场，忽略边缘效应；y 从下板 A=0 指向上板 B=d，参考 V_A=0。',
+      'E_y 可正、负、零，q 可正、负、零；电势是标量且与测试电荷无关，负电荷受力方向相反，参考零点是人为选择。q=0 不意味着电场为零。',
+      '进度 s∈[0,1] 表示 y=sd 的位置或讲解进度，不是时间；自动播放只是位置扫描，不模拟真实粒子运动、碰板、重力或磁场。',
+      '量纲与显示：d 用 m，E_y 用 N/C，q 控件用 μC，能量用 μJ，力用 mN；计算内部按 SI 换算。',
+    ],
+    derivation: [
+      '由匀强电场与电势梯度关系 dV=−E_y dy，并取 V_A=0，沿 y 积分得 V(y)=−E_y y。',
+      '在 A、B 两板间代入 y=d，得到 ΔV_AB=V_B−V_A=−E_y d；E_y>0 时上板 B 电势较低，E_y<0 时较高。',
+      '电势能为 ΔU=qV（本专题把 A 处零点作为 U=0），保守电场做功 W=−ΔU；受力分量 F_y=qE_y。',
+      '位置由 s 直接映射为 y=sd；s 是共享控制器的可视化扫描参数，不引入时间、速度或动力学方程。',
+    ],
+    parameters: [
+      { key: 'separationM', label: '板间距 d', min: 0.02, max: 0.2, step: 0.005, initial: 0.08, unit: 'm' },
+      { key: 'fieldY_NPerC', label: '竖直电场分量 Eᵧ', min: -2000, max: 2000, step: 100, initial: 500, unit: 'N/C' },
+      { key: 'chargeMicroC', label: '带符号电荷 q', min: -5, max: 5, step: 0.5, initial: 2, unit: 'μC' },
+    ],
+    animationType: 'uniform-electric-potential-2d', difficulty: '基础',
+    examples: [{ prompt: 'd=0.080 m、Eᵧ=500 N/C、q=+2.0 μC，位置 s=0.50 时求 y、V、U、W 和 Fᵧ。', answer: 'y=0.040 m；V=−20 V；U=−40 μJ；W=+40 μJ；Fᵧ=+1.00 mN', explanation: 'y=sd=0.5×0.080=0.040 m；V=−Eᵧy=−500×0.040=−20 V；U=qV=2.0×(−20)=−40 μJ；W=−U=+40 μJ；Fᵧ=qEᵧ=2.0 μC×500 N/C=+1.00 mN。' }],
+    exercises: [{ id: 'senior-uniform-electric-potential-1', prompt: 'd=0.080 m、Eᵧ=−1000 N/C。A 为零电势，B 点的电势 V_B 是多少伏？请输入带符号数值。', answer: '80', explanation: 'V_B=−Eᵧd=−(−1000)×0.080=+80 V。' }, { id: 'senior-uniform-electric-potential-2', prompt: 'q=−2 μC 位于 V=+30 V 处，电势能 U 是多少 μJ？', answer: '-60', explanation: 'U=qV=(−2 μC)(+30 V)=−60 μJ。' }],
+    relatedTopics: ['senior-uniform-electric-field-particle-motion', 'senior-mechanical-energy-conservation'], curriculumTags: ['电磁学', '静电场', '电势', '电势能', '平行板'],
+    textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+    sources: [...curriculumSources,
+      { label: 'OpenStax《College Physics 2e》§19.2 Electric Potential in a Uniform Electric Field', url: 'https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field', note: '核对均匀电场中电势沿场方向降低、平行板理想化关系；本专题独立组织示意与推导。' },
+      { label: 'OpenStax《College Physics 2e》§19.1 Electric Potential Energy and Potential Difference', url: 'https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference', note: '核对电势能、电势差与保守电场做功的关系；不复制教材文本。' },
+    ], reviewStatus: 'draft', lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 const dampedHarmonicMotionTopic: Topic = {

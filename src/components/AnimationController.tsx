@@ -10,6 +10,7 @@ const explanationAnimationTypes = new Set<string>([
   'electric-power-energy-2d', 'sound-wave-relation-2d', 'sound-intensity-level-2d',
   'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d', 'kinetic-friction-2d',
   'newtons-third-law-2d',
+  'uniform-electric-potential-2d',
   'newtons-first-law-2d',
   'junior-newtons-second-law-2d',
   'free-fall-2d',
@@ -128,7 +129,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       </div>
 
       <label className="timeline-control">
-          <span>{topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : topic.animationType === 'mechanical-work-2d' || topic.animationType === 'hookes-law-2d' ? '位移进度' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
+          <span>{topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : topic.animationType === 'mechanical-work-2d' || topic.animationType === 'hookes-law-2d' ? '位移进度' : topic.animationType === 'uniform-electric-potential-2d' ? '位置/讲解进度' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
         <input aria-label="动画进度" type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
       </label>

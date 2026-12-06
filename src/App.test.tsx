@@ -163,7 +163,7 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批十四项');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批十五项');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
     expect(container.textContent).toContain('匀速圆周运动与向心加速度');
 
@@ -407,3 +407,17 @@ describe('应用流程', () => {
     expect(screen.getByText('答对了')).toBeInTheDocument();
   });
 });
+
+  it('新增匀强电场电势专题显示公式、单位、位置扫描动画与练习', async () => {
+    const { container } = render(<App />);
+    expect(container.textContent).toContain('平行板间匀强电场的电势与电势能');
+    fireEvent.click(container.querySelector('a[href*="senior-uniform-electric-potential"]') as HTMLAnchorElement);
+    expect(await screen.findByRole('heading', { name: '平行板间匀强电场的电势与电势能', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: /理想平行板间匀强电场电势示意/ })).toBeInTheDocument();
+    expect(container.textContent).toContain('位置/讲解进度');
+    expect(container.textContent).toContain('μJ'); expect(container.textContent).toContain('mN');
+    const answer = container.querySelector('#answer-senior-uniform-electric-potential-1');
+    expect(answer).not.toBeNull(); fireEvent.change(answer as HTMLInputElement, { target: { value: '80' } });
+    fireEvent.click(container.querySelector('.practice-submit') as HTMLButtonElement);
+    expect(screen.getByText('答对了')).toBeInTheDocument();
+  });

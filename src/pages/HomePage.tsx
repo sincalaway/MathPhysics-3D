@@ -142,6 +142,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'impulse-momentum-1d': Waypoints,
   'uniform-circular-motion-2d': Circle,
   'uniform-electric-field-2d': Zap,
+  'uniform-electric-potential-2d': Zap,
   'simple-harmonic-motion-2d': Waypoints,
   'damped-harmonic-motion-2d': Waypoints,
   'simple-harmonic-energy-2d': Waypoints,
@@ -288,6 +289,7 @@ const animationLabels: Record<AnimationType, string> = {
   'impulse-momentum-1d': '平均合力矩形图与动量变化',
   'uniform-circular-motion-2d': '切向速度与向心加速度',
   'uniform-electric-field-2d': '匀强电场与粒子轨迹',
+  'uniform-electric-potential-2d': '平行板间电势与能量',
   'simple-harmonic-motion-2d': '一维理想水平弹簧—质点简谐运动',
   'damped-harmonic-motion-2d': '一维水平弹簧—质点线性阻尼运动',
   'simple-harmonic-energy-2d': '简谐运动中的动能、弹性势能与机械能转化',
@@ -502,7 +504,7 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十四项</h2>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十五项</h2>
             <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
