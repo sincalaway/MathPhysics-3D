@@ -1,0 +1,39 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import MagneticWireForceAnimation from './MagneticWireForceAnimation';
+import type { AnimationProps } from './types';
+
+const base: AnimationProps = { params: { currentA: 2, wireLengthM: 0.5, magneticFieldT: 0.4 }, progress: 0, quality: 'medium' };
+
+describe('MagneticWireForceAnimation geometry contract', () => {
+  it.each([[30, '30°'], [90, '90°'], [150, '150°']] as const)('shows actual angle for forward current at α=%s', (alpha, label) => {
+    render(<MagneticWireForceAnimation {...base} params={{ ...base.params, angleDeg: alpha, currentDirection: 1 }} />);
+    expect(screen.getByTestId('magnetic-wire-force-stage')).toHaveAttribute('data-actual-angle', alpha.toFixed(6));
+    expect(screen.getByText(`θ=${label}`)).toBeInTheDocument();
+    expect(document.querySelector('.magnetic-wire-field-component')).toHaveAttribute('x2', expect.stringMatching(/./));
+  });
+  it('reverses current arrow and reports θ=180°−α while field geometry stays α', () => {
+    const { container } = render(<MagneticWireForceAnimation {...base} params={{ ...base.params, angleDeg: 30, currentDirection: -1 }} />);
+    expect(screen.getByTestId('magnetic-wire-force-stage')).toHaveAttribute('data-actual-angle', '150.000000');
+    expect(screen.getByText('θ=150°')).toBeInTheDocument();
+    const current = container.querySelector('.magnetic-current');
+    expect(current).toHaveAttribute('x2', '298');
+    expect(container.querySelector('.magnetic-wire-field-component')).toHaveAttribute('x2', '407.5499814951862');
+  });
+  it('draws mutually exclusive out/in glyphs and no glyph for zero force', () => {
+    const { container, rerender } = render(<MagneticWireForceAnimation {...base} params={{ ...base.params, angleDeg: 90, currentDirection: 1 }} />);
+    expect(container.querySelector('.magnetic-force-out')).toBeInTheDocument();
+    expect(container.querySelector('.magnetic-force-into')).not.toBeInTheDocument();
+    rerender(<MagneticWireForceAnimation {...base} params={{ ...base.params, angleDeg: 90, currentDirection: -1 }} />);
+    expect(container.querySelector('.magnetic-force-out')).not.toBeInTheDocument();
+    expect(container.querySelector('.magnetic-force-into')).toBeInTheDocument();
+    rerender(<MagneticWireForceAnimation {...base} params={{ ...base.params, angleDeg: 0 }} />);
+    expect(container.querySelector('.magnetic-force-vector')).not.toBeInTheDocument();
+  });
+  it('does not draw field/current direction at zero field/current', () => {
+    const { container, rerender } = render(<MagneticWireForceAnimation {...base} params={{ ...base.params, magneticFieldT: 0 }} />);
+    expect(container.querySelectorAll('.magnetic-field-arrow, .magnetic-wire-field-component')).toHaveLength(0);
+    rerender(<MagneticWireForceAnimation {...base} params={{ ...base.params, currentA: 0 }} />);
+    expect(container.querySelector('.magnetic-current')).not.toBeInTheDocument();
+  });
+});
