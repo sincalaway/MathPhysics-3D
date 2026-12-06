@@ -530,4 +530,44 @@ const simplePendulumTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§16.4 The Simple Pendulum', url: 'https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum', note: '核对理想单摆假设、弧度制和 T=2π√(L/g)；不扩展到大角度精确周期。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simplePendulumTopic].map((topic) => TopicSchema.parse(topic));
+const finitePendulumTopic: Topic = {
+  id: 'senior-finite-amplitude-pendulum', title: '有限振幅单摆周期与小角度周期比较', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动 · 单摆',
+  formulaLatex: String.raw`\ddot\theta+\frac{g}{L}\sin\theta=0,\quad T=4\sqrt{\frac{L}{g}}K\!\left(\sin\frac{\theta_0}{2}\right),\quad T_0=2\pi\sqrt{\frac{L}{g}}`,
+  summary: '比较 0° 到 60° 振幅下的有限振幅准确周期与小角度特征周期；振幅越大，准确周期越长。',
+  variables: [
+    { symbol: 'L', name: '摆长（固定支点到质点）', unit: 'm；L>0' }, { symbol: 'g', name: '恒定重力加速度', unit: 'm/s²；g>0' },
+    { symbol: 'θ₀', name: '从最大正角静止释放的振幅', unit: 'rad；0≤θ₀≤60°' }, { symbol: 'K(k)', name: '第一类完全椭圆积分', unit: '无量纲' },
+    { symbol: 'T、T₀', name: '有限振幅准确周期、小角度周期极限', unit: 's' },
+  ],
+  conditions: [
+    '限定质点、轻且不可伸长线、固定支点、二维、无阻尼无驱动、恒定 g；从最大正角由静止释放，0°≤θ₀≤60°。',
+    '非线性方程为 θ¨+(g/L)sinθ=0；准确周期 T=4√(L/g)K(sin(θ₀/2))，其中 K 为第一类完全椭圆积分。',
+    'T₀=2π√(L/g) 是 θ₀→0 的小角度周期极限；0° 时摆静止，因此没有实际往返运动，但仍报告该特征周期极限。',
+    '周期读数由椭圆积分公式准确计算（在浮点精度内）；摆球轨迹为固定步长 RK4 数值积分，含数值动画误差，不声称是精确解。',
+    '不讨论分离轨道、旋转、驱动、阻尼、摩擦、能量损耗或三维运动；滑块范围只是演示范围。',
+  ],
+  derivation: [
+    '沿切向列牛顿第二定律，重力切向分量给出 Lθ¨=−g sinθ，即 θ¨+(g/L)sinθ=0。',
+    '由能量守恒将一次往返周期写成椭圆积分：T=4√(L/g)K(k)，k=sin(θ₀/2)；K(k) 用算术—几何平均数计算。',
+    '当 θ₀→0 时 K(0)=π/2，得到 T₀=2π√(L/g)；对任意非零振幅，K(k)>π/2，所以 T>T₀。',
+    '动画把准确周期用作时间标尺，再以固定步长 RK4 数值推进非线性方程；这是可视化近似，不能把动画逐帧读数当成精确解。',
+  ],
+  parameters: [
+    { key: 'lengthM', label: '摆长 L', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
+    { key: 'gravityMPerS2', label: '重力加速度 g', min: 1, max: 20, step: 0.1, initial: 9.8, unit: 'm/s²' },
+    { key: 'amplitudeDeg', label: '振幅 θ₀', min: 0, max: 60, step: 1, initial: 30, unit: '°' },
+  ],
+  animationType: 'finite-pendulum-2d', difficulty: '进阶',
+  examples: [{ prompt: '摆长 1 m、g=9.8 m/s²、振幅 60° 时，有限振幅周期相对小角度周期如何变化？', answer: 'T≈2.155 s，约比 T₀ 增加 7.36%', explanation: '令 k=sin30°=0.5，T=4√(1/9.8)K(0.5)≈2.155 s；T₀=2π√(1/9.8)≈2.007 s，比例约为 1.0736。' }],
+  exercises: [
+    { id: 'senior-finite-amplitude-pendulum-1', prompt: '振幅 θ₀=0° 时，摆是否实际往返运动？其周期极限 T₀ 是否仍可作为特征周期？', answer: '静止；是', explanation: '零振幅是平衡位置的静止边界，没有实际往返；但有限振幅周期在 θ₀→0 时趋于 T₀，因此 T₀ 可作为模型的特征周期极限。' },
+    { id: 'senior-finite-amplitude-pendulum-2', prompt: '在 L 和 g 不变时，振幅从 0° 增大到 60°，准确周期相对 T₀ 的变化方向是什么？', answer: '增大', explanation: 'k=sin(θ₀/2) 增大，K(k) 增大，因此 T/T₀=2K(k)/π 增大；非零振幅时 T>T₀。' },
+  ],
+  relatedTopics: ['senior-simple-pendulum', 'senior-simple-harmonic-motion'], curriculumTags: ['力学', '单摆', '非线性振动', '椭圆积分', '周期'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 1》§15.4 Pendulums', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums', note: '核对理想单摆方程、小角度周期及大振幅下周期修正的物理背景。' },
+    { label: 'NIST Digital Library of Mathematical Functions §19.2', url: 'https://dlmf.nist.gov/19.2', note: '核对第一类完全椭圆积分 K(k) 的定义与记号；周期表达式结合单摆能量积分推导。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));
