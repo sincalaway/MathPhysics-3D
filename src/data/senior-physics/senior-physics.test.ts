@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入十八个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入十九个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -23,6 +23,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-magnetic-wire-force',
       'senior-work-energy-theorem',
       'senior-linear-force-work',
+      'senior-piecewise-force-work',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -229,5 +230,23 @@ describe('阶段六高中物理首批内容', () => {
   it('新增高中物理条目可从应用全局知识库按 ID 查到', () => {
     const globalIds = new Set(topics.map((topic) => topic.id));
     for (const topic of seniorPhysicsTopics) expect(globalIds.has(topic.id)).toBe(true);
+  });
+
+  it('分段变力专题只覆盖三段有符号净功与首次停止，保留待审核状态', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-piecewise-force-work');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('piecewise-force-work-2d');
+    expect(topic?.formulaLatex).toContain('W_j');
+    expect(topic?.conditions.join(' ')).toContain('首次降至 0');
+    expect(topic?.conditions.join(' ')).toContain('不模拟停后再启动或反向运动');
+    expect(topic?.parameters.map(({ key }) => key)).toEqual(['massKg', 'initialSpeed', 'totalDistanceM', 'force0N', 'force1N', 'force2N', 'force3N']);
+    expect(topic?.parameters.slice(3).every(({ min, max }) => min === -8 && max === 8)).toBe(true);
+    expect(topic?.examples[0].explanation).toContain('W=−1.5 J');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['9', '-1.5', '4.125']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/7-2-kinetic-energy-and-the-work-energy-theorem'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/7-3-work-energy-theorem'))).toBe(true);
+    expect(topic?.grade).toContain('课程模块与教材版本待映射');
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 });

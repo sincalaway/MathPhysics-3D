@@ -128,6 +128,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'mechanical-work-2d': Scale,
   'work-energy-theorem-2d': Scale,
   'linear-force-work-2d': Scale,
+  'piecewise-force-work-2d': Scale,
   'mechanical-power-2d': Gauge,
   'mechanical-efficiency-2d': Gauge,
   'movable-pulley-2d': Waypoints,
@@ -278,6 +279,7 @@ const animationLabels: Record<AnimationType, string> = {
   'mechanical-work-2d': '同向恒力与直线位移做功',
   'work-energy-theorem-2d': '功—能定理与动能变化',
   'linear-force-work-2d': '线性变力做功与 F–s 面积',
+  'piecewise-force-work-2d': '分段变力有符号功与首次停止',
   'mechanical-power-2d': '恒力做功的区间平均功率',
   'mechanical-efficiency-2d': '斜面提升中的机械效率',
   'movable-pulley-2d': '动滑轮省力与绳端距离',
@@ -510,21 +512,21 @@ export function HomePage() {
           <div className="section-heading">
             <div>
               <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-              <h2 id="senior-physics-catalog-heading">高中物理 · 首批十八项</h2>
+              <h2 id="senior-physics-catalog-heading">高中物理 · 首批十九项</h2>
               <p>本阶段分批实现力学、电场与磁场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>本轮首批</strong><span>十八种专属交互</span></div>
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>十九种专属交互</span></div>
             <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
             <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
             <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场拓展与电磁感应</li><li>波动、热学与近代物理</li></ul>
-            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的十八项内容。</p></div>
+            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的十九项内容。</p></div>
           </article>
         </div>
         <div className="primary-launches">
@@ -533,7 +535,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；十八条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；十九条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；分段变力专题在首次 K=0 处截停，不模拟停后再启动或反向运动；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">

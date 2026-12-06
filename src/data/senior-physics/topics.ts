@@ -812,4 +812,50 @@ const linearForceWorkTopic: Topic = {
   relatedTopics: ['senior-work-energy-theorem', 'senior-newton-second-law'], curriculumTags: ['力学', '功与能', '变力做功', 'F–s 图像', '梯形面积'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：变力时总功可由 F–s 图像下各条带面积求和，且净功等于动能变化；本专题将其限定为单段线性非负净力。' }, { label: 'OpenStax《College Physics 2e》§7.1 Work', url: 'https://openstax.org/books/college-physics-2e/pages/7-1-work', note: '作为功与力—位移关系的延伸阅读链接；本专题未据此声称教材映射或审核。' }], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic].map((topic) => TopicSchema.parse(topic));
+const piecewiseForceWorkTopic: Topic = {
+  id: 'senior-piecewise-force-work', title: '一维分段变力做功：F–s 有符号面积与动能变化', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 功与能',
+  formulaLatex: String.raw`F(s)=F_j+\frac{F_{j+1}-F_j}{\Delta s}(s-s_j),\quad W_j=\frac{F_j+F_{j+1}}{2}\Delta s,\quad W(s)=\int_0^s F(u)\,du,\quad K=K_i+W(s)`,
+  summary: '在三个等长区间内连接四个带符号净力节点，用 F–s 图像的有符号面积累计净功并更新动能；若首次降至 K=0，则将实际位移截停在该位置。',
+  variables: [
+    { symbol: 'm', name: '物体质量', unit: 'kg；m>0' }, { symbol: 'vᵢ', name: '沿 +x 的初速度', unit: 'm/s；vᵢ>0' },
+    { symbol: 'F₀…F₃', name: '三个等长区间端点处的带符号一维净力', unit: 'N' }, { symbol: 'L', name: '请求总位移', unit: 'm；L>0' },
+    { symbol: 's、sᵣ', name: '实际位移、按进度请求的位移', unit: 'm；0≤s≤sᵣ≤L' },
+    { symbol: 'W、K、v', name: '累计净功、动能和速率', unit: 'J、J、m/s' },
+  ],
+  conditions: [
+    '限于质量恒定、沿 +x 单向运动和三个等长位移区间；四个节点力 F₀、F₁、F₂、F₃ 是一维合力的带符号值，相邻节点以直线连接。',
+    '初速度 vᵢ>0、质量 m>0、总位移 L>0。进度只表示请求位移比例 sᵣ/L，不表示时间；各段长度为 L/3。',
+    '每段净功等于该段 F–s 图像的带符号梯形面积；轴上面积计正功，轴下面积计负功。累计净功 W 代入 K=Kᵢ+W，Kᵢ=mvᵢ²/2，再用 v=√(2K/m) 求速率。',
+    '若运动方向上的 K 首次降至 0，实际位移截在第一个零点，后续不可达区域不再累计功；即便后续力本可使物体重新加速，也不模拟停后再启动或反向运动。',
+    '仅支持四个共享节点、三段线性净力；不计算时间历程、任意函数积分、二维轨迹、接触/碰撞或热效应，也不把面积绝对值替代有符号净功。',
+  ],
+  derivation: [
+    '设 sⱼ=jL/3（j=0,1,2,3）。第 j 段内，力是端点 (sⱼ,Fⱼ)、(sⱼ₊₁,Fⱼ₊₁) 的线性插值。',
+    '从该段起点走过距离 d 时，功为 Fⱼd+(Fⱼ₊₁−Fⱼ)d²/(2Δs)；走完整段 d=Δs 得 Wⱼ=(Fⱼ+Fⱼ₊₁)Δs/2。若 F 在段内过零，正负两部分仍按符号相加。',
+    '逐段累加 W(s)，由功—能定理得 K(s)=Kᵢ+W(s)。在每段检查 K 的下降区间与段界，取首个 K=0 位置；该位置之后不外推实际运动。',
+  ],
+  parameters: [
+    { key: 'massKg', label: '质量 m', min: 1, max: 5, step: 0.5, initial: 2, unit: 'kg' },
+    { key: 'initialSpeed', label: '初速度 vᵢ（正向）', min: 1, max: 8, step: 0.5, initial: 3, unit: 'm/s' },
+    { key: 'totalDistanceM', label: '请求总位移 L', min: 3, max: 12, step: 1, initial: 6, unit: 'm' },
+    { key: 'force0N', label: 'F₀ 起点净力', min: -8, max: 8, step: 1, initial: 4, unit: 'N' },
+    { key: 'force1N', label: 'F₁ 节点净力', min: -8, max: 8, step: 1, initial: -2, unit: 'N' },
+    { key: 'force2N', label: 'F₂ 节点净力', min: -8, max: 8, step: 1, initial: -8, unit: 'N' },
+    { key: 'force3N', label: 'F₃ 终点净力', min: -8, max: 8, step: 1, initial: -8, unit: 'N' },
+  ],
+  animationType: 'piecewise-force-work-2d', difficulty: '进阶',
+  examples: [{ prompt: '取 m=2 kg、vᵢ=3 m/s、L=6 m、节点力 [4,−2,−8,−8] N，请求 sᵣ=3 m 时，净功和动能是多少？', answer: 'W=−1.5 J；K=7.5 J', explanation: '初动能 Kᵢ=½×2×3²=9 J。前 2 m 的梯形功为 (4−2)×2/2=2 J；第二段从 −2 N 线性降到 −5 N，走 1 m 的功为 (−2−5)×1/2=−3.5 J。因此 W=−1.5 J，K=9−1.5=7.5 J。' }],
+  exercises: [
+    { id: 'senior-piecewise-force-work-1', prompt: '默认参数下，初动能是多少 J？请输入数值。', answer: '9', explanation: 'Kᵢ=½mvᵢ²=½×2×3²=9 J。' },
+    { id: 'senior-piecewise-force-work-2', prompt: '默认参数下，请求位移为 3 m 时，累计有符号净功是多少 J？请输入数值。', answer: '-1.5', explanation: '第一段功为 2 J；第二段只走 1 m，端点力从 −2 N 变至 −5 N，功为 (−2−5)×1/2=−3.5 J；合计 −1.5 J。' },
+    { id: 'senior-piecewise-force-work-3', prompt: '默认参数请求全长 6 m 时，物体首次停止的位置是多少 m？请输入数值。', answer: '4.125', explanation: '至 s=4 m 时累计功为 2−10=−8 J，故 K=1 J。之后净力为 −8 N，再走 1/8 m 做功 −1 J，K 首次降至零，所以实际停止于 4.125 m。' },
+  ],
+  relatedTopics: ['senior-linear-force-work', 'senior-work-energy-theorem'], curriculumTags: ['力学', '功与能', '变力做功', '有符号面积', '功—能定理'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：变力做功可由 F–s 图下条带面积求和；净功等于动能变化，并举例说明负功可使运动物体减速至停。' },
+    { label: 'OpenStax《University Physics Volume 1》§7.3 Work-Energy Theorem', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem', note: '已查阅：积分净功等于 K_B−K_A，并明确减速对应负的动能变化和负净功。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic].map((topic) => TopicSchema.parse(topic));

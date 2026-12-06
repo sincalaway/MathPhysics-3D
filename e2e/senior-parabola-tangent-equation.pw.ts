@@ -44,7 +44,7 @@ async function expectPointOnVisibleTangent(page: Page): Promise<void> {
 
 test('首页统计、专题入口与草稿状态正确', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('147');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('148');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '标准抛物线切线方程与切点参数', level: 1 })).toBeVisible();
