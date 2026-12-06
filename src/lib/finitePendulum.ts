@@ -50,8 +50,8 @@ function acceleration(theta: number, gravityMPerS2: number, lengthM: number): nu
 }
 
 /**
- * Exact T is used for the comparison; the displayed trajectory is a fixed-step RK4
- * numerical integration, deliberately labelled as such rather than as an exact solution.
+ * Exact T is used for the comparison; each displayed state uses an equal-step RK4
+ * numerical integration (step size can vary across progress values), deliberately labelled as such rather than as an exact solution.
  */
 export function finitePendulumState(lengthM: number, gravityMPerS2: number, amplitudeRad: number, progress: number): FinitePendulumState {
   if (![lengthM, gravityMPerS2, amplitudeRad, progress].every(Number.isFinite)
@@ -80,6 +80,7 @@ export function finitePendulumState(lengthM: number, gravityMPerS2: number, ampl
     }
   }
   if (progress === 0) { theta = amplitudeRad; angularVelocity = 0; }
+  // Enforce the analytic periodic endpoint; intermediate states remain numerical.
   if (progress === 1) { theta = amplitudeRad; angularVelocity = 0; }
   const angularAcceleration = acceleration(theta, gravityMPerS2, lengthM);
   const xM = lengthM * Math.sin(theta);

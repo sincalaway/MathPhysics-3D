@@ -48,6 +48,6 @@ export default function FinitePendulumAnimation({ params, progress }: AnimationP
       <div><span>周期增加</span><strong>+{format(state.periodIncreaseRatio * 100, 2)}%</strong></div>
       <div><span>角速度 θ̇</span><strong>{format(state.angularVelocityRadPerS)} rad/s</strong></div>
     </div>
-    <p className="senior-physics-note">限定质点、轻且不可伸长线、固定支点、二维、无阻尼无驱动、恒定 g，0°≤θ₀≤60°；非线性方程为 θ¨+(g/L)sinθ=0。准确周期 T=4√(L/g)K(sin(θ₀/2))，T₀=2π√(L/g) 仅为小角度特征周期；0° 时摆静止，但 T→T₀ 是振幅趋于零的周期极限。画面轨迹采用固定步长 RK4 数值积分，存在数值动画误差，不是精确动力学解；周期读数由椭圆积分公式计算。排除分离轨道、旋转、驱动和阻尼。</p>
+    <p className="senior-physics-note">限定质点、轻且不可伸长线、固定支点、二维、无阻尼无驱动、恒定 g，0°≤θ₀≤60°；非线性方程为 θ¨+(g/L)sinθ=0。准确周期 T=4√(L/g)K(sin(θ₀/2))，T₀=2π√(L/g) 仅为小角度特征周期；0° 时摆静止，但 T→T₀ 是振幅趋于零的周期极限。画面轨迹采用每次求状态时均匀步长的 RK4 数值积分，存在数值误差，不是精确动力学解；100% 端点按周期性回到初态。周期读数由椭圆积分公式计算。排除分离轨道、旋转、驱动和阻尼。</p>
   </div>;
 }
