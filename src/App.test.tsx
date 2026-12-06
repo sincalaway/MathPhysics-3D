@@ -168,7 +168,7 @@ describe('应用流程', () => {
     expect(container.textContent).toContain('当前已实现的十六项内容');
     expect(container.textContent).toContain('十六条记录均为草稿');
     expect(container.textContent).toContain('电磁学和波动的其余内容');
-    expect(container.textContent).toContain('电场、简谐振动和驻波等代表主题');
+    expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
     expect(container.textContent).toContain('匀速圆周运动与向心加速度');
 
