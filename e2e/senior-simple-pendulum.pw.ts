@@ -6,9 +6,9 @@ test('首页总数、目录数量与单摆详情入口', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('141');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('12');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批十二项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('142');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('13');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批十三项');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '理想小角度单摆' }).click();
 
   await expect(page.getByRole('heading', { name: '理想小角度单摆', level: 1 })).toBeVisible();

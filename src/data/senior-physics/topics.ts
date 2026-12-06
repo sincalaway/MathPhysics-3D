@@ -450,6 +450,50 @@ const seniorPhysicsRecords = [
   },
 ] satisfies Topic[];
 
+const dampedHarmonicMotionTopic: Topic = {
+  id: 'senior-damped-harmonic-motion', title: '一维水平弹簧—质点线性阻尼运动', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 阻尼振动',
+  formulaLatex: String.raw`m\ddot{x}+c\dot{x}+kx=0,\quad \omega_0=\sqrt{k/m},\quad c_{crit}=2\sqrt{mk}`,
+  summary: '在正质量、正劲度系数的水平弹簧—质点系统中，从初位移 A 由静止释放，比较无阻尼、欠阻尼、临界阻尼与过阻尼的解析响应。',
+  variables: [
+    { symbol: 'A', name: '初位移（取 A≥0）', unit: 'm；x(0)=A，v(0)=0' }, { symbol: 'm', name: '质点质量', unit: 'kg；m>0' },
+    { symbol: 'k', name: '弹簧劲度系数', unit: 'N/m；k>0' }, { symbol: 'c', name: '线性阻尼系数', unit: 'N·s/m；c≥0' },
+    { symbol: 'x、v', name: '相对平衡位置位移、速度', unit: 'm；m/s' }, { symbol: 'ω₀、γ', name: '无阻尼固有角频率、阻尼率 c/(2m)', unit: 'rad/s' },
+    { symbol: 'c₍crit₎', name: '临界阻尼系数', unit: 'N·s/m' },
+  ],
+  conditions: [
+    '只讨论一维水平线性弹簧—质点模型，平衡位置 x=0，m>0、k>0；竖直重力与支持力平衡，不含受迫驱动，因此不讨论共振。',
+    '阻尼力取 F_d=−cv，c≥0；初始条件为 x(0)=A、v(0)=0，正方向向右。动画参数是有限且有界的演示范围。',
+    'c=0 是无阻尼简谐运动退化；0<c<c₍crit₎ 为欠阻尼，仍振荡但振幅包络衰减；c=c₍crit₎ 为临界阻尼；c>c₍crit₎ 为过阻尼，单调趋近平衡而不往返。',
+    '采用上述初始条件的解析解，进度仅映射到固定有限观察时间；进度到 100% 不表示物理运动终止。',
+    'A=0 是零振幅边界：质点从一开始就在平衡位置且静止，x=v=0；这不是质量为零，也不意味着阻尼分类失效，分类仍由 m、k、c 决定。',
+    '模型不覆盖非线性阻尼、库仑摩擦、竖直弹簧、外力驱动、共振、碰撞、三维运动或能量耗散的热学细节。',
+  ],
+  derivation: [
+    '沿 +x 方向列牛顿第二定律：m x¨=−kx−cx，得到 m x¨+c x˙+kx=0。',
+    '定义 ω₀=√(k/m)、γ=c/(2m)，特征方程根由 γ 与 ω₀ 的比较决定；c₍crit₎=2√(mk)。',
+    '无阻尼时 x=A cos(ω₀t)；欠阻尼时 x=Ae^(−γt)[cos(ω_dt)+(γ/ω_d)sin(ω_dt)]，其中 ω_d=√(ω₀²−γ²)。',
+    '临界阻尼时 x=A(1+γt)e^(−γt)；过阻尼时用两个负实根的线性组合。对各式求导得到速度，均满足 x(0)=A、v(0)=0。',
+  ],
+  parameters: [
+    { key: 'amplitudeM', label: '初位移 A（演示范围）', min: 0, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' },
+    { key: 'massKg', label: '质量 m', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'kg' },
+    { key: 'springConstantNPerM', label: '劲度系数 k', min: 10, max: 80, step: 1, initial: 40, unit: 'N/m' },
+    { key: 'dampingCoefficientNsPerM', label: '阻尼系数 c', min: 0, max: 24, step: 0.000001, initial: 0, unit: 'N·s/m', choices: [{ value: 0, label: '0（无阻尼）' }, { value: 4, label: '4（欠阻尼）' }, { value: 12.649110, label: '12.649（临界）' }, { value: 20, label: '20（过阻尼）' }] },
+  ],
+  animationType: 'damped-harmonic-motion-2d', difficulty: '进阶',
+  examples: [{ prompt: 'A=0.05 m、m=1 kg、k=40 N/m 时，c=0、c=4、c=12.649、c=20 分别属于哪种状态？', answer: '无阻尼、欠阻尼、临界阻尼、过阻尼', explanation: 'c₍crit₎=2√(1×40)=12.649 N·s/m；比较 c 与 c₍crit₎ 即得四种状态。' }],
+  exercises: [
+    { id: 'senior-damped-harmonic-motion-1', prompt: 'm=1 kg、k=40 N/m 时，临界阻尼系数 c₍crit₎ 是多少 N·s/m？', answer: '12.649', explanation: 'c₍crit₎=2√(mk)=2√40≈12.649 N·s/m。' },
+    { id: 'senior-damped-harmonic-motion-2', prompt: '若 A=0，质点的位移和速度如何变化？', answer: '始终为 0；平衡位置静止', explanation: '零振幅是 x(0)=0、v(0)=0 的平衡静止边界；阻尼分类仍由 c/c₍crit₎ 决定。' },
+    { id: 'senior-damped-harmonic-motion-3', prompt: 'c=0 时模型退化为什么？', answer: '无阻尼简谐运动', explanation: '阻尼力 F_d=−cv 在 c=0 时为零，解析解退化为 x=A cos(ω₀t)。' },
+  ],
+  relatedTopics: ['senior-simple-harmonic-motion', 'senior-simple-harmonic-energy'], curriculumTags: ['力学', '阻尼振动', '线性阻尼', '弹簧—质点', '临界阻尼'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    ...curriculumSources,
+    { label: 'OpenStax《College Physics 2e》§16.7 Damped Harmonic Motion', url: 'https://openstax.org/books/college-physics-2e/pages/16-7-damped-harmonic-motion', note: '核对线性阻尼方程、欠阻尼/临界阻尼/过阻尼分类与阻尼振幅衰减；本条限定水平弹簧—质点且不扩展受迫共振。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const simpleHarmonicMotionTopic: Topic = {
   id: 'senior-simple-harmonic-motion', title: '一维理想水平弹簧—质点简谐运动', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动',
@@ -588,4 +632,4 @@ const finitePendulumTopic: Topic = {
     { label: 'NIST Digital Library of Mathematical Functions §19.2', url: 'https://dlmf.nist.gov/19.2', note: '核对第一类完全椭圆积分 K(k) 的定义与记号；周期表达式结合单摆能量积分推导。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));
