@@ -141,11 +141,13 @@ export function newtonSecondLawState(massKg: number, netForceN: number, time: nu
 
 export type WorkEnergyTheoremState = {
   displacement: number;
+  requestedDisplacement: number;
   work: number;
   initialKineticEnergy: number;
   kineticEnergy: number;
   finalKineticEnergy: number;
   speed: number;
+  stopped: boolean;
 };
 
 /** One-dimensional constant-force work-energy model; negative work stops at K=0. */
@@ -156,14 +158,26 @@ export function workEnergyTheoremState(
     || massKg <= 0 || initialSpeedMPerS < 0 || totalDisplacementM < 0 || progress < 0 || progress > 1) {
     throw new RangeError('质量必须为正，初速度和位移必须为非负有限数值，进度须在 0 到 1 之间');
   }
-  const displacement = totalDisplacementM * progress;
-  const work = netForceN * displacement;
+  const requestedDisplacement = totalDisplacementM * progress;
   const initialKineticEnergy = 0.5 * massKg * initialSpeedMPerS ** 2;
-  const finalKineticEnergy = Math.max(0, initialKineticEnergy + netForceN * totalDisplacementM);
+  const stoppingDisplacement = netForceN < 0 && initialKineticEnergy > 0
+    ? initialKineticEnergy / Math.abs(netForceN)
+    : 0;
+  const displacement = netForceN < 0
+    ? Math.min(requestedDisplacement, stoppingDisplacement)
+    : requestedDisplacement;
+  const work = netForceN * displacement || 0;
   const kineticEnergy = Math.max(0, initialKineticEnergy + work);
+  const finalDisplacement = netForceN < 0
+    ? Math.min(totalDisplacementM, stoppingDisplacement)
+    : totalDisplacementM;
+  const finalKineticEnergy = Math.max(0, initialKineticEnergy + netForceN * finalDisplacement);
   const speed = Math.sqrt(2 * kineticEnergy / massKg);
-  const result = { displacement, work, initialKineticEnergy, kineticEnergy, finalKineticEnergy, speed };
-  if (!Object.values(result).every(Number.isFinite)) throw new RangeError('功—能模型结果超出有限数值范围');
+  const stopped = netForceN < 0 && (initialKineticEnergy === 0 || requestedDisplacement >= stoppingDisplacement);
+  const result = { displacement, requestedDisplacement, work, initialKineticEnergy, kineticEnergy, finalKineticEnergy, speed, stopped };
+  if (![displacement, requestedDisplacement, work, initialKineticEnergy, kineticEnergy, finalKineticEnergy, speed].every(Number.isFinite)) {
+    throw new RangeError('功—能模型结果超出有限数值范围');
+  }
   return result;
 }
 
