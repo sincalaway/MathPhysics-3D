@@ -364,7 +364,7 @@ export function HomePage() {
           <div className="hero-copy">
             <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> QUALITY & EXPERIENCE · STAGE 07 IN PROGRESS</span>
             <h1>让公式，<br /><span>动起来。</span></h1>
-            <p>阶段七逐步完善按需加载、收藏与学习进度记录，以及键盘可达性；课程内容和专属动画仍按阶段逐项推进，不批量生成或提前审核。</p>
+            <p>阶段七逐步完善按需加载、收藏与学习进度记录，以及键盘可达性；当前已覆盖力学、电场、磁场等代表内容，后续继续拓展磁场与电磁感应，课程内容和专属动画仍按阶段逐项推进，不批量生成或提前审核。</p>
             <a href="#senior-physics-catalog" className="hero-cta">查看高中物理首批 <ArrowDown size={16} /></a>
           </div>
           <div className="hero-art" aria-hidden="true">
@@ -561,7 +561,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。高中物理包括运动、能量、动量、圆周运动、电场、简谐振动和驻波等代表主题；冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理内容仍未完整实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。高中物理包括运动、能量、动量、圆周运动、电场、磁场、简谐振动和驻波等代表主题；后续将继续拓展磁场与电磁感应。冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理内容仍未完整实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );

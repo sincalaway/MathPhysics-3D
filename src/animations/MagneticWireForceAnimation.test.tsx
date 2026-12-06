@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import MagneticWireForceAnimation from './MagneticWireForceAnimation';
 import type { AnimationProps } from './types';
+import '../styles.css';
 
 const base: AnimationProps = { params: { currentA: 2, wireLengthM: 0.5, magneticFieldT: 0.4 }, progress: 0, quality: 'medium' };
 
@@ -44,11 +45,42 @@ describe('MagneticWireForceAnimation geometry contract', () => {
 
   it('uses three explanatory stages without changing the physical result', () => {
     const { container, rerender } = render(<MagneticWireForceAnimation {...base} progress={0} />);
+    const fieldArrow = () => container.querySelector('.magnetic-field-arrow') as SVGLineElement;
+    const currentArrow = () => container.querySelector('.magnetic-current') as SVGLineElement;
+    const angleArc = () => container.querySelector('.magnetic-angle-arc') as SVGPathElement;
     expect(container.querySelector('[data-testid="magnetic-wire-force-stage"]')).toHaveAttribute('data-explanation-stage', 'vectors');
+    expect(getComputedStyle(fieldArrow()).strokeWidth).toBe('4.5');
+    expect(getComputedStyle(currentArrow()).stroke).toBe('#b8ffe9');
     rerender(<MagneticWireForceAnimation {...base} progress={0.5} />);
     expect(container.querySelector('[data-testid="magnetic-wire-force-stage"]')).toHaveAttribute('data-explanation-stage', 'angle-force');
+    expect(getComputedStyle(fieldArrow()).strokeWidth).toBe('2');
+    expect(getComputedStyle(angleArc()).strokeWidth).toBe('5');
     rerender(<MagneticWireForceAnimation {...base} progress={1} />);
     expect(container.querySelector('[data-testid="magnetic-wire-force-stage"]')).toHaveAttribute('data-explanation-stage', 'result');
     expect(container.querySelector('[data-testid="magnetic-wire-force-stage"]')).toHaveAttribute('data-force-n', '0.400000');
+    expect(getComputedStyle(angleArc()).strokeWidth).toBe('2');
+    expect(getComputedStyle(container.querySelector('.magnetic-force-vector circle')!).strokeWidth).toBe('4');
+    expect(getComputedStyle(container.querySelector('.magnetic-force-out circle[fill="#edc879"]')!).fill).toBe('#edc879');
+  });
+
+  it('reports zero directly without displaying an undefined-angle sine formula', () => {
+    const { container, rerender } = render(<MagneticWireForceAnimation {...base} params={{ ...base.params, currentA: 0 }} />);
+    expect(container.querySelector('svg')?.textContent).toContain('|F| = 0 N');
+    expect(container.querySelector('svg')?.textContent).not.toContain('sinθ');
+    expect(container.querySelector('svg')?.getAttribute('aria-label')).toContain('不能代入角度形式');
+    rerender(<MagneticWireForceAnimation {...base} params={{ ...base.params, magneticFieldT: 0 }} />);
+    expect(container.querySelector('svg')?.textContent).toContain('|F| = 0 N');
+    expect(container.querySelector('svg')?.textContent).not.toContain('sinθ');
+  });
+
+  it('keeps the polite live readout subtree stable during progress-only changes', () => {
+    const { rerender } = render(<MagneticWireForceAnimation {...base} progress={0} />);
+    const readout = screen.getByTestId('magnetic-wire-readouts');
+    const before = readout.innerHTML;
+    expect(readout).toHaveAttribute('aria-live', 'polite');
+    rerender(<MagneticWireForceAnimation {...base} progress={0.5} />);
+    expect(readout.innerHTML).toBe(before);
+    rerender(<MagneticWireForceAnimation {...base} params={{ ...base.params, currentA: 3 }} progress={0.5} />);
+    expect(readout.innerHTML).not.toBe(before);
   });
 });

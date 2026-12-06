@@ -4,7 +4,7 @@ const topicUrl = '/#/topic/senior-three-fair-coin-heads-cumulative';
 
 test('首页计数更新为120个主题、36个高中数学专题，新 CDF 条目保持草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('144');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('145');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '三次独立公平抛硬币正面次数的累积分布函数', level: 1 })).toBeVisible();
