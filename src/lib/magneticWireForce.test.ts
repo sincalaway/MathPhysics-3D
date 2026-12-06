@@ -34,6 +34,8 @@ describe('匀强磁场中直导线安培力', () => {
       const state = magneticWireForceState(current, 0.5, field, 90);
       expect(state.forceMagnitudeN).toBe(0);
       expect(state.forceDirection).toBe('none');
+      expect(state.actualAngleDeg).toBeNull();
+      expect(state.actualAngleRad).toBeNull();
     }
   });
   it('拒绝越界、负值、非有限输入', () => {

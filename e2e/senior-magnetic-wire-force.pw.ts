@@ -24,7 +24,24 @@ test('键盘可操作播放与响应式不溢出', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url);
   const stage = page.getByTestId('magnetic-wire-force-stage');
-  await stage.focus(); await page.keyboard.press('ArrowRight');
+  await stage.focus();
   await expect(stage).toBeFocused();
-  await expect(page.locator('body')).toHaveCSS('overflow-x', 'visible');
+  const dimensions = await stage.evaluate((element) => ({ clientWidth: element.clientWidth, scrollWidth: element.scrollWidth }));
+  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+  const progress = page.getByRole('slider', { name: '动画进度' });
+  await progress.focus(); await page.keyboard.press('ArrowRight');
+  await expect(progress).toHaveValue('0.01');
+  await expect(stage).toHaveAttribute('data-explanation-stage', 'vectors');
+  await progress.press('End');
+  await expect(stage).toHaveAttribute('data-explanation-stage', 'result');
+});
+
+test('零电流或零磁场时不声称方向与夹角', async ({ page }) => {
+  await page.goto(url);
+  const stage = page.getByTestId('magnetic-wire-force-stage');
+  await page.getByRole('slider', { name: '电流 I' }).fill('0');
+  await expect(stage).toHaveAttribute('data-actual-angle', 'undefined');
+  await expect(page.getByText('方向/夹角未定义', { exact: true }).first()).toBeVisible();
+  await expect(stage.locator('.magnetic-angle-arc')).toHaveCount(0);
+  await expect(stage.locator('.magnetic-force-vector')).toHaveCount(0);
 });

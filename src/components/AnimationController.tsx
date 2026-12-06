@@ -27,6 +27,7 @@ const explanationAnimationTypes = new Set<string>([
   'senior-square-pyramid-circumsphere-2d',
   'senior-square-pyramid-insphere-2d',
   'square-pyramid-parallel-section-3d',
+  'magnetic-wire-force-2d',
 ]);
 
 function numberText(value: number, step = 1): string {

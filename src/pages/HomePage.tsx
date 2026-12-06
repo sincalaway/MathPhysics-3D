@@ -507,7 +507,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
             <h2 id="senior-physics-catalog-heading">高中物理 · 首批十六项</h2>
-            <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
+            <p>本阶段分批实现力学、电场与磁场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
@@ -519,7 +519,7 @@ export function HomePage() {
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
-            <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场与电磁感应</li><li>波动、热学与近代物理</li></ul>
+            <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场拓展与电磁感应</li><li>波动、热学与近代物理</li></ul>
             <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的十六项内容。</p></div>
           </article>
         </div>

@@ -6,9 +6,9 @@ export type MagneticWireForceState = {
   angleDeg: number;
   currentDirection: 1 | -1;
   angleRad: number;
-  /** Actual angle between the directed current and B. */
-  actualAngleDeg: number;
-  actualAngleRad: number;
+  /** Actual angle between directed current and B; undefined when either vector has zero magnitude. */
+  actualAngleDeg: number | null;
+  actualAngleRad: number | null;
   forceMagnitudeN: number;
   forceZ_N: number;
   forceDirection: 'out-of-screen' | 'into-screen' | 'none';
@@ -30,13 +30,13 @@ export function magneticWireForceState(
     throw new RangeError('电流和磁场大小必须非负，导线长度必须为正，磁场几何角必须在 0° 到 180°，方向符号必须为 ±1');
   }
   const angleRad = angleDeg * Math.PI / 180;
-  const actualAngleDeg = currentDirection === 1 ? angleDeg : 180 - angleDeg;
-  const actualAngleRad = actualAngleDeg * Math.PI / 180;
+  const actualAngleDeg = currentA === 0 || magneticFieldT === 0 ? null : currentDirection === 1 ? angleDeg : 180 - angleDeg;
+  const actualAngleRad = actualAngleDeg === null ? null : actualAngleDeg * Math.PI / 180;
   // Keep exact parallel/anti-parallel boundaries exact; do not erase small valid forces.
   const sine = angleDeg === 0 || angleDeg === 180 ? 0 : Math.sin(angleRad);
   const forceZ_N = currentDirection * currentA * wireLengthM * magneticFieldT * sine;
   const forceMagnitudeN = Math.abs(forceZ_N);
-  if (![angleRad, actualAngleRad, forceZ_N, forceMagnitudeN].every(Number.isFinite)) throw new RangeError('安培力计算结果超出有限数值范围');
+  if (![angleRad, forceZ_N, forceMagnitudeN].every(Number.isFinite) || (actualAngleRad !== null && !Number.isFinite(actualAngleRad))) throw new RangeError('安培力计算结果超出有限数值范围');
   return {
     currentA, wireLengthM, magneticFieldT, angleDeg, currentDirection, angleRad,
     actualAngleDeg, actualAngleRad, forceMagnitudeN, forceZ_N,
