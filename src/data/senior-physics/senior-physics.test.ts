@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入十六个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入十七个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -21,6 +21,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-finite-amplitude-pendulum',
       'senior-standing-wave-string',
       'senior-magnetic-wire-force',
+      'senior-work-energy-theorem',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');

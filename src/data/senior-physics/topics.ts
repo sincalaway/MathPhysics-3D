@@ -736,4 +736,42 @@ const magneticWireForceTopic: Topic = {
   relatedTopics: ['senior-uniform-electric-field-particle-motion'], curriculumTags: ['磁场', '安培力', '右手定则', '叉积'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§22.7 Magnetic Force on a Current-Carrying Conductor', url: 'https://openstax.org/books/college-physics-2e/pages/22-7-magnetic-force-on-a-current-carrying-conductor', note: '核对 F=IℓB sinθ、直导线段和右手定则。' }, { label: 'OpenStax《Physics》§20.1 Magnetic Fields, Field Lines, and Force', url: 'https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force', note: '核对场内导线长度与右手法则说明。' }], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic].map((topic) => TopicSchema.parse(topic));
+const workEnergyTheoremTopic: Topic = {
+  id: 'senior-work-energy-theorem', title: '功—能定理：净功改变动能', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 功与能',
+  formulaLatex: String.raw`K=\frac{1}{2}mv^2,\quad W_{\mathrm{net}}=\Delta K=K-K_i,\quad W_{\mathrm{net}}=F_{\mathrm{net}}s`,
+  summary: '在一维恒质量、恒合力模型中，交互扫描位移，观察净功如何使动能增加或减少。',
+  variables: [
+    { symbol: 'm', name: '物体质量', unit: 'kg；m>0' }, { symbol: 'v_i、v', name: '初速度、当前速度（速率取非负）', unit: 'm/s' },
+    { symbol: 'Fₙₑₜ', name: '沿位移方向的恒合力（带符号）', unit: 'N' }, { symbol: 's', name: '沿一维坐标的位移', unit: 'm；s≥0' },
+    { symbol: 'Wₙₑₜ', name: '合力所做的净功', unit: 'J' }, { symbol: 'K_i、K', name: '初动能、当前动能', unit: 'J' },
+  ],
+  conditions: [
+    '限定一维恒质量、恒合力，物体沿 +x 方向经历非负位移 s；Fₙₑₜ 可正可负，功 W=Fₙₑₜs。',
+    '平动动能 K=mv²/2，功—能定理 Wₙₑₜ=K−K_i；动画只扫描位移，不模拟碰撞、摩擦发热或反向运动。',
+    '初速度为非负速率；若负功使 K 降到零，模型在停止边界截断，避免把未定义的平方根伪装成反向运动。',
+    '参数范围只是演示窗口，不代表定理的一般定义域；速度按非相对论平动模型计算。',
+  ],
+  derivation: [
+    '恒合力沿位移方向做功 Wₙₑₜ=Fₙₑₜs；正功增加系统动能，负功减少动能。',
+    '由牛顿第二定律与恒加速度关系 v²−vᵢ²=2as，代入 Fₙₑₜ=ma 得 Fₙₑₜs=mv²/2−mvᵢ²/2。',
+    '定义 K=mv²/2，即得 Wₙₑₜ=ΔK；因此 K=Kᵢ+Wₙₑₜ，并由 K 求速度。',
+  ],
+  parameters: [
+    { key: 'massKg', label: '质量 m', min: 1, max: 5, step: 0.5, initial: 2, unit: 'kg' },
+    { key: 'initialSpeed', label: '初速度 vᵢ', min: 0, max: 8, step: 0.5, initial: 2, unit: 'm/s' },
+    { key: 'netForceN', label: '恒合力 Fₙₑₜ（沿 +x 为正）', min: -10, max: 10, step: 1, initial: 6, unit: 'N' },
+    { key: 'displacementM', label: '总位移 s', min: 1, max: 10, step: 1, initial: 4, unit: 'm' },
+  ],
+  animationType: 'work-energy-theorem-2d', difficulty: '基础',
+  examples: [{ prompt: 'm=2 kg、vᵢ=2 m/s、Fₙₑₜ=6 N，位移 4 m 后的净功、末动能和速度是多少？', answer: 'W=24 J；K=28 J；v≈5.29 m/s', explanation: 'Kᵢ=1/2×2×2²=4 J，W=6×4=24 J，K=Kᵢ+W=28 J，v=√(2K/m)=√28≈5.29 m/s。' }],
+  exercises: [
+    { id: 'senior-work-energy-theorem-1', prompt: '质量 2 kg 的物体初速度 0，恒合力 5 N 同向作用 3 m，净功是多少 J？', answer: '15', explanation: 'W=Fs=5×3=15 J。' },
+    { id: 'senior-work-energy-theorem-2', prompt: '质量 2 kg、初速度 2 m/s 的物体受 6 N 恒合力同向位移 4 m，末动能是多少 J？', answer: '28', explanation: 'Kᵢ=4 J，W=24 J，K=Kᵢ+W=28 J。' },
+    { id: 'senior-work-energy-theorem-3', prompt: '净功为 −4 J 时，动能从 10 J 变为多少 J？', answer: '6', explanation: 'Wₙₑₜ=K−Kᵢ，所以 K=10−4=6 J。' },
+  ],
+  relatedTopics: ['senior-mechanical-energy-conservation', 'senior-newton-second-law'], curriculumTags: ['力学', '功与能', '动能', '功—能定理'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '核对平动动能 K=mv²/2、净功等于动能变化及正负功对动能的影响。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic].map((topic) => TopicSchema.parse(topic));

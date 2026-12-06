@@ -139,6 +139,34 @@ export function newtonSecondLawState(massKg: number, netForceN: number, time: nu
   return { acceleration, velocity, displacement };
 }
 
+export type WorkEnergyTheoremState = {
+  displacement: number;
+  work: number;
+  initialKineticEnergy: number;
+  kineticEnergy: number;
+  finalKineticEnergy: number;
+  speed: number;
+};
+
+/** One-dimensional constant-force work-energy model; negative work stops at K=0. */
+export function workEnergyTheoremState(
+  massKg: number, initialSpeedMPerS: number, netForceN: number, totalDisplacementM: number, progress: number,
+): WorkEnergyTheoremState {
+  if (![massKg, initialSpeedMPerS, netForceN, totalDisplacementM, progress].every(Number.isFinite)
+    || massKg <= 0 || initialSpeedMPerS < 0 || totalDisplacementM < 0 || progress < 0 || progress > 1) {
+    throw new RangeError('质量必须为正，初速度和位移必须为非负有限数值，进度须在 0 到 1 之间');
+  }
+  const displacement = totalDisplacementM * progress;
+  const work = netForceN * displacement;
+  const initialKineticEnergy = 0.5 * massKg * initialSpeedMPerS ** 2;
+  const finalKineticEnergy = Math.max(0, initialKineticEnergy + netForceN * totalDisplacementM);
+  const kineticEnergy = Math.max(0, initialKineticEnergy + work);
+  const speed = Math.sqrt(2 * kineticEnergy / massKg);
+  const result = { displacement, work, initialKineticEnergy, kineticEnergy, finalKineticEnergy, speed };
+  if (!Object.values(result).every(Number.isFinite)) throw new RangeError('功—能模型结果超出有限数值范围');
+  return result;
+}
+
 export type MechanicalEnergyDropState = {
   height: number;
   potentialEnergy: number;
