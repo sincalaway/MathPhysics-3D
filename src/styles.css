@@ -1644,3 +1644,13 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .magnetic-particle-object { fill: #a299ff; stroke: #eeeaff; stroke-width: 2; }
 .magnetic-particle-force { stroke: #edc879; stroke-width: 3; }
 @media (max-width: 760px) { .uniform-magnetic-field-particle-stage .senior-physics-svg { width: max(680px, 100%); } }
+
+/* Induction-only symbols; do not style other magnetic-field stages. */
+.uniform-field-induction-stage { overflow-x: auto; }
+.uniform-field-induction-stage .senior-physics-svg { min-width: 680px; }
+.uniform-field-induction-stage .induction-field-ring { fill: none; stroke: #73c8ff; stroke-width: 1.5; }
+.uniform-field-induction-stage .induction-field-dot { fill: #73c8ff; }
+.uniform-field-induction-stage .induction-field-cross { fill: none; stroke: #73c8ff; stroke-width: 1.8; stroke-linecap: round; }
+.uniform-field-induction-stage .induction-coil { fill: rgba(112,216,192,.08); stroke: #98aabd; stroke-width: 4; }
+.uniform-field-induction-stage .induction-current { fill: none; stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 760px) { .uniform-field-induction-stage .senior-physics-svg { width: max(680px, 100%); } }

@@ -1,0 +1,22 @@
+import { seniorUniformFieldInductionState } from '../lib/seniorUniformFieldInduction';
+import type { AnimationProps } from './types';
+const f=(n:number,d=3)=>(Math.abs(n)<0.0005?0:n).toFixed(d).replace('-', '−');
+const v=(x:number|undefined, fallback:number)=>Number.isFinite(x)?x as number:fallback;
+export default function SeniorUniformFieldInductionAnimation({params,progress}:AnimationProps){
+ const N=Math.max(1,Math.round(v(params.turns,20))), A=Math.max(.0001,v(params.areaM2,.02)), B0=v(params.initialFieldT,.1), B1=v(params.finalFieldT,.5), dt=Math.max(.001,v(params.durationS,.5)), R=Math.max(.001,v(params.resistanceOhm,5));
+ const st=seniorUniformFieldInductionState(N,A,B0,B1,dt,R,Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))), zero=st.fieldChangeRateTPerS===0, fieldZero=Math.abs(st.fieldT)<1e-12, sign=(x:number)=>x>0?'+':x<0?'−':'0';
+ const rateText=st.fieldChangeRateTPerS===0?'0':`${sign(st.fieldChangeRateTPerS)}${f(Math.abs(st.fieldChangeRateTPerS))}`;
+ const inducedDirectionText=st.inducedFieldDirection==='negative-normal'?'负法向（入屏）':st.inducedFieldDirection==='positive-normal'?'正法向（出屏）':'不存在';
+ const currentDirectionText=st.currentDirection==='counterclockwise'?'逆时针（正环向，从屏幕正面观察）':st.currentDirection==='clockwise'?'顺时针（负环向，从屏幕正面观察）':'不存在';
+ return <div className="senior-physics-stage uniform-field-induction-stage" role="region" aria-label="固定线圈电磁感应示意；可横向滚动，聚焦后使用左右方向键查看；图示不按比例" tabIndex={0} onKeyDown={(event)=>{ if(event.key==='ArrowRight'||event.key==='ArrowLeft'){ event.preventDefault(); event.currentTarget.scrollLeft += event.key==='ArrowRight'?48:-48; } }} data-testid="senior-uniform-field-induction-2d" data-current-direction={st.currentDirection} data-field-sign={Math.sign(st.fieldT)} data-change-sign={Math.sign(st.fieldChangeRateTPerS)} data-time={st.time.toFixed(6)}>
+  <svg className="senior-physics-svg" viewBox="0 0 700 330" role="img" aria-label={`固定线圈电磁感应：B=${f(st.fieldT)} T，dB/dt=${rateText} T/s，ε=${f(st.emfV)} V，I=${f(st.currentA)} A`}>
+   <defs><marker id="induction-current" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#70d8c0"/></marker></defs>
+   <text x="24" y="28" className="senior-physics-title">匀强磁场中的固定线圈 · 法拉第定律与楞次定律</text>
+   {!fieldZero && [80,150,220,290,360,430].map(x=><g key={x} data-testid="induction-field-symbol"><circle cx={x} cy="85" r="5" className="induction-field-ring"/>{st.fieldT>0?<circle cx={x} cy="85" r="1.8" className="induction-field-dot"/>:<path d={`M${x-3} 82l6 6M${x+3} 82l-6 6`} className="induction-field-cross"/>}</g>)}
+   <text x="470" y="88" className="senior-physics-small">B {fieldZero?'=0：无方向符号':st.fieldT>0?'⊙ 正法向/出屏':'⊗ 负法向/入屏'}</text><rect x="105" y="135" width="300" height="130" rx="16" className="induction-coil" data-testid="induction-coil"/>
+   {st.currentDirection!=='none'&&<path data-testid="induction-current-arrow" d={st.currentDirection==='counterclockwise'?'M160 200 A95 45 0 1 0 350 200':'M350 200 A95 45 0 1 1 160 200'} className="induction-current" data-direction={st.currentDirection} markerEnd="url(#induction-current)"/>}
+   <text x="180" y="205" className="senior-physics-small">线圈 N={N}，A={A} m²，R={R} Ω</text><text x="440" y="145" className="senior-physics-small">B(t)=B₀+(B₁−B₀)t/Δt</text><text x="440" y="170" className="senior-physics-small">B={f(st.fieldT)} T，dB/dt={rateText} T/s</text><text x="440" y="200" className="senior-physics-small">Φ=BA={f(st.fluxWb,4)} Wb（单匝）</text><text x="440" y="225" className="senior-physics-small">ε=−NA·dB/dt={f(st.emfV)} V</text><text x="440" y="250" className="senior-physics-small">I=ε/R={f(st.currentA)} A</text>
+   <text x="24" y="300" className="senior-physics-caption">{zero?'B₁=B₀：磁通不变，无感应电流，感应场与电流方向不存在':`磁通${st.fieldChangeRateTPerS>0?'增加':'减少'}：感应场指向${inducedDirectionText}，抗的是磁通变化，不是磁场本身。`}</text>
+  </svg><div className="senior-physics-readouts" aria-live="polite"><div><span>电动势 ε</span><strong>{f(st.emfV)} V</strong></div><div><span>电流 I</span><strong>{f(st.currentA)} A</strong></div><div><span>电流方向</span><strong>{currentDirectionText}</strong></div><div><span>感应场方向</span><strong>{inducedDirectionText}</strong></div><div><span>模型时间</span><strong>{f(st.time)} s</strong></div></div><p className="senior-physics-note">正环向定义为从屏幕正面观察逆时针；固定面积、匝数、闭合电阻和线性窗口内；进度映射模型时间 t=pΔt，不是实际播放时间。图示不按比例。排除运动线圈、动生电动势、RL 自感/互感、交流、发电机变压器、能量热效应和非匀强场。</p>
+ </div>;
+}

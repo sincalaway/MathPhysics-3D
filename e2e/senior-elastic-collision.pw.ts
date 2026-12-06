@@ -8,9 +8,9 @@ test('首页显示 150 条记录、21 条高中物理，并可进入弹性碰撞
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('151');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('22');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十二项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('152');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('23');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十三项');
   const topicLink = page.locator('#senior-physics-catalog').getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();

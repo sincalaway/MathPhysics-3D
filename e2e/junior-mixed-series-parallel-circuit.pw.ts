@@ -8,7 +8,7 @@ const parameter = (page: import('@playwright/test').Page, key: string) => page.l
 test('首页计数包含新草稿并可从初中物理目录进入混联主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('151');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('152');
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('44');
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

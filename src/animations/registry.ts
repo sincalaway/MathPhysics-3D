@@ -137,6 +137,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'uniform-electric-field-2d': lazy(() => import('./UniformElectricFieldAnimation')),
   'uniform-electric-potential-2d': lazy(() => import('./UniformElectricPotentialAnimation')),
   'uniform-magnetic-field-particle-2d': lazy(() => import('./UniformMagneticFieldParticleAnimation')),
+  'senior-uniform-field-induction-2d': lazy(() => import('./SeniorUniformFieldInductionAnimation')),
   'simple-harmonic-motion-2d': lazy(() => import('./SimpleHarmonicMotionAnimation')),
   'damped-harmonic-motion-2d': lazy(() => import('./DampedHarmonicMotionAnimation')),
   'simple-harmonic-energy-2d': lazy(() => import('./SimpleHarmonicEnergyAnimation')),
