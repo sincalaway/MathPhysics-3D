@@ -366,6 +366,41 @@ export function uniformCircularMotionState(
   };
 }
 
+export type UniformMagneticFieldParticleState = {
+  time: number; period: number; angularSpeed: number; angleRadians: number;
+  positionX: number; positionY: number; velocityX: number; velocityY: number;
+  magneticForceX: number; magneticForceY: number; radiusM: number;
+  kineticEnergyJ: number; workByMagneticForceJ: number;
+  rotation: 'clockwise' | 'counterclockwise';
+};
+
+/** Ideal non-relativistic 2D motion for v perpendicular to signed Bz. */
+export function uniformMagneticFieldParticleState(
+  massKg: number, chargeC: number, speedMPerS: number, magneticFieldT: number, progress: number,
+): UniformMagneticFieldParticleState {
+  if (![massKg, chargeC, speedMPerS, magneticFieldT, progress].every(Number.isFinite)
+    || massKg <= 0 || chargeC === 0 || speedMPerS <= 0 || magneticFieldT === 0
+    || progress < 0 || progress > 1) {
+    throw new RangeError('质量、带电量、速率和磁场必须为非零有限值，进度须在 0 到 1 之间');
+  }
+  const radiusM = massKg * speedMPerS / (Math.abs(chargeC) * Math.abs(magneticFieldT));
+  const angularSpeed = Math.abs(chargeC) * Math.abs(magneticFieldT) / massKg;
+  const period = 2 * Math.PI / angularSpeed;
+  const signedRotation = Math.sign(chargeC * magneticFieldT);
+  const angleRadians = -signedRotation * 2 * Math.PI * progress;
+  const positionX = radiusM * Math.cos(angleRadians);
+  const positionY = radiusM * Math.sin(angleRadians);
+  const velocityX = signedRotation * speedMPerS * Math.sin(angleRadians);
+  const velocityY = -signedRotation * speedMPerS * Math.cos(angleRadians);
+  const magneticForceX = chargeC * magneticFieldT * velocityY;
+  const magneticForceY = -chargeC * magneticFieldT * velocityX;
+  const time = progress * period;
+  const kineticEnergyJ = 0.5 * massKg * speedMPerS ** 2;
+  const results = [time, period, angularSpeed, angleRadians, positionX, positionY, velocityX, velocityY, magneticForceX, magneticForceY, radiusM, kineticEnergyJ];
+  if (!results.every(Number.isFinite)) throw new RangeError('带电粒子磁场模型结果超出有限数值范围');
+  return { time, period, angularSpeed, angleRadians, positionX, positionY, velocityX, velocityY, magneticForceX, magneticForceY, radiusM, kineticEnergyJ, workByMagneticForceJ: 0, rotation: signedRotation > 0 ? 'clockwise' : 'counterclockwise' };
+}
+
 export type UniformElectricFieldEndpoint = 'upper-plate' | 'lower-plate' | 'right-edge';
 
 export type UniformElectricFieldState = {

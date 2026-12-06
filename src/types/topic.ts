@@ -132,6 +132,7 @@ export const AnimationTypeSchema = z.enum([
   'uniform-circular-motion-2d',
   'uniform-electric-field-2d',
   'uniform-electric-potential-2d',
+  'uniform-magnetic-field-particle-2d',
   'simple-harmonic-motion-2d',
   'damped-harmonic-motion-2d',
   'simple-harmonic-energy-2d',

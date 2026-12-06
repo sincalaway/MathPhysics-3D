@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 const url = '/#/topic/senior-simple-harmonic-motion';
 test('首页数量、目录注册与简谐运动默认读数', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('150');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('21');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十一项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('151');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('22');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十二项');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '一维理想水平弹簧—质点简谐运动' }).click();
   await expect(page.getByRole('heading', { name: '一维理想水平弹簧—质点简谐运动', level: 1 })).toBeVisible();
   await expect(page.getByTestId('simple-harmonic-readouts')).toContainText('0%'); await expect(page.getByTestId('simple-harmonic-readouts')).toContainText('v=0');

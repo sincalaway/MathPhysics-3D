@@ -1633,3 +1633,14 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 #universal-gravity-arrow path { fill: currentColor; }
 .universal-gravitation-readouts { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
 @media (max-width: 760px) { .universal-gravitation-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Senior physics: charged particle in a perpendicular uniform magnetic field. */
+.uniform-magnetic-field-particle-stage { overflow-x: auto; }
+.uniform-magnetic-field-particle-stage .senior-physics-svg { min-width: 680px; }
+.uniform-magnetic-field-particle-stage .particle-field-ring { fill: none; stroke: #73c8ff; stroke-width: 1.5; }
+.uniform-magnetic-field-particle-stage .particle-field-center { fill: #73c8ff; }
+.uniform-magnetic-field-particle-stage .particle-field-cross { fill: none; stroke: #73c8ff; stroke-width: 1.5; }
+.magnetic-particle-orbit { fill: none; stroke: rgba(115,200,255,.65); stroke-width: 2; stroke-dasharray: 6 5; }
+.magnetic-particle-object { fill: #a299ff; stroke: #eeeaff; stroke-width: 2; }
+.magnetic-particle-force { stroke: #edc879; stroke-width: 3; }
+@media (max-width: 760px) { .uniform-magnetic-field-particle-stage .senior-physics-svg { width: max(680px, 100%); } }

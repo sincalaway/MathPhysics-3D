@@ -940,4 +940,22 @@ const universalGravitationTopic: Topic = {
   ], reviewStatus: 'draft', lastReviewed: null,
 };
 
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic].map((topic) => TopicSchema.parse(topic));
+const uniformMagneticFieldParticleTopic: Topic = {
+  id: 'senior-uniform-magnetic-field-charged-particle', title: '带电粒子速度垂直匀强磁场的二维匀速圆周运动', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '磁场 · 带电粒子在磁场中的运动',
+  formulaLatex: String.raw`\vec F=q\vec v\times\vec B,\quad r=\frac{mv}{|q|B},\quad T=\frac{2\pi m}{|q|B},\quad W_B=0`,
+  summary: '当速度垂直于匀强磁场时，磁力始终指向圆心且不做功；速率与动能恒定，电荷或磁场方向反转会反转旋向。',
+  variables: [
+    { symbol: 'm', name: '粒子质量', unit: 'kg；m>0' }, { symbol: 'q', name: '带符号电荷量', unit: 'C；|q|>0' }, { symbol: 'v', name: '速度大小', unit: 'm/s；v>0' },
+    { symbol: 'B', name: '磁感应强度大小（|Bz|）', unit: 'T；B>0' }, { symbol: 'r', name: '轨道半径', unit: 'm' }, { symbol: 'T', name: '回旋周期', unit: 's' },
+  ],
+  conditions: ['取非相对论点粒子，v⊥B，m>0、|q|>0、v>0、B=|Bz|>0；初始位置在 +x 轴方向；初始切向速度方向由 qBz 符号确定，以保证磁力指向圆心。', '仅考虑磁力，忽略其他力、磁场边缘、辐射、螺旋运动和回旋加速器；带符号分量 Bz 的正负表示出屏/入屏方向，q 的正负保留叉乘方向；演示固定 |q|=1 C、B=1 T，只切换符号。', 'F⃗=q v⃗×B⃗，|F|=|q|vB；磁力始终垂直瞬时速度，故 W_B=0，速率和动能保持不变。', '动画相位进度 p∈[0,1] 映射为 t=pT，不把进度误称实际时间；轨道与箭头长度均为示意，不表示跨参数的量纲比例。'],
+  derivation: ['由洛伦兹力 F⃗=qv⃗×B⃗，因 v⊥B 得 |F|=|q|vB，且 F⃗ 始终垂直 v⃗。', '磁力充当向心力：|q|vB=mv²/r，整理得 r=mv/(|q|B)。', '角速度 ω=v/r=|q|B/m，因此 T=2π/ω=2πm/(|q|B)；qBz 符号改变时叉乘方向反转。', '由于 F⃗·v⃗=0，磁力功率为零，磁场不改变速率或动能，只改变速度方向。'],
+  parameters: [{ key: 'massKg', label: '质量 m', min: 0.5, max: 5, step: 0.5, initial: 1, unit: 'kg' }, { key: 'chargeSign', label: '电荷符号 q', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: 1, label: '正电荷' }, { value: -1, label: '负电荷' }] }, { key: 'speedMPerS', label: '速率 v', min: 1, max: 10, step: 0.5, initial: 4, unit: 'm/s' }, { key: 'fieldDirection', label: '磁场方向 Bz', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: 1, label: '出屏 ⊙' }, { value: -1, label: '入屏 ⊗' }] }],
+  animationType: 'uniform-magnetic-field-particle-2d', difficulty: '基础',
+  examples: [{ prompt: 'm=1 kg、|q|=1 C、v=4 m/s、|B|=1 T 且 v⊥B，求半径、周期和磁力功。', answer: 'r=4 m；T=2π s；W_B=0 J', explanation: 'r=mv/(|q|B)=4 m，T=2πm/(|q|B)=2π s。磁力与速度始终垂直，故 W_B=0。'}],
+  exercises: [{ id: 'senior-uniform-magnetic-field-charged-particle-1', prompt: 'm=1 kg、|q|=1 C、v=4 m/s、|B|=1 T 时，四分之一周期对应的时间是多少秒？请输入数值。', answer: '1.5708', explanation: 'T=2π s，T/4=π/2≈1.5708 s。' }, { id: 'senior-uniform-magnetic-field-charged-particle-2', prompt: '若速率 v 加倍而 m、|q|、|B| 不变，周期 T 变为原来的多少倍？', answer: '1', explanation: 'T=2πm/(|q|B)，与速率无关，故仍为 1 倍。' }, { id: 'senior-uniform-magnetic-field-charged-particle-3', prompt: '正电荷在出屏磁场中按动画初始切向方向运动，磁力初始指向哪一方向？', answer: '−x，指向圆心', explanation: '动画对 qB>0 取初始速度 −y，故 v×B=−y×+z=−x，指向位于左侧的圆心。'}],
+  relatedTopics: ['senior-uniform-circular-motion', 'senior-uniform-electric-field-particle-motion'], curriculumTags: ['磁场', '洛伦兹力', '带电粒子', '匀速圆周运动', '磁场不做功'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 2》§11.3 Motion of a Charged Particle in a Magnetic Field', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field', note: '核对垂直磁场时圆周运动、半径、周期及磁力不做功。' }, { label: 'OpenStax《College Physics 2e》§22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field', url: 'https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field', note: '核对 F=qv×B、力与速度垂直以及电荷符号/场方向对方向的影响。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic].map((topic) => TopicSchema.parse(topic));
