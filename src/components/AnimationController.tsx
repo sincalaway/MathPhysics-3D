@@ -3,7 +3,7 @@ import { Gauge, Pause, Play, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { animationRegistry } from '../animations/registry';
 import type { Quality } from '../animations/types';
 import type { Topic } from '../types/topic';
-import { workEnergyTheoremState } from '../lib/physics';
+import { linearForceWorkState, workEnergyTheoremState } from '../lib/physics';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
 const explanationAnimationTypes = new Set<string>([
@@ -61,7 +61,10 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const [quality, setQuality] = useState<Quality>('medium');
   const Animation = animationRegistry[topic.animationType];
   const isExplanationAnimation = explanationAnimationTypes.has(topic.animationType);
-  const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d'].includes(topic.animationType);
+  const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d'].includes(topic.animationType);
+  const linearForceProgress = topic.animationType === 'linear-force-work-2d'
+    ? linearForceWorkState(params.massKg ?? 2, params.initialSpeed ?? 1, params.force0N ?? 2, params.force1N ?? 6, params.totalDistanceM ?? 4, progress)
+    : null;
   const workEnergyProgress = topic.animationType === 'work-energy-theorem-2d'
     ? workEnergyTheoremState(params.massKg ?? 2, params.initialSpeed ?? 2, params.netForceN ?? 6, params.displacementM ?? 4, progress)
     : null;
@@ -124,7 +127,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
           <span className="playback-label">{playing ? '演示进行中' : '准备就绪'}</span>
         </div>
         <label className="speed-control">
-          <span>{topic.animationType === 'hookes-law-2d' || topic.animationType === 'mechanical-work-2d' ? '播放速度' : isExplanationAnimation ? '讲解速度' : '速度'}</span>
+          <span>{topic.animationType === 'hookes-law-2d' || topic.animationType === 'mechanical-work-2d' || topic.animationType === 'linear-force-work-2d' ? '播放速度' : isExplanationAnimation ? '讲解速度' : '速度'}</span>
           <select aria-label={isExplanationAnimation ? '讲解速度' : '播放速度'} value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
             <option value={0.5}>0.5×</option>
             <option value={1}>1×</option>
@@ -136,7 +139,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
 
       <label className="timeline-control">
           <span>{topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : isDisplacementAnimation ? '位移进度' : topic.animationType === 'uniform-electric-potential-2d' ? '位置/讲解进度' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
-        <input aria-label={topic.animationType === 'work-energy-theorem-2d' ? '位移进度' : '动画进度'} aria-valuetext={workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : undefined} aria-describedby={workEnergyProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
+        <input aria-label={topic.animationType === 'work-energy-theorem-2d' || topic.animationType === 'linear-force-work-2d' ? '位移进度' : '动画进度'} aria-valuetext={workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : undefined} aria-describedby={workEnergyProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
         {workEnergyProgress && <span id="work-energy-progress-description" className="sr-only">进度表示请求位移比例；若负功使物体停止，实际位移会提前截断。</span>}
       </label>

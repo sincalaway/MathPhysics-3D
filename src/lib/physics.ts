@@ -181,6 +181,35 @@ export function workEnergyTheoremState(
   return result;
 }
 
+export type LinearForceWorkState = {
+  progress: number;
+  displacement: number;
+  forceAtDisplacementN: number;
+  work: number;
+  initialKineticEnergy: number;
+  kineticEnergy: number;
+  speed: number;
+};
+
+/** Linear non-negative force over a positive one-way displacement; progress is a position fraction, not time. */
+export function linearForceWorkState(
+  massKg: number, initialSpeedMPerS: number, force0N: number, force1N: number, totalDistanceM: number, progress: number,
+): LinearForceWorkState {
+  if (![massKg, initialSpeedMPerS, force0N, force1N, totalDistanceM, progress].every(Number.isFinite)
+    || massKg <= 0 || initialSpeedMPerS <= 0 || force0N < 0 || force1N < 0 || totalDistanceM <= 0 || progress < 0 || progress > 1) {
+    throw new RangeError('质量和总路程必须为正，初速度必须为正，端点力须为非负，进度须在 0 到 1 之间');
+  }
+  const displacement = totalDistanceM * progress;
+  const forceAtDisplacementN = force0N + (force1N - force0N) * progress;
+  const work = force0N * displacement + (force1N - force0N) * displacement ** 2 / (2 * totalDistanceM);
+  const initialKineticEnergy = 0.5 * massKg * initialSpeedMPerS ** 2;
+  const kineticEnergy = initialKineticEnergy + work;
+  const speed = Math.sqrt(2 * kineticEnergy / massKg);
+  const result = { progress, displacement, forceAtDisplacementN, work, initialKineticEnergy, kineticEnergy, speed };
+  if (!Object.values(result).every(Number.isFinite)) throw new RangeError('线性变力模型结果超出有限数值范围');
+  return result;
+}
+
 export type MechanicalEnergyDropState = {
   height: number;
   potentialEnergy: number;

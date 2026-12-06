@@ -774,4 +774,42 @@ const workEnergyTheoremTopic: Topic = {
   sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '核对平动动能 K=mv²/2、净功等于动能变化及正负功对动能的影响。' }],
   reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic].map((topic) => TopicSchema.parse(topic));
+const linearForceWorkTopic: Topic = {
+  id: 'senior-linear-force-work', title: '线性变力做功：F–s 图像下的梯形面积', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 功与能',
+  formulaLatex: String.raw`F(s)=F_0+\frac{F_1-F_0}{L}s,\quad W(s)=F_0s+\frac{F_1-F_0}{2L}s^2,\quad K=K_i+W,\quad v=\sqrt{\frac{2K}{m}}`,
+  summary: '在质量恒定、沿 +x 单向非负位移的限定模型中，扫描位移比例，观察非负线性净力的 F–s 图像下已扫面积如何成为功，并更新动能与速率。',
+  variables: [
+    { symbol: 'm', name: '物体质量', unit: 'kg；m>0' }, { symbol: 'v_i', name: '初速度（正向速率）', unit: 'm/s；v_i>0' },
+    { symbol: 'F_0、F_1', name: '位移起点、终点的净力', unit: 'N；均≥0' }, { symbol: 'L', name: '总路程', unit: 'm；L>0' },
+    { symbol: 's', name: '当前沿 +x 位移', unit: 'm；0≤s≤L' }, { symbol: 'W', name: '已扫面积对应的功', unit: 'J' }, { symbol: 'K、v', name: '当前动能、速率', unit: 'J、m/s' },
+  ],
+  conditions: [
+    '限定恒质量、沿 +x 单向且非负位移 0≤s≤L；F(s)=F₀+(F₁−F₀)s/L，且 F₀,F₁≥0，所以净力不做负功。',
+    '进度是位移比例 s/L，不是时间；图中阴影是 0 到当前 s 的 F–s 图像面积。L 必须为正，单位使用 m、N、J、kg、m/s。',
+    '初速度要求 vᵢ>0。特别地，若 vᵢ=0 且 F₀=0（包括 F₀=F₁=0 或 F(s)=ks），从 x=0 静止初态不能凭空启动；本专题不把该边界显示为可达运动。',
+    '只讨论单段线性变力；不扩展负功、反向运动、多段或一般函数，也不接受任意积分输入。F₀=F₁ 时退化为矩形面积；F₀=0 或 F₁=0 仍保持非负三角形/梯形面积。',
+  ],
+  derivation: [
+    '线性力在 s=0 与 s=L 的端点值分别为 F₀、F₁，故任意位置的力是端点连线。',
+    '0 到 s 的图像面积是梯形：W(s)=F₀s+(F₁−F₀)s²/(2L)，在 F₀=F₁ 时变为矩形 W=F₀s。',
+    '由功—能定理 K=Kᵢ+W，且 Kᵢ=mvᵢ²/2，再由平动动能得到 v=√(2K/m)。',
+  ],
+  parameters: [
+    { key: 'massKg', label: '质量 m', min: 1, max: 5, step: 0.5, initial: 2, unit: 'kg' },
+    { key: 'initialSpeed', label: '初速度 vᵢ（必须为正）', min: 0.5, max: 8, step: 0.5, initial: 1, unit: 'm/s' },
+    { key: 'force0N', label: '起点净力 F₀', min: 0, max: 10, step: 1, initial: 2, unit: 'N' },
+    { key: 'force1N', label: '终点净力 F₁', min: 0, max: 10, step: 1, initial: 6, unit: 'N' },
+    { key: 'totalDistanceM', label: '总路程 L', min: 1, max: 10, step: 1, initial: 4, unit: 'm' },
+  ],
+  animationType: 'linear-force-work-2d', difficulty: '基础',
+  examples: [{ prompt: 'm=2 kg、vᵢ=1 m/s、F₀=2 N、F₁=6 N、L=4 m，走完 L 后 W、K、v 分别是多少？', answer: 'W=16 J；K=17 J；v≈4.12 m/s', explanation: 'W=(F₀+F₁)L/2=(2+6)×4/2=16 J；Kᵢ=1 J，K=17 J；v=√(2×17/2)=√17≈4.12 m/s。' }],
+  exercises: [
+    { id: 'senior-linear-force-work-1', prompt: 'F₀=F₁=5 N、L=3 m 时，走完全程的功是多少 J？', answer: '15', explanation: '图像退化为高 5 N、宽 3 m 的矩形，W=5×3=15 J。' },
+    { id: 'senior-linear-force-work-2', prompt: 'F₀=0 N、F₁=8 N、L=4 m，走完全程的功是多少 J？', answer: '16', explanation: '图像是底 4 m、高 8 N 的三角形，W=1/2×4×8=16 J。' },
+    { id: 'senior-linear-force-work-3', prompt: 'm=2 kg、vᵢ=1 m/s，已扫面积功 W=15 J，当前速度是多少 m/s？', answer: '4', explanation: 'Kᵢ=1 J，K=1+15=16 J，v=√(2K/m)=√16=4 m/s。' },
+  ],
+  relatedTopics: ['senior-work-energy-theorem', 'senior-newton-second-law'], curriculumTags: ['力学', '功与能', '变力做功', 'F–s 图像', '梯形面积'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：变力时总功可由 F–s 图像下各条带面积求和，且净功等于动能变化；本专题将其限定为单段线性非负净力。' }, { label: 'OpenStax《College Physics 2e》§7.1 Work', url: 'https://openstax.org/books/college-physics-2e/pages/7-1-work', note: '作为功与力—位移关系的延伸阅读链接；本专题未据此声称教材映射或审核。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic].map((topic) => TopicSchema.parse(topic));
