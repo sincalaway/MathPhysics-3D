@@ -506,25 +506,25 @@ export function HomePage() {
         <p className="curriculum-note"><strong>课程说明：</strong>年级与章节仅作常见编排参考；当前{juniorPhysicsTopics.length}条记录均为草稿，测试通过不等于教材映射或教师/学科审核。混联、动滑轮和滑轮组只覆盖所列理想拓扑；热学、声学、机械主题均受各自的明示边界限制；大气压主题只演示托里拆利气压计理想液柱平衡，不模拟天气、海拔或真实仪器误差；更广泛的压强、电磁、力学等主题仍待后续逐项核验。</p>
       </section>
 
-      <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十七项</h2>
-            <p>本阶段分批实现力学、电场与磁场代表主题；每个主题都有独立数值模型和专属演示。</p>
+        <section className="primary-catalog-section page-width senior-physics-catalog-section" id="senior-physics-catalog" aria-labelledby="senior-physics-catalog-heading">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
+              <h2 id="senior-physics-catalog-heading">高中物理 · 首批十八项</h2>
+              <p>本阶段分批实现力学、电场与磁场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>本轮首批</strong><span>十七种专属交互</span></div>
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>十八种专属交互</span></div>
             <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
             <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
             <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场拓展与电磁感应</li><li>波动、热学与近代物理</li></ul>
-            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的十七项内容。</p></div>
+            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的十八项内容。</p></div>
           </article>
         </div>
         <div className="primary-launches">
@@ -533,7 +533,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；十七条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；十八条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">

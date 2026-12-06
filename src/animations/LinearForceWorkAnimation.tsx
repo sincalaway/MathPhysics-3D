@@ -19,7 +19,7 @@ export default function LinearForceWorkAnimation({ params, progress }: Animation
   const areaPath = `M ${plot.left} ${plot.bottom} L ${plot.left} ${yForce(force0N)} L ${x} ${endpointY} L ${x} ${plot.bottom} Z`;
   const accessible = `线性变力做功图：质量 ${massKg.toFixed(1)} 千克，初速度 ${initialSpeed.toFixed(1)} 米每秒，F0=${force0N.toFixed(1)} 牛顿，F1=${force1N.toFixed(1)} 牛顿，总路程 L=${totalDistanceM.toFixed(1)} 米；当前位移 ${format(state.displacement)} 米，占 ${Math.round(state.progress * 100)}%；力 ${format(state.forceAtDisplacementN)} 牛顿，已扫面积净功 ${format(state.work)} 焦耳，当前动能 ${format(state.kineticEnergy)} 焦耳，速度 ${format(state.speed)} 米每秒`;
   return <div className="senior-physics-stage linear-force-stage" role="region" tabIndex={0} aria-label="线性变力做功示意图，聚焦后使用左右方向键" data-testid="linear-force-stage" data-progress={state.progress.toFixed(2)} data-displacement-m={state.displacement.toFixed(2)} data-force-n={state.forceAtDisplacementN.toFixed(2)} data-work-j={state.work.toFixed(2)} data-kinetic-energy-j={state.kineticEnergy.toFixed(2)} data-speed-ms={state.speed.toFixed(2)}>
-    <svg className="senior-physics-svg" viewBox="0 0 700 350" role="img" aria-label={accessible}>
+    <svg className="senior-physics-svg" viewBox="0 0 600 350" role="img" aria-label={accessible}>
       <text x="28" y="28" className="senior-physics-title">线性变力 · F–s 图像下的面积 = 功</text>
       <line x1={plot.left} y1={plot.bottom} x2={plot.right + 10} y2={plot.bottom} className="senior-physics-axis" />
       <line x1={plot.left} y1={plot.bottom} x2={plot.left} y2={plot.top - 10} className="senior-physics-axis" />

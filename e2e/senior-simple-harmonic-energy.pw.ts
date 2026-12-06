@@ -5,8 +5,8 @@ const url = '/#/topic/senior-simple-harmonic-energy';
 test('首页统计、目录与关键端点和四分之一相位', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('146');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('17');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('147');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('18');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '简谐运动中的动能、弹性势能与机械能转化' }).click();
   const progress = page.getByRole('slider', { name: '动画进度' });
   const readout = page.getByTestId('harmonic-energy-readouts');
