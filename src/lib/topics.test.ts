@@ -109,10 +109,10 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
 
   it('迁移后总记录与阶段分布保持稳定', () => {
     expect(topics).toHaveLength(topics.length);
-    expect(topics.length).toBe(149);
+    expect(topics.length).toBe(150);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
-    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(20);
+    expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(21);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(53);
     expect(topics.filter((topic) => topic.stage === 'demo')).toHaveLength(0);
     expect(topics.find((topic) => topic.id === 'senior-rough-incline-work')).toMatchObject({ id: 'senior-rough-incline-work', animationType: 'rough-incline-work-2d', stage: 'senior', subject: 'physics' });

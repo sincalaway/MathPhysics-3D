@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十一个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -25,6 +25,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-linear-force-work',
       'senior-piecewise-force-work',
       'senior-rough-incline-work',
+      'senior-universal-gravitation-two-point-masses',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -270,5 +271,16 @@ describe('阶段六高中物理首批内容', () => {
     expect(topic?.sources.some(({ url }) => url?.endsWith('/7-2-kinetic-energy-and-the-work-energy-theorem'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('两点质量万有引力专题', () => {
+  it('保留点质量边界、来源和草稿状态', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-universal-gravitation-two-point-masses');
+    expect(topic?.animationType).toBe('universal-gravitation-2d'); expect(topic?.formulaLatex).toContain('m_1m_2');
+    expect(topic?.conditions.join(' ')).toContain('不模拟时间、轨道、碰撞'); expect(topic?.exercises).toHaveLength(3);
+    expect(topic?.reviewStatus).toBe('draft'); expect(topic?.lastReviewed).toBeNull();
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/6-5-newtons-universal-law-of-gravitation'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/13-1-newtons-law-of-universal-gravitation'))).toBe(true);
   });
 });

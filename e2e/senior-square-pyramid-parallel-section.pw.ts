@@ -26,7 +26,7 @@ test.describe('正四棱锥平行底面的截面', () => {
   test('首页入口、草稿状态、公式和初始值', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('149');
+    await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('150');
     await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
     await page.getByRole('link', { name: title }).first().click();
     await expect(page).toHaveURL(/senior-square-pyramid-parallel-section/);

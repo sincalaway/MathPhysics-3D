@@ -1617,3 +1617,19 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
   .rough-incline-stage { padding-inline: 8px; }
   .rough-incline-readouts { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
 }
+.universal-gravitation-stage { min-height: 350px; overflow-x: auto; }
+.universal-gravitation-svg { width: max(680px, 100%); min-width: 680px; max-height: none; }
+.universal-gravitation-subtitle, .universal-gravitation-caption { fill: #91a5b7; font-size: 11px; }
+.universal-gravitation-line { stroke: #71899a; stroke-width: 2; stroke-dasharray: 5 5; }
+.universal-gravitation-distance { stroke: #edc879; stroke-width: 1.5; marker-start: url(#universal-gravity-arrow); marker-end: url(#universal-gravity-arrow); }
+.universal-gravitation-mass { stroke-width: 2; }
+.universal-gravitation-mass--one { fill: #70d8c0; stroke: #d1fff3; }
+.universal-gravitation-mass--two { fill: #a299ff; stroke: #eeeaff; }
+.universal-gravitation-mass-label, .universal-gravitation-label { fill: #172532; font: 600 12px 'DM Mono', monospace; }
+.universal-gravitation-label { fill: #edc879; font-size: 11px; }
+.universal-gravitation-force { stroke-width: 2.8; fill: none; stroke-linecap: round; }
+.universal-gravitation-force--one { stroke: #70d8c0; }
+.universal-gravitation-force--two { stroke: #a299ff; }
+#universal-gravity-arrow path { fill: currentColor; }
+.universal-gravitation-readouts { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
+@media (max-width: 760px) { .universal-gravitation-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

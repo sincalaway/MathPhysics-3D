@@ -1,3 +1,15 @@
+## 待发布 Production 草稿批次：两个点质量的万有引力（2026-12-06）
+
+新增高中物理 `senior-universal-gravitation-two-point-masses` 与二维 SVG `universal-gravitation-2d`。仅研究有限正点质量的牛顿静态引力：`F=Gm₁m₂/r²`、`G=6.67430×10⁻¹¹ N·m²/kg²`；两力等大反向、沿连线相互吸引。质量乘积增加使力同比增加，距离变为 c 倍时力变为 `1/c²`；默认 `m₁=5 kg、m₂=10 kg、r=2 m` 得 `F=8.342875×10⁻¹⁰ N`。演示范围为两个质量各 1…100 kg、距离 0.1…20 m；不模拟时间、轨道、碰撞、扩展体内部或相对论。参考 [OpenStax College Physics 2e §6.5](https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation) 和 [University Physics 1 §13.1](https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation)。
+
+独立审查发现并修复了力箭头方向错误、静态示意中的质点移动、进度误称时间及无效参数防护缺失；现固定两质点，箭头相向，讲解进度只改变示意箭头显现长度、不代表力大小比例或时间。组件及浏览器测试检查真实 SVG 方向和质点固定；共享控制器仅对该专题设置“讲解进度”无障碍名称，保留其他专题既有名称。专题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、中国教材映射、真实手机触控和真实读屏验收均未完成。
+
+最终源码完整 Vitest **286 文件、1649/1649 通过**，严格 TypeScript 与 `VITE_BASE_PATH=/` 根路径生产构建均退出码 0；构建保留既有大分块警告。最终生产预览全站 Chromium **644 通过、0 失败、0 超时**（3 workers、0 retries，4.2 分钟，退出码 0），新专题六项均通过。早先全站轮次因共享无障碍标签改变旧专题控件名称而失败，旧轮次外层中断后残留进程继续运行并跨构建变更，后已单独终止；旧日志为 259 通过、20 失败、3 中断、362 未运行，不作为当前验收结果。
+
+**Production 待部署**：本批尚未推送源码或上传 Cloudflare Pages；正式域名及新部署别名的专题浏览器测试和资源 HTTP/SHA-256 对比尚未运行，不得记为通过。发布目标为已授权的公开 `sincalaway/MathPhysics-3D` 的 `main` 与 Cloudflare Pages `mathphysics-3d` Production。
+
+下一有界批次：为此前已实现的 7 个概率历史主题补齐结构化索引行，仅核对现存运行时 ID、名称、学段和草稿状态，不改变题目模型或抛物线、椭圆原有限定；在本批发布及归档后自动开始。
+
 ## 已发布 Production 草稿批次：粗糙斜面做功（2026-12-06）
 
 路线图中上一批指定的下一有界专题已实现为 `senior-rough-incline-work`，动画为 `rough-incline-work-2d`。最小模型固定斜面、沿坡向下正方向、正初速度、恒质量、恒倾角、恒 `μ_k` 和一维位移扫描；分别展示重力、支持力、动摩擦力、重力正功、摩擦负功、净功、动能和速率。净力为负且动能首次降至零时，按源码将可达位移截断在首停点，不延伸到停后反向或重新启动；后续路线不应把该专题误扩展为静摩擦平衡或完整时间动力学。

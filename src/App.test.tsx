@@ -163,10 +163,10 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批二十项');
-    expect(container.textContent).toContain('二十种专属交互');
-    expect(container.textContent).toContain('当前已实现的二十项内容');
-    expect(container.textContent).toContain('二十条记录均为草稿');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批二十一项');
+    expect(container.textContent).toContain('二十一种专属交互');
+    expect(container.textContent).toContain('当前已实现的二十一项内容');
+    expect(container.textContent).toContain('二十一条记录均为草稿');
     expect(container.textContent).toContain('电磁学和波动的其余内容');
     expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');

@@ -120,6 +120,7 @@ export const AnimationTypeSchema = z.enum([
   'linear-force-work-2d',
   'piecewise-force-work-2d',
   'rough-incline-work-2d',
+  'universal-gravitation-2d',
   'mechanical-power-2d',
   'mechanical-efficiency-2d',
   'projectile-motion-2d',

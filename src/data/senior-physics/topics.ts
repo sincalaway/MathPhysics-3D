@@ -900,4 +900,44 @@ const roughInclineWorkTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：净功等于动能变化，摩擦力可做负功并使物体减速；本专题沿斜面分解力后应用。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic].map((topic) => TopicSchema.parse(topic));
+const universalGravitationTopic: Topic = {
+  id: 'senior-universal-gravitation-two-point-masses', title: '两个点质量之间的牛顿万有引力', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 万有引力',
+  formulaLatex: String.raw`F=\frac{Gm_1m_2}{r^2},\quad G\approx6.67430\times10^{-11}\ \mathrm{N\cdot m^2/kg^2},\quad \frac{F'}{F}=\frac{m'_1}{m_1}\frac{m'_2}{m_2}\left(\frac{r}{r'}\right)^2`,
+  summary: '对两个正的点质量比较静态万有引力：质量乘积增大使力增大，距离增大使力按平方反比减小。',
+  variables: [
+    { symbol: 'm₁、m₂', name: '两个正点质量', unit: 'kg' }, { symbol: 'r', name: '两点间距离', unit: 'm，r>0' },
+    { symbol: 'F', name: '引力大小', unit: 'N' }, { symbol: 'G', name: '万有引力常量', unit: 'N·m²/kg²' },
+  ],
+  conditions: [
+    'm₁、m₂ 和 r 都是有限正数，r>0；质量集中在点上，使用牛顿静态点质量模型。',
+    '两物体受到的引力大小相等、方向相反，均沿两点连线并相互吸引；箭头图形只表示方向关系，不按真实力长度缩放。',
+    '本专题只比较给定参数下的静态力值、单位和比例，不模拟时间、轨道、碰撞、扩展体内部结构或相对论效应。',
+    '动画进度只改变讲解箭头的显现长度，不改变质点位置或距离 r，也不表示真实运动；箭头长度不按力大小比例。科学记数法用于保留微小正引力，避免显示为 0。',
+  ],
+  derivation: [
+    '由牛顿万有引力定律，两个质量的引力大小与 m₁m₂ 成正比，与距离平方 r² 成反比，故 F=Gm₁m₂/r²。',
+    '把质量或距离替换为比例后的 m₁′=a m₁、m₂′=b m₂、r′=c r，代入可得 F′/F=ab/c²。',
+    '方向由连线确定：m₁ 对 m₂ 的力指向 m₁，m₂ 对 m₁ 的力指向 m₂；按牛顿第三定律二者等大反向。',
+  ],
+  parameters: [
+    { key: 'mass1Kg', label: '质量 m₁', min: 1, max: 100, step: 1, initial: 5, unit: 'kg' },
+    { key: 'mass2Kg', label: '质量 m₂', min: 1, max: 100, step: 1, initial: 10, unit: 'kg' },
+    { key: 'distanceM', label: '距离 r', min: 0.1, max: 20, step: 0.1, initial: 2, unit: 'm' },
+  ],
+  animationType: 'universal-gravitation-2d', difficulty: '基础',
+  examples: [{ prompt: 'm₁=5 kg、m₂=10 kg、r=2 m 时，引力大小是多少？', answer: '8.342875×10⁻¹⁰ N', explanation: 'F=6.67430×10⁻¹¹×5×10÷2²=8.342875×10⁻¹⁰ N；两物体所受力等大反向。' }],
+  exercises: [
+    { id: 'senior-universal-gravitation-two-point-masses-1', prompt: '若 m₁、m₂ 不变而距离加倍，引力变为原来的多少倍？请输入数值。', answer: '0.25', explanation: '平方反比：F′/F=1/2²=0.25。' },
+    { id: 'senior-universal-gravitation-two-point-masses-2', prompt: '若 m₁ 加倍、m₂ 加倍、距离也加倍，引力变为原来的多少倍？请输入数值。', answer: '1', explanation: '比例为 2×2÷2²=1。' },
+    { id: 'senior-universal-gravitation-two-point-masses-3', prompt: 'm₁=1 kg、m₂=1 kg、r=1 m 时，引力用科学记数法表示是多少 N？', answer: '6.6743e-11', explanation: 'F=G×1×1/1²=6.67430×10⁻¹¹ N，不能把微小正值写成 0。' },
+  ],
+  relatedTopics: ['senior-newton-second-law', 'senior-uniform-circular-motion'], curriculumTags: ['力学', '万有引力', '点质量', '平方反比', '牛顿第三定律'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    { label: 'OpenStax《College Physics 2e》§6.5 Newton’s Universal Law of Gravitation', url: 'https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation', note: '已核对：质量乘积、距离平方反比及等大反向的相互吸引力。' },
+    { label: 'OpenStax《University Physics Volume 1》§13.1 Newton’s Law of Universal Gravitation', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation', note: '已核对：万有引力公式及点质量限制。' },
+    { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic].map((topic) => TopicSchema.parse(topic));
