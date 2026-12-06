@@ -661,7 +661,7 @@ const standingWaveStringTopic: Topic = {
     { key: 'lengthM', label: '弦长 L', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
     { key: 'tensionN', label: '张力 T', min: 1, max: 100, step: 1, initial: 40, unit: 'N' },
     { key: 'linearDensityKgPerM', label: '线密度 μ', min: 0.005, max: 0.05, step: 0.005, initial: 0.01, unit: 'kg/m' },
-    { key: 'amplitudeM', label: '行波振幅 A', min: 0, max: 0.05, step: 0.005, initial: 0.02, unit: 'm' },
+    { key: 'amplitudeM', label: '行波振幅 A', min: 0, max: 0.001, step: 0.0001, initial: 0.0005, unit: 'm' },
     { key: 'mode', label: '正常模序号 n', min: 1, max: 6, step: 1, initial: 2, unit: '', choices: [{ value: 1, label: 'n=1' }, { value: 2, label: 'n=2' }, { value: 3, label: 'n=3' }, { value: 4, label: 'n=4' }, { value: 5, label: 'n=5' }, { value: 6, label: 'n=6' }] },
   ],
   animationType: 'standing-wave-string-2d', difficulty: '基础',
@@ -669,7 +669,7 @@ const standingWaveStringTopic: Topic = {
   exercises: [
     { id: 'senior-standing-wave-string-1', prompt: '固定弦长和线密度时，张力 T 增大 4 倍，波速 v 变为原来的多少倍？', answer: '2', explanation: 'v=√(T/μ)，所以 v₂/v₁=√4=2。' },
     { id: 'senior-standing-wave-string-2', prompt: 'L=1 m 的第 3 模有多少个节点（包括两个固定端）和多少个腹点？', answer: '4 个节点；3 个腹点', explanation: '第 n 模有 n+1 个节点和 n 个腹点，因此 n=3 时分别为 4 和 3。' },
-    { id: 'senior-standing-wave-string-3', prompt: '若每个行波振幅 A=0.020 m，驻波腹的最大振幅是多少米？', answer: '0.040', explanation: '驻波表达式的系数是 2A，所以腹最大振幅为 2×0.020=0.040 m。' },
+    { id: 'senior-standing-wave-string-3', prompt: '若每个行波振幅 A=0.0005 m，驻波腹的最大振幅是多少米？', answer: '0.0010', explanation: '驻波表达式的系数是 2A，所以腹最大振幅为 2×0.0005=0.0010 m。' },
   ],
   relatedTopics: ['senior-simple-harmonic-motion', 'senior-simple-harmonic-energy'], curriculumTags: ['机械波', '驻波', '正常模', '节点', '腹点', '固定端'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.6 Standing Waves and Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance', note: '核对两端固定弦的正常模、节点、腹点与波长关系；本专题另结合边界条件推导公式，并明确不讨论受迫共振响应曲线。' }], reviewStatus: 'draft', lastReviewed: null,

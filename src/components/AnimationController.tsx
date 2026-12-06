@@ -30,8 +30,7 @@ const explanationAnimationTypes = new Set<string>([
 
 function numberText(value: number, step = 1): string {
   const precision = step < 1 ? Math.min(6, (String(step).split('.')[1] ?? '').length) : 0;
-  const formatted = value.toFixed(precision);
-  return precision === 0 ? formatted : formatted.replace(/\.?0+$/, '');
+  return value.toFixed(precision);
 }
 
 function handleAnimationViewportKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -173,7 +172,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
                     onChange={(event) => setParams((current) => ({ ...current, [parameter.key]: Number(event.target.value) }))}
                     style={{ '--range-progress': `${(((params[parameter.key] ?? parameter.initial) - parameter.min) / (parameter.max - parameter.min)) * 100}%` } as React.CSSProperties}
                   />
-                  <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
+                  <span className="range-endpoints"><small>{numberText(parameter.min, parameter.step)}</small><small>{numberText(parameter.max, parameter.step)} {parameter.unit}</small></span>
                   {topic.animationType === 'damped-harmonic-motion-2d' && parameter.key === 'dampingCoefficientNsPerM' && <button type="button" className="parameter-choice-button" onClick={() => setParams((current) => ({ ...current, dampingCoefficientNsPerM: 2 * Math.sqrt((current.massKg ?? 1) * (current.springConstantNPerM ?? 40)) }))}>设为精确临界值 c₍crit₎</button>}
                   {topic.animationType === 'damped-harmonic-motion-2d' && parameter.key === 'dampingCoefficientNsPerM' && <small>显示值经四舍五入；临界按钮使用未按显示位数取整的浮点计算值。</small>}
                 </>

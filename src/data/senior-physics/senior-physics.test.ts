@@ -169,6 +169,16 @@ describe('阶段六高中物理首批内容', () => {
     expect(standing.formulaLatex).toContain('\lambda_n');
     expect(standing.conditions.join(' ')).toContain('2A');
     expect(standing.conditions.join(' ')).toContain('不讨论受迫共振');
+    expect(standing.conditions.join(' ')).toContain('A=0 时弦处于平衡位置且静止');
+    expect(standing.conditions.join(' ')).toContain('进度 100% 是一个周期的相位端点');
+    expect(standing.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'lengthM', min: 0.5 }),
+      expect.objectContaining({ key: 'amplitudeM', min: 0, max: 0.001, step: 0.0001, initial: 0.0005 }),
+      expect.objectContaining({ key: 'mode', min: 1, max: 6 }),
+    ]));
+    expect(2 * 0.001 * 6 * Math.PI / 0.5).toBeLessThan(0.08);
+    expect(standing.exercises[2].prompt).toContain('A=0.0005 m');
+    expect(standing.exercises[2].answer).toBe('0.0010');
     expect(standing.conditions.join(' ')).toContain('空气柱');
     expect(standing.sources.some((source) => source.url?.endsWith('/16-6-standing-waves-and-resonance'))).toBe(true);
     expect(standing.reviewStatus).toBe('draft'); expect(standing.lastReviewed).toBeNull();
