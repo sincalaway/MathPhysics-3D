@@ -133,6 +133,7 @@ export const AnimationTypeSchema = z.enum([
   'simple-pendulum-2d',
   'finite-pendulum-2d',
   'standing-wave-string-2d',
+  'magnetic-wire-force-2d',
   'movable-pulley-2d',
   'fixed-pulley-2d',
   'pulley-system-2d',

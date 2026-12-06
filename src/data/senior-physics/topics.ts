@@ -715,4 +715,25 @@ const standingWaveStringTopic: Topic = {
   relatedTopics: ['senior-simple-harmonic-motion', 'senior-simple-harmonic-energy'], curriculumTags: ['机械波', '驻波', '正常模', '节点', '腹点', '固定端'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.3 Wave Speed on a Stretched String', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string', note: '核对均匀弦的小斜率和恒张力近似、横波速率与张力和线密度的关系。' }, { label: 'OpenStax《University Physics Volume 1》§16.6 Standing Waves and Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance', note: '核对两端固定弦的正常模、节点、腹点与波长关系；本专题另结合边界条件推导公式，并明确不讨论受迫共振响应曲线。' }], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic].map((topic) => TopicSchema.parse(topic));
+const magneticWireForceTopic: Topic = {
+  id: 'senior-magnetic-wire-force', title: '匀强磁场中直导线所受安培力', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '磁场 · 安培力',
+  formulaLatex: String.raw`|\vec F|=I\ell B\sin\theta,\quad \vec F=I\vec\ell\times\vec B`,
+  summary: '在恒定均匀磁场中，完全处于场内的直线导线段受安培力；θ 明确定义为传统电流方向与磁场方向的夹角。',
+  variables: [
+    { symbol: 'I', name: '恒定传统电流大小', unit: 'A' }, { symbol: 'ℓ', name: '处于磁场内的直导线段长度', unit: 'm' },
+    { symbol: 'B', name: '恒定均匀磁感应强度大小', unit: 'T = N/(A·m)' }, { symbol: 'θ', name: '电流方向与磁场方向夹角', unit: '0°–180°' },
+    { symbol: 'F⃗', name: '安培力矢量', unit: 'N；方向由 ℓ⃗×B⃗' },
+  ],
+  conditions: ['仅讨论恒定均匀磁场、恒定电流和直线场内导线段；ℓ 是处于场内的长度，不是场外总长度。', 'θ 定义为电流方向与磁场方向的夹角；0°≤θ≤180°，电流反向会按右手叉积翻转力方向。', '大小按 |F|=IℓB sinθ，I、B、ℓ 取非负大小；θ=0°或180°、I=0 或 B=0 时安培力严格为零，不赋予零力方向。', '动画是几何与数值示意，不模拟导线受力运动；不扩展线圈、非均匀磁场、交流电或电磁感应；真机读屏和触控尚未验收。'],
+  derivation: ['对长度矢量 dℓ⃗ 的电流元，磁场力方向由 dℓ⃗×B⃗ 给出；恒定均匀场中直线段积分后得到 F⃗=Iℓ⃗×B⃗。', '叉积大小为两个向量大小与夹角正弦的乘积，因此 |F|=IℓB sinθ；力同时垂直于电流方向和磁场方向。', '用右手法则确定垂直纸面方向；当两方向平行或反平行时叉积为零，只有大小为零，不应虚构向量方向。'],
+  parameters: [
+    { key: 'currentA', label: '电流 I', min: 0, max: 5, step: 0.5, initial: 2, unit: 'A' }, { key: 'wireLengthM', label: '场内导线长度 ℓ', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'm' }, { key: 'magneticFieldT', label: '磁感应强度 B', min: 0, max: 1, step: 0.1, initial: 0.4, unit: 'T' }, { key: 'angleDeg', label: '夹角 θ（I⃗ 与 B⃗）', min: 0, max: 180, step: 10, initial: 90, unit: '°' }, { key: 'currentDirection', label: '电流方向符号', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: 1, label: '正向' }, { value: -1, label: '反向' }] },
+  ],
+  animationType: 'magnetic-wire-force-2d', difficulty: '基础',
+  examples: [{ prompt: 'I=2 A、ℓ=0.50 m、B=0.40 T 且 θ=90°，求安培力。', answer: '|F|=0.400 N；方向由 ℓ⃗×B⃗确定', explanation: '|F|=IℓB sinθ=2×0.50×0.40×1=0.400 N；若电流反向，力方向反向但大小不变。'}],
+  exercises: [{ id: 'senior-magnetic-wire-force-1', prompt: 'I=3 A、ℓ=0.20 m、B=0.50 T、θ=90°，安培力大小是多少 N？', answer: '0.3', explanation: '|F|=IℓB sin90°=3×0.20×0.50=0.30 N。'}, { id: 'senior-magnetic-wire-force-2', prompt: '当 θ=0° 或 180° 时，安培力大小是多少 N？', answer: '0', explanation: 'sin0°=sin180°=0，叉积为零，不能给零力虚构方向。'}, { id: 'senior-magnetic-wire-force-3', prompt: 'I=2 A、ℓ=0.50 m、B=0.40 T、θ=30°，安培力大小是多少 N？', answer: '0.2', explanation: '|F|=2×0.50×0.40×sin30°=0.20 N。'}],
+  relatedTopics: ['senior-uniform-electric-field-particle-motion'], curriculumTags: ['磁场', '安培力', '右手定则', '叉积'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§22.7 Magnetic Force on a Current-Carrying Conductor', url: 'https://openstax.org/books/college-physics-2e/pages/22-7-magnetic-force-on-a-current-carrying-conductor', note: '核对 F=IℓB sinθ、直导线段和右手定则。' }, { label: 'OpenStax《Physics》§20.1 Magnetic Fields, Field Lines, and Force', url: 'https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force', note: '核对场内导线长度与右手法则说明。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic].map((topic) => TopicSchema.parse(topic));

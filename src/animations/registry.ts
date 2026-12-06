@@ -137,6 +137,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'simple-pendulum-2d': lazy(() => import('./SimplePendulumAnimation')),
   'finite-pendulum-2d': lazy(() => import('./FinitePendulumAnimation')),
   'standing-wave-string-2d': lazy(() => import('./StandingWaveStringAnimation')),
+  'magnetic-wire-force-2d': lazy(() => import('./MagneticWireForceAnimation')),
   'movable-pulley-2d': lazy(() => import('./MovablePulleyAnimation')),
   'fixed-pulley-2d': lazy(() => import('./FixedPulleyAnimation')),
   'pulley-system-2d': lazy(() => import('./PulleySystemAnimation')),

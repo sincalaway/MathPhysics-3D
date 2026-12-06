@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入十五个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入十六个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -20,6 +20,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-simple-pendulum',
       'senior-finite-amplitude-pendulum',
       'senior-standing-wave-string',
+      'senior-magnetic-wire-force',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -50,6 +51,7 @@ describe('阶段六高中物理首批内容', () => {
     const energyTopic = seniorPhysicsTopics[11];
     const pendulum = seniorPhysicsTopics[12];
     const standing = seniorPhysicsTopics[14];
+    const magnetic = seniorPhysicsTopics[15];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -189,6 +191,13 @@ describe('阶段六高中物理首批内容', () => {
     expect(standing.conditions.join(' ')).toContain('空气柱');
     expect(standing.sources.some((source) => source.url?.endsWith('/16-6-standing-waves-and-resonance'))).toBe(true);
     expect(standing.reviewStatus).toBe('draft'); expect(standing.lastReviewed).toBeNull();
+    expect(magnetic.animationType).toBe('magnetic-wire-force-2d');
+    expect(magnetic.formulaLatex).toContain('\\vec F=I\\vec\\ell\\times\\vec B');
+    expect(magnetic.conditions.join(' ')).toContain('θ=0°或180°');
+    expect(magnetic.conditions.join(' ')).toContain('不模拟导线受力运动');
+    expect(magnetic.sources.some((source) => source.url?.endsWith('/22-7-magnetic-force-on-a-current-carrying-conductor'))).toBe(true);
+    expect(magnetic.reviewStatus).toBe('draft'); expect(magnetic.lastReviewed).toBeNull();
+
   });
 
   it('平抛主题覆盖零水平速度边界、分量练习和用户提供的课标材料', () => {

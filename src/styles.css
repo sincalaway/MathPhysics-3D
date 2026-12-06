@@ -1538,3 +1538,5 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .harmonic-energy-readouts > div:nth-child(4) strong { color: #70d8c0; }
 .harmonic-energy-readouts > div:nth-child(5) strong { color: #edc879; }
 @media (max-width: 760px) { .harmonic-energy-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+/* Uniform magnetic-field straight-wire force topic. */
+.magnetic-wire { stroke:#edc879; stroke-width:8; stroke-linecap:round; }.magnetic-current { stroke:#70d8c0; stroke-width:2.5; }.magnetic-field-dot { fill:rgba(115,200,255,.12); stroke:#73c8ff; stroke-width:1.5; }.magnetic-field-arrow,.magnetic-wire-field-component { stroke:#73c8ff; stroke-width:2; }.magnetic-angle-arc { fill:none; stroke:#edc879; stroke-width:2; }.magnetic-force-vector circle { fill:rgba(237,200,121,.12); stroke:#edc879; stroke-width:2; }.magnetic-force-vector line { stroke:#edc879; stroke-width:2; }.magnetic-force-cross { fill:#edc879; font:25px 'DM Mono',monospace; }.magnetic-wire-readouts { grid-template-columns:repeat(3,1fr); }
