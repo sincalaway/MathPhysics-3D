@@ -5,7 +5,7 @@ const title = '一维冲量与动量变化';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const readouts = (page: import('@playwright/test').Page) => page.getByTestId('impulse-momentum-readout');
 
-test('首页显示 144 条记录、15 条高中物理，并可进入冲量主题', async ({ page }) => {
+test('首页显示 145 条记录、16 条高中物理，并可进入冲量主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('145');

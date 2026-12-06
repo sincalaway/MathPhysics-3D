@@ -4,7 +4,7 @@ const topicPath = '/#/topic/senior-elastic-collision-1d';
 const title = '动量与动能守恒：一维理想弹性碰撞';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页显示 144 条记录、15 条高中物理，并可进入弹性碰撞主题', async ({ page }) => {
+test('首页显示 145 条记录、16 条高中物理，并可进入弹性碰撞主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
