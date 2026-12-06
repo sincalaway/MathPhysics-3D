@@ -17,6 +17,15 @@ describe('阻尼简谐运动动画', () => {
     expect(screen.getByText('v=0')).toBeInTheDocument();
     expect(readouts).toHaveTextContent('12.649 N·s/m');
   });
+  it('阻尼力箭头与速度相反，且 c=0 或 v=0 时不绘制阻尼力箭头', () => {
+    const { rerender } = renderAnimation(4, 0.05, 0.4);
+    const velocity = screen.getByTestId('damped-velocity-arrow');
+    const force = screen.getByTestId('damped-force-arrow');
+    expect(Number(force.getAttribute('x2'))).toBeLessThan(Number(force.getAttribute('x1')));
+    expect(Number(velocity.getAttribute('x2'))).toBeGreaterThan(Number(velocity.getAttribute('x1')));
+    rerender(<DampedHarmonicMotionAnimation params={{ amplitudeM: 0.05, massKg: 1, springConstantNPerM: 40, dampingCoefficientNsPerM: 0 }} progress={0.4} quality="medium" />);
+    expect(screen.queryByTestId('damped-force-arrow')).not.toBeInTheDocument();
+  });
   it('非法进度夹到边界，零振幅明确显示静止', () => {
     const { rerender } = renderAnimation(4, 0.05, Number.NaN);
     expect(screen.getByTestId('damped-harmonic-readouts')).toHaveTextContent('0%');

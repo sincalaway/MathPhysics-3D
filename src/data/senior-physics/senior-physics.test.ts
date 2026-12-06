@@ -124,6 +124,10 @@ describe('阶段六高中物理首批内容', () => {
     expect(damped.animationType).toBe('damped-harmonic-motion-2d');
     expect(damped.conditions.join(' ')).toContain('不讨论共振');
     expect(damped.conditions.join(' ')).toContain('A=0');
+    expect(damped.variables.find((variable) => variable.symbol === 'ω₀、γ')?.unit).toContain('γ：1/s');
+    expect(damped.derivation.join(' ')).toContain('m x¨=−kx−c x˙');
+    expect(damped.derivation.join(' ')).not.toContain('m x¨=−kx−cx');
+    expect(damped.sources.find((source) => source.url?.endsWith('/16-7-damped-harmonic-motion'))?.note).toContain('未明确推导');
     expect(damped.sources.some((source) => source.url?.endsWith('/16-7-damped-harmonic-motion'))).toBe(true);
     expect(damped.reviewStatus).toBe('draft'); expect(damped.lastReviewed).toBeNull();
     expect(shm.animationType).toBe('simple-harmonic-motion-2d');

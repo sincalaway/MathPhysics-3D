@@ -174,6 +174,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
                     style={{ '--range-progress': `${(((params[parameter.key] ?? parameter.initial) - parameter.min) / (parameter.max - parameter.min)) * 100}%` } as React.CSSProperties}
                   />
                   <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
+                  {topic.animationType === 'damped-harmonic-motion-2d' && parameter.key === 'dampingCoefficientNsPerM' && <button type="button" className="parameter-choice-button" onClick={() => setParams((current) => ({ ...current, dampingCoefficientNsPerM: 2 * Math.sqrt((current.massKg ?? 1) * (current.springConstantNPerM ?? 40)) }))}>设为精确临界值 c₍crit₎</button>}
                 </>
               )}
               </div>

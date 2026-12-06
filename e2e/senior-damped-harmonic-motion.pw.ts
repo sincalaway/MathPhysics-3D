@@ -12,13 +12,19 @@ test('目录和阻尼专题默认状态', async ({ page }) => {
   await expect(page.getByText('OpenStax《College Physics 2e》§16.7 Damped Harmonic Motion')).toBeVisible();
 });
 
-test('切换四种阻尼状态并验证临界值与零振幅', async ({ page }) => {
+test('连续阻尼滑块与动态精确临界按钮验证零振幅', async ({ page }) => {
   await page.goto(url);
   const readouts = page.getByTestId('damped-harmonic-readouts');
-  for (const label of ['0（无阻尼）', '4（欠阻尼）', '12.649（临界）', '20（过阻尼）']) {
-    await page.getByRole('button', { name: label }).click();
-    await expect(readouts).toContainText(label.includes('无阻尼') ? '无阻尼退化' : label.includes('欠阻尼') ? '欠阻尼' : label.includes('临界') ? '临界阻尼' : '过阻尼');
-  }
+  const damping = page.getByRole('slider', { name: /阻尼系数/ });
+  await expect(readouts).toContainText('无阻尼退化');
+  await damping.fill('4'); await expect(readouts).toContainText('欠阻尼');
+  await damping.fill('20'); await expect(readouts).toContainText('过阻尼');
+  await page.getByRole('button', { name: '设为精确临界值 c₍crit₎' }).click();
+  await expect(readouts).toContainText('临界阻尼');
+  await page.getByRole('slider', { name: '质量 m' }).fill('2');
+  await page.getByRole('slider', { name: '劲度系数 k' }).fill('18');
+  await page.getByRole('button', { name: '设为精确临界值 c₍crit₎' }).click();
+  await expect(readouts).toContainText('临界阻尼');
   await page.getByRole('slider', { name: /初位移/ }).fill('0');
   await expect(readouts).toContainText('0.000 m · 0');
 });

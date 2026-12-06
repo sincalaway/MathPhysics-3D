@@ -8,12 +8,28 @@ export type DampedHarmonicMotionState = {
   progress: number;
   timeS: number;
   naturalAngularFrequencyRadPerS: number;
-  dampingRateRadPerS: number;
+  dampingRatePerS: number;
   criticalDampingCoefficientNsPerM: number;
   dampedAngularFrequencyRadPerS: number | null;
   positionM: number;
   velocityMPerS: number;
   regime: DampingRegime;
+};
+
+const sinhc = (z: number): number => {
+  if (Math.abs(z) < 1e-4) {
+    const z2 = z * z;
+    return 1 + z2 / 6 + (z2 * z2) / 120 + (z2 * z2 * z2) / 5040;
+  }
+  return Math.sinh(z) / z;
+};
+
+const sinc = (z: number): number => {
+  if (Math.abs(z) < 1e-4) {
+    const z2 = z * z;
+    return 1 - z2 / 6 + (z2 * z2) / 120 - (z2 * z2 * z2) / 5040;
+  }
+  return Math.sin(z) / z;
 };
 
 export function dampedHarmonicMotionState(amplitudeM: number, massKg: number, springConstantNPerM: number, dampingCoefficientNsPerM: number, progress: number, durationS = 2.5): DampedHarmonicMotionState {
@@ -22,39 +38,49 @@ export function dampedHarmonicMotionState(amplitudeM: number, massKg: number, sp
     throw new RangeError('振幅须为非负，质量、劲度系数和观察时长须为正，阻尼系数与进度须为非负');
   }
   const naturalAngularFrequencyRadPerS = Math.sqrt(springConstantNPerM / massKg);
-  const dampingRateRadPerS = dampingCoefficientNsPerM / (2 * massKg);
+  const dampingRatePerS = dampingCoefficientNsPerM / (2 * massKg);
   const criticalDampingCoefficientNsPerM = 2 * Math.sqrt(massKg * springConstantNPerM);
-  const tolerance = 1e-6 * Math.max(1, naturalAngularFrequencyRadPerS);
-  const difference = dampingRateRadPerS ** 2 - naturalAngularFrequencyRadPerS ** 2;
-  const regime: DampingRegime = dampingCoefficientNsPerM === 0 ? 'undamped' : Math.abs(difference) <= tolerance ? 'critical' : difference < 0 ? 'underdamped' : 'overdamped';
+  // The dedicated UI control uses this exact computed value. No tolerance is used:
+  // a rounded manually entered value is classified by its actual strict relation.
+  const regime: DampingRegime = dampingCoefficientNsPerM === 0
+    ? 'undamped'
+    : dampingCoefficientNsPerM === criticalDampingCoefficientNsPerM
+      ? 'critical'
+      : dampingCoefficientNsPerM < criticalDampingCoefficientNsPerM ? 'underdamped' : 'overdamped';
   const timeS = durationS * progress;
   let positionM = 0;
   let velocityMPerS = 0;
   if (amplitudeM > 0) {
+    const decay = Math.exp(-dampingRatePerS * timeS);
     if (regime === 'undamped') {
       const phase = naturalAngularFrequencyRadPerS * timeS;
       positionM = amplitudeM * Math.cos(phase);
       velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS * Math.sin(phase);
-    } else if (regime === 'underdamped') {
-      const dampedAngularFrequency = Math.sqrt(naturalAngularFrequencyRadPerS ** 2 - dampingRateRadPerS ** 2);
-      const phase = dampedAngularFrequency * timeS;
-      const envelope = Math.exp(-dampingRateRadPerS * timeS);
-      positionM = amplitudeM * envelope * (Math.cos(phase) + (dampingRateRadPerS / dampedAngularFrequency) * Math.sin(phase));
-      velocityMPerS = -amplitudeM * envelope * (naturalAngularFrequencyRadPerS ** 2 / dampedAngularFrequency) * Math.sin(phase);
     } else if (regime === 'critical') {
-      const envelope = Math.exp(-dampingRateRadPerS * timeS);
-      positionM = amplitudeM * (1 + dampingRateRadPerS * timeS) * envelope;
-      velocityMPerS = -amplitudeM * dampingRateRadPerS ** 2 * timeS * envelope;
+      positionM = amplitudeM * (1 + dampingRatePerS * timeS) * decay;
+      velocityMPerS = -amplitudeM * dampingRatePerS * dampingRatePerS * timeS * decay;
+    } else if (regime === 'underdamped') {
+      const dampedAngularFrequency = Math.sqrt(naturalAngularFrequencyRadPerS ** 2 - dampingRatePerS ** 2);
+      const z = dampedAngularFrequency * timeS;
+      positionM = amplitudeM * decay * (Math.cos(z) + dampingRatePerS * timeS * sinc(z));
+      velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS ** 2 * timeS * decay * sinc(z);
     } else {
-      const rootGap = Math.sqrt(difference);
-      const rootFast = -dampingRateRadPerS + rootGap;
-      const rootSlow = -dampingRateRadPerS - rootGap;
-      const denominator = rootFast - rootSlow;
-      positionM = amplitudeM * ((-rootSlow * Math.exp(rootFast * timeS)) + (rootFast * Math.exp(rootSlow * timeS))) / denominator;
-      velocityMPerS = amplitudeM * naturalAngularFrequencyRadPerS ** 2 * (Math.exp(rootSlow * timeS) - Math.exp(rootFast * timeS)) / denominator;
+      const rootGap = Math.sqrt(dampingRatePerS ** 2 - naturalAngularFrequencyRadPerS ** 2);
+      const z = rootGap * timeS;
+      // Equivalent to e^(-γt)[cosh(qt)+(γt)sinhc(qt)], but written with
+      // bounded exponentials to avoid overflow for very large finite inputs.
+      const fast = Math.exp((-dampingRatePerS + rootGap) * timeS);
+      const slow = Math.exp((-dampingRatePerS - rootGap) * timeS);
+      if (Math.abs(z) < 1e-4) {
+        positionM = amplitudeM * decay * (1 + dampingRatePerS * timeS * sinhc(z));
+        velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS ** 2 * timeS * decay * sinhc(z);
+      } else {
+        positionM = amplitudeM * (0.5 * (fast + slow) + 0.5 * dampingRatePerS * timeS * (fast - slow) / z);
+        velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS ** 2 * timeS * (fast - slow) / (2 * z);
+      }
     }
   }
-  const results = [naturalAngularFrequencyRadPerS, dampingRateRadPerS, criticalDampingCoefficientNsPerM, timeS, positionM, velocityMPerS];
+  const results = [naturalAngularFrequencyRadPerS, dampingRatePerS, criticalDampingCoefficientNsPerM, timeS, positionM, velocityMPerS];
   if (!results.every(Number.isFinite)) throw new RangeError('阻尼简谐运动模型计算结果超出有限数值范围');
-  return { amplitudeM, massKg, springConstantNPerM, dampingCoefficientNsPerM, progress, timeS, naturalAngularFrequencyRadPerS, dampingRateRadPerS, criticalDampingCoefficientNsPerM, dampedAngularFrequencyRadPerS: regime === 'underdamped' ? Math.sqrt(naturalAngularFrequencyRadPerS ** 2 - dampingRateRadPerS ** 2) : null, positionM: Math.abs(positionM) < 1e-12 ? 0 : positionM, velocityMPerS: Math.abs(velocityMPerS) < 1e-12 ? 0 : velocityMPerS, regime };
+  return { amplitudeM, massKg, springConstantNPerM, dampingCoefficientNsPerM, progress, timeS, naturalAngularFrequencyRadPerS, dampingRatePerS, criticalDampingCoefficientNsPerM, dampedAngularFrequencyRadPerS: regime === 'underdamped' ? Math.sqrt(naturalAngularFrequencyRadPerS ** 2 - dampingRatePerS ** 2) : null, positionM, velocityMPerS, regime };
 }
