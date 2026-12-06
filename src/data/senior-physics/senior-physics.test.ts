@@ -133,7 +133,7 @@ describe('阶段六高中物理首批内容', () => {
     expect(energyTopic.formulaLatex).toContain('U=\\frac12kx^2');
     expect(energyTopic.conditions.join(' ')).toContain('无摩擦、无阻尼、无外驱动力');
     expect(energyTopic.conditions.join(' ')).toContain('A=0');
-    expect(energyTopic.sources.some((source) => source.url?.endsWith('/15-2-simple-harmonic-motion'))).toBe(true);
+    expect(energyTopic.sources.some((source) => source.url?.endsWith('/15-2-energy-in-simple-harmonic-motion'))).toBe(true);
     expect(energyTopic.reviewStatus).toBe('draft'); expect(energyTopic.lastReviewed).toBeNull();
     expect(pendulum.animationType).toBe('simple-pendulum-2d');
     expect(pendulum.formulaLatex).toContain('\\theta');

@@ -15,5 +15,5 @@ export function simpleHarmonicEnergyState(amplitudeM: number, massKg: number, sp
   const totalEnergyJ = springConstantNPerM * amplitudeM ** 2 / 2;
   const elasticPotentialJ = springConstantNPerM * positionM ** 2 / 2;
   const kineticJ = massKg * velocityMPerS ** 2 / 2;
-  return { amplitudeM, massKg, springConstantNPerM, angularFrequencyRadPerS, periodS, progress, positionM: Math.abs(positionM) < 1e-12 ? 0 : positionM, velocityMPerS: Math.abs(velocityMPerS) < 1e-12 ? 0 : velocityMPerS, elasticPotentialJ, kineticJ, totalEnergyJ };
+  return { amplitudeM, massKg, springConstantNPerM, angularFrequencyRadPerS, periodS, progress, positionM: positionM === 0 ? 0 : positionM, velocityMPerS: velocityMPerS === 0 ? 0 : velocityMPerS, elasticPotentialJ, kineticJ, totalEnergyJ };
 }

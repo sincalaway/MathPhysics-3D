@@ -508,7 +508,7 @@ const simpleHarmonicEnergyTopic: Topic = {
   examples: [{ prompt: '默认参数下，四分之一周期的 U、K、E 分别是多少？', answer: 'U=0 J；K=0.050 J；E=0.050 J', explanation: '四分之一周期位于 x=0，故 U=0；由机械能守恒 K=E=kA²/2=0.050 J。' }],
   exercises: [{ id: 'senior-simple-harmonic-energy-1', prompt: '默认参数下，最大位移处动能 K 是多少焦？', answer: '0', explanation: '最大位移处速度为 0，所以 K=mv²/2=0。' }, { id: 'senior-simple-harmonic-energy-2', prompt: '若 A=0，机械能 E 与周期 T 如何变化？', answer: 'E=0；T 仍为 2π√(m/k)', explanation: '零振幅对应平衡位置静止，能量为零；T 是模型由 m、k 决定的特征周期。'}],
   relatedTopics: ['senior-simple-harmonic-motion', 'senior-mechanical-energy-conservation'], curriculumTags: ['力学', '简谐运动', '动能', '弹性势能', '机械能守恒'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
-  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§15.2 Energy in Simple Harmonic Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-2-simple-harmonic-motion', note: '用于核对简谐运动中动能、势能与机械能关系；不声称教材映射或学科审核。' }],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§15.2 Energy in Simple Harmonic Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion', note: '用于核对简谐运动中动能、势能与机械能关系；不声称教材映射或学科审核。' }],
   reviewStatus: 'draft', lastReviewed: null,
 };
 

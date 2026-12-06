@@ -553,7 +553,7 @@ export function HomePage() {
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。阶段六已实现平抛运动、牛顿第二定律、机械能守恒、冲量与动量变化、动量守恒、一维理想弹性碰撞、匀速圆周运动和匀强电场中的带电粒子运动九个代表主题（含一维简谐运动）；冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。高中物理包括运动、能量、动量、圆周运动、电场和简谐振动等代表主题；冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理模块仍未实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );
