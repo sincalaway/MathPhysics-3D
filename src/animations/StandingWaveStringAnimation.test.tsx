@@ -9,8 +9,8 @@ describe('两端固定均匀弦驻波动画', () => {
     expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('63.2456 m/s');
     expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('1.0000 m');
     expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('0.0010 m = 2A');
-    expect(screen.getByText(/A 是每个行波振幅/)).toBeInTheDocument();
-    expect(screen.getByText(/纵向放大 45000×/)).toBeInTheDocument();
+    expect(screen.getByText(/行波振幅 A；腹最大振幅 2A/)).toBeInTheDocument();
+    expect(screen.getByText(/纵向每米绘为 45000 个图形单位/)).toBeInTheDocument();
     expect(screen.getByText(/腹 x=0.25m/)).toBeInTheDocument();
   });
   it('模式变化时节点和腹点数量正确，且固定端节点存在', () => {

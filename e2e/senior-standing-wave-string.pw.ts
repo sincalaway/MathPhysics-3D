@@ -17,9 +17,10 @@ test('驻波模式、零振幅、键盘横向浏览和播放重播', async ({ pa
   expect(size.scrollWidth).toBeGreaterThan(size.clientWidth); await page.keyboard.press('ArrowRight'); await expect.poll(() => stage.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await page.locator('.parameter-panel').getByRole('button', { name: 'n=6' }).click();
   await expect(page.getByTestId('standing-wave-readouts')).toContainText('模式 n6');
+  await expect(page.getByTestId('standing-wave-node')).toHaveCount(7); await expect(page.getByTestId('standing-wave-antinode')).toHaveCount(6);
   const amplitudeControl = page.locator('.parameter-control').filter({ hasText: '行波振幅 A' });
-  await expect(amplitudeControl.locator('.range-endpoints')).toContainText('0.0000');
-  await expect(amplitudeControl.locator('.range-endpoints')).toContainText('0.0010');
+  await expect(amplitudeControl.locator('.range-endpoints')).toContainText('0');
+  await expect(amplitudeControl.locator('.range-endpoints')).toContainText('0.001');
   await page.getByRole('slider', { name: '行波振幅 A' }).fill('0'); await expect(page.getByTestId('standing-wave-readouts')).toContainText('0.0000 m = 2A');
   const progress = page.getByRole('slider', { name: '动画进度' }); await progress.fill('0.95'); await page.getByRole('button', { name: '播放动画' }).click(); await expect(progress).toHaveValue('1', { timeout: 5000 });
   await page.getByRole('button', { name: '播放动画' }).click(); await expect.poll(async () => Number(await progress.inputValue())).toBeLessThan(1);

@@ -30,7 +30,8 @@ const explanationAnimationTypes = new Set<string>([
 
 function numberText(value: number, step = 1): string {
   const precision = step < 1 ? Math.min(6, (String(step).split('.')[1] ?? '').length) : 0;
-  return value.toFixed(precision);
+  const formatted = value.toFixed(precision);
+  return precision === 0 ? formatted : formatted.replace(/\.?0+$/, '');
 }
 
 function handleAnimationViewportKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {

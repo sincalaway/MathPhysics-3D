@@ -645,11 +645,11 @@ const standingWaveStringTopic: Topic = {
     { symbol: 'x、y', name: '弦上位置、横向位移', unit: 'm；0≤x≤L' },
   ],
   conditions: [
-    '弦均匀且柔软、两端固定，张力 T 与线密度 μ 为正；只采用小振幅线性波动模型。',
+    '弦均匀且柔软、两端固定，张力 T 与线密度 μ 为正的常量；只采用小斜率线性波动模型。演示范围内最大斜率 2Anπ/L 小于 0.08。',
     '无耗散、无外部驱动，只取单一正常模 n=1…6；不讨论受迫共振响应曲线、空气柱或非均匀弦。',
     '固定端 x=0、L 始终是节点；第 n 模有 n 个半波、n+1 个节点和 n 个腹点，λₙ=2L/n。',
     'A 是每个相向传播行波的振幅；叠加后驻波腹的最大振幅是 2A，不应把 A 误读为腹振幅。',
-    'A=0 时弦处于平衡位置且静止，节点和频率关系仍由 L、T、μ、n 定义；进度 100% 是一个周期的相位端点。',
+    'A=0 时弦处于平衡位置且静止，节点和频率关系仍由 L、T、μ、n 定义；进度 100% 是一个周期的相位端点，播放非实时。',
   ],
   derivation: [
     '均匀弦上的横波速率由张力和线密度决定：v=√(T/μ)。',
@@ -672,6 +672,6 @@ const standingWaveStringTopic: Topic = {
     { id: 'senior-standing-wave-string-3', prompt: '若每个行波振幅 A=0.0005 m，驻波腹的最大振幅是多少米？', answer: '0.0010', explanation: '驻波表达式的系数是 2A，所以腹最大振幅为 2×0.0005=0.0010 m。' },
   ],
   relatedTopics: ['senior-simple-harmonic-motion', 'senior-simple-harmonic-energy'], curriculumTags: ['机械波', '驻波', '正常模', '节点', '腹点', '固定端'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
-  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.6 Standing Waves and Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance', note: '核对两端固定弦的正常模、节点、腹点与波长关系；本专题另结合边界条件推导公式，并明确不讨论受迫共振响应曲线。' }], reviewStatus: 'draft', lastReviewed: null,
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.3 Wave Speed on a Stretched String', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string', note: '核对均匀弦的小斜率和恒张力近似、横波速率与张力和线密度的关系。' }, { label: 'OpenStax《University Physics Volume 1》§16.6 Standing Waves and Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance', note: '核对两端固定弦的正常模、节点、腹点与波长关系；本专题另结合边界条件推导公式，并明确不讨论受迫共振响应曲线。' }], reviewStatus: 'draft', lastReviewed: null,
 };
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic].map((topic) => TopicSchema.parse(topic));
