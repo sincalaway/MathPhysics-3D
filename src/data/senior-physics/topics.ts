@@ -494,4 +494,40 @@ const simpleHarmonicMotionTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic].map((topic) => TopicSchema.parse(topic));
+
+const simplePendulumTopic: Topic = {
+  id: 'senior-simple-pendulum', title: '理想小角度单摆', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 简谐运动 · 单摆',
+  formulaLatex: String.raw`\sin\theta\approx\theta,\quad \ddot\theta+\frac{g}{L}\theta=0,\quad \omega=\sqrt{\frac{g}{L}},\quad T=2\pi\sqrt{\frac{L}{g}}`,
+  summary: '在最大角不超过 15° 的理想小角度单摆中，从最大正角由静止释放；近似周期只由摆长和重力加速度决定，与质量和振幅无关。',
+  variables: [
+    { symbol: 'L', name: '摆长（支点到质点）', unit: 'm；L>0' }, { symbol: 'g', name: '恒定重力加速度', unit: 'm/s²；g>0' },
+    { symbol: 'θ', name: '角位移（弧度）', unit: 'rad' }, { symbol: 'ω', name: '角频率', unit: 'rad/s' }, { symbol: 'T', name: '周期', unit: 's' },
+    { symbol: 'θ̇', name: '有符号角速度', unit: 'rad/s' }, { symbol: 'θ̈', name: '有符号角加速度', unit: 'rad/s²' },
+    { symbol: 'x、y', name: '由近似角度得到的摆球几何坐标（仅用于图形显示）', unit: 'm' },
+  ],
+  conditions: [
+    '限定轻且不可伸长线、质点、固定支点、无阻尼二维运动和恒定 g；初始最大正角由静止释放，振幅 0≤θ₀≤15°。',
+    '角度一律先转为弧度；小角近似 sinθ≈θ 将切向方程线性化为 θ¨+(g/L)θ=0，故 ω=√(g/L)、T=2π√(L/g)。',
+    '在线性模型中 θ=θ₀cos(ωt)、角速度和角加速度由其导数给出；非零振幅的周期近似与质点质量和振幅无关。零振幅静止，T 为模型特征周期。',
+    '图形将近似角度映射到 x=L sinθ、y=L cosθ；几何关系精确，但角度随时间的动力学是小角度近似，不是精确大角度轨迹。',
+    '进度是一个周期的比例，模型时间为 t=pT，界面播放速度独立于模型时间；播放到 100% 时界面暂停，不代表理想单摆的物理运动终止。',
+    '不覆盖大角度精确周期修正、圆锥摆、驱动、阻尼、摩擦、能量损耗或三维运动。',
+  ],
+  derivation: ['切向重力分量给出 Lθ¨=−g sinθ；在 |θ|≤15° 时用 sinθ≈θ，得 θ¨+(g/L)θ=0。', '这是角位移的简谐方程，ω=√(g/L)，从最大正角静止释放的解为 θ=θ₀cos(ωt)。', '一个完整相位为 2π，因此 T=2π/ω=2π√(L/g)；质量与振幅不进入小角度周期式。', '显示坐标按摆线几何关系 x=L sinθ、y=L cosθ 计算；仅作图形定位，动力学仍采用线性角度模型。'],
+  parameters: [
+    { key: 'lengthM', label: '摆长 L', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
+    { key: 'gravityMPerS2', label: '重力加速度 g', min: 1, max: 20, step: 0.1, initial: 9.8, unit: 'm/s²' },
+    { key: 'amplitudeDeg', label: '最大角 θ₀', min: 0, max: 15, step: 1, initial: 10, unit: '°' },
+  ],
+  animationType: 'simple-pendulum-2d', difficulty: '基础',
+  examples: [{ prompt: '摆长 1 m、g=9.8 m/s² 的小角度单摆周期是多少？', answer: 'T≈2.01 s', explanation: 'T=2π√(L/g)=2π√(1/9.8)≈2.01 s；质量和不超过 15° 的振幅不进入该近似周期式。'}],
+  exercises: [{ id: 'senior-simple-pendulum-1', prompt: '摆长 1 m、g=9.8 m/s² 时，最大角 15° 应先转换为多少弧度？请输入数值。', answer: '0.2618', explanation: 'θ₀=15π/180=π/12≈0.2618 rad。'}, { id: 'senior-simple-pendulum-2', prompt: '摆长从 0.5 m 增至 2 m，重力不变，周期变为原来的多少倍？', answer: '2', explanation: 'T∝√L，故 T₂/T₁=√(2/0.5)=2。'}],
+  relatedTopics: ['senior-simple-harmonic-motion', 'senior-uniform-circular-motion'], curriculumTags: ['力学', '单摆', '简谐运动', '周期运动', '小角近似'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    ...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 1》§15.4 Pendulums', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums', note: '核对小角度单摆线性化、角频率与周期，以及质量和振幅不进入近似周期。' },
+    { label: 'OpenStax《College Physics 2e》§16.4 The Simple Pendulum', url: 'https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum', note: '核对理想单摆假设、弧度制和 T=2π√(L/g)；不扩展到大角度精确周期。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, simpleHarmonicMotionTopic, simplePendulumTopic].map((topic) => TopicSchema.parse(topic));

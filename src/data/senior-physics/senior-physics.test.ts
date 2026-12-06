@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入八个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入十个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -14,6 +14,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-circular-motion',
       'senior-uniform-electric-field-particle-motion',
       'senior-simple-harmonic-motion',
+      'senior-simple-pendulum',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -39,6 +40,7 @@ describe('阶段六高中物理首批内容', () => {
     const circular = seniorPhysicsTopics[6];
     const electricField = seniorPhysicsTopics[7];
     const shm = seniorPhysicsTopics[8];
+    const pendulum = seniorPhysicsTopics[9];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -124,6 +126,23 @@ describe('阶段六高中物理首批内容', () => {
     expect(shm.conditions.join(' ')).toContain('相差四分之一周期');
     expect(shm.sources.some((source) => source.url === 'https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion')).toBe(true);
     expect(shm.reviewStatus).toBe('draft'); expect(shm.lastReviewed).toBeNull();
+    expect(pendulum.animationType).toBe('simple-pendulum-2d');
+    expect(pendulum.formulaLatex).toContain('\\theta');
+    expect(pendulum.conditions.join(' ')).toContain('15°');
+    expect(pendulum.conditions.join(' ')).toContain('不覆盖大角度');
+    expect(pendulum.conditions.join(' ')).toContain('播放到 100% 时界面暂停');
+    expect(pendulum.conditions.join(' ')).toContain('零振幅静止');
+    expect(pendulum.conditions.join(' ')).toContain('动力学是小角度近似');
+    expect(pendulum.variables).toEqual(expect.arrayContaining([
+      expect.objectContaining({ symbol: 'θ̇', unit: 'rad/s' }),
+      expect.objectContaining({ symbol: 'θ̈', unit: 'rad/s²' }),
+    ]));
+    expect(pendulum.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'lengthM', min: 0.5, max: 2, initial: 1 }),
+      expect.objectContaining({ key: 'amplitudeDeg', min: 0, max: 15, initial: 10 }),
+    ]));
+    expect(pendulum.exercises[1].prompt).toContain('0.5 m 增至 2 m');
+    expect(pendulum.reviewStatus).toBe('draft'); expect(pendulum.lastReviewed).toBeNull();
   });
 
   it('平抛主题覆盖零水平速度边界、分量练习和用户提供的课标材料', () => {
