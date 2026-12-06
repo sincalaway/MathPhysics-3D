@@ -1,0 +1,25 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import StandingWaveStringAnimation from './StandingWaveStringAnimation';
+const renderAnimation = (params: Record<string, number>, progress = 0.25) => render(<StandingWaveStringAnimation params={{ lengthM: 1, tensionN: 40, linearDensityKgPerM: 0.01, amplitudeM: 0.02, mode: 2, ...params }} progress={progress} quality="medium" />);
+describe('两端固定均匀弦驻波动画', () => {
+  it('显示模式、波速、波长、频率和 2A 说明', () => {
+    renderAnimation({});
+    expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('模式 n2');
+    expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('63.246 m/s');
+    expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('1.000 m');
+    expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('0.040 m = 2A');
+    expect(screen.getByText(/A 是每个行波振幅/)).toBeInTheDocument();
+  });
+  it('模式变化时节点和腹点数量正确，且固定端节点存在', () => {
+    renderAnimation({ mode: 4 });
+    expect(screen.getAllByTestId('standing-wave-node')).toHaveLength(5);
+    expect(screen.getAllByTestId('standing-wave-antinode')).toHaveLength(4);
+    expect(screen.getByRole('img', { name: /第 4 模驻波/ })).toBeInTheDocument();
+  });
+  it('零振幅仍渲染节点结构并显示零腹振幅', () => {
+    renderAnimation({ amplitudeM: 0 }, 1);
+    expect(screen.getByTestId('standing-wave-readouts')).toHaveTextContent('0.000 m = 2A');
+    expect(screen.getAllByTestId('standing-wave-node')).toHaveLength(3);
+  });
+});

@@ -18,6 +18,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-simple-harmonic-energy',
       'senior-simple-pendulum',
       'senior-finite-amplitude-pendulum',
+      'senior-standing-wave-string',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -46,6 +47,7 @@ describe('阶段六高中物理首批内容', () => {
     const shm = seniorPhysicsTopics[9];
     const energyTopic = seniorPhysicsTopics[10];
     const pendulum = seniorPhysicsTopics[11];
+    const standing = seniorPhysicsTopics[13];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -163,6 +165,13 @@ describe('阶段六高中物理首批内容', () => {
     ]));
     expect(pendulum.exercises[1].prompt).toContain('0.5 m 增至 2 m');
     expect(pendulum.reviewStatus).toBe('draft'); expect(pendulum.lastReviewed).toBeNull();
+    expect(standing.animationType).toBe('standing-wave-string-2d');
+    expect(standing.formulaLatex).toContain('\lambda_n');
+    expect(standing.conditions.join(' ')).toContain('2A');
+    expect(standing.conditions.join(' ')).toContain('不讨论受迫共振');
+    expect(standing.conditions.join(' ')).toContain('空气柱');
+    expect(standing.sources.some((source) => source.url?.endsWith('/16-6-standing-waves-and-resonance'))).toBe(true);
+    expect(standing.reviewStatus).toBe('draft'); expect(standing.lastReviewed).toBeNull();
   });
 
   it('平抛主题覆盖零水平速度边界、分量练习和用户提供的课标材料', () => {

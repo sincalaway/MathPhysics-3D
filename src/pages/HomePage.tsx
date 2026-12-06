@@ -147,6 +147,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'simple-harmonic-energy-2d': Waypoints,
   'simple-pendulum-2d': Waypoints,
   'finite-pendulum-2d': Waypoints,
+  'standing-wave-string-2d': Waypoints,
   'newtons-first-law-2d': Waypoints,
   'newtons-third-law-2d': Waypoints,
   'junior-gravity-weight-2d': Scale,
@@ -292,6 +293,7 @@ const animationLabels: Record<AnimationType, string> = {
   'simple-harmonic-energy-2d': '简谐运动中的动能、弹性势能与机械能转化',
   'simple-pendulum-2d': '理想小角度单摆',
   'finite-pendulum-2d': '有限振幅单摆周期与小角度比较',
+  'standing-wave-string-2d': '两端固定均匀弦的驻波正常模',
   'newtons-first-law-2d': '牛顿第一定律的合外力与速度状态',
   'newtons-third-law-2d': '两物体相互作用力与单体受力图',
   'junior-gravity-weight-2d': '地球与月球表面的重量对比',
@@ -500,7 +502,7 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十三项</h2>
+            <h2 id="senior-physics-catalog-heading">高中物理 · 首批十五项</h2>
             <p>本阶段分批实现力学与电场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>

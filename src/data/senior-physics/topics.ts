@@ -632,4 +632,46 @@ const finitePendulumTopic: Topic = {
     { label: 'NIST Digital Library of Mathematical Functions §19.2', url: 'https://dlmf.nist.gov/19.2', note: '核对第一类完全椭圆积分 K(k) 的定义与记号；周期表达式结合单摆能量积分推导。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic].map((topic) => TopicSchema.parse(topic));
+const standingWaveStringTopic: Topic = {
+  id: 'senior-standing-wave-string', title: '两端固定均匀弦的驻波正常模', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '机械振动与机械波 · 驻波',
+  formulaLatex: String.raw`v=\sqrt{T/\mu},\quad \lambda_n=\frac{2L}{n},\quad f_n=\frac{nv}{2L},\quad y=2A\sin\frac{n\pi x}{L}\cos(\omega_nt)`,
+  summary: '在均匀弦、两端固定、线性小振幅、无耗散且只有一个正常模的理想模型中，观察节点、腹点与第 n 模驻波形状。',
+  variables: [
+    { symbol: 'L', name: '弦长', unit: 'm；L>0' }, { symbol: 'T', name: '弦中张力', unit: 'N；T>0' },
+    { symbol: 'μ', name: '单位长度质量', unit: 'kg/m；μ>0' }, { symbol: 'A', name: '每个行波的振幅', unit: 'm；A≥0' },
+    { symbol: 'n', name: '正常模序号', unit: '整数 1…6' }, { symbol: 'v', name: '横波传播速率', unit: 'm/s' },
+    { symbol: 'λₙ、fₙ', name: '第 n 模波长、频率', unit: 'm；Hz' }, { symbol: 'ωₙ', name: '第 n 模角频率', unit: 'rad/s' },
+    { symbol: 'x、y', name: '弦上位置、横向位移', unit: 'm；0≤x≤L' },
+  ],
+  conditions: [
+    '弦均匀且柔软、两端固定，张力 T 与线密度 μ 为正；只采用小振幅线性波动模型。',
+    '无耗散、无外部驱动，只取单一正常模 n=1…6；不讨论受迫共振响应曲线、空气柱或非均匀弦。',
+    '固定端 x=0、L 始终是节点；第 n 模有 n 个半波、n+1 个节点和 n 个腹点，λₙ=2L/n。',
+    'A 是每个相向传播行波的振幅；叠加后驻波腹的最大振幅是 2A，不应把 A 误读为腹振幅。',
+    'A=0 时弦处于平衡位置且静止，节点和频率关系仍由 L、T、μ、n 定义；进度 100% 是一个周期的相位端点。',
+  ],
+  derivation: [
+    '均匀弦上的横波速率由张力和线密度决定：v=√(T/μ)。',
+    '两端固定要求 y(0,t)=y(L,t)=0；空间因子取 sin(nπx/L)，因此 kₙ=nπ/L，并由 kₙ=2π/λₙ 得 λₙ=2L/n。',
+    '由 fₙ=v/λₙ 得 fₙ=nv/(2L)，再令 ωₙ=2πfₙ，得到 y=2A sin(nπx/L) cos(ωₙt)。',
+    'sin(nπx/L)=0 给出节点 x=jL/n（j=0…n）；其绝对值为 1 的位置是腹点，腹的最大位移为 2A。',
+  ],
+  parameters: [
+    { key: 'lengthM', label: '弦长 L', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
+    { key: 'tensionN', label: '张力 T', min: 1, max: 100, step: 1, initial: 40, unit: 'N' },
+    { key: 'linearDensityKgPerM', label: '线密度 μ', min: 0.005, max: 0.05, step: 0.005, initial: 0.01, unit: 'kg/m' },
+    { key: 'amplitudeM', label: '行波振幅 A', min: 0, max: 0.05, step: 0.005, initial: 0.02, unit: 'm' },
+    { key: 'mode', label: '正常模序号 n', min: 1, max: 6, step: 1, initial: 2, unit: '', choices: [{ value: 1, label: 'n=1' }, { value: 2, label: 'n=2' }, { value: 3, label: 'n=3' }, { value: 4, label: 'n=4' }, { value: 5, label: 'n=5' }, { value: 6, label: 'n=6' }] },
+  ],
+  animationType: 'standing-wave-string-2d', difficulty: '基础',
+  examples: [{ prompt: 'L=1 m、T=40 N、μ=0.01 kg/m、n=2 时，v、λ₂、f₂ 和腹最大振幅分别如何表示？', answer: 'v≈63.25 m/s；λ₂=1 m；f₂≈63.25 Hz；腹最大振幅=2A', explanation: 'v=√(40/0.01)=√4000≈63.25 m/s；λ₂=2L/2=1 m，f₂=v/λ₂；叠加式前的 2A 说明腹最大振幅是行波振幅 A 的两倍。' }],
+  exercises: [
+    { id: 'senior-standing-wave-string-1', prompt: '固定弦长和线密度时，张力 T 增大 4 倍，波速 v 变为原来的多少倍？', answer: '2', explanation: 'v=√(T/μ)，所以 v₂/v₁=√4=2。' },
+    { id: 'senior-standing-wave-string-2', prompt: 'L=1 m 的第 3 模有多少个节点（包括两个固定端）和多少个腹点？', answer: '4 个节点；3 个腹点', explanation: '第 n 模有 n+1 个节点和 n 个腹点，因此 n=3 时分别为 4 和 3。' },
+    { id: 'senior-standing-wave-string-3', prompt: '若每个行波振幅 A=0.020 m，驻波腹的最大振幅是多少米？', answer: '0.040', explanation: '驻波表达式的系数是 2A，所以腹最大振幅为 2×0.020=0.040 m。' },
+  ],
+  relatedTopics: ['senior-simple-harmonic-motion', 'senior-simple-harmonic-energy'], curriculumTags: ['机械波', '驻波', '正常模', '节点', '腹点', '固定端'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.6 Standing Waves and Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance', note: '核对两端固定弦的正常模、节点、腹点与波长关系；本专题另结合边界条件推导公式，并明确不讨论受迫共振响应曲线。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic].map((topic) => TopicSchema.parse(topic));

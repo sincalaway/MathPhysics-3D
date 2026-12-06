@@ -15,7 +15,7 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页计数为120，专题存在且保持草稿未审核', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('142');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('143');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '双曲线焦点—准线距离比与离心率', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

@@ -3,8 +3,8 @@ const url = '/#/topic/senior-damped-harmonic-motion';
 
 test('目录和阻尼专题默认状态', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('142');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('13');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('143');
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('14');
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '一维水平弹簧—质点线性阻尼运动' }).click();
   await expect(page.getByRole('heading', { name: '一维水平弹簧—质点线性阻尼运动', level: 1 })).toBeVisible();
   await expect(page.getByTestId('damped-harmonic-readouts')).toContainText('无阻尼退化');
