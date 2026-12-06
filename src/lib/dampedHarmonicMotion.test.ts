@@ -47,6 +47,12 @@ describe('阻尼简谐运动解析模型', () => {
     expect(state.positionM).toBeLessThan(1e-8);
     expect(Number.isFinite(state.velocityMPerS)).toBe(true);
   });
+  it('极强过阻尼的缓慢根避免相消而保持正确的长时间衰减', () => {
+    const state = dampedHarmonicMotionState(0.05, 1, 40, 2e9, 1, 5e7);
+    expect(state.regime).toBe('overdamped');
+    expect(state.positionM).toBeCloseTo(0.05 / Math.E, 10);
+    expect(state.velocityMPerS).toBeLessThan(0);
+  });
   it('阻尼系统机械能随时间不增加，且 c=0 时保持不变', () => {
     const energy = (c: number, progress: number) => {
       const s = dampedHarmonicMotionState(0.05, 1, 40, c, progress);

@@ -175,6 +175,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
                   />
                   <span className="range-endpoints"><small>{numberText(parameter.min)}</small><small>{numberText(parameter.max)} {parameter.unit}</small></span>
                   {topic.animationType === 'damped-harmonic-motion-2d' && parameter.key === 'dampingCoefficientNsPerM' && <button type="button" className="parameter-choice-button" onClick={() => setParams((current) => ({ ...current, dampingCoefficientNsPerM: 2 * Math.sqrt((current.massKg ?? 1) * (current.springConstantNPerM ?? 40)) }))}>设为精确临界值 c₍crit₎</button>}
+                  {topic.animationType === 'damped-harmonic-motion-2d' && parameter.key === 'dampingCoefficientNsPerM' && <small>显示值经四舍五入；临界按钮使用未按显示位数取整的浮点计算值。</small>}
                 </>
               )}
               </div>

@@ -479,7 +479,7 @@ const dampedHarmonicMotionTopic: Topic = {
     { key: 'amplitudeM', label: '初位移 A（演示范围）', min: 0, max: 0.1, step: 0.01, initial: 0.05, unit: 'm' },
     { key: 'massKg', label: '质量 m', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'kg' },
     { key: 'springConstantNPerM', label: '劲度系数 k', min: 10, max: 80, step: 1, initial: 40, unit: 'N/m' },
-    { key: 'dampingCoefficientNsPerM', label: '阻尼系数 c（分类随 m、k 动态更新）', min: 0, max: 24, step: 0.000001, initial: 0, unit: 'N·s/m' },
+    { key: 'dampingCoefficientNsPerM', label: '阻尼系数 c（分类随 m、k 动态更新）', min: 0, max: 26, step: 0.000001, initial: 0, unit: 'N·s/m' },
   ],
   animationType: 'damped-harmonic-motion-2d', difficulty: '进阶',
   examples: [{ prompt: 'A=0.05 m、m=1 kg、k=40 N/m 时，c=0、c=4、c=c₍crit₎、c=20 分别属于哪种状态？', answer: '无阻尼、欠阻尼、临界阻尼、过阻尼', explanation: 'c₍crit₎=2√(1×40)=12.649110640673518… N·s/m；临界状态应使用精确计算值，四舍五入的 12.649 只是欠阻尼。' }],

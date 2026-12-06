@@ -69,12 +69,13 @@ export function dampedHarmonicMotionState(amplitudeM: number, massKg: number, sp
       const z = rootGap * timeS;
       // Equivalent to e^(-γt)[cosh(qt)+(γt)sinhc(qt)], but written with
       // bounded exponentials to avoid overflow for very large finite inputs.
-      const fast = Math.exp((-dampingRatePerS + rootGap) * timeS);
-      const slow = Math.exp((-dampingRatePerS - rootGap) * timeS);
       if (Math.abs(z) < 1e-4) {
-        positionM = amplitudeM * decay * (1 + dampingRatePerS * timeS * sinhc(z));
+        positionM = amplitudeM * decay * (Math.cosh(z) + dampingRatePerS * timeS * sinhc(z));
         velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS ** 2 * timeS * decay * sinhc(z);
       } else {
+        // Rationalized slow root avoids cancellation for large damping.
+        const fast = Math.exp((-(naturalAngularFrequencyRadPerS ** 2) / (dampingRatePerS + rootGap)) * timeS);
+        const slow = Math.exp((-dampingRatePerS - rootGap) * timeS);
         positionM = amplitudeM * (0.5 * (fast + slow) + 0.5 * dampingRatePerS * timeS * (fast - slow) / z);
         velocityMPerS = -amplitudeM * naturalAngularFrequencyRadPerS ** 2 * timeS * (fast - slow) / (2 * z);
       }

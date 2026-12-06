@@ -18,6 +18,8 @@ test('连续阻尼滑块与动态精确临界按钮验证零振幅', async ({ pa
   const damping = page.getByRole('slider', { name: /阻尼系数/ });
   await expect(readouts).toContainText('无阻尼退化');
   await damping.fill('4'); await expect(readouts).toContainText('欠阻尼');
+  await page.getByRole('slider', { name: '动画进度' }).fill('0.2');
+  await expect(page.getByTestId('damped-force-arrow')).toHaveAttribute('marker-end', 'url(#damped-force-marker)');
   await damping.fill('20'); await expect(readouts).toContainText('过阻尼');
   await page.getByRole('button', { name: '设为精确临界值 c₍crit₎' }).click();
   await expect(readouts).toContainText('临界阻尼');
@@ -25,14 +27,24 @@ test('连续阻尼滑块与动态精确临界按钮验证零振幅', async ({ pa
   await page.getByRole('slider', { name: '劲度系数 k' }).fill('18');
   await page.getByRole('button', { name: '设为精确临界值 c₍crit₎' }).click();
   await expect(readouts).toContainText('临界阻尼');
+  await page.getByRole('slider', { name: '劲度系数 k' }).fill('80');
+  await page.getByRole('button', { name: '设为精确临界值 c₍crit₎' }).click();
+  await expect(readouts).toContainText('临界阻尼');
+  expect(Number(await damping.inputValue())).toBeGreaterThan(25);
+  expect(Number(await damping.inputValue())).toBeLessThanOrEqual(26);
   await page.getByRole('slider', { name: /初位移/ }).fill('0');
   await expect(readouts).toContainText('0.000 m · 0');
 });
 
 test('时间端点、播放重置和键盘横向浏览可访问', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 }); await page.goto(url);
-  const progress = page.getByRole('slider', { name: '动画进度' }); await progress.fill('1'); await progress.dispatchEvent('input');
+  const progress = page.getByRole('slider', { name: '动画进度' }); await progress.fill('0.95');
+  await page.getByRole('button', { name: '播放动画' }).click();
+  await expect(progress).toHaveValue('1', { timeout: 5000 });
+  await expect(page.getByRole('button', { name: '播放动画' })).toBeVisible();
   await expect(readouts(page)).toContainText('100%');
+  await page.getByRole('button', { name: '播放动画' }).click();
+  await expect.poll(async () => Number(await progress.inputValue())).toBeLessThan(1);
   await page.getByRole('button', { name: '重置动画和参数' }).click(); await expect(progress).toHaveValue('0');
   const stage = page.getByRole('region', { name: /线性阻尼运动图/ }); await stage.focus(); const before = await stage.evaluate((el) => el.scrollLeft); await page.keyboard.press('ArrowRight');
   await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBeGreaterThan(before);
