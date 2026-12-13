@@ -1,7 +1,13 @@
-## 本地验证完成、Production 待部署：全局课程三级导航（2026-12-13）
+## 已发布 Production：全局课程三级导航（2026-12-13）
 全局导航新增“课程目录”，按学段与学科 → 完整课程章节路径 → 专题知识点组织当前 154 个专题。保留原首页课程入口；章节原有多段路径完整显示，不把不同子章节截短合并。支持按需渲染、键盘操作、Escape 关闭并恢复焦点、点击外部或打开专题后收起；收起学段时清除该学段的章节展开状态。首页高中物理计数改由数据动态生成，当前为 25 项。课程章节、年级和教材映射仍以各主题说明及人工审核为准。
 最终严格 TypeScript 检查通过；完整 Vitest **295 文件、1687 项通过**；根路径 Production 构建成功，仍有超过 500 kB 的代码分块警告；最终根路径生产预览 Chromium 全站 **662 项通过、0 失败**（3 workers，无重试），包含 320 px 模拟窄屏、完整章节、键盘收起重开与 Escape 焦点恢复。320 px 为桌面视口模拟，不代表真实触控或读屏验收。开发服务器使用共享 node_modules 符号链接时曾出现 Vite 字体 allow-list 提示；Production 构建和生产预览不依赖该开发服务器。
-Cloudflare Production 已准备 227 文件构建包，但正式部署及线上核验将在发布后另行记录；先前未部署的 RC 电路主题也包含在此次构建中。
+**Production 发布与线上核验**：源码提交 `1d3d362f5c9b8d8cfb530b38adf45b1187d75da8` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production / main 部署 `0c09effa-ff9f-4064-a481-bbee7d7124d8` 状态 `success`，共 227 个文件上传成功；ZIP SHA-256 `23062d8061fce54262254bafcad4c77bad3bfc3a7dac33fcb27dfbb3c7d85669`，与本地 `dist` 逐文件一致。直接上传元数据不证明源代码提交，分别记录提交与资源字节核验。本次构建同时包含先前未确认发布的 RC 电路专题。
+正式站 https://mathphysics-3d.pages.dev 与实际部署别名 https://0c09effa.mathphysics-3d.pages.dev 的菜单及 RC 专项 Chromium 测试各 **6 通过、0 失败**，1 worker、无重试、退出码 0；覆盖专题深链、320px 视口、完整章节、键盘交互、RC 默认数值及参数复位。两个域名各自首页、入口 JS 和 RC 动画 JS 共六次 GET 全部 HTTP 200、curl 退出码 0，SHA-256 与本地构建一致且逐字节匹配：
+- 首页：`9a9ef9726d1cb0b8bb1c8b14a1e8d21d1013b5c8097bf1f58d32057befa6bc2b`
+- `assets/index-C1LfkOQK.js`：`d1fa0614e224bcf4940dd401f16740e8309cd55622098b1dea9877cc5f53c8df`
+- `assets/SeniorRcChargingAnimation-EO6R5sgM.js`：`90f68c7d35cbab05e54128e547fee300e40944e9e6570bcc909942023c9ad1a8`
+
+
 
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 
