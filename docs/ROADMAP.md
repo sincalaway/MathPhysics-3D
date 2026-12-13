@@ -1,3 +1,9 @@
+## 质量维护：集中浏览器测试目录数量基准（2026-12-13）
+
+将 87 个端到端测试文件中 99 处专题总数、高中物理数量断言改为引用 `e2e/test-baselines.ts` 的两个显式静态基准；今后新增专题时可集中更新，仍独立于运行时数据，避免由被测页面推导预期。逆向还原比对 87 个测试文件，除基准引用及等值替换外无其他差异；物理参数、公式和应用运行时代码未改动。旧 RC 发布阻塞记录标明为历史，保留其时证据。
+
+严格 TypeScript 通过；完整 Vitest **297 文件、1694 项通过**；`VITE_BASE_PATH=/ npm run build` 通过，仍有大于 500 kB 的分块警告；最终生产预览 Chromium 全站 **665 项通过、0 失败**（3 workers、无重试、退出码 0）。本批仅修改测试与文档，重新构建的 228 个文件与已发布光电效应 Production 包逐文件一致，故既有正式部署及两域名线上核验仍对应本批应用字节，无需重复上传相同产物。
+
 ## 已发布 Production 草稿批次：单色光的光电效应（2026-12-13）
 新增高中物理草稿 `senior-photoelectric-effect` 和专属 SVG 示意 `photoelectric-effect-2d`，限定单色光照射单一金属的单光子能量收支：`E=hf=hc/λ`、`f₀=φ/h`、`λ₀=hc/φ`、有发射时 `Kmax=E−φ`、`eVs=Kmax`。波长超阈值时不发射，最大初动能和截止电压均不适用；理想临界处均为零。参数为 φ=1.5…6.5 eV、λ=180…800 nm；默认 2.46 eV、400 nm，E≈3.0996 eV、λ₀≈504.0008 nm、Kmax≈0.6396 eV、Vs≈0.6396 V。图示进度是讲解步骤，不表示真实时间或尺度；不模拟光强、光电流、多光子过程或真实器件。来源：[OpenStax University Physics 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)、[IOP Spark Episode 502](https://spark.iop.org/episode-502-photoelectric-effect)。
 保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、教材映射和真实手机触控及读屏验收尚未完成。新增后运行时专题 155 项、高中物理 26 项，结构化索引 155/155。独立审查收紧专项读数定位；严格 TypeScript 检查通过；完整 Vitest **297 文件、1694 项通过**；`VITE_BASE_PATH=/` 构建成功（保留大于 500 kB 的分块警告）；生产预览完整 Chromium **665 项通过**（3 workers、无重试、退出码 0），含 390px 桌面视口模拟、键盘、参数和练习。首轮完整 Vitest 因旧计数断言 2 失败；更新计数后重跑通过。首轮完整 Chromium 为 664 通过、1 失败，原因是单摆详情旧总数断言；修复后最终全量重跑通过。开发服务的外部依赖字体 allow-list 提示未用于生产构建验证。
@@ -18,7 +24,9 @@
 
 
 
-## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
+## 历史记录：理想 RC 电路本地验证与当时的部署状态（2026-12-13）
+
+**当前状态**：RC 专题随后随上述全局课程三级导航批次发布至 Production，光电效应批次的正式域名及实际部署别名专项测试也覆盖了 RC。下方“待部署”及续查为当时记录，保留以反映历史状态。
 
 新增高中物理专题 `senior-rc-charging` 与动画 `senior-rc-charging-2d`。严格限于理想单电源、固定正电阻 R、固定正电容 C，从 `Vc(0)=q(0)=0` 开始的串联充电：`τ=RC`、`q=Cε(1−e^(−t/τ))`、`Vc=ε(1−e^(−t/τ))`、`I=(ε/R)e^(−t/τ)`、`Vr=εe^(−t/τ)`，满足 `Vc+Vr=ε`。进度 `p∈[0,1]` 映射 `t=5τp`，显示物理时间及 τ；5τ 仅达约 99.326%，不标为完全充满，初始电流为 `ε/R`。参数范围 R=100…10000 Ω、C=0.1…10 mF、电源 ε=1…24 V；默认 R=1000 Ω、C=1 mF、ε=10 V，τ=1 s。1τ 时 Vc≈6.321 V、I≈3.679 mA、Vr≈3.679 V；5τ 时 Vc≈9.933 V。模型排除放电、交流、非理想器件、内阻、漏电、寄生参数及其他网络拓扑。SVG 已修正为电源正端→电阻→电容→负端的单一串联路径，无旁路短接，充电填充限制在电容极板内。依据 [OpenStax University Physics Volume 2 §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 与 [UC Davis Physics 9C §3.5 RC Circuits](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。
 
@@ -32,7 +40,7 @@
 **2026-12-13 续查**：远端 `main` 与本地 `fe968ee1e70e57f3237d3d258c73638e557960cb` 一致；基于该提交重新执行 `VITE_BASE_PATH=/ npm run build` 成功，既有 RC 上传包与新构建的 227 个文件逐文件字节一致。新构建 SHA-256：`index.html` 为 `89795d1b747ef7df58e236ec50f14a5e1c3419b2f5a18ce41adfcdf1f020bcda`；`assets/index-DDWIPR3R.js` 为 `b7029ff38d3b2a23665f4f1c3a8578f832ea63361bc869e87217161f9428f1ab`；`assets/SeniorRcChargingAnimation-Bt1LxNn6.js` 为 `15d5dbaaeba018be8130cc61d292fa07d7d8073c6195340538c62f6c2df4215e`。已登录项目页重开仍停留 Loading；Wrangler 的过期认证令牌因认证服务不可达无法刷新，当前环境访问 Cloudflare API 和正式站连接超时。独立网页提取读取正式站首页显示旧版 153 个专题、高中物理 24 个；其不替代部署记录或浏览器专题核验。RC Production 仍未确认，部署 ID、正式域名和本批部署别名的线上 Chromium、HTTP 与资源字节核验仍待完成。
 **2026-12-13 11:30 续查**：公开仓库仍为 `sincalaway/MathPhysics-3D`，默认分支 `main`，实查远端当时指向 `f8bf694e16a558f25406e3f2ef31851215f91d05`；对应 RC 本地构建的首页、入口 JS 和 RC 动画 JS SHA-256 与上一轮记录一致。当前环境直接请求正式站、Cloudflare API 与控制台均在 TLS 握手超时（curl 退出码 28）；项目页刷新仍未加载出部署列表。另一路独立网页提取显示正式首页仍为 153 个结构化专题、高中物理 24 个，不能当作本批部署记录或线上浏览器测试。尚未确认 RC Production 部署，正式域名与本批部署别名的 Chromium 专项及资源 HTTP/SHA-256/逐字节核验仍待完成。
 
-下一候选专题：光电效应，拟仅研究单色光照射单一金属的单光子能量收支、阈频/阈波长和反向截止电压，不延伸到光伏器件或多光子过程；此为待检索分阶段实现候选，并非已经实现。参考候选来源：[OpenStax College Physics 2e §29.2](https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect) 与 [OpenStax University Physics Volume 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)。
+当时的下一候选专题：光电效应，拟仅研究单色光照射单一金属的单光子能量收支、阈频/阈波长和反向截止电压，不延伸到光伏器件或多光子过程；此候选随后已实现并发布，见本文件顶部光电效应批次。参考候选来源：[OpenStax College Physics 2e §29.2](https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect) 与 [OpenStax University Physics Volume 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)。
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
 新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。

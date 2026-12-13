@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-successive-percent-change';
 const title = '连续两次百分比变化';
@@ -13,7 +14,7 @@ test('首页显示 96 条/28 条并可进入连续百分比变化详情', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('28');
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

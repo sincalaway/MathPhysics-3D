@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const title = '竖直上抛：最高点返回抛出高度';
 const topicPath = '/#/topic/junior-vertical-upward-descent';
@@ -12,7 +13,7 @@ async function expectNoPageOverflow(page: import('@playwright/test').Page, width
 test('首页显示 112 条知识点和 44 项初中物理，可从目录进入独立的下降草稿', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '初中物理首批' }).locator('strong')).toHaveText('44');
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-square-pyramid-insphere';
 const title = '正四棱锥的内切球';
@@ -36,7 +37,7 @@ test.describe('square pyramid insphere', () => {
   test('首页入口、草稿状态、公式和默认数值可见', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+    await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
     await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
     const link = page.getByRole('link', { name: title }).first();
     await expect(link).toBeVisible();

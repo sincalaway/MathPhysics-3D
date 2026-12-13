@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-hypergeometric-urn-red-count-variance';
 const stageFor = (page: Page) => page.getByTestId('hypergeometric-variance-stage');
 
 test('首页计数、方差主题、草稿状态与数学来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '无放回抽球红球数的方差与标准差', level: 1 })).toBeVisible();

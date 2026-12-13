@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-die-expected-value';
 const readout = (page: Page) => page.locator('.fair-die-expected-readout');
@@ -13,7 +14,7 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页统计为 124 条主题和 40 条高中数学，新主题可打开且标为草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '离散随机变量的期望值：公平六面骰', level: 1 })).toBeVisible();

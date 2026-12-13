@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-map-scale';
 const title = '比例尺：地图距离与实际距离';
@@ -7,7 +8,7 @@ const parameter = (page: import('@playwright/test').Page, key: string) => page.l
 test('比例尺主题可从目录打开，比例含义、单位换算和动画读数随参数更新', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('28');
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-map-scale$/);

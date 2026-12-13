@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-simple-bar-chart';
 const title = '简单条形统计图：分类数据的数量比较';
@@ -9,7 +10,7 @@ test('首页计数更新，并可进入单条形图草稿主题', async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('28');
   const topicLink = page.getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();

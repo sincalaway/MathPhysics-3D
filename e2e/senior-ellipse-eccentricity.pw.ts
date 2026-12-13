@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-ellipse-eccentricity';
 const stageFor = (page: Page) => page.getByTestId('ellipse-eccentricity-stage');
 
 test('首页计数、椭圆离心率主题、草稿状态与教材来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '椭圆离心率与扁圆程度', level: 1 })).toBeVisible();

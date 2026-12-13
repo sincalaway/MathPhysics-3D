@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT, SENIOR_PHYSICS_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/senior-elastic-collision-1d';
 const title = '动量与动能守恒：一维理想弹性碰撞';
@@ -8,9 +9,9 @@ test('首页显示 150 条记录、21 条高中物理，并可进入弹性碰撞
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('26');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批26项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText(String(SENIOR_PHYSICS_TOPIC_COUNT));
+  await expect(page.locator('#senior-physics-catalog')).toContainText(`高中物理 · 首批${SENIOR_PHYSICS_TOPIC_COUNT}项`);
   const topicLink = page.locator('#senior-physics-catalog').getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();

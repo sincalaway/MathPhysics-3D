@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/junior-archimedes-buoyancy';
 const title = '浮力与阿基米德原理';
@@ -9,7 +10,7 @@ const progress = (page: import('@playwright/test').Page) => page.getByRole('slid
 test('首页显示 112 条知识点，初中物理四十四项中可进入浮力主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();

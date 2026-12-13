@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-parabola-standard-form';
 const readout = (page: Page) => page.locator('.parabola-standard-readout');
@@ -13,7 +14,7 @@ async function tabUntilFocused(page: Page, target: Locator): Promise<void> {
 
 test('首页计数更新到 96 条且能进入抛物线标准方程草稿', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '抛物线标准方程与焦点', level: 1 })).toBeVisible();
   await expect(page.getByText('草稿 · 尚未学科审核')).toBeVisible();

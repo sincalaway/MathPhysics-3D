@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-geometric-first-head';
 const stageFor = (page: Page) => page.getByTestId('geometric-first-head-stage');
 
 test('首页计数、首次正面几何分布主题、草稿状态与来源可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
   await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('53');
   await page.goto(topicUrl);
   await expect(page.getByRole('heading', { name: '公平硬币首次出现正面所需抛掷次数的几何分布', level: 1 })).toBeVisible();

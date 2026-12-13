@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 test('三级课程目录可从学段学科进入章节与专题详情', async ({ page }) => {
   await page.goto('/');
   const menu = page.locator('.course-catalog-menu');
   await menu.getByText('课程目录', { exact: true }).click();
   await expect(menu).toContainText('按层级浏览课程');
-  await expect(menu).toContainText('155 项');
+  await expect(menu).toContainText(`${COURSE_TOTAL_COUNT} 项`);
 
   await menu.getByText('高中物理', { exact: true }).click();
   await menu.getByText('直流电路 · 电容器充电', { exact: true }).click();

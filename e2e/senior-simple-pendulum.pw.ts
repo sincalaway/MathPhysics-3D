@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { COURSE_TOTAL_COUNT, SENIOR_PHYSICS_TOPIC_COUNT } from './test-baselines';
 
 const url = '/#/topic/senior-simple-pendulum';
 
@@ -6,13 +7,13 @@ test('首页总数、目录数量与单摆详情入口', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('155');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('26');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批26项');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText(String(SENIOR_PHYSICS_TOPIC_COUNT));
+  await expect(page.locator('#senior-physics-catalog')).toContainText(`高中物理 · 首批${SENIOR_PHYSICS_TOPIC_COUNT}项`);
   await page.locator('#senior-physics-catalog').getByRole('link', { name: '理想小角度单摆' }).click();
 
   await expect(page.getByRole('heading', { name: '理想小角度单摆', level: 1 })).toBeVisible();
-  await expect(page.getByText('当前目录共 155 条演示知识点')).toBeVisible();
+  await expect(page.getByText(`当前目录共 ${COURSE_TOTAL_COUNT} 条演示知识点`)).toBeVisible();
 });
 
 test('默认读数、四个关键相位与循环端点', async ({ page }) => {
