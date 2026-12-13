@@ -1000,4 +1000,45 @@ const seniorParallelPlateCapacitorTopic: Topic = {
     { label:'OpenStax《University Physics Volume 2》§8.3 Energy Stored in a Capacitor',url:'https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor',note:'电容器储能公式。'},
   ], reviewStatus:'draft', lastReviewed:null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic].map((topic) => TopicSchema.parse(topic));
+const seniorRcChargingTopic: Topic = {
+  id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
+  formulaLatex: String.raw`\tau=RC,\quad q=C\varepsilon(1-e^{-t/\tau}),\quad V_C=\varepsilon(1-e^{-t/\tau}),\quad I=\frac{\varepsilon}{R}e^{-t/\tau},\quad V_R=\varepsilon e^{-t/\tau},\quad V_C+V_R=\varepsilon`,
+  summary: '在固定正直流电源、单电阻和单电容的理想串联 RC 电路中，观察从零初始电荷开始的充电瞬态。',
+  variables: [
+    { symbol: 'ε', name: '固定正直流电源电动势', unit: 'V；ε>0' }, { symbol: 'R', name: '串联电阻', unit: 'Ω；R>0' },
+    { symbol: 'C', name: '电容', unit: 'F；C>0' }, { symbol: 'τ', name: '时间常数 RC', unit: 's' },
+    { symbol: 't', name: '接通后的物理时间', unit: 's；0≤t≤5τ' }, { symbol: 'q、Vc、I、Vr', name: '电容电荷、电压、电流和电阻电压', unit: 'C、V、A、V' },
+  ],
+  conditions: [
+    '仅研究理想固定正直流电源 ε>0、单电阻 R>0、单电容 C>0 的串联充电；初始 Vc(0)=0、q(0)=0，电路在 t=0 接通。',
+    'τ=RC；progress∈[0,1] 映射为物理时间 t=5τ·progress，动画范围只到 5τ。5τ 时充电比例 1−e^(−5)≈99.326%，不是数学上的完全充满；初始电流为 ε/R。',
+    'q=Cε(1−e^(−t/τ))、Vc=ε(1−e^(−t/τ))、I=(ε/R)e^(−t/τ)、Vr=εe^(−t/τ)，并满足 Vc+Vr=ε；电流方向按电源正端经 R 流向电容正极。',
+    '不模拟放电、交流、非理想电源或器件、漏电、内阻、寄生参数、串并联网络、开关瞬态以外的网络拓扑或 5τ 后的动画。图形为示意，不按元件尺寸和电流大小缩放。',
+  ],
+  derivation: [
+    '沿电流方向列 KVL：ε=IR+Vc，且 I=dq/dt、Vc=q/C，得到 R dq/dt+q/C=ε。',
+    '令 τ=RC，结合 q(0)=0 解一阶方程，得 q=Cε(1−e^(−t/τ))，再由 Vc=q/C 得电容电压。',
+    '由 I=dq/dt 得 I=(ε/R)e^(−t/τ)；代回 KVL 得 Vr=IR=εe^(−t/τ)，所以 Vc+Vr=ε。',
+  ],
+  parameters: [
+    { key: 'resistanceOhm', label: '电阻 R', min: 100, max: 10000, step: 100, initial: 1000, unit: 'Ω' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.0001, max: 0.01, step: 0.0001, initial: 0.001, unit: 'F' },
+    { key: 'sourceVoltageV', label: '电源 ε', min: 1, max: 24, step: 1, initial: 10, unit: 'V' },
+  ],
+  animationType: 'senior-rc-charging-2d', difficulty: '基础',
+  examples: [{ prompt: 'R=1000 Ω、C=0.001 F、ε=10 V 时，求 τ、初始电流以及 1τ 时的 Vc。', answer: 'τ=1 s；I(0)=0.010 A；Vc(τ)=6.321 V', explanation: 'τ=RC=1 s，I(0)=ε/R=0.010 A；Vc(τ)=ε(1−e⁻¹)=6.321 V。' }],
+  exercises: [
+    { id: 'senior-rc-charging-1', prompt: 'R=1000 Ω、C=0.001 F 时，时间常数 τ 是多少秒？', answer: '1', explanation: 'τ=RC=1000×0.001=1 s。' },
+    { id: 'senior-rc-charging-2', prompt: 'ε=10 V、R=1000 Ω 时，t=0 的初始电流是多少安？', answer: '0.01', explanation: '初始电容电压为零，I(0)=ε/R=10/1000=0.01 A。' },
+    { id: 'senior-rc-charging-3', prompt: '5τ 时电容充电比例约是多少？请输入小数。', answer: '0.99326', explanation: 'q/(Cε)=Vc/ε=1−e⁻⁵≈0.99326，即约 99.326%，不是完全充满。' },
+  ],
+  relatedTopics: ['senior-parallel-plate-capacitor-energy'], curriculumTags: ['直流电路', '电容器', 'RC 电路', '时间常数', '指数充电'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    { label: 'OpenStax《University Physics Volume 2》§10.5 RC Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits', note: '核对理想 RC 充电的时间常数、指数形式、电流和电容电压关系。' },
+    { label: 'Physics LibreTexts《RC Circuits》§3.5', url: 'https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits', note: '核对初始条件、KVL 微分方程和 5τ 近似充满的表述。' },
+    { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
