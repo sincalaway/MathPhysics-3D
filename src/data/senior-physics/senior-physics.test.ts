@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十五个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十六个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -25,6 +25,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-linear-force-work',
       'senior-piecewise-force-work',
       'senior-rough-incline-work',
+      'senior-photoelectric-effect',
       'senior-universal-gravitation-two-point-masses',
       'senior-uniform-magnetic-field-charged-particle',
       'senior-uniform-field-induction',

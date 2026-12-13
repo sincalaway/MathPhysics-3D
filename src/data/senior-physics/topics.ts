@@ -900,6 +900,44 @@ const roughInclineWorkTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§7.2 Kinetic Energy and the Work-Energy Theorem', url: 'https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem', note: '已查阅：净功等于动能变化，摩擦力可做负功并使物体减速；本专题沿斜面分解力后应用。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const photoelectricEffectTopic: Topic = {
+  id: 'senior-photoelectric-effect', title: '光电效应：单色光照射单一金属', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '近代物理 · 光电效应',
+  formulaLatex: String.raw`E=hf=\frac{hc}{\lambda},\quad \lambda_0=\frac{hc}{\phi},\quad f_0=\frac{\phi}{h},\quad K_{\max}=E-\phi,\quad eV_s=K_{\max}`,
+  summary: '在单色光照射单一金属的单光子模型中，比较光子能量与逸出功，判断阈值并求最大初动能和截止电压大小。',
+  variables: [
+    { symbol: 'φ', name: '金属逸出功', unit: 'eV；1.5–6.5 eV' }, { symbol: 'λ', name: '入射单色光波长', unit: 'nm；180–800 nm' },
+    { symbol: 'E、f', name: '单光子能量、频率', unit: 'eV、Hz' }, { symbol: 'λ₀、f₀', name: '阈波长、阈频率', unit: 'nm、Hz' },
+    { symbol: 'Kmax、Vs', name: '最大初动能、截止电压大小', unit: 'eV、V' },
+  ],
+  conditions: [
+    '只研究单色光照射单一金属的单光子能量收支：E=hf=hc/λ；不模拟光强、光电流、电子数量或多光子过程。',
+    '本交互用 φ=1.5–6.5 eV、λ=180–800 nm，默认 φ=2.46 eV、λ=400 nm；h、c 合并常数 hc=1239.841984 eV·nm。',
+    'λ>λ₀（等价于 E<φ）时无光电子，Kmax 和 Vs 均不适用；λ=λ₀ 时理想临界 Kmax=0、Vs=0；阈值判断使用未四舍五入的数值。',
+    'λ<λ₀ 时 Kmax=E−φ，截止电压大小 Vs 的数值等于 Kmax 的 eV 数值；图示只表达收支和方向关系，不暗示真实尺度、时间或光强。',
+  ],
+  derivation: [
+    '单个光子的能量为 E=hf=hc/λ；金属表面至少需要逸出功 φ，阈值满足 hf₀=φ。',
+    '由 f₀=c/λ₀ 得 λ₀=hc/φ；入射频率高于阈频率（或波长短于阈波长）时才可能发射光电子。',
+    '能量守恒给出 hf=φ+Kmax，因此 Kmax=E−φ；截止电压大小满足 eVs=Kmax，使用 eV 表示能量时 Vs 的数值相同。',
+  ],
+  parameters: [
+    { key: 'workFunctionEv', label: '逸出功 φ', min: 1.5, max: 6.5, step: 0.01, initial: 2.46, unit: 'eV' },
+    { key: 'wavelengthNm', label: '单色光波长 λ', min: 180, max: 800, step: 1, initial: 400, unit: 'nm' },
+  ],
+  animationType: 'photoelectric-effect-2d', difficulty: '基础',
+  examples: [{ prompt: '金属逸出功 φ=2.46 eV，单色光 λ=400 nm，求光子能量、阈波长、最大初动能和截止电压大小。', answer: 'E≈3.0996 eV；λ₀≈504.0008 nm；Kmax≈0.6396 eV；Vs≈0.6396 V', explanation: 'E=1239.841984/400≈3.0996 eV；λ₀=1239.841984/2.46≈504.0008 nm；Kmax=E−φ≈0.6396 eV，故 Vs 数值约为 0.6396 V。' }],
+  exercises: [
+    { id: 'senior-photoelectric-effect-1', prompt: 'φ=2.46 eV、λ=400 nm 时，单个光子能量约是多少 eV？保留四位小数。', answer: '3.0996', explanation: 'E=hc/λ=1239.841984/400≈3.0996 eV。' },
+    { id: 'senior-photoelectric-effect-2', prompt: 'φ=2.46 eV 的金属，其阈波长约是多少 nm？保留四位小数。', answer: '504.0008', explanation: 'λ₀=hc/φ=1239.841984/2.46≈504.0008 nm。' },
+    { id: 'senior-photoelectric-effect-3', prompt: 'φ=2.46 eV、λ=800 nm 时是否发射光电子？若不发射，Kmax 和 Vs 应如何填写？', answer: '不发射；Kmax 和 Vs 不适用', explanation: '800 nm 大于阈波长约 504.0008 nm，E<φ，因此无光电子，Kmax 与截止电压均不适用。' },
+  ],
+  relatedTopics: ['senior-uniform-electric-potential'], curriculumTags: ['近代物理', '光电效应', '光子', '阈值', '能量守恒'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 3》§6.2 Photoelectric Effect', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect', note: '核对光电效应阈频率、逸出功、光电子最大初动能和截止电压的能量关系。' },
+    { label: 'IOP Spark：Episode 502 Photoelectric Effect', url: 'https://spark.iop.org/episode-502-photoelectric-effect', note: '核对高中演示语境下阈频率、波长与最大初动能的概念边界。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const universalGravitationTopic: Topic = {
   id: 'senior-universal-gravitation-two-point-masses', title: '两个点质量之间的牛顿万有引力', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '力学 · 万有引力',
@@ -1041,4 +1079,4 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));

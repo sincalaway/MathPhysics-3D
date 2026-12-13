@@ -154,6 +154,7 @@
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
 | `senior-rough-incline-work` | 粗糙斜面做功：重力与摩擦力的功—能变化 | 高中物理 | `draft` |
+| `senior-photoelectric-effect` | 光电效应：单色光照射单一金属 | 高中物理 | `draft` |
 
 缺失 ID：`senior-two-fair-coin-heads-binomial`、`senior-die-expected-value`、`senior-die-variance-standard-deviation`、`senior-two-fair-dice-sum-distribution`、`senior-two-fair-dice-sum-cumulative`、`senior-two-fair-dice-sum-expected-value`、`senior-two-fair-dice-sum-variance`。
 

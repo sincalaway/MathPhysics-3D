@@ -1,3 +1,8 @@
+## 本地验证完成、Production 待部署：单色光的光电效应（2026-12-13）
+新增高中物理草稿 `senior-photoelectric-effect` 和专属 SVG 示意 `photoelectric-effect-2d`，限定单色光照射单一金属的单光子能量收支：`E=hf=hc/λ`、`f₀=φ/h`、`λ₀=hc/φ`、有发射时 `Kmax=E−φ`、`eVs=Kmax`。波长超阈值时不发射，最大初动能和截止电压均不适用；理想临界处均为零。参数为 φ=1.5…6.5 eV、λ=180…800 nm；默认 2.46 eV、400 nm，E≈3.0996 eV、λ₀≈504.0008 nm、Kmax≈0.6396 eV、Vs≈0.6396 V。图示进度是讲解步骤，不表示真实时间或尺度；不模拟光强、光电流、多光子过程或真实器件。来源：[OpenStax University Physics 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)、[IOP Spark Episode 502](https://spark.iop.org/episode-502-photoelectric-effect)。
+保持 `reviewStatus: 'draft'`、`lastReviewed: null`；人工学科审核、教材映射和真实手机触控及读屏验收尚未完成。新增后运行时专题 155 项、高中物理 26 项，结构化索引 155/155。独立审查收紧专项读数定位；严格 TypeScript 检查通过；完整 Vitest **297 文件、1694 项通过**；`VITE_BASE_PATH=/` 构建成功（保留大于 500 kB 的分块警告）；生产预览完整 Chromium **665 项通过**（3 workers、无重试、退出码 0），含 390px 桌面视口模拟、键盘、参数和练习。首轮完整 Vitest 因旧计数断言 2 失败；更新计数后重跑通过。首轮完整 Chromium 为 664 通过、1 失败，原因是单摆详情旧总数断言；修复后最终全量重跑通过。开发服务的外部依赖字体 allow-list 提示未用于生产构建验证。
+Production 部署待完成，上传包 228 个文件、ZIP SHA-256 `feef2c8ace3b52681782df12355d46a4527a6d5f536309e9ba2a68229f2567d6`，已与 dist 逐文件比对一致。
+
 ## 已发布 Production：全局课程三级导航（2026-12-13）
 全局导航新增“课程目录”，按学段与学科 → 完整课程章节路径 → 专题知识点组织当前 154 个专题。保留原首页课程入口；章节原有多段路径完整显示，不把不同子章节截短合并。支持按需渲染、键盘操作、Escape 关闭并恢复焦点、点击外部或打开专题后收起；收起学段时清除该学段的章节展开状态。首页高中物理计数改由数据动态生成，当前为 25 项。课程章节、年级和教材映射仍以各主题说明及人工审核为准。
 最终严格 TypeScript 检查通过；完整 Vitest **295 文件、1687 项通过**；根路径 Production 构建成功，仍有超过 500 kB 的代码分块警告；最终根路径生产预览 Chromium 全站 **662 项通过、0 失败**（3 workers，无重试），包含 320 px 模拟窄屏、完整章节、键盘收起重开与 Escape 焦点恢复。320 px 为桌面视口模拟，不代表真实触控或读屏验收。开发服务器使用共享 node_modules 符号链接时曾出现 Vite 字体 allow-list 提示；Production 构建和生产预览不依赖该开发服务器。

@@ -1687,3 +1687,24 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .uniform-field-induction-stage .induction-coil { fill: rgba(112,216,192,.08); stroke: #98aabd; stroke-width: 4; }
 .uniform-field-induction-stage .induction-current { fill: none; stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
 @media (max-width: 760px) { .uniform-field-induction-stage .senior-physics-svg { width: max(680px, 100%); } }
+/* Senior physics: single-frequency photoelectric effect draft. */
+.photoelectric-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
+.photoelectric-svg { display: block; width: max(680px, 100%); min-width: 680px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.photoelectric-subtitle, .photoelectric-caption { fill: #91a5b7; font-size: 11px; }
+.photoelectric-draft { fill: #ff907c; font-size: 10px; letter-spacing: 1px; }
+.photoelectric-metal { fill: #668cc7; stroke: #b9d2ff; stroke-width: 2; }
+.photoelectric-label, .photoelectric-small { fill: #b7c8d3; font: 11px 'DM Mono', monospace; }
+.photoelectric-photon-line, .photoelectric-wave { stroke: #edc879; fill: none; stroke-width: 2; }
+#photoelectric-photon-arrow path { fill: #edc879; }
+.photoelectric-electron-line { stroke: #70d8c0; stroke-width: 2.5; }
+#photoelectric-electron-arrow path { fill: #70d8c0; }
+.photoelectric-electron-dot { fill: #70d8c0; stroke: #d1fff3; stroke-width: 1.5; }
+.photoelectric-formula { fill: #70d8c0; font: 600 13px 'DM Mono', monospace; }
+.photoelectric-divider { stroke: #557084; stroke-width: 1; }
+.photoelectric-status { font-size: 12px; font-weight: 600; }
+.photoelectric-status--off { fill: #ff907c; }
+.photoelectric-status--threshold { fill: #edc879; }
+.photoelectric-readouts { grid-template-columns: repeat(3, minmax(130px, 1fr)); }
+.photoelectric-readouts div { border-color: rgba(190,213,239,.1); }
+.photoelectric-readouts strong { font-family: 'DM Mono', monospace; }
+@media (max-width: 600px) { .photoelectric-stage { padding-inline: 8px; } .photoelectric-readouts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } }
