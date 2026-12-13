@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { BookOpen, Moon, Sun } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { CourseNavigation } from './CourseNavigation';
 import { useUIStore } from '../stores/uiStore';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -36,7 +37,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
           <nav className="main-nav" aria-label="主导航">
             <Link to="/" className={location.pathname === '/' ? 'nav-link is-current' : 'nav-link'}>知识库</Link>
-            {location.pathname === '/' ? <a href="#senior-physics-catalog" className="nav-link">高中物理</a> : <Link to="/#senior-physics-catalog" className="nav-link">高中物理</Link>}
+            {location.pathname === '/' ? <a href="#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</a> : <Link to="/#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</Link>}
+            <CourseNavigation />
             <span className="nav-stage">阶段 07 · 质量体验</span>
           </nav>
           <div className="header-actions">

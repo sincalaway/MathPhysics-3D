@@ -1,3 +1,8 @@
+## 本地验证完成、Production 待部署：全局课程三级导航（2026-12-13）
+全局导航新增“课程目录”，按学段与学科 → 完整课程章节路径 → 专题知识点组织当前 154 个专题。保留原首页课程入口；章节原有多段路径完整显示，不把不同子章节截短合并。支持按需渲染、键盘操作、Escape 关闭并恢复焦点、点击外部或打开专题后收起；收起学段时清除该学段的章节展开状态。首页高中物理计数改由数据动态生成，当前为 25 项。课程章节、年级和教材映射仍以各主题说明及人工审核为准。
+最终严格 TypeScript 检查通过；完整 Vitest **295 文件、1687 项通过**；根路径 Production 构建成功，仍有超过 500 kB 的代码分块警告；最终根路径生产预览 Chromium 全站 **662 项通过、0 失败**（3 workers，无重试），包含 320 px 模拟窄屏、完整章节、键盘收起重开与 Escape 焦点恢复。320 px 为桌面视口模拟，不代表真实触控或读屏验收。开发服务器使用共享 node_modules 符号链接时曾出现 Vite 字体 allow-list 提示；Production 构建和生产预览不依赖该开发服务器。
+Cloudflare Production 已准备 227 文件构建包，但正式部署及线上核验将在发布后另行记录；先前未部署的 RC 电路主题也包含在此次构建中。
+
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 
 新增高中物理专题 `senior-rc-charging` 与动画 `senior-rc-charging-2d`。严格限于理想单电源、固定正电阻 R、固定正电容 C，从 `Vc(0)=q(0)=0` 开始的串联充电：`τ=RC`、`q=Cε(1−e^(−t/τ))`、`Vc=ε(1−e^(−t/τ))`、`I=(ε/R)e^(−t/τ)`、`Vr=εe^(−t/τ)`，满足 `Vc+Vr=ε`。进度 `p∈[0,1]` 映射 `t=5τp`，显示物理时间及 τ；5τ 仅达约 99.326%，不标为完全充满，初始电流为 `ε/R`。参数范围 R=100…10000 Ω、C=0.1…10 mF、电源 ε=1…24 V；默认 R=1000 Ω、C=1 mF、ε=10 V，τ=1 s。1τ 时 Vc≈6.321 V、I≈3.679 mA、Vr≈3.679 V；5τ 时 Vc≈9.933 V。模型排除放电、交流、非理想器件、内阻、漏电、寄生参数及其他网络拓扑。SVG 已修正为电源正端→电阻→电容→负端的单一串联路径，无旁路短接，充电填充限制在电容极板内。依据 [OpenStax University Physics Volume 2 §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 与 [UC Davis Physics 9C §3.5 RC Circuits](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。

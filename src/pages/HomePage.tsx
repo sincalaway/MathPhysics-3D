@@ -524,21 +524,21 @@ export function HomePage() {
           <div className="section-heading">
             <div>
               <span className="eyebrow"><span className="eyebrow-line" /> SENIOR PHYSICS · STAGE 06</span>
-              <h2 id="senior-physics-catalog-heading">高中物理 · 首批二十四项</h2>
+              <h2 id="senior-physics-catalog-heading">高中物理 · 首批{seniorPhysicsTopics.length}项</h2>
               <p>本阶段分批实现力学、电场与磁场代表主题；每个主题都有独立数值模型和专属演示。</p>
           </div>
           <span className="result-count">{String(seniorPhysicsTopics.length).padStart(2, '0')} <small>首批</small></span>
         </div>
         <div className="grade-grid senior-scope-grid">
           <article className="grade-card">
-            <div className="grade-card-heading"><strong>本轮首批</strong><span>二十四种专属交互</span></div>
+            <div className="grade-card-heading"><strong>本轮首批</strong><span>{seniorPhysicsTopics.length} 种专属交互</span></div>
             <ul>{seniorPhysicsTopics.map((topic) => <li key={topic.id}>{topic.title}</li>)}</ul>
             <div className="grade-planned"><span>模型边界</span><p>明确坐标正方向、带符号量、运动方向、场区边界及理想化假设。</p></div>
           </article>
           <article className="grade-card">
             <div className="grade-card-heading"><strong>后续阶段六范围</strong><span>规划中，不计入覆盖</span></div>
             <ul><li>天体运动与万有引力、牛顿定律拓展</li><li>静电场拓展与电容器、磁场拓展与电磁感应</li><li>波动、热学与近代物理</li></ul>
-            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的二十四项内容。</p></div>
+            <div className="grade-planned"><span>范围说明</span><p>只列尚待逐项核验的方向；不计入当前已实现的 {seniorPhysicsTopics.length} 项内容。</p></div>
           </article>
         </div>
         <div className="primary-launches">
@@ -547,7 +547,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；二十四条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；分段变力专题在首次 K=0 处截停，不模拟停后再启动或反向运动；万有引力专题只比较两个点质量的静态参数与比例，不模拟时间或轨道；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；{seniorPhysicsTopics.length} 条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；分段变力专题在首次 K=0 处截停，不模拟停后再启动或反向运动；万有引力专题只比较两个点质量的静态参数与比例，不模拟时间或轨道；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">

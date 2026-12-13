@@ -10,7 +10,7 @@ test('首页显示 150 条记录、21 条高中物理，并可进入冲量主题
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('154');
   await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('25');
-  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批二十四项');
+  await expect(page.locator('#senior-physics-catalog')).toContainText('高中物理 · 首批25项');
   const topicLink = page.locator('#senior-physics-catalog').getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();

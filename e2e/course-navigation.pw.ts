@@ -1,0 +1,75 @@
+import { expect, test } from '@playwright/test';
+
+test('三级课程目录可从学段学科进入章节与专题详情', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.locator('.course-catalog-menu');
+  await menu.getByText('课程目录', { exact: true }).click();
+  await expect(menu).toContainText('按层级浏览课程');
+  await expect(menu).toContainText('154 项');
+
+  await menu.getByText('高中物理', { exact: true }).click();
+  await menu.getByText('直流电路 · 电容器充电', { exact: true }).click();
+  await menu.getByRole('link', { name: '理想 RC 电路的电容充电' }).click();
+
+  await expect(page).toHaveURL(/#\/topic\/senior-rc-charging$/);
+  await expect(page.getByRole('heading', { name: '理想 RC 电路的电容充电', level: 1 })).toBeVisible();
+  await expect(menu).not.toHaveAttribute('open');
+});
+
+test('320px 窄屏课程目录面板位于视口内且页面不横向溢出', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  const menu = page.locator('.course-catalog-menu');
+  await menu.getByText('课程目录', { exact: true }).click();
+  const panel = page.locator('.course-catalog-panel');
+  await expect(panel).toBeVisible();
+
+  const bounds = await panel.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  const juniorPhysics = menu.locator('.course-catalog-stage').filter({ hasText: '初中物理' });
+  await juniorPhysics.locator(':scope > summary').click();
+  const firstChapter = juniorPhysics.locator('.course-catalog-chapter > summary').first();
+  await expect(firstChapter).toBeVisible();
+  await firstChapter.click();
+  await expect(juniorPhysics.locator('.course-catalog-chapter a').first()).toBeVisible();
+  await expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('保留完整章节路径，键盘收起并重开学段后章节状态一致', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.locator('.course-catalog-menu');
+  const trigger = menu.locator('.course-catalog-trigger');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+
+  const juniorPhysics = menu.locator('.course-catalog-stage').filter({ hasText: '初中物理' });
+  const stageSummary = juniorPhysics.locator(':scope > summary');
+  await stageSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(juniorPhysics.getByText('力学 · 功与机械能 · 机械功', { exact: true })).toBeVisible();
+  await expect(juniorPhysics.getByText('力学 · 功与机械能 · 功率', { exact: true })).toBeVisible();
+
+  const chapter = juniorPhysics.locator('.course-catalog-chapter').filter({ hasText: '力学 · 功与机械能 · 机械功' });
+  const chapterSummary = chapter.locator(':scope > summary');
+  await chapterSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(chapter).toHaveAttribute('open');
+  await expect(chapter.locator('a').first()).toBeVisible();
+
+  await stageSummary.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(chapter).not.toHaveAttribute('open');
+  await expect(chapter.locator('a')).toHaveCount(0);
+  await chapterSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(chapter).toHaveAttribute('open');
+  await expect(chapter.locator('a').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toHaveAttribute('open');
+  await expect(trigger).toBeFocused();
+});
