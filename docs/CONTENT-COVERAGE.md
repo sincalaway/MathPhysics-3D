@@ -8,7 +8,7 @@
 
 公式来源：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时专题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；主题保持 `draft`、`lastReviewed=null`。完整 Vitest **311 文件、1796/1796 通过**，根路径 Production 预览完整 Chromium **715/715 通过**；LC 专项 **4/4**。真实手机触控、真实读屏验收、中国教材映射和人工学科审核尚未完成。
 
-## 本地验收通过：受迫串联 RLC 正弦稳态与共振（2026-12-19；Production 暂缓至代码批次完成）
+## 已发布 Production 草稿批次：受迫串联 RLC 正弦稳态与共振（2026-12-19）
 
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -16,7 +16,9 @@
 
 限定理想串联 RLC 在外部正弦源下已达到稳态，展示 `X_L=ωL`、`X_C=1/(ωC)`、`Z=√(R²+(X_L−X_C)²)`、`I_rms=V_rms/Z`、`φ=atan2(X_L−X_C,R)`、`cosφ=R/Z`、`P̄=I_rms²R`；共振时 `ω₀=1/√(LC)`、`f₀=1/(2π√(LC))`、`Z=R`、`I_rms=V_rms/R`。默认 `L=10 mH、C=100 μF、R=10 Ω、V_rms=12 V、f/f₀=1`，得 `f₀≈159.155 Hz、X_L=X_C=10 Ω、I_rms=1.2 A、P̄=14.4 W`。低于共振时 `X_C>X_L`、呈容性，电流超前源电压；高于共振时 `X_L>X_C`、呈感性，源电压超前电流。相位动画以 `θ=2πp` 展示一个稳态周期，不模拟接通暂态、自由衰减、非正弦输入、非理想元件或寄生效应。依据：[OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)；自由响应边界参照：[OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
-**本地验收**：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释提示及 **891.51 kB** 长方体 3D 分块警告；窄屏测试为桌面 Chromium 视口模拟，不等同真实手机或读屏验收。本批仅作本地验收，未发布 Cloudflare Pages Production、未进行线上核验或 Turnstile 验证。
+**本地验收**：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释提示及 **891.51 kB** 长方体 3D 分块警告；窄屏测试为桌面 Chromium 视口模拟，不等同真实手机或读屏验收。
+
+**Production 与线上验收**：代码提交 `128937e71182a76736f4a11fcea7dc7dc53fd832` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `fe5ecea2-eb41-4c58-9e38-69921554ddb3` 状态 `success`，上传 242 个文件。正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://fe5ecea2.mathphysics-3d.pages.dev 的专题 Chromium 测试各 **5/5 通过**；两域名的首页、入口及 RLC 动画共六个资源请求均为 HTTP 200，且与构建逐字节一致。上传包与本地 `dist` 逐文件一致，ZIP SHA-256 `fb1e05f84154254be1328ab92cb4acc61a2aa974f2cb3de179031552ffd7a1af`。直接上传元数据不证明源码提交；Turnstile 安全验证按要求留到最后。
 
 ## 本地验收通过：欠阻尼串联 RLC 电路的自由振荡（2026-12-19；Production 暂缓至代码批次完成）
 

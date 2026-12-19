@@ -8,7 +8,11 @@
 
 新增高中物理专题 `senior-series-rlc-resonance` 与专属懒加载 SVG 动画，限定理想串联 RLC 在外部正弦源下已达到稳定周期响应的频域模型。展示 `X_L=ωL`、`X_C=1/(ωC)`、`Z=√(R²+(X_L−X_C)²)`、`I_rms=V_rms/Z`、`φ=atan2(X_L−X_C,R)`、`cosφ=R/Z` 与平均有功功率 `P̄=I_rms²R`；共振时 `ω₀=1/√(LC)`、`f₀=1/(2π√(LC))`、`Z=R`、`I_rms=V_rms/R`。默认 `L=10 mH、C=100 μF、R=10 Ω、V_rms=12 V、f/f₀=1`，得 `f₀≈159.155 Hz、X_L=X_C=10 Ω、I_rms=1.2 A、P̄=14.4 W`。低于共振频率时 `X_C>X_L` 呈容性，高于共振频率时 `X_L>X_C` 呈感性；正相位为感性（源电压超前电流），负相位为容性（电流超前源电压）。动画相位 `θ=2πp` 只覆盖一个稳态周期，不模拟接通暂态。公式来源：[OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)；自由响应边界参照 [OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。
 
-本地验收：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释位置提示和 **891.51 kB** 长方体 3D 分块警告。窄屏为桌面 Chromium 模拟，不等同真实手机触控或读屏验收；主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。按用户要求，Cloudflare Pages Production 发布、线上核验与 Turnstile 安全验证留待代码批次完成后处理。
+本地验收：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释位置提示和 **891.51 kB** 长方体 3D 分块警告。窄屏为桌面 Chromium 模拟，不等同真实手机触控或读屏验收；主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+**Production 发布与线上核验**：源码提交 `128937e71182a76736f4a11fcea7dc7dc53fd832` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production / main 部署 `fe5ecea2-eb41-4c58-9e38-69921554ddb3` 状态 `success`，242 个文件上传成功。直接上传 ZIP 的 SHA-256 为 `fb1e05f84154254be1328ab92cb4acc61a2aa974f2cb3de179031552ffd7a1af`，文件集及内容逐个与该提交构建的 `dist` 一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://fe5ecea2.mathphysics-3d.pages.dev 的 RLC 共振专题 Chromium 测试各 **5/5 通过**（1 worker、无重试、退出码 0）。两域名各三个资源共六次 GET 均 HTTP 200，且与本地构建逐字节一致：`index.html` SHA-256 `6e7918faa19a64d1a8426c0f9ea85ee43417fcd59597cc47d5c40d84fbd56d6e`；`assets/index-DLdWeiZU.js` 为 `add706bf9ced5fdfed0e5192d01c0ee6f2b8d0bb163e901f4c77607f0bb00f23`；`assets/SeniorSeriesRlcResonanceAnimation-D43JbtZQ.js` 为 `39ec2f41a49813d5260b8f6950933976d5fc2ba9629e781f82522b2d2a6ed476`。Turnstile 安全验证按要求留到最后。
 
 ## 已完成代码批次：理想变压器的匝数比与电压、电流关系（2026-12-19）
 
