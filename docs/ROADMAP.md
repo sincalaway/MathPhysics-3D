@@ -4,6 +4,15 @@
 
 索引检查、严格 TypeScript 和根路径生产构建通过；完整 Vitest **299 文件、1697 项通过**，随后将冲量专题异步 KaTeX 断言进一步限定到核心公式卡，`App.test.tsx` 单独 **17 项通过**。首次完整单测因该断言未等待异步公式而有 1 项失败，修正等待后重跑全过。最终生产预览 Chromium 目录与懒加载专项 **15 项通过**，全站 **677 项通过、0 失败**（3 workers、无重试，退出码 0）；覆盖 320、470、760、950、1280px 的深浅主题、章节文字尺寸、触控区域、目录滚动和键盘关闭。视口测试为桌面浏览器模拟，不等同真实手机或读屏验收。此前一次全站回归中，审阅时的另一次构建覆盖了正在测试的 `dist` 并更改资源基路径，该轮退出码 130，不作为验收；恢复根路径构建后重跑得到上述结果。
 
+**Production 发布与线上核验**：构建源码提交 `0fa054a974eebcd31761326e2ede99f1da63385a` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端；Cloudflare Pages `mathphysics-3d` Production / main 部署 `3e0eea66-66e3-418f-b425-eec1ea18e379` 状态 `success`，234 个文件上传成功。直接上传 ZIP 的 SHA-256 为 `316aa47feefa5b890c13e58ec07f54821f72fa5d20d62cb5819360aa3e0334e4`，文件集及内容逐个与本地 `dist` 一致；直接上传元数据不证明源码提交，构建提交与线上资源字节分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和实际部署别名 https://3e0eea66.mathphysics-3d.pages.dev 的三级目录及数据分块 Chromium 专项最终各 **15 通过、0 失败**（1 worker、无重试、退出码 0）。部署别名首轮为 13 通过、2 超时：一项在页面加载时超时，另一项等待目录控件超时；随后单独重跑 15 项全部通过。两域名各五个资源共十次 GET 均 HTTP 200、与本地构建逐字节一致；SHA-256：
+- `index.html`：`4983328fb6f089db3ba73a16c6815b458fd0e41e34eaa3aac29aad10ebad5196`
+- `assets/index-BPPYUwiM.js`：`d6403c13212c1a411081b4dbe127368969e70b0f900720bcc3ee9e2e309cf3cd`
+- `assets/index-DEG0LHPy.css`：`f71a29c158cba214ec884772f1fc6be779c97bc4c97c9d070d57e2aa609f2c8d`
+- `assets/TopicPage-D0VY3Blt.js`：`572415fb73c8b510fe8f17eb67580015f9bfa521eab9213cfaf18bd1c64d637c`
+- `assets/topics-DVLPvBN1.js`：`2253ca4b59fe7a38c97020113e0eed3660bf60db48a93675f425ad53769df842`
+
 ## 阶段七：首屏轻量主题索引（2026-12-19）
 
 首页卡片、搜索筛选与全局三级课程目录改用由完整主题数据投影的 155 条轻量索引；完整主题数据继续随详情页按需加载。搜索文本保留原有标题、章节、年级、摘要、公式、学科、教材版本、变量和课程标签，自动化测试对照完整数据检查映射、唯一 ID、搜索命中及顺序。主题数据更新后运行 `npm run generate:topic-index`，并以 `npm run check:topic-index` 检查生成文件是否过期。
