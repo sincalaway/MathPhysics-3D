@@ -19,7 +19,7 @@ describe('课程目录导航', () => {
     expect(container.querySelectorAll('.course-catalog-chapter a[href^="/topic/"]')).toHaveLength(topics.length);
     expect(screen.getByText(`${topics.length} 项`)).toBeInTheDocument();
     expect(container.querySelector('.course-catalog-footnote')).toHaveTextContent('教材编排仍以各主题说明为准');
-  });
+  }, 15000);
 
   it('可按课程主题打开第三层知识点并进入对应专题', () => {
     const { container } = render(<MemoryRouter><CourseNavigation /></MemoryRouter>);

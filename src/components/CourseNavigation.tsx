@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, GraduationCap, Layers3, ListTree } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { topics } from '../data/topics';
-import type { Topic } from '../types/topic';
+import { topicIndex } from '../data/topic-index';
+import type { TopicIndexEntry } from '../data/topic-index';
 
 type CourseGroupDefinition = {
   id: string;
   title: string;
-  stage: Topic['stage'];
-  subject?: Topic['subject'];
+  stage: TopicIndexEntry['stage'];
+  subject?: TopicIndexEntry['subject'];
 };
 
-type ChapterGroup = { title: string; topics: Topic[] };
-type CourseGroup = CourseGroupDefinition & { topics: Topic[]; chapters: ChapterGroup[] };
+type ChapterGroup = { title: string; topics: TopicIndexEntry[] };
+type CourseGroup = CourseGroupDefinition & { topics: TopicIndexEntry[]; chapters: ChapterGroup[] };
 
 const groupDefinitions: CourseGroupDefinition[] = [
   { id: 'primary-math', title: '小学数学', stage: 'primary', subject: 'math' },
@@ -23,7 +23,7 @@ const groupDefinitions: CourseGroupDefinition[] = [
   { id: 'engineering-demos', title: '工程演示', stage: 'demo' },
 ];
 
-function getChapterGroup(topic: Topic) {
+function getChapterGroup(topic: TopicIndexEntry) {
   return topic.chapter.split(/\s*·\s*/).filter(Boolean).join(' · ') || '其他知识点';
 }
 
@@ -33,9 +33,9 @@ function updateOpenIds(current: string[], id: string, shouldOpen: boolean) {
 }
 
 const courseGroups: CourseGroup[] = groupDefinitions.map((definition) => {
-  const groupTopics = topics.filter((topic) => topic.stage === definition.stage
+  const groupTopics = topicIndex.filter((topic) => topic.stage === definition.stage
     && (definition.subject === undefined || topic.subject === definition.subject));
-  const chapters = new Map<string, Topic[]>();
+  const chapters = new Map<string, TopicIndexEntry[]>();
   groupTopics.forEach((topic) => {
     const chapter = getChapterGroup(topic);
     chapters.set(chapter, [...(chapters.get(chapter) ?? []), topic]);
@@ -86,7 +86,7 @@ export function CourseNavigation() {
         <div className="course-catalog-heading">
           <span className="course-catalog-heading-icon"><Layers3 size={17} aria-hidden="true" /></span>
           <div><strong>按层级浏览课程</strong><p>学段与学科 <ChevronRight size={11} aria-hidden="true" /> 课程主题 <ChevronRight size={11} aria-hidden="true" /> 知识点</p></div>
-          <span className="course-catalog-total">{topics.length} 项</span>
+          <span className="course-catalog-total">{topicIndex.length} 项</span>
         </div>
         <div className="course-catalog-groups">
           {courseGroups.map((group) => (

@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, Box, Calculator, Circle, CircleDot, FunctionSquare, Gauge, LineChart, Scale, Search, Sparkles, Square, Thermometer, Triangle, Waypoints, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { topics } from '../data/topics';
+import { topicIndex } from '../data/topic-index';
 import { primaryMathGrades } from '../data/primary-math/curriculum';
 import { juniorMathGrades } from '../data/junior-math/curriculum';
 import { seniorMathDirectory } from '../data/senior-math/curriculum';
 import { searchTopics } from '../lib/search';
 import { DeferredFormulaPreview } from '../components/DeferredFormulaPreview';
 import { useLearningStore } from '../stores/learningStore';
-import type { AnimationType, Topic } from '../types/topic';
+import type { AnimationType } from '../types/topic';
+import type { TopicIndexEntry } from '../data/topic-index';
 
 type Filter = 'all' | 'math' | 'physics' | 'favorites' | 'completed';
 const icons: Record<AnimationType, typeof Box> = {
@@ -326,7 +327,7 @@ const animationLabels: Record<AnimationType, string> = {
   'vertical-upward-descent-2d': '竖直上抛从最高点下降至抛出高度',
 };
 
-function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: Topic; index: number; isFavorite: boolean; isCompleted: boolean }) {
+function TopicCard({ topic, index, isFavorite, isCompleted }: { topic: TopicIndexEntry; index: number; isFavorite: boolean; isCompleted: boolean }) {
   const Icon = icons[topic.animationType];
   return (
     <Link to={`/topic/${topic.id}`} className="topic-card" style={{ animationDelay: `${index * 70}ms` }}>
@@ -352,13 +353,13 @@ export function HomePage() {
   const searchInput = useRef<HTMLInputElement>(null);
   const favoriteTopicIds = useLearningStore((state) => state.favoriteTopicIds);
   const completedTopicIds = useLearningStore((state) => state.completedTopicIds);
-  const primaryTopics = useMemo(() => topics.filter((topic) => topic.stage === 'primary'), []);
-  const demoTopics = useMemo(() => topics.filter((topic) => topic.stage === 'demo'), []);
-  const juniorMathTopics = useMemo(() => topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math'), []);
-  const juniorPhysicsTopics = useMemo(() => topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics'), []);
-  const seniorTopics = useMemo(() => topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math'), []);
-  const seniorPhysicsTopics = useMemo(() => topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics'), []);
-  const results = useMemo(() => searchTopics(topics, query).filter((topic) => {
+  const primaryTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'primary'), []);
+  const demoTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'demo'), []);
+  const juniorMathTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'junior' && topic.subject === 'math'), []);
+  const juniorPhysicsTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics'), []);
+  const seniorTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'senior' && topic.subject === 'math'), []);
+  const seniorPhysicsTopics = useMemo(() => topicIndex.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics'), []);
+  const results = useMemo(() => searchTopics(topicIndex, query).filter((topic) => {
     if (filter === 'favorites') return favoriteTopicIds.includes(topic.id);
     if (filter === 'completed') return completedTopicIds.includes(topic.id);
     return filter === 'all' || topic.subject === filter;
@@ -398,7 +399,7 @@ export function HomePage() {
           </div>
         </div>
         <div className="hero-bottom page-width">
-          <div className="hero-stat"><strong>{String(topics.length).padStart(2, '0')}</strong><span>结构化知识点</span></div>
+          <div className="hero-stat"><strong>{String(topicIndex.length).padStart(2, '0')}</strong><span>结构化知识点</span></div>
           <div className="hero-stat"><strong>{String(primaryTopics.length).padStart(2, '0')}</strong><span>小学数学首批</span></div>
           <div className="hero-stat"><strong>{String(juniorMathTopics.length).padStart(2, '0')}</strong><span>初中数学首批</span></div>
           <div className="hero-stat"><strong>{String(juniorPhysicsTopics.length).padStart(2, '0')}</strong><span>初中物理首批</span></div>
@@ -559,7 +560,7 @@ export function HomePage() {
             <h2>从一个概念开始</h2>
             <p>搜索知识点、年级、公式或变量；进入详情页，调整参数并观察结果。</p>
           </div>
-          <span className="result-count" aria-live="polite" aria-atomic="true">{results.length.toString().padStart(2, '0')} <small>/ {topics.length.toString().padStart(2, '0')}</small></span>
+          <span className="result-count" aria-live="polite" aria-atomic="true">{results.length.toString().padStart(2, '0')} <small>/ {topicIndex.length.toString().padStart(2, '0')}</small></span>
         </div>
         <div className="library-tools">
           <label className="search-box">
@@ -574,14 +575,14 @@ export function HomePage() {
           </div>
         </div>
         <div className="learning-progress">
-          <div className="learning-progress-head"><strong>学习进度</strong><span>{completedTopicIds.length} / {topics.length} 项已学完 · {favoriteTopicIds.length} 项收藏</span></div>
-          <progress max={topics.length} value={completedTopicIds.length} aria-label={`学习进度：${completedTopicIds.length} / ${topics.length} 项已学完`} />
+          <div className="learning-progress-head"><strong>学习进度</strong><span>{completedTopicIds.length} / {topicIndex.length} 项已学完 · {favoriteTopicIds.length} 项收藏</span></div>
+          <progress max={topicIndex.length} value={completedTopicIds.length} aria-label={`学习进度：${completedTopicIds.length} / ${topicIndex.length} 项已学完`} />
         </div>
         <div className="topic-grid">
           {results.map((topic, index) => <TopicCard key={topic.id} topic={topic} index={index} isFavorite={favoriteTopicIds.includes(topic.id)} isCompleted={completedTopicIds.includes(topic.id)} />)}
         </div>
         {results.length === 0 && <div className="empty-state"><Search size={22} /><strong>没有找到匹配的知识点</strong><span>试试年级、公式符号、中文名称或切换学科筛选。</span></div>}
-        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topics.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。高中物理包括运动、能量、动量、圆周运动、电场、磁场、简谐振动和驻波等代表主题；后续将继续拓展磁场与电磁感应。冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理内容仍未完整实现，所有记录仍需教材版本映射与学科审核。</p></div>
+        <div className="scope-note"><span className="scope-note-mark">i</span><p><strong>阶段七质量与体验完善进行中</strong> 当前共 {topicIndex.length} 条结构化记录：{demoTopics.length} 条工程演示、{primaryTopics.length} 条小学数学、{juniorMathTopics.length} 条初中数学、{seniorTopics.length} 条高中数学、{juniorPhysicsTopics.length} 条初中物理和 {seniorPhysicsTopics.length} 条高中物理。高中物理包括运动、能量、动量、圆周运动、电场、磁场、简谐振动和驻波等代表主题；后续将继续拓展磁场与电磁感应。冲量主题只画平均合力矩形，弹性碰撞只对照理想碰前/碰后状态且不模拟接触过程。其他高中物理内容仍未完整实现，所有记录仍需教材版本映射与学科审核。</p></div>
       </section>
     </>
   );
