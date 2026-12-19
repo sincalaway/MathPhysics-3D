@@ -1880,3 +1880,44 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .senior-ideal-lc-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
 .senior-ideal-lc-note { max-width: 980px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
 @media (max-width: 600px) { .senior-ideal-lc-stage { padding-inline: 8px; } .senior-ideal-lc-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-ideal-lc-readouts > div { min-height: 56px; padding: 7px; } .senior-ideal-lc-readouts span { font-size: 9px; } .senior-ideal-lc-readouts strong { font-size: 10px; } }
+
+
+/* Senior physics: underdamped series RLC free oscillation. */
+.senior-underdamped-rlc-stage { min-height: 390px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; overscroll-behavior-inline: contain; }
+.senior-underdamped-rlc-svg { display: block; width: max(980px, 100%); min-width: 980px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.senior-underdamped-rlc-title { fill: #f1f5fa; font: 700 18px 'Noto Sans SC', sans-serif; }
+.senior-underdamped-rlc-formula, .senior-rlc-equation { fill: #70d8c0; font: 600 12px 'DM Mono', monospace; }
+.senior-rlc-subtitle { fill: #e7edf4; font: 600 13px 'Noto Sans SC', sans-serif; }
+.senior-rlc-wire { stroke: #98aabd; stroke-width: 3; stroke-linecap: round; }
+.senior-rlc-resistor { fill: none; stroke: #ff907c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.senior-rlc-coil { fill: none; stroke: #b391ff; stroke-width: 4; stroke-linecap: round; }
+.senior-rlc-plate { stroke: #d9e2ec; stroke-width: 5; stroke-linecap: round; }
+.senior-rlc-positive { stroke: #ffbd72; }
+.senior-rlc-negative { stroke: #b391ff; }
+.senior-rlc-sign { fill: #f1f5fa; font: 700 17px 'DM Mono', monospace; }
+.senior-rlc-small, .senior-rlc-axis-label { fill: #bed0df; font: 11px 'Noto Sans SC', sans-serif; }
+.senior-rlc-reference { stroke: #edc879; stroke-width: 2; stroke-dasharray: 5 4; }
+.senior-rlc-reference-head { fill: #edc879; }
+.senior-rlc-reference-label { fill: #edc879; font: 600 11px 'Noto Sans SC', sans-serif; }
+.senior-rlc-current { stroke: #70d8c0; stroke-width: 4; stroke-linecap: round; }
+.senior-rlc-current-head { fill: #70d8c0; }
+.senior-rlc-axis { stroke: #718294; stroke-width: 1; }
+.senior-rlc-guide { stroke: #718294; stroke-width: 1; stroke-dasharray: 4 4; }
+.senior-rlc-charge-curve, .senior-rlc-current-curve, .senior-rlc-capacitor-curve, .senior-rlc-inductor-curve, .senior-rlc-dissipated-curve { fill: none; stroke-width: 2.5; }
+.senior-rlc-charge-curve { stroke: #70d8c0; }
+.senior-rlc-current-curve { stroke: #edc879; stroke-dasharray: 7 4; }
+.senior-rlc-capacitor-curve { stroke: #70d8c0; }
+.senior-rlc-inductor-curve { stroke: #b391ff; }
+.senior-rlc-dissipated-curve { stroke: #ff907c; }
+.senior-rlc-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.senior-rlc-legend-charge { fill: #70d8c0; font: 600 11px 'DM Mono', monospace; }
+.senior-rlc-legend-current { fill: #edc879; font: 600 11px 'DM Mono', monospace; }
+.senior-rlc-legend-capacitor { fill: #70d8c0; font: 600 11px 'DM Mono', monospace; }
+.senior-rlc-legend-inductor { fill: #b391ff; font: 600 11px 'DM Mono', monospace; }
+.senior-rlc-legend-dissipated { fill: #ff907c; font: 600 11px 'DM Mono', monospace; }
+.senior-underdamped-rlc-readouts { display: grid; grid-template-columns: repeat(4, minmax(145px, 1fr)); gap: 8px; }
+.senior-underdamped-rlc-readouts > div { display: flex; min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid rgba(190,213,239,.1); border-radius: 9px; background: rgba(190,213,239,.035); }
+.senior-underdamped-rlc-readouts span { color: #95a8ba; font-size: 10px; }
+.senior-underdamped-rlc-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
+.senior-underdamped-rlc-note { max-width: 980px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
+@media (max-width: 600px) { .senior-underdamped-rlc-stage { padding-inline: 8px; } .senior-underdamped-rlc-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-underdamped-rlc-readouts > div { min-height: 56px; padding: 7px; } .senior-underdamped-rlc-readouts span { font-size: 9px; } .senior-underdamped-rlc-readouts strong { font-size: 10px; } }

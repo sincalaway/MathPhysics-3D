@@ -7,6 +7,7 @@ import { linearForceWorkState, workEnergyTheoremState } from '../lib/physics';
 import { piecewiseForceWorkState } from '../lib/physics.piecewise-force';
 import { roughInclineWorkState } from '../lib/physics.rough-incline';
 import { seniorIdealLcOscillationState } from '../lib/seniorIdealLcOscillation';
+import { seniorUnderdampedSeriesRlcState } from '../lib/seniorUnderdampedSeriesRlc';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
 const explanationAnimationTypes = new Set<string>([
@@ -44,7 +45,7 @@ function numberText(value: number, step = 1): string {
 function handleAnimationViewportKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   const stage = event.target;
-  if (!(stage instanceof HTMLElement) || !stage.matches('.senior-animation-stage, .senior-physics-stage, .senior-ideal-lc-stage')) return;
+  if (!(stage instanceof HTMLElement) || !stage.matches('.senior-animation-stage, .senior-physics-stage, .senior-ideal-lc-stage, .senior-underdamped-rlc-stage')) return;
 
   const maxScrollLeft = stage.scrollWidth - stage.clientWidth;
   if (maxScrollLeft <= 0) return;
@@ -70,9 +71,13 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const isRlEnergizing = topic.animationType === 'senior-ideal-rl-energizing-2d';
   const isRlDischarging = topic.animationType === 'senior-ideal-rl-discharging-2d';
   const isIdealLcOscillation = topic.animationType === 'senior-ideal-lc-oscillation-2d';
+  const isRlcOscillation = topic.animationType === 'senior-underdamped-series-rlc-oscillation-2d';
   const isTimeConstantAnimation = isRcCharging || isRlEnergizing || isRlDischarging;
   const lcOscillationProgress = isIdealLcOscillation
     ? seniorIdealLcOscillationState(params.inductanceH ?? 2, params.capacitanceF ?? 0.005, params.initialChargeC ?? 0.02, progress)
+    : null;
+  const rlcOscillationProgress = isRlcOscillation
+    ? seniorUnderdampedSeriesRlcState(params.inductanceH ?? 0.01, params.capacitanceF ?? 0.0001, params.resistanceOhm ?? 2, params.initialChargeC ?? 0.005, progress)
     : null;
   const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d', 'piecewise-force-work-2d', 'rough-incline-work-2d'].includes(topic.animationType);
   const linearForceProgress = topic.animationType === 'linear-force-work-2d'
@@ -119,7 +124,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       <div className="experiment-heading">
         <div>
           <span className="eyebrow"><span className="live-dot" /> INTERACTIVE MODEL</span>
-          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : isRlDischarging ? '0–5τ RL 断电演示' : isIdealLcOscillation ? '0–T 理想 LC 振荡演示' : '动态演示'}</h2>
+          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : isRlDischarging ? '0–5τ RL 断电演示' : isIdealLcOscillation ? '0–T 理想 LC 振荡演示' : isRlcOscillation ? '0–5Td 欠阻尼 RLC 自由振荡演示' : '动态演示'}</h2>
         </div>
         {!isStaticCapacitor && <div className="quality-control" role="group" aria-label="画质">
           <Gauge size={15} aria-hidden="true" />
@@ -158,11 +163,12 @@ export function AnimationController({ topic }: { topic: Topic }) {
       </div>
 
       <label className="timeline-control">
-          <span>{isIdealLcOscillation ? '0–T LC 物理时间与相位' : topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : isDisplacementAnimation ? '位移进度' : topic.animationType === 'uniform-electric-potential-2d' ? '位置/讲解进度' : isTimeConstantAnimation ? '0–5τ 物理时间' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
-        <input aria-label={isIdealLcOscillation ? '0–T LC 物理时间与相位进度' : isTimeConstantAnimation ? '0–5τ 物理时间进度' : workEnergyProgress || piecewiseForceProgress || roughInclineProgress || topic.animationType === 'linear-force-work-2d' ? '位移进度' : topic.animationType === 'universal-gravitation-2d' ? '讲解进度' : '动画进度'} aria-valuetext={lcOscillationProgress ? `t=${lcOscillationProgress.timeS.toFixed(3)} s；相位 ${(lcOscillationProgress.phaseRad / Math.PI).toFixed(2)}π；一个周期的 ${Math.round(progress * 100)}%` : isTimeConstantAnimation ? `${Math.round(progress * 500) / 100}τ；物理时间占 5τ 的 ${Math.round(progress * 100)}%` : topic.animationType === 'universal-gravitation-2d' ? `${Math.round(progress * 100)}%；静态示意箭头呈现进度，不表示时间、力大小比例或真实运动` : roughInclineProgress ? `${Math.round(progress * 100)}%；请求位移 ${roughInclineProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${roughInclineProgress.displacement.toFixed(2)} 米；净功 ${roughInclineProgress.netWork.toFixed(2)} 焦耳；动能 ${roughInclineProgress.kineticEnergy.toFixed(2)} 焦耳${roughInclineProgress.stopped ? '；已停止' : ''}` : workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : piecewiseForceProgress ? `${Math.round(progress * 100)}%；请求位移 ${piecewiseForceProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${piecewiseForceProgress.displacement.toFixed(2)} 米；累计净功 ${piecewiseForceProgress.work.toFixed(2)} 焦耳；动能 ${piecewiseForceProgress.kineticEnergy.toFixed(2)} 焦耳${piecewiseForceProgress.stopped ? '；已停止' : piecewiseForceProgress.stoppingDisplacement === null ? '；无停止点' : `；预计首停 ${piecewiseForceProgress.stoppingDisplacement.toFixed(2)} 米`}` : undefined} aria-describedby={lcOscillationProgress ? 'lc-progress-description' : workEnergyProgress || piecewiseForceProgress || roughInclineProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
+          <span>{isIdealLcOscillation ? '0–T LC 物理时间与相位' : isRlcOscillation ? '0–5Td RLC 物理时间与阻尼相位' : topic.animationType === 'parabola-tangent-2d' ? '切点参数 t' : topic.animationType === 'parabola-normal-2d' ? '法线参数 t' : topic.animationType === 'parabola-normals-from-point-2d' || topic.animationType === 'parabola-tangents-from-point-2d' ? '演示进度' : isDisplacementAnimation ? '位移进度' : topic.animationType === 'uniform-electric-potential-2d' ? '位置/讲解进度' : isTimeConstantAnimation ? '0–5τ 物理时间' : isExplanationAnimation || topic.animationType === 'refraction-2d' || topic.animationType === 'regular-tetrahedron-3d' || topic.animationType === 'square-pyramid-volume-surface-area-3d' || topic.animationType === 'senior-square-pyramid-circumsphere-2d' ? '讲解进度' : '时间进度'}</span>
+        <input aria-label={isIdealLcOscillation ? '0–T LC 物理时间与相位进度' : isRlcOscillation ? '0–5Td RLC 物理时间与阻尼相位进度' : isTimeConstantAnimation ? '0–5τ 物理时间进度' : workEnergyProgress || piecewiseForceProgress || roughInclineProgress || topic.animationType === 'linear-force-work-2d' ? '位移进度' : topic.animationType === 'universal-gravitation-2d' ? '讲解进度' : '动画进度'} aria-valuetext={lcOscillationProgress ? `t=${lcOscillationProgress.timeS.toFixed(3)} s；相位 ${(lcOscillationProgress.phaseRad / Math.PI).toFixed(2)}π；一个周期的 ${Math.round(progress * 100)}%` : rlcOscillationProgress ? `t=${rlcOscillationProgress.timeS.toFixed(6)} s；阻尼相位 ${(rlcOscillationProgress.phaseRad / Math.PI).toFixed(2)}π；${(rlcOscillationProgress.timeS / rlcOscillationProgress.dampedPeriodS).toFixed(2)} 个阻尼周期；进度 ${Math.round(progress * 100)}%` : isTimeConstantAnimation ? `${Math.round(progress * 500) / 100}τ；物理时间占 5τ 的 ${Math.round(progress * 100)}%` : topic.animationType === 'universal-gravitation-2d' ? `${Math.round(progress * 100)}%；静态示意箭头呈现进度，不表示时间、力大小比例或真实运动` : roughInclineProgress ? `${Math.round(progress * 100)}%；请求位移 ${roughInclineProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${roughInclineProgress.displacement.toFixed(2)} 米；净功 ${roughInclineProgress.netWork.toFixed(2)} 焦耳；动能 ${roughInclineProgress.kineticEnergy.toFixed(2)} 焦耳${roughInclineProgress.stopped ? '；已停止' : ''}` : workEnergyProgress ? `${Math.round(progress * 100)}%；请求位移 ${workEnergyProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${workEnergyProgress.displacement.toFixed(2)} 米${workEnergyProgress.stopped ? '；已停止' : ''}` : linearForceProgress ? `${Math.round(progress * 100)}%；位移 ${linearForceProgress.displacement.toFixed(2)} 米；已扫面积功 ${linearForceProgress.work.toFixed(2)} 焦耳` : piecewiseForceProgress ? `${Math.round(progress * 100)}%；请求位移 ${piecewiseForceProgress.requestedDisplacement.toFixed(2)} 米；实际位移 ${piecewiseForceProgress.displacement.toFixed(2)} 米；累计净功 ${piecewiseForceProgress.work.toFixed(2)} 焦耳；动能 ${piecewiseForceProgress.kineticEnergy.toFixed(2)} 焦耳${piecewiseForceProgress.stopped ? '；已停止' : piecewiseForceProgress.stoppingDisplacement === null ? '；无停止点' : `；预计首停 ${piecewiseForceProgress.stoppingDisplacement.toFixed(2)} 米`}` : undefined} aria-describedby={lcOscillationProgress ? 'lc-progress-description' : rlcOscillationProgress ? 'rlc-progress-description' : workEnergyProgress || piecewiseForceProgress || roughInclineProgress ? 'work-energy-progress-description' : undefined} type="range" min="0" max="1" step="0.01" value={progress} onChange={(event) => { setProgress(Number(event.target.value)); setPlaying(false); }} style={{ '--range-progress': `${progress * 100}%` } as React.CSSProperties} />
         <output>{Math.round(progress * 100)}%</output>
         {(workEnergyProgress || piecewiseForceProgress || roughInclineProgress) && <span id="work-energy-progress-description" className="sr-only">进度表示请求位移比例而不是时间；使用有符号净功计算动能，首次 K=0 时实际位移截停，后续不可达区域不继续累计功。</span>}
         {lcOscillationProgress && <span id="lc-progress-description" className="sr-only">一个完整周期的进度映射物理时间 t={lcOscillationProgress.timeS.toFixed(3)} 秒和相位 φ={(lcOscillationProgress.phaseRad / Math.PI).toFixed(2)}π；播放速度不代表物理时间。</span>}
+        {rlcOscillationProgress && <span id="rlc-progress-description" className="sr-only">进度映射 0 至 5 个阻尼周期的模型时间 t={rlcOscillationProgress.timeS.toFixed(6)} 秒和相位 φ={(rlcOscillationProgress.phaseRad / Math.PI).toFixed(2)}π；播放速度不代表物理时间。</span>}
       </label></>}
 
       <div className="parameter-panel">

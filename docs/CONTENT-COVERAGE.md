@@ -8,6 +8,16 @@
 
 公式来源：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时专题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；主题保持 `draft`、`lastReviewed=null`。完整 Vitest **311 文件、1796/1796 通过**，根路径 Production 预览完整 Chromium **715/715 通过**；LC 专项 **4/4**。真实手机触控、真实读屏验收、中国教材映射和人工学科审核尚未完成。
 
+## 本地验收通过：欠阻尼串联 RLC 电路的自由振荡（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-underdamped-series-rlc-oscillation` | 欠阻尼串联 RLC 电路的自由振荡 | 高中物理 | `draft` |
+
+限定无外源理想串联 RLC 回路，`Lq''+Rq'+q/C=0`，`γ=R/(2L)`、`ωd=√(1/(LC)−γ²)` 且 `ζ<1`。初始 `q(0)=Q₀>0、i(0)=dq/dt=0`；动画显示满足这两个初值的指数衰减电荷解、电流、阻尼相位、瞬时电容/电感储能和累计电阻耗散 `E_R=U₀−U_C−U_L`。默认 `L=10 mH、C=100 μF、R=2 Ω、Q₀=5 mC`，`γ=100 s⁻¹、ωd≈994.987 rad/s、Td≈0.00631484 s、U₀=0.125 J`。滑块范围 `L=10–100 mH、C=10–100 μF、R=0.1–5 Ω、Q₀=1–10 mC` 的所有组合均保持欠阻尼，最坏阻尼比为 `0.25`。进度映射 `0–5Td`；有限五周期后仍有正储能尾项。排除临界/过阻尼、外源驱动、非理想器件和寄生损耗。依据 [OpenStax University Physics Volume 2 §14.6 RLC Series Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。主题保持 `draft`、`lastReviewed=null`；教材映射和人工学科审核尚未完成。
+
+**本地验收**：运行时专题 **162** 条、高中物理 **33** 条，结构化索引 **162/162**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **313 文件、1817/1817 通过**；RLC 专项 Chromium **5/5**，根路径 Production 预览完整 Chromium **720/720**。专属动画块 **11.24 kB**（gzip **3.28 kB**）。构建保留既有 Zod 注释位置提示及 **891.51 kB** 长方体 3D 分块警告。窄屏为桌面 Chromium 视口模拟，不等同真机/读屏验收。本批只做本地代码与测试，未执行 Turnstile、Cloudflare Pages Production 发布或线上核验。
+
 ## 本地验收通过：理想串联 RL 电路的断电暂态（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

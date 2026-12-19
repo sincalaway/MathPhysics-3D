@@ -1321,6 +1321,53 @@ const seniorIdealLcOscillationTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§23.12 RLC Series AC Circuits（LC 振荡部分）', url: 'https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits', note: '交叉核对 LC 极限下电荷简谐振荡、电流导数关系及无电阻能量交换；本专题不模拟 RLC 或驱动交流。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorUnderdampedSeriesRlcOscillationTopic: Topic = {
+  id: 'senior-underdamped-series-rlc-oscillation', title: '欠阻尼串联 RLC 电路的自由振荡', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁振荡 · 欠阻尼 RLC 自由响应',
+  formulaLatex: String.raw`L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=0,\quad \gamma=\frac{R}{2L},\quad \omega_d=\sqrt{\frac{1}{LC}-\gamma^2},\quad q(t)=Q_0e^{-\gamma t}\left[\cos(\omega_dt)+\frac{\gamma}{\omega_d}\sin(\omega_dt)\right],\quad i(t)=\frac{dq}{dt}=-\frac{Q_0}{LC\omega_d}e^{-\gamma t}\sin(\omega_dt),\quad U_C=\frac{q^2}{2C},\quad U_L=\frac12Li^2,\quad \frac{d(U_C+U_L)}{dt}=-Ri^2,\quad E_R=U_0-U_C-U_L`,
+  summary: '在无外源、欠阻尼串联 RLC 闭合回路中，从电容器初始带电且电流为零开始，观察衰减振荡及电阻的累计焦耳耗散。',
+  variables: [
+    { symbol: 'L、C、R', name: '串联电感、电容与电阻', unit: 'H、F、Ω；均为正' },
+    { symbol: 'Q₀', name: '所选正极板上的初始电荷', unit: 'C；Q₀>0' },
+    { symbol: 'q、i', name: '所选正极板电荷及流入该极板的参考电流 i=dq/dt', unit: 'C、A' },
+    { symbol: 'γ、ωd', name: '振幅衰减率与欠阻尼角频率', unit: 's⁻¹、rad/s' },
+    { symbol: 'Td、t', name: '阻尼振荡周期与模型时间', unit: 's；动画范围 0–5Td' },
+    { symbol: 'UC、UL、ER', name: '电容储能、电感储能和电阻累计耗散', unit: 'J' },
+  ],
+  conditions: [
+    '仅研究无外加电源的理想串联 RLC 闭合回路，L>0、C>0、R>0；初始条件 q(0)=Q₀>0、i(0)=dq/dt=0。',
+    '欠阻尼条件为 γ²<1/(LC)，其中 γ=R/(2L)，ωd=√(1/(LC)−γ²)>0；临界阻尼与过阻尼不在本专题范围内。',
+    '参数滑块 L=10–100 mH、C=10–100 μF、R=0.1–5 Ω、Q₀=1–10 mC；全部组合保持欠阻尼，最坏阻尼比 ζ=R/2·√(C/L)=0.25<1；默认 L=10 mH、C=100 μF、R=2 Ω、Q₀=5 mC，ζ=0.1。',
+    '取所选正极板电荷 q 为状态变量，电流参考方向流入该极板，因此 i=dq/dt；初始放电时 q 减小，i 为负，表示实际电流与参考方向相反。动画进度映射 0–5Td 的模型时间，播放速度不代表物理时间。',
+    'U_C=q²/(2C)、U_L=Li²/2、P_R=Ri²，满足 d(U_C+U_L)/dt=−Ri²；累计电阻耗散 E_R=U₀−U_C−U_L。有限 5Td 时仍有非零储能与非零耗散尾项。',
+    '不包含临界/过阻尼、外源驱动、非理想元件、寄生参数、辐射、开关瞬态或复杂网络拓扑；图中器件尺寸和箭头仅为示意。',
+  ],
+  derivation: [
+    '按流入电容所选正极板的参考方向取 i=dq/dt，串联无源回路 KVL 给出 Lq″+Rq′+q/C=0。令 γ=R/(2L)、ω₀²=1/(LC)，当 ω₀²>γ² 时，欠阻尼解为 e^(−γt)[A cos(ωdt)+B sin(ωdt)]。',
+    '由 q(0)=Q₀ 得 A=Q₀；由 i(0)=q′(0)=0 得 −γA+ωdB=0，所以 B=γQ₀/ωd，得到 q(t)=Q₀e^(−γt)[cos(ωdt)+(γ/ωd)sin(ωdt)]。',
+    '对 q(t) 求导并化简，余弦项抵消，i(t)=−Q₀(ωd+γ²/ωd)e^(−γt)sin(ωdt)=−Q₀/(LCωd)e^(−γt)sin(ωdt)，故 i(0)=0。',
+    '电磁储能 U=U_C+U_L=q²/(2C)+Li²/2；对时间求导并代入回路方程，dU/dt=i(q/C+Li′)=−Ri²。于是累计焦耳热 E_R=∫₀ᵗRi²dt=U₀−U_C−U_L，且 0≤E_R≤U₀。',
+  ],
+  parameters: [
+    { key: 'inductanceH', label: '电感 L', min: 0.01, max: 0.1, step: 0.01, initial: 0.01, unit: 'H' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.00001, max: 0.0001, step: 0.00001, initial: 0.0001, unit: 'F' },
+    { key: 'resistanceOhm', label: '电阻 R', min: 0.1, max: 5, step: 0.1, initial: 2, unit: 'Ω' },
+    { key: 'initialChargeC', label: '初始电荷 Q₀', min: 0.001, max: 0.01, step: 0.001, initial: 0.005, unit: 'C' },
+  ],
+  animationType: 'senior-underdamped-series-rlc-oscillation-2d', difficulty: '基础',
+  examples: [{ prompt: '默认 L=10 mH、C=100 μF、R=2 Ω、Q₀=5 mC 时，求振幅衰减率、阻尼角频率、阻尼周期和初始储能。', answer: 'γ=100 s⁻¹；ωd≈994.987 rad/s；Td≈0.00631484 s；U₀=0.125 J', explanation: 'γ=R/(2L)=2/(0.020)=100 s⁻¹；ω₀=1/√(LC)=1000 rad/s，故 ωd=√(ω₀²−γ²)=√990000≈994.987 rad/s。Td=2π/ωd≈0.00631484 s，U₀=Q₀²/(2C)=0.005²/(2×10⁻⁴)=0.125 J。' }],
+  exercises: [
+    { id: 'senior-underdamped-series-rlc-oscillation-1', prompt: '默认参数下欠阻尼角频率 ωd 约为多少 rad/s？保留三位小数。', answer: '994.987', explanation: 'γ=100 s⁻¹、ω₀²=1/(LC)=1,000,000 s⁻²，因此 ωd=√(1,000,000−10,000)=√990,000≈994.987 rad/s。' },
+    { id: 'senior-underdamped-series-rlc-oscillation-2', prompt: '默认参数下阻尼振荡周期 Td 约为多少秒？保留五位小数。', answer: '0.00631', explanation: 'Td=2π/ωd=2π/√990,000≈0.00631484 s，保留五位小数为 0.00631 s。' },
+    { id: 'senior-underdamped-series-rlc-oscillation-3', prompt: '经过一个阻尼周期后，电磁储能占初始能量 U₀ 的比例约为多少？保留五位小数。', answer: '0.28281', explanation: '一个周期后振幅乘 e^(−γTd)，电荷和电流都乘同一振幅因子，故储能比例为 e^(−2γTd)=e^(−4πγ/ωd)≈0.28281346。' },
+  ],
+  relatedTopics: ['senior-ideal-lc-oscillation', 'senior-ideal-rl-discharging', 'senior-rc-charging'],
+  curriculumTags: ['电磁振荡', '串联 RLC 电路', '欠阻尼', '自由振荡', '衰减振荡', '焦耳热'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits', note: '核对无外源串联RLC自由响应方程、欠阻尼角频率、指数衰减、功率耗散和电磁能量变化率。满足初值 q(0)=Q₀、i(0)=0 的具体解由该方程另行代入初值推导。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1367,3 +1414,5 @@ export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarm
 seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealRlDischargingTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealLcOscillationTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorUnderdampedSeriesRlcOscillationTopic));

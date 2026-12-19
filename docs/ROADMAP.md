@@ -22,9 +22,11 @@
 
 公式依据：[OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。运行时主题 **160** 条、高中物理 **31** 条，结构化索引 **160/160**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **309 个文件、1776/1776 通过**；断电专题 Chromium **4/4**，根路径 Production 预览全站 Chromium **711/711**。曾因全站 Preview 未继承根路径环境变量导致无效失败，统一测试进程与 Preview 的 `VITE_BASE_PATH=/` 后全量复测通过。新动画块 **10.99 kB**（gzip **3.51 kB**）；构建保留既有 Zod 注释位置提示与 3D 大分块警告。窄屏为桌面视口模拟，不等同真实手机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。所有代码批次完成后再处理 Turnstile、Cloudflare Pages Production 发布与线上核验。
 
-## 下一候选小批：欠阻尼串联 RLC 电路的自由振荡
+## 欠阻尼串联 RLC 电路的自由振荡（2026-12-19）
 
-仅研究无外源串联 RLC 电路的欠阻尼自然响应：`Lq''+Rq'+q/C=0`，`γ=R/(2L)`，`ω_d=√(1/(LC)−γ²)`，且 `1/(LC)>γ²`。在 `q(0)=Q₀、i(0)=q'(0)=0` 下使用满足初值的解 `q(t)=Q₀e^(−γt)[cos(ω_dt)+(γ/ω_d)sin(ω_dt)]`、`i(t)=−Q₀/(LCω_d)e^(−γt)sin(ω_dt)`；储能 `U_C=q²/(2C)`、`U_L=Li²/2`，电阻耗散满足 `d(U_C+U_L)/dt=−Ri²`，累计耗散 `E_R=U₀−U_C−U_L`。排除临界/过阻尼、外源驱动、非理想器件与寄生损耗。依据 [OpenStax University Physics Volume 2 §14.6 RLC Series Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。
+新增高中物理专题 `senior-underdamped-series-rlc-oscillation` 与专属懒加载 SVG 动画，限定无外源的理想欠阻尼串联 RLC 闭合回路。按流入所选正极板取 `i=dq/dt`，从 `q(0)=Q₀>0、i(0)=0` 出发；展示 `Lq''+Rq'+q/C=0`、`γ=R/(2L)`、`ωd=√(1/(LC)−γ²)`，及正确满足初始零电流的解 `q=Q₀e^(−γt)[cos(ωdt)+(γ/ωd)sin(ωdt)]`、`i=−Q₀/(LCωd)e^(−γt)sin(ωdt)`。电容与电感储能分别为 `U_C=q²/(2C)`、`U_L=Li²/2`，满足 `d(U_C+U_L)/dt=−Ri²`；累计耗散 `E_R=U₀−U_C−U_L`，不是瞬时功率。默认 `L=10 mH、C=100 μF、R=2 Ω、Q₀=5 mC`，`γ=100 s⁻¹、ωd≈994.987 rad/s、Td≈0.00631484 s、U₀=0.125 J`。滑块范围 `L=10–100 mH、C=10–100 μF、R=0.1–5 Ω、Q₀=1–10 mC` 全域满足严格欠阻尼，最坏 `ζ=0.25`；进度映射 `0–5Td`，有限终点仍显示非零储能。排除临界/过阻尼、外源驱动、非理想器件和寄生损耗。公式来源：[OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。主题仍为 `draft`、`lastReviewed=null`，教材映射及人工学科审核待完成。所有代码批次完成前，不执行 Turnstile、Cloudflare Pages Production 发布或线上核验。
+
+严格 TypeScript、结构化索引 **162/162** 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过；完整 Vitest **313 文件、1817/1817 通过**；RLC 专项 Chromium **5/5**，根路径 Production 预览全站 Chromium **720/720**。新动画块 **11.24 kB**（gzip **3.28 kB**）。构建保留既有 Zod 注释位置提示与 **891.51 kB** 长方体 3D 分块警告；窄屏仅为桌面 Chromium 视口模拟。本地验证和归档不表示线上发布或核验。
 
 ## 已完成代码批次：理想旋转线圈交流发电机的磁通与感应电动势（2026-12-19）
 
@@ -32,7 +34,7 @@
 
 最初专项暴露四分之三周期理论零磁通因浮点余数显示为 `−0.000000`；已按峰值容差钳为精确 0，并增加模型断言。高中物理计数由 27 增至 28，主题总数由 156 增至 157。严格 TypeScript、结构化索引检查（157/157）、根路径 Production 构建通过；完整 Vitest **304 文件、1726 项通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **699/699**。新动画块 **8.73 kB**（gzip **3.54 kB**）；构建仍提示既有 Zod 注释位置与长方体 3D 分块警告。窄屏为桌面视口模拟，不等同真机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。按用户要求，代码批次继续完成后再进行 Turnstile、Cloudflare Pages Production 发布及线上核验。
 
-理想变压器、RL通电暂态、RL断电暂态与理想LC振荡均已完成代码归档；下一候选为本文件顶部列出的欠阻尼串联RLC自由振荡。
+理想变压器、RL通电暂态、RL断电暂态、理想LC振荡与欠阻尼串联RLC自由振荡均已完成代码归档；本批只记录本地代码和测试，不表示Production发布或线上核验已完成。
 
 ## 已完成代码批次：滑动导体棒的动生电动势与楞次定律（2026-12-19）
 

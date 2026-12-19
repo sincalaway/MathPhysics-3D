@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十二个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十三个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -37,6 +37,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-rc-charging',
       'senior-ideal-rl-discharging',
       'senior-ideal-lc-oscillation',
+      'senior-underdamped-series-rlc-oscillation',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -433,6 +434,30 @@ describe('理想串联 RL 断电暂态专题', () => {
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.5', '0.00674', '0.86466']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/14-4-rl-circuits'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-10-rl-circuits'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('欠阻尼串联 RLC 自由振荡专题', () => {
+  it('锁定满足初值的自由响应、全域欠阻尼参数、能量耗散和教材来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-underdamped-series-rlc-oscillation');
+    expect(topic?.animationType).toBe('senior-underdamped-series-rlc-oscillation-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=0`);
+    expect(topic?.formulaLatex).toContain(String.raw`E_R=U_0-U_C-U_L`);
+    expect(topic?.conditions.join(' ')).toContain('q(0)=Q₀>0、i(0)=dq/dt=0');
+    expect(topic?.conditions.join(' ')).toContain('全部组合保持欠阻尼');
+    expect(topic?.conditions.join(' ')).toContain('最坏阻尼比 ζ=R/2·√(C/L)=0.25<1');
+    expect(topic?.conditions.join(' ')).toContain('有限 5Td 时仍有非零储能');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'inductanceH', min: 0.01, max: 0.1, initial: 0.01 }),
+      expect.objectContaining({ key: 'capacitanceF', min: 0.00001, max: 0.0001, initial: 0.0001 }),
+      expect.objectContaining({ key: 'resistanceOhm', min: 0.1, max: 5, initial: 2 }),
+      expect.objectContaining({ key: 'initialChargeC', min: 0.001, max: 0.01, initial: 0.005 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-ideal-lc-oscillation');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['994.987', '0.00631', '0.28281']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/14-6-rlc-series-circuits'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });
