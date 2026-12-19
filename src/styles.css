@@ -1751,6 +1751,24 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .senior-ac-generator-stage .ac-generator-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
 .senior-ac-generator-stage .ac-generator-flux-point { fill: #73c8ff; stroke: #e6f3ff; stroke-width: 1.5; }
 .senior-ac-generator-stage .ac-generator-emf-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
+.senior-ideal-transformer-stage { overflow-x: auto; }
+.senior-ideal-transformer-stage .senior-ideal-transformer-svg { display: block; width: max(870px, 100%); min-width: 870px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.senior-ideal-transformer-stage .ideal-transformer-source { fill: #111d2c; stroke: #edc879; stroke-width: 2.5; }
+.senior-ideal-transformer-stage .ideal-transformer-source-wave { fill: none; stroke: #edc879; stroke-width: 2; stroke-linecap: round; }
+.senior-ideal-transformer-stage .ideal-transformer-wire { fill: none; stroke: #98aabd; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.senior-ideal-transformer-stage .ideal-transformer-core { fill: #657a8e; stroke: #b5c3cf; stroke-width: 1; }
+.senior-ideal-transformer-stage .ideal-transformer-primary-coil { fill: rgba(112,216,192,.08); stroke: #70d8c0; stroke-width: 2.5; }
+.senior-ideal-transformer-stage .ideal-transformer-secondary-coil { fill: rgba(179,145,255,.08); stroke: #b391ff; stroke-width: 2.5; }
+.senior-ideal-transformer-stage .ideal-transformer-load { fill: none; stroke: #edc879; stroke-width: 2.5; stroke-linejoin: round; }
+.senior-ideal-transformer-stage .ideal-transformer-current { stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+.senior-ideal-transformer-stage .ideal-transformer-flux { stroke: #73c8ff; stroke-width: 3; stroke-linecap: round; }
+.senior-ideal-transformer-stage .ideal-transformer-formula { fill: #70d8c0; font: 600 12px 'DM Mono', monospace; }
+.senior-ideal-transformer-stage .ideal-transformer-graph-axis { stroke: #718294; stroke-width: 1; }
+.senior-ideal-transformer-stage .ideal-transformer-primary-wave { fill: none; stroke: #70d8c0; stroke-width: 3; }
+.senior-ideal-transformer-stage .ideal-transformer-secondary-wave { fill: none; stroke: #b391ff; stroke-width: 2.5; }
+.senior-ideal-transformer-stage .ideal-transformer-phase-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.senior-ideal-transformer-stage .ideal-transformer-primary-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
+.senior-ideal-transformer-stage .ideal-transformer-secondary-point { fill: #b391ff; stroke: #f0eaff; stroke-width: 1.5; }
 /* Senior physics: single-frequency photoelectric effect draft. */
 .photoelectric-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
 .photoelectric-svg { display: block; width: max(680px, 100%); min-width: 680px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }

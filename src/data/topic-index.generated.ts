@@ -1863,6 +1863,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "旋转线圈交流发电机：磁通与感应电动势 电磁感应 · 交流发电机 高中（课程模块与教材版本待映射） 观察恒角速度旋转线圈的磁通、正弦感应电动势与纯电阻负载中的交流电流。 \\Phi=BA\\cos\\theta,\\quad \\theta=\\omega t,\\quad \\varepsilon_{C^+}=-N\\frac{d\\Phi}{dt}=NBA\\omega\\sin\\theta,\\quad \\varepsilon_0=NBA\\omega,\\quad f=\\frac{\\omega}{2\\pi},\\quad I=\\frac{\\varepsilon}{R} physics 普通高中物理（课程模块与教材版本待映射） N 线圈匝数 B 恒定均匀磁场大小 A 线圈每匝的固定面积 ω 线圈角速度 θ 线圈面积法向与磁场的夹角 Φ、NΦ 每匝磁通量与磁通链 ε、I 按线圈正绕向定义的电动势与纯阻负载电流 R 理想外接纯电阻负载 电磁感应 交流发电机 法拉第定律 正弦交流电 磁通量"
   },
   {
+    "id": "senior-ideal-transformer",
+    "title": "理想变压器：匝数比、电压与电流",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁感应 · 交流变压器",
+    "formulaLatex": "v_P(t)=-N_P\\frac{d\\Phi}{dt},\\quad v_S(t)=-N_S\\frac{d\\Phi}{dt},\\quad \\frac{V_{S,\\mathrm{rms}}}{V_{P,\\mathrm{rms}}}=\\frac{N_S}{N_P},\\quad \\frac{I_{S,\\mathrm{rms}}}{I_{P,\\mathrm{rms}}}=\\frac{N_P}{N_S},\\quad \\overline{P}_{\\mathrm{in}}=\\overline{P}_{\\mathrm{load}}",
+    "summary": "改变正弦交流电压与电流大小，观察共同磁通、匝数比、反向电流比例和理想有功功率守恒。",
+    "animationType": "senior-ideal-transformer-2d",
+    "searchText": "理想变压器：匝数比、电压与电流 电磁感应 · 交流变压器 高中（课程模块与教材版本待映射） 改变正弦交流电压与电流大小，观察共同磁通、匝数比、反向电流比例和理想有功功率守恒。 v_P(t)=-N_P\\frac{d\\Phi}{dt},\\quad v_S(t)=-N_S\\frac{d\\Phi}{dt},\\quad \\frac{V_{S,\\mathrm{rms}}}{V_{P,\\mathrm{rms}}}=\\frac{N_S}{N_P},\\quad \\frac{I_{S,\\mathrm{rms}}}{I_{P,\\mathrm{rms}}}=\\frac{N_P}{N_S},\\quad \\overline{P}_{\\mathrm{in}}=\\overline{P}_{\\mathrm{load}} physics 普通高中物理（课程模块与教材版本待映射） Nₚ、Nₛ 初级与次级绕组匝数 Vₚ、Vₛ 初级与次级电压有效值 Iₚ、Iₛ 初级与次级电流有效值（大小） R_L 次级纯电阻负载 Φ(t) 穿过初、次级各匝的共同变化磁通 φ 正弦交流相位 交流变压器 法拉第电磁感应定律 有效值 匝数比 功率守恒"
+  },
+  {
     "id": "senior-rc-charging",
     "title": "理想 RC 电路的电容充电",
     "subject": "physics",

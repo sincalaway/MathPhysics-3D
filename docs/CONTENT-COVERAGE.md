@@ -1,3 +1,13 @@
+## 本地验收通过：理想变压器的匝数比、电压与电流（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-transformer` | 理想变压器：匝数比、电压与电流 | 高中物理 | `draft` |
+
+新增高中物理专题 `senior-ideal-transformer` 与专属懒加载 SVG `senior-ideal-transformer-2d`。仅限共享变化磁通的理想单相稳态正弦交流变压器和纯电阻负载：`v_P=−N_P dΦ/dt`、`v_S=−N_S dΦ/dt`、`V_S,rms/V_P,rms=N_S/N_P`、`I_S,rms/I_P,rms=N_P/N_S`（电流为正的 RMS 大小比），理想无损时输入与负载平均有功功率相等。默认 `N_P=200、N_S=25、V_P=120 V RMS、R_L=12 Ω`，得 `V_S=15 V RMS、I_S=1.25 A RMS、I_P=0.15625 A RMS`，两侧平均有功功率均为 `18.75 W`。瞬时量按正弦相位显示；进度映射一周相位，不代表时间、频率或周期；磁通仅示方向且示意匝数不按参数比例。忽略励磁、漏磁、电阻损耗、磁滞、涡流、饱和及其他非理想效应；示例电压不表示现实器件的安全等级或可实现性。
+
+依据 [OpenStax University Physics Volume 2 §15.6](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers) 与 [OpenStax College Physics 2e §23.7](https://openstax.org/books/college-physics-2e/pages/23-7-transformers)。运行时主题 **158** 条、高中物理 **29** 条，结构化主题索引 **158/158**；严格 TypeScript、索引检查与 `VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过。完整 Vitest **305 文件、1738/1738 通过**；变压器 Chromium 专项 **4/4**，根路径 Production 预览全站 Chromium **703/703**。首次全量回归因覆盖文档漏列本专题及测试环境未使用根路径Production预览而失败，补齐索引记录、统一根路径后重跑通过。新动画块 **10.67 kB**（gzip **3.74 kB**）；构建仍提示既有 Zod 注释位置及长方体 3D 块 **891.51 kB**。自动化窄屏为桌面 Chromium 视口模拟，不等同真机触控或读屏验收；主题保持 `draft`、`lastReviewed=null`，人工学科审核和教材映射待完成。Turnstile、Cloudflare Pages Production 发布及线上核验留待所有代码批次完成后处理。
+
 ## 本地验收通过：理想旋转线圈交流发电机（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

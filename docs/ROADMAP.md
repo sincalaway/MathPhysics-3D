@@ -1,10 +1,18 @@
+## 已完成代码批次：理想变压器的匝数比与电压、电流关系（2026-12-19）
+
+新增高中物理专题 `senior-ideal-transformer` 与专属懒加载 SVG 动画。限定共享变化磁通的单相稳态正弦理想变压器和纯电阻负载，展示 `v_P=−N_P dΦ/dt`、`v_S=−N_S dΦ/dt`、`V_S,rms/V_P,rms=N_S/N_P`、`I_S,rms/I_P,rms=N_P/N_S`（RMS 电流大小比）以及理想条件下输入与负载平均有功功率相等。默认 `N_P=200、N_S=25、V_P=120 V RMS、R_L=12 Ω`，得 `V_S=15 V RMS、I_S=1.25 A RMS、I_P=0.15625 A RMS`，两侧平均有功功率均为 `18.75 W`。瞬时量按 `√2·RMS·sinφ` 显示，进度 `p` 映射 `φ=2πp` 而非物理时间、频率或周期；磁通箭头只示方向，示意线圈匝数不按参数比例。明确排除励磁、漏磁、绕组损耗、磁滞、涡流、饱和、相位差与其他非理想效应，模型电压不表示现实器件的安全等级或可实现性。
+
+公式依据：[OpenStax University Physics Volume 2 §15.6 Transformers](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers) 与 [OpenStax College Physics 2e §23.7 Transformers](https://openstax.org/books/college-physics-2e/pages/23-7-transformers)。运行时专题 **158** 条、高中物理 **29** 条，索引 **158/158**；严格 TypeScript、索引检查、根路径 Production 构建通过；完整 Vitest **305 文件、1738/1738 通过**；本专题 Chromium **4/4**，根路径 Production 预览全站 Chromium **703/703**。初轮回归暴露覆盖文档漏列和根路径预览配置不一致，补齐记录并显式统一Production根路径后全量复测通过。动画块 **10.67 kB**（gzip **3.74 kB**）。构建保留既有 Zod 注释提示和长方体 3D 块 **891.51 kB** 警告。窄屏为桌面视口模拟，不等同真机/读屏验收；主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。Turnstile、Cloudflare Pages Production 发布与线上核验按要求留待全部代码批次完成后处理。
+
+下一候选小批：**理想串联 RL 电路的直流通电暂态**，范围仅限恒定直流源接入、固定 `R>0`、`L>0`、初始 `I(0)=0` 的通电过程，展示 `τ=L/R`、`I(t)=(ε/R)(1−e^{−t/τ})`、线圈反电动势及 `U_L=½LI²`；不扩展到断电衰减、交流、磁饱和或非理想器件。参考 [OpenStax University Physics Volume 2 §14.4](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
+
 ## 已完成代码批次：理想旋转线圈交流发电机的磁通与感应电动势（2026-12-19）
 
 新增高中物理专题 `senior-ac-generator` 与专属懒加载 SVG 动画。限定刚性 N 匝线圈在恒定均匀静磁场中以恒角速度转动，按法向初始与 B 同向及右手定则定义绕组正向，展示 `Φ=BA cosθ`、`θ=ωt`、`ε_C+=−N dΦ/dt=NBAω sinθ`、`ε₀=NBAω`、`f=ω/(2π)`、`T=2π/ω` 与纯电阻负载 `I=ε_C+/R`。默认 N=20、B=0.5 T、A=0.02 m²、ω=10 rad/s、R=5 Ω，得峰值电压 2 V、峰值电流 0.4 A、f≈1.59155 Hz、T≈0.62832 s。模型用理想滑环输出交流；不模拟分裂环脉动直流、线圈电阻、自感、负载电感或损耗。ω=0 时固定初始磁通 BA、ε=I=0，无周期也不把进度解释为时间。
 
 最初专项暴露四分之三周期理论零磁通因浮点余数显示为 `−0.000000`；已按峰值容差钳为精确 0，并增加模型断言。高中物理计数由 27 增至 28，主题总数由 156 增至 157。严格 TypeScript、结构化索引检查（157/157）、根路径 Production 构建通过；完整 Vitest **304 文件、1726 项通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **699/699**。新动画块 **8.73 kB**（gzip **3.54 kB**）；构建仍提示既有 Zod 注释位置与长方体 3D 分块警告。窄屏为桌面视口模拟，不等同真机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。按用户要求，代码批次继续完成后再进行 Turnstile、Cloudflare Pages Production 发布及线上核验。
 
-下一候选小批：**理想变压器的匝数比与电压、电流关系**；实施前核对权威来源和现有主题，保持理想 AC 稳态、有限参数与专属动画范围，不扩展真实损耗模型。
+此前下一候选“理想变压器的匝数比与电压、电流关系”已在本文件顶部归档完成；后续开发以顶部的理想串联 RL 通电暂态为下一候选。
 
 ## 已完成代码批次：滑动导体棒的动生电动势与楞次定律（2026-12-19）
 

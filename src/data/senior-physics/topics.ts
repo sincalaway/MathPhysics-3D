@@ -1134,6 +1134,52 @@ const seniorAcGeneratorTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§23.5 Electric Generators', url: 'https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators', note: '独立交叉核对正弦感应电动势、峰值、频率和滑环与分裂环输出差异。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorIdealTransformerTopic: Topic = {
+  id: 'senior-ideal-transformer', title: '理想变压器：匝数比、电压与电流', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁感应 · 交流变压器',
+  formulaLatex: String.raw`v_P(t)=-N_P\frac{d\Phi}{dt},\quad v_S(t)=-N_S\frac{d\Phi}{dt},\quad \frac{V_{S,\mathrm{rms}}}{V_{P,\mathrm{rms}}}=\frac{N_S}{N_P},\quad \frac{I_{S,\mathrm{rms}}}{I_{P,\mathrm{rms}}}=\frac{N_P}{N_S},\quad \overline{P}_{\mathrm{in}}=\overline{P}_{\mathrm{load}}`,
+  summary: '改变正弦交流电压与电流大小，观察共同磁通、匝数比、反向电流比例和理想有功功率守恒。',
+  variables: [
+    { symbol: 'Nₚ、Nₛ', name: '初级与次级绕组匝数', unit: '匝；正整数' },
+    { symbol: 'Vₚ、Vₛ', name: '初级与次级电压有效值', unit: 'V RMS' },
+    { symbol: 'Iₚ、Iₛ', name: '初级与次级电流有效值（大小）', unit: 'A RMS' },
+    { symbol: 'R_L', name: '次级纯电阻负载', unit: 'Ω；R_L>0' },
+    { symbol: 'Φ(t)', name: '穿过初、次级各匝的共同变化磁通', unit: 'Wb；本动画只示方向' },
+    { symbol: 'φ', name: '正弦交流相位', unit: 'rad；动画进度映射一周' },
+  ],
+  conditions: [
+    '只研究单相稳态正弦交流的理想变压器；初、次级各匝共享同一变化磁通，按同名端点标约定取电压正方向，vₚ(t)=−Nₚ dΦ/dt、vₛ(t)=−Nₛ dΦ/dt。',
+    '有效值电压比 Vₛ,rms/Vₚ,rms=Nₛ/Nₚ；次级连接纯电阻 R_L>0，Iₛ,rms=Vₛ,rms/R_L。电流比表示正的 RMS 大小：Iₛ,rms/Iₚ,rms=Nₚ/Nₛ；不把绕组参考方向的负号混入幅值比。',
+    '理想无损耦合且负载为纯电阻时，输入与负载的平均有功功率相等：P̄_in=Vₚ,rms Iₚ,rms=P̄_load=Vₛ,rms Iₛ,rms。未展示带符号的绕组瞬时功率关系。',
+    '瞬时正弦读数按 v=√2 V_rms sinφ、i=√2 I_rms sinφ；进度 p∈[0,1] 映射 φ=2πp，不代表物理时间、频率或周期。磁通方向按 cosφ 示意但无磁通量数值，因为未设交流频率。',
+    '不包含励磁电流、漏磁、绕组电阻、磁滞、涡流、铁芯饱和、相位差、整流、开关变换、非正弦波、电网或非理想器件；匝数、绕组圈数和图示只作教学示意。模型电压不代表现实器件的安全等级或可实现性。稳态直流没有持续变化磁通，不能持续在次级感应电压。',
+  ],
+  derivation: [
+    '初、次级每匝共享 Φ(t)，由法拉第定律分别得到 vₚ(t)=−NₚdΦ/dt 和 vₛ(t)=−NₛdΦ/dt；两式相除后，正弦电压的有效值之比等于匝数比 Nₛ/Nₚ。',
+    '理想无损时平均输入有功功率等于纯阻负载有功功率，Vₚ,rms Iₚ,rms=Vₛ,rms Iₛ,rms；代入电压比后得到电流大小反比 Iₛ,rms/Iₚ,rms=Nₚ/Nₛ。',
+    '将进度 p 映射成相位 φ=2πp，瞬时量按正弦相位计算；仅按相位推进，不假定具体频率或物理时间。',
+  ],
+  parameters: [
+    { key: 'primaryTurns', label: '初级匝数 Nₚ', min: 20, max: 200, step: 5, initial: 200, unit: '匝' },
+    { key: 'secondaryTurns', label: '次级匝数 Nₛ', min: 20, max: 200, step: 5, initial: 25, unit: '匝' },
+    { key: 'primaryVoltageRmsV', label: '初级电压 Vₚ,rms', min: 12, max: 120, step: 12, initial: 120, unit: 'V' },
+    { key: 'loadResistanceOhm', label: '次级负载 R_L', min: 12, max: 120, step: 6, initial: 12, unit: 'Ω' },
+  ],
+  animationType: 'senior-ideal-transformer-2d', difficulty: '基础',
+  examples: [{ prompt: 'Nₚ=200、Nₛ=25、Vₚ,rms=120 V、R_L=12 Ω，求 Vₛ,rms、Iₛ,rms、Iₚ,rms 与负载有功功率。', answer: 'Vₛ,rms=15 V；Iₛ,rms=1.25 A；Iₚ,rms=0.15625 A；P̄_load=18.75 W', explanation: 'Vₛ/Vₚ=Nₛ/Nₚ=25/200=0.125，故 Vₛ=15 V；Iₛ=15/12=1.25 A；理想电流大小比 Iₛ/Iₚ=8，故 Iₚ=0.15625 A；VₚIₚ=VₛIₛ=18.75 W。' }],
+  exercises: [
+    { id: 'senior-ideal-transformer-1', prompt: '默认匝数与初级电压下，次级 RMS 电压是多少伏？', answer: '15', explanation: 'Vₛ/Vₚ=Nₛ/Nₚ=25/200，Vₛ=120×0.125=15 V。' },
+    { id: 'senior-ideal-transformer-2', prompt: '保持 Nₚ=200、Vₚ=120 V、R_L=12 Ω，将 Nₛ 改为 50 匝，负载平均有功功率是多少瓦？', answer: '75', explanation: 'Vₛ=120×50/200=30 V，Iₛ=30/12=2.5 A，P̄_load=VₛIₛ=75 W。' },
+    { id: 'senior-ideal-transformer-3', prompt: '默认参数下，初级 RMS 电流是多少安？', answer: '0.15625', explanation: '理想电流大小比 Iₛ/Iₚ=Nₚ/Nₛ=8；Iₚ=1.25/8=0.15625 A。' },
+  ],
+  relatedTopics: ['senior-ac-generator', 'senior-motional-emf'],
+  curriculumTags: ['交流变压器', '法拉第电磁感应定律', '有效值', '匝数比', '功率守恒'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§15.6 Transformers', url: 'https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers', note: '核对共同磁通下 vₚ=−NₚdΦ/dt、vₛ=−NₛdΦ/dt、RMS 电压与电流比，以及理想无损功率守恒和忽略的损耗。' },
+    { label: 'OpenStax《College Physics 2e》§23.7 Transformers', url: 'https://openstax.org/books/college-physics-2e/pages/23-7-transformers', note: '独立交叉核对匝数比、反向电流大小比、输入输出有功功率与纯直流稳态不持续感应的边界。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1175,4 +1221,4 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));

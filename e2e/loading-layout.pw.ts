@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const APP_BASE = '/MathPhysics-3D/';
+const APP_BASE = '/';
 const TOPIC_URL = `${APP_BASE}#/topic/junior-mechanical-efficiency`;
 const TOPIC_DATA_CHUNK = /\/assets\/topics-[^/]+\.js$/;
 const ANIMATION_CHUNK = /\/assets\/MechanicalEfficiencyAnimation-[^/]+\.js$/;

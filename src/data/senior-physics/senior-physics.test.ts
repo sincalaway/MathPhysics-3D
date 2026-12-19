@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十八个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十九个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -32,6 +32,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-parallel-plate-capacitor-energy',
       'senior-motional-emf',
       'senior-ac-generator',
+      'senior-ideal-transformer',
       'senior-rc-charging',
     ]);
     for (const topic of seniorPhysicsTopics) {
@@ -336,6 +337,32 @@ describe('旋转线圈交流发电机专题', () => {
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['2', '0.1571', '-2']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/13-6-electric-generators-and-back-emf'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-5-electric-generators'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('理想变压器专题', () => {
+  it('明确RMS匝数与反向电流比、平均有功功率、交流边界和教材依据', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-transformer');
+    expect(topic?.animationType).toBe('senior-ideal-transformer-2d');
+    expect(topic?.formulaLatex).toContain('N_S');
+    expect(topic?.formulaLatex).toContain('P}_{\\mathrm{load}');
+    expect(topic?.conditions.join(' ')).toContain('正的 RMS 大小');
+    expect(topic?.conditions.join(' ')).toContain('平均有功功率');
+    expect(topic?.conditions.join(' ')).toContain('稳态直流没有持续变化磁通');
+    expect(topic?.conditions.join(' ')).toContain('安全等级');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'primaryTurns', min: 20, max: 200, initial: 200 }),
+      expect.objectContaining({ key: 'secondaryTurns', min: 20, max: 200, initial: 25 }),
+      expect.objectContaining({ key: 'primaryVoltageRmsV', min: 12, max: 120, initial: 120 }),
+      expect.objectContaining({ key: 'loadResistanceOhm', min: 12, max: 120, initial: 12 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-ac-generator');
+    expect(topic?.examples[0].answer).toContain('15 V');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['15', '75', '0.15625']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/15-6-transformers'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-7-transformers'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });
