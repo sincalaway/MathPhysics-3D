@@ -1,3 +1,13 @@
+## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-young-double-slit-interference` | 杨氏双缝干涉：路差、亮暗纹与小角条纹 | 高中物理 | `draft` |
+
+理想单色、相干、等振幅窄缝，初始相位差为零；计算有限源点精确路差 `r₂−r₁`，并与远屏近似 `d sinθ` 比较。以 `I/Imax=cos²(πΔl/λ)` 表示归一化强度，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，条纹间距约 `1.10 mm`；排除有限缝宽衍射包络和非相干光。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。教材映射与人工学科审核待完成。
+
+**本地验证**：主题 **168** 条、高中物理 **39** 条、结构化索引 **168/168**；完整 Vitest **324 文件、1927/1927**，严格 TypeScript、索引检查和根路径生产构建通过；专题 Chromium **5/5**、全站 Chromium **751/751**（无重试、退出码 0）。动画块 **6.00 kB**（gzip **2.44 kB**）；窄屏是桌面视口模拟，主题仍为 `draft`。
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

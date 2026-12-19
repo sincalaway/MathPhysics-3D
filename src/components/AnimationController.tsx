@@ -46,7 +46,7 @@ function numberText(value: number, step = 1): string {
 function handleAnimationViewportKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   const stage = event.target;
-  if (!(stage instanceof HTMLElement) || !stage.matches('.senior-animation-stage, .senior-physics-stage, .senior-ideal-lc-stage, .senior-underdamped-rlc-stage, .senior-critical-overdamped-rlc-stage, .senior-doppler-stage')) return;
+  if (!(stage instanceof HTMLElement) || !stage.matches('.senior-animation-stage, .senior-physics-stage, .senior-ideal-lc-stage, .senior-underdamped-rlc-stage, .senior-critical-overdamped-rlc-stage, .senior-doppler-stage, .young-double-slit-stage')) return;
 
   const maxScrollLeft = stage.scrollWidth - stage.clientWidth;
   if (maxScrollLeft <= 0) return;

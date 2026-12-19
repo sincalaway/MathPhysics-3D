@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十八个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十九个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -43,6 +43,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-critical-overdamped-series-rlc-response',
       'senior-doppler-effect',
       'senior-compton-scattering',
+      'senior-young-double-slit-interference',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -70,6 +71,19 @@ describe('阶段六高中物理首批内容', () => {
     expect(doppler?.exercises.map(({ answer }) => answer)).toEqual(['482.173', '478.484']);
     expect(doppler?.sources.some(({ url }) => url?.endsWith('/17-7-the-doppler-effect'))).toBe(true);
     expect(doppler?.sources.some(({ url }) => url?.endsWith('/17-8-shock-waves'))).toBe(true);
+    const young = seniorPhysicsTopics.find(({ id }) => id === 'senior-young-double-slit-interference');
+    expect(young).toMatchObject({ id: 'senior-young-double-slit-interference', animationType: 'young-double-slit-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(young?.formulaLatex).toContain(String.raw`\Delta l_{\rm exact}`);
+    expect(young?.formulaLatex).toContain(String.raw`\beta\simeq\frac{\lambda D}{d}`);
+    expect(young?.conditions.join(' ')).toContain('不是有限几何路差的严格等式');
+    expect(young?.conditions.join(' ')).toContain('不画也不宣称真实有限缝宽的衍射包络');
+    expect(young?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'wavelengthNm', initial: 550 }),
+      expect.objectContaining({ key: 'slitSeparationMm', initial: 0.5 }),
+      expect.objectContaining({ key: 'screenDistanceM', initial: 1 }),
+    ]));
+    expect(young?.sources.some(({ url }) => url?.endsWith('/3-1-youngs-double-slit-interference'))).toBe(true);
+    expect(young?.sources.some(({ url }) => url?.endsWith('/3-2-mathematics-of-interference'))).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

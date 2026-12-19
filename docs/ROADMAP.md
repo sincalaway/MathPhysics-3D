@@ -1,3 +1,9 @@
+## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：运行时专题 **168** 条、高中物理 **39** 条，索引 **168/168**；完整 Vitest **324 文件、1927/1927**，严格 TypeScript、索引检查、根路径 Production 构建通过。双缝 Chromium 专项 **5/5**（单 worker、无重试）、根路径 Production 预览全站 **751/751**（4 workers、无重试），退出码均为 0。动画块 **6.00 kB**（gzip **2.44 kB**）；构建保留既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。独立审查后修复窄屏方向键、非有限参数和无障碍相位不一致，采用 401 点采样以避免参数边界的条纹混叠；窄屏为桌面浏览器视口模拟。
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 新增高中物理专题 `senior-compton-scattering` 与专属懒加载 SVG 交互动画。限定单个光子与初始静止、可近似视为自由或弱束缚的电子碰撞；以入射光子沿 +x、散射光子位于 +x 轴上方为坐标，`Δλ=λ′−λ=λC(1−cosθ)`、`λC=h/(mₑc)=2.42631023538 pm`、`Eγ=hc/λ`、`Kₑ=Eγ−Eγ′`、`p⃗ₑ=p⃗γ−p⃗γ′`。滑块为入射波长 60–100 pm 和光子散射角 0–180°。默认 `λ=71 pm、θ=90°`，得 `Δλ≈2.426310 pm、λ′≈73.426310 pm、Eγ≈17.462563 keV、Eγ′≈16.885528 keV、Kₑ≈577.036 eV、pₑ≈24.291195 keV/c、φₑ≈−44.03754°`；前向散射零位移/零反冲，背散射最大位移 `2λC≈4.85262047 pm`。箭头共用动量比例尺，讲解分步不表示真实碰撞时间。显著束缚效应、初始电子动量、原子整体反冲、多体效应及散射截面不在模型范围。公式与适用条件依据 [OpenStax §6.3 The Compton Effect](https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect)，电子康普顿波长采用 [NIST CODATA 2022](https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl)。主题保持 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。

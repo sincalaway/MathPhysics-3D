@@ -1644,6 +1644,47 @@ const seniorComptonScatteringTopic: Topic = {
     { label: 'NIST CODATA 2022 电子康普顿波长', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl', note: '电子康普顿波长 λC=2.42631023538(76)×10⁻¹² m，即 2.42631023538(76) pm。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const youngDoubleSlitTopic: Topic = {
+  id: 'senior-young-double-slit-interference', title: '杨氏双缝干涉：路差、亮暗纹与小角条纹', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 光的干涉',
+  formulaLatex: String.raw`\Delta l_{\rm exact}=r_2-r_1,\quad \Delta l\simeq d\sin\theta,\quad \frac{I}{I_{\max}}=\cos^2\!\left(\frac{\pi\Delta l}{\lambda}\right),\quad y_m\simeq\frac{m\lambda D}{d},\quad \beta\simeq\frac{\lambda D}{d}`,
+  summary: '在单色相干等振幅窄缝远场模型中，对照有限源点精确路差与 d sinθ 远场近似，识别亮暗纹并用小角关系估算条纹位置。',
+  variables: [
+    { symbol: 'λ', name: '单色光波长', unit: 'm；默认 550 nm' }, { symbol: 'd', name: '两缝中心间距', unit: 'm；默认 0.50 mm' },
+    { symbol: 'D', name: '双缝到屏的轴向距离', unit: 'm；默认 1 m' }, { symbol: 'y、θ', name: '屏上位置与观察角，θ=arctan(y/D)', unit: 'm、rad' },
+    { symbol: 'Δl', name: '两条实际有限源点路径的路差', unit: 'm' }, { symbol: 'β', name: '小角相邻亮纹（或暗纹）间距', unit: 'm；默认约 1.10 mm' },
+  ],
+  conditions: [
+    '仅研究两条单色、相干、等振幅、理想窄缝的叠加；初始相位差取零，不画也不宣称真实有限缝宽的衍射包络。',
+    '双缝位于 x=0、屏位于 x=D，屏上点 P=(D,y)；有限源点精确路差取 r₂−r₁，其中 r₁=√[D²+(y−d/2)²]、r₂=√[D²+(y+d/2)²]（符号随 y 改变）。',
+    '远屏条件应表述为 d≪R=√(D²+y²)，此时才可用 Δl≈d sinθ，且 θ=arctan(y/D)；它不是有限几何路差的严格等式。强度采用 I/Imax=cos²(πΔl/λ)，亮纹 Δl=mλ，暗纹 Δl=(m+½)λ。',
+    '进一步使用小角近似还要求 |y|≪D；本动画最大 |y|/D=6.6 mm/0.5 m=0.0132。只有 |mλ/d|<1 的级次可用 y=D tan[arcsin(mλ/d)] 映射；小角范围使用 y≈mλD/d，条纹间距 β≈λD/d。',
+    '动画进度只扫描屏上位置，不表示传播时间；参数范围为教学示意，未覆盖有限缝宽、衍射包络、偏振、非相干源或近场菲涅耳效应。',
+  ],
+  derivation: [
+    '由两条有限源点到 P 的距离得到 Δl_exact=r₂−r₁；令 R=√(D²+y²)，在 d≪R 的远屏条件下，几何展开给出 Δl≈d sinθ，且 θ=arctan(y/D)。',
+    '初相位差为零且两振幅相等时，合振幅相位差 Δφ=2πΔl/λ，故 I/Imax=cos²(Δφ/2)=cos²(πΔl/λ)。',
+    'Δl=mλ 给出亮纹，Δl=(m+½)λ 给出暗纹；在小角 y≈D sinθ 下，亮纹位置 y_m≈mλD/d，邻级间距 β≈λD/d。',
+  ],
+  parameters: [
+    { key: 'wavelengthNm', label: '波长 λ', min: 450, max: 650, step: 10, initial: 550, unit: 'nm' },
+    { key: 'slitSeparationMm', label: '缝距 d', min: 0.2, max: 1, step: 0.05, initial: 0.5, unit: 'mm' },
+    { key: 'screenDistanceM', label: '屏距 D', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
+  ],
+  animationType: 'young-double-slit-2d', difficulty: '基础',
+  examples: [{ prompt: 'λ=550 nm、d=0.50 mm、D=1.00 m 时，中央亮纹两侧相邻亮纹间距和 m=2 亮纹位置约是多少？', answer: 'β≈1.10 mm；y₂≈2.20 mm', explanation: 'β≈λD/d=(550×10⁻⁹×1)/(0.50×10⁻³)=1.10×10⁻³ m=1.10 mm；y₂≈2β=2.20 mm。' }],
+  exercises: [
+    { id: 'senior-young-double-slit-interference-1', prompt: 'λ=550 nm、d=0.50 mm、D=1 m 时，相邻亮纹间距 β 约为多少 mm？', answer: '1.10', explanation: 'β≈λD/d=550 nm×1 m/0.50 mm=1.10 mm。' },
+    { id: 'senior-young-double-slit-interference-2', prompt: '上述默认参数下，m=2 亮纹的小角位置 y₂ 约为多少 mm？', answer: '2.20', explanation: 'y_m≈mλD/d=mβ，因此 y₂≈2×1.10=2.20 mm。' },
+    { id: 'senior-young-double-slit-interference-3', prompt: '默认参数下，屏上中央点 y=0 是亮纹还是暗纹？', answer: '亮纹', explanation: 'y=0 时两条路相等，Δl=0=0λ，且 I/Imax=cos²0=1，所以是中央亮纹。' },
+  ],
+  relatedTopics: [], curriculumTags: ['光学', '波动光学', '双缝干涉', '路差', '亮纹', '暗纹', '小角近似'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 3》§3.1 Young’s Double Slit Experiment', url: 'https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference', note: '核对相干光的叠加、双缝干涉中的亮纹/暗纹条件与条纹几何；不将本节表述为列出强度公式。' },
+    { label: 'OpenStax《University Physics Volume 3》§3.2 Mathematics of Interference', url: 'https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference', note: '核对远场几何与小角近似的适用条件；本专题的 I/Imax=cos²(Δφ/2) 由等振幅叠加关系自行推导，不声称该节列有此强度公式。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
@@ -1661,3 +1702,4 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorCriticalOverdampedSeriesRlcTopi
 seniorPhysicsTopics.push(TopicSchema.parse(seniorDopplerEffectTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorComptonScatteringTopic));
+seniorPhysicsTopics.push(TopicSchema.parse(youngDoubleSlitTopic));

@@ -1,3 +1,9 @@
+## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+设双缝位于 `(0,±d/2)`、屏上点为 `(D,y)`，距离 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)`，有符号几何路差 `Δl=r₂−r₁`。远屏 `D≫d` 时 `Δl≈d sinθ`，其中 `θ=atan(y/D)`；进一步在小角下 `sinθ≈tanθ=y/D`。单色等振幅、相干且双缝初相位差为零时，`Δφ=2πΔl/λ`、`I/Imax=cos²(Δφ/2)`。相长条件 `Δl=mλ`，相消 `Δl=(m+½)λ`，小角亮纹位置 `y_m≈mλD/d`、间距 `β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`；在这些假设下扫描 ±6.6 mm。公式和近似条件参照 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 和 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。模型不描述有限缝宽衍射包络及非相干照明；专题保持 `draft`，人工学科审核与教材映射待完成。
+
+独立复核确认正负屏位的路差、相位符号和归一化强度一致；最大 `|y|/D=0.0132`。完整 Vitest **1927/1927**、双缝 Chromium **5/5**、生产预览全站 **751/751**，均退出码 0；严格类型、索引与构建通过。
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 模型假定入射光子与初始静止电子碰撞，忽略显著束缚效应、原子整体反冲和多体过程。取入射光子沿 +x，散射角为 `θ`：`Eγ=hc/λ`、`pγ=Eγ/c`，碰撞满足 `Eγ+mₑc²=Eγ′+Eₑ` 与 `p⃗γ=p⃗γ′+p⃗ₑ`；末态电子满足 `Eₑ²=(mₑc²)²+(pₑc)²`。用 `pₑ²=pγ²+pγ′²−2pγpγ′cosθ` 联立消去电子末态量，得 `Δλ=λ′−λ=λC(1−cosθ)`，`λC=h/(mₑc)`。再有 `Eγ′=hc/λ′`、`Kₑ=Eγ−Eγ′`，反冲矢量 `p⃗ₑ=p⃗γ−p⃗γ′`。电子康普顿波长采用 [NIST CODATA 2022](https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl) 的 `2.42631023538(76) pm`；推导、假设及适用范围核对 [OpenStax University Physics Volume 3 §6.3](https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect)。

@@ -1995,6 +1995,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "康普顿散射：光子波长位移与电子反冲 近代物理 · 光子与物质相互作用 高中拓展（课程模块与教材版本待映射） 调节入射X射线波长与光子散射角，观察康普顿波长位移、光子能量变化和自由电子的反冲动量方向。 \\Delta\\lambda=\\lambda'-\\lambda=\\lambda_C(1-\\cos\\theta),\\quad \\lambda_C=\\frac{h}{m_ec},\\quad E_\\gamma=\\frac{hc}{\\lambda},\\quad K_e=E_\\gamma-E_\\gamma',\\quad \\vec p_e=\\vec p_\\gamma-\\vec p_\\gamma' physics 普通高中物理（拓展专题；课程模块与教材版本待映射） λ、λ′ 入射与散射光子的波长 θ 光子散射角，相对入射方向测量 λC 电子康普顿波长 h/(mₑc) Eγ、Eγ′ 入射与散射光子能量 Kₑ 电子获得的反冲动能 p⃗ₑ、φₑ 电子反冲动量矢量及相对 +x 的方向角 近代物理 光子 康普顿散射 波长位移 能量守恒 动量守恒 电子反冲"
   },
   {
+    "id": "senior-young-double-slit-interference",
+    "title": "杨氏双缝干涉：路差、亮暗纹与小角条纹",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 光的干涉",
+    "formulaLatex": "\\Delta l_{\\rm exact}=r_2-r_1,\\quad \\Delta l\\simeq d\\sin\\theta,\\quad \\frac{I}{I_{\\max}}=\\cos^2\\!\\left(\\frac{\\pi\\Delta l}{\\lambda}\\right),\\quad y_m\\simeq\\frac{m\\lambda D}{d},\\quad \\beta\\simeq\\frac{\\lambda D}{d}",
+    "summary": "在单色相干等振幅窄缝远场模型中，对照有限源点精确路差与 d sinθ 远场近似，识别亮暗纹并用小角关系估算条纹位置。",
+    "animationType": "young-double-slit-2d",
+    "searchText": "杨氏双缝干涉：路差、亮暗纹与小角条纹 光学 · 光的干涉 高中（课程模块与教材版本待映射） 在单色相干等振幅窄缝远场模型中，对照有限源点精确路差与 d sinθ 远场近似，识别亮暗纹并用小角关系估算条纹位置。 \\Delta l_{\\rm exact}=r_2-r_1,\\quad \\Delta l\\simeq d\\sin\\theta,\\quad \\frac{I}{I_{\\max}}=\\cos^2\\!\\left(\\frac{\\pi\\Delta l}{\\lambda}\\right),\\quad y_m\\simeq\\frac{m\\lambda D}{d},\\quad \\beta\\simeq\\frac{\\lambda D}{d} physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 d 两缝中心间距 D 双缝到屏的轴向距离 y、θ 屏上位置与观察角，θ=arctan(y/D) Δl 两条实际有限源点路径的路差 β 小角相邻亮纹（或暗纹）间距 光学 波动光学 双缝干涉 路差 亮纹 暗纹 小角近似"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
