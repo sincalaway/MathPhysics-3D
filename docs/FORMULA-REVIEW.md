@@ -2,7 +2,9 @@
 
 设静止均匀介质中波沿 +x 传播，观察者在声源 +x 一侧，声源与观察者的速度 `vₛ`、`vₒ` 均沿 +x 带符号；`v>0、fₛ>0、|vₛ|<v、|vₒ|<v`。相邻发射间隔 `T=1/fₛ` 内，前一波峰前进 `vT` 而声源前进 `vₛT`，故前方间距 `λ₊=(v−vₛ)/fₛ`；波峰相对观察者的遇波速度为 `v−vₒ`，因此 `fₒ=(v−vₒ)/λ₊=fₛ(v−vₒ)/(v−vₛ)`。声源向 +x、观察者向 −x 时均使频率升高，反向则降低。默认 `v=343 m/s、fₛ=440 Hz、vₛ=30 m/s、vₒ=−10 m/s` 得 `λ₊≈0.711364 m、fₒ≈496.230 Hz、Δf≈56.230 Hz`。普通公式不延伸到超声速声源、冲击波、运动介质或反射。
 
-依据 [OpenStax University Physics Volume 1 §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves) 与 [UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)，按上述统一坐标和带符号速度改写。独立复核未发现公式、方向或亚声速边界错误；主题仍为 `draft`、`lastReviewed=null`，人工学科审核和中国教材映射待完成。完整 Vitest **321 文件、1905/1905**、多普勒 Chromium **4/4**、根路径 Production 预览全站 Chromium **741/741**；构建、严格 TypeScript 和索引检查通过。Production 与线上核验待完成。
+依据 [OpenStax University Physics Volume 1 §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves) 与 [UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)，按上述统一坐标和带符号速度改写。独立复核未发现公式、方向或亚声速边界错误；主题仍为 `draft`、`lastReviewed=null`，人工学科审核和中国教材映射待完成。完整 Vitest **321 文件、1905/1905**、多普勒 Chromium **4/4**、根路径 Production 预览全站 Chromium **741/741**；构建、严格 TypeScript 和索引检查通过。
+
+**Production 与线上验收**：Cloudflare Pages Production 部署 `816b7c43-237d-4d64-a475-ac88accd524a` 成功；正式域名及本次部署地址的多普勒 Chromium 各 **4/4**，首页、入口、样式及动画资源均与本地构建逐字节一致。部署详情和哈希见 `ROADMAP.md`。
 
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 

@@ -2,7 +2,16 @@
 
 新增高中物理专题 `senior-doppler-effect` 和专属懒加载 SVG 动画。限定静止均匀介质、波沿 +x 传播且观察者位于声源前方，`vₛ`、`vₒ` 沿 +x 为带符号速度，限制 `|vₛ|<v`、`|vₒ|<v`。前方波长 `λ₊=(v−vₛ)/fₛ`，接收频率 `fₒ=fₛ(v−vₒ)/(v−vₛ)`；源速改变波峰间距，观察者速度改变遇波速度。默认 `v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=−10 m/s`，得到 `λ₊≈0.711364 m、fₒ≈496.230 Hz`。声爆、冲击波、运动介质及反射不在模型范围。来源：[OpenStax §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)、[UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)。主题为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
 
-本地验收：运行时专题 **166**、高中物理 **37**、结构化索引 **166/166**；严格 TypeScript、索引检查、根路径 Production 构建通过；定向模型/组件/专题测试 **47/47**，完整 Vitest **321 文件、1905/1905**，多普勒 Chromium **4/4**，根路径 Production 预览全站 Chromium **741/741**。动画块 **7.04 kB**（gzip **2.48 kB**）；构建保留既有 Zod 注释及 **891.51 kB** 的 3D 分块警告。独立复核未发现公式或方向错误；窄屏讲解文字需要横向滚动，测试为桌面 Chromium 视口模拟。Production 与线上核验待完成。
+本地验收：运行时专题 **166**、高中物理 **37**、结构化索引 **166/166**；严格 TypeScript、索引检查、根路径 Production 构建通过；定向模型/组件/专题测试 **47/47**，完整 Vitest **321 文件、1905/1905**，多普勒 Chromium **4/4**，根路径 Production 预览全站 Chromium **741/741**。动画块 **7.04 kB**（gzip **2.48 kB**）；构建保留既有 Zod 注释及 **891.51 kB** 的 3D 分块警告。独立复核未发现公式或方向错误；窄屏讲解文字需要横向滚动，测试为桌面 Chromium 视口模拟。
+
+**Production 发布与线上核验**：源码提交 `9215540270550ec6d72a490aa2fef332104b3121` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production / main 部署 `816b7c43-237d-4d64-a475-ac88accd524a` 状态 `success`，上传 **245** 个文件。直接上传 ZIP SHA-256 为 `e6b593ab63e93fc408ffd5fec3252952d6cf3a22690d0315c81fa7158a4a6df5`，245 个文件与本地 `dist` 逐文件一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://816b7c43.mathphysics-3d.pages.dev 的多普勒专题 Chromium 各 **4/4 通过**（单 worker、无重试、退出码 0）。两域名首页、入口 JS、样式与动画块共八次 GET 均 HTTP 200、与本地构建逐字节一致，SHA-256：
+
+- `index.html`：`bd61a7178361222f7be4ed52e1ef4cdd084c78c830fad4de13ede479fc99f4b5`
+- `assets/index-BuU4BK5T.js`：`b7c423c3c1cde608017b4d08633417241fd5bbb328ae11662b21a889e8ccf4fe`
+- `assets/index-BoJSv55a.css`：`9ab38b66bcc4ad05a33f2e8085a2f92c271d09ef2b0468303f7b94ac5d212349`
+- `assets/DopplerEffectAnimation-g3DoDBen.js`：`32d2c86b3b27c3eae1ffdc708ff787b91cf40c76facf19d4002f00033dc960ea`
 
 ## 已完成代码批次：临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
 

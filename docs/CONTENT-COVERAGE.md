@@ -8,7 +8,7 @@
 
 **本地验证**：运行时专题 **166** 条、高中物理 **37** 条，结构化索引 **166/166**；定向模型、组件和专题测试 **47/47**，完整 Vitest **321 文件、1905/1905**，多普勒 Chromium 专项 **4/4**，根路径 Production 预览全站 Chromium **741/741**。严格 TypeScript、索引检查及根路径 Production 构建通过；动画块 **7.04 kB**（gzip **2.48 kB**）。保留既有 Zod 注释及 **891.51 kB** 3D 分块警告。窄屏讲解文字需横向滚动，自动化为桌面视口模拟。
 
-**Production 发布与线上核验**：本批状态待完成。
+**Production 发布与线上核验**：源码提交 `9215540270550ec6d72a490aa2fef332104b3121` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `816b7c43-237d-4d64-a475-ac88accd524a` 状态 `success`，上传 **245** 个文件。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://816b7c43.mathphysics-3d.pages.dev 的专题 Chromium 各 **4/4 通过**；两域名的首页、入口、样式和动画共八次 GET 均 HTTP 200、与本地构建逐字节一致。上传 ZIP 与 `dist` 逐文件一致；上传元数据不证明源码提交，资源哈希详见 `ROADMAP.md`。
 
 ## 临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
 
