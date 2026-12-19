@@ -1085,6 +1085,55 @@ const seniorMotionalEmfTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§23.3 Motional Emf', url: 'https://openstax.org/books/college-physics-2e/pages/23-3-motional-emf', note: '已核对垂直匀强磁场中的导轨—滑动棒—电阻模型、ε=Bℓv、楞次定律、电流方向及磁力所做的机械功转化为电能。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorAcGeneratorTopic: Topic = {
+  id: 'senior-ac-generator', title: '旋转线圈交流发电机：磁通与感应电动势', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁感应 · 交流发电机',
+  formulaLatex: String.raw`\Phi=BA\cos\theta,\quad \theta=\omega t,\quad \varepsilon_{C^+}=-N\frac{d\Phi}{dt}=NBA\omega\sin\theta,\quad \varepsilon_0=NBA\omega,\quad f=\frac{\omega}{2\pi},\quad I=\frac{\varepsilon}{R}`,
+  summary: '观察恒角速度旋转线圈的磁通、正弦感应电动势与纯电阻负载中的交流电流。',
+  variables: [
+    { symbol: 'N', name: '线圈匝数', unit: '匝；正整数' },
+    { symbol: 'B', name: '恒定均匀磁场大小', unit: 'T' },
+    { symbol: 'A', name: '线圈每匝的固定面积', unit: 'm²' },
+    { symbol: 'ω', name: '线圈角速度', unit: 'rad/s' },
+    { symbol: 'θ', name: '线圈面积法向与磁场的夹角', unit: 'rad' },
+    { symbol: 'Φ、NΦ', name: '每匝磁通量与磁通链', unit: 'Wb、Wb·匝' },
+    { symbol: 'ε、I', name: '按线圈正绕向定义的电动势与纯阻负载电流', unit: 'V、A' },
+    { symbol: 'R', name: '理想外接纯电阻负载', unit: 'Ω' },
+  ],
+  conditions: [
+    '刚性平面线圈由 N 匝、每匝面积 A 构成，处于均匀且静止的磁场中；初始面积法向 n₀ 与 B 同向，线圈绕与 B 垂直的固定轴以恒定 ω 转动，使 θ=ωt。各匝磁通相同。',
+    '每匝磁通 Φ=BA cosθ，磁通链为 NΦ；法拉第定律给出 ε_C+=−N dΦ/dt=NBAω sinθ，峰值 ε₀=NBAω；频率 f=ω/(2π)，周期 T=2π/ω。',
+    '在线圈绕组预先约定正向 C+，按右手定则与瞬时面积法向 n 配对；C+ 沿线圈绕组从滑环端子 A 到 B，再经外部电阻从 B 返回 A。带符号 ε_C+ 与负载电流 I 均按此回路方向为正，I=ε_C+/R；交换 A、B 会使所有符号整体反转。',
+    '进度 p∈[0,1] 对 ω>0 映射一整周：θ=2πp、t=pT。ω=0 时线圈保持初始姿态，Φ=BA、ε=I=0，没有周期，物理时间不由进度定义。',
+    '仅为理想交流发电机：使用滑环与电刷，负载为固定纯电阻；不含换向器整流、线圈电阻、自感、负载电感、接触压降、电枢反作用、磁场畸变、涡流/磁滞、摩擦、温升或发电机动力学。图示与波形纵轴不按跨参数比例显示。',
+  ],
+  derivation: [
+    '令线圈面积法向与 B 的夹角为 θ=ωt，均匀磁场中每匝磁通为 Φ=BA cos(ωt)。',
+    '对 N 匝线圈应用法拉第定律：ε_C+=−N dΦ/dt=NBAω sin(ωt)，故输出为正弦交流，峰值 ε₀=NBAω。',
+    '恒角速度下，一周的角位移为 2π，故 T=2π/ω、f=1/T=ω/(2π)；连接纯电阻负载时，按规定的回路正向 I=ε_C+/R。',
+  ],
+  parameters: [
+    { key: 'turns', label: '线圈匝数 N', min: 1, max: 50, step: 1, initial: 20, unit: '匝' },
+    { key: 'fieldMagnitudeT', label: '磁场大小 B', min: 0, max: 1.5, step: 0.1, initial: 0.5, unit: 'T' },
+    { key: 'areaM2', label: '线圈面积 A', min: 0.01, max: 0.1, step: 0.01, initial: 0.02, unit: 'm²' },
+    { key: 'angularVelocityRadPerS', label: '角速度 ω', min: 0, max: 20, step: 1, initial: 10, unit: 'rad/s' },
+    { key: 'resistanceOhm', label: '负载电阻 R', min: 1, max: 20, step: 1, initial: 5, unit: 'Ω' },
+  ],
+  animationType: 'senior-ac-generator-2d', difficulty: '基础',
+  examples: [{ prompt: 'N=20、B=0.5 T、A=0.02 m²、ω=10 rad/s、R=5 Ω，求峰值电动势、四分之一周期时的电动势与电流。', answer: 'ε₀=2 V；t≈0.1571 s 时 ε=+2 V、I=+0.4 A', explanation: 'ε₀=NBAω=2 V；T=2π/ω≈0.6283 s，四分之一周期 θ=π/2，Φ=0、ε=+2 V、I=ε/R=+0.4 A。' }],
+  exercises: [
+    { id: 'senior-ac-generator-1', prompt: '默认参数下，交流发电机的峰值电动势是多少伏？', answer: '2', explanation: 'ε₀=NBAω=20×0.5×0.02×10=2 V。' },
+    { id: 'senior-ac-generator-2', prompt: '默认角速度下，四分之一周期约是多少秒？请输入保留四位小数的数值。', answer: '0.1571', explanation: 'T=2π/ω≈0.6283 s，T/4=π/(2ω)≈0.1571 s。' },
+    { id: 'senior-ac-generator-3', prompt: '进度为 0.75、默认参数下，带符号电动势是多少伏？', answer: '-2', explanation: 'θ=3π/2，sinθ=−1，故 ε=ε₀ sinθ=−2 V。' },
+  ],
+  relatedTopics: ['senior-motional-emf', 'senior-uniform-field-induction'],
+  curriculumTags: ['电磁感应', '交流发电机', '法拉第定律', '正弦交流电', '磁通量'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§13.6 Electric Generators and Back Emf', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf', note: '核对旋转 N 匝线圈的 ε=NBAω sin(ωt)、峰值 ε₀=NBAω、f=ω/(2π) 及滑环交流输出。' },
+    { label: 'OpenStax《College Physics 2e》§23.5 Electric Generators', url: 'https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators', note: '独立交叉核对正弦感应电动势、峰值、频率和滑环与分裂环输出差异。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1126,4 +1175,4 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));

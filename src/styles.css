@@ -1737,6 +1737,20 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .senior-motional-emf-stage .motional-motion { stroke: #edc879; stroke-width: 3; stroke-linecap: round; }
 .senior-motional-emf-stage .motional-force { stroke: #ff907c; stroke-width: 3; stroke-linecap: round; }
 .senior-motional-emf-stage .motional-formula { fill: #70d8c0; font: 600 13px 'DM Mono', monospace; }
+.senior-ac-generator-stage { overflow-x: auto; }
+.senior-ac-generator-stage .ac-generator-svg { display: block; width: max(810px, 100%); min-width: 810px; max-height: none; margin: 0 auto; }
+.senior-ac-generator-stage .ac-generator-field-line { stroke: #73c8ff; stroke-width: 1.5; opacity: .75; }
+.senior-ac-generator-stage .ac-generator-axis { stroke: #5b6b7a; stroke-width: 2; stroke-dasharray: 5 5; }
+.senior-ac-generator-stage .ac-generator-coil { fill: rgba(112,216,192,.12); stroke: #98aabd; stroke-width: 4; stroke-linejoin: round; }
+.senior-ac-generator-stage .ac-generator-axle { fill: #edc879; stroke: #111d2c; stroke-width: 2; }
+.senior-ac-generator-stage .ac-generator-normal { stroke: #edc879; stroke-width: 3; }
+.senior-ac-generator-stage .ac-generator-angle { fill: none; stroke: #edc879; stroke-width: 2; stroke-dasharray: 3 3; }
+.senior-ac-generator-stage .ac-generator-graph-axis { stroke: #718294; stroke-width: 1; }
+.senior-ac-generator-stage .ac-generator-flux-curve { fill: none; stroke: #73c8ff; stroke-width: 3; }
+.senior-ac-generator-stage .ac-generator-emf-curve { fill: none; stroke: #70d8c0; stroke-width: 3; }
+.senior-ac-generator-stage .ac-generator-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.senior-ac-generator-stage .ac-generator-flux-point { fill: #73c8ff; stroke: #e6f3ff; stroke-width: 1.5; }
+.senior-ac-generator-stage .ac-generator-emf-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
 /* Senior physics: single-frequency photoelectric effect draft. */
 .photoelectric-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
 .photoelectric-svg { display: block; width: max(680px, 100%); min-width: 680px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }

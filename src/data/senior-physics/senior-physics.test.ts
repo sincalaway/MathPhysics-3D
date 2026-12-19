@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十七个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十八个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -31,6 +31,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-field-induction',
       'senior-parallel-plate-capacitor-energy',
       'senior-motional-emf',
+      'senior-ac-generator',
       'senior-rc-charging',
     ]);
     for (const topic of seniorPhysicsTopics) {
@@ -310,6 +311,31 @@ describe('滑动导体棒动生电动势专题', () => {
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.4', '顺时针', '0.04']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/13-3-motional-emf'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-3-motional-emf'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('旋转线圈交流发电机专题', () => {
+  it('定义绕组与滑环端子方向、理想范围、周期参数和教材依据', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ac-generator');
+    expect(topic?.animationType).toBe('senior-ac-generator-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`\varepsilon_{C^+}`);
+    expect(topic?.formulaLatex).toContain(String.raw`NBA\omega\sin\theta`);
+    expect(topic?.conditions.join(' ')).toContain('滑环端子 A 到 B');
+    expect(topic?.conditions.join(' ')).toContain('ω=0 时线圈保持初始姿态');
+    expect(topic?.conditions.join(' ')).toContain('不含换向器整流');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'turns', min: 1, max: 50, initial: 20 }),
+      expect.objectContaining({ key: 'fieldMagnitudeT', min: 0, max: 1.5, initial: 0.5 }),
+      expect.objectContaining({ key: 'areaM2', min: 0.01, max: 0.1, initial: 0.02 }),
+      expect.objectContaining({ key: 'angularVelocityRadPerS', min: 0, max: 20, initial: 10 }),
+      expect.objectContaining({ key: 'resistanceOhm', min: 1, max: 20, initial: 5 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-motional-emf');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['2', '0.1571', '-2']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/13-6-electric-generators-and-back-emf'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-5-electric-generators'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

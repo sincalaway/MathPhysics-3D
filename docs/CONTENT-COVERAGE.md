@@ -1,3 +1,11 @@
+## 本地验收通过：理想旋转线圈交流发电机（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ac-generator` | 旋转线圈交流发电机：磁通与感应电动势 | 高中物理 | `draft` |
+
+新增专题 `senior-ac-generator` 与专属懒加载 SVG `senior-ac-generator-2d`。仅限恒定均匀静磁场中的刚性 N 匝平面线圈以恒角速度旋转，面积法向初始与 B 同向；每匝磁通 `Φ=BA cosθ`、`θ=ωt`、磁通链 `NΦ`，按右手定则约定绕组正向 C⁺ 与法向配对，沿线圈 A→B、负载 B→A。法拉第定律得 `ε_C+=−N dΦ/dt=NBAω sinθ`、峰值 `ε₀=NBAω`、`f=ω/(2π)`、`T=2π/ω`，纯电阻负载 `I=ε_C+/R`。进度 p 对 ω>0 映射一整周；ω=0 时保持初始磁通 BA，ε=I=0，无周期且时间不由进度定义。使用理想滑环与固定纯电阻，不含换向器整流、线圈电阻、自感、负载电感、接触压降、反作用、摩擦、磁滞、涡流或温升。默认 N=20、B=0.5 T、A=0.02 m²、ω=10 rad/s、R=5 Ω，峰值电动势 2 V、峰值电流 0.4 A、频率约 1.59155 Hz、周期约 0.62832 s；四分之一周期时 Φ=0、ε=+2 V、I=+0.4 A。来源：[OpenStax University Physics Volume 2 §13.6](https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf) 与 [OpenStax College Physics 2e §23.5](https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators)。滑环交流与分裂环脉动直流的差别已核对；主题保持 `draft`、`lastReviewed=null`，人工学科审核和教材映射未完成。
+
 ## 本地验收通过：滑动导体棒的动生电动势（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |
@@ -8,7 +16,7 @@
 
 公式与方向依据：[OpenStax University Physics Volume 2 §13.3 Motional Emf](https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf)、[OpenStax College Physics 2e §23.3 Motional Emf](https://openstax.org/books/college-physics-2e/pages/23-3-motional-emf)。课程标准来源只用于版本和范围背景，不代表教材章节映射；主题仍为 `draft`、`lastReviewed=null`，教师/学科审核待完成。
 
-**本地验收**：运行时主题 **156** 条、高中物理 **27** 条，结构化索引 **156/156**；严格 TypeScript、索引检查、根路径 Production 构建通过；完整 Vitest **302 个文件、1713 项通过**；新主题 Chromium 专项 **4/4**，根路径 Production 预览全站 **694/694**。新动画懒加载块为 **7.14 kB**（gzip **2.78 kB**）；构建仍提示既有 Zod 注释和长方体 3D 块 **891.51 kB**。窄屏为桌面 Chromium 视口模拟，不等同真机触控或读屏验收。按任务顺序，Turnstile 与 Cloudflare Pages Production 发布及线上核验留待全部代码批次完成后处理。
+**本地验收**：运行时主题 **157** 条、高中物理 **28** 条，结构化索引 **157/157**；严格 TypeScript、索引检查、`VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；完整 Vitest **304 个文件、1726 项通过**；新主题 Chromium 专项 **5/5**，根路径 Production 预览全站 **699/699**。最初专项发现四分之三周期的理论零磁通出现 `−0.000000`，已钳为精确 0 并以严格断言复测通过。新动画懒加载块为 **8.73 kB**（gzip **3.54 kB**）；构建仍提示既有 Zod 注释和长方体 3D 块 **891.51 kB**。窄屏为桌面 Chromium 视口模拟，不等同真机触控或读屏验收。按任务顺序，Turnstile 与 Cloudflare Pages Production 发布及线上核验留待全部代码批次完成后处理。
 
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 

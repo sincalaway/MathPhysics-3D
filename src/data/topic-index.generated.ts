@@ -1851,6 +1851,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "滑动导体棒的动生电动势与楞次定律 电磁感应 · 动生电动势 高中（课程模块与教材版本待映射） 观察运动导体棒切割垂直匀强磁场时的磁通变化、感应电流方向、磁力阻碍及机械功转化为电阻热。 \\Phi=B_z\\ell x,\\quad \\varepsilon_{\\mathrm{CCW}}=-\\frac{d\\Phi}{dt}=-B_z\\ell v,\\quad I=\\frac{\\varepsilon}{R},\\quad |F_B|=|I|\\ell B,\\quad P_{\\mathrm{in}}=F_Bv=I^2R physics 普通高中物理（课程模块与教材版本待映射） B_z 垂直纸面的有符号磁场分量；出屏为正 ℓ 导体棒长度（垂直于运动方向） x 导体棒与左端电阻的水平距离 v 导体棒向右的恒定速度大小 Φ 按出屏法向取正的回路磁通量 ε、I 从屏幕正面观察逆时针为正的电动势和电流 R 回路总电阻（集中示意在左端） 电磁感应 动生电动势 法拉第定律 楞次定律 磁通量 能量守恒"
   },
   {
+    "id": "senior-ac-generator",
+    "title": "旋转线圈交流发电机：磁通与感应电动势",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁感应 · 交流发电机",
+    "formulaLatex": "\\Phi=BA\\cos\\theta,\\quad \\theta=\\omega t,\\quad \\varepsilon_{C^+}=-N\\frac{d\\Phi}{dt}=NBA\\omega\\sin\\theta,\\quad \\varepsilon_0=NBA\\omega,\\quad f=\\frac{\\omega}{2\\pi},\\quad I=\\frac{\\varepsilon}{R}",
+    "summary": "观察恒角速度旋转线圈的磁通、正弦感应电动势与纯电阻负载中的交流电流。",
+    "animationType": "senior-ac-generator-2d",
+    "searchText": "旋转线圈交流发电机：磁通与感应电动势 电磁感应 · 交流发电机 高中（课程模块与教材版本待映射） 观察恒角速度旋转线圈的磁通、正弦感应电动势与纯电阻负载中的交流电流。 \\Phi=BA\\cos\\theta,\\quad \\theta=\\omega t,\\quad \\varepsilon_{C^+}=-N\\frac{d\\Phi}{dt}=NBA\\omega\\sin\\theta,\\quad \\varepsilon_0=NBA\\omega,\\quad f=\\frac{\\omega}{2\\pi},\\quad I=\\frac{\\varepsilon}{R} physics 普通高中物理（课程模块与教材版本待映射） N 线圈匝数 B 恒定均匀磁场大小 A 线圈每匝的固定面积 ω 线圈角速度 θ 线圈面积法向与磁场的夹角 Φ、NΦ 每匝磁通量与磁通链 ε、I 按线圈正绕向定义的电动势与纯阻负载电流 R 理想外接纯电阻负载 电磁感应 交流发电机 法拉第定律 正弦交流电 磁通量"
+  },
+  {
     "id": "senior-rc-charging",
     "title": "理想 RC 电路的电容充电",
     "subject": "physics",
