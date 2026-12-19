@@ -2,7 +2,16 @@
 
 在专题详情页打开课程目录时，自动展开当前知识点所属的学段、学科与章节，并以文字、边框及 `aria-current` 标记当前项；必要时仅滚动目录面板以显示当前项，不强制滚动页面或打断手动浏览其他分支。重新打开目录时恢复当前路径；键盘激活专题并关闭目录后焦点回到目录入口。首页与未知专题不会误标。未更改课程内容、公式或动画。
 
-索引检查、严格 TypeScript 与根路径生产构建通过；完整 Vitest **299 文件、1700 项通过**。生产预览 Chromium 目录及按需加载专项 **25 项通过**，全站 **687 项通过、0 失败**（3 workers、无重试，退出码 0）；独立审阅后收紧两处测试断言，最终目录专项 **24 项通过**。覆盖 320px 深浅主题下的面板定位、页面滚动位置、手动展开、课程切换与键盘焦点；窄屏测试为桌面浏览器模拟，不等同真实手机或读屏验收。正式部署及线上核验待完成。
+索引检查、严格 TypeScript 与根路径生产构建通过；完整 Vitest **299 文件、1700 项通过**。生产预览 Chromium 目录及按需加载专项 **25 项通过**，全站 **687 项通过、0 失败**（3 workers、无重试，退出码 0）；独立审阅后收紧两处测试断言，最终目录专项 **24 项通过**。覆盖 320px 深浅主题下的面板定位、页面滚动位置、手动展开、课程切换与键盘焦点；窄屏测试为桌面浏览器模拟，不等同真实手机或读屏验收。
+
+**Production 发布与线上核验**：构建源码提交 `273ee30a6a88c3d7c1e71e8e66069d2a00aac66c` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端；Cloudflare Pages `mathphysics-3d` Production / main 部署 `0dcc06a0-1e7c-43a9-812c-e87ccee4ea9a` 状态 `success`，234 个文件上传成功。直接上传 ZIP 的 SHA-256 为 `98b954ebd72298c5a977100bc3b013f230cfd1c6d94126c43e27355ec0d4ff33`，文件集及内容逐个与隔离工作树的生产 `dist` 一致；直接上传元数据不证明源码提交，构建提交与线上资源字节分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和实际部署别名 https://0dcc06a0.mathphysics-3d.pages.dev 的课程目录及按需加载 Chromium 专项各 **25 通过、0 失败**（1 worker、无重试、退出码 0）。两域名各五个资源共十次 GET 均 HTTP 200、与本地构建逐字节一致；首次资源核验脚本将多个数据块文件名拼接而导致 URL 格式错误（退出码 3），修正指定单个文件后重跑十项均通过。SHA-256：
+- `index.html`：`dcc91ca91d753b8b5d1d6baba80574c288aea1072a0c2064517de439647e7390`
+- `assets/index-gFGsx5kM.js`：`b3551c7e0654b1d1a55fd63818b1ec1e33e1056ca55e4d5566b6b114509bce45`
+- `assets/index-DvgPoEXc.css`：`01dc64ce2482a1d1e5bd821731bda69c3094fdfad1d79c63529d8f8b9c13935e`
+- `assets/TopicPage-DV94KKCH.js`：`1d098d15ae4a0c5f54bc1aa64050a2caf8317b32ff1e2a2570bdd087e991eced`
+- `assets/topics-DVLPvBN1.js`：`2253ca4b59fe7a38c97020113e0eed3660bf60db48a93675f425ad53769df842`
 
 ## 阶段十：界面状态说明同步（2026-12-19）
 
