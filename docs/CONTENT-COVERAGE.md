@@ -8,6 +8,16 @@
 
 公式来源：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时专题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；主题保持 `draft`、`lastReviewed=null`。完整 Vitest **311 文件、1796/1796 通过**，根路径 Production 预览完整 Chromium **715/715 通过**；LC 专项 **4/4**。真实手机触控、真实读屏验收、中国教材映射和人工学科审核尚未完成。
 
+## 本地验收通过：受迫串联 RLC 正弦稳态与共振（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-series-rlc-resonance` | 受迫串联 RLC 正弦稳态与共振 | 高中物理 | `draft` |
+
+限定理想串联 RLC 在外部正弦源下已达到稳态，展示 `X_L=ωL`、`X_C=1/(ωC)`、`Z=√(R²+(X_L−X_C)²)`、`I_rms=V_rms/Z`、`φ=atan2(X_L−X_C,R)`、`cosφ=R/Z`、`P̄=I_rms²R`；共振时 `ω₀=1/√(LC)`、`f₀=1/(2π√(LC))`、`Z=R`、`I_rms=V_rms/R`。默认 `L=10 mH、C=100 μF、R=10 Ω、V_rms=12 V、f/f₀=1`，得 `f₀≈159.155 Hz、X_L=X_C=10 Ω、I_rms=1.2 A、P̄=14.4 W`。低于共振时 `X_C>X_L`、呈容性，电流超前源电压；高于共振时 `X_L>X_C`、呈感性，源电压超前电流。相位动画以 `θ=2πp` 展示一个稳态周期，不模拟接通暂态、自由衰减、非正弦输入、非理想元件或寄生效应。依据：[OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)；自由响应边界参照：[OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+**本地验收**：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释提示及 **891.51 kB** 长方体 3D 分块警告；窄屏测试为桌面 Chromium 视口模拟，不等同真实手机或读屏验收。本批仅作本地验收，未发布 Cloudflare Pages Production、未进行线上核验或 Turnstile 验证。
+
 ## 本地验收通过：欠阻尼串联 RLC 电路的自由振荡（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

@@ -4,6 +4,12 @@
 
 公式依据：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时主题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；严格 TypeScript、索引检查与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **311 文件、1796/1796 通过**；LC 专项 Chromium **4/4**，根路径 Production 预览全站 Chromium **715/715**。首轮完整 Vitest 为 **1795/1796**，唯一失败是内容覆盖文档缺LC索引行，补齐并重跑全绿。独立审查发现播放期间实时读数每50ms更新且处于 `aria-live` 区域，已移除高频播报并增加组件断言；定向组件与覆盖测试 **9/9**。动画块 **9.73 kB**（gzip **3.04 kB**）；构建仍显示既有 Zod 注释提示及大于500 kB的3D分块警告。窄屏为桌面Chromium视口模拟，不等同真机/真实读屏；主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。所有代码批次完成前不执行 Turnstile、Cloudflare Pages Production 发布或线上核验。
 
+## 已完成代码批次：受迫串联 RLC 正弦稳态与共振（2026-12-19）
+
+新增高中物理专题 `senior-series-rlc-resonance` 与专属懒加载 SVG 动画，限定理想串联 RLC 在外部正弦源下已达到稳定周期响应的频域模型。展示 `X_L=ωL`、`X_C=1/(ωC)`、`Z=√(R²+(X_L−X_C)²)`、`I_rms=V_rms/Z`、`φ=atan2(X_L−X_C,R)`、`cosφ=R/Z` 与平均有功功率 `P̄=I_rms²R`；共振时 `ω₀=1/√(LC)`、`f₀=1/(2π√(LC))`、`Z=R`、`I_rms=V_rms/R`。默认 `L=10 mH、C=100 μF、R=10 Ω、V_rms=12 V、f/f₀=1`，得 `f₀≈159.155 Hz、X_L=X_C=10 Ω、I_rms=1.2 A、P̄=14.4 W`。低于共振频率时 `X_C>X_L` 呈容性，高于共振频率时 `X_L>X_C` 呈感性；正相位为感性（源电压超前电流），负相位为容性（电流超前源电压）。动画相位 `θ=2πp` 只覆盖一个稳态周期，不模拟接通暂态。公式来源：[OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)；自由响应边界参照 [OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。
+
+本地验收：运行时专题 **163** 条、高中物理 **34** 条，结构化索引 **163/163**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **315 文件、1839/1839 通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **725/725**。新动画块 **14.34 kB**（gzip **4.69 kB**）。构建仍有既有 Zod 注释位置提示和 **891.51 kB** 长方体 3D 分块警告。窄屏为桌面 Chromium 模拟，不等同真实手机触控或读屏验收；主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。按用户要求，Cloudflare Pages Production 发布、线上核验与 Turnstile 安全验证留待代码批次完成后处理。
+
 ## 已完成代码批次：理想变压器的匝数比与电压、电流关系（2026-12-19）
 
 新增高中物理专题 `senior-ideal-transformer` 与专属懒加载 SVG 动画。限定共享变化磁通的单相稳态正弦理想变压器和纯电阻负载，展示 `v_P=−N_P dΦ/dt`、`v_S=−N_S dΦ/dt`、`V_S,rms/V_P,rms=N_S/N_P`、`I_S,rms/I_P,rms=N_P/N_S`（RMS 电流大小比）以及理想条件下输入与负载平均有功功率相等。默认 `N_P=200、N_S=25、V_P=120 V RMS、R_L=12 Ω`，得 `V_S=15 V RMS、I_S=1.25 A RMS、I_P=0.15625 A RMS`，两侧平均有功功率均为 `18.75 W`。瞬时量按 `√2·RMS·sinφ` 显示，进度 `p` 映射 `φ=2πp` 而非物理时间、频率或周期；磁通箭头只示方向，示意线圈匝数不按参数比例。明确排除励磁、漏磁、绕组损耗、磁滞、涡流、饱和、相位差与其他非理想效应，模型电压不表示现实器件的安全等级或可实现性。

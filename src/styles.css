@@ -1915,6 +1915,45 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .senior-rlc-legend-capacitor { fill: #70d8c0; font: 600 11px 'DM Mono', monospace; }
 .senior-rlc-legend-inductor { fill: #b391ff; font: 600 11px 'DM Mono', monospace; }
 .senior-rlc-legend-dissipated { fill: #ff907c; font: 600 11px 'DM Mono', monospace; }
+/* Senior physics: forced sinusoidal steady-state and resonance in a series RLC circuit. */
+.senior-series-rlc-resonance-stage { min-height: 420px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; overscroll-behavior-inline: contain; }
+.senior-series-rlc-resonance-stage:focus-visible { outline: 2px solid #73c8ff; outline-offset: -2px; }
+.senior-series-rlc-resonance-svg { display: block; width: max(1040px, 100%); min-width: 1040px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.series-rlc-title { fill: #f1f5fa; font: 700 18px 'Noto Sans SC', sans-serif; }
+.series-rlc-formula, .series-rlc-equation { fill: #70d8c0; font: 600 12px 'DM Mono', monospace; }
+.series-rlc-subtitle { fill: #e7edf4; font: 600 13px 'Noto Sans SC', sans-serif; }
+.series-rlc-small, .series-rlc-axis-label { fill: #bed0df; font: 11px 'Noto Sans SC', sans-serif; }
+.series-rlc-wire { stroke: #98aabd; stroke-width: 3; stroke-linecap: round; }
+.series-rlc-source { fill: rgba(115,200,255,.12); stroke: #73c8ff; stroke-width: 2.5; }
+.series-rlc-source-wave { fill: none; stroke: #73c8ff; stroke-width: 2; }
+.series-rlc-resistor { fill: none; stroke: #ff907c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.series-rlc-inductor { fill: none; stroke: #b391ff; stroke-width: 3.5; }
+.series-rlc-capacitor { stroke: #edc879; stroke-width: 4; stroke-linecap: round; }
+.series-rlc-current-arrow { stroke: #70d8c0; stroke-width: 2; }
+.series-rlc-current-arrow + text { fill: #70d8c0; font: 600 11px 'DM Mono', monospace; }
+.series-rlc-axis { stroke: #718294; stroke-width: 1; }
+.series-rlc-guide { stroke: #718294; stroke-width: 1; stroke-dasharray: 4 4; }
+.series-rlc-vector-source, .series-rlc-vector-resistor, .series-rlc-vector-reactive { stroke-width: 3; }
+.series-rlc-vector-source { stroke: #73c8ff; }
+.series-rlc-vector-resistor { stroke: #edc879; }
+.series-rlc-vector-reactive { stroke: #b391ff; }
+.series-rlc-legend-source { fill: #73c8ff; font: 600 11px 'DM Mono', monospace; }
+.series-rlc-legend-resistor { fill: #edc879; font: 600 11px 'DM Mono', monospace; }
+.series-rlc-legend-reactive { fill: #b391ff; font: 600 11px 'DM Mono', monospace; }
+.series-rlc-resonance-line { stroke: #ffbd72; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.series-rlc-response-curve { fill: none; stroke: #70d8c0; stroke-width: 3; }
+.series-rlc-response-cursor { stroke: #ffbd72; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.series-rlc-response-point { fill: #ffbd72; stroke: #fff2d5; stroke-width: 1.5; }
+.series-rlc-wave-source, .series-rlc-wave-current { fill: none; stroke-width: 2.5; }
+.series-rlc-wave-source { stroke: #73c8ff; }
+.series-rlc-wave-current { stroke: #ff907c; stroke-dasharray: 7 4; }
+.series-rlc-wave-cursor { stroke: #ffbd72; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.senior-series-rlc-resonance-readouts { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 8px; }
+.senior-series-rlc-resonance-readouts > div { display: flex; min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid rgba(190,213,239,.1); border-radius: 9px; background: rgba(190,213,239,.035); }
+.senior-series-rlc-resonance-readouts span { color: #95a8ba; font-size: 10px; }
+.senior-series-rlc-resonance-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
+.senior-series-rlc-resonance-note { max-width: 1040px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
+@media (max-width: 600px) { .senior-series-rlc-resonance-stage { padding-inline: 8px; } .senior-series-rlc-resonance-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-series-rlc-resonance-readouts > div { min-height: 56px; padding: 7px; } .senior-series-rlc-resonance-readouts span { font-size: 9px; } .senior-series-rlc-resonance-readouts strong { font-size: 10px; } }
 .senior-underdamped-rlc-readouts { display: grid; grid-template-columns: repeat(4, minmax(145px, 1fr)); gap: 8px; }
 .senior-underdamped-rlc-readouts > div { display: flex; min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid rgba(190,213,239,.1); border-radius: 9px; background: rgba(190,213,239,.035); }
 .senior-underdamped-rlc-readouts span { color: #95a8ba; font-size: 10px; }

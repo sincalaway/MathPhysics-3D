@@ -1368,6 +1368,56 @@ const seniorUnderdampedSeriesRlcOscillationTopic: Topic = {
     { label: 'OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits', note: '核对无外源串联RLC自由响应方程、欠阻尼角频率、指数衰减、功率耗散和电磁能量变化率。满足初值 q(0)=Q₀、i(0)=0 的具体解由该方程另行代入初值推导。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorSeriesRlcResonanceTopic: Topic = {
+  id: 'senior-series-rlc-resonance', title: '受迫串联 RLC 正弦稳态与共振', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁振荡 · 交流电路与共振',
+  formulaLatex: String.raw`X_L=\omega L,\quad X_C=\frac{1}{\omega C},\quad Z=\sqrt{R^2+(X_L-X_C)^2},\quad I_{\mathrm{rms}}=\frac{V_{\mathrm{rms}}}{Z},\quad X_L=X_C\Longrightarrow \omega_0=\frac{1}{\sqrt{LC}},\quad f_0=\frac{1}{2\pi\sqrt{LC}},\quad Z(\omega_0)=R,\quad I_{\mathrm{rms,res}}=\frac{V_{\mathrm{rms}}}{R},\quad \phi=\operatorname{atan2}(X_L-X_C,R),\quad \cos\phi=\frac{R}{Z},\quad \overline P=V_{\mathrm{rms}}I_{\mathrm{rms}}\cos\phi=I_{\mathrm{rms}}^2R`,
+  summary: '观察理想串联 RLC 电路达到正弦稳态后，随驱动频率变化的阻抗、电流峰值与相位；在共振点，感抗与容抗相消，电流达到最大。',
+  variables: [
+    { symbol: 'R、L、C', name: '串联电阻、电感与电容', unit: 'Ω、H、F；均为正' },
+    { symbol: 'Vᵣₘₛ、Iᵣₘₛ', name: '电源电压与串联电流的有效值', unit: 'V、A' },
+    { symbol: 'f、ω', name: '驱动频率与角频率', unit: 'Hz、rad/s' },
+    { symbol: 'f₀、ω₀', name: '共振频率与共振角频率', unit: 'Hz、rad/s' },
+    { symbol: 'Xₗ、X꜀、Z', name: '感抗、容抗与阻抗幅值', unit: 'Ω' },
+    { symbol: 'φ、cosφ、P̄', name: '源电压相对电流的相位角、功率因数与平均有功功率', unit: 'rad、无量纲、W' },
+  ],
+  conditions: [
+    '仅研究由单频正弦电压源驱动、已达到正弦稳态的理想串联 RLC 电路；R、L、C 均为正，元件为线性且无寄生参数。',
+    '驱动角频率 ω=2πf>0；共振角频率 ω₀=1/√(LC)，共振频率 f₀=1/(2π√(LC))。频率滑块使用比值 f/f₀，范围 0.20–2.00。',
+    'Xₗ=ωL，X꜀=1/(ωC)，Z=√[R²+(Xₗ−X꜀)²]，Iᵣₘₛ=Vᵣₘₛ/Z。相位 φ=atan2(Xₗ−X꜀, R)：φ>0 为感性，电源电压超前电流；φ<0 为容性，电流超前电源电压。',
+    '低于共振频率时 X꜀>Xₗ、φ<0，呈容性；高于共振频率时 Xₗ>X꜀、φ>0，呈感性。',
+    '当 Xₗ=X꜀ 时发生串联共振，Z=R 为最小值，电流达到 Iᵣₘₛ,res=Vᵣₘₛ/R，φ=0，功率因数 cosφ=1；平均有功功率 P̄=VᵣₘₛIᵣₘₛcosφ=Iᵣₘₛ²R。',
+    '动画进度 p 映射一个驱动周期的相位 θ=2πp；显示模型时间 t=p/f。播放速度是演示节奏，不代表真实时间；波形分别按各自峰值归一化，扫频曲线以共振电流归一化。',
+    '只讨论频域正弦稳态与阻抗共振，不模拟接通或断开时的暂态、非正弦激励、并联/复杂网络、元件损耗变化、寄生效应或谐波。',
+  ],
+  derivation: [
+    '串联支路电流相同。正弦稳态相量中，电阻电压与电流同相，电感电压超前电流 π/2，电容电压滞后电流 π/2，因此净电抗为 Xₗ−X꜀，阻抗相量为 Z̲=R+j(Xₗ−X꜀)。',
+    '阻抗幅值为 Z=|Z̲|=√[R²+(Xₗ−X꜀)²]，故 Iᵣₘₛ=Vᵣₘₛ/Z；电源电压相对电流的相位角 φ=atan2(Xₗ−X꜀,R)，功率因数 cosφ=R/Z。',
+    '令 Xₗ=X꜀，有 ωL=1/(ωC)，得到 ω₀²=1/(LC)、ω₀=1/√(LC)、f₀=ω₀/(2π)。此时 Z=R，电流为 Vᵣₘₛ/R，达到扫频范围内最大值。',
+    '电阻平均功率为 P̄=Iᵣₘₛ²R；由 Vᵣₘₛ=IᵣₘₛZ 得 P̄=VᵣₘₛIᵣₘₛ(R/Z)=VᵣₘₛIᵣₘₛcosφ。瞬时源电压作相位参考时，i(t)=√2 Iᵣₘₛ sin(ωt−φ)。',
+  ],
+  parameters: [
+    { key: 'inductanceH', label: '电感 L', min: 0.005, max: 0.05, step: 0.005, initial: 0.01, unit: 'H' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.00001, max: 0.0001, step: 0.00001, initial: 0.0001, unit: 'F' },
+    { key: 'resistanceOhm', label: '电阻 R', min: 2, max: 20, step: 2, initial: 10, unit: 'Ω' },
+    { key: 'sourceVoltageRmsV', label: '电源电压有效值 Vᵣₘₛ', min: 6, max: 24, step: 2, initial: 12, unit: 'V' },
+    { key: 'frequencyRatio', label: '驱动频率比 f/f₀', min: 0.2, max: 2, step: 0.05, initial: 1, unit: 'f₀' },
+  ],
+  animationType: 'senior-series-rlc-resonance-2d', difficulty: '基础',
+  examples: [{ prompt: 'L=10 mH、C=100 μF、R=10 Ω、Vᵣₘₛ=12 V 时，求共振频率、共振阻抗、共振电流和平均功率。', answer: 'f₀≈159.155 Hz；Z=10 Ω；Iᵣₘₛ=1.200 A；P̄=14.400 W', explanation: 'f₀=1/(2π√(LC))=1/(2π×0.001)≈159.155 Hz。共振时 Xₗ=X꜀=10 Ω，Z=R=10 Ω，Iᵣₘₛ=Vᵣₘₛ/R=1.200 A；P̄=Iᵣₘₛ²R=14.400 W。' }],
+  exercises: [
+    { id: 'senior-series-rlc-resonance-1', prompt: 'L=10 mH、C=100 μF 时，共振频率 f₀ 约为多少 Hz？保留三位小数。', answer: '159.155', explanation: 'f₀=1/(2π√(LC))=1/(2π√(0.01×0.0001))≈159.154943 Hz。' },
+    { id: 'senior-series-rlc-resonance-2', prompt: '默认参数且 f/f₀=0.50 时，电流有效值和相位角约为多少？', answer: '0.666 A；−56.31°', explanation: '特性阻抗 √(L/C)=10 Ω，故 Xₗ=5 Ω、X꜀=20 Ω，净电抗 −15 Ω，Z=√325≈18.028 Ω；Iᵣₘₛ=12/Z≈0.666 A，φ=atan2(−15,10)≈−56.31°，为容性，电流超前。' },
+    { id: 'senior-series-rlc-resonance-3', prompt: 'Vᵣₘₛ=12 V、R=10 Ω，在串联共振时平均有功功率是多少瓦？', answer: '14.4', explanation: '共振时 Z=R，Iᵣₘₛ=Vᵣₘₛ/R=1.2 A；P̄=Iᵣₘₛ²R=1.2²×10=14.4 W。' },
+  ],
+  relatedTopics: ['senior-underdamped-series-rlc-oscillation', 'senior-ac-generator', 'senior-ideal-transformer'],
+  curriculumTags: ['串联 RLC', '正弦稳态', '受迫振荡', '阻抗', '交流共振', '功率因数', '相位差'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《College Physics 2e》§23.12 RLC Series AC Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits', note: '核对串联交流电路的感抗、容抗、阻抗、相位关系、共振条件、功率因数和平均功率。' },
+    { label: 'OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits', note: '用于区分无源欠阻尼自由响应与本专题的外源驱动正弦稳态；本专题交流共振公式以 §23.12 为主要来源。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1416,3 +1466,5 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealRlDischargingTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealLcOscillationTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorUnderdampedSeriesRlcOscillationTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorSeriesRlcResonanceTopic));

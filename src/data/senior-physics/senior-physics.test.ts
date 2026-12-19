@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十三个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十四个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -38,6 +38,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-rl-discharging',
       'senior-ideal-lc-oscillation',
       'senior-underdamped-series-rlc-oscillation',
+      'senior-series-rlc-resonance',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -458,6 +459,33 @@ describe('欠阻尼串联 RLC 自由振荡专题', () => {
     expect(topic?.relatedTopics).toContain('senior-ideal-lc-oscillation');
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['994.987', '0.00631', '0.28281']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/14-6-rlc-series-circuits'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+
+describe('受迫串联 RLC 正弦稳态与共振专题', () => {
+  it('锁定稳态阻抗、共振峰值、相位符号、功率关系与主要教材来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-series-rlc-resonance');
+    expect(topic?.animationType).toBe('senior-series-rlc-resonance-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`Z=\sqrt{R^2+(X_L-X_C)^2}`);
+    expect(topic?.formulaLatex).toContain(String.raw`\omega_0=\frac{1}{\sqrt{LC}}`);
+    expect(topic?.formulaLatex).toContain(String.raw`\overline P=V_{\mathrm{rms}}I_{\mathrm{rms}}\cos\phi`);
+    expect(topic?.conditions.join(' ')).toContain('已达到正弦稳态');
+    expect(topic?.conditions.join(' ')).toContain('φ>0 为感性');
+    expect(topic?.conditions.join(' ')).toContain('低于共振频率时 X꜀>Xₗ');
+    expect(topic?.conditions.join(' ')).toContain('只讨论频域正弦稳态');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'inductanceH', min: 0.005, max: 0.05, initial: 0.01 }),
+      expect.objectContaining({ key: 'capacitanceF', min: 0.00001, max: 0.0001, initial: 0.0001 }),
+      expect.objectContaining({ key: 'resistanceOhm', min: 2, max: 20, initial: 10 }),
+      expect.objectContaining({ key: 'sourceVoltageRmsV', min: 6, max: 24, initial: 12 }),
+      expect.objectContaining({ key: 'frequencyRatio', min: 0.2, max: 2, initial: 1 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-underdamped-series-rlc-oscillation');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['159.155', '0.666 A；−56.31°', '14.4']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-12-rlc-series-ac-circuits'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

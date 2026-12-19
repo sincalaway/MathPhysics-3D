@@ -1935,6 +1935,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "欠阻尼串联 RLC 电路的自由振荡 电磁振荡 · 欠阻尼 RLC 自由响应 高中（课程模块与教材版本待映射） 在无外源、欠阻尼串联 RLC 闭合回路中，从电容器初始带电且电流为零开始，观察衰减振荡及电阻的累计焦耳耗散。 L\\frac{d^2q}{dt^2}+R\\frac{dq}{dt}+\\frac{q}{C}=0,\\quad \\gamma=\\frac{R}{2L},\\quad \\omega_d=\\sqrt{\\frac{1}{LC}-\\gamma^2},\\quad q(t)=Q_0e^{-\\gamma t}\\left[\\cos(\\omega_dt)+\\frac{\\gamma}{\\omega_d}\\sin(\\omega_dt)\\right],\\quad i(t)=\\frac{dq}{dt}=-\\frac{Q_0}{LC\\omega_d}e^{-\\gamma t}\\sin(\\omega_dt),\\quad U_C=\\frac{q^2}{2C},\\quad U_L=\\frac12Li^2,\\quad \\frac{d(U_C+U_L)}{dt}=-Ri^2,\\quad E_R=U_0-U_C-U_L physics 普通高中物理（课程模块与教材版本待映射） L、C、R 串联电感、电容与电阻 Q₀ 所选正极板上的初始电荷 q、i 所选正极板电荷及流入该极板的参考电流 i=dq/dt γ、ωd 振幅衰减率与欠阻尼角频率 Td、t 阻尼振荡周期与模型时间 UC、UL、ER 电容储能、电感储能和电阻累计耗散 电磁振荡 串联 RLC 电路 欠阻尼 自由振荡 衰减振荡 焦耳热"
   },
   {
+    "id": "senior-series-rlc-resonance",
+    "title": "受迫串联 RLC 正弦稳态与共振",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁振荡 · 交流电路与共振",
+    "formulaLatex": "X_L=\\omega L,\\quad X_C=\\frac{1}{\\omega C},\\quad Z=\\sqrt{R^2+(X_L-X_C)^2},\\quad I_{\\mathrm{rms}}=\\frac{V_{\\mathrm{rms}}}{Z},\\quad X_L=X_C\\Longrightarrow \\omega_0=\\frac{1}{\\sqrt{LC}},\\quad f_0=\\frac{1}{2\\pi\\sqrt{LC}},\\quad Z(\\omega_0)=R,\\quad I_{\\mathrm{rms,res}}=\\frac{V_{\\mathrm{rms}}}{R},\\quad \\phi=\\operatorname{atan2}(X_L-X_C,R),\\quad \\cos\\phi=\\frac{R}{Z},\\quad \\overline P=V_{\\mathrm{rms}}I_{\\mathrm{rms}}\\cos\\phi=I_{\\mathrm{rms}}^2R",
+    "summary": "观察理想串联 RLC 电路达到正弦稳态后，随驱动频率变化的阻抗、电流峰值与相位；在共振点，感抗与容抗相消，电流达到最大。",
+    "animationType": "senior-series-rlc-resonance-2d",
+    "searchText": "受迫串联 RLC 正弦稳态与共振 电磁振荡 · 交流电路与共振 高中（课程模块与教材版本待映射） 观察理想串联 RLC 电路达到正弦稳态后，随驱动频率变化的阻抗、电流峰值与相位；在共振点，感抗与容抗相消，电流达到最大。 X_L=\\omega L,\\quad X_C=\\frac{1}{\\omega C},\\quad Z=\\sqrt{R^2+(X_L-X_C)^2},\\quad I_{\\mathrm{rms}}=\\frac{V_{\\mathrm{rms}}}{Z},\\quad X_L=X_C\\Longrightarrow \\omega_0=\\frac{1}{\\sqrt{LC}},\\quad f_0=\\frac{1}{2\\pi\\sqrt{LC}},\\quad Z(\\omega_0)=R,\\quad I_{\\mathrm{rms,res}}=\\frac{V_{\\mathrm{rms}}}{R},\\quad \\phi=\\operatorname{atan2}(X_L-X_C,R),\\quad \\cos\\phi=\\frac{R}{Z},\\quad \\overline P=V_{\\mathrm{rms}}I_{\\mathrm{rms}}\\cos\\phi=I_{\\mathrm{rms}}^2R physics 普通高中物理（课程模块与教材版本待映射） R、L、C 串联电阻、电感与电容 Vᵣₘₛ、Iᵣₘₛ 电源电压与串联电流的有效值 f、ω 驱动频率与角频率 f₀、ω₀ 共振频率与共振角频率 Xₗ、X꜀、Z 感抗、容抗与阻抗幅值 φ、cosφ、P̄ 源电压相对电流的相位角、功率因数与平均有功功率 串联 RLC 正弦稳态 受迫振荡 阻抗 交流共振 功率因数 相位差"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

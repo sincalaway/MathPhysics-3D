@@ -174,10 +174,10 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批33项');
-    expect(container.textContent).toContain('33 种专属交互');
-    expect(container.textContent).toContain('当前已实现的 33 项内容');
-    expect(container.textContent).toContain('33 条记录均为草稿');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批34项');
+    expect(container.textContent).toContain('34 种专属交互');
+    expect(container.textContent).toContain('当前已实现的 34 项内容');
+    expect(container.textContent).toContain('34 条记录均为草稿');
     expect(container.textContent).toContain('电磁学和波动的其余内容');
     expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
@@ -187,6 +187,7 @@ describe('应用流程', () => {
     expect(container.textContent).toContain('理想串联 RL 电路的断电暂态');
     expect(container.textContent).toContain('理想 LC 电路的电磁振荡');
     expect(container.textContent).toContain('欠阻尼串联 RLC 电路的自由振荡');
+    expect(container.textContent).toContain('受迫串联 RLC 正弦稳态与共振');
 
     fireEvent.click(container.querySelector('a[href*="senior-momentum-conservation-inelastic-collision"]') as HTMLAnchorElement);
     expect(await screen.findByRole('heading', { name: '动量守恒：一维完全非弹性碰撞', level: 1 })).toBeInTheDocument();
