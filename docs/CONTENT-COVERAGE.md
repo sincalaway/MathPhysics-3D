@@ -1,3 +1,13 @@
+## 临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-critical-overdamped-series-rlc-response` | 临界与过阻尼串联 RLC 电路的自由响应 | 高中物理 | `draft` |
+
+研究无外源理想串联 RLC 回路，`Lq″+Rq′+q/C=0`，初始条件 `q(0)=Q₀>0、i(0)=dq/dt=0`。由方程特征根与初值推导临界 `ζ=1` 的重根解，以及过阻尼 `ζ>1`、`α=√(γ²−ω₀²)` 的双实根解；`γ=R/(2L)`、`ω₀=1/√(LC)`。用 `R=2ζ√(L/C)` 联动临界电阻；展示 `U_C=q²/(2C)`、`U_L=Li²/2`、`d(U_C+U_L)/dt=−Ri²` 和累计电阻耗散 `E_R=U₀−U_C−U_L`。默认 `L=10 mH、C=100 μF、Q₀=5 mC、ζ=2`，`ω₀=1000 rad/s、R=40 Ω、α≈1732.051 s⁻¹、τslow≈0.00373205 s`；一个 `τslow` 时 `q≈1.981675 mC、i≈−0.530987 A`。进度映射 `0–5τslow`，有限终点保留正的电荷与储能尾项；不包含外源驱动或非理想参数。公式基础及阻尼分类依据：[OpenStax University Physics Volume 2 §14.6 RLC Series Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)；教材展示的欠阻尼解以外，临界和过阻尼闭式表达由该方程和指定初值推导。主题保持 `draft`、`lastReviewed=null`，人工学科审核和中国教材章节映射待完成。
+
+**本地验收**：运行时专题 **164** 条、高中物理 **35** 条，结构化索引 **164/164**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **317 文件、1861/1861 通过**；新专题 Chromium **6/6**，根路径 Production 预览全站 Chromium **731/731**。新动画块 **11.85 kB**（gzip **3.46 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告；窄屏仅为桌面 Chromium 视口模拟。Production 部署和线上资源核验待完成，Turnstile 仍按顺序留到最后。
+
 ## 本地验收通过：理想 LC 电路的电磁振荡（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

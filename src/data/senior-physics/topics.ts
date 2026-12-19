@@ -1361,7 +1361,7 @@ const seniorUnderdampedSeriesRlcOscillationTopic: Topic = {
     { id: 'senior-underdamped-series-rlc-oscillation-2', prompt: '默认参数下阻尼振荡周期 Td 约为多少秒？保留五位小数。', answer: '0.00631', explanation: 'Td=2π/ωd=2π/√990,000≈0.00631484 s，保留五位小数为 0.00631 s。' },
     { id: 'senior-underdamped-series-rlc-oscillation-3', prompt: '经过一个阻尼周期后，电磁储能占初始能量 U₀ 的比例约为多少？保留五位小数。', answer: '0.28281', explanation: '一个周期后振幅乘 e^(−γTd)，电荷和电流都乘同一振幅因子，故储能比例为 e^(−2γTd)=e^(−4πγ/ωd)≈0.28281346。' },
   ],
-  relatedTopics: ['senior-ideal-lc-oscillation', 'senior-ideal-rl-discharging', 'senior-rc-charging'],
+  relatedTopics: ['senior-ideal-lc-oscillation', 'senior-ideal-rl-discharging', 'senior-rc-charging', 'senior-critical-overdamped-series-rlc-response'],
   curriculumTags: ['电磁振荡', '串联 RLC 电路', '欠阻尼', '自由振荡', '衰减振荡', '焦耳热'],
   textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources,
@@ -1410,12 +1410,60 @@ const seniorSeriesRlcResonanceTopic: Topic = {
     { id: 'senior-series-rlc-resonance-2', prompt: '默认参数且 f/f₀=0.50 时，电流有效值和相位角约为多少？', answer: '0.666 A；−56.31°', explanation: '特性阻抗 √(L/C)=10 Ω，故 Xₗ=5 Ω、X꜀=20 Ω，净电抗 −15 Ω，Z=√325≈18.028 Ω；Iᵣₘₛ=12/Z≈0.666 A，φ=atan2(−15,10)≈−56.31°，为容性，电流超前。' },
     { id: 'senior-series-rlc-resonance-3', prompt: 'Vᵣₘₛ=12 V、R=10 Ω，在串联共振时平均有功功率是多少瓦？', answer: '14.4', explanation: '共振时 Z=R，Iᵣₘₛ=Vᵣₘₛ/R=1.2 A；P̄=Iᵣₘₛ²R=1.2²×10=14.4 W。' },
   ],
-  relatedTopics: ['senior-underdamped-series-rlc-oscillation', 'senior-ac-generator', 'senior-ideal-transformer'],
+  relatedTopics: ['senior-underdamped-series-rlc-oscillation', 'senior-critical-overdamped-series-rlc-response', 'senior-ac-generator', 'senior-ideal-transformer'],
   curriculumTags: ['串联 RLC', '正弦稳态', '受迫振荡', '阻抗', '交流共振', '功率因数', '相位差'],
   textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources,
     { label: 'OpenStax《College Physics 2e》§23.12 RLC Series AC Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits', note: '核对串联交流电路的感抗、容抗、阻抗、相位关系、共振条件、功率因数和平均功率。' },
     { label: 'OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits', note: '用于区分无源欠阻尼自由响应与本专题的外源驱动正弦稳态；本专题交流共振公式以 §23.12 为主要来源。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+const seniorCriticalOverdampedSeriesRlcTopic: Topic = {
+  id: 'senior-critical-overdamped-series-rlc-response', title: '临界与过阻尼串联 RLC 电路的自由响应', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁振荡 · 临界与过阻尼 RLC 自由响应',
+  formulaLatex: String.raw`L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=0,\quad \omega_0=\frac{1}{\sqrt{LC}},\quad \gamma=\frac{R}{2L},\quad \zeta=\frac{\gamma}{\omega_0}=\frac{R}{2}\sqrt{\frac{C}{L}},\quad R=2\zeta\sqrt{\frac{L}{C}},\quad \tau_{\rm slow}=\frac{1}{\gamma-\alpha}=\frac{\zeta+\sqrt{\zeta^2-1}}{\omega_0},\quad q_{\zeta=1}=Q_0(1+\omega_0t)e^{-\omega_0t},\quad i_{\zeta=1}=-Q_0\omega_0^2t e^{-\omega_0t},\quad \alpha=\sqrt{\gamma^2-\omega_0^2},\quad q_{\zeta>1}=Q_0e^{-\gamma t}\left[\cosh(\alpha t)+\frac{\gamma}{\alpha}\sinh(\alpha t)\right],\quad i_{\zeta>1}=-\frac{Q_0\omega_0^2}{\alpha}e^{-\gamma t}\sinh(\alpha t),\quad U_C=\frac{q^2}{2C},\quad U_L=\frac12Li^2,\quad \frac{d(U_C+U_L)}{dt}=-Ri^2,\quad E_R=U_0-U_C-U_L`,
+  summary: '在无外源串联 RLC 闭合回路中，从电容初始带电且电流为零开始，对照临界阻尼与过阻尼的非振荡自由响应、电荷和电流，以及向电阻耗散的储能。',
+  variables: [
+    { symbol: 'L、C、R', name: '串联电感、电容与电阻', unit: 'H、F、Ω；均为正' },
+    { symbol: 'Q₀', name: '所选正极板上的初始电荷', unit: 'C；Q₀>0' },
+    { symbol: 'q、i', name: '所选正极板电荷及流入该极板的参考电流 i=dq/dt', unit: 'C、A' },
+    { symbol: 'ω₀、γ、α、ζ', name: '固有角频率、阻尼率、过阻尼根间隔与阻尼比', unit: 'rad/s、s⁻¹、s⁻¹、无量纲' },
+    { symbol: 'τslow、t', name: '慢衰减时间常数与模型时间', unit: 's；动画范围 0–5τslow' },
+    { symbol: 'U_C、U_L、E_R', name: '电容储能、电感储能与电阻累计耗散', unit: 'J' },
+  ],
+  conditions: [
+    '仅研究无外加电源的理想串联 RLC 闭合回路，L>0、C>0、R>0；初始条件 q(0)=Q₀>0、i(0)=dq/dt=0。',
+    '本专题仅覆盖阻尼比 1≤ζ≤3：ζ=1 为临界阻尼，ζ>1 为过阻尼；欠阻尼、外源驱动及其他拓扑不在范围内。ζ=γ/ω₀=R/2·√(C/L)，动画由 ζ 联动计算 R=2ζ√(L/C)。',
+    '滑块 L=5–50 mH、C=10–100 μF、ζ=1–3、Q₀=1–10 mC；所有组合保持临界或过阻尼。默认 L=10 mH、C=100 μF、ζ=2、Q₀=5 mC，对应 R=40 Ω、ω₀=1000 rad/s、α≈1732.051 s⁻¹、τslow≈0.00373205 s。',
+    '按流入所选正极板定义 i=dq/dt；对两种阻尼状态均有 q(t)>0、i(t)≤0，不发生电荷反向振荡。临界解取重复根极限 α→0；过阻尼式用 α=√(γ²−ω₀²)>0。',
+    'U_C=q²/(2C)、U_L=Li²/2、P_R=Ri²，满足 d(U_C+U_L)/dt=−Ri²；累计电阻耗散 E_R=U₀−U_C−U_L。进度 p∈[0,1] 映射模型时间 t=5τslow p，播放速度不是物理时间。有限终点仍保留非零尾项。',
+    '不包含欠阻尼振荡、外源驱动、非理想元件、寄生参数、辐射、开关过程、磁芯损耗或其他网络拓扑；元件尺寸、曲线和箭头仅为示意。',
+  ],
+  derivation: [
+    '按流入所选正极板取 i=dq/dt，串联无源回路 KVL 得 Lq″+Rq′+q/C=0。令 ω₀=1/√(LC)、γ=R/(2L)，特征方程为 s²+2γs+ω₀²=0。',
+    '临界 ζ=1 时特征根为重复根 s=−ω₀，通解 q=(A+Bt)e^(−ω₀t)。由 q(0)=Q₀ 得 A=Q₀，由 q′(0)=0 得 B=Q₀ω₀，因此 q=Q₀(1+ω₀t)e^(−ω₀t)，求导得 i=−Q₀ω₀²t e^(−ω₀t)。',
+    '过阻尼 ζ>1 时两实根为 −γ±α，其中 α=√(γ²−ω₀²)。将 q 写成 e^(−γt)[A cosh(αt)+B sinh(αt)]；初值给出 A=Q₀、B=γQ₀/α，得到对应电荷闭式解；求导并化简得到 i=−Q₀ω₀²e^(−γt)sinh(αt)/α。',
+    '慢根的衰减率 γ−α 可用 ω₀²/(γ+α)=ω₀/[ζ+√(ζ²−1)] 稳定计算，所以 τslow=1/(γ−α)=(ζ+√(ζ²−1))/ω₀；在临界点连续趋于 1/ω₀。',
+    '取 U=U_C+U_L=q²/(2C)+Li²/2，代入回路方程可得 dU/dt=i(q/C+Li′)=−Ri²；积分得累计电阻耗散 E_R=U₀−U_C−U_L，且 0≤E_R≤U₀。',
+  ],
+  parameters: [
+    { key: 'inductanceH', label: '电感 L', min: 0.005, max: 0.05, step: 0.005, initial: 0.01, unit: 'H' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.00001, max: 0.0001, step: 0.00001, initial: 0.0001, unit: 'F' },
+    { key: 'dampingRatio', label: '阻尼比 ζ', min: 1, max: 3, step: 0.1, initial: 2, unit: '无量纲' },
+    { key: 'initialChargeC', label: '初始电荷 Q₀', min: 0.001, max: 0.01, step: 0.001, initial: 0.005, unit: 'C' },
+  ],
+  animationType: 'senior-critical-overdamped-series-rlc-response-2d', difficulty: '基础',
+  examples: [{ prompt: '默认 L=10 mH、C=100 μF、ζ=2、Q₀=5 mC 时，求 R、α、τslow，以及 t=τslow 时的 q、i。', answer: 'R=40 Ω；α≈1732.051 s⁻¹；τslow≈0.00373205 s；q≈1.982 mC；i≈−0.531 A', explanation: 'ω₀=1/√(LC)=1000 rad/s，γ=ζω₀=2000 s⁻¹，α=√(γ²−ω₀²)=√3×1000 s⁻¹；R=2Lγ=40 Ω，γ−α≈267.949 s⁻¹。代入过阻尼解并取 t=1/(γ−α)，得 q≈0.001981675 C、i≈−0.530987 A。' }],
+  exercises: [
+    { id: 'senior-critical-overdamped-series-rlc-response-1', prompt: 'L=10 mH、C=100 μF 时，临界阻尼的 ζ 与临界电阻 Rcrit 分别是多少？', answer: '1；20 Ω', explanation: '临界阻尼 ζ=1，Rcrit=2ζ√(L/C)=2√(0.01/0.0001)=20 Ω。' },
+    { id: 'senior-critical-overdamped-series-rlc-response-2', prompt: '临界阻尼时 L=10 mH、C=100 μF、Q₀=5 mC，在 t=τslow=1/ω₀ 时电流约为多少？', answer: '−1.839 A', explanation: 'ω₀=1000 rad/s，i=−Q₀ω₀²t e^(−ω₀t)；取 t=1/ω₀ 得 i=−Q₀ω₀/e≈−1.839 A。' },
+    { id: 'senior-critical-overdamped-series-rlc-response-3', prompt: '默认过阻尼参数 ζ=2 时，在 t=τslow 处 q 与 i 约为多少？', answer: '1.982 mC；−0.531 A', explanation: 'τslow≈0.00373205 s；将该时刻代入过阻尼解析式，得 q≈1.981675 mC、i≈−0.530987 A。' },
+  ],
+  relatedTopics: ['senior-underdamped-series-rlc-oscillation', 'senior-series-rlc-resonance', 'senior-ideal-lc-oscillation'],
+  curriculumTags: ['电磁振荡', '串联 RLC 电路', '临界阻尼', '过阻尼', '自由响应', '能量耗散'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits', note: '支持无源串联 RLC 自由响应方程、电阻耗散与阻尼分类；本专题临界/过阻尼闭式解由该方程和给定初值通过特征根推导，教材未逐式刊出这些闭式解。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
 const seniorRcChargingTopic: Topic = {
@@ -1468,3 +1516,5 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealLcOscillationTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(seniorUnderdampedSeriesRlcOscillationTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorSeriesRlcResonanceTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorCriticalOverdampedSeriesRlcTopic));

@@ -1,3 +1,9 @@
+## 已完成代码批次：临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
+
+新增高中物理专题 `senior-critical-overdamped-series-rlc-response` 与专属懒加载 SVG 动画，限定无外源理想串联 RLC 回路，并按流入正极板定义 `i=dq/dt`，初态 `q(0)=Q₀>0、i(0)=0`。展示 `Lq″+Rq′+q/C=0`、`γ=R/(2L)`、`ω₀=1/√(LC)`、`ζ=γ/ω₀`。临界 `ζ=1` 时 `q=Q₀(1+ω₀t)e^(−ω₀t)`、`i=−Q₀ω₀²t e^(−ω₀t)`；过阻尼 `ζ>1` 时 `α=√(γ²−ω₀²)`，`q=Q₀e^(−γt)[cosh(αt)+(γ/α)sinh(αt)]`、`i=−Q₀ω₀²/α·e^(−γt)sinh(αt)`。用 `R=2ζ√(L/C)` 让电阻与阻尼比联动。展示 `U_C=q²/(2C)`、`U_L=Li²/2`、`d(U_C+U_L)/dt=−Ri²` 及累计耗散 `E_R=U₀−U_C−U_L`。默认 `L=10 mH、C=100 μF、Q₀=5 mC、ζ=2`，得 `ω₀=1000 rad/s、R=40 Ω、α≈1732.051 rad/s、τslow≈0.00373205 s`；一个慢衰减时间常数处 `q≈1.981675 mC、i≈−0.530987 A`。进度 `0–100%` 映射 `0–5τslow`，有限终点保留正的电荷和储能尾项。公式依据 [OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)；临界/过阻尼闭式解由章节中的二阶方程及给定初值推导，不声称教材逐式列出。主题保持 `draft`、`lastReviewed=null`，中国教材映射与人工学科审核待完成。
+
+本地验收：索引 **164/164**、高中物理 **35** 项；严格 TypeScript 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；完整 Vitest **317 文件、1861/1861 通过**；本专题 Chromium **6/6**，根路径 Production 预览全站 Chromium **731/731**。新增动画块 **11.85 kB**（gzip **3.46 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 的 3D 大分块警告；窄屏为桌面 Chromium 视口模拟，不等同真机或真实读屏验收。Production 上传、线上核验与 Turnstile 状态另行记录。
+
 ## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
 
 新增高中物理专题 `senior-ideal-lc-oscillation` 与专属懒加载 SVG 动画，限定无电阻、无外源的理想闭合串联 LC 回路，初态为电容带电且电流为零。按流入所选正极板定义电流，展示 `Lq''+q/C=0`、`ω₀=1/√(LC)`、`T=2π/ω₀`、`q(t)=q₀cos(ω₀t)`、`i(t)=dq/dt=−ω₀q₀sin(ω₀t)`、`V_C+V_L=0` 及 `U_C=q²/(2C)`、`U_L=Li²/2`、`U_C+U_L=U₀=q₀²/(2C)`。进度 `p∈[0,1]` 映射一个周期内物理时间 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，得 `ω₀=10 rad/s、T≈0.628319 s、电流峰值0.2 A、U₀=0.04 J`；按正极板流入约定，`i(T/4)=−0.2 A`。明确排除电阻、阻尼、外源驱动、寄生参数及损耗。

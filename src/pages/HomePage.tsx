@@ -176,6 +176,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'vertical-upward-descent-2d': ArrowDown,
   'proportion-2d': Calculator,
   'senior-series-rlc-resonance-2d': LineChart,
+  'senior-critical-overdamped-series-rlc-response-2d': Zap,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -326,6 +327,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-ideal-lc-oscillation-2d': '理想LC电路电荷、电流与能量振荡',
   'senior-underdamped-series-rlc-oscillation-2d': '欠阻尼串联RLC自由振荡与焦耳耗散',
   'senior-series-rlc-resonance-2d': '受迫 RLC 正弦稳态与共振',
+  'senior-critical-overdamped-series-rlc-response-2d': '临界与过阻尼串联 RLC 自由响应',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'simple-harmonic-motion-2d': '一维理想水平弹簧—质点简谐运动',

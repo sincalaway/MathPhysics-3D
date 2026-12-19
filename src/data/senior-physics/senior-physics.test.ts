@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十四个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十五个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -39,6 +39,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-lc-oscillation',
       'senior-underdamped-series-rlc-oscillation',
       'senior-series-rlc-resonance',
+      'senior-critical-overdamped-series-rlc-response',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -486,6 +487,36 @@ describe('受迫串联 RLC 正弦稳态与共振专题', () => {
     expect(topic?.relatedTopics).toContain('senior-underdamped-series-rlc-oscillation');
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['159.155', '0.666 A；−56.31°', '14.4']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-12-rlc-series-ac-circuits'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('临界与过阻尼串联 RLC 自由响应专题', () => {
+  it('由自由响应方程和初值推导解析式，限定非振荡范围并记录教材边界', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-critical-overdamped-series-rlc-response');
+    expect(topic?.animationType).toBe('senior-critical-overdamped-series-rlc-response-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=0`);
+    expect(topic?.formulaLatex).toContain(String.raw`q_{\zeta=1}=Q_0(1+\omega_0t)e^{-\omega_0t}`);
+    expect(topic?.formulaLatex).toContain(String.raw`q_{\zeta>1}`);
+    expect(topic?.formulaLatex).toContain(String.raw`E_R=U_0-U_C-U_L`);
+    expect(topic?.conditions.join(' ')).toContain('q(0)=Q₀>0、i(0)=dq/dt=0');
+    expect(topic?.conditions.join(' ')).toContain('1≤ζ≤3');
+    expect(topic?.conditions.join(' ')).toContain('所有组合保持临界或过阻尼');
+    expect(topic?.conditions.join(' ')).toContain('不发生电荷反向振荡');
+    expect(topic?.conditions.join(' ')).toContain('t=5τslow p');
+    expect(topic?.parameters.map(({ key }) => key)).toEqual(['inductanceH', 'capacitanceF', 'dampingRatio', 'initialChargeC']);
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'inductanceH', min: 0.005, max: 0.05, initial: 0.01 }),
+      expect.objectContaining({ key: 'capacitanceF', min: 0.00001, max: 0.0001, initial: 0.0001 }),
+      expect.objectContaining({ key: 'dampingRatio', min: 1, max: 3, initial: 2 }),
+      expect.objectContaining({ key: 'initialChargeC', min: 0.001, max: 0.01, initial: 0.005 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-underdamped-series-rlc-oscillation');
+    expect(topic?.examples[0].answer).toContain('R=40 Ω');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['1；20 Ω', '−1.839 A', '1.982 mC；−0.531 A']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/14-6-rlc-series-circuits'))).toBe(true);
+    expect(topic?.sources.find(({ url }) => url?.endsWith('/14-6-rlc-series-circuits'))?.note).toContain('教材未逐式刊出');
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

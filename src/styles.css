@@ -1960,3 +1960,13 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .senior-underdamped-rlc-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
 .senior-underdamped-rlc-note { max-width: 980px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
 @media (max-width: 600px) { .senior-underdamped-rlc-stage { padding-inline: 8px; } .senior-underdamped-rlc-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-underdamped-rlc-readouts > div { min-height: 56px; padding: 7px; } .senior-underdamped-rlc-readouts span { font-size: 9px; } .senior-underdamped-rlc-readouts strong { font-size: 10px; } }
+.senior-critical-overdamped-rlc-stage { min-height: 390px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; overscroll-behavior-inline: contain; }
+.senior-critical-overdamped-rlc-stage:focus-visible { outline: 2px solid #73c8ff; outline-offset: -2px; }
+.senior-critical-overdamped-rlc-svg { display: block; width: max(1100px, 100%); min-width: 1100px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.senior-critical-overdamped-rlc-title { fill: #f1f5fa; font: 700 18px 'Noto Sans SC', sans-serif; }
+.senior-critical-overdamped-rlc-readouts { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 8px; }
+.senior-critical-overdamped-rlc-readouts > div { display: flex; min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid rgba(190,213,239,.1); border-radius: 9px; background: rgba(190,213,239,.035); }
+.senior-critical-overdamped-rlc-readouts span { color: #95a8ba; font-size: 10px; }
+.senior-critical-overdamped-rlc-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
+.senior-critical-overdamped-rlc-note { max-width: 1100px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
+@media (max-width: 600px) { .senior-critical-overdamped-rlc-stage { padding-inline: 8px; } .senior-critical-overdamped-rlc-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-critical-overdamped-rlc-readouts > div { min-height: 56px; padding: 7px; } .senior-critical-overdamped-rlc-readouts span { font-size: 9px; } .senior-critical-overdamped-rlc-readouts strong { font-size: 10px; } }
