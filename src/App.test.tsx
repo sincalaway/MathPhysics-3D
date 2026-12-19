@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
 import { useLearningStore } from './stores/learningStore';
@@ -218,7 +218,7 @@ describe('应用流程', () => {
     expect(screen.getByText('草稿 · 尚未学科审核')).toBeInTheDocument();
     expect(container.textContent).toContain('OpenStax');
     expect(container.textContent).toContain('J=F̄ₙₑₜΔt');
-    expect(container.querySelector('.katex')).toBeInTheDocument();
+    await waitFor(() => expect(container.querySelector('.formula-card .katex')).toBeInTheDocument());
     expect(await screen.findByRole('img', { name: /平均合外力 \+10\.0 牛.*冲量 \+8\.00 牛秒/ })).toBeInTheDocument();
     expect(await screen.findByTestId('impulse-momentum-readout')).toHaveTextContent('+8.00 N·s');
     expect(screen.getByTestId('impulse-momentum-readout')).toHaveTextContent('-6.00 kg·m/s');
