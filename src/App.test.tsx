@@ -10,6 +10,17 @@ describe('应用流程', () => {
     useLearningStore.setState({ favoriteTopicIds: [], completedTopicIds: [] });
   });
 
+  it('首页与全局界面说明课程导航和审核状态，不显示过时阶段提示', () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('.nav-stage')).toHaveTextContent('课程与体验持续完善');
+    expect(container.querySelector('.hero-copy p')).toHaveTextContent('按学段、学科和章节浏览课程');
+    expect(container.querySelector('.hero-copy p')).toHaveTextContent('已有知识仍待学科审核');
+    expect(container.querySelector('.scope-note')).toHaveTextContent('课程内容持续完善中');
+    expect(container.querySelector('.scope-note')).toHaveTextContent('所有记录仍需教材版本映射与学科审核');
+    expect(container.querySelector('.site-footer')).toHaveTextContent('已有知识内容仍待学科审核');
+    expect(container.textContent).not.toMatch(/阶段七|阶段 07|STAGE 07/);
+  });
+
   it('支持搜索、Ctrl/Cmd+K 聚焦、进入详情并实时调整模型参数', async () => {
     const { container } = render(<App />);
 

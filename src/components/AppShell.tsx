@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/" className={location.pathname === '/' ? 'nav-link is-current' : 'nav-link'}>知识库</Link>
             {location.pathname === '/' ? <a href="#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</a> : <Link to="/#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</Link>}
             <CourseNavigation />
-            <span className="nav-stage">阶段 07 · 质量体验</span>
+            <span className="nav-stage">课程与体验持续完善</span>
           </nav>
           <div className="header-actions">
             <button className="theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}>
@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <div><strong>MathPhysics 3D</strong><span>用可视化把公式变成直觉。</span></div>
-          <p>阶段七进行中 · 已有知识内容仍待学科审核</p>
+          <p>课程持续完善 · 已有知识内容仍待学科审核</p>
         </div>
       </footer>
     </div>

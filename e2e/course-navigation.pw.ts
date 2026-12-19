@@ -1,6 +1,19 @@
 import { expect, test } from '@playwright/test';
 import { COURSE_TOTAL_COUNT } from './test-baselines';
 
+for (const width of [320, 1280]) {
+  test(`${width}px 首页说明课程导航与审核状态且无横向溢出`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('.hero-copy p')).toContainText('按学段、学科和章节浏览课程');
+    await expect(page.locator('.hero-copy p')).toContainText('已有知识仍待学科审核');
+    await expect(page.locator('.site-footer')).toContainText('已有知识内容仍待学科审核');
+    await expect(page.locator('.scope-note')).toContainText('所有记录仍需教材版本映射与学科审核');
+    if (width === 1280) await expect(page.locator('.nav-stage')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
+
 test('三级课程目录可从学段学科进入章节与专题详情', async ({ page }) => {
   await page.goto('/');
   const menu = page.locator('.course-catalog-menu');
