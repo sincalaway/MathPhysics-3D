@@ -1038,6 +1038,53 @@ const seniorParallelPlateCapacitorTopic: Topic = {
     { label:'OpenStax《University Physics Volume 2》§8.3 Energy Stored in a Capacitor',url:'https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor',note:'电容器储能公式。'},
   ], reviewStatus:'draft', lastReviewed:null,
 };
+const seniorMotionalEmfTopic: Topic = {
+  id: 'senior-motional-emf', title: '滑动导体棒的动生电动势与楞次定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁感应 · 动生电动势',
+  formulaLatex: String.raw`\Phi=B_z\ell x,\quad \varepsilon_{\mathrm{CCW}}=-\frac{d\Phi}{dt}=-B_z\ell v,\quad I=\frac{\varepsilon}{R},\quad |F_B|=|I|\ell B,\quad P_{\mathrm{in}}=F_Bv=I^2R`,
+  summary: '观察运动导体棒切割垂直匀强磁场时的磁通变化、感应电流方向、磁力阻碍及机械功转化为电阻热。',
+  variables: [
+    { symbol: 'B_z', name: '垂直纸面的有符号磁场分量；出屏为正', unit: 'T' },
+    { symbol: 'ℓ', name: '导体棒长度（垂直于运动方向）', unit: 'm' },
+    { symbol: 'x', name: '导体棒与左端电阻的水平距离', unit: 'm' },
+    { symbol: 'v', name: '导体棒向右的恒定速度大小', unit: 'm/s' },
+    { symbol: 'Φ', name: '按出屏法向取正的回路磁通量', unit: 'Wb' },
+    { symbol: 'ε、I', name: '从屏幕正面观察逆时针为正的电动势和电流', unit: 'V、A' },
+    { symbol: 'R', name: '回路总电阻（集中示意在左端）', unit: 'Ω' },
+  ],
+  conditions: [
+    '两根平行导轨与一根长度为 ℓ 的滑动导体棒构成闭合矩形回路；均匀磁场垂直纸面，棒垂直于运动方向和磁场，磁场与导轨相对静止。',
+    '令出屏为正磁通法向、从屏幕正面观察逆时针为正环向；B_z 可正可负，棒向右且 x=x₀+vt，故 Φ=B_zℓx、ε_CCW=−dΦ/dt=−B_zℓv、I=ε/R。电流方向由楞次定律决定，反抗磁通变化而非反抗磁场本身。',
+    '总电阻 R>0 且恒定；假设导体棒以恒速运动，磁力大小 |F_B|=|I|ℓB 并始终向左抵抗运动，外力向右维持恒速。理想模型满足 F_ext v=|F_B|v=I²R。',
+    '进度 p∈[0,1] 映射为 0–1 s 的模型时间，初始位置 x₀=0.5 m；播放速度不是现实计时。数值范围仅为交互示例，不限制公式一般定义。',
+    '仅覆盖垂直匀强静磁场、直线恒速、固定总电阻的理想闭合回路；忽略自感/互感、轨道及触点电阻分布变化、摩擦、加速度、边缘场、时变磁场及发电机/变压器结构。图形和箭头不按比例。',
+  ],
+  derivation: [
+    '导体棒从 x₀ 向右移动到 x，新增面积 A=ℓx；均匀垂直磁场下，按出屏法向取正的磁通量为 Φ=B_zA=B_zℓx。',
+    '恒速运动给出 dx/dt=v，因此法拉第定律 ε_CCW=−dΦ/dt=−B_zℓv；固定总电阻 R 时，带符号电流 I=ε/R，符号表示相对逆时针正向的方向。',
+    '导体棒所受磁力大小 |F_B|=|I|ℓB，方向与运动相反；维持恒速的外力大小相同而方向向右。于是输入功率 F_extv=|F_B|v=|I|ℓBv=I²R，机械功转为电阻焦耳热。',
+  ],
+  parameters: [
+    { key: 'fieldMagnitudeT', label: '磁场大小 B', min: 0, max: 1.5, step: 0.1, initial: 0.5, unit: 'T' },
+    { key: 'fieldDirection', label: '磁场方向 Bz', min: -1, max: 1, step: 2, initial: -1, unit: '', choices: [{ value: 1, label: '出屏 ⊙' }, { value: -1, label: '入屏 ⊗' }] },
+    { key: 'rodLengthM', label: '导体棒长度 ℓ', min: 0.2, max: 0.8, step: 0.1, initial: 0.4, unit: 'm' },
+    { key: 'speedMPerS', label: '向右速度 v', min: 0, max: 3, step: 0.1, initial: 2, unit: 'm/s' },
+    { key: 'resistanceOhm', label: '回路总电阻 R', min: 1, max: 10, step: 1, initial: 4, unit: 'Ω' },
+  ],
+  animationType: 'senior-motional-emf-2d', difficulty: '基础',
+  examples: [{ prompt: 'B=0.5 T（入屏）、ℓ=0.4 m、v=2 m/s、R=4 Ω，模型时间 t=0.5 s 时求 Φ、ε、I 和电功率。', answer: 'Φ=−0.30 Wb；ε=+0.40 V；I=+0.10 A（逆时针）；P=0.040 W', explanation: 'x=0.5+2×0.5=1.5 m，Φ=B_zℓx=−0.3 Wb；ε=−B_zℓv=+0.4 V，I=ε/R=0.1 A。磁力向左 0.020 N，恒速外力输入功率 F_extv=0.040 W，与 I²R=0.040 W 相等。' }],
+  exercises: [
+    { id: 'senior-motional-emf-1', prompt: '默认参数下，动生电动势大小是多少伏？', answer: '0.4', explanation: '|ε|=Bℓv=0.5×0.4×2=0.4 V。' },
+    { id: 'senior-motional-emf-2', prompt: '保持其他默认参数，将磁场改为出屏，感应电流方向是顺时针还是逆时针？', answer: '顺时针', explanation: '出屏磁通随面积增大而增加，感应磁场须入屏，从屏幕正面观察产生顺时针电流。' },
+    { id: 'senior-motional-emf-3', prompt: '默认参数下恒速外力输入功率与电阻焦耳热各是多少瓦？', answer: '0.04', explanation: 'F_extv=|I|ℓBv=0.02×2=0.04 W；I²R=0.1²×4=0.04 W。' },
+  ],
+  relatedTopics: ['senior-uniform-field-induction'], curriculumTags: ['电磁感应', '动生电动势', '法拉第定律', '楞次定律', '磁通量', '能量守恒'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§13.3 Motional Emf', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf', note: '已核对滑动导体棒的磁通变化、|ε|=Bℓv、|I|=Bℓv/R、楞次定律方向及恒速时机械输入功率与电阻耗散功率相等。' },
+    { label: 'OpenStax《College Physics 2e》§23.3 Motional Emf', url: 'https://openstax.org/books/college-physics-2e/pages/23-3-motional-emf', note: '已核对垂直匀强磁场中的导轨—滑动棒—电阻模型、ε=Bℓv、楞次定律、电流方向及磁力所做的机械功转化为电能。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1079,4 +1126,4 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));

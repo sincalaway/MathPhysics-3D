@@ -1725,6 +1725,18 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .uniform-field-induction-stage .induction-coil { fill: rgba(112,216,192,.08); stroke: #98aabd; stroke-width: 4; }
 .uniform-field-induction-stage .induction-current { fill: none; stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
 @media (max-width: 760px) { .uniform-field-induction-stage .senior-physics-svg { width: max(680px, 100%); } }
+.senior-motional-emf-stage { overflow-x: auto; }
+.senior-motional-emf-stage .motional-emf-svg { display: block; width: max(760px, 100%); min-width: 760px; max-height: none; margin: 0 auto; }
+.senior-motional-emf-stage .motional-field-ring { fill: none; stroke: #73c8ff; stroke-width: 1.5; }
+.senior-motional-emf-stage .motional-field-dot { fill: #73c8ff; }
+.senior-motional-emf-stage .motional-field-cross { fill: none; stroke: #73c8ff; stroke-width: 1.8; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-rail { stroke: #98aabd; stroke-width: 4; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-resistor { fill: none; stroke: #edc879; stroke-width: 3; stroke-linejoin: round; }
+.senior-motional-emf-stage .motional-rod { stroke: #a299ff; stroke-width: 7; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-current { stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-motion { stroke: #edc879; stroke-width: 3; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-force { stroke: #ff907c; stroke-width: 3; stroke-linecap: round; }
+.senior-motional-emf-stage .motional-formula { fill: #70d8c0; font: 600 13px 'DM Mono', monospace; }
 /* Senior physics: single-frequency photoelectric effect draft. */
 .photoelectric-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
 .photoelectric-svg { display: block; width: max(680px, 100%); min-width: 680px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }

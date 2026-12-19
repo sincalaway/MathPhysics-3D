@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十六个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入二十七个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -30,6 +30,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-magnetic-field-charged-particle',
       'senior-uniform-field-induction',
       'senior-parallel-plate-capacitor-energy',
+      'senior-motional-emf',
       'senior-rc-charging',
     ]);
     for (const topic of seniorPhysicsTopics) {
@@ -287,5 +288,29 @@ describe('两点质量万有引力专题', () => {
     expect(topic?.reviewStatus).toBe('draft'); expect(topic?.lastReviewed).toBeNull();
     expect(topic?.sources.some(({ url }) => url?.endsWith('/6-5-newtons-universal-law-of-gravitation'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/13-1-newtons-law-of-universal-gravitation'))).toBe(true);
+  });
+});
+
+describe('滑动导体棒动生电动势专题', () => {
+  it('明确符号约定、恒速理想边界、教材来源和练习答案', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-motional-emf');
+    expect(topic?.animationType).toBe('senior-motional-emf-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`\varepsilon_{\mathrm{CCW}}`);
+    expect(topic?.formulaLatex).toContain(String.raw`I^2R`);
+    expect(topic?.conditions.join(' ')).toContain('反抗磁通变化而非反抗磁场本身');
+    expect(topic?.conditions.join(' ')).toContain('忽略自感/互感');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'fieldMagnitudeT', min: 0, max: 1.5, initial: 0.5 }),
+      expect.objectContaining({ key: 'fieldDirection', initial: -1 }),
+      expect.objectContaining({ key: 'rodLengthM', min: 0.2, max: 0.8, initial: 0.4 }),
+      expect.objectContaining({ key: 'speedMPerS', min: 0, max: 3, initial: 2 }),
+      expect.objectContaining({ key: 'resistanceOhm', min: 1, max: 10, initial: 4 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-uniform-field-induction');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.4', '顺时针', '0.04']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/13-3-motional-emf'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-3-motional-emf'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 });

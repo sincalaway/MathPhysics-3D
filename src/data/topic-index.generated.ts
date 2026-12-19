@@ -1839,6 +1839,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想平行板电容器的电容与储能 静电学 · 电容与能量 高中（课程模块与教材版本待映射） 比较理想真空平行板的面积、间距和电压对电容、带电量与储能的影响。 C=\\frac{\\varepsilon_0 A}{d},\\quad Q=CV,\\quad U=\\frac{1}{2}CV^2=\\frac{1}{2}QV=\\frac{Q^2}{2C} physics 普通高中物理（课程模块与教材版本待映射） A 两极板的重叠面积 d 板间距离 V 正、负极板电势差（非负） C 电容 Q 一极板上的电荷量大小 U 储存的静电场能量 电容器 平行板 电容 静电场能量"
   },
   {
+    "id": "senior-motional-emf",
+    "title": "滑动导体棒的动生电动势与楞次定律",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁感应 · 动生电动势",
+    "formulaLatex": "\\Phi=B_z\\ell x,\\quad \\varepsilon_{\\mathrm{CCW}}=-\\frac{d\\Phi}{dt}=-B_z\\ell v,\\quad I=\\frac{\\varepsilon}{R},\\quad |F_B|=|I|\\ell B,\\quad P_{\\mathrm{in}}=F_Bv=I^2R",
+    "summary": "观察运动导体棒切割垂直匀强磁场时的磁通变化、感应电流方向、磁力阻碍及机械功转化为电阻热。",
+    "animationType": "senior-motional-emf-2d",
+    "searchText": "滑动导体棒的动生电动势与楞次定律 电磁感应 · 动生电动势 高中（课程模块与教材版本待映射） 观察运动导体棒切割垂直匀强磁场时的磁通变化、感应电流方向、磁力阻碍及机械功转化为电阻热。 \\Phi=B_z\\ell x,\\quad \\varepsilon_{\\mathrm{CCW}}=-\\frac{d\\Phi}{dt}=-B_z\\ell v,\\quad I=\\frac{\\varepsilon}{R},\\quad |F_B|=|I|\\ell B,\\quad P_{\\mathrm{in}}=F_Bv=I^2R physics 普通高中物理（课程模块与教材版本待映射） B_z 垂直纸面的有符号磁场分量；出屏为正 ℓ 导体棒长度（垂直于运动方向） x 导体棒与左端电阻的水平距离 v 导体棒向右的恒定速度大小 Φ 按出屏法向取正的回路磁通量 ε、I 从屏幕正面观察逆时针为正的电动势和电流 R 回路总电阻（集中示意在左端） 电磁感应 动生电动势 法拉第定律 楞次定律 磁通量 能量守恒"
+  },
+  {
     "id": "senior-rc-charging",
     "title": "理想 RC 电路的电容充电",
     "subject": "physics",
