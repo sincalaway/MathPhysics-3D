@@ -1,3 +1,11 @@
+## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-single-slit-diffraction` | 单缝夫琅禾费衍射：强度、暗纹与中央亮纹 | 高中物理 | `draft` |
+
+单色相干均匀照明的理想单缝远场模型：`β=πa sinθ/λ`、`I/I₀=(sinβ/β)²`，中央点按极限取 1；暗纹满足 `a sinθ=mλ`，小角中央宽度约 `2λD/a`。默认 `λ=550 nm、a=20 μm、D=1 m` 时中央宽度约 55 mm。依据 [OpenStax §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction) 和 [§4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)；教材映射和人工学科审核待完成。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

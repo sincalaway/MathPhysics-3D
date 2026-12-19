@@ -2007,6 +2007,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "杨氏双缝干涉：路差、亮暗纹与小角条纹 光学 · 光的干涉 高中（课程模块与教材版本待映射） 在单色相干等振幅窄缝远场模型中，对照有限源点精确路差与 d sinθ 远场近似，识别亮暗纹并用小角关系估算条纹位置。 \\Delta l_{\\rm exact}=r_2-r_1,\\quad \\Delta l\\simeq d\\sin\\theta,\\quad \\frac{I}{I_{\\max}}=\\cos^2\\!\\left(\\frac{\\pi\\Delta l}{\\lambda}\\right),\\quad y_m\\simeq\\frac{m\\lambda D}{d},\\quad \\beta\\simeq\\frac{\\lambda D}{d} physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 d 两缝中心间距 D 双缝到屏的轴向距离 y、θ 屏上位置与观察角，θ=arctan(y/D) Δl 两条实际有限源点路径的路差 β 小角相邻亮纹（或暗纹）间距 光学 波动光学 双缝干涉 路差 亮纹 暗纹 小角近似"
   },
   {
+    "id": "senior-single-slit-diffraction",
+    "title": "单缝夫琅禾费衍射：强度、暗纹与中央亮纹",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 单缝衍射",
+    "formulaLatex": "\\beta=\\frac{\\pi a\\sin\\theta}{\\lambda},\\quad \\frac{I}{I_0}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\quad \\beta\\to0:\\frac{I}{I_0}\\to1,\\quad a\\sin\\theta=m\\lambda,\\quad y_1=D\\tan\\!\\left[\\arcsin\\!\\left(\\frac{\\lambda}{a}\\right)\\right]",
+    "summary": "在均匀照明、远场 Fraunhofer 单缝模型中，由缝内各点的相干叠加得到 sinc² 强度分布；识别中央亮纹、可达暗纹与较弱旁瓣，并比较精确屏上位置和小角中央宽度。",
+    "animationType": "single-slit-diffraction-2d",
+    "searchText": "单缝夫琅禾费衍射：强度、暗纹与中央亮纹 光学 · 单缝衍射 高中（课程模块与教材版本待映射） 在均匀照明、远场 Fraunhofer 单缝模型中，由缝内各点的相干叠加得到 sinc² 强度分布；识别中央亮纹、可达暗纹与较弱旁瓣，并比较精确屏上位置和小角中央宽度。 \\beta=\\frac{\\pi a\\sin\\theta}{\\lambda},\\quad \\frac{I}{I_0}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\quad \\beta\\to0:\\frac{I}{I_0}\\to1,\\quad a\\sin\\theta=m\\lambda,\\quad y_1=D\\tan\\!\\left[\\arcsin\\!\\left(\\frac{\\lambda}{a}\\right)\\right] physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 a 单缝宽度 D 缝到屏的轴向距离 θ 观察方向相对光轴的角度 β 缝宽对应的相位半差参数 πa sinθ/λ I/I₀ 相对中央强度 y、p 屏上横向位置、动画进度 光学 波动光学 单缝衍射 夫琅禾费衍射 衍射强度 暗纹 中央亮纹"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

@@ -1685,6 +1685,53 @@ const youngDoubleSlitTopic: Topic = {
     { label: 'OpenStax《University Physics Volume 3》§3.2 Mathematics of Interference', url: 'https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference', note: '核对远场几何与小角近似的适用条件；本专题的 I/Imax=cos²(Δφ/2) 由等振幅叠加关系自行推导，不声称该节列有此强度公式。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const singleSlitDiffractionTopic: Topic = {
+  id: 'senior-single-slit-diffraction', title: '单缝夫琅禾费衍射：强度、暗纹与中央亮纹', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 单缝衍射',
+  formulaLatex: String.raw`\beta=\frac{\pi a\sin\theta}{\lambda},\quad \frac{I}{I_0}=\left(\frac{\sin\beta}{\beta}\right)^2,\quad \beta\to0:\frac{I}{I_0}\to1,\quad a\sin\theta=m\lambda,\quad y_1=D\tan\!\left[\arcsin\!\left(\frac{\lambda}{a}\right)\right]`,
+  summary: '在均匀照明、远场 Fraunhofer 单缝模型中，由缝内各点的相干叠加得到 sinc² 强度分布；识别中央亮纹、可达暗纹与较弱旁瓣，并比较精确屏上位置和小角中央宽度。',
+  variables: [
+    { symbol: 'λ', name: '单色光波长', unit: 'm；默认 550 nm' }, { symbol: 'a', name: '单缝宽度', unit: 'm；默认 20 μm' },
+    { symbol: 'D', name: '缝到屏的轴向距离', unit: 'm；默认 1 m' }, { symbol: 'θ', name: '观察方向相对光轴的角度', unit: 'rad' },
+    { symbol: 'β', name: '缝宽对应的相位半差参数 πa sinθ/λ', unit: '无量纲' }, { symbol: 'I/I₀', name: '相对中央强度', unit: '无量纲' },
+    { symbol: 'y、p', name: '屏上横向位置、动画进度', unit: 'm、0–100%' },
+  ],
+  conditions: [
+    '模型是单色平面波均匀照明单个有限宽度狭缝，缝内各点初相位相同；只讨论远场 Fraunhofer 衍射，不把双缝干涉或有限距离 Fresnel 衍射混入本条。',
+    'β=πa sinθ/λ；I/I₀=(sinβ/β)²，β=0 处按连续极限取 I/I₀=1，不能直接进行 0/0 数值除法。',
+    '暗纹满足 a sinθ=mλ，其中 m=±1,±2,… 且必须可达：|mλ/a|≤1；m=0 是中央亮纹，不是暗纹。若 |mλ/a|=1，则 θ=±90°，对应平面屏上的 y 没有有限值；要得到有限平面屏位置必须 |mλ/a|<1。第一暗纹在可达且比值小于 1 时的精确屏上位置为 y₁=D tan[arcsin(λ/a)]。',
+    'Fraunhofer 远场的适用性可用无量纲参数 a²/(λD)≪1 检查；本条滑块范围的最坏值约为 0.0112。小角度时中央亮纹从 −y₁ 到 +y₁，宽度约 2λD/a；默认 λ=550 nm、a=20 μm、D=1 m 时约 55 mm。屏上进度 p∈[0,1] 按 y=(2p−1)3λD/a 扫描示意范围。',
+    '旁瓣极大值满足 tanβ=β 的非零解，不能把 β=(m+1/2)π 当作精确旁瓣位置；半整数只可作相邻暗纹之间的近似定位。',
+    '参数范围 λ=450–650 nm、a=10–50 μm、D=0.5–2 m 仅为教学示意；屏位扫描不表示传播时间，也不模拟缝后近场、偏振或有限光源。',
+  ],
+  derivation: [
+    '缝宽方向不同位置到角度 θ 的远场路差从一端到另一端为 a sinθ，对应相位差 2β=2πa sinθ/λ；把缝分成许多等宽元并作相干叠加。a²/(λD)≪1 是采用 Fraunhofer 角分布模型的远场判据。',
+    '合振幅相对中央值为 sinβ/β，因此强度是振幅平方：I/I₀=(sinβ/β)²；由 sinβ≈β 得 β=0 时连续极限为 1。',
+    '令 sinβ=0 得 β=mπ，故 a sinθ=mλ；m≠0 才给出暗纹，且只有 |mλ/a|≤1 的级次能在真实角度范围内出现。等号只对应 θ=±90°，在平面屏上不是有限 y；有限屏位需严格小于 1。',
+    '第一暗纹取 θ₁=arcsin(λ/a)，屏为平面且轴向距离为 D 时 y₁=D tanθ₁；小角下 tanθ≈sinθ≈θ，中央宽度约 2y₁≈2λD/a。',
+  ],
+  parameters: [
+    { key: 'wavelengthNm', label: '波长 λ', min: 450, max: 650, step: 10, initial: 550, unit: 'nm' },
+    { key: 'slitWidthUm', label: '缝宽 a', min: 10, max: 50, step: 1, initial: 20, unit: 'μm' },
+    { key: 'screenDistanceM', label: '屏距 D', min: 0.5, max: 2, step: 0.1, initial: 1, unit: 'm' },
+  ],
+  animationType: 'single-slit-diffraction-2d', difficulty: '基础',
+  examples: [{ prompt: 'λ=550 nm、a=20 μm、D=1 m 时，第一暗纹的精确屏上位置和小角中央亮纹宽度约是多少？', answer: 'y₁≈27.51 mm；中央宽度≈55.0 mm', explanation: 'sinθ₁=λ/a=0.0275，y₁=D tan(arcsin0.0275)≈0.02751 m=27.51 mm；小角宽度≈2λD/a=0.0550 m=55.0 mm。' }],
+  exercises: [
+    { id: 'senior-single-slit-diffraction-1', prompt: '默认参数 λ=550 nm、a=20 μm、D=1 m 时，β=0 的归一化强度 I/I₀ 是多少？', answer: '1', explanation: 'β=0 使用极限 lim( sinβ/β )=1，因此 I/I₀=1，而不是把表达式当作未定义。' },
+    { id: 'senior-single-slit-diffraction-2', prompt: '默认参数下，第一暗纹的小角位置 y₁≈λD/a 是多少 mm？', answer: '27.5', explanation: 'y₁≈(550×10⁻⁹×1)/(20×10⁻⁶)=0.0275 m=27.5 mm。精确值用 D tan[arcsin(λ/a)]，约为 27.51 mm。' },
+    { id: 'senior-single-slit-diffraction-3', prompt: '若 λ=650 nm、a=20 μm，m=40 暗纹是否可达？请回答“可达”或“不可达”。', answer: '不可达', explanation: '可达条件 |mλ/a|≤1；40×650 nm/20 μm=1.30>1，所以 arcsin 的自变量超出范围，不存在该暗纹角度。' },
+    { id: 'senior-single-slit-diffraction-5', prompt: '若 |mλ/a|=1，暗纹在平面屏上是否有有限 y？', answer: '没有', explanation: '此时 θ=±90°，tanθ 发散；它是角度边界，不对应有限的平面屏坐标。有限屏位必须满足 |mλ/a|<1。' },
+    { id: 'senior-single-slit-diffraction-4', prompt: '默认参数下，屏位进度 p=100% 的示意位置 y=(2p−1)3λD/a 是多少 mm？', answer: '82.5', explanation: 'p=1 时 y=3λD/a=3×27.5 mm=82.5 mm；这是扫描范围端点，不是第三暗纹位置。' },
+  ],
+  relatedTopics: ['senior-young-double-slit-interference'], curriculumTags: ['光学', '波动光学', '单缝衍射', '夫琅禾费衍射', '衍射强度', '暗纹', '中央亮纹'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 3》§4.1 Single-Slit Diffraction', url: 'https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction', note: '已打开核实：均匀照明单缝、远场近似、路差 a sinθ，以及 m=±1,±2,… 的暗纹条件。' },
+    { label: 'OpenStax《University Physics Volume 3》§4.2 Intensity in Single-Slit Diffraction', url: 'https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction', note: '已打开核实：β=πa sinθ/λ、I/I₀=(sinβ/β)²、β→0 极限、零点与旁瓣极大值不在半整数精确位置。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
@@ -1703,3 +1750,4 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorDopplerEffectTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorComptonScatteringTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(youngDoubleSlitTopic));
+seniorPhysicsTopics.push(TopicSchema.parse(singleSlitDiffractionTopic));
