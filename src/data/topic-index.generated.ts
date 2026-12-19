@@ -2031,6 +2031,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单缝菲涅耳近场/过渡衍射 光学 · 单缝衍射 高中（课程模块与教材版本待映射） 用傍轴标量 Fresnel 积分观察单色均匀平面波通过无限长单缝后的近场/过渡强度剖面；归一化以同一参数下的轴上强度为基准，并保留可能超过基准的离轴峰值。 U(x,D)\\propto\\int_{-a/2}^{a/2}e^{i\\pi(x-\\xi)^2/(\\lambda D)}d\\xi,\\quad I_n(x)=\\frac{|U(x,D)|^2}{|U(0,D)|^2},\\quad NF=\\frac{a^2}{\\lambda D} physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 a 全缝宽（定义 NF 的口径） D 缝到屏的轴向距离 x、ξ 屏上横向位置、缝内积分坐标 U 傍轴标量复振幅（省略共同比例因子） Iₙ 相对轴上强度 |U(x)|²/|U(0)|² NF 全缝宽口径 Fresnel 数 a²/(λD) 光学 波动光学 单缝衍射 菲涅耳衍射 近场 傍轴近似 Fresnel 数"
   },
   {
+    "id": "senior-malus-law",
+    "title": "理想线偏振通过检偏器的马吕斯定律",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 偏振",
+    "formulaLatex": "I=I_0\\cos^2\\theta,\\quad E=E_0\\cos\\theta,\\quad 0^\\circ\\leq\\theta\\leq90^\\circ",
+    "summary": "旋转理想检偏器，观察已线偏振入射光的电场投影与透射强度如何按 cos²θ 变化；把 0°、45°、90° 三个关键角度与模型边界连起来。",
+    "animationType": "senior-malus-law-2d",
+    "searchText": "理想线偏振通过检偏器的马吕斯定律 光学 · 偏振 高中（课程模块与教材版本待映射） 旋转理想检偏器，观察已线偏振入射光的电场投影与透射强度如何按 cos²θ 变化；把 0°、45°、90° 三个关键角度与模型边界连起来。 I=I_0\\cos^2\\theta,\\quad E=E_0\\cos\\theta,\\quad 0^\\circ\\leq\\theta\\leq90^\\circ physics 普通高中物理（课程模块与教材版本待映射） I₀ 到达检偏器的线偏振入射强度 I 通过理想检偏器的透射强度 E₀ 入射电场振幅 θ 入射偏振方向与检偏器透振轴夹角 光学 偏振 马吕斯定律 检偏器 电场投影"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
