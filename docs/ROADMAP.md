@@ -13,6 +13,8 @@
 - `assets/index-DzjlTSEo.css`：`77d96f79a8f1281c765ee8bbe7205a998bc15b82d39d1de1db11c207343ebf13`
 - `assets/SeniorCriticalOverdampedSeriesRlcAnimation-ChtDvLSF.js`：`954da4b29f86ca4ceaa9ef92638c3f6e96f801f42054235bb8727d0a0f29aff7`
 
+**Turnstile 检查**：发布及归档后访问 Cloudflare 登录入口，现有已登录会话直接进入账户主页，未出现登录 Turnstile 挑战；因此本次无法确认该安全验证已通过。控制台登录状态和 Production 成功不等于 Turnstile 通过。
+
 ## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
 
 新增高中物理专题 `senior-ideal-lc-oscillation` 与专属懒加载 SVG 动画，限定无电阻、无外源的理想闭合串联 LC 回路，初态为电容带电且电流为零。按流入所选正极板定义电流，展示 `Lq''+q/C=0`、`ω₀=1/√(LC)`、`T=2π/ω₀`、`q(t)=q₀cos(ω₀t)`、`i(t)=dq/dt=−ω₀q₀sin(ω₀t)`、`V_C+V_L=0` 及 `U_C=q²/(2C)`、`U_L=Li²/2`、`U_C+U_L=U₀=q₀²/(2C)`。进度 `p∈[0,1]` 映射一个周期内物理时间 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，得 `ω₀=10 rad/s、T≈0.628319 s、电流峰值0.2 A、U₀=0.04 J`；按正极板流入约定，`i(T/4)=−0.2 A`。明确排除电阻、阻尼、外源驱动、寄生参数及损耗。
