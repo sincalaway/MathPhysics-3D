@@ -45,6 +45,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-compton-scattering',
       'senior-young-double-slit-interference',
       'senior-single-slit-diffraction',
+      'senior-fresnel-single-slit-diffraction',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -98,6 +99,21 @@ describe('阶段六高中物理首批内容', () => {
     expect(singleSlit?.exercises).toHaveLength(5);
     expect(singleSlit?.sources.some(({ url }) => url?.endsWith('/4-1-single-slit-diffraction'))).toBe(true);
     expect(singleSlit?.sources.some(({ url }) => url?.endsWith('/4-2-intensity-in-single-slit-diffraction'))).toBe(true);
+    const fresnel = seniorPhysicsTopics.find((topic) => topic.id === 'senior-fresnel-single-slit-diffraction');
+    expect(fresnel).toMatchObject({ id: 'senior-fresnel-single-slit-diffraction', animationType: 'fresnel-single-slit-diffraction-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(fresnel?.formulaLatex).toContain(String.raw`U(x,D)\propto`);
+    expect(fresnel?.formulaLatex).toContain(String.raw`I_n(x)=\frac{|U(x,D)|^2}{|U(0,D)|^2}`);
+    expect(fresnel?.conditions.join(' ')).toContain('全缝宽 a 定义');
+    expect(fresnel?.conditions.join(' ')).toContain('傍轴近似，不是任意近距离的精确 Maxwell 解');
+    expect(fresnel?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'wavelengthNm', initial: 550 }),
+      expect.objectContaining({ key: 'slitWidthMm', initial: 0.2 }),
+      expect.objectContaining({ key: 'screenDistanceM', initial: 0.1 }),
+    ]));
+    expect(fresnel?.exercises).toHaveLength(3);
+    expect(fresnel?.sources.some(({ url }) => url === 'https://dlmf.nist.gov/7.21')).toBe(true);
+    expect(fresnel?.sources.some(({ url }) => url?.includes('ModOptNotes2010.pdf'))).toBe(true);
+    expect(fresnel?.sources.some(({ url }) => url?.includes('arxiv.org/html/2110.06782v2'))).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

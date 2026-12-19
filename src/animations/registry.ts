@@ -126,6 +126,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-compton-scattering-2d': lazy(() => import('./ComptonScatteringAnimation').then((module) => ({ default: module.ComptonScatteringAnimation }))),
   'young-double-slit-2d': lazy(() => import('./YoungDoubleSlitAnimation')),
   'single-slit-diffraction-2d': lazy(() => import('./SingleSlitDiffractionAnimation')),
+  'fresnel-single-slit-diffraction-2d': lazy(() => import('./FresnelSingleSlitDiffractionAnimation')),
   'senior-doppler-effect-2d': lazy(() => import('./DopplerEffectAnimation').then((module) => ({ default: module.DopplerEffectAnimation }))),
   'universal-gravitation-2d': lazy(() => import('./UniversalGravitationAnimation')),
   'mechanical-power-2d': lazy(() => import('./MechanicalPowerAnimation')),

@@ -1732,6 +1732,52 @@ const singleSlitDiffractionTopic: Topic = {
   ], reviewStatus: 'draft', lastReviewed: null,
 };
 
+const fresnelSingleSlitDiffractionTopic: Topic = {
+  id: 'senior-fresnel-single-slit-diffraction', title: '单缝菲涅耳近场/过渡衍射', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 单缝衍射',
+  formulaLatex: String.raw`U(x,D)\propto\int_{-a/2}^{a/2}e^{i\pi(x-\xi)^2/(\lambda D)}d\xi,\quad I_n(x)=\frac{|U(x,D)|^2}{|U(0,D)|^2},\quad NF=\frac{a^2}{\lambda D}`,
+  summary: '用傍轴标量 Fresnel 积分观察单色均匀平面波通过无限长单缝后的近场/过渡强度剖面；归一化以同一参数下的轴上强度为基准，并保留可能超过基准的离轴峰值。',
+  variables: [
+    { symbol: 'λ', name: '单色光波长', unit: 'm；默认 550 nm' }, { symbol: 'a', name: '全缝宽（定义 NF 的口径）', unit: 'm；默认 0.20 mm' },
+    { symbol: 'D', name: '缝到屏的轴向距离', unit: 'm；默认 0.10 m' }, { symbol: 'x、ξ', name: '屏上横向位置、缝内积分坐标', unit: 'm' },
+    { symbol: 'U', name: '傍轴标量复振幅（省略共同比例因子）', unit: '相对量' }, { symbol: 'Iₙ', name: '相对轴上强度 |U(x)|²/|U(0)|²', unit: '无量纲' },
+    { symbol: 'NF', name: '全缝宽口径 Fresnel 数 a²/(λD)', unit: '无量纲；默认约 0.727' },
+  ],
+  conditions: [
+    '单色均匀平面波正入射，狭缝沿垂直于 x 的方向无限延伸；采用傍轴标量 Fresnel 模型 U(x,D)∝∫[-a/2,a/2] exp[iπ(x−ξ)²/(λD)]dξ。',
+    '显示强度严格定义为 Iₙ(x)=|U(x,D)|²/|U(0,D)|²：轴上值是同一 λ、a、D 下的归一化基准，不是先验的全局最大值；因此离轴值可以超过 1（100%）。',
+    'NF=a²/(λD) 使用全缝宽 a 定义；默认 λ=550 nm、a=0.20 mm、D=0.10 m，NF≈0.727，处在近场/过渡展示范围。NF≪1 时远场极限趋向夫琅禾费的 sinc² 角分布，但有限屏坐标仍需与角度/小角几何一致。',
+    '傍轴约束要求 |x|/D 与 a/D 足够小；傍轴近似，不是任意近距离的精确 Maxwell 解。模型不处理有限缝长、边缘厚度、偏振和矢量场、绝对强度或传播时间；动画进度只扫描位置 x，不表示时间。',
+    'λ、a、D 的滑块范围仅为数值演示选择；积分结果使用有限精度复合 Simpson 求积并以独立 Gauss–Legendre 求积测试基准核对，不能解读为实验误差界限。',
+  ],
+  derivation: [
+    '傍轴传播把从缝内 ξ 到屏上 x 的距离展开为 D+(x−ξ)²/(2D)，去掉共同相位和比例因子后得到二次相位 exp[iπ(x−ξ)²/(λD)]。',
+    '对无限长缝，垂直缝长方向的共同因子不影响横向归一化剖面；沿缝宽方向积分得到 U(x,D)，再取复振幅模平方。',
+    '用 U(0,D) 的模平方作为参考定义 Iₙ；当 NF→0 且观察角近轴时，积分可化为缝宽振幅的傅里叶变换，给出 sinc² 远场包络，而不是把近场中心值强行设成最大。',
+  ],
+  parameters: [
+    { key: 'wavelengthNm', label: '波长 λ', min: 450, max: 650, step: 10, initial: 550, unit: 'nm' },
+    { key: 'slitWidthMm', label: '全缝宽 a', min: 0.05, max: 0.5, step: 0.01, initial: 0.2, unit: 'mm' },
+    { key: 'screenDistanceM', label: '屏距 D', min: 0.03, max: 0.5, step: 0.01, initial: 0.1, unit: 'm' },
+  ],
+  animationType: 'fresnel-single-slit-diffraction-2d', difficulty: '进阶',
+  examples: [{ prompt: '默认 λ=550 nm、a=0.20 mm、D=0.10 m 时，NF 是多少？Iₙ(0) 如何定义？', answer: 'NF≈0.727；Iₙ(0)=1（仅为轴上参考基准）', explanation: 'NF=a²/(λD)=(0.20×10⁻³)²/(550×10⁻⁹×0.10)≈0.727。归一化定义为 Iₙ(x)=|U(x,D)|²/|U(0,D)|²，所以 x=0 时按定义等于 1，但这不保证其他 x 的值不超过 1。' }],
+  exercises: [
+    { id: 'senior-fresnel-single-slit-diffraction-1', prompt: '默认 λ=550 nm、a=0.20 mm、D=0.10 m，按 NF=a²/(λD) 计算 Fresnel 数，保留三位小数。', answer: '0.727', explanation: 'NF=(0.20×10⁻³)²/(550×10⁻⁹×0.10)=0.00000004/0.000000055≈0.727。a 是全缝宽。' },
+    { id: 'senior-fresnel-single-slit-diffraction-2', prompt: '本专题的相对强度 Iₙ(x) 的分母是什么？', answer: '|U(0,D)|²', explanation: '定义 Iₙ(x)=|U(x,D)|²/|U(0,D)|²；分母是同一组 λ、a、D 下的轴上强度，只是归一化参考，不是“全局最大强度”的声明。' },
+    { id: 'senior-fresnel-single-slit-diffraction-3', prompt: '动画进度从 0% 到 100% 表示什么，而不表示什么？', answer: '扫描屏上位置 x；不表示时间', explanation: '每个进度对应一个屏上横向位置，进度是位置扫描，不是波传播的时间演化。' },
+  ],
+  relatedTopics: ['senior-single-slit-diffraction'], curriculumTags: ['光学', '波动光学', '单缝衍射', '菲涅耳衍射', '近场', '傍轴近似', 'Fresnel 数'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'NIST DLMF §7.21 Physical Applications', url: 'https://dlmf.nist.gov/7.21', note: '用于核对 Fresnel 积分的物理应用背景。' },
+    { label: 'NIST DLMF §7.2(iii) Fresnel Integrals', url: 'https://dlmf.nist.gov/7.2.iii', note: '用于核对 Fresnel C、S 积分的定义。' },
+    { label: 'University of Toronto Laser Physics Modulation Optics Notes (2010)', url: 'https://www.physics.utoronto.ca/~phy485/LaserPhysics/dloads/ModOptNotes2010.pdf', note: '用于标量 Fresnel/Fraunhofer 传播近似和近轴展开的参考；教材映射待人工审核。' },
+    { label: 'arXiv:2110.06782v2', url: 'https://arxiv.org/html/2110.06782v2', note: '用于 Fresnel 衍射积分与近场/远场过渡讨论的研究参考。' },
+    { label: 'OpenStax《University Physics Volume 3》§4.2 Intensity in Single-Slit Diffraction', url: 'https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction', note: '用于远场单缝 sinc² 极限与强度归一化背景对照；本条不把远场式冒充近场精确式。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
@@ -1751,3 +1797,5 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorDopplerEffectTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(seniorComptonScatteringTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(youngDoubleSlitTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(singleSlitDiffractionTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(fresnelSingleSlitDiffractionTopic));

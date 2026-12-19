@@ -2019,6 +2019,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单缝夫琅禾费衍射：强度、暗纹与中央亮纹 光学 · 单缝衍射 高中（课程模块与教材版本待映射） 在均匀照明、远场 Fraunhofer 单缝模型中，由缝内各点的相干叠加得到 sinc² 强度分布；识别中央亮纹、可达暗纹与较弱旁瓣，并比较精确屏上位置和小角中央宽度。 \\beta=\\frac{\\pi a\\sin\\theta}{\\lambda},\\quad \\frac{I}{I_0}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\quad \\beta\\to0:\\frac{I}{I_0}\\to1,\\quad a\\sin\\theta=m\\lambda,\\quad y_1=D\\tan\\!\\left[\\arcsin\\!\\left(\\frac{\\lambda}{a}\\right)\\right] physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 a 单缝宽度 D 缝到屏的轴向距离 θ 观察方向相对光轴的角度 β 缝宽对应的相位半差参数 πa sinθ/λ I/I₀ 相对中央强度 y、p 屏上横向位置、动画进度 光学 波动光学 单缝衍射 夫琅禾费衍射 衍射强度 暗纹 中央亮纹"
   },
   {
+    "id": "senior-fresnel-single-slit-diffraction",
+    "title": "单缝菲涅耳近场/过渡衍射",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 单缝衍射",
+    "formulaLatex": "U(x,D)\\propto\\int_{-a/2}^{a/2}e^{i\\pi(x-\\xi)^2/(\\lambda D)}d\\xi,\\quad I_n(x)=\\frac{|U(x,D)|^2}{|U(0,D)|^2},\\quad NF=\\frac{a^2}{\\lambda D}",
+    "summary": "用傍轴标量 Fresnel 积分观察单色均匀平面波通过无限长单缝后的近场/过渡强度剖面；归一化以同一参数下的轴上强度为基准，并保留可能超过基准的离轴峰值。",
+    "animationType": "fresnel-single-slit-diffraction-2d",
+    "searchText": "单缝菲涅耳近场/过渡衍射 光学 · 单缝衍射 高中（课程模块与教材版本待映射） 用傍轴标量 Fresnel 积分观察单色均匀平面波通过无限长单缝后的近场/过渡强度剖面；归一化以同一参数下的轴上强度为基准，并保留可能超过基准的离轴峰值。 U(x,D)\\propto\\int_{-a/2}^{a/2}e^{i\\pi(x-\\xi)^2/(\\lambda D)}d\\xi,\\quad I_n(x)=\\frac{|U(x,D)|^2}{|U(0,D)|^2},\\quad NF=\\frac{a^2}{\\lambda D} physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 a 全缝宽（定义 NF 的口径） D 缝到屏的轴向距离 x、ξ 屏上横向位置、缝内积分坐标 U 傍轴标量复振幅（省略共同比例因子） Iₙ 相对轴上强度 |U(x)|²/|U(0)|² NF 全缝宽口径 Fresnel 数 a²/(λD) 光学 波动光学 单缝衍射 菲涅耳衍射 近场 傍轴近似 Fresnel 数"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
