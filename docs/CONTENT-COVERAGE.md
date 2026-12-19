@@ -8,6 +8,8 @@
 
 **本地验证**：主题 **168** 条、高中物理 **39** 条、结构化索引 **168/168**；完整 Vitest **324 文件、1927/1927**，严格 TypeScript、索引检查和根路径生产构建通过；专题 Chromium **5/5**、全站 Chromium **751/751**（无重试、退出码 0）。动画块 **6.00 kB**（gzip **2.44 kB**）；窄屏是桌面视口模拟，主题仍为 `draft`。
 
+**Production 与线上验收**：源码提交 `7e38096e11d7a22ff2768184ba918be1fbd02f1e` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `1d0b143e-a7b3-43bc-8091-be169bf69198` 状态 `success`，上传 **247** 个文件。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://1d0b143e.mathphysics-3d.pages.dev 的专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）；两域名首页、入口、样式和动画共八次 GET 均 HTTP 200、与本地构建逐字节一致。上传 ZIP 与 `dist` 逐文件一致；直接上传元数据不证明源码提交，ZIP 和资源哈希详见 `ROADMAP.md`。
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

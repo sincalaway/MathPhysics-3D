@@ -4,6 +4,8 @@
 
 独立复核确认正负屏位的路差、相位符号和归一化强度一致；最大 `|y|/D=0.0132`。完整 Vitest **1927/1927**、双缝 Chromium **5/5**、生产预览全站 **751/751**，均退出码 0；严格类型、索引与构建通过。
 
+**Production 与线上验收**：Cloudflare Pages Production 部署 `1d0b143e-a7b3-43bc-8091-be169bf69198` 状态 `success`；正式域名 https://mathphysics-3d.pages.dev 与部署地址 https://1d0b143e.mathphysics-3d.pages.dev 的双缝 Chromium 各 **5/5**（单 worker、无重试、退出码 0），首页、入口、样式与专题动画资源均 HTTP 200 且与本地构建逐字节一致。部署详情、源码提交和哈希见 `ROADMAP.md`。
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 模型假定入射光子与初始静止电子碰撞，忽略显著束缚效应、原子整体反冲和多体过程。取入射光子沿 +x，散射角为 `θ`：`Eγ=hc/λ`、`pγ=Eγ/c`，碰撞满足 `Eγ+mₑc²=Eγ′+Eₑ` 与 `p⃗γ=p⃗γ′+p⃗ₑ`；末态电子满足 `Eₑ²=(mₑc²)²+(pₑc)²`。用 `pₑ²=pγ²+pγ′²−2pγpγ′cosθ` 联立消去电子末态量，得 `Δλ=λ′−λ=λC(1−cosθ)`，`λC=h/(mₑc)`。再有 `Eγ′=hc/λ′`、`Kₑ=Eγ−Eγ′`，反冲矢量 `p⃗ₑ=p⃗γ−p⃗γ′`。电子康普顿波长采用 [NIST CODATA 2022](https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl) 的 `2.42631023538(76) pm`；推导、假设及适用范围核对 [OpenStax University Physics Volume 3 §6.3](https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect)。

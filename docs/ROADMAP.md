@@ -4,6 +4,15 @@
 
 本地验收：运行时专题 **168** 条、高中物理 **39** 条，索引 **168/168**；完整 Vitest **324 文件、1927/1927**，严格 TypeScript、索引检查、根路径 Production 构建通过。双缝 Chromium 专项 **5/5**（单 worker、无重试）、根路径 Production 预览全站 **751/751**（4 workers、无重试），退出码均为 0。动画块 **6.00 kB**（gzip **2.44 kB**）；构建保留既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。独立审查后修复窄屏方向键、非有限参数和无障碍相位不一致，采用 401 点采样以避免参数边界的条纹混叠；窄屏为桌面浏览器视口模拟。
 
+**Production 发布与线上核验**：源码提交 `7e38096e11d7a22ff2768184ba918be1fbd02f1e` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production / main 部署 `1d0b143e-a7b3-43bc-8091-be169bf69198` 状态 `success`，上传 **247** 个文件。直接上传 ZIP SHA-256 为 `41ee084b72cf08bb360095c3a2154759530eb664d61953abbac93319254afa5d`，247 个文件与本地 `dist` 逐文件一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://1d0b143e.mathphysics-3d.pages.dev 的双缝专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）。两域名首页、入口 JS、样式及专题动画共八次 GET 均 HTTP 200，且与本地构建逐字节一致，SHA-256：
+
+- `index.html`：`9ce38bb963ae3939ea7c96a28d05dec8327d27c8f8a3dec44767d6692149e86a`
+- `assets/index-C6Iq5wAX.js`：`e54eda750ec3f56dc2c882f22d35d7af68707c653999426fbf4dccfb8420754b`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/YoungDoubleSlitAnimation-BK8GZA9R.js`：`b92aae7b0af5912dc68570ff01de02028c5c15631d29375a9d550d322bafe8a5`
+
 ## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
 
 新增高中物理专题 `senior-compton-scattering` 与专属懒加载 SVG 交互动画。限定单个光子与初始静止、可近似视为自由或弱束缚的电子碰撞；以入射光子沿 +x、散射光子位于 +x 轴上方为坐标，`Δλ=λ′−λ=λC(1−cosθ)`、`λC=h/(mₑc)=2.42631023538 pm`、`Eγ=hc/λ`、`Kₑ=Eγ−Eγ′`、`p⃗ₑ=p⃗γ−p⃗γ′`。滑块为入射波长 60–100 pm 和光子散射角 0–180°。默认 `λ=71 pm、θ=90°`，得 `Δλ≈2.426310 pm、λ′≈73.426310 pm、Eγ≈17.462563 keV、Eγ′≈16.885528 keV、Kₑ≈577.036 eV、pₑ≈24.291195 keV/c、φₑ≈−44.03754°`；前向散射零位移/零反冲，背散射最大位移 `2λC≈4.85262047 pm`。箭头共用动量比例尺，讲解分步不表示真实碰撞时间。显著束缚效应、初始电子动量、原子整体反冲、多体效应及散射截面不在模型范围。公式与适用条件依据 [OpenStax §6.3 The Compton Effect](https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect)，电子康普顿波长采用 [NIST CODATA 2022](https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl)。主题保持 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。
