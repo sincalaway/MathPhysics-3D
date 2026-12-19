@@ -4,6 +4,15 @@
 
 索引检查、严格 TypeScript 与根路径生产构建通过；完整 Vitest **299 文件、1698 项通过**；最终生产预览 Chromium 目录、加载与文案专项 **17 项通过**，全站 **679 项通过、0 失败**（3 workers、无重试，退出码 0）。新增 320 与 1280px 桌面浏览器视口下文案与横向溢出断言，不等同真实手机验收。独立只读审阅未发现具体问题。首次构建日志显示成功，但包装脚本读取退出码时出错而退出 2；随后单独重新构建并取得退出码 0。
 
+**Production 发布与线上核验**：构建源码提交 `189d9a13620fd5616a568a6b0597439d929831f9` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端；Cloudflare Pages `mathphysics-3d` Production / main 部署 `f9f786e3-3138-41e7-a92b-9d108a081a55` 状态 `success`，234 个文件上传成功。直接上传 ZIP 的 SHA-256 为 `6a9a99bcb7df42b4c56a70b38f5eff7dfda4a8845a0f54444cb0ccfd9a220411`，文件集及内容逐个与本地 `dist` 一致；直接上传元数据不证明源码提交，构建提交与线上资源字节分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和实际部署别名 https://f9f786e3.mathphysics-3d.pages.dev 的课程目录、状态文案及按需加载 Chromium 专项最终各 **17 通过、0 失败**（1 worker、无重试、退出码 0）。部署别名首轮为 15 通过、2 超时：一项页面加载超时，另一项等待主题切换控件超时；随后单独重跑 17 项全部通过。两域名各五个资源共十次 GET 均 HTTP 200、与本地构建逐字节一致；SHA-256：
+- `index.html`：`5a0d5b9304b7ee86154b39628a4a17c9bcc941fa8650734c5971146a6d56f4d4`
+- `assets/index-2cfluI6f.js`：`78a11f3283a810e7f39077a35962276c0373af03096f3857db03ef8833c42617`
+- `assets/index-DEG0LHPy.css`：`f71a29c158cba214ec884772f1fc6be779c97bc4c97c9d070d57e2aa609f2c8d`
+- `assets/TopicPage-BrFqgcym.js`：`86c10d3fe4ddf5ce7cb516da11e75f696d4e30fadbdf9e7d06a3cbd8b64b8c7b`
+- `assets/topics-DVLPvBN1.js`：`2253ca4b59fe7a38c97020113e0eed3660bf60db48a93675f425ad53769df842`
+
 ## 阶段九：三级课程目录可读性（2026-12-19）
 
 在保留原有三级目录结构、链接及交互的前提下，增大章节和知识点文字至 13px，计数和说明文字至 12px，章节与知识点交互区最小高度为 44px；改善深浅主题下文字颜色，浅色主题的展开和悬停状态使用较深的强调色。长章节文字可换行，窄屏目录仍在面板内滚动。目录没有修改课程内容或动画。
