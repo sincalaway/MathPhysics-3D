@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
+import { COURSE_TOTAL_COUNT, SENIOR_PHYSICS_TOPIC_COUNT } from './test-baselines';
 
 const topicId = 'senior-critical-overdamped-series-rlc-response';
 const url = `/#/topic/${topicId}`;
@@ -19,8 +20,8 @@ const progress = (page: import('@playwright/test').Page) => page.getByRole('slid
 
  test('专题进入课程索引，默认过阻尼状态和练习可见', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText('165');
-  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText('36');
+  await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
+  await expect(page.locator('.hero-stat').filter({ hasText: '高中物理首批' }).locator('strong')).toHaveText(String(SENIOR_PHYSICS_TOPIC_COUNT));
   await page.goto(url);
   await expect(page.getByRole('heading', { name: '临界与过阻尼串联 RLC 电路的自由响应' })).toBeVisible();
   await expect(page.getByText('OpenStax《University Physics Volume 2》§14.6 RLC Series Circuits')).toBeVisible();

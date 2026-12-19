@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十六个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十七个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -41,6 +41,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-underdamped-series-rlc-oscillation',
       'senior-series-rlc-resonance',
       'senior-critical-overdamped-series-rlc-response',
+      'senior-doppler-effect',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -54,6 +55,20 @@ describe('阶段六高中物理首批内容', () => {
         expect(parameter.initial).toBeLessThanOrEqual(parameter.max);
       }
     }
+    const doppler = seniorPhysicsTopics.find(({ id }) => id === 'senior-doppler-effect');
+    expect(doppler).toMatchObject({ id: 'senior-doppler-effect', animationType: 'senior-doppler-effect-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(doppler?.formulaLatex).toContain(String.raw`\lambda_+`);
+    expect(doppler?.formulaLatex).toContain(String.raw`f_o`);
+    expect(doppler?.conditions.join(' ')).toContain('|vₛ|<v');
+    expect(doppler?.conditions.join(' ')).toContain('亚声速');
+    expect(doppler?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'soundSpeedMPerS', min: 320, max: 360, initial: 343 }),
+      expect.objectContaining({ key: 'sourceVelocityMPerS', min: -80, max: 80, initial: 30 }),
+      expect.objectContaining({ key: 'observerVelocityMPerS', min: -80, max: 80, initial: -10 }),
+    ]));
+    expect(doppler?.exercises.map(({ answer }) => answer)).toEqual(['482.173', '478.484']);
+    expect(doppler?.sources.some(({ url }) => url?.endsWith('/17-7-the-doppler-effect'))).toBe(true);
+    expect(doppler?.sources.some(({ url }) => url?.endsWith('/17-8-shock-waves'))).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

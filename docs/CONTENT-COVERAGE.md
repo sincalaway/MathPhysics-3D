@@ -1,3 +1,15 @@
+## 静止介质中的一维声波多普勒效应（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-doppler-effect` | 静止介质中的一维声波多普勒效应 | 高中物理 | `draft` |
+
+只研究静止、均匀介质中的一维经典声波，声源位于观察者后方，波沿 `+x` 传播。令 `v>0` 为介质中的声速，`vₛ`、`vₒ` 分别为沿 `+x` 的带符号声源与观察者速度，限制 `|vₛ|<v`、`|vₒ|<v`；声源周期内的前方波长 `λ₊=(v−vₛ)/fₛ`，波峰相对观察者的遇波速度为 `v−vₒ`，因此 `fₒ=(v−vₒ)/λ₊=fₛ(v−vₒ)/(v−vₛ)`、`Δf=fₒ−fₛ`。`vₛ>0` 表示声源向前方观察者靠近，`vₒ<0` 表示观察者迎向波峰。源速改变波峰间距，观察者速度改变遇波率；普通音调公式不覆盖运动介质、反射、非一维传播或声源达到/超过声速时的冲击波与音爆。默认 `v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=−10 m/s`，得 `λ₊≈0.711364 m、fₒ≈496.230 Hz、Δf≈56.230 Hz`。来源：[OpenStax University Physics Volume 1 §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves) 与 [UC Davis Physics LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)。专题保持 `draft`、`lastReviewed=null`，中国教材映射和人工学科审核待完成。
+
+**本地验证**：运行时专题 **166** 条、高中物理 **37** 条，结构化索引 **166/166**；定向模型、组件和专题测试 **47/47**，完整 Vitest **321 文件、1905/1905**，多普勒 Chromium 专项 **4/4**，根路径 Production 预览全站 Chromium **741/741**。严格 TypeScript、索引检查及根路径 Production 构建通过；动画块 **7.04 kB**（gzip **2.48 kB**）。保留既有 Zod 注释及 **891.51 kB** 3D 分块警告。窄屏讲解文字需横向滚动，自动化为桌面视口模拟。
+
+**Production 发布与线上核验**：本批状态待完成。
+
 ## 临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

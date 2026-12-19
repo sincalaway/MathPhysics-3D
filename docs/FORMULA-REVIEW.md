@@ -1,3 +1,9 @@
+## 静止介质中的一维声波多普勒效应（2026-12-20）
+
+设静止均匀介质中波沿 +x 传播，观察者在声源 +x 一侧，声源与观察者的速度 `vₛ`、`vₒ` 均沿 +x 带符号；`v>0、fₛ>0、|vₛ|<v、|vₒ|<v`。相邻发射间隔 `T=1/fₛ` 内，前一波峰前进 `vT` 而声源前进 `vₛT`，故前方间距 `λ₊=(v−vₛ)/fₛ`；波峰相对观察者的遇波速度为 `v−vₒ`，因此 `fₒ=(v−vₒ)/λ₊=fₛ(v−vₒ)/(v−vₛ)`。声源向 +x、观察者向 −x 时均使频率升高，反向则降低。默认 `v=343 m/s、fₛ=440 Hz、vₛ=30 m/s、vₒ=−10 m/s` 得 `λ₊≈0.711364 m、fₒ≈496.230 Hz、Δf≈56.230 Hz`。普通公式不延伸到超声速声源、冲击波、运动介质或反射。
+
+依据 [OpenStax University Physics Volume 1 §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves) 与 [UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)，按上述统一坐标和带符号速度改写。独立复核未发现公式、方向或亚声速边界错误；主题仍为 `draft`、`lastReviewed=null`，人工学科审核和中国教材映射待完成。完整 Vitest **321 文件、1905/1905**、多普勒 Chromium **4/4**、根路径 Production 预览全站 Chromium **741/741**；构建、严格 TypeScript 和索引检查通过。Production 与线上核验待完成。
+
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 
 新增高中物理专题 `senior-rc-charging` 与动画 `senior-rc-charging-2d`。严格限于理想单电源、固定正电阻 R、固定正电容 C，从 `Vc(0)=q(0)=0` 开始的串联充电：`τ=RC`、`q=Cε(1−e^(−t/τ))`、`Vc=ε(1−e^(−t/τ))`、`I=(ε/R)e^(−t/τ)`、`Vr=εe^(−t/τ)`，满足 `Vc+Vr=ε`。进度 `p∈[0,1]` 映射 `t=5τp`，显示物理时间及 τ；5τ 仅达约 99.326%，不标为完全充满，初始电流为 `ε/R`。参数范围 R=100…10000 Ω、C=0.1…10 mF、电源 ε=1…24 V；默认 R=1000 Ω、C=1 mF、ε=10 V，τ=1 s。1τ 时 Vc≈6.321 V、I≈3.679 mA、Vr≈3.679 V；5τ 时 Vc≈9.933 V。模型排除放电、交流、非理想器件、内阻、漏电、寄生参数及其他网络拓扑。SVG 已修正为电源正端→电阻→电容→负端的单一串联路径，无旁路短接，充电填充限制在电容极板内。依据 [OpenStax University Physics Volume 2 §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 与 [UC Davis Physics 9C §3.5 RC Circuits](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。

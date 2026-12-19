@@ -1552,6 +1552,52 @@ const seniorRcDischargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorDopplerEffectTopic: Topic = {
+  id: 'senior-doppler-effect', title: '静止介质中的一维声波多普勒效应', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '机械波 · 多普勒效应',
+  formulaLatex: String.raw`\lambda_+=\frac{v-v_s}{f_s},\quad f_o=\frac{v-v_o}{\lambda_+}=f_s\frac{v-v_o}{v-v_s},\quad \Delta f=f_o-f_s`,
+  summary: '在静止均匀介质中观察沿一维传播的声波，分别调节声源与观察者的带符号速度，区分前方波长变化和相对遇波率变化。',
+  variables: [
+    { symbol: 'v', name: '相对静止均匀介质的声速', unit: 'm/s；v>0' },
+    { symbol: 'fₛ、fₒ', name: '声源频率与观察者接收频率', unit: 'Hz；均为正' },
+    { symbol: 'vₛ、vₒ', name: '声源、观察者沿 +x 方向的带符号速度', unit: 'm/s；正值向右' },
+    { symbol: 'λ₊', name: '向 +x 传播波列的前方波长', unit: 'm' },
+    { symbol: 'Δf', name: '接收频率相对声源频率的变化', unit: 'Hz；fₒ−fₛ' },
+  ],
+  conditions: [
+    '只研究静止、均匀介质中的经典一维声波。声源位于左侧，观察者位于声源前方的 +x 侧，所分析波列沿 +x 传播；声速 v 相对于介质保持固定。',
+    '以 +x 向右为正，声源和观察者沿该轴的带符号速度分别为 vₛ、vₒ。声源向观察者运动时 vₛ>0；观察者朝声源运动时 vₒ<0。fₛ>0、v>0，且 |vₛ|<v、|vₒ|<v。',
+    '声源每个周期 Tₛ=1/fₛ 发出相邻波峰。沿 +x 的前方波长为 λ₊=(v−vₛ)Tₛ=(v−vₛ)/fₛ；波在静止介质中的速度仍为 v。',
+    '观察者与向右波峰的相对遇波速度为 v−vₒ，因此 fₒ=(v−vₒ)/λ₊=fₛ(v−vₒ)/(v−vₛ)。源运动改变波峰间距；观察者运动改变遇波率。',
+    '播放进度只切换四步讲解并逐步显示波峰，不代表声源或观察者的物理时间、位移或真实距离比例。示意图的波峰间距按 λ₊ 归一化。',
+    '不覆盖运动介质/风速、温度或密度梯度、反射回声、多维方向转换、相对论效应以及声源达到或超过声速时的冲击波与音爆；亚声速普通音调公式不用于声爆。',
+  ],
+  derivation: [
+    '声源周期 Tₛ=1/fₛ。一个周期内，沿 +x 传播的前一波峰相对介质前进 vTₛ，声源沿 +x 位移 vₛTₛ；两波峰的前方间距为 λ₊=(v−vₛ)Tₛ=(v−vₛ)/fₛ。',
+    '波峰以速度 v 向右传播，观察者以带符号速度 vₒ 运动，所以波峰相对观察者的遇波速度为 v−vₒ。单位时间遇到的波峰数为 fₒ=(v−vₒ)/λ₊。',
+    '将 λ₊ 代入得 fₒ=fₛ(v−vₒ)/(v−vₛ)。因此源接近时 vₛ>0 会压缩前方波长；观察者迎向波峰时 vₒ<0 会提高相对遇波速度，两项共同决定接收频率。',
+  ],
+  parameters: [
+    { key: 'soundSpeedMPerS', label: '介质声速 v', min: 320, max: 360, step: 1, initial: 343, unit: 'm/s' },
+    { key: 'sourceFrequencyHz', label: '声源频率 fₛ', min: 200, max: 1000, step: 10, initial: 440, unit: 'Hz' },
+    { key: 'sourceVelocityMPerS', label: '声源带符号速度 vₛ', min: -80, max: 80, step: 5, initial: 30, unit: 'm/s' },
+    { key: 'observerVelocityMPerS', label: '观察者带符号速度 vₒ', min: -80, max: 80, step: 5, initial: -10, unit: 'm/s' },
+  ],
+  animationType: 'senior-doppler-effect-2d', difficulty: '基础',
+  examples: [{ prompt: '在 v=343 m/s 的静止介质中，fₛ=440 Hz，声源以 +30 m/s 接近前方观察者，观察者以 −10 m/s 迎向声波。求 λ₊ 和 fₒ。', answer: 'λ₊≈0.711 m；fₒ≈496.230 Hz', explanation: 'λ₊=(v−vₛ)/fₛ=(343−30)/440≈0.711364 m；fₒ=(v−vₒ)/λ₊=353/0.711364≈496.230 Hz。源速缩短前方波长，观察者朝 −x 运动又增大遇波率。' }],
+  exercises: [
+    { id: 'senior-doppler-effect-1', prompt: 'v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=0 时，接收频率约为多少 Hz？保留三位小数。', answer: '482.173', explanation: 'fₒ=fₛ(v−vₒ)/(v−vₛ)=440×343/(343−30)≈482.172524 Hz。' },
+    { id: 'senior-doppler-effect-2', prompt: 'v=343 m/s、fₛ=440 Hz、vₛ=0、vₒ=−30 m/s 时，接收频率约为多少 Hz？保留三位小数。', answer: '478.484', explanation: 'fₒ=440×(343−(−30))/343≈478.483965 Hz；观察者迎向声波，相对遇波速度增加。' },
+  ],
+  relatedTopics: ['junior-sound-wave-speed-frequency-wavelength', 'junior-echo-distance'],
+  curriculumTags: ['机械波', '声波', '多普勒效应', '波长', '接收频率'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 1》§17.7 The Doppler Effect', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect', note: '核对移动声源改变波长、移动观察者改变相对波速，以及源与观察者同时运动的经典多普勒关系和趋近/远离符号约定。' },
+    { label: 'OpenStax《University Physics Volume 1》§17.8 Shock Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves', note: '核对普通声源多普勒公式的亚声速边界，以及声源达到或超过声速时的冲击波/音爆情形。' },
+    { label: 'UC Davis Physics LibreTexts §8.4 Doppler Effect', url: 'https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect', note: '独立核对源端波峰间距、观察者遇波率与组合公式的推导。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
@@ -1565,3 +1611,5 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorUnderdampedSeriesRlcOscillation
 seniorPhysicsTopics.push(TopicSchema.parse(seniorSeriesRlcResonanceTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorCriticalOverdampedSeriesRlcTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorDopplerEffectTopic));

@@ -1,3 +1,9 @@
+## 静止介质中的一维声波多普勒效应（2026-12-20）
+
+新增高中物理专题 `senior-doppler-effect` 和专属懒加载 SVG 动画。限定静止均匀介质、波沿 +x 传播且观察者位于声源前方，`vₛ`、`vₒ` 沿 +x 为带符号速度，限制 `|vₛ|<v`、`|vₒ|<v`。前方波长 `λ₊=(v−vₛ)/fₛ`，接收频率 `fₒ=fₛ(v−vₒ)/(v−vₛ)`；源速改变波峰间距，观察者速度改变遇波速度。默认 `v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=−10 m/s`，得到 `λ₊≈0.711364 m、fₒ≈496.230 Hz`。声爆、冲击波、运动介质及反射不在模型范围。来源：[OpenStax §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)、[UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)。主题为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
+本地验收：运行时专题 **166**、高中物理 **37**、结构化索引 **166/166**；严格 TypeScript、索引检查、根路径 Production 构建通过；定向模型/组件/专题测试 **47/47**，完整 Vitest **321 文件、1905/1905**，多普勒 Chromium **4/4**，根路径 Production 预览全站 Chromium **741/741**。动画块 **7.04 kB**（gzip **2.48 kB**）；构建保留既有 Zod 注释及 **891.51 kB** 的 3D 分块警告。独立复核未发现公式或方向错误；窄屏讲解文字需要横向滚动，测试为桌面 Chromium 视口模拟。Production 与线上核验待完成。
+
 ## 已完成代码批次：临界与过阻尼串联 RLC 电路的自由响应（2026-12-20）
 
 新增高中物理专题 `senior-critical-overdamped-series-rlc-response` 与专属懒加载 SVG 动画，限定无外源理想串联 RLC 回路，并按流入正极板定义 `i=dq/dt`，初态 `q(0)=Q₀>0、i(0)=0`。展示 `Lq″+Rq′+q/C=0`、`γ=R/(2L)`、`ω₀=1/√(LC)`、`ζ=γ/ω₀`。临界 `ζ=1` 时 `q=Q₀(1+ω₀t)e^(−ω₀t)`、`i=−Q₀ω₀²t e^(−ω₀t)`；过阻尼 `ζ>1` 时 `α=√(γ²−ω₀²)`，`q=Q₀e^(−γt)[cosh(αt)+(γ/α)sinh(αt)]`、`i=−Q₀ω₀²/α·e^(−γt)sinh(αt)`。用 `R=2ζ√(L/C)` 让电阻与阻尼比联动。展示 `U_C=q²/(2C)`、`U_L=Li²/2`、`d(U_C+U_L)/dt=−Ri²` 及累计耗散 `E_R=U₀−U_C−U_L`。默认 `L=10 mH、C=100 μF、Q₀=5 mC、ζ=2`，得 `ω₀=1000 rad/s、R=40 Ω、α≈1732.051 rad/s、τslow≈0.00373205 s`；一个慢衰减时间常数处 `q≈1.981675 mC、i≈−0.530987 A`。进度 `0–100%` 映射 `0–5τslow`，有限终点保留正的电荷和储能尾项。公式依据 [OpenStax University Physics Volume 2 §14.6](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)；临界/过阻尼闭式解由章节中的二阶方程及给定初值推导，不声称教材逐式列出。主题保持 `draft`、`lastReviewed=null`，中国教材映射与人工学科审核待完成。
