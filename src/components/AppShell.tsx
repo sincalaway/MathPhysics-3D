@@ -8,6 +8,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const theme = useUIStore((state) => state.theme);
   const toggleTheme = useUIStore((state) => state.toggleTheme);
   const location = useLocation();
+  const currentTopicId = location.pathname.match(/^\/topic\/([a-z0-9-]+)$/)?.[1];
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -38,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav className="main-nav" aria-label="主导航">
             <Link to="/" className={location.pathname === '/' ? 'nav-link is-current' : 'nav-link'}>知识库</Link>
             {location.pathname === '/' ? <a href="#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</a> : <Link to="/#senior-physics-catalog" className="nav-link nav-link--secondary">高中物理</Link>}
-            <CourseNavigation />
+            <CourseNavigation currentTopicId={currentTopicId} />
             <span className="nav-stage">课程与体验持续完善</span>
           </nav>
           <div className="header-actions">

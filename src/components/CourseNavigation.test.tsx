@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { topics } from '../data/topics';
@@ -31,6 +31,7 @@ describe('课程目录导航', () => {
     expect(topicLink).toHaveAttribute('href', '/topic/senior-rc-charging');
     fireEvent.click(topicLink);
     expect(container.querySelector('.course-catalog-menu')).not.toHaveAttribute('open');
+    expect(container.querySelector('.course-catalog-trigger')).toHaveFocus();
   });
 
   it('Escape 关闭整个菜单并恢复焦点，点击菜单外也会关闭', () => {
@@ -47,5 +48,28 @@ describe('课程目录导航', () => {
     fireEvent.click(trigger);
     fireEvent.pointerDown(document.body);
     expect(menu).not.toHaveAttribute('open');
+  });
+
+  it('详情页专题打开目录时自动展开完整路径并标记当前页', async () => {
+    const { container } = render(<MemoryRouter><CourseNavigation currentTopicId="senior-rc-charging" /></MemoryRouter>);
+    fireEvent.click(container.querySelector('.course-catalog-trigger') as HTMLElement);
+
+    await waitFor(() => {
+      expect(container.querySelector('.course-catalog-stage.is-current-path')).toHaveTextContent('高中物理');
+      expect(container.querySelector('.course-catalog-chapter.is-current-path')).toHaveAttribute('open');
+    });
+    expect(screen.getByRole('link', { name: /理想 RC 电路的电容充电/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /理想 RC 电路的电容充电/ })).toHaveTextContent('当前');
+
+    fireEvent.click(container.querySelector('.course-catalog-stage.is-current-path > summary') as HTMLElement);
+    expect(container.querySelector('.course-catalog-stage.is-current-path')).not.toHaveAttribute('open');
+  });
+
+  it('未知专题不会误标或自动展开任何路径', async () => {
+    const { container } = render(<MemoryRouter><CourseNavigation currentTopicId="unknown-topic" /></MemoryRouter>);
+    fireEvent.click(container.querySelector('.course-catalog-trigger') as HTMLElement);
+
+    await waitFor(() => expect(container.querySelectorAll('.is-current-path')).toHaveLength(0));
+    expect(container.querySelector('[aria-current="page"]')).toBeNull();
   });
 });
