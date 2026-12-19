@@ -13,7 +13,7 @@
 - `assets/index-DzjlTSEo.css`：`77d96f79a8f1281c765ee8bbe7205a998bc15b82d39d1de1db11c207343ebf13`
 - `assets/SeniorCriticalOverdampedSeriesRlcAnimation-ChtDvLSF.js`：`954da4b29f86ca4ceaa9ef92638c3f6e96f801f42054235bb8727d0a0f29aff7`
 
-**Turnstile 检查**：发布及归档后访问 Cloudflare 登录入口，现有已登录会话直接进入账户主页，未出现登录 Turnstile 挑战；因此本次无法确认该安全验证已通过。控制台登录状态和 Production 成功不等于 Turnstile 通过。
+**Turnstile 检查（2026-12-20）**：此前已有登录会话直接进入账户主页，未触发挑战，不能据此确认验证通过。随后退出并重新登录，Cloudflare 登录页的 Turnstile 控件先显示 “Verifying…”，之后明确显示 **“Success!”**；提交登录后进入账户主页，确认安全验证成功且登录会话已恢复。
 
 ## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
 
