@@ -1,3 +1,9 @@
+## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
+
+单色相干均匀光照射理想长直单缝、观察屏处于远场时，令 `β=πa sinθ/λ`，归一化强度 `I/I₀=(sinβ/β)²`，`β=0` 按连续极限取 1。暗纹满足 `a sinθ=mλ`（非零整数 `m`）；旁瓣极大并非半整数级次的精确位置。有限平面屏 `θ=atan(y/D)`，只有 `|mλ/a|<1` 的暗纹具有有限屏位置，等于 1 时对应 ±90°、屏位置趋于无穷；超出 1 不可达。小角下第一暗纹 `y₁≈λD/a`、中央宽度 `≈2λD/a`。默认 `λ=550 nm、a=20 μm、D=1 m`，小角中央宽度约 55 mm。参数窗口下 `a²/(λD)` 最坏约 0.0112；该远场关系不描述近场衍射。来源：[OpenStax §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction)、[§4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
+完整 Vitest **325 文件、1938/1938**，单缝组件 **11/11**、本地专题 Chromium **7/7**、生产预览全站 Chromium **758/758**，严格 TypeScript、索引及根路径构建通过。Cloudflare Pages Production 部署 `67e1b6b5-dd3d-4194-a499-8bb5af129a06` 状态 `success`；正式域名和本次部署地址的专题 Chromium 各 **7/7**，首页、入口、样式及动画均 HTTP 200 且与本地构建逐字节一致。源码、地址和资源哈希见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 设双缝位于 `(0,±d/2)`、屏上点为 `(D,y)`，距离 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)`，有符号几何路差 `Δl=r₂−r₁`。远屏 `D≫d` 时 `Δl≈d sinθ`，其中 `θ=atan(y/D)`；进一步在小角下 `sinθ≈tanθ=y/D`。单色等振幅、相干且双缝初相位差为零时，`Δφ=2πΔl/λ`、`I/Imax=cos²(Δφ/2)`。相长条件 `Δl=mλ`，相消 `Δl=(m+½)λ`，小角亮纹位置 `y_m≈mλD/d`、间距 `β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`；在这些假设下扫描 ±6.6 mm。公式和近似条件参照 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 和 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。模型不描述有限缝宽衍射包络及非相干照明；专题保持 `draft`，人工学科审核与教材映射待完成。

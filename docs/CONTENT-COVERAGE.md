@@ -6,6 +6,10 @@
 
 单色相干均匀照明的理想单缝远场模型：`β=πa sinθ/λ`、`I/I₀=(sinβ/β)²`，中央点按极限取 1；暗纹满足 `a sinθ=mλ`，小角中央宽度约 `2λD/a`。默认 `λ=550 nm、a=20 μm、D=1 m` 时中央宽度约 55 mm。依据 [OpenStax §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction) 和 [§4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)；教材映射和人工学科审核待完成。
 
+**本地验证**：运行时专题 **169** 条、高中物理 **40** 条、结构化索引 **169/169**；完整 Vitest **325 文件、1938/1938**，严格 TypeScript、索引检查和根路径生产构建通过；单缝组件 **11/11**、专题 Chromium **7/7**、生产预览全站 Chromium **758/758** 通过。曾有高负载下单测一次 5 秒超时，单独运行并调整单项超时后完整重跑通过。窄屏为桌面视口模拟。
+
+**Production 与线上验收**：源码提交 `8439e8a58ad66f0250b6de9e8d81c9ec8b82a87e` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production / main 部署 `67e1b6b5-dd3d-4194-a499-8bb5af129a06` 状态 `success`、上传 **248** 个文件。正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://67e1b6b5.mathphysics-3d.pages.dev 的专题 Chromium 各 **7/7**（单 worker、无重试、退出码 0）。两域名首页、入口、样式和动画共八次 GET 均 HTTP 200、与本地构建逐字节一致；ZIP 与 `dist` 逐文件一致。直接上传元数据不证明源码提交，详细哈希见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

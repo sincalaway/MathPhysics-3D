@@ -1,3 +1,18 @@
+## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
+
+新增高中物理专题 `senior-single-slit-diffraction` 与专属懒加载 SVG，限定单色相干均匀照明、理想长直单缝的夫琅禾费远场。`β=πa sinθ/λ`，`I/I₀=(sinβ/β)²` 且 `β=0` 连续取 1；暗纹 `a sinθ=mλ`，小角中央宽度约 `2λD/a`。有限平面屏要求 `|mλ/a|<1`，等于 1 时对应 ±90°、无有限屏位置。默认 `λ=550 nm、a=20 μm、D=1 m`，中央宽度约 55 mm；滑块范围内 `a²/(λD)` 最大约 0.0112。进度扫描屏位而非时间；不模拟近场、多缝、有限缝长、偏振或绝对强度。依据 [OpenStax §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction) 与 [§4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)。专题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：专题 **169**、高中物理 **40**、结构化索引 **169/169**；完整 Vitest **325 文件、1938/1938**，单缝组件 **11/11**，专题 Chromium **7/7**，根路径 Production 预览全站 Chromium **758/758**；严格 TypeScript、索引检查及根路径构建通过。修复非法参数、不可达暗纹、有限屏边界、缝隙图示和窄屏键盘滚动。完整单测曾在并行高负载下出现一项 5 秒超时，单独运行并将该项超时设为 15 秒后完整重跑通过；窄屏为桌面浏览器视口模拟。
+
+**Production 发布与线上核验**：源码提交 `8439e8a58ad66f0250b6de9e8d81c9ec8b82a87e` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production / main 部署 `67e1b6b5-dd3d-4194-a499-8bb5af129a06` 状态 `success`，上传 **248** 个文件。直接上传 ZIP SHA-256 为 `17423e21864f561ad5f4ac02d4a0fd53a4327fcaa3f48074e373c69bdb887ef1`，248 个文件与本地 `dist` 逐文件一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://67e1b6b5.mathphysics-3d.pages.dev 的单缝专题 Chromium 各 **7/7 通过**（单 worker、无重试、退出码 0）。两域名首页、入口 JS、样式及专题动画共八次 GET 均 HTTP 200、与本地构建逐字节一致；首次资源脚本请求 `/index.html` 未获预期 200，改用首页根路径后八项核验全部通过。SHA-256：
+
+- `index.html`：`15db4dc4b8452ac0296747b00bec68e98bb01991cc17bdf17e6c1a84ad094f9d`
+- `assets/index-mYhIzutu.js`：`8a64fda276ccb5fc66a249d94ab2c9d868f6160471f1368f90a3c0aaf8ae3f1f`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/SingleSlitDiffractionAnimation-BJ6mqNPV.js`：`b1af270d952199af824da9466880fe852316d73682e0fa337c58360d385fccb7`
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
