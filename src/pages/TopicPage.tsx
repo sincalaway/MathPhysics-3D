@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimationController } from '../components/AnimationController';
 import { FormulaView } from '../components/FormulaView';
 import { PracticeCard } from '../components/PracticeCard';
+import { TopicLoadingState } from '../components/TopicLoadingState';
 import type { Topic } from '../types/topic';
 import { loadTopic } from '../data/topic-loader';
 import { topicIndex } from '../data/topic-index';
@@ -13,7 +14,6 @@ export function TopicPage() {
   const { topicId } = useParams();
   const [loadedTopic, setLoadedTopic] = useState<{ id: string; topic: Topic } | null>(null);
   const [failedTopicId, setFailedTopicId] = useState<string | null>(null);
-  const [retryVersion, setRetryVersion] = useState(0);
   const favoriteTopicIds = useLearningStore((state) => state.favoriteTopicIds);
   const completedTopicIds = useLearningStore((state) => state.completedTopicIds);
   const toggleFavorite = useLearningStore((state) => state.toggleFavorite);
@@ -32,13 +32,14 @@ export function TopicPage() {
       if (active) setFailedTopicId(topicId);
     });
     return () => { active = false; };
-  }, [topicId, retryVersion, topicEntry]);
+  }, [topicId, topicEntry]);
   const topic = loadedTopic && loadedTopic.id === topicId ? loadedTopic.topic : undefined;
   if (!topicEntry) return <Navigate to="/not-found" replace />;
   if (!topic) {
-    return failedTopicId === topicId
-      ? <div className="loading-state" role="alert">知识详情暂时无法加载。<button type="button" onClick={() => setRetryVersion((version) => version + 1)}>重试</button></div>
-      : <div className="loading-state" role="status">正在加载知识详情…</div>;
+    return <TopicLoadingState
+      failed={failedTopicId === topicId}
+      onRetry={() => window.location.reload()}
+    />;
   }
   const isFavorite = favoriteTopicIds.includes(topic.id);
   const isCompleted = completedTopicIds.includes(topic.id);

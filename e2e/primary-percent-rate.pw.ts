@@ -32,7 +32,7 @@ test('求百分率主题可从首页打开并显示草稿公式和默认读数',
 
 test('百分率端点、进度步骤、超 100% 与练习在详情路由中工作', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(topicPath);
+  await page.goto(`/MathPhysics-3D${topicPath}`);
   await expect(page).toHaveURL(/#\/topic\/primary-percent-rate$/);
   await expect(page.getByRole('heading', { name: topicTitle, level: 1 })).toBeVisible();
 
@@ -75,7 +75,7 @@ test('百分率端点、进度步骤、超 100% 与练习在详情路由中工�
     await expect(page.getByText('答对了')).toHaveCount(index + 1);
   }
 
-  await page.goto(topicPath);
+  await page.goto(`/MathPhysics-3D${topicPath}`);
   await expect(page).toHaveURL(/#\/topic\/primary-percent-rate$/);
   await expect(page.getByRole('heading', { name: topicTitle, level: 1 })).toBeVisible();
   await expect(page.locator('#parameter-reference')).toHaveValue('60');

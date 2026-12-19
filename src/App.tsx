@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
+import { TopicLoadingState } from './components/TopicLoadingState';
 import { HomePage } from './pages/HomePage';
 const TopicPage = lazy(() => import('./pages/TopicPage').then((module) => ({ default: module.TopicPage })));
 
@@ -23,7 +24,7 @@ export default function App() {
       <AppShell>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/topic/:topicId" element={<Suspense fallback={<div className="loading-state" role="status">正在加载知识详情…</div>}><TopicPage /></Suspense>} />
+          <Route path="/topic/:topicId" element={<Suspense fallback={<TopicLoadingState />}><TopicPage /></Suspense>} />
           <Route path="/not-found" element={<NotFoundPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

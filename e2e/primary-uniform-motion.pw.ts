@@ -31,7 +31,7 @@ test('首页最新计数、草稿主题、KaTeX 与原 Hash 深链可恢复', as
   await expect(formula.locator('.katex-html')).toBeVisible();
   await expect(formula.locator('.katex-error')).toHaveCount(0);
 
-  await page.goto('/topic/uniform-motion');
+  await page.goto('/MathPhysics-3D/topic/uniform-motion');
   await expect(page).toHaveURL(/#\/topic\/uniform-motion$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   await page.reload();

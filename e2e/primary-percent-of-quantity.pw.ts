@@ -51,7 +51,7 @@ test('求一个数量的百分之几可从首页进入并验证草稿、公式�
 
 test('求一个数量的百分之几的参数边界、十等份进度和三道练习可验证，普通路径刷新可恢复', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(topicPath);
+  await page.goto(`/MathPhysics-3D${topicPath}`);
   await expect(page).toHaveURL(new RegExp(`#\\/topic\\/${topicPath.slice('/topic/'.length)}$`));
   await expect(page.getByRole('heading', { name: topicTitle, level: 1 })).toBeVisible();
 
@@ -96,7 +96,7 @@ test('求一个数量的百分之几的参数边界、十等份进度和三道�
     await expect(page.getByText('答对了')).toHaveCount(index + 1);
   }
 
-  await page.goto(topicPath);
+  await page.goto(`/MathPhysics-3D${topicPath}`);
   await expect(page).toHaveURL(new RegExp(`#\\/topic\\/${topicPath.slice('/topic/'.length)}$`));
   await expect(page.getByRole('heading', { name: topicTitle, level: 1 })).toBeVisible();
   await expect(page.locator('#parameter-whole')).toHaveValue('60');

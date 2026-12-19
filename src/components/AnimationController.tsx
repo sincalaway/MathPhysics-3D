@@ -123,8 +123,8 @@ export function AnimationController({ topic }: { topic: Topic }) {
         </div>}
       </div>
 
-      <div className="animation-viewport" onKeyDown={handleAnimationViewportKeyDown}>
-        <Suspense fallback={<div className="loading-state">正在加载此演示…</div>}>
+      <div className={`animation-viewport animation-viewport--${topic.animationType}`} onKeyDown={handleAnimationViewportKeyDown}>
+        <Suspense fallback={<div className="animation-loading" role="status" aria-live="polite"><span className="animation-loading-shimmer" aria-hidden="true" />正在加载此演示…</div>}>
           <Animation params={params} progress={progress} quality={quality} />
         </Suspense>
       </div>

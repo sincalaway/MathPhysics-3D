@@ -10,7 +10,7 @@ test('新增小数数轴内容可从首页进入，普通详情路径也能正�
   await expect(page.getByRole('heading', { name: '小数在数轴上的位置', level: 1 })).toBeVisible();
   await expect(page.getByRole('img', { name: /数轴范围 0 到 2/ })).toBeVisible();
 
-  await page.goto('/topic/primary-decimal-number-line');
+  await page.goto('/MathPhysics-3D/topic/primary-decimal-number-line');
   await expect(page).toHaveURL(/#\/topic\/primary-decimal-number-line$/);
   await expect(page.getByRole('heading', { name: '小数在数轴上的位置', level: 1 })).toBeVisible();
 
@@ -539,7 +539,7 @@ test('百分数的意义可从首页进入，验证公式、百分格进度、�
     await expect(page.getByText('答对了')).toHaveCount(index + 1);
   }
 
-  await page.goto('/topic/primary-percent-meaning');
+  await page.goto('/MathPhysics-3D/topic/primary-percent-meaning');
   await expect(page).toHaveURL(/#\/topic\/primary-percent-meaning$/);
   await expect(page.getByRole('heading', { name: '百分数的意义', level: 1 })).toBeVisible();
   await expect(page.getByRole('img', { name: /目标 34%.*当前 0%/ })).toBeVisible();
