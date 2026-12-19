@@ -19,7 +19,16 @@
 
 详情页主 JS 从 **863,878 → 63,610 bytes**，减少 **800,268 bytes（92.64%）**。实测首页不加载专题详情数据块；打开“一次函数图像”时仅请求所需数据分块。生产构建仍提示大分块，其中 `CuboidVolumeAnimation` 为 **891,510 bytes**，留待独立小批优化。
 
-索引生成检查、严格 TypeScript 与生产构建通过；完整 Vitest **299 文件、1697 项通过**；生产预览 Chromium 全站 **666 项通过、0 失败**（3 workers、无重试）。专项覆盖首页数据不加载、主题深链与按需加载；完整课程目录和移动窄屏回归包含在全站测试内。
+索引生成检查、严格 TypeScript 与生产构建通过；完整 Vitest **299 文件、1697 项通过**；生产预览 Chromium 全站日志为 **666 项通过、0 失败**（3 workers、无重试）。原测试封装进程因环境暂停退出码为 130，其 Playwright 子进程恢复运行并输出最终 `666 passed (2.1h)`；未取得该子进程退出码。专项覆盖首页数据不加载、主题深链与按需加载；完整课程目录和移动窄屏回归包含在全站测试内。
+
+**Production 发布与线上核验**：构建源码提交 `275943bf67ee4bba29450ec80e6ca10a65a68810` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端；Cloudflare Pages `mathphysics-3d` Production / main 部署 `95ecc031-d9af-4c88-85f0-dd1dbae61d90` 状态 `success`，234 个文件上传成功。直接上传 ZIP 的 SHA-256 为 `2bf656daaa0a6eac2a3ac8171c87d0c254da1b3f99ddd91391ff85bdce7b53b4`，文件集及内容逐个与本地 `dist` 一致；直接上传元数据不证明源码提交，构建提交与线上资源字节分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和实际部署别名 https://95ecc031.mathphysics-3d.pages.dev 的三级课程目录及数据分块 Chromium 专项各 **4 通过、0 失败**（1 worker、无重试、退出码 0）。两域名各五个资源共十次 GET 均 HTTP 200，且与本地构建逐字节一致；SHA-256：
+- `index.html`：`3c180fda82eeb74107e1a4a0ed9e864985aac07b77c4450a13bb7504000a0565`
+- `assets/index-eMegqFur.js`：`d9e984b2afbc71721cb0edb00f48317ac5c6bc54f38553d7e7a4c914b3ee48aa`
+- `assets/TopicPage-DcLTmOhj.js`：`acb89e4701fe83898126dfbb68eddf7ecd4279aeeeaca356956cd52aa5a34e41`
+- `assets/topics-DVLPvBN1.js`：`2253ca4b59fe7a38c97020113e0eed3660bf60db48a93675f425ad53769df842`
+- `assets/topic-Dmb8dfZP.js`：`79921aff4ae95179e262ffc0c69959874f179c30ab75da0c495ae8a303ffbbae`
 
 ## 质量维护：集中浏览器测试目录数量基准（2026-12-13）
 
