@@ -8,6 +8,8 @@
 
 **本地验证**：运行时主题 **167** 条、高中物理 **38** 条，结构化索引 **167/167**；完整 Vitest **323 文件、1915/1915**，严格 TypeScript、索引检查与根路径 Production 构建通过。修正后的康普顿 Chromium 专项 **5/5**、全站 Chromium **746/746**（4 workers、无重试、退出码 0）。新增动画块 **8.38 kB**（gzip **2.97 kB**）。构建保留既有 Zod 注释提示及 **891.51 kB** 3D 分块警告。
 
+**Production 与线上验收**：源码提交 `81f93a91431205e7888955c92af13ad183dc31b1` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `6885f6ef-763d-4e08-b928-0eea42a7ccbb` 状态 `success`，上传 **246** 个文件。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://6885f6ef.mathphysics-3d.pages.dev 的专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）；两域名首页、入口、样式和动画共八次 GET 均 HTTP 200、与本地构建逐字节一致。上传 ZIP 与 `dist` 逐文件一致；直接上传元数据不证明源码提交，ZIP 和资源哈希详见 `ROADMAP.md`。
+
 ## 静止介质中的一维声波多普勒效应（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

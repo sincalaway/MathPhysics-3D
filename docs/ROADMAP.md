@@ -4,6 +4,15 @@
 
 本地验收：运行时专题 **167** 条、高中物理 **38** 条，结构化索引 **167/167**；完整 Vitest **323 文件、1915/1915**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。修正后的康普顿 Chromium 专项 **5/5**，根路径 Production 预览全站 Chromium **746/746**（4 workers、无重试、退出码 0）。新增动画块 **8.38 kB**（gzip **2.97 kB**）；保留既有 Zod 注释提示及 **891.51 kB** 3D 分块警告。窄屏为桌面 Chromium 视口模拟，人工学科审核与教材映射待完成。
 
+**Production 发布与线上核验**：源码提交 `81f93a91431205e7888955c92af13ad183dc31b1` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production / main 部署 `6885f6ef-763d-4e08-b928-0eea42a7ccbb` 状态 `success`，上传 **246** 个文件。直接上传 ZIP SHA-256 为 `c389d6b278a5f89e81b61e88a04382fd58d4e96d49e4e8071bb9a24d7c77b5b7`，246 个文件与本地 `dist` 逐文件一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://6885f6ef.mathphysics-3d.pages.dev 的康普顿专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）。两域名首页、入口 JS、样式及专题动画共八次 GET 均 HTTP 200，且与本地构建逐字节一致，SHA-256：
+
+- `index.html`：`6761d3e8d453931cb7a0a98db396fe166a7cc279c3ec26d9b7d78662f7a77fb6`
+- `assets/index-JA4IogxB.js`：`6c495bd77849561014bba6573cbbf083721e7900eec47a16676e35d8922b351a`
+- `assets/index-C6YzKejs.css`：`1c4a390d2bfc88402ebd44ca58799a078f1cd61cc9a546f049718badbaa17370`
+- `assets/ComptonScatteringAnimation-W4XteKU0.js`：`575a1d15bfbe10f5e2d64f5783d879946cbe9a0e52a1f8bef6447cb5ca2d9d29`
+
 ## 静止介质中的一维声波多普勒效应（2026-12-20）
 
 新增高中物理专题 `senior-doppler-effect` 和专属懒加载 SVG 动画。限定静止均匀介质、波沿 +x 传播且观察者位于声源前方，`vₛ`、`vₒ` 沿 +x 为带符号速度，限制 `|vₛ|<v`、`|vₒ|<v`。前方波长 `λ₊=(v−vₛ)/fₛ`，接收频率 `fₒ=fₛ(v−vₒ)/(v−vₛ)`；源速改变波峰间距，观察者速度改变遇波速度。默认 `v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=−10 m/s`，得到 `λ₊≈0.711364 m、fₒ≈496.230 Hz`。声爆、冲击波、运动介质及反射不在模型范围。来源：[OpenStax §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)、[UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)。主题为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
