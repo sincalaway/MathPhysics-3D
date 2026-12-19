@@ -59,6 +59,20 @@ test.describe('senior Malus law', () => {
     await expect(stage(page)).toHaveAttribute('data-transmitted-intensity', '0.00000000');
     await expect(page.getByTestId('malus-law-readouts')).toContainText('0.0%');
     await expect(visual).toHaveAttribute('aria-label', /夹角 90 度；.*透射强度 0\.0，透射率 0\.0%/);
+    await expect(stage(page).getByTestId('malus-transmitted-ray')).toHaveCount(0);
+  });
+
+  test('讲解进度改变视觉步骤且不伪装成物理时间', async ({ page }) => {
+    await page.goto(topicUrl);
+    const progress = page.getByRole('slider', { name: '动画进度' });
+    await expect(stage(page)).toHaveAttribute('data-step', '0');
+    await expect(stage(page)).toContainText('进度是讲解步骤，不表示光传播的物理时间');
+    await progress.fill('0.5');
+    await expect(stage(page)).toHaveAttribute('data-step', '1');
+    await expect(stage(page)).toContainText('投影');
+    await progress.fill('1');
+    await expect(stage(page)).toHaveAttribute('data-step', '2');
+    await expect(stage(page)).toContainText('I / I₀ = cos²θ');
   });
 
   test('入射强度与角度联动，重置恢复全部默认值', async ({ page }) => {
