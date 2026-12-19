@@ -34,12 +34,12 @@ export default function FresnelSingleSlitDiffractionAnimation({ params, progress
       <title>{accessible}</title>
       <defs><marker id="fresnel-slit-ray-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#70d8c0" /></marker></defs>
       <text x="24" y="27" className="senior-physics-title">单缝菲涅耳近场 / 过渡衍射</text>
-      <text x="24" y="48" className="senior-physics-small">进度扫描屏上 x（不是时间）；条带高度按本次采样最大值显示</text>
-      <line x1="105" y1="84" x2="105" y2="129" className="senior-physics-track" /><line x1="105" y1="161" x2="105" y2="279" className="senior-physics-track" /><text x="62" y="92" className="senior-physics-small">无限长缝 a</text><text x="80" y="148" className="senior-physics-small">缺口</text>
-      <line x1="108" y1="149" x2="600" y2={screenY} className="young-path-ray" markerEnd="url(#fresnel-slit-ray-arrow)" />
-      <line x1="600" y1="72" x2="600" y2="294" className="senior-physics-track" />
+      <text x="24" y="48" className="senior-physics-small">进度扫描屏上 x（不是时间）；条带长度与明暗按采样最大值缩放</text>
+      <line data-testid="fresnel-slit-upper" x1="105" y1="84" x2="105" y2="167" className="senior-physics-track" /><line data-testid="fresnel-slit-lower" x1="105" y1="199" x2="105" y2="279" className="senior-physics-track" /><text x="62" y="92" className="senior-physics-small">无限长缝 a</text><text x="68" y="188" className="senior-physics-small">缺口</text>
+      <line data-testid="fresnel-slit-ray" x1="108" y1="183" x2="600" y2={screenY} className="young-path-ray" markerEnd="url(#fresnel-slit-ray-arrow)" />
+      <line data-testid="fresnel-screen" x1="600" y1="72" x2="600" y2="294" className="senior-physics-track" />
       <g data-testid="fresnel-single-slit-fringes" aria-label="相对轴上强度剖面">
-        {samples.map(({ x, state: sample, screenY: sampleScreenY }) => <rect key={x} data-testid="fresnel-single-slit-fringe" data-x-mm={(x * 1000).toFixed(4)} data-intensity={sample.intensity.toFixed(8)} x="607" y={sampleScreenY - 0.95} width={12 + 38 * Math.min(1, sample.intensity / maxIntensity)} height="1.9" rx="1" fill="#70d8c0" opacity={0.12 + 0.82 * Math.min(1, sample.intensity / maxIntensity)} />)}
+        {samples.map(({ x, state: sample, screenY: sampleScreenY }) => <rect key={x} data-testid="fresnel-single-slit-fringe" data-x-mm={(x * 1000).toFixed(4)} data-intensity={sample.intensity.toFixed(8)} x="607" y={sampleScreenY - 0.23} width={12 + 38 * Math.min(1, sample.intensity / maxIntensity)} height="0.46" fill="#70d8c0" opacity={0.12 + 0.82 * Math.min(1, sample.intensity / maxIntensity)} />)}
       </g>
       <circle cx="600" cy={screenY} r="8" fill="none" stroke="#edc879" strokeWidth="2" /><circle cx="600" cy={screenY} r="4" fill="#70d8c0" opacity={0.15 + 0.7 * Math.min(1, state.intensity / maxIntensity)} /><text x="653" y={screenY + 4} className="senior-physics-small">P(x)</text><text x="573" y="315" className="senior-physics-small">屏幕</text>
       <text x="225" y="101" className="senior-physics-small">U(x,D) ∝ ∫₋ₐ⧸₂ᵃ⧸₂ exp[iπ(x−ξ)²/(λD)]dξ</text><text x="225" y="122" className="senior-physics-small">Iₙ(x)=|U(x,D)|² / |U(0,D)|²（不截断，轴上仅作基准）</text><text x="225" y="273" className="senior-physics-small">NF=a²/(λD)={state.fresnelNumber.toFixed(3)} · {classification}</text><text x="225" y="293" className="senior-physics-caption">无限长缝、傍轴标量 Fresnel 近似；图形不按实际尺度</text>

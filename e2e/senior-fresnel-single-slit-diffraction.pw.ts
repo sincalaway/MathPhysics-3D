@@ -56,6 +56,9 @@ test('进度位置扫描到中心和另一端并可复位', async ({ page }) => 
   await setSlider(progress(page), '0.5');
   await expect(stage(page)).toHaveAttribute('data-x-mm', '0.000000');
   await expect(readout(page)).toContainText('100.0%');
+  await expect(page.getByTestId('fresnel-slit-ray')).toHaveAttribute('y1', '183');
+  await expect(page.getByTestId('fresnel-slit-ray')).toHaveAttribute('y2', '183');
+  await expect(stage(page)).toContainText('条带长度与明暗按采样最大值缩放');
   await setSlider(progress(page), '1');
   await expect(stage(page)).toHaveAttribute('data-x-mm', '0.703562');
   await expect(progress(page)).toHaveValue('1');
