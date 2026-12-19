@@ -24,6 +24,8 @@
 
 本地验收：严格 TypeScript、结构化索引 **165/165**、`VITE_BASE_PATH=/` 根路径 Production 构建通过；完整 Vitest **319 文件、1886/1886 通过**，RC 放电专题 Chromium **5/5**，全站根路径 Production 预览 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）；构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告。该专题的闭式表达与能量关系由来源方程及所声明方向推得，自动化通过不等于人工学科审核。
 
+**Production 与线上验收**：Cloudflare Pages Production 部署 `fc4a2e34-c412-44cb-a5be-7e9449ba8f20` 成功；正式域名及本次部署地址的 RC 放电 Chromium 专项各 **5/5 通过**，首页、入口、样式与动画资源均与本地构建逐字节一致。部署详情及哈希见 `ROADMAP.md`。专题仍为 `draft`、`lastReviewed=null`，教材映射及人工学科审核待完成。
+
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
 新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。

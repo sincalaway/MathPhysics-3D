@@ -21,7 +21,14 @@
 
 本地验收：运行时专题 **165** 条、高中物理 **36** 条，结构化索引 **165/165**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **319 文件、1886/1886 通过**；RC 放电专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告；窄屏为桌面 Chromium 视口模拟，不等同真机或真实读屏验收。主题保持 `draft`、`lastReviewed=null`，中国教材映射和人工学科审核待完成。
 
-Cloudflare Pages Production 发布及线上专题核验待推送后执行。
+**Production 发布与线上核验**：源码提交 `e94d6c8bff0936db03506771b76ba09eb970a166` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production / main 部署 `fc4a2e34-c412-44cb-a5be-7e9449ba8f20` 状态 `success`，上传 **244** 个文件。直接上传 ZIP SHA-256 为 `224cb02f5aba901a4fa590fd8d30c801f841bd2bfc0d9e392f38b9fe54ab9e44`，其中 244 个文件与本地 `dist` 逐文件一致；直接上传元数据不证明源码提交，源码和线上资源分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://fc4a2e34.mathphysics-3d.pages.dev 的 RC 放电专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）。两域名首页、入口 JS、样式与专题动画共八次 GET 均 HTTP 200，与本地构建逐字节一致，SHA-256：
+
+- `index.html`：`7ae49e0a400e20cdf37ee40a03b95a02ee31e79210fe08b21d8991e7fb8b5f47`
+- `assets/index-gaXaRGLD.js`：`5724d88f6ee7412029bc05aeecc4118e34691136ac734915f828c4fbf9daeac2`
+- `assets/index-ByDPRCk1.css`：`f1be2a70f104f5fa9e5d4c0ba4ec2684e6806d3dbea5fd2c7cec7fdb7c699ecc`
+- `assets/SeniorRcDischargingAnimation-CKJUldgK.js`：`9f955dabc9bc3f4b8d2658c686f7f4d5b1b58726878dd5f63a08a15201e3f3fa`
 
 ## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
 

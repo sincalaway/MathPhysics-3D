@@ -20,6 +20,8 @@
 
 **本地验收**：运行时专题 **165** 条、高中物理 **36** 条，结构化索引 **165/165**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **319 文件、1886/1886 通过**；RC 放电专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告；窄屏为桌面 Chromium 视口模拟，不等同真机或真实读屏验收。主题仍为 `draft`、`lastReviewed=null`，人工学科审核与中国教材章节映射待完成。
 
+**Production 与线上验收**：源码提交 `e94d6c8bff0936db03506771b76ba09eb970a166` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `fc4a2e34-c412-44cb-a5be-7e9449ba8f20` 状态 `success`，上传 **244** 个文件。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://fc4a2e34.mathphysics-3d.pages.dev 的专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）；两域名的首页、入口 JS、样式和动画共八次 GET 均 HTTP 200、与本地构建逐字节一致。上传 ZIP 与本地 `dist` 逐文件一致，直接上传元数据不证明源码提交；ZIP 及资源哈希详见 `ROADMAP.md`。
+
 ## 本地验收通过：理想 LC 电路的电磁振荡（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

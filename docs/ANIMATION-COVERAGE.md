@@ -12,6 +12,8 @@
 
 组件测试、RC 放电专题 Chromium **5/5**、全站根路径 Production 预览 Chromium **737/737** 通过（3 workers、无重试）；完整 Vitest **319 文件、1886/1886 通过**，严格 TypeScript、索引检查和根路径 Production 构建通过。新动画块 **9.34 kB**（gzip **3.24 kB**），结构化索引 **165/165**。构建保留既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告。窄屏回归是桌面 Chromium 视口模拟，人工读屏和真机触控验收尚未完成。
 
+**Production 与线上验收**：Cloudflare Pages Production 部署 `fc4a2e34-c412-44cb-a5be-7e9449ba8f20` 成功，上传 **244** 个文件。正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://fc4a2e34.mathphysics-3d.pages.dev 的动画专题 Chromium 各 **5/5 通过**（单 worker、无重试、退出码 0）；两域名首页、入口、样式及动画块与本地构建逐字节一致，部署与资源哈希详见 `ROADMAP.md`。
+
 ## 本地验证完成、Production 暂缓至代码批次完成后：理想 LC 电路的电磁振荡（2026-12-19）
 
 新增高中物理专题 `senior-ideal-lc-oscillation` 及懒加载 SVG 动画。动画以闭合理想串联 LC 回路显示电容、电感间的能量交换；电流按流入所选正极板为正，提供 `0、T/4、T/2、3T/4、T` 读数与相位、极板符号、方向和储能。模型为 `ω₀=1/√(LC)`、`T=2π/ω₀`、`q=q₀cos(ω₀t)`、`i=−ω₀q₀sin(ω₀t)`、`U_C+U_L=U₀`，进度映射 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，`T≈0.628319 s`、峰值电流 `0.2 A`、总能量 `0.04 J`。排除电阻、阻尼、外源及寄生损耗。
