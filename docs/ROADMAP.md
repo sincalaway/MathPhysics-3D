@@ -1,3 +1,9 @@
+## 康普顿散射：光子波长位移与电子反冲（2026-12-20）
+
+新增高中物理专题 `senior-compton-scattering` 与专属懒加载 SVG 交互动画。限定单个光子与初始静止、可近似视为自由或弱束缚的电子碰撞；以入射光子沿 +x、散射光子位于 +x 轴上方为坐标，`Δλ=λ′−λ=λC(1−cosθ)`、`λC=h/(mₑc)=2.42631023538 pm`、`Eγ=hc/λ`、`Kₑ=Eγ−Eγ′`、`p⃗ₑ=p⃗γ−p⃗γ′`。滑块为入射波长 60–100 pm 和光子散射角 0–180°。默认 `λ=71 pm、θ=90°`，得 `Δλ≈2.426310 pm、λ′≈73.426310 pm、Eγ≈17.462563 keV、Eγ′≈16.885528 keV、Kₑ≈577.036 eV、pₑ≈24.291195 keV/c、φₑ≈−44.03754°`；前向散射零位移/零反冲，背散射最大位移 `2λC≈4.85262047 pm`。箭头共用动量比例尺，讲解分步不表示真实碰撞时间。显著束缚效应、初始电子动量、原子整体反冲、多体效应及散射截面不在模型范围。公式与适用条件依据 [OpenStax §6.3 The Compton Effect](https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect)，电子康普顿波长采用 [NIST CODATA 2022](https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl)。主题保持 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。
+
+本地验收：运行时专题 **167** 条、高中物理 **38** 条，结构化索引 **167/167**；完整 Vitest **323 文件、1915/1915**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。修正后的康普顿 Chromium 专项 **5/5**，根路径 Production 预览全站 Chromium **746/746**（4 workers、无重试、退出码 0）。新增动画块 **8.38 kB**（gzip **2.97 kB**）；保留既有 Zod 注释提示及 **891.51 kB** 3D 分块警告。窄屏为桌面 Chromium 视口模拟，人工学科审核与教材映射待完成。
+
 ## 静止介质中的一维声波多普勒效应（2026-12-20）
 
 新增高中物理专题 `senior-doppler-effect` 和专属懒加载 SVG 动画。限定静止均匀介质、波沿 +x 传播且观察者位于声源前方，`vₛ`、`vₒ` 沿 +x 为带符号速度，限制 `|vₛ|<v`、`|vₒ|<v`。前方波长 `λ₊=(v−vₛ)/fₛ`，接收频率 `fₒ=fₛ(v−vₒ)/(v−vₛ)`；源速改变波峰间距，观察者速度改变遇波速度。默认 `v=343 m/s、fₛ=440 Hz、vₛ=+30 m/s、vₒ=−10 m/s`，得到 `λ₊≈0.711364 m、fₒ≈496.230 Hz`。声爆、冲击波、运动介质及反射不在模型范围。来源：[OpenStax §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)、[§17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)、[UC Davis LibreTexts §8.4](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect)。主题为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。

@@ -1983,6 +1983,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "静止介质中的一维声波多普勒效应 机械波 · 多普勒效应 高中（课程模块与教材版本待映射） 在静止均匀介质中观察沿一维传播的声波，分别调节声源与观察者的带符号速度，区分前方波长变化和相对遇波率变化。 \\lambda_+=\\frac{v-v_s}{f_s},\\quad f_o=\\frac{v-v_o}{\\lambda_+}=f_s\\frac{v-v_o}{v-v_s},\\quad \\Delta f=f_o-f_s physics 普通高中物理（课程模块与教材版本待映射） v 相对静止均匀介质的声速 fₛ、fₒ 声源频率与观察者接收频率 vₛ、vₒ 声源、观察者沿 +x 方向的带符号速度 λ₊ 向 +x 传播波列的前方波长 Δf 接收频率相对声源频率的变化 机械波 声波 多普勒效应 波长 接收频率"
   },
   {
+    "id": "senior-compton-scattering",
+    "title": "康普顿散射：光子波长位移与电子反冲",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中拓展（课程模块与教材版本待映射）",
+    "chapter": "近代物理 · 光子与物质相互作用",
+    "formulaLatex": "\\Delta\\lambda=\\lambda'-\\lambda=\\lambda_C(1-\\cos\\theta),\\quad \\lambda_C=\\frac{h}{m_ec},\\quad E_\\gamma=\\frac{hc}{\\lambda},\\quad K_e=E_\\gamma-E_\\gamma',\\quad \\vec p_e=\\vec p_\\gamma-\\vec p_\\gamma'",
+    "summary": "调节入射X射线波长与光子散射角，观察康普顿波长位移、光子能量变化和自由电子的反冲动量方向。",
+    "animationType": "senior-compton-scattering-2d",
+    "searchText": "康普顿散射：光子波长位移与电子反冲 近代物理 · 光子与物质相互作用 高中拓展（课程模块与教材版本待映射） 调节入射X射线波长与光子散射角，观察康普顿波长位移、光子能量变化和自由电子的反冲动量方向。 \\Delta\\lambda=\\lambda'-\\lambda=\\lambda_C(1-\\cos\\theta),\\quad \\lambda_C=\\frac{h}{m_ec},\\quad E_\\gamma=\\frac{hc}{\\lambda},\\quad K_e=E_\\gamma-E_\\gamma',\\quad \\vec p_e=\\vec p_\\gamma-\\vec p_\\gamma' physics 普通高中物理（拓展专题；课程模块与教材版本待映射） λ、λ′ 入射与散射光子的波长 θ 光子散射角，相对入射方向测量 λC 电子康普顿波长 h/(mₑc) Eγ、Eγ′ 入射与散射光子能量 Kₑ 电子获得的反冲动能 p⃗ₑ、φₑ 电子反冲动量矢量及相对 +x 的方向角 近代物理 光子 康普顿散射 波长位移 能量守恒 动量守恒 电子反冲"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

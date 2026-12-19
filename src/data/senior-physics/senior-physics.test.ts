@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十七个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十八个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -42,6 +42,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-series-rlc-resonance',
       'senior-critical-overdamped-series-rlc-response',
       'senior-doppler-effect',
+      'senior-compton-scattering',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -565,5 +566,31 @@ describe('临界与过阻尼串联 RLC 自由响应专题', () => {
     expect(topic?.sources.find(({ url }) => url?.endsWith('/14-6-rlc-series-circuits'))?.note).toContain('教材未逐式刊出');
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('康普顿散射专题', () => {
+  it('限定初始静止自由电子，覆盖位移、能量、反冲边界及可追溯来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-compton-scattering');
+    expect(topic).toBeDefined();
+    expect(topics).toContain(topic);
+    expect(topic).toMatchObject({ animationType: 'senior-compton-scattering-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain(String.raw`\Delta\lambda=\lambda'-\lambda=\lambda_C(1-\cos\theta)`);
+    expect(topic?.formulaLatex).toContain(String.raw`\vec p_e=\vec p_\gamma-\vec p_\gamma'`);
+    expect(topic?.conditions.join(' ')).toContain('初始静止');
+    expect(topic?.conditions.join(' ')).toContain('θ=0°');
+    expect(topic?.conditions.join(' ')).toContain('θ=180°');
+    expect(topic?.conditions.join(' ')).toContain('不覆盖显著束缚效应');
+    expect(topic?.derivation.join(' ')).toContain('Δλ=λ′−λ=λC(1−cosθ)');
+    expect(topic?.derivation.join(' ')).not.toContain('1/λ′−1/λ=−(1−cosθ)/λC');
+    expect(topic?.parameters).toEqual([
+      expect.objectContaining({ key: 'incidentWavelengthPm', min: 60, max: 100, initial: 71 }),
+      expect.objectContaining({ key: 'scatteringAngleDeg', min: 0, max: 180, initial: 90 }),
+    ]);
+    expect(topic?.examples[0].answer).toContain('577.036 eV');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['2.42631 pm；73.42631 pm', '577.036 eV', '4.85262 pm']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/6-3-the-compton-effect'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url === 'https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl')).toBe(true);
+    expect(topic?.grade).toContain('课程模块与教材版本待映射');
   });
 });

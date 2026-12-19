@@ -1598,6 +1598,52 @@ const seniorDopplerEffectTopic: Topic = {
     { label: 'UC Davis Physics LibreTexts §8.4 Doppler Effect', url: 'https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.4%3A_Doppler_Effect', note: '独立核对源端波峰间距、观察者遇波率与组合公式的推导。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorComptonScatteringTopic: Topic = {
+  id: 'senior-compton-scattering', title: '康普顿散射：光子波长位移与电子反冲', subject: 'physics', stage: 'senior',
+  grade: '高中拓展（课程模块与教材版本待映射）', chapter: '近代物理 · 光子与物质相互作用',
+  formulaLatex: String.raw`\Delta\lambda=\lambda'-\lambda=\lambda_C(1-\cos\theta),\quad \lambda_C=\frac{h}{m_ec},\quad E_\gamma=\frac{hc}{\lambda},\quad K_e=E_\gamma-E_\gamma',\quad \vec p_e=\vec p_\gamma-\vec p_\gamma'`,
+  summary: '调节入射X射线波长与光子散射角，观察康普顿波长位移、光子能量变化和自由电子的反冲动量方向。',
+  variables: [
+    { symbol: 'λ、λ′', name: '入射与散射光子的波长', unit: 'pm；均为正' },
+    { symbol: 'θ', name: '光子散射角，相对入射方向测量', unit: '度；0°≤θ≤180°' },
+    { symbol: 'λC', name: '电子康普顿波长 h/(mₑc)', unit: 'pm；约 2.42631 pm' },
+    { symbol: 'Eγ、Eγ′', name: '入射与散射光子能量', unit: 'keV；hc/λ' },
+    { symbol: 'Kₑ', name: '电子获得的反冲动能', unit: 'eV；Eγ−Eγ′' },
+    { symbol: 'p⃗ₑ、φₑ', name: '电子反冲动量矢量及相对 +x 的方向角', unit: 'keV/c、度' },
+  ],
+  conditions: [
+    '仅研究单个光子与初始静止、可近似看作自由或弱束缚的电子发生散射；不把电子束缚能、初始热运动和原子整体反冲纳入模型。',
+    '入射光子沿 +x，散射光子相对入射方向的夹角为 θ，0°≤θ≤180°；λC=h/(mₑc)=2.42631023538 pm，Δλ=λ′−λ=λC(1−cosθ)≥0，λ′=λ+Δλ。',
+    '光子能量 Eγ=hc/λ、Eγ′=hc/λ′；电子反冲动能 Kₑ=Eγ−Eγ′。电子总能量还包含静能 mₑc²，因此 Kₑ 是能量守恒中扣除静能后的增量。',
+    '按矢量动量守恒 p⃗ₑ=p⃗γ−p⃗γ′；将散射光子置于 +x 轴上方时，电子反冲位于其另一侧。θ=0° 时波长位移、能量转移与反冲动量均为零；θ=180° 时 Δλ 达最大值 2λC。',
+    '播放进度分步显示碰撞、波长关系、能量转移和反冲矢量，不代表真实碰撞时间或传播距离；箭头采用共同动量比例尺。',
+    '不覆盖显著束缚效应、原子核/原子整体反冲、显著初始电子动量、材料散射谱、多体效应或微分散射截面；简单公式不作为这些情形的完整模型。',
+  ],
+  derivation: [
+    '光子满足 Eγ=hc/λ、pγ=Eγ/c；初始静止电子的总能量为 mₑc²。碰撞过程满足 Eγ+mₑc²=Eγ′+Eₑ 以及 p⃗γ=p⃗γ′+p⃗ₑ。',
+    '对末态电子使用相对论能量—动量关系 Eₑ²=(mₑc²)²+(pₑc)²，并以光子动量夹角 θ 展开 pₑ²=pγ²+pγ′²−2pγpγ′cosθ。',
+    '联立能量和动量守恒并消去电子末态能量、动量，得 Δλ=λ′−λ=λC(1−cosθ)，其中 λC=h/(mₑc)。',
+    '再由 Eγ=hc/λ 与 Eγ′=hc/λ′ 得 Kₑ=Eγ−Eγ′；电子反冲动量方向和分量由 p⃗ₑ=p⃗γ−p⃗γ′直接计算。',
+  ],
+  parameters: [
+    { key: 'incidentWavelengthPm', label: '入射光子波长 λ', min: 60, max: 100, step: 1, initial: 71, unit: 'pm' },
+    { key: 'scatteringAngleDeg', label: '光子散射角 θ', min: 0, max: 180, step: 1, initial: 90, unit: '°' },
+  ],
+  animationType: 'senior-compton-scattering-2d', difficulty: '拓展',
+  examples: [{ prompt: '初始静止的自由电子受到波长 71 pm 的光子散射，若光子散射角为 90°，求波长位移、散射波长、光子能量变化及电子反冲方向。', answer: 'Δλ≈2.42631 pm；λ′≈73.42631 pm；Kₑ≈577.036 eV；φₑ≈−44.038°', explanation: 'Δλ=λC(1−cos90°)=2.426310 pm。Eγ=hc/71 pm≈17.462563 keV，Eγ′=hc/73.426310 pm≈16.885528 keV，所以 Kₑ=Eγ−Eγ′≈0.577036 keV。按 p⃗ₑ=p⃗γ−p⃗γ′，电子反冲方向相对 +x 约 −44.038°，位于出射光子方向的另一侧。' }],
+  exercises: [
+    { id: 'senior-compton-scattering-1', prompt: 'λC=2.426310 pm，光子散射角 θ=90° 时，波长位移和散射波长各约为多少？入射波长为 71 pm。', answer: '2.42631 pm；73.42631 pm', explanation: 'Δλ=λC(1−cos90°)=2.426310 pm；λ′=λ+Δλ=71+2.426310≈73.42631 pm。' },
+    { id: 'senior-compton-scattering-2', prompt: '71 pm 光子被初始静止自由电子散射 90° 后，电子获得的反冲动能约为多少？', answer: '577.036 eV', explanation: 'Eγ=hc/71 pm≈17.462563 keV，λ′≈73.426310 pm，Eγ′=hc/λ′≈16.885528 keV；Kₑ=Eγ−Eγ′≈0.577036 keV=577.036 eV。' },
+    { id: 'senior-compton-scattering-3', prompt: '电子康普顿波长约为 2.42631 pm 时，背散射 θ=180° 的最大波长位移是多少？', answer: '4.85262 pm', explanation: 'Δλ=λC(1−cos180°)=2λC≈2×2.42631=4.85262 pm。' },
+  ],
+  relatedTopics: ['senior-photoelectric-effect'],
+  curriculumTags: ['近代物理', '光子', '康普顿散射', '波长位移', '能量守恒', '动量守恒', '电子反冲'],
+  textbookVersions: ['普通高中物理（拓展专题；课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 3》§6.3 The Compton Effect', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect', note: '核对自由/弱束缚、初始静止电子假设，能量与动量守恒推导、康普顿位移公式，以及紧束缚电子和原子反冲的边界。' },
+    { label: 'NIST CODATA 2022 电子康普顿波长', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl', note: '电子康普顿波长 λC=2.42631023538(76)×10⁻¹² m，即 2.42631023538(76) pm。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
@@ -1613,3 +1659,5 @@ seniorPhysicsTopics.push(TopicSchema.parse(seniorSeriesRlcResonanceTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(seniorCriticalOverdampedSeriesRlcTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorDopplerEffectTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorComptonScatteringTopic));
