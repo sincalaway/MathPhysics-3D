@@ -6,6 +6,13 @@
 
 最终 `check:topic-index`、严格 TypeScript 和生产构建通过；完整 Vitest **298 文件、1696 项通过**，生产预览 Chromium 全站 **666 项通过、0 失败**（3 workers、无重试），包含首页未请求详情块、进入主题后才请求该块的专项。一次并行完整单元测试中，逐一展开全部目录的测试超过默认 5 秒而失败（其余 1695 项通过）；该测试单独设置 15 秒时限后，最终完整单测重跑通过，未改变应用运行时代码。
 
+**Production 发布与线上核验**：源码提交 `bd098b09b8fa557a7ba0c323aed297c32d9a6940` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端；Cloudflare Pages `mathphysics-3d` Production / main 部署 `d19dc66f-116d-4aa7-88f6-9916a4db03b1` 状态 `success`、228 个文件上传成功。直接上传包 SHA-256 `a9092b59225c1402326673b4cc4f80ba1fe6a1a42edf860cb3e0b52acdaa38d9`，逐文件与本地构建一致；直接上传元数据不证明源码提交，构建提交与线上字节分别核验。
+
+正式域名 https://mathphysics-3d.pages.dev 和实际部署别名 https://d19dc66f.mathphysics-3d.pages.dev 的三级目录及懒加载 Chromium 专项各 **4 通过、0 失败**（1 worker、无重试、退出码 0）。两域名的首页、入口 JS、详情页 JS 共六次 GET 全部 HTTP 200，且各自与本地构建逐字节一致；SHA-256：
+- `index.html`：`f1ffc36995da06390e396c7f59d81b169d143d6d3a743d33a9d9bb2fea5c95fd`
+- `assets/index-Diqpuofa.js`：`d6c98e32b82a0bb3f881addf4d491491773d2a076fc5cf42b1e2e998461de1ec`
+- `assets/TopicPage-DsYh9vKZ.js`：`2d3b264ca843640ba6f3a2b2df28f3a8c72dc3895e5e1583feae87e2846033b9`
+
 ## 质量维护：集中浏览器测试目录数量基准（2026-12-13）
 
 将 87 个端到端测试文件中 99 处专题总数、高中物理数量断言改为引用 `e2e/test-baselines.ts` 的两个显式静态基准；今后新增专题时可集中更新，仍独立于运行时数据，避免由被测页面推导预期。逆向还原比对 87 个测试文件，除基准引用及等值替换外无其他差异；物理参数、公式和应用运行时代码未改动。旧 RC 发布阻塞记录标明为历史，保留其时证据。
