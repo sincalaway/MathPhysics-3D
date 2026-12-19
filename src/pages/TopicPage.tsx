@@ -1,22 +1,48 @@
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, Check, CircleHelp, ExternalLink } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimationController } from '../components/AnimationController';
 import { FormulaView } from '../components/FormulaView';
 import { PracticeCard } from '../components/PracticeCard';
-import { topics, topicById } from '../data/topics';
+import type { Topic } from '../types/topic';
+import { loadTopic } from '../data/topic-loader';
+import { topicIndex } from '../data/topic-index';
 import { useLearningStore } from '../stores/learningStore';
 
 export function TopicPage() {
   const { topicId } = useParams();
+  const [loadedTopic, setLoadedTopic] = useState<{ id: string; topic: Topic } | null>(null);
+  const [failedTopicId, setFailedTopicId] = useState<string | null>(null);
+  const [retryVersion, setRetryVersion] = useState(0);
   const favoriteTopicIds = useLearningStore((state) => state.favoriteTopicIds);
   const completedTopicIds = useLearningStore((state) => state.completedTopicIds);
   const toggleFavorite = useLearningStore((state) => state.toggleFavorite);
   const toggleCompleted = useLearningStore((state) => state.toggleCompleted);
-  const topic = topicId ? topicById(topicId) : undefined;
-  if (!topic) return <Navigate to="/not-found" replace />;
+  const topicEntry = topicId ? topicIndex.find((entry) => entry.id === topicId) : undefined;
+  useEffect(() => {
+    if (!topicId || !topicEntry) return undefined;
+    let active = true;
+    setLoadedTopic(null);
+    setFailedTopicId(null);
+    loadTopic(topicEntry).then((topic) => {
+      if (!active) return;
+      if (topic) setLoadedTopic({ id: topicId, topic });
+      else setFailedTopicId(topicId);
+    }).catch(() => {
+      if (active) setFailedTopicId(topicId);
+    });
+    return () => { active = false; };
+  }, [topicId, retryVersion, topicEntry]);
+  const topic = loadedTopic && loadedTopic.id === topicId ? loadedTopic.topic : undefined;
+  if (!topicEntry) return <Navigate to="/not-found" replace />;
+  if (!topic) {
+    return failedTopicId === topicId
+      ? <div className="loading-state" role="alert">知识详情暂时无法加载。<button type="button" onClick={() => setRetryVersion((version) => version + 1)}>重试</button></div>
+      : <div className="loading-state" role="status">正在加载知识详情…</div>;
+  }
   const isFavorite = favoriteTopicIds.includes(topic.id);
   const isCompleted = completedTopicIds.includes(topic.id);
-  const related = topic.relatedTopics.map((id) => topicById(id)).filter((item) => item !== undefined);
+  const related = topic.relatedTopics.map((id) => topicIndex.find((entry) => entry.id === id)).filter((item) => item !== undefined);
   const stageLabel = topic.stage === 'primary' ? '小学数学 · 阶段二' : topic.stage === 'junior' ? topic.subject === 'physics' ? '初中物理 · 阶段五' : '初中数学 · 阶段三' : topic.stage === 'senior' ? topic.subject === 'physics' ? '高中物理 · 阶段六' : '高中数学 · 阶段四' : '阶段一 · 工程演示';
   const footerLabel = topic.stage === 'primary' ? '小学数学首批内容' : topic.stage === 'junior' ? topic.subject === 'physics' ? '初中物理首批内容' : '初中数学首批内容' : topic.stage === 'senior' ? topic.subject === 'physics' ? '高中物理首批内容' : '高中数学首批内容' : '阶段一工程演示';
 
@@ -71,7 +97,7 @@ export function TopicPage() {
         </aside>
       </div>
       <div className="topic-next-link"><span>当前知识点：{footerLabel}</span><Link to="/">回到全部知识点 <ArrowRight size={15} /></Link></div>
-      <span className="sr-only">当前目录共 {topics.length} 条演示知识点</span>
+      <span className="sr-only">当前目录共 {topicIndex.length} 条演示知识点</span>
     </div>
   );
 }
