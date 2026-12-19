@@ -1219,12 +1219,60 @@ const seniorIdealRlEnergizingTopic: Topic = {
     { id: 'senior-ideal-rl-energizing-2', prompt: '刚接通瞬间 I(0)=0，ε=12 V 时电感端电压 V_L(0) 是多少伏？', answer: '12', explanation: 't=0 时电阻压降为零，按被动符号约定 V_L(0)=ε=12 V；反电动势方向与电源相反。' },
     { id: 'senior-ideal-rl-energizing-3', prompt: '通电 1τ 后，电流约占最终稳态电流的多少？请输入小数。', answer: '0.63212', explanation: 'I(τ)/I∞=1−e⁻¹≈0.63212。' },
   ],
-  relatedTopics: ['senior-rc-charging', 'senior-ideal-transformer'],
+  relatedTopics: ['senior-rc-charging', 'senior-ideal-transformer', 'senior-ideal-rl-discharging'],
   curriculumTags: ['直流电路', 'RL 电路', '自感', '时间常数', '电感储能'],
   textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [...curriculumSources,
     { label: 'OpenStax《University Physics Volume 2》§14.4 RL Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits', note: '核对回路微分方程、通电电流、L/R 时间常数、反电动势和电感储能。' },
     { label: 'OpenStax《College Physics 2e》§23.10 RL Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits', note: '独立交叉核对 RL 通电指数形式、一个时间常数时的渐近比例及亨利单位。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
+const seniorIdealRlDischargingTopic: Topic = {
+  id: 'senior-ideal-rl-discharging', title: '理想串联 RL 电路的断电暂态', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电感断电暂态',
+  formulaLatex: String.raw`L\frac{dI}{dt}+RI=0,\quad \tau=\frac{L}{R},\quad I(t)=I_0e^{-t/\tau},\quad V_R=RI,\quad V_L=L\frac{dI}{dt}=-RI,\quad \varepsilon_{\mathrm{ind}}=-L\frac{dI}{dt}=RI,\quad U_L=\frac12LI^2=U_0e^{-2t/\tau},\quad P_R=RI^2,\quad Q_R=U_0-U_L`,
+  summary: '断开直流电源后，电阻与电感仍保持闭合回路；观察初始电流指数衰减、感应电动势维持原电流，以及电感磁能转为电阻焦耳热。',
+  variables: [
+    { symbol: 'I₀', name: '断电前的稳态初始电流（沿续流方向取正）', unit: 'A；I₀>0' },
+    { symbol: 'R', name: '闭合放电回路的总电阻', unit: 'Ω；R>0' },
+    { symbol: 'L', name: '理想电感', unit: 'H；L>0' },
+    { symbol: 'τ', name: 'RL 时间常数 L/R', unit: 's' },
+    { symbol: 't', name: '电源切出后的模型时间', unit: 's；0≤t≤5τ' },
+    { symbol: 'I、V_R、V_L、ε_ind', name: '续流、电阻电压、被动参考电感端电压及感应电动势', unit: 'A、V、V、V' },
+    { symbol: 'U_L、Q_R', name: '电感剩余磁场储能与电阻累计焦耳热', unit: 'J' },
+  ],
+  conditions: [
+    '只研究理想电源在 t=0 切出后仍由 R、L 构成闭合回路的串联 RL 放电；初始电流 I(0+)=I₀>0，沿原电流方向取正，电感电流连续，不存在开路断流。',
+    '回路满足 L dI/dt+RI=0，时间常数 τ=L/R，I(t)=I₀e^(−t/τ)；动画进度 p∈[0,1] 映射模型时间 t=5τp。',
+    '采用电流被动符号约定且电流流入电感左端时，V_L=L dI/dt=−RI；推动电流继续沿原方向的感应电动势为 ε_ind=−L dI/dt=+RI，二者参考方向相反，不能混写。',
+    'U_L=½LI²=U₀e^(−2t/τ)，P_R=RI²，dU_L/dt=−P_R；电阻累计焦耳热 Q_R=U₀(1−e^(−2t/τ))，所以 U_L+Q_R=U₀。',
+    '有限的 5τ 端点保留指数尾项：I/I₀=e^(−5)≈0.0067379，U_L/U₀=e^(−10)≈0.0000454；进度到 100% 不表示电流或储能严格为零。',
+    '忽略线圈绕组电阻、开关电弧、寄生参数、磁芯损耗/饱和、温升、辐射及其他拓扑；所有图形为闭合回路示意，元件尺寸和电流箭头长度不按现实比例。',
+  ],
+  derivation: [
+    '电源已被切出但 R、L 仍闭合，沿原续流方向列 KVL：L dI/dt+RI=0，即 dI/dt=−(R/L)I；定义 τ=L/R。',
+    '以 I(0+)=I₀ 为初值解一阶方程，得 I(t)=I₀e^(−t/τ)；被动参考电感端电压 V_L=L dI/dt=−RI，而感应电动势 ε_ind=−L dI/dt=+RI。',
+    '电感磁能 U_L=½LI²，故 dU_L/dt=LI(dI/dt)=−RI²=−P_R；从 0 积分至 t 得 Q_R=∫₀ᵗRI²dt=U₀−U_L，电感释放的能量由电阻耗散。',
+    '进度映射 t=5τp；在 1τ 时电流比例为 e⁻¹，储能比例为 e⁻²；在 5τ 时分别为 e⁻⁵ 与 e⁻¹⁰，均严格大于零。',
+  ],
+  parameters: [
+    { key: 'resistanceOhm', label: '电阻 R', min: 1, max: 10, step: 1, initial: 4, unit: 'Ω' },
+    { key: 'inductanceH', label: '电感 L', min: 0.5, max: 4, step: 0.25, initial: 2, unit: 'H' },
+    { key: 'initialCurrentA', label: '初始电流 I₀', min: 0.5, max: 5, step: 0.5, initial: 3, unit: 'A' },
+  ],
+  animationType: 'senior-ideal-rl-discharging-2d', difficulty: '基础',
+  examples: [{ prompt: 'R=4 Ω、L=2 H、I₀=3 A 时，求时间常数以及断电 1τ 后的电流、电阻电压、电感被动端电压、感应电动势、剩余磁能和累计焦耳热。', answer: 'τ=0.5 s；I≈1.10364 A；V_R≈4.41455 V；V_L≈−4.41455 V；ε_ind≈+4.41455 V；U_L≈1.21802 J；Q_R≈7.78198 J', explanation: 'τ=L/R=2/4=0.5 s，1τ 后 I=I₀e⁻¹=3e⁻¹≈1.10364 A。V_R=RI≈4.41455 V；按被动参考 V_L=L dI/dt=−RI≈−4.41455 V，感应电动势 ε_ind=−L dI/dt=+RI。U₀=½LI₀²=9 J，U_L=U₀e⁻²≈1.21802 J，Q_R=U₀−U_L≈7.78198 J，二者之和为 9 J。' }],
+  exercises: [
+    { id: 'senior-ideal-rl-discharging-1', prompt: 'L=2 H、R=4 Ω 时，理想RL电路断电后的时间常数 τ 是多少秒？', answer: '0.5', explanation: 'τ=L/R=2/4=0.5 s；初始电流大小不影响这个时间常数。' },
+    { id: 'senior-ideal-rl-discharging-2', prompt: '断电 5τ 后，电流 I/I₀ 约为多少？请输入小数并保留五位。', answer: '0.00674', explanation: 'I/I₀=e⁻⁵≈0.00673795，约为初始电流的 0.674%；有限的 5τ 不是数学上的精确零。' },
+    { id: 'senior-ideal-rl-discharging-3', prompt: '断电 1τ 后，电阻累计耗散的焦耳热 Q_R 占初始磁能 U₀ 的比例是多少？请输入小数并保留五位。', answer: '0.86466', explanation: '剩余磁能比例 U_L/U₀=e⁻²≈0.135335，因此 Q_R/U₀=1−e⁻²≈0.864665。' },
+  ],
+  relatedTopics: ['senior-ideal-rl-energizing', 'senior-rc-charging'],
+  curriculumTags: ['直流电路', 'RL 电路', '断电暂态', '自感', '时间常数', '指数衰减', '焦耳热'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§14.4 RL Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits', note: '核对电源切出后的闭合RL回路方程、电流指数衰减、时间常数、磁能衰减及其由电阻焦耳热耗散。' },
+    { label: 'OpenStax《College Physics 2e》§23.10 RL Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits', note: '独立交叉核对电源移除后电感电流不会瞬时变零、感应电动势维持原电流方向及一个时间常数后的比例。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
 const seniorRcChargingTopic: Topic = {
@@ -1269,3 +1317,5 @@ const seniorRcChargingTopic: Topic = {
   ], reviewStatus: 'draft', lastReviewed: null,
 };
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealRlDischargingTopic));

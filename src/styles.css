@@ -1815,3 +1815,31 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .ideal-rl-readouts div { border-color: rgba(190,213,239,.1); }
 .ideal-rl-readouts strong { font-family: 'DM Mono', monospace; }
 @media (max-width: 600px) { .senior-ideal-rl-energizing-stage { padding-inline: 8px; } .ideal-rl-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); } }
+
+/* Senior physics: ideal series RL discharging transient. */
+.senior-ideal-rl-discharging-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
+.senior-ideal-rl-discharging-svg { display: block; width: max(930px, 100%); min-width: 930px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.ideal-rl-discharge-wire { fill: none; stroke: #98aabd; stroke-width: 2.5; stroke-linecap: round; }
+.ideal-rl-discharge-resistor { fill: none; stroke: #edc879; stroke-width: 3; stroke-linejoin: round; }
+.ideal-rl-discharge-inductor { fill: none; stroke: #b391ff; stroke-width: 3; stroke-linecap: round; }
+.ideal-rl-discharge-polarity { fill: #b391ff; font: 600 14px 'DM Mono', monospace; }
+.ideal-rl-discharge-current { stroke: #70d8c0; stroke-linecap: round; }
+.ideal-rl-discharge-formula, .ideal-rl-discharge-legend-current { fill: #70d8c0; font: 600 12px 'DM Mono', monospace; }
+.ideal-rl-discharge-energy-track { fill: rgba(190,213,239,.09); stroke: #718294; stroke-width: 1; }
+.ideal-rl-discharge-energy-fill { fill: #70d8c0; }
+.ideal-rl-discharge-heat-fill { fill: #ff907c; }
+.ideal-rl-discharge-graph-axis { stroke: #718294; stroke-width: 1; }
+.ideal-rl-discharge-graph-guide { stroke: #718294; stroke-width: 1; stroke-dasharray: 4 4; }
+.ideal-rl-discharge-current-curve { fill: none; stroke: #70d8c0; stroke-width: 3; }
+.ideal-rl-discharge-energy-curve { fill: none; stroke: #b391ff; stroke-width: 2.5; }
+.ideal-rl-discharge-heat-curve { fill: none; stroke: #ff907c; stroke-width: 2.5; }
+.ideal-rl-discharge-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ideal-rl-discharge-current-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
+.ideal-rl-discharge-energy-point { fill: #b391ff; stroke: #f0eaff; stroke-width: 1.5; }
+.ideal-rl-discharge-heat-point { fill: #ff907c; stroke: #fff0ec; stroke-width: 1.5; }
+.ideal-rl-discharge-legend-energy { fill: #b391ff; font: 600 12px 'DM Mono', monospace; }
+.ideal-rl-discharge-legend-heat { fill: #ff907c; font: 600 12px 'DM Mono', monospace; }
+.ideal-rl-discharge-readouts { grid-template-columns: repeat(3, minmax(145px, 1fr)); }
+.ideal-rl-discharge-readouts div { border-color: rgba(190,213,239,.1); }
+.ideal-rl-discharge-readouts strong { font-family: 'DM Mono', monospace; }
+@media (max-width: 600px) { .senior-ideal-rl-discharging-stage { padding-inline: 8px; } .ideal-rl-discharge-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); } }

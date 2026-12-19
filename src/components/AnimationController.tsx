@@ -67,7 +67,8 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const isStaticCapacitor = topic.animationType === 'senior-parallel-plate-capacitor-energy-2d';
   const isRcCharging = topic.animationType === 'senior-rc-charging-2d';
   const isRlEnergizing = topic.animationType === 'senior-ideal-rl-energizing-2d';
-  const isTimeConstantAnimation = isRcCharging || isRlEnergizing;
+  const isRlDischarging = topic.animationType === 'senior-ideal-rl-discharging-2d';
+  const isTimeConstantAnimation = isRcCharging || isRlEnergizing || isRlDischarging;
   const isDisplacementAnimation = ['mechanical-work-2d', 'hookes-law-2d', 'work-energy-theorem-2d', 'linear-force-work-2d', 'piecewise-force-work-2d', 'rough-incline-work-2d'].includes(topic.animationType);
   const linearForceProgress = topic.animationType === 'linear-force-work-2d'
     ? linearForceWorkState(params.massKg ?? 2, params.initialSpeed ?? 1, params.force0N ?? 2, params.force1N ?? 6, params.totalDistanceM ?? 4, progress)
@@ -113,7 +114,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       <div className="experiment-heading">
         <div>
           <span className="eyebrow"><span className="live-dot" /> INTERACTIVE MODEL</span>
-          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : '动态演示'}</h2>
+          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : isRlDischarging ? '0–5τ RL 断电演示' : '动态演示'}</h2>
         </div>
         {!isStaticCapacitor && <div className="quality-control" role="group" aria-label="画质">
           <Gauge size={15} aria-hidden="true" />

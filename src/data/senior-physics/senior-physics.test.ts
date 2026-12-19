@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十一个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -35,6 +35,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-transformer',
       'senior-ideal-rl-energizing',
       'senior-rc-charging',
+      'senior-ideal-rl-discharging',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -387,6 +388,31 @@ describe('理想串联 RL 通电暂态专题', () => {
     expect(topic?.relatedTopics).toContain('senior-rc-charging');
     expect(topic?.examples[0].answer).toContain('1.896 A');
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.5', '12', '0.63212']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/14-4-rl-circuits'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-10-rl-circuits'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('理想串联 RL 断电暂态专题', () => {
+  it('明确电源切出后仍闭合的回路、双电压参考、能量耗散和5τ尾项', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-rl-discharging');
+    expect(topic?.animationType).toBe('senior-ideal-rl-discharging-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`e^{-t/\tau}`);
+    expect(topic?.formulaLatex).toContain(String.raw`Q_R=U_0-U_L`);
+    expect(topic?.conditions.join(' ')).toContain('R、L 构成闭合回路');
+    expect(topic?.conditions.join(' ')).toContain('V_L=L dI/dt=−RI');
+    expect(topic?.conditions.join(' ')).toContain('ε_ind=−L dI/dt=+RI');
+    expect(topic?.conditions.join(' ')).toContain('不表示电流或储能严格为零');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'resistanceOhm', min: 1, max: 10, initial: 4 }),
+      expect.objectContaining({ key: 'inductanceH', min: 0.5, max: 4, initial: 2 }),
+      expect.objectContaining({ key: 'initialCurrentA', min: 0.5, max: 5, initial: 3 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-ideal-rl-energizing');
+    expect(topic?.examples[0].answer).toContain('1.10364 A');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.5', '0.00674', '0.86466']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/14-4-rl-circuits'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-10-rl-circuits'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');

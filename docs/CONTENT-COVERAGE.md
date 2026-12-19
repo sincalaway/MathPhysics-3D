@@ -1,3 +1,13 @@
+## 本地验收通过：理想串联 RL 电路的断电暂态（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-rl-discharging` | 理想串联 RL 电路的断电暂态 | 高中物理 | `draft` |
+
+限定电源在 `t=0` 切出后电阻与电感仍组成闭合续流回路，初始电流 `I(0+)=I₀>0` 且沿原方向取正；`L dI/dt+RI=0`、`τ=L/R`、`I(t)=I₀e^(−t/τ)`。被动参考下 `V_L=L dI/dt=−RI`，感应电动势 `ε_ind=−L dI/dt=+RI`；磁能 `U_L=½LI²` 以 `P_R=RI²` 耗散，`U_L+Q_R=U₀`。默认 `R=4 Ω、L=2 H、I₀=3 A`，`τ=0.5 s、U₀=9 J`；`1τ` 后 `I≈1.10364 A、U_L≈1.21802 J、Q_R≈7.78198 J`。动画进度映射 `t=5τp`，有限 `5τ` 时保留非零指数尾项；不模拟断路、开关电弧、交流、寄生参数、线圈电阻或非理想磁芯效应。
+
+公式依据：[OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
+
 ## 新增专题：理想串联 RL 电路通电暂态
 
 | ID | 主题 | 学段 | 状态 |
@@ -8,7 +18,7 @@
 
 依据 [OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
 
-**本地验收**：运行时主题 **159** 条、高中物理 **30** 条，结构化索引 **159/159**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过。完整 Vitest **307 文件、1757/1757 通过**；RL 定向 Chromium **4/4**，根路径 Production 预览全站 Chromium **707/707**。定向测试首次因预览未设置根路径环境而进入仓库子路径，显式设为 `/` 后通过；首次全量 Vitest 发现内容覆盖索引漏列，补齐文档后全量通过。懒加载动画块 **9.92 kB**（gzip **3.38 kB**）；构建仍有既有 Zod 注释和 3D 大分块警告。自动化窄屏为桌面视口模拟，不等同真机触控或读屏验收。主题继续保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成；Turnstile、Cloudflare Pages Production 发布与线上核验留待所有代码批次完成后处理。
+**本地验收**：运行时主题 **160** 条、高中物理 **31** 条，结构化索引 **160/160**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过。完整 Vitest **309 个文件、1776/1776 通过**；断电专题 Chromium **4/4**，根路径 Production 预览全站 Chromium **711/711**。曾有一轮全站回归因 Preview 子进程未继承根路径变量而进入仓库子路径；统一测试运行器与 Preview 的 `VITE_BASE_PATH=/` 后，本轮全站回归全部通过。新动画块 **10.99 kB**（gzip **3.51 kB**）；构建仍有既有 Zod 注释位置提示和 3D 大分块警告。窄屏为桌面 Chromium 视口模拟，不等同真机触控或读屏验收。主题继续保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成；Turnstile、Cloudflare Pages Production 发布与线上核验留待所有代码批次完成后处理。
 
 ## 本地验收通过：理想变压器的匝数比、电压与电流（2026-12-19；Production 暂缓至代码批次完成）
 

@@ -1899,6 +1899,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想 RC 电路的电容充电 直流电路 · 电容器充电 高中（课程模块与教材版本待映射） 在固定正直流电源、单电阻和单电容的理想串联 RC 电路中，观察从零初始电荷开始的充电瞬态。 \\tau=RC,\\quad q=C\\varepsilon(1-e^{-t/\\tau}),\\quad V_C=\\varepsilon(1-e^{-t/\\tau}),\\quad I=\\frac{\\varepsilon}{R}e^{-t/\\tau},\\quad V_R=\\varepsilon e^{-t/\\tau},\\quad V_C+V_R=\\varepsilon physics 普通高中物理（课程模块与教材版本待映射） ε 固定正直流电源电动势 R 串联电阻 C 电容 τ 时间常数 RC t 接通后的物理时间 q、Vc、I、Vr 电容电荷、电压、电流和电阻电压 直流电路 电容器 RC 电路 时间常数 指数充电"
   },
   {
+    "id": "senior-ideal-rl-discharging",
+    "title": "理想串联 RL 电路的断电暂态",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "直流电路 · 电感断电暂态",
+    "formulaLatex": "L\\frac{dI}{dt}+RI=0,\\quad \\tau=\\frac{L}{R},\\quad I(t)=I_0e^{-t/\\tau},\\quad V_R=RI,\\quad V_L=L\\frac{dI}{dt}=-RI,\\quad \\varepsilon_{\\mathrm{ind}}=-L\\frac{dI}{dt}=RI,\\quad U_L=\\frac12LI^2=U_0e^{-2t/\\tau},\\quad P_R=RI^2,\\quad Q_R=U_0-U_L",
+    "summary": "断开直流电源后，电阻与电感仍保持闭合回路；观察初始电流指数衰减、感应电动势维持原电流，以及电感磁能转为电阻焦耳热。",
+    "animationType": "senior-ideal-rl-discharging-2d",
+    "searchText": "理想串联 RL 电路的断电暂态 直流电路 · 电感断电暂态 高中（课程模块与教材版本待映射） 断开直流电源后，电阻与电感仍保持闭合回路；观察初始电流指数衰减、感应电动势维持原电流，以及电感磁能转为电阻焦耳热。 L\\frac{dI}{dt}+RI=0,\\quad \\tau=\\frac{L}{R},\\quad I(t)=I_0e^{-t/\\tau},\\quad V_R=RI,\\quad V_L=L\\frac{dI}{dt}=-RI,\\quad \\varepsilon_{\\mathrm{ind}}=-L\\frac{dI}{dt}=RI,\\quad U_L=\\frac12LI^2=U_0e^{-2t/\\tau},\\quad P_R=RI^2,\\quad Q_R=U_0-U_L physics 普通高中物理（课程模块与教材版本待映射） I₀ 断电前的稳态初始电流（沿续流方向取正） R 闭合放电回路的总电阻 L 理想电感 τ RL 时间常数 L/R t 电源切出后的模型时间 I、V_R、V_L、ε_ind 续流、电阻电压、被动参考电感端电压及感应电动势 U_L、Q_R 电感剩余磁场储能与电阻累计焦耳热 直流电路 RL 电路 断电暂态 自感 时间常数 指数衰减 焦耳热"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
