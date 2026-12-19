@@ -142,6 +142,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-motional-emf-2d': lazy(() => import('./SeniorMotionalEmfAnimation')),
   'senior-ac-generator-2d': lazy(() => import('./SeniorAcGeneratorAnimation')),
   'senior-ideal-transformer-2d': lazy(() => import('./SeniorIdealTransformerAnimation')),
+  'senior-ideal-rl-energizing-2d': lazy(() => import('./SeniorIdealRlEnergizingAnimation')),
   'senior-parallel-plate-capacitor-energy-2d': lazy(() => import('./SeniorParallelPlateCapacitorAnimation')),
   'senior-rc-charging-2d': lazy(() => import('./SeniorRcChargingAnimation')),
   'simple-harmonic-motion-2d': lazy(() => import('./SimpleHarmonicMotionAnimation')),

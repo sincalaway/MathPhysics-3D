@@ -1790,3 +1790,28 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .photoelectric-readouts div { border-color: rgba(190,213,239,.1); }
 .photoelectric-readouts strong { font-family: 'DM Mono', monospace; }
 @media (max-width: 600px) { .photoelectric-stage { padding-inline: 8px; } .photoelectric-readouts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } }
+/* Senior physics: ideal series RL energizing transient. */
+.senior-ideal-rl-energizing-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; }
+.senior-ideal-rl-energizing-svg { display: block; width: max(930px, 100%); min-width: 930px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.ideal-rl-source { fill: #111d2c; stroke: #edc879; stroke-width: 2.5; }
+.ideal-rl-source-sign { fill: #edc879; font: 600 14px 'DM Mono', monospace; }
+.ideal-rl-wire { fill: none; stroke: #98aabd; stroke-width: 2.5; stroke-linecap: round; }
+.ideal-rl-resistor { fill: none; stroke: #edc879; stroke-width: 3; stroke-linejoin: round; }
+.ideal-rl-inductor { fill: none; stroke: #b391ff; stroke-width: 3; stroke-linecap: round; }
+.ideal-rl-polarity { stroke: #b391ff; stroke-width: 1.5; }
+.ideal-rl-current { stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+.ideal-rl-formula, .ideal-rl-legend-current { fill: #70d8c0; font: 600 12px 'DM Mono', monospace; }
+.ideal-rl-energy-track { fill: rgba(190,213,239,.09); stroke: #718294; stroke-width: 1; }
+.ideal-rl-energy-fill { fill: #70d8c0; }
+.ideal-rl-graph-axis { stroke: #718294; stroke-width: 1; }
+.ideal-rl-graph-guide { stroke: #718294; stroke-width: 1; stroke-dasharray: 4 4; }
+.ideal-rl-current-curve { fill: none; stroke: #70d8c0; stroke-width: 3; }
+.ideal-rl-voltage-curve { fill: none; stroke: #b391ff; stroke-width: 2.5; }
+.ideal-rl-phase-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ideal-rl-current-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
+.ideal-rl-voltage-point { fill: #b391ff; stroke: #f0eaff; stroke-width: 1.5; }
+.ideal-rl-legend-voltage { fill: #b391ff; font: 600 12px 'DM Mono', monospace; }
+.ideal-rl-readouts { grid-template-columns: repeat(3, minmax(135px, 1fr)); }
+.ideal-rl-readouts div { border-color: rgba(190,213,239,.1); }
+.ideal-rl-readouts strong { font-family: 'DM Mono', monospace; }
+@media (max-width: 600px) { .senior-ideal-rl-energizing-stage { padding-inline: 8px; } .ideal-rl-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); } }

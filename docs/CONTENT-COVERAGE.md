@@ -1,3 +1,15 @@
+## 新增专题：理想串联 RL 电路通电暂态
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-rl-energizing` | 理想串联 RL 电路的通电暂态 | 高中物理 | `draft` |
+
+仅研究恒定正直流源在 `t=0` 接入、`I(0)=0` 的理想串联 RL 回路：`ε−L dI/dt−IR=0`、`τ=L/R`、`I(t)=(ε/R)(1−e^(−t/τ))`、`V_R=RI`、`V_L=L dI/dt=εe^(−t/τ)`、`ε_L=−L dI/dt`、`U_L=½LI²`，并满足 `εI=I²R+dU_L/dt`。默认 `R=4 Ω、L=2 H、ε=12 V`，时间常数 `0.5 s`、稳态电流 `3 A`；`t=τ` 时 `I≈1.896 A、V_R≈7.585 V、V_L≈4.415 V、U_L≈3.596 J`。进度 `p∈[0,1]` 映射 `t=5τp`；5τ 时电流约为稳态的 99.326%、储能约为终值的 98.661%，均非精确终值。排除断电衰减、交流、其他电路拓扑、线圈电阻、磁芯损耗/饱和及寄生参数。
+
+依据 [OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
+
+**本地验收**：运行时主题 **159** 条、高中物理 **30** 条，结构化索引 **159/159**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过。完整 Vitest **307 文件、1757/1757 通过**；RL 定向 Chromium **4/4**，根路径 Production 预览全站 Chromium **707/707**。定向测试首次因预览未设置根路径环境而进入仓库子路径，显式设为 `/` 后通过；首次全量 Vitest 发现内容覆盖索引漏列，补齐文档后全量通过。懒加载动画块 **9.92 kB**（gzip **3.38 kB**）；构建仍有既有 Zod 注释和 3D 大分块警告。自动化窄屏为桌面视口模拟，不等同真机触控或读屏验收。主题继续保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成；Turnstile、Cloudflare Pages Production 发布与线上核验留待所有代码批次完成后处理。
+
 ## 本地验收通过：理想变压器的匝数比、电压与电流（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

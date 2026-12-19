@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入二十九个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -33,6 +33,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-motional-emf',
       'senior-ac-generator',
       'senior-ideal-transformer',
+      'senior-ideal-rl-energizing',
       'senior-rc-charging',
     ]);
     for (const topic of seniorPhysicsTopics) {
@@ -363,6 +364,31 @@ describe('理想变压器专题', () => {
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['15', '75', '0.15625']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/15-6-transformers'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-7-transformers'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('理想串联 RL 通电暂态专题', () => {
+  it('记录单电源通电模型、时间常数、渐近储能和教材依据', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-rl-energizing');
+    expect(topic?.animationType).toBe('senior-ideal-rl-energizing-2d');
+    expect(topic?.formulaLatex).toContain('dI}{dt');
+    expect(topic?.formulaLatex).toContain('e^{-t/\\tau}');
+    expect(topic?.conditions.join(' ')).toContain('I(0)=0');
+    expect(topic?.conditions.join(' ')).toContain('反电动势');
+    expect(topic?.conditions.join(' ')).toContain('均不是数学上的精确终值');
+    expect(topic?.conditions.join(' ')).toContain('断电衰减');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'resistanceOhm', min: 1, max: 10, initial: 4 }),
+      expect.objectContaining({ key: 'inductanceH', min: 0.5, max: 4, initial: 2 }),
+      expect.objectContaining({ key: 'sourceVoltageV', min: 2, max: 24, initial: 12 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-rc-charging');
+    expect(topic?.examples[0].answer).toContain('1.896 A');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['0.5', '12', '0.63212']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/14-4-rl-circuits'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/23-10-rl-circuits'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

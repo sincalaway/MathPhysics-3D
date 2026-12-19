@@ -1180,6 +1180,53 @@ const seniorIdealTransformerTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§23.7 Transformers', url: 'https://openstax.org/books/college-physics-2e/pages/23-7-transformers', note: '独立交叉核对匝数比、反向电流大小比、输入输出有功功率与纯直流稳态不持续感应的边界。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorIdealRlEnergizingTopic: Topic = {
+  id: 'senior-ideal-rl-energizing', title: '理想串联 RL 电路的通电暂态', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电感通电暂态',
+  formulaLatex: String.raw`\varepsilon-L\frac{dI}{dt}-IR=0,\quad \tau=\frac{L}{R},\quad I(t)=\frac{\varepsilon}{R}(1-e^{-t/\tau}),\quad V_R=RI=\varepsilon(1-e^{-t/\tau}),\quad V_L=L\frac{dI}{dt}=\varepsilon e^{-t/\tau},\quad \varepsilon_L=-L\frac{dI}{dt},\quad U_L=\frac12LI^2`,
+  summary: '恒定直流电源接通理想串联RL回路后，观察电流从零渐近增加、电感端电压衰减及磁场能量累积。',
+  variables: [
+    { symbol: 'ε', name: '在 t=0 接入的固定直流电源电动势', unit: 'V；ε>0' },
+    { symbol: 'R', name: '串联电阻', unit: 'Ω；R>0' },
+    { symbol: 'L', name: '理想电感', unit: 'H；L>0' },
+    { symbol: 'τ', name: 'RL 时间常数 L/R', unit: 's' },
+    { symbol: 't', name: '开关闭合后的模型时间', unit: 's；0≤t≤5τ' },
+    { symbol: 'I、V_R、V_L', name: '回路电流、电阻电压和电感端电压', unit: 'A、V、V' },
+    { symbol: 'U_L', name: '电感磁场储能', unit: 'J' },
+  ],
+  conditions: [
+    '仅研究 t=0 时接入恒定正直流源 ε>0 的理想串联 RL 回路，固定 R>0、L>0，初始电流 I(0)=0；电感无绕组电阻，参数不随电流或时间变化。',
+    '回路方程 ε−L dI/dt−IR=0，时间常数 τ=L/R，通电电流 I(t)=(ε/R)(1−e^(−t/τ))；进度 p∈[0,1] 映射物理模型时间 t=5τp，不代表真实播放时间。',
+    '按电流被动符号约定，电感端电压 V_L=+L dI/dt=εe^(−t/τ)，与之相反的感应反电动势 ε_L=−L dI/dt；电阻电压 V_R=RI，满足 V_R+V_L=ε。',
+    '电感磁场储能 U_L=½LI²，瞬时能量关系 εI=I²R+dU_L/dt。t=τ 时 I≈0.632I∞；5τ 时约达稳态电流的 99.326%、储能终值的 98.661%，均不是数学上的精确终值。',
+    '不包含断电衰减、续流、交流、其他电路拓扑、线圈电阻、磁芯损耗/饱和、磁滞、涡流、寄生参数、温升、非恒定电源或开关反弹；图形和曲线的元件比例不代表真实器件尺度。',
+  ],
+  derivation: [
+    '接通后沿电流方向写 KVL：ε−L dI/dt−IR=0，即 dI/dt+(R/L)I=ε/L；时间常数 τ=L/R。',
+    '结合 I(0)=0 解一阶线性微分方程，得 I(t)=(ε/R)(1−e^(−t/τ))；分别代入欧姆定律和电感关系，得 V_R=ε(1−e^(−t/τ))、V_L=εe^(−t/τ)。',
+    '由 U_L=½LI² 得 dU_L/dt=LI(dI/dt)=V_LI，因此电源功率 εI 分为电阻焦耳耗散 I²R 与电感储能变化率。',
+    '进度 p 映射到 t=5τp；在一个时间常数时电流达到 I∞ 的 1−e⁻¹≈0.63212，五个时间常数时达到 1−e⁻⁵≈0.99326。',
+  ],
+  parameters: [
+    { key: 'resistanceOhm', label: '电阻 R', min: 1, max: 10, step: 1, initial: 4, unit: 'Ω' },
+    { key: 'inductanceH', label: '电感 L', min: 0.5, max: 4, step: 0.25, initial: 2, unit: 'H' },
+    { key: 'sourceVoltageV', label: '直流电源 ε', min: 2, max: 24, step: 2, initial: 12, unit: 'V' },
+  ],
+  animationType: 'senior-ideal-rl-energizing-2d', difficulty: '基础',
+  examples: [{ prompt: 'R=4 Ω、L=2 H、ε=12 V 时，求 τ、稳态电流以及 t=τ 时的 I、V_R、V_L 和 U_L。', answer: 'τ=0.5 s；I∞=3 A；t=τ 时 I≈1.896 A、V_R≈7.585 V、V_L≈4.415 V、U_L≈3.596 J', explanation: 'τ=L/R=2/4=0.5 s，I∞=ε/R=3 A；t=τ 时 I=3(1−e⁻¹)≈1.896 A，V_R=RI≈7.585 V，V_L=εe⁻¹≈4.415 V，U_L=½LI²≈3.596 J。电压降满足 V_R+V_L=12 V。' }],
+  exercises: [
+    { id: 'senior-ideal-rl-energizing-1', prompt: 'L=2 H、R=4 Ω 时，RL 时间常数 τ 是多少秒？', answer: '0.5', explanation: 'τ=L/R=2/4=0.5 s。' },
+    { id: 'senior-ideal-rl-energizing-2', prompt: '刚接通瞬间 I(0)=0，ε=12 V 时电感端电压 V_L(0) 是多少伏？', answer: '12', explanation: 't=0 时电阻压降为零，按被动符号约定 V_L(0)=ε=12 V；反电动势方向与电源相反。' },
+    { id: 'senior-ideal-rl-energizing-3', prompt: '通电 1τ 后，电流约占最终稳态电流的多少？请输入小数。', answer: '0.63212', explanation: 'I(τ)/I∞=1−e⁻¹≈0.63212。' },
+  ],
+  relatedTopics: ['senior-rc-charging', 'senior-ideal-transformer'],
+  curriculumTags: ['直流电路', 'RL 电路', '自感', '时间常数', '电感储能'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§14.4 RL Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits', note: '核对回路微分方程、通电电流、L/R 时间常数、反电动势和电感储能。' },
+    { label: 'OpenStax《College Physics 2e》§23.10 RL Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits', note: '独立交叉核对 RL 通电指数形式、一个时间常数时的渐近比例及亨利单位。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1221,4 +1268,4 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
-export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));

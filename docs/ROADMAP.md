@@ -4,7 +4,13 @@
 
 公式依据：[OpenStax University Physics Volume 2 §15.6 Transformers](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers) 与 [OpenStax College Physics 2e §23.7 Transformers](https://openstax.org/books/college-physics-2e/pages/23-7-transformers)。运行时专题 **158** 条、高中物理 **29** 条，索引 **158/158**；严格 TypeScript、索引检查、根路径 Production 构建通过；完整 Vitest **305 文件、1738/1738 通过**；本专题 Chromium **4/4**，根路径 Production 预览全站 Chromium **703/703**。初轮回归暴露覆盖文档漏列和根路径预览配置不一致，补齐记录并显式统一Production根路径后全量复测通过。动画块 **10.67 kB**（gzip **3.74 kB**）。构建保留既有 Zod 注释提示和长方体 3D 块 **891.51 kB** 警告。窄屏为桌面视口模拟，不等同真机/读屏验收；主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。Turnstile、Cloudflare Pages Production 发布与线上核验按要求留待全部代码批次完成后处理。
 
-下一候选小批：**理想串联 RL 电路的直流通电暂态**，范围仅限恒定直流源接入、固定 `R>0`、`L>0`、初始 `I(0)=0` 的通电过程，展示 `τ=L/R`、`I(t)=(ε/R)(1−e^{−t/τ})`、线圈反电动势及 `U_L=½LI²`；不扩展到断电衰减、交流、磁饱和或非理想器件。参考 [OpenStax University Physics Volume 2 §14.4](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
+## 已完成代码批次：理想串联 RL 电路的直流通电暂态（2026-12-19）
+
+新增高中物理专题 `senior-ideal-rl-energizing` 与专属懒加载 SVG 动画，限定恒定正直流源在 `t=0` 接入、固定 `R>0`、`L>0` 且 `I(0)=0` 的理想串联 RL 回路。展示 `ε−L dI/dt−IR=0`、`τ=L/R`、`I(t)=(ε/R)(1−e^{−t/τ})`、`V_R=RI`、被动符号约定下 `V_L=L dI/dt=εe^{−t/τ}`、反电动势 `ε_L=−L dI/dt`、`U_L=½LI²` 与能量关系 `εI=I²R+dU_L/dt`。默认 `R=4 Ω、L=2 H、ε=12 V`，`τ=0.5 s`、`I∞=3 A`；`t=τ` 时 `I≈1.896 A、V_R≈7.585 V、V_L≈4.415 V、U_L≈3.596 J`。动画进度 `p` 映射 `t=5τp`；在 `5τ` 时电流约达稳态的 99.326%、储能约达终值的 98.661%，均非精确终值。排除断电衰减、交流、其他拓扑、线圈电阻、磁芯损耗/饱和及寄生参数。
+
+公式依据：[OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。运行时专题 **159** 条、高中物理 **30** 条，结构化索引 **159/159**；严格 TypeScript、索引检查和根路径 Production 构建通过。完整 Vitest **307 文件、1757/1757 通过**；RL 定向 Chromium **4/4**，根路径 Production 预览全站 Chromium **707/707**。RL 定向测试首次因预览未显式设置根路径 `VITE_BASE_PATH=/` 而跑入仓库子路径，统一环境后通过；首次全量 Vitest 暴露覆盖索引文档漏列，补记后全量复测通过。新动画块 **9.92 kB**（gzip **3.38 kB**）；构建仍提示既有 Zod 注释及 3D 大分块警告。自动化窄屏为桌面视口模拟，不等同真机/读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。所有代码批次完成后再进行 Turnstile、Cloudflare Pages Production 发布及线上核验。
+
+下一候选小批：**理想串联 RL 电路的直流断电暂态**，限于电源断开后 R、L 仍构成闭合回路且 `I(0)=I₀>0` 的理想模型，展示 `L dI/dt+RI=0`、`I(t)=I₀e^{−t/τ}`、线圈储能衰减与电阻耗散；不扩展到交流、开关寄生、磁芯损耗或非理想器件。参考 [OpenStax University Physics Volume 2 §14.4](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。
 
 ## 已完成代码批次：理想旋转线圈交流发电机的磁通与感应电动势（2026-12-19）
 
@@ -12,7 +18,7 @@
 
 最初专项暴露四分之三周期理论零磁通因浮点余数显示为 `−0.000000`；已按峰值容差钳为精确 0，并增加模型断言。高中物理计数由 27 增至 28，主题总数由 156 增至 157。严格 TypeScript、结构化索引检查（157/157）、根路径 Production 构建通过；完整 Vitest **304 文件、1726 项通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **699/699**。新动画块 **8.73 kB**（gzip **3.54 kB**）；构建仍提示既有 Zod 注释位置与长方体 3D 分块警告。窄屏为桌面视口模拟，不等同真机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。按用户要求，代码批次继续完成后再进行 Turnstile、Cloudflare Pages Production 发布及线上核验。
 
-此前下一候选“理想变压器的匝数比与电压、电流关系”已在本文件顶部归档完成；后续开发以顶部的理想串联 RL 通电暂态为下一候选。
+此前的理想变压器与理想串联 RL 通电暂态已在本文件顶部完成归档；当前下一候选为顶部列出的理想串联 RL 断电暂态。
 
 ## 已完成代码批次：滑动导体棒的动生电动势与楞次定律（2026-12-19）
 

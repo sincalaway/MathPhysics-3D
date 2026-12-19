@@ -1875,6 +1875,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想变压器：匝数比、电压与电流 电磁感应 · 交流变压器 高中（课程模块与教材版本待映射） 改变正弦交流电压与电流大小，观察共同磁通、匝数比、反向电流比例和理想有功功率守恒。 v_P(t)=-N_P\\frac{d\\Phi}{dt},\\quad v_S(t)=-N_S\\frac{d\\Phi}{dt},\\quad \\frac{V_{S,\\mathrm{rms}}}{V_{P,\\mathrm{rms}}}=\\frac{N_S}{N_P},\\quad \\frac{I_{S,\\mathrm{rms}}}{I_{P,\\mathrm{rms}}}=\\frac{N_P}{N_S},\\quad \\overline{P}_{\\mathrm{in}}=\\overline{P}_{\\mathrm{load}} physics 普通高中物理（课程模块与教材版本待映射） Nₚ、Nₛ 初级与次级绕组匝数 Vₚ、Vₛ 初级与次级电压有效值 Iₚ、Iₛ 初级与次级电流有效值（大小） R_L 次级纯电阻负载 Φ(t) 穿过初、次级各匝的共同变化磁通 φ 正弦交流相位 交流变压器 法拉第电磁感应定律 有效值 匝数比 功率守恒"
   },
   {
+    "id": "senior-ideal-rl-energizing",
+    "title": "理想串联 RL 电路的通电暂态",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "直流电路 · 电感通电暂态",
+    "formulaLatex": "\\varepsilon-L\\frac{dI}{dt}-IR=0,\\quad \\tau=\\frac{L}{R},\\quad I(t)=\\frac{\\varepsilon}{R}(1-e^{-t/\\tau}),\\quad V_R=RI=\\varepsilon(1-e^{-t/\\tau}),\\quad V_L=L\\frac{dI}{dt}=\\varepsilon e^{-t/\\tau},\\quad \\varepsilon_L=-L\\frac{dI}{dt},\\quad U_L=\\frac12LI^2",
+    "summary": "恒定直流电源接通理想串联RL回路后，观察电流从零渐近增加、电感端电压衰减及磁场能量累积。",
+    "animationType": "senior-ideal-rl-energizing-2d",
+    "searchText": "理想串联 RL 电路的通电暂态 直流电路 · 电感通电暂态 高中（课程模块与教材版本待映射） 恒定直流电源接通理想串联RL回路后，观察电流从零渐近增加、电感端电压衰减及磁场能量累积。 \\varepsilon-L\\frac{dI}{dt}-IR=0,\\quad \\tau=\\frac{L}{R},\\quad I(t)=\\frac{\\varepsilon}{R}(1-e^{-t/\\tau}),\\quad V_R=RI=\\varepsilon(1-e^{-t/\\tau}),\\quad V_L=L\\frac{dI}{dt}=\\varepsilon e^{-t/\\tau},\\quad \\varepsilon_L=-L\\frac{dI}{dt},\\quad U_L=\\frac12LI^2 physics 普通高中物理（课程模块与教材版本待映射） ε 在 t=0 接入的固定直流电源电动势 R 串联电阻 L 理想电感 τ RL 时间常数 L/R t 开关闭合后的模型时间 I、V_R、V_L 回路电流、电阻电压和电感端电压 U_L 电感磁场储能 直流电路 RL 电路 自感 时间常数 电感储能"
+  },
+  {
     "id": "senior-rc-charging",
     "title": "理想 RC 电路的电容充电",
     "subject": "physics",
