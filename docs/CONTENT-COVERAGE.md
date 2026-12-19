@@ -1,3 +1,13 @@
+## 本地验收通过：理想 LC 电路的电磁振荡（2026-12-19；Production 暂缓至代码批次完成）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-lc-oscillation` | 理想 LC 电路的电磁振荡 | 高中物理 | `draft` |
+
+仅研究无电阻、无外源的闭合理想串联 LC 电路，从初始带电且电流为零出发：`L d²q/dt²+q/C=0`、`ω₀=1/√(LC)`、`T=2π/ω₀`、`q(t)=q₀cos(ω₀t)`、`i(t)=dq/dt=−ω₀q₀sin(ω₀t)`；按流入所选正极板定义电流，因此 `V_C+V_L=0`。电容电场能与电感磁场能满足 `U_C=q²/(2C)`、`U_L=Li²/2`、`U_C+U_L=U₀=q₀²/(2C)`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，得 `ω₀=10 rad/s、T≈0.628319 s、i(T/4)=−0.2 A、U₀=0.04 J`。进度映射 `t=pT`；不包含电阻、阻尼、外源驱动、寄生参数和能量损耗。
+
+公式来源：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时专题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；主题保持 `draft`、`lastReviewed=null`。完整 Vitest **311 文件、1796/1796 通过**，根路径 Production 预览完整 Chromium **715/715 通过**；LC 专项 **4/4**。真实手机触控、真实读屏验收、中国教材映射和人工学科审核尚未完成。
+
 ## 本地验收通过：理想串联 RL 电路的断电暂态（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

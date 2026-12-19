@@ -1,3 +1,11 @@
+## 本地验证完成、Production 暂缓至代码批次完成后：理想 LC 电路的电磁振荡（2026-12-19）
+
+新增高中物理专题 `senior-ideal-lc-oscillation` 及懒加载 SVG 动画。动画以闭合理想串联 LC 回路显示电容、电感间的能量交换；电流按流入所选正极板为正，提供 `0、T/4、T/2、3T/4、T` 读数与相位、极板符号、方向和储能。模型为 `ω₀=1/√(LC)`、`T=2π/ω₀`、`q=q₀cos(ω₀t)`、`i=−ω₀q₀sin(ω₀t)`、`U_C+U_L=U₀`，进度映射 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，`T≈0.628319 s`、峰值电流 `0.2 A`、总能量 `0.04 J`。排除电阻、阻尼、外源及寄生损耗。
+
+独立审查发现读数容器的 `aria-live="polite"` 会在播放时随50ms控制更新造成高频播报；现移除此实时播报属性，并增加组件断言。进度滑块仍提供当前物理时间和相位的 `aria-valuetext`，键盘与窄屏舞台查看有单独覆盖。
+
+**本地验证**：运行时专题 **161** 项、高中物理 **32** 项，结构化索引 **161/161**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **311 文件、1796/1796 通过**，根路径 Production 预览完整 Chromium **715/715 通过**；LC 专项 Chromium **4/4**，组件与内容索引定向测试 **9/9**。动画块 **9.73 kB**（gzip **3.04 kB**）。首次完整 Vitest 为1795/1796，缺少LC覆盖文档索引行；补齐后全量复测通过。窄屏是桌面Chromium视口模拟，不等同真机或真实读屏验收；专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
 
 新增高中物理专题 `senior-rc-charging` 与动画 `senior-rc-charging-2d`。严格限于理想单电源、固定正电阻 R、固定正电容 C，从 `Vc(0)=q(0)=0` 开始的串联充电：`τ=RC`、`q=Cε(1−e^(−t/τ))`、`Vc=ε(1−e^(−t/τ))`、`I=(ε/R)e^(−t/τ)`、`Vr=εe^(−t/τ)`，满足 `Vc+Vr=ε`。进度 `p∈[0,1]` 映射 `t=5τp`，显示物理时间及 τ；5τ 仅达约 99.326%，不标为完全充满，初始电流为 `ε/R`。参数范围 R=100…10000 Ω、C=0.1…10 mF、电源 ε=1…24 V；默认 R=1000 Ω、C=1 mF、ε=10 V，τ=1 s。1τ 时 Vc≈6.321 V、I≈3.679 mA、Vr≈3.679 V；5τ 时 Vc≈9.933 V。模型排除放电、交流、非理想器件、内阻、漏电、寄生参数及其他网络拓扑。SVG 已修正为电源正端→电阻→电容→负端的单一串联路径，无旁路短接，充电填充限制在电容极板内。依据 [OpenStax University Physics Volume 2 §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 与 [UC Davis Physics 9C §3.5 RC Circuits](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。
@@ -1448,3 +1456,5 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 | `index.html` | `beba32755e9a38913aae406b0962b02a628d4bb4fdc8f9afa877933e895ae92d` |
 | `assets/index-DD7AoBqE.js` | `ba40b60d27285b9d73514ca17a3b81fb57f341d4846e7faab16729e78dc96f1c` |
 | `assets/SphereSurfaceAreaAnimation-BwmUXwtB.js` | `fd3bf4c776ef9fbf8f5ee167c00988524962e351c88b76b8099836c62ba5c914` |
+
+## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）

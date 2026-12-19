@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十一个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十二个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -36,6 +36,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-rl-energizing',
       'senior-rc-charging',
       'senior-ideal-rl-discharging',
+      'senior-ideal-lc-oscillation',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -49,6 +50,23 @@ describe('阶段六高中物理首批内容', () => {
         expect(parameter.initial).toBeLessThanOrEqual(parameter.max);
       }
     }
+    const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
+    expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
+    expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);
+    expect(lc?.formulaLatex).toContain(String.raw`U_C+U_L=U_0`);
+    expect(lc?.conditions.join(' ')).toContain('电流参考方向定义为流入该正极板');
+    expect(lc?.conditions.join(' ')).toContain('播放速度仅控制演示节奏');
+    expect(lc?.conditions.join(' ')).toContain('不包含电阻、阻尼');
+    expect(lc?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'inductanceH', min: 0.5, max: 4, initial: 2 }),
+      expect.objectContaining({ key: 'capacitanceF', min: 0.001, max: 0.01, initial: 0.005 }),
+      expect.objectContaining({ key: 'initialChargeC', min: 0.005, max: 0.04, initial: 0.02 }),
+    ]));
+    expect(lc?.exercises.map(({ answer }) => answer)).toEqual(['0.62832', '-0.2', '−0.02 C；0.04 J；0 J；0.04 J']);
+    expect(lc?.sources.some(({ url }) => url?.endsWith('/14-5-oscillations-in-an-lc-circuit'))).toBe(true);
+    expect(lc?.sources.some(({ url }) => url?.endsWith('/23-12-rlc-series-ac-circuits'))).toBe(true);
+    expect(lc?.reviewStatus).toBe('draft');
+    expect(lc?.lastReviewed).toBeNull();
   });
 
   it('主题条件显式包含平抛坐标方向、牛顿正负合力与机械能假设', () => {

@@ -1275,6 +1275,52 @@ const seniorIdealRlDischargingTopic: Topic = {
     { label: 'OpenStax《College Physics 2e》§23.10 RL Circuits', url: 'https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits', note: '独立交叉核对电源移除后电感电流不会瞬时变零、感应电动势维持原电流方向及一个时间常数后的比例。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorIdealLcOscillationTopic: Topic = {
+  id: 'senior-ideal-lc-oscillation', title: '理想 LC 电路的电磁振荡', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁振荡 · 理想 LC 电路',
+  formulaLatex: String.raw`L\frac{d^2q}{dt^2}+\frac{q}{C}=0,\quad \omega_0=\frac{1}{\sqrt{LC}},\quad T=\frac{2\pi}{\omega_0}=2\pi\sqrt{LC},\quad q(t)=q_0\cos(\omega_0t),\quad i(t)=\frac{dq}{dt}=-\omega_0q_0\sin(\omega_0t),\quad U_C=\frac{q^2}{2C},\quad U_L=\frac12Li^2,\quad U_C+U_L=U_0=\frac{q_0^2}{2C}`,
+  summary: '在无电阻、无外源的闭合理想串联 LC 电路中，从电容器初始带电且电流为零开始，观察电荷、电流和电场能/磁场能在一个周期内的振荡交换。',
+  variables: [
+    { symbol: 'L、C', name: '理想电感与电容', unit: 'H、F；L>0、C>0' },
+    { symbol: 'q₀', name: '初始电容电荷（所选正极板电荷）', unit: 'C；q₀>0' },
+    { symbol: 'q、i', name: '所选正极板电荷及流入该极板的参考电流 i=dq/dt', unit: 'C、A' },
+    { symbol: 'ω₀', name: 'LC 固有角频率 1/√(LC)', unit: 'rad/s' },
+    { symbol: 'T、t', name: '振荡周期与模型时间', unit: 's；0≤t≤T' },
+    { symbol: 'U_C、U_L、U₀', name: '电容电场能、电感磁场能及守恒总能量', unit: 'J' },
+  ],
+  conditions: [
+    '仅研究 R=0、无外加电源的闭合理想串联 LC 电路，L>0、C>0；初始条件 q(0)=q₀>0、i(0)=dq/dt=0，忽略线圈电阻和全部能量损耗。',
+    '以电容选定正极板电荷 q 为状态变量，电流参考方向定义为流入该正极板，因此 i=dq/dt=−ω₀q₀sin(ω₀t)；放电初期 q 减小，i 为负，表示实际电流与正参考方向相反。',
+    'ω₀=1/√(LC)，T=2π/ω₀；q(t)=q₀cos(ω₀t)，i(t)=dq/dt；进度 p∈[0,1] 映射一个完整模型周期 t=pT，播放速度仅控制演示节奏，不代表真实物理时间。',
+    '按与上述电流一致的参考方向，V_C=q/C、V_L=L di/dt，理想回路满足 V_C+V_L=0；U_C=q²/(2C)、U_L=Li²/2，且 U_C+U_L=U₀=q₀²/(2C) 守恒。半周期后 q 反号，但 U_C 仍非负。',
+    '不包含电阻、阻尼、外源驱动、辐射、寄生参数、线圈损耗或非理想电容；图中器件尺寸、曲线长度和电流箭头仅为示意。',
+  ],
+  derivation: [
+    '选取 q 为电容上所选正极板的电荷，i=dq/dt 定义为流入该极板的参考电流；电容电压 V_C=q/C，电感端电压 V_L=L di/dt。闭合理想回路 KVL 给出 L d²q/dt²+q/C=0。',
+    '定义 ω₀=1/√(LC)，满足初值 q(0)=q₀、i(0)=0 的解为 q=q₀cos(ω₀t)，求导得 i=−ω₀q₀sin(ω₀t)，周期 T=2π/ω₀。',
+    'U_C=q²/(2C)=U₀cos²(ω₀t)，U_L=Li²/2=U₀sin²(ω₀t)，两者之和恒为 U₀；电容能量与电感能量周期性交换。',
+    '在 T/4，q=0、|i|=ω₀q₀，能量全部储存在电感磁场；在 T/2，q=−q₀、i=0，电容重新储存全部能量但极性反转。',
+  ],
+  parameters: [
+    { key: 'inductanceH', label: '电感 L', min: 0.5, max: 4, step: 0.5, initial: 2, unit: 'H' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.001, max: 0.01, step: 0.001, initial: 0.005, unit: 'F' },
+    { key: 'initialChargeC', label: '初始电荷 q₀', min: 0.005, max: 0.04, step: 0.005, initial: 0.02, unit: 'C' },
+  ],
+  animationType: 'senior-ideal-lc-oscillation-2d', difficulty: '基础',
+  examples: [{ prompt: 'L=2 H、C=0.005 F、q₀=0.02 C 时，求固有角频率、周期、四分之一周期的电流和总能量。', answer: 'ω₀=10 rad/s；T≈0.62832 s；i(T/4)=−0.2 A；U₀=0.04 J', explanation: 'ω₀=1/√(LC)=10 rad/s，T=2π/ω₀≈0.62832 s。i(T/4)=−ω₀q₀=−0.2 A；初始及总能量 U₀=q₀²/(2C)=0.04 J。负号表示电流与“流入所选正极板”的参考方向相反。' }],
+  exercises: [
+    { id: 'senior-ideal-lc-oscillation-1', prompt: 'L=2 H、C=0.005 F 时，理想 LC 电路周期 T 约为多少秒？保留五位小数。', answer: '0.62832', explanation: 'T=2π√(LC)=2π√(0.01)≈0.6283185 s。' },
+    { id: 'senior-ideal-lc-oscillation-2', prompt: 'q₀=0.02 C、ω₀=10 rad/s 时，i(T/4) 为多少安？保留一位小数并保留符号。', answer: '-0.2', explanation: 'i(T/4)=−ω₀q₀sin(π/2)=−10×0.02=−0.2 A；负号表示实际电流离开所选正极板。' },
+    { id: 'senior-ideal-lc-oscillation-3', prompt: '一个半周期后，q、U_C、U_L、U₀ 分别是多少？', answer: '−0.02 C；0.04 J；0 J；0.04 J', explanation: 't=T/2 时 q=−q₀=−0.02 C、i=0；所以 U_C=q²/(2C)=0.04 J、U_L=0，且 U_C+U_L=U₀=0.04 J。' },
+  ],
+  relatedTopics: ['senior-ideal-rl-energizing', 'senior-ideal-rl-discharging', 'senior-parallel-plate-capacitor-energy'],
+  curriculumTags: ['电磁振荡', 'LC 电路', '简谐振动', '电容储能', '电感储能', '能量守恒'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§14.5 Oscillations in an LC Circuit', url: 'https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit', note: '核对理想 LC 回路微分方程、固有角频率、周期、电荷与电流相位及电能/磁能守恒。' },
+    { label: 'OpenStax《College Physics 2e》§23.12 RLC Series AC Circuits（LC 振荡部分）', url: 'https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits', note: '交叉核对 LC 极限下电荷简谐振荡、电流导数关系及无电阻能量交换；本专题不模拟 RLC 或驱动交流。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 const seniorRcChargingTopic: Topic = {
   id: 'senior-rc-charging', title: '理想 RC 电路的电容充电', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器充电',
@@ -1319,3 +1365,5 @@ const seniorRcChargingTopic: Topic = {
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealRlDischargingTopic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealLcOscillationTopic));

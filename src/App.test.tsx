@@ -174,10 +174,10 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批31项');
-    expect(container.textContent).toContain('31 种专属交互');
-    expect(container.textContent).toContain('当前已实现的 31 项内容');
-    expect(container.textContent).toContain('31 条记录均为草稿');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批32项');
+    expect(container.textContent).toContain('32 种专属交互');
+    expect(container.textContent).toContain('当前已实现的 32 项内容');
+    expect(container.textContent).toContain('32 条记录均为草稿');
     expect(container.textContent).toContain('电磁学和波动的其余内容');
     expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
@@ -185,6 +185,7 @@ describe('应用流程', () => {
     expect(container.textContent).toContain('理想变压器：匝数比、电压与电流');
     expect(container.textContent).toContain('理想串联 RL 电路的通电暂态');
     expect(container.textContent).toContain('理想串联 RL 电路的断电暂态');
+    expect(container.textContent).toContain('理想 LC 电路的电磁振荡');
 
     fireEvent.click(container.querySelector('a[href*="senior-momentum-conservation-inelastic-collision"]') as HTMLAnchorElement);
     expect(await screen.findByRole('heading', { name: '动量守恒：一维完全非弹性碰撞', level: 1 })).toBeInTheDocument();

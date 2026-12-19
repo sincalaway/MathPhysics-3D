@@ -1843,3 +1843,40 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .ideal-rl-discharge-readouts div { border-color: rgba(190,213,239,.1); }
 .ideal-rl-discharge-readouts strong { font-family: 'DM Mono', monospace; }
 @media (max-width: 600px) { .senior-ideal-rl-discharging-stage { padding-inline: 8px; } .ideal-rl-discharge-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); } }
+
+/* Senior physics: ideal LC electromagnetic oscillation. */
+.senior-ideal-lc-stage { min-height: 350px; overflow-x: auto; padding: 12px 14px 9px; color: #e7edf4; background: #111d2c; overscroll-behavior-inline: contain; }
+.senior-ideal-lc-svg { display: block; width: max(980px, 100%); min-width: 980px; max-height: none; margin: 0 auto; font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+.senior-ideal-lc-title { fill: #f1f5fa; font: 700 18px 'Noto Sans SC', sans-serif; }
+.senior-ideal-lc-formula, .ideal-lc-equation { fill: #70d8c0; font: 600 13px 'DM Mono', monospace; }
+.senior-ideal-lc-subtitle { fill: #e7edf4; font: 600 13px 'Noto Sans SC', sans-serif; }
+.ideal-lc-wire { stroke: #98aabd; stroke-width: 3; stroke-linecap: round; }
+.ideal-lc-reference-arrow { fill: none; stroke: #edc879; stroke-width: 2; stroke-dasharray: 5 4; }
+.ideal-lc-reference-label { fill: #edc879; font: 600 11px 'Noto Sans SC', sans-serif; }
+.ideal-lc-current-arrow { fill: none; stroke: #70d8c0; stroke-width: 4; stroke-linecap: round; }
+.ideal-lc-plate { stroke: #d9e2ec; stroke-width: 5; stroke-linecap: round; }
+.ideal-lc-positive-plate { stroke: #ffbd72; }
+.ideal-lc-negative-plate { stroke: #b391ff; }
+.ideal-lc-charge-sign { fill: #f1f5fa; font: 700 17px 'DM Mono', monospace; }
+.ideal-lc-charge-fill { stroke: none; }
+.ideal-lc-charge-positive { fill: #ffbd72; }
+.ideal-lc-charge-negative { fill: #b391ff; }
+.ideal-lc-coil { fill: none; stroke: #b391ff; stroke-width: 4; stroke-linecap: round; }
+.ideal-lc-small, .ideal-lc-axis-label { fill: #bed0df; font: 11px 'Noto Sans SC', sans-serif; }
+.ideal-lc-axis { stroke: #718294; stroke-width: 1; }
+.ideal-lc-guide { stroke: #718294; stroke-width: 1; stroke-dasharray: 4 4; }
+.ideal-lc-capacitor-curve, .ideal-lc-inductor-curve { fill: none; stroke-width: 3; }
+.ideal-lc-capacitor-curve { stroke: #70d8c0; }
+.ideal-lc-inductor-curve { stroke: #b391ff; }
+.ideal-lc-cursor { stroke: #edc879; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ideal-lc-capacitor-point { fill: #70d8c0; stroke: #e6fff8; stroke-width: 1.5; }
+.ideal-lc-inductor-point { fill: #b391ff; stroke: #f0eaff; stroke-width: 1.5; }
+.ideal-lc-legend-capacitor, .ideal-lc-legend-inductor { font: 600 11px 'DM Mono', monospace; }
+.ideal-lc-legend-capacitor { fill: #70d8c0; }
+.ideal-lc-legend-inductor { fill: #b391ff; }
+.senior-ideal-lc-readouts { display: grid; grid-template-columns: repeat(4, minmax(145px, 1fr)); gap: 8px; }
+.senior-ideal-lc-readouts > div { display: flex; min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid rgba(190,213,239,.1); border-radius: 9px; background: rgba(190,213,239,.035); }
+.senior-ideal-lc-readouts span { color: #95a8ba; font-size: 10px; }
+.senior-ideal-lc-readouts strong { color: #e7edf4; font: 600 12px 'DM Mono', monospace; }
+.senior-ideal-lc-note { max-width: 980px; margin: 8px auto 2px; color: #aabac8; font-size: 11px; line-height: 1.6; }
+@media (max-width: 600px) { .senior-ideal-lc-stage { padding-inline: 8px; } .senior-ideal-lc-readouts { grid-template-columns: repeat(2, minmax(145px, 1fr)); gap: 5px; } .senior-ideal-lc-readouts > div { min-height: 56px; padding: 7px; } .senior-ideal-lc-readouts span { font-size: 9px; } .senior-ideal-lc-readouts strong { font-size: 10px; } }

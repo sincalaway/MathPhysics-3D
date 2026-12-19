@@ -1911,6 +1911,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想串联 RL 电路的断电暂态 直流电路 · 电感断电暂态 高中（课程模块与教材版本待映射） 断开直流电源后，电阻与电感仍保持闭合回路；观察初始电流指数衰减、感应电动势维持原电流，以及电感磁能转为电阻焦耳热。 L\\frac{dI}{dt}+RI=0,\\quad \\tau=\\frac{L}{R},\\quad I(t)=I_0e^{-t/\\tau},\\quad V_R=RI,\\quad V_L=L\\frac{dI}{dt}=-RI,\\quad \\varepsilon_{\\mathrm{ind}}=-L\\frac{dI}{dt}=RI,\\quad U_L=\\frac12LI^2=U_0e^{-2t/\\tau},\\quad P_R=RI^2,\\quad Q_R=U_0-U_L physics 普通高中物理（课程模块与教材版本待映射） I₀ 断电前的稳态初始电流（沿续流方向取正） R 闭合放电回路的总电阻 L 理想电感 τ RL 时间常数 L/R t 电源切出后的模型时间 I、V_R、V_L、ε_ind 续流、电阻电压、被动参考电感端电压及感应电动势 U_L、Q_R 电感剩余磁场储能与电阻累计焦耳热 直流电路 RL 电路 断电暂态 自感 时间常数 指数衰减 焦耳热"
   },
   {
+    "id": "senior-ideal-lc-oscillation",
+    "title": "理想 LC 电路的电磁振荡",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁振荡 · 理想 LC 电路",
+    "formulaLatex": "L\\frac{d^2q}{dt^2}+\\frac{q}{C}=0,\\quad \\omega_0=\\frac{1}{\\sqrt{LC}},\\quad T=\\frac{2\\pi}{\\omega_0}=2\\pi\\sqrt{LC},\\quad q(t)=q_0\\cos(\\omega_0t),\\quad i(t)=\\frac{dq}{dt}=-\\omega_0q_0\\sin(\\omega_0t),\\quad U_C=\\frac{q^2}{2C},\\quad U_L=\\frac12Li^2,\\quad U_C+U_L=U_0=\\frac{q_0^2}{2C}",
+    "summary": "在无电阻、无外源的闭合理想串联 LC 电路中，从电容器初始带电且电流为零开始，观察电荷、电流和电场能/磁场能在一个周期内的振荡交换。",
+    "animationType": "senior-ideal-lc-oscillation-2d",
+    "searchText": "理想 LC 电路的电磁振荡 电磁振荡 · 理想 LC 电路 高中（课程模块与教材版本待映射） 在无电阻、无外源的闭合理想串联 LC 电路中，从电容器初始带电且电流为零开始，观察电荷、电流和电场能/磁场能在一个周期内的振荡交换。 L\\frac{d^2q}{dt^2}+\\frac{q}{C}=0,\\quad \\omega_0=\\frac{1}{\\sqrt{LC}},\\quad T=\\frac{2\\pi}{\\omega_0}=2\\pi\\sqrt{LC},\\quad q(t)=q_0\\cos(\\omega_0t),\\quad i(t)=\\frac{dq}{dt}=-\\omega_0q_0\\sin(\\omega_0t),\\quad U_C=\\frac{q^2}{2C},\\quad U_L=\\frac12Li^2,\\quad U_C+U_L=U_0=\\frac{q_0^2}{2C} physics 普通高中物理（课程模块与教材版本待映射） L、C 理想电感与电容 q₀ 初始电容电荷（所选正极板电荷） q、i 所选正极板电荷及流入该极板的参考电流 i=dq/dt ω₀ LC 固有角频率 1/√(LC) T、t 振荡周期与模型时间 U_C、U_L、U₀ 电容电场能、电感磁场能及守恒总能量 电磁振荡 LC 电路 简谐振动 电容储能 电感储能 能量守恒"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

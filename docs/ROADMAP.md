@@ -1,3 +1,9 @@
+## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
+
+新增高中物理专题 `senior-ideal-lc-oscillation` 与专属懒加载 SVG 动画，限定无电阻、无外源的理想闭合串联 LC 回路，初态为电容带电且电流为零。按流入所选正极板定义电流，展示 `Lq''+q/C=0`、`ω₀=1/√(LC)`、`T=2π/ω₀`、`q(t)=q₀cos(ω₀t)`、`i(t)=dq/dt=−ω₀q₀sin(ω₀t)`、`V_C+V_L=0` 及 `U_C=q²/(2C)`、`U_L=Li²/2`、`U_C+U_L=U₀=q₀²/(2C)`。进度 `p∈[0,1]` 映射一个周期内物理时间 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，得 `ω₀=10 rad/s、T≈0.628319 s、电流峰值0.2 A、U₀=0.04 J`；按正极板流入约定，`i(T/4)=−0.2 A`。明确排除电阻、阻尼、外源驱动、寄生参数及损耗。
+
+公式依据：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。运行时主题 **161** 条、高中物理 **32** 条，结构化索引 **161/161**；严格 TypeScript、索引检查与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **311 文件、1796/1796 通过**；LC 专项 Chromium **4/4**，根路径 Production 预览全站 Chromium **715/715**。首轮完整 Vitest 为 **1795/1796**，唯一失败是内容覆盖文档缺LC索引行，补齐并重跑全绿。独立审查发现播放期间实时读数每50ms更新且处于 `aria-live` 区域，已移除高频播报并增加组件断言；定向组件与覆盖测试 **9/9**。动画块 **9.73 kB**（gzip **3.04 kB**）；构建仍显示既有 Zod 注释提示及大于500 kB的3D分块警告。窄屏为桌面Chromium视口模拟，不等同真机/真实读屏；主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。所有代码批次完成前不执行 Turnstile、Cloudflare Pages Production 发布或线上核验。
+
 ## 已完成代码批次：理想变压器的匝数比与电压、电流关系（2026-12-19）
 
 新增高中物理专题 `senior-ideal-transformer` 与专属懒加载 SVG 动画。限定共享变化磁通的单相稳态正弦理想变压器和纯电阻负载，展示 `v_P=−N_P dΦ/dt`、`v_S=−N_S dΦ/dt`、`V_S,rms/V_P,rms=N_S/N_P`、`I_S,rms/I_P,rms=N_P/N_S`（RMS 电流大小比）以及理想条件下输入与负载平均有功功率相等。默认 `N_P=200、N_S=25、V_P=120 V RMS、R_L=12 Ω`，得 `V_S=15 V RMS、I_S=1.25 A RMS、I_P=0.15625 A RMS`，两侧平均有功功率均为 `18.75 W`。瞬时量按 `√2·RMS·sinφ` 显示，进度 `p` 映射 `φ=2πp` 而非物理时间、频率或周期；磁通箭头只示方向，示意线圈匝数不按参数比例。明确排除励磁、漏磁、绕组损耗、磁滞、涡流、饱和、相位差与其他非理想效应，模型电压不表示现实器件的安全等级或可实现性。
@@ -16,9 +22,9 @@
 
 公式依据：[OpenStax University Physics Volume 2 §14.4 RL Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits) 与 [OpenStax College Physics 2e §23.10 RL Circuits](https://openstax.org/books/college-physics-2e/pages/23-10-rl-circuits)。运行时主题 **160** 条、高中物理 **31** 条，结构化索引 **160/160**；严格 TypeScript、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **309 个文件、1776/1776 通过**；断电专题 Chromium **4/4**，根路径 Production 预览全站 Chromium **711/711**。曾因全站 Preview 未继承根路径环境变量导致无效失败，统一测试进程与 Preview 的 `VITE_BASE_PATH=/` 后全量复测通过。新动画块 **10.99 kB**（gzip **3.51 kB**）；构建保留既有 Zod 注释位置提示与 3D 大分块警告。窄屏为桌面视口模拟，不等同真实手机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。所有代码批次完成后再处理 Turnstile、Cloudflare Pages Production 发布与线上核验。
 
-## 下一候选小批：理想 LC 电路的电磁振荡
+## 下一候选小批：欠阻尼串联 RLC 电路的自由振荡
 
-拟仅研究无电阻理想 LC 闭合回路中的电容电场能与电感磁场能交换，展示 `q(t)=q₀cos(ω₀t+φ)`、`i(t)=−ω₀q₀sin(ω₀t+φ)`、`ω₀=1/√(LC)`、`T=2π/ω₀`，并以 `U=½q²/C+½Li²=常量` 检查能量守恒；默认初始带电电容且 `i(0)=0` 时 `φ=0`。不扩展到含电阻衰减、外加交流驱动、RLC 谐振、真实寄生参数或器件损耗。来源：[OpenStax University Physics Volume 2 §14.5](https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit)、[UCF OpenStax Pressbooks 同章镜像](https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/oscillations-in-an-lc-circuit/) 与 [OpenStax College Physics 2e §23.12](https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits)。
+仅研究无外源串联 RLC 电路的欠阻尼自然响应：`Lq''+Rq'+q/C=0`，`γ=R/(2L)`，`ω_d=√(1/(LC)−γ²)`，且 `1/(LC)>γ²`。在 `q(0)=Q₀、i(0)=q'(0)=0` 下使用满足初值的解 `q(t)=Q₀e^(−γt)[cos(ω_dt)+(γ/ω_d)sin(ω_dt)]`、`i(t)=−Q₀/(LCω_d)e^(−γt)sin(ω_dt)`；储能 `U_C=q²/(2C)`、`U_L=Li²/2`，电阻耗散满足 `d(U_C+U_L)/dt=−Ri²`，累计耗散 `E_R=U₀−U_C−U_L`。排除临界/过阻尼、外源驱动、非理想器件与寄生损耗。依据 [OpenStax University Physics Volume 2 §14.6 RLC Series Circuits](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)。
 
 ## 已完成代码批次：理想旋转线圈交流发电机的磁通与感应电动势（2026-12-19）
 
@@ -26,7 +32,7 @@
 
 最初专项暴露四分之三周期理论零磁通因浮点余数显示为 `−0.000000`；已按峰值容差钳为精确 0，并增加模型断言。高中物理计数由 27 增至 28，主题总数由 156 增至 157。严格 TypeScript、结构化索引检查（157/157）、根路径 Production 构建通过；完整 Vitest **304 文件、1726 项通过**；专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **699/699**。新动画块 **8.73 kB**（gzip **3.54 kB**）；构建仍提示既有 Zod 注释位置与长方体 3D 分块警告。窄屏为桌面视口模拟，不等同真机或读屏验收；主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待完成。按用户要求，代码批次继续完成后再进行 Turnstile、Cloudflare Pages Production 发布及线上核验。
 
-理想变压器、RL 通电暂态与 RL 断电暂态均已完成代码归档；下一候选为本文件顶部列出的理想 LC 电磁振荡。
+理想变压器、RL通电暂态、RL断电暂态与理想LC振荡均已完成代码归档；下一候选为本文件顶部列出的欠阻尼串联RLC自由振荡。
 
 ## 已完成代码批次：滑动导体棒的动生电动势与楞次定律（2026-12-19）
 
