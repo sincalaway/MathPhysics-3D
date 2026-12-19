@@ -13,6 +13,17 @@
 **2026-12-13 11:30 续查**：公开仓库仍为 `sincalaway/MathPhysics-3D`，默认分支 `main`，实查远端当时指向 `f8bf694e16a558f25406e3f2ef31851215f91d05`；对应 RC 本地构建的首页、入口 JS 和 RC 动画 JS SHA-256 与上一轮记录一致。当前环境直接请求正式站、Cloudflare API 与控制台均在 TLS 握手超时（curl 退出码 28）；项目页刷新仍未加载出部署列表。另一路独立网页提取显示正式首页仍为 153 个结构化专题、高中物理 24 个，不能当作本批部署记录或线上浏览器测试。尚未确认 RC Production 部署，正式域名与本批部署别名的 Chromium 专项及资源 HTTP/SHA-256/逐字节核验仍待完成。
 
 下一候选专题：光电效应，拟仅研究单色光照射单一金属的单光子能量收支、阈频/阈波长和反向截止电压，不延伸到光伏器件或多光子过程；此为待检索分阶段实现候选，并非已经实现。参考候选来源：[OpenStax College Physics 2e §29.2](https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect) 与 [OpenStax University Physics Volume 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)。
+
+## 理想 RC 电容放电（2026-12-20）
+
+电源断开后，固定理想 `R>0` 和 `C>0` 构成闭合回路，初始 `q(0)=Q₀=CV₀>0`。按充电参考方向写 KVL，`R dq/dt+q/C=0`，解得 `τ=RC`、`q=Q₀e^(−t/τ)`、`V_C=q/C=V₀e^(−t/τ)`。专题把沿实际放电方向定义为正，`I_d=−dq/dt=(V₀/R)e^(−t/τ)>0`，因此 `V_R=I_dR=V_C`；相对于按充电方向定义的电流，符号相反而物理量一致。
+
+储能 `U_C=q²/(2C)=½CV_C²=U₀e^(−2t/τ)`；电阻功率 `P_R=I_d²R=V_CI_d≥0`，所以 `dU_C/dt=−P_R`。积分得累计焦耳耗散 `E_R=∫₀ᵗP_Rdt=U₀−U_C=U₀(1−e^(−2t/τ))`，并满足 `U_C+E_R=U₀`。默认 `R=1000 Ω、C=0.001 F、V₀=10 V`，`τ=1 s、Q₀=0.01 C、I₀=0.01 A、U₀=0.05 J`。1τ 时电荷/电压/电流比例为 `e⁻¹`，储能比例为 `e⁻²`；5τ 时电荷比例仍为 `e⁻⁵≈0.006738`，储能比例仍为 `e⁻¹⁰≈0.0000454`，不是完全放电。
+
+教材核查：[OpenStax University Physics Volume 2 §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 给出放电回路 KVL、`τ=RC`、指数电荷解及按充电参考方向为负的电流；[UC Davis Physics LibreTexts §3.5](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits) 的放电小节推导 `−dQ/dt=Q/(RC)`、指数电流及储能变化率与电阻功率关系。正放电电流和能量守恒表达按所选方向改写/推得；自动化核查不替代教师学科审核，主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：严格 TypeScript、结构化索引 **165/165**、`VITE_BASE_PATH=/` 根路径 Production 构建通过；完整 Vitest **319 文件、1886/1886 通过**，RC 放电专题 Chromium **5/5**，全站根路径 Production 预览 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）；构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告。该专题的闭式表达与能量关系由来源方程及所声明方向推得，自动化通过不等于人工学科审核。
+
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
 新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。

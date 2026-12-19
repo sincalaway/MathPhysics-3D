@@ -15,6 +15,14 @@
 
 **Turnstile 检查（2026-12-20）**：此前已有登录会话直接进入账户主页，未触发挑战，不能据此确认验证通过。随后退出并重新登录，Cloudflare 登录页的 Turnstile 控件先显示 “Verifying…”，之后明确显示 **“Success!”**；提交登录后进入账户主页，确认安全验证成功且登录会话已恢复。
 
+## 理想 RC 电容放电专题（2026-12-20）
+
+新增高中物理专题 `senior-rc-discharging` 与专属懒加载 SVG 动画。模型限定电源断开后由理想电容、固定正电阻构成的闭合单回路，`τ=RC`，`q=Q₀e^(−t/τ)`、`V_C=V₀e^(−t/τ)`；把沿实际放电方向的电流定义为正，`I_d=−dq/dt=(V₀/R)e^(−t/τ)`，`V_R=I_dR=V_C`。电容储能 `U_C=U₀e^(−2t/τ)`，电阻功率 `P_R=I_d²R=V_CI_d`，满足 `dU_C/dt=−P_R`，累计耗散 `E_R=U₀−U_C`。动画进度映射 `0–5τ`，有限终点保留非零电荷和储能。默认 `R=1000 Ω、C=1 mF、V₀=10 V`，`τ=1 s、Q₀=10 mC、I₀=10 mA、U₀=50 mJ`；`1τ` 时 `U_C≈6.767 mJ、E_R≈43.233 mJ`，`5τ` 时电荷剩余约 `0.674%`、储能剩余约 `0.00454%`。依据 [OpenStax University Physics Volume 2 §10.5](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 和 [UC Davis Physics LibreTexts §3.5](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。专题保持 `draft`、`lastReviewed=null`；教材章节映射和人工学科审核待完成。
+
+本地验收：运行时专题 **165** 条、高中物理 **36** 条，结构化索引 **165/165**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **319 文件、1886/1886 通过**；RC 放电专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告；窄屏为桌面 Chromium 视口模拟，不等同真机或真实读屏验收。主题保持 `draft`、`lastReviewed=null`，中国教材映射和人工学科审核待完成。
+
+Cloudflare Pages Production 发布及线上专题核验待推送后执行。
+
 ## 已完成代码批次：理想 LC 电路的电磁振荡（2026-12-19）
 
 新增高中物理专题 `senior-ideal-lc-oscillation` 与专属懒加载 SVG 动画，限定无电阻、无外源的理想闭合串联 LC 回路，初态为电容带电且电流为零。按流入所选正极板定义电流，展示 `Lq''+q/C=0`、`ω₀=1/√(LC)`、`T=2π/ω₀`、`q(t)=q₀cos(ω₀t)`、`i(t)=dq/dt=−ω₀q₀sin(ω₀t)`、`V_C+V_L=0` 及 `U_C=q²/(2C)`、`U_L=Li²/2`、`U_C+U_L=U₀=q₀²/(2C)`。进度 `p∈[0,1]` 映射一个周期内物理时间 `t=pT`。默认 `L=2 H、C=0.005 F、q₀=0.02 C`，得 `ω₀=10 rad/s、T≈0.628319 s、电流峰值0.2 A、U₀=0.04 J`；按正极板流入约定，`i(T/4)=−0.2 A`。明确排除电阻、阻尼、外源驱动、寄生参数及损耗。

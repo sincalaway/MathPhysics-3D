@@ -69,12 +69,13 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const isExplanationAnimation = explanationAnimationTypes.has(topic.animationType);
   const isStaticCapacitor = topic.animationType === 'senior-parallel-plate-capacitor-energy-2d';
   const isRcCharging = topic.animationType === 'senior-rc-charging-2d';
+  const isRcDischarging = topic.animationType === 'senior-rc-discharging-2d';
   const isRlEnergizing = topic.animationType === 'senior-ideal-rl-energizing-2d';
   const isRlDischarging = topic.animationType === 'senior-ideal-rl-discharging-2d';
   const isIdealLcOscillation = topic.animationType === 'senior-ideal-lc-oscillation-2d';
   const isRlcOscillation = topic.animationType === 'senior-underdamped-series-rlc-oscillation-2d';
   const isCriticalOverdampedRlc = topic.animationType === 'senior-critical-overdamped-series-rlc-response-2d';
-  const isTimeConstantAnimation = isRcCharging || isRlEnergizing || isRlDischarging;
+  const isTimeConstantAnimation = isRcCharging || isRcDischarging || isRlEnergizing || isRlDischarging;
   const lcOscillationProgress = isIdealLcOscillation
     ? seniorIdealLcOscillationState(params.inductanceH ?? 2, params.capacitanceF ?? 0.005, params.initialChargeC ?? 0.02, progress)
     : null;
@@ -129,7 +130,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
       <div className="experiment-heading">
         <div>
           <span className="eyebrow"><span className="live-dot" /> INTERACTIVE MODEL</span>
-          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : isRlDischarging ? '0–5τ RL 断电演示' : isIdealLcOscillation ? '0–T 理想 LC 振荡演示' : isRlcOscillation ? '0–5Td 欠阻尼 RLC 自由振荡演示' : isCriticalOverdampedRlc ? '0–5τslow 临界/过阻尼 RLC 自由响应演示' : '动态演示'}</h2>
+          <h2 id="experiment-heading">{isStaticCapacitor ? '静态交互示意' : isRcCharging ? '0–5τ 充电演示' : isRcDischarging ? '0–5τ RC 放电演示' : isRlEnergizing ? '0–5τ RL 通电演示' : isRlDischarging ? '0–5τ RL 断电演示' : isIdealLcOscillation ? '0–T 理想 LC 振荡演示' : isRlcOscillation ? '0–5Td 欠阻尼 RLC 自由振荡演示' : isCriticalOverdampedRlc ? '0–5τslow 临界/过阻尼 RLC 自由响应演示' : '动态演示'}</h2>
         </div>
         {!isStaticCapacitor && <div className="quality-control" role="group" aria-label="画质">
           <Gauge size={15} aria-hidden="true" />

@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入三十五个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入三十六个代表主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -35,6 +35,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-transformer',
       'senior-ideal-rl-energizing',
       'senior-rc-charging',
+      'senior-rc-discharging',
       'senior-ideal-rl-discharging',
       'senior-ideal-lc-oscillation',
       'senior-underdamped-series-rlc-oscillation',
@@ -487,6 +488,36 @@ describe('受迫串联 RLC 正弦稳态与共振专题', () => {
     expect(topic?.relatedTopics).toContain('senior-underdamped-series-rlc-oscillation');
     expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['159.155', '0.666 A；−56.31°', '14.4']);
     expect(topic?.sources.some(({ url }) => url?.endsWith('/23-12-rlc-series-ac-circuits'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
+
+describe('理想 RC 电容放电专题', () => {
+  it('索引独立的放电模型、公式、能量转化、有效参数和教材来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-rc-discharging');
+    expect(topic).toBeDefined();
+    expect(topics).toContain(topic);
+    expect(topic?.animationType).toBe('senior-rc-discharging-2d');
+    expect(topic?.chapter).toBe('直流电路 · 电容器放电');
+    expect(topic?.formulaLatex).toContain(String.raw`q(t)=Q_0e^{-t/\tau}`);
+    expect(topic?.formulaLatex).toContain(String.raw`I_d=-\frac{dq}{dt}`);
+    expect(topic?.formulaLatex).toContain(String.raw`\frac{dU_C}{dt}=-P_R`);
+    expect(topic?.formulaLatex).toContain(String.raw`E_R=U_0-U_C`);
+    expect(topic?.conditions.join(' ')).toContain('无电源');
+    expect(topic?.conditions.join(' ')).toContain('电容正极板经电阻流向负极板的放电电流正方向');
+    expect(topic?.conditions.join(' ')).toContain('非零');
+    expect(topic?.parameters.map(({ key }) => key)).toEqual(['resistanceOhm', 'capacitanceF', 'initialVoltageV']);
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'resistanceOhm', min: 100, max: 10_000, initial: 1_000 }),
+      expect.objectContaining({ key: 'capacitanceF', min: 0.0001, max: 0.01, initial: 0.001 }),
+      expect.objectContaining({ key: 'initialVoltageV', min: 1, max: 24, initial: 10 }),
+    ]));
+    expect(topic?.relatedTopics).toContain('senior-rc-charging');
+    expect(topic?.examples[0].answer).toContain('43.233 mJ');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['1', '6.767 mJ；43.233 mJ', '0.006738；0.999955']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/10-5-rc-circuits'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.includes('phys.libretexts.org/Courses/University_of_California_Davis'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

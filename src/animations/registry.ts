@@ -150,6 +150,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-critical-overdamped-series-rlc-response-2d': lazy(() => import('./SeniorCriticalOverdampedSeriesRlcAnimation')),
   'senior-parallel-plate-capacitor-energy-2d': lazy(() => import('./SeniorParallelPlateCapacitorAnimation')),
   'senior-rc-charging-2d': lazy(() => import('./SeniorRcChargingAnimation')),
+  'senior-rc-discharging-2d': lazy(() => import('./SeniorRcDischargingAnimation')),
   'simple-harmonic-motion-2d': lazy(() => import('./SimpleHarmonicMotionAnimation')),
   'damped-harmonic-motion-2d': lazy(() => import('./DampedHarmonicMotionAnimation')),
   'simple-harmonic-energy-2d': lazy(() => import('./SimpleHarmonicEnergyAnimation')),

@@ -10,6 +10,16 @@
 
 **Production 与线上验收**：代码提交 `a233b1b5e92ced5ef33563bf93ad76c6b160eeec` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production 部署 `f66dc921-7045-42ba-89a6-9aa607c80d48` 状态 `success`，上传 **243** 个文件。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://f66dc921.mathphysics-3d.pages.dev 的本专题 Chromium 各 **6/6 通过**（单 worker、无重试、退出码 0）；两域名首页、入口、样式和专题动画共八个资源请求均 HTTP 200，且与构建的哈希和字节数一致。上传 ZIP 中 243 个文件与本地 `dist` 逐文件一致，ZIP SHA-256 `dc547f9aea9505b81dc577f6d030d453616019ade610f841987bf801078bc772`。直接上传元数据不证明源码提交，详细资源哈希见 `ROADMAP.md`；Turnstile 安全验证按顺序留到最后。
 
+## 理想 RC 电容放电（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-rc-discharging` | 理想 RC 电路的电容放电 | 高中物理 | `draft` |
+
+电源断开后，预充电电容由理想固定电阻构成闭合单回路放电：`τ=RC`、`q=Q₀e^(−t/τ)`、`V_C=V₀e^(−t/τ)`。放电电流定义为沿正极板经电阻流向负极板的正方向，故 `I_d=−dq/dt=(V₀/R)e^(−t/τ)>0`，并有 `V_R=I_dR=V_C`。储能 `U_C=U₀e^(−2t/τ)`，电阻功率 `P_R=I_d²R=V_CI_d`，满足 `dU_C/dt=−P_R`；累计焦耳耗散 `E_R=U₀−U_C`。动画进度映射 `0–5τ`，5τ 仍余约 0.674% 电荷和 0.00454% 储能，不能称作完全放电。默认 `R=1000 Ω、C=1 mF、V₀=10 V`，`τ=1 s、Q₀=10 mC、U₀=50 mJ`。依据 [OpenStax §10.5 RC Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits) 与 [UC Davis Physics LibreTexts §3.5 RC Circuits](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits)。专题保持 `draft`、`lastReviewed=null`；中国教材映射与人工学科审核待完成。
+
+**本地验收**：运行时专题 **165** 条、高中物理 **36** 条，结构化索引 **165/165**；严格 TypeScript、索引检查及 `VITE_BASE_PATH=/` 根路径 Production 构建通过。完整 Vitest **319 文件、1886/1886 通过**；RC 放电专题 Chromium **5/5**，根路径 Production 预览全站 Chromium **737/737**（3 workers、无重试）。新动画块 **9.34 kB**（gzip **3.24 kB**）。构建仍有既有 Zod 注释位置提示及 **891.51 kB** 3D 大分块警告；窄屏为桌面 Chromium 视口模拟，不等同真机或真实读屏验收。主题仍为 `draft`、`lastReviewed=null`，人工学科审核与中国教材章节映射待完成。
+
 ## 本地验收通过：理想 LC 电路的电磁振荡（2026-12-19；Production 暂缓至代码批次完成）
 
 | ID | 主题 | 学段 | 状态 |

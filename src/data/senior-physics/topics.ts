@@ -1499,7 +1499,7 @@ const seniorRcChargingTopic: Topic = {
     { id: 'senior-rc-charging-2', prompt: 'ε=10 V、R=1000 Ω 时，t=0 的初始电流是多少安？', answer: '0.01', explanation: '初始电容电压为零，I(0)=ε/R=10/1000=0.01 A。' },
     { id: 'senior-rc-charging-3', prompt: '5τ 时电容充电比例约是多少？请输入小数。', answer: '0.99326', explanation: 'q/(Cε)=Vc/ε=1−e⁻⁵≈0.99326，即约 99.326%，不是完全充满。' },
   ],
-  relatedTopics: ['senior-parallel-plate-capacitor-energy'], curriculumTags: ['直流电路', '电容器', 'RC 电路', '时间常数', '指数充电'],
+  relatedTopics: ['senior-parallel-plate-capacitor-energy', 'senior-rc-discharging'], curriculumTags: ['直流电路', '电容器', 'RC 电路', '时间常数', '指数充电'],
   textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
   sources: [
     { label: 'OpenStax《University Physics Volume 2》§10.5 RC Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits', note: '核对理想 RC 充电的时间常数、指数形式、电流和电容电压关系。' },
@@ -1507,7 +1507,54 @@ const seniorRcChargingTopic: Topic = {
     { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
   ], reviewStatus: 'draft', lastReviewed: null,
 };
+const seniorRcDischargingTopic: Topic = {
+  id: 'senior-rc-discharging', title: '理想 RC 电路的电容放电', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '直流电路 · 电容器放电',
+  formulaLatex: String.raw`\tau=RC,\quad q(t)=Q_0e^{-t/\tau}=CV_0e^{-t/\tau},\quad I_d=-\frac{dq}{dt}=\frac{Q_0}{RC}e^{-t/\tau}=\frac{V_0}{R}e^{-t/\tau},\quad V_C=\frac{q}{C}=V_0e^{-t/\tau}=I_dR,\quad U_C=\frac{q^2}{2C}=U_0e^{-2t/\tau},\quad P_R=I_d^2R=V_CI_d,\quad \frac{dU_C}{dt}=-P_R,\quad E_R=U_0-U_C=U_0(1-e^{-2t/\tau})`,
+  summary: '在断开电源后的理想单电阻、单电容闭合回路中，观察预充电电容的电荷、电压和正向放电电流如何指数衰减，以及电容储能如何转为电阻焦耳热。',
+  variables: [
+    { symbol: 'R', name: '固定纯电阻', unit: 'Ω；R>0' }, { symbol: 'C', name: '理想电容', unit: 'F；C>0' },
+    { symbol: 'Q₀、V₀', name: '初始正极板电荷与初始电压', unit: 'C、V；Q₀>0，V₀=Q₀/C' },
+    { symbol: 'τ', name: '时间常数 RC', unit: 's' }, { symbol: 't', name: '闭合放电回路后的物理时间', unit: 's；0≤t≤5τ' },
+    { symbol: 'q、Vc、Id', name: '正极板电荷、电容电压、沿放电方向为正的电流', unit: 'C、V、A' },
+    { symbol: 'Uc、Pr、Er', name: '电容储能、电阻功率、累计电阻耗散能量', unit: 'J、W、J' },
+  ],
+  conditions: [
+    '电容在 t=0 前已充至 Q₀>0、V₀=Q₀/C>0；断开电源后，仅由固定纯电阻 R>0 与理想电容 C>0 构成闭合放电单回路，无电源。',
+    'τ=RC；progress∈[0,1] 映射物理时间 t=5τ·progress。q/Q₀=Vc/V₀=Id/I₀=e^(−t/τ)；在 5τ 处仍保留 e^(−5)≈0.6738% 的初始电荷与电压，并非完全放电。',
+    'Id 定义为由电容正极板经电阻流向负极板的放电电流正方向，Id=−dq/dt=(V₀/R)e^(−t/τ)>0；电阻压降与电容电压幅值相等，Vc=IdR。',
+    'Uc=q²/(2C)=U₀e^(−2t/τ)，Pr=Id²R=VcId≥0，dUc/dt=−Pr；电阻从 t=0 到当前时刻的累计耗散 Er=U₀−Uc=U₀(1−e^(−2t/τ))。5τ 时约 99.9955% 的初始储能已耗散，但储能仍非零。',
+    '不模拟电源接入、开关瞬态、漏电、非理想电阻/电容、寄生参数、温升或复杂串并联网络；图形为回路和归一化曲线示意。',
+  ],
+  derivation: [
+    '按充电参考电流方向列 KVL：IR+q/C=0，且 I=dq/dt，得到 R·dq/dt+q/C=0。令 τ=RC 并用 q(0)=Q₀，解得 q(t)=Q₀e^(−t/τ)。',
+    '改以从电容正极经电阻至负极的实际放电方向为正，Id=−dq/dt=Q₀/(RC)e^(−t/τ)；由 V₀=Q₀/C 与 Vc=q/C 得 Id=(V₀/R)e^(−t/τ)、Vc=V₀e^(−t/τ)=IdR。',
+    'Uc=q²/(2C)=U₀e^(−2t/τ)；电阻功率 Pr=Id²R=VcId，故 dUc/dt=−Pr。由能量守恒，累计焦耳热 Er=U₀−Uc。',
+  ],
+  parameters: [
+    { key: 'resistanceOhm', label: '电阻 R', min: 100, max: 10000, step: 100, initial: 1000, unit: 'Ω' },
+    { key: 'capacitanceF', label: '电容 C', min: 0.0001, max: 0.01, step: 0.0001, initial: 0.001, unit: 'F' },
+    { key: 'initialVoltageV', label: '初始电压 V₀', min: 1, max: 24, step: 1, initial: 10, unit: 'V' },
+  ],
+  animationType: 'senior-rc-discharging-2d', difficulty: '基础',
+  examples: [{ prompt: 'R=1000 Ω、C=0.001 F、V₀=10 V 时，求 τ、初始电荷和能量，以及 1τ 时的 q、Id、Uc、Er。', answer: 'τ=1 s；Q₀=10 mC；U₀=50 mJ；1τ 时 q=3.679 mC、Id=3.679 mA、Uc=6.767 mJ、Er=43.233 mJ', explanation: 'Q₀=CV₀=0.010 C，U₀=CV₀²/2=0.050 J，τ=RC=1 s。t=τ 时 q/Q₀=Vc/V₀=Id/I₀=e⁻¹，储能比例为 e⁻²，因此 Uc=50e⁻² mJ，Er=50(1−e⁻²) mJ。' }],
+  exercises: [
+    { id: 'senior-rc-discharging-1', prompt: 'R=1000 Ω、C=0.001 F 时，理想 RC 放电的时间常数 τ 是多少秒？', answer: '1', explanation: 'τ=RC=1000×0.001=1 s。' },
+    { id: 'senior-rc-discharging-2', prompt: '初始储能为 50 mJ 的电容放电到 1τ 时，Uc 与累计 Er 分别是多少？', answer: '6.767 mJ；43.233 mJ', explanation: 'Uc=U₀e⁻²=50e⁻²≈6.767 mJ，Er=U₀−Uc≈43.233 mJ，两者之和为 50 mJ。' },
+    { id: 'senior-rc-discharging-3', prompt: '放电到 5τ 时，电荷剩余比例与累计能量耗散比例分别约为多少？', answer: '0.006738；0.999955', explanation: 'q/Q₀=e⁻⁵≈0.006738；Er/U₀=1−e⁻¹⁰≈0.9999546。有限的 5τ 仍有非零电荷和储能。' },
+  ],
+  relatedTopics: ['senior-rc-charging', 'senior-parallel-plate-capacitor-energy', 'senior-ideal-rl-discharging'],
+  curriculumTags: ['直流电路', '电容器', 'RC 电路', '时间常数', '指数衰减', '电容储能', '焦耳热'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    { label: 'OpenStax《University Physics Volume 2》§10.5 RC Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits', note: '§10.5 放电部分核对 KVL、τ=RC、电荷指数衰减及按充电参考方向定义的负电流；本专题把实际放电方向定义为正，并据此改写电流符号。' },
+    { label: 'Physics LibreTexts《RC Circuits》§3.5', url: 'https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9C__Electricity_and_Magnetism/3%3A_Direct_Current_Circuits/3.5%3A_RC_Circuits', note: '“A Discharging Capacitor”推导 −dQ/dt=Q/(RC)、指数电荷与电流，并逐式说明储能变化率与电阻功率相等。' },
+    { label: '教育部：普通高中课程方案和学科课程标准（2017年版2020年修订）印发通知', url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html', note: '课程版本记录；本专题教材章节映射尚未完成人工审核。' },
+  ], reviewStatus: 'draft', lastReviewed: null,
+};
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorIdealRlDischargingTopic));
 

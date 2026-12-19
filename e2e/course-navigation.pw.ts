@@ -30,6 +30,19 @@ test('三级课程目录可从学段学科进入章节与专题详情', async ({
   await expect(menu).not.toHaveAttribute('open');
 });
 
+test('RC 放电专题归入高中物理的电容器放电章节', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.locator('.course-catalog-menu');
+  await menu.getByText('课程目录', { exact: true }).click();
+  await menu.getByText('高中物理', { exact: true }).click();
+  await menu.getByText('直流电路 · 电容器放电', { exact: true }).click();
+  await menu.getByRole('link', { name: '理想 RC 电路的电容放电' }).click();
+
+  await expect(page).toHaveURL(/#\/topic\/senior-rc-discharging$/);
+  await expect(page.getByRole('heading', { name: '理想 RC 电路的电容放电', level: 1 })).toBeVisible();
+  await expect(menu).not.toHaveAttribute('open');
+});
+
 test('详情页打开目录时定位当前课程并展开完整三级路径', async ({ page }) => {
   await page.goto('/#/topic/senior-rc-charging');
   await expect(page.getByRole('heading', { name: '理想 RC 电路的电容充电', level: 1 })).toBeVisible();

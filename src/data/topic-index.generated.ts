@@ -1899,6 +1899,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想 RC 电路的电容充电 直流电路 · 电容器充电 高中（课程模块与教材版本待映射） 在固定正直流电源、单电阻和单电容的理想串联 RC 电路中，观察从零初始电荷开始的充电瞬态。 \\tau=RC,\\quad q=C\\varepsilon(1-e^{-t/\\tau}),\\quad V_C=\\varepsilon(1-e^{-t/\\tau}),\\quad I=\\frac{\\varepsilon}{R}e^{-t/\\tau},\\quad V_R=\\varepsilon e^{-t/\\tau},\\quad V_C+V_R=\\varepsilon physics 普通高中物理（课程模块与教材版本待映射） ε 固定正直流电源电动势 R 串联电阻 C 电容 τ 时间常数 RC t 接通后的物理时间 q、Vc、I、Vr 电容电荷、电压、电流和电阻电压 直流电路 电容器 RC 电路 时间常数 指数充电"
   },
   {
+    "id": "senior-rc-discharging",
+    "title": "理想 RC 电路的电容放电",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "直流电路 · 电容器放电",
+    "formulaLatex": "\\tau=RC,\\quad q(t)=Q_0e^{-t/\\tau}=CV_0e^{-t/\\tau},\\quad I_d=-\\frac{dq}{dt}=\\frac{Q_0}{RC}e^{-t/\\tau}=\\frac{V_0}{R}e^{-t/\\tau},\\quad V_C=\\frac{q}{C}=V_0e^{-t/\\tau}=I_dR,\\quad U_C=\\frac{q^2}{2C}=U_0e^{-2t/\\tau},\\quad P_R=I_d^2R=V_CI_d,\\quad \\frac{dU_C}{dt}=-P_R,\\quad E_R=U_0-U_C=U_0(1-e^{-2t/\\tau})",
+    "summary": "在断开电源后的理想单电阻、单电容闭合回路中，观察预充电电容的电荷、电压和正向放电电流如何指数衰减，以及电容储能如何转为电阻焦耳热。",
+    "animationType": "senior-rc-discharging-2d",
+    "searchText": "理想 RC 电路的电容放电 直流电路 · 电容器放电 高中（课程模块与教材版本待映射） 在断开电源后的理想单电阻、单电容闭合回路中，观察预充电电容的电荷、电压和正向放电电流如何指数衰减，以及电容储能如何转为电阻焦耳热。 \\tau=RC,\\quad q(t)=Q_0e^{-t/\\tau}=CV_0e^{-t/\\tau},\\quad I_d=-\\frac{dq}{dt}=\\frac{Q_0}{RC}e^{-t/\\tau}=\\frac{V_0}{R}e^{-t/\\tau},\\quad V_C=\\frac{q}{C}=V_0e^{-t/\\tau}=I_dR,\\quad U_C=\\frac{q^2}{2C}=U_0e^{-2t/\\tau},\\quad P_R=I_d^2R=V_CI_d,\\quad \\frac{dU_C}{dt}=-P_R,\\quad E_R=U_0-U_C=U_0(1-e^{-2t/\\tau}) physics 普通高中物理（课程模块与教材版本待映射） R 固定纯电阻 C 理想电容 Q₀、V₀ 初始正极板电荷与初始电压 τ 时间常数 RC t 闭合放电回路后的物理时间 q、Vc、Id 正极板电荷、电容电压、沿放电方向为正的电流 Uc、Pr、Er 电容储能、电阻功率、累计电阻耗散能量 直流电路 电容器 RC 电路 时间常数 指数衰减 电容储能 焦耳热"
+  },
+  {
     "id": "senior-ideal-rl-discharging",
     "title": "理想串联 RL 电路的断电暂态",
     "subject": "physics",
