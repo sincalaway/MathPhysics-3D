@@ -11,6 +11,14 @@
 - `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
 - `assets/SeniorVacuumPlaneWaveAnimation-Bh4txZWj.js`：`36843e923e188c8197e1fee1eb06d07c14aa73c32856d618ce2d63f029d2a153`
 
+## 理想气体压强的微观解释与方均根速率（2026-12-20）
+
+新增高中物理专题 `senior-ideal-gas-pressure-rms-speed`，关联既有理想气体状态方程主题，配独立懒加载分子碰壁 SVG 动画。依据各向同性统计平均展示 `pV=(1/3)Nm⟨v²⟩`、`p=(1/3)ρv_rms²`、`v_rms=√(3k_BT/m)=√(3RT/M)` 与单分子平均平动动能 `⟨K_trans⟩=(3/2)k_BT`。明确 `v_rms` 不等于平均速率或最概然速率；`M` 必须用 kg/mol，`T` 用 K、`V` 用 m³、`p` 为绝对压强。NIST 2022 CODATA 精确值 `k_B=1.380649×10⁻²³ J/K`、`N_A=6.02214076×10²³ mol⁻¹`，故 `R=N_Ak_B=8.31446261815324 J/(mol·K)`。
+
+默认 `n=0.50 mol、T=300 K、M=28.0 g/mol、V=10.0 L`（氮气摩尔质量近似），`v_rms≈516.962846 m/s`、`ρ=1.400 kg/m³`；两种公式所得压强均为 `124.716939 kPa`，单分子平均平动动能 `6.2129205×10⁻²¹ J`。动画中的有限粒子、箭头、容器尺度及反射位置只用于讲解，不代表真实速度分布、碰撞频率或精确测压；播放进度不代表物理时间。来源：[OpenStax University Physics Volume 2 §2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)、[OpenStax College Physics 2e §13.4](https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature)、[NIST Boltzmann constant](https://physics.nist.gov/cgi-bin/cuu/Value?k)、[NIST Avogadro constant](https://physics.nist.gov/cgi-bin/cuu/Value?na)。专题保持 `draft`、`lastReviewed=null`，教材模块映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **341 文件、2026/2026**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **795/795**（4 workers）；严格 TypeScript、结构化索引 **177/177**、索引检查及根路径 Production 构建全部通过。专属动画块 **7,921 B**（gzip **3,308 B**）。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 新增高中物理专题 `senior-ideal-gas-state-equation` 和专属懒加载双态活塞动画。限定封闭系统中物质的量不变的理想气体：`pV=Nk_B T=nRT`、`R=N_Ak_B`，比较两态时 `p₁V₁/T₁=p₂V₂/T₂`。压强用绝对压强，温度用 K，升数先换算为 m³；理想模型忽略分子自身体积和分子间作用，通常适用于低密度、远离液化条件的气体。默认 `n=0.50 mol`，参考态 `300 K、10 L`，目标态 `450 K、15 L`，两态 `p≈124.716939 kPa`、`pV/T=nR≈4.157231309 J/K`。播放进度只在两个状态参数间插值，不表示真实热力学过程或物理时间。公式与近似条件依据 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 和 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。

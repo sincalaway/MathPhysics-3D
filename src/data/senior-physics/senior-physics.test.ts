@@ -52,6 +52,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-vacuum-plane-wave',
       'senior-transverse-string-traveling-wave',
       'senior-ideal-gas-state-equation',
+      'senior-ideal-gas-pressure-rms-speed',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -701,6 +702,32 @@ describe('康普顿散射专题', () => {
   });
 });
 
+
+describe('理想气体压强的微观解释与方均根速率专题', () => {
+  it('记录动理论压强、速率定义、单位条件与可靠来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-gas-pressure-rms-speed');
+    expect(topic?.animationType).toBe('senior-ideal-gas-pressure-rms-speed-2d');
+    expect(topic?.formulaLatex).toContain(String.raw`pV=\frac13Nm\langle v^2\rangle`);
+    expect(topic?.formulaLatex).toContain(String.raw`v_{\mathrm{rms}}=\sqrt{\langle v^2\rangle}`);
+    expect(topic?.conditions.join(' ')).toContain('各向同性');
+    expect(topic?.conditions.join(' ')).toContain('不是平均速率或最概然速率');
+    expect(topic?.conditions.join(' ')).toContain('M 必须以 kg/mol 代入');
+    expect(topic?.conditions.join(' ')).toContain('不代表 Maxwell 速率分布');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'temperatureK', min: 200, max: 600, initial: 300, unit: 'K' }),
+      expect.objectContaining({ key: 'molarMassGPerMol', min: 2, max: 44, initial: 28, unit: 'g/mol' }),
+      expect.objectContaining({ key: 'volumeL', min: 6, max: 20, initial: 10, unit: 'L' }),
+    ]));
+    expect(topic?.examples[0].answer).toContain('516.963 m/s');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['483.574', '0.50', '124.717']);
+    expect(topic?.relatedTopics).toContain('senior-ideal-gas-state-equation');
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/2-2-pressure-temperature-and-rms-speed'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url === 'https://physics.nist.gov/cgi-bin/cuu/Value?k')).toBe(true);
+    expect(topic?.sources.some(({ url }) => url === 'https://physics.nist.gov/cgi-bin/cuu/Value?na')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+});
 
 describe('理想气体状态方程与状态变化专题', () => {
   it('记录固定物质的量的两态方程、单位边界和教材来源', () => {

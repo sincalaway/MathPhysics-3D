@@ -2103,6 +2103,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想气体状态方程与状态变化 热学 · 气体实验定律与理想气体 高中（课程模块与教材版本待映射） 在固定气体物质的量下，对比参考态与目标态的温度、体积和绝对压强，观察 pV/T=nR 如何约束状态变化。 pV=Nk_{\\mathrm B}T=nRT,\\quad R=N_{\\mathrm A}k_{\\mathrm B},\\quad n=\\mathrm{const}:\\ \\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2} physics 普通高中物理（课程模块与教材版本待映射） p 绝对压强（不是表压） V 气体体积 N、n 分子数、物质的量 T 热力学温度 k_B、R 玻尔兹曼常量、摩尔气体常量 热学 热力学 理想气体 状态方程 绝对压强 热力学温度"
   },
   {
+    "id": "senior-ideal-gas-pressure-rms-speed",
+    "title": "理想气体压强的微观解释与方均根速率",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 气体分子动理论",
+    "formulaLatex": "pV=\\frac13Nm\\langle v^2\\rangle,\\quad p=\\frac13\\rho v_{\\mathrm{rms}}^2,\\quad v_{\\mathrm{rms}}=\\sqrt{\\langle v^2\\rangle}=\\sqrt{\\frac{3k_{\\mathrm B}T}{m}}=\\sqrt{\\frac{3RT}{M}},\\quad \\langle K_{\\mathrm{trans}}\\rangle=\\frac32k_{\\mathrm B}T",
+    "summary": "从分子与器壁的弹性碰撞出发，经各向同性统计平均得到气体压强，并联系方均根速率、温度和单分子的平均平动动能。",
+    "animationType": "senior-ideal-gas-pressure-rms-speed-2d",
+    "searchText": "理想气体压强的微观解释与方均根速率 热学 · 气体分子动理论 高中（课程模块与教材版本待映射） 从分子与器壁的弹性碰撞出发，经各向同性统计平均得到气体压强，并联系方均根速率、温度和单分子的平均平动动能。 pV=\\frac13Nm\\langle v^2\\rangle,\\quad p=\\frac13\\rho v_{\\mathrm{rms}}^2,\\quad v_{\\mathrm{rms}}=\\sqrt{\\langle v^2\\rangle}=\\sqrt{\\frac{3k_{\\mathrm B}T}{m}}=\\sqrt{\\frac{3RT}{M}},\\quad \\langle K_{\\mathrm{trans}}\\rangle=\\frac32k_{\\mathrm B}T physics 普通高中物理（课程模块与教材版本待映射） p 绝对压强 V 气体体积 N、n 分子数、物质的量 m、M 单个分子质量、摩尔质量 v_rms 方均根速率 √⟨v²⟩ ρ 气体质量密度 Nm/V T 热力学温度 k_B、R、N_A 玻尔兹曼常量、摩尔气体常量、阿伏伽德罗常量 热学 分子动理论 理想气体 气体压强 方均根速率 平均平动动能"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

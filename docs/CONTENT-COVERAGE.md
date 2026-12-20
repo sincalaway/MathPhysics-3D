@@ -6,6 +6,16 @@
 
 限定理想均匀绷紧弦上的小振幅、小斜率正弦横波：`y=A sin(kx−sωt)`，波形相速 `v_ph=sω/k`，固定空间坐标处质点横向速度 `v_y=−sAω cosθ`，且 `|v_ph|=λf=√(T/μ)`。默认 `A=0.010 m、λ=1.00 m、f=2.00 Hz、μ=0.005 kg/m`，故波速大小 `2.00 m/s`、张力 `0.020 N`。明确区分波形传播速度和弦质点速度；观察坐标 `x=λ` 不是固定端，进度演示一个周期而不代表实际时间尺度。依据 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
+## 理想气体压强的微观解释与方均根速率（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-gas-pressure-rms-speed` | 理想气体压强的微观解释与方均根速率 | 高中物理 | `draft` |
+
+理想气体的分子与器壁作弹性碰撞，利用各向同性统计平均得到 `pV=(1/3)Nm⟨v²⟩` 和 `p=(1/3)ρv_rms²`；联立 `pV=Nk_BT=nRT` 得 `v_rms=√(3k_BT/m)=√(3RT/M)`、`⟨K_trans⟩=3k_BT/2`。方均根速率不等于平均速率或最概然速率；摩尔质量以 g/mol 输入后换成 kg/mol，体积 L 换成 m³。默认 `n=0.50 mol、T=300 K、M=28.0 g/mol、V=10.0 L`，`v_rms≈516.963 m/s`、`ρ=1.400 kg/m³`，微观和宏观压强均约 `124.716939 kPa`，单分子平均平动动能 `6.2129205×10⁻²¹ J`。来源：[OpenStax University Physics Volume 2 §2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)、[OpenStax College Physics 2e §13.4](https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature)、[NIST Boltzmann constant](https://physics.nist.gov/cgi-bin/cuu/Value?k)、[NIST Avogadro constant](https://physics.nist.gov/cgi-bin/cuu/Value?na)。动画有限粒子与箭头只是示意，非真实速度分布或压强测量；专题保持 `draft`、`lastReviewed=null`，教材模块映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **341 文件、2026/2026**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **795/795**；严格 TypeScript、结构化索引 **177/177**、索引检查和根路径 Production 构建通过。动画块 **7,921 B**（gzip **3,308 B**）。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

@@ -2040,3 +2040,55 @@ const idealGasStateEquationTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(idealGasStateEquationTopic));
+
+const idealGasPressureRmsSpeedTopic: Topic = {
+  id: 'senior-ideal-gas-pressure-rms-speed', title: '理想气体压强的微观解释与方均根速率', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 气体分子动理论',
+  formulaLatex: String.raw`pV=\frac13Nm\langle v^2\rangle,\quad p=\frac13\rho v_{\mathrm{rms}}^2,\quad v_{\mathrm{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3k_{\mathrm B}T}{m}}=\sqrt{\frac{3RT}{M}},\quad \langle K_{\mathrm{trans}}\rangle=\frac32k_{\mathrm B}T`,
+  summary: '从分子与器壁的弹性碰撞出发，经各向同性统计平均得到气体压强，并联系方均根速率、温度和单分子的平均平动动能。',
+  variables: [
+    { symbol: 'p', name: '绝对压强', unit: 'Pa' },
+    { symbol: 'V', name: '气体体积', unit: 'm³' },
+    { symbol: 'N、n', name: '分子数、物质的量', unit: '个、mol' },
+    { symbol: 'm、M', name: '单个分子质量、摩尔质量', unit: 'kg、kg/mol' },
+    { symbol: 'v_rms', name: '方均根速率 √⟨v²⟩', unit: 'm/s' },
+    { symbol: 'ρ', name: '气体质量密度 Nm/V', unit: 'kg/m³' },
+    { symbol: 'T', name: '热力学温度', unit: 'K' },
+    { symbol: 'k_B、R、N_A', name: '玻尔兹曼常量、摩尔气体常量、阿伏伽德罗常量', unit: 'J/K、J/(mol·K)、mol⁻¹' },
+  ],
+  conditions: [
+    '理想气体中分子数足够大，分子作无规则且各向同性运动；分子尺寸和分子间作用可忽略，分子与容器壁及彼此碰撞近似弹性。压强是大量碰撞的统计平均。',
+    '由各向同性有 ⟨vₓ²⟩=⟨vᵧ²⟩=⟨v_z²⟩=⟨v²⟩/3；这里 m 是单个分子质量，M 是摩尔质量，二者不可混用。使用 M 形式时 M 必须以 kg/mol 代入；界面 g/mol 除以 1000。',
+    'v_rms=√⟨v²⟩ 是方均根速率，不是平均速率或最概然速率；平衡态平均速度矢量可为零，但 v_rms 与平均平动动能仍为正。⟨K_trans⟩=3k_BT/2 指平动动能，不代表任意分子总内能。',
+    '压强使用绝对压强，温度使用 K，体积使用 m³。模型固定 n=0.50 mol；滑块体积以 L 输入后换算为 m³。',
+    '示意粒子数量、尺寸、间距和速度箭头不按真实尺度绘制；视觉上的少量碰撞不用于测量精确宏观压强，也不代表 Maxwell 速率分布。进度只用于展示往返反射，不代表真实时间或碰撞频率。',
+  ],
+  derivation: [
+    '单个分子与刚性壁弹性碰撞时，法向速度分量反向，分子法向动量变化量大小为 2m|vₓ|；大量分子的动量通量给出壁面对气体的平均压强。',
+    '把各分子的 vₓ² 求平均，并用各向同性关系 ⟨vₓ²⟩=⟨v²⟩/3，可得 pV=(1/3)Nm⟨v²⟩。定义 v_rms=√⟨v²⟩、ρ=Nm/V，即 p=(1/3)ρv_rms²。',
+    '联立 pV=Nk_BT=nRT，得到 (1/2)m v_rms²=(3/2)k_BT。再用 m=M/N_A、R=N_Ak_B，得 v_rms=√(3k_BT/m)=√(3RT/M)。',
+    '模型输入 M 时先把 g/mol 除以 1000 转为 kg/mol；输入 V 时把 L 除以 1000 转为 m³。分别计算 p=(1/3)ρv_rms² 与 p=nRT/V，用两者一致性校核数值。',
+  ],
+  parameters: [
+    { key: 'temperatureK', label: '温度 T', min: 200, max: 600, step: 25, initial: 300, unit: 'K' },
+    { key: 'molarMassGPerMol', label: '摩尔质量 M', min: 2, max: 44, step: 1, initial: 28, unit: 'g/mol' },
+    { key: 'volumeL', label: '体积 V', min: 6, max: 20, step: 1, initial: 10, unit: 'L' },
+  ],
+  animationType: 'senior-ideal-gas-pressure-rms-speed-2d', difficulty: '基础',
+  examples: [{ prompt: 'T=300 K、M=28.0 g/mol、n=0.50 mol、V=10.0 L 的理想气体，求 v_rms 与单分子的平均平动动能。', answer: '516.963 m/s；6.213×10⁻²¹ J', explanation: '先换算 M=0.0280 kg/mol、V=0.0100 m³。v_rms=√(3RT/M)=√(3×8.31446261815324×300/0.0280)≈516.963 m/s；⟨K_trans⟩=3k_BT/2=3×1.380649×10⁻²³×300/2≈6.213×10⁻²¹ J。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-pressure-rms-speed-1', prompt: 'T=300 K、M=32.0 g/mol 时，理想气体分子的 v_rms 是多少 m/s？保留三位小数，只输入数值。', answer: '483.574', explanation: 'M=0.0320 kg/mol；v_rms=√(3RT/M)=√(3×8.31446261815324×300/0.0320)≈483.574 m/s。' },
+    { id: 'senior-ideal-gas-pressure-rms-speed-2', prompt: '温度不变，若摩尔质量从 28.0 g/mol 增至 112 g/mol，v_rms 与原值之比是多少？保留两位小数，只输入数值。', answer: '0.50', explanation: 'v_rms∝1/√M，因此速率比=√(28.0/112)=0.50。' },
+    { id: 'senior-ideal-gas-pressure-rms-speed-3', prompt: 'n=0.50 mol、T=300 K、M=28.0 g/mol、V=10.0 L 时，用 p=⅓ρv_rms² 求压强，答案是多少 kPa？保留三位小数，只输入数值。', answer: '124.717', explanation: 'ρ=nM/V=0.50×0.0280/0.0100=1.400 kg/m³；v_rms≈516.963 m/s。p=ρv_rms²/3≈124716.939 Pa=124.717 kPa，与 nRT/V 一致。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-state-equation'], curriculumTags: ['热学', '分子动理论', '理想气体', '气体压强', '方均根速率', '平均平动动能'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§2.2 Pressure, Temperature, and RMS Speed', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed', note: '核对由壁面碰撞与各向同性统计得到 pV=(1/3)Nm⟨v²⟩、平均平动动能和 v_rms 的分子质量/摩尔质量形式。' },
+    { label: 'OpenStax《College Physics 2e》§13.4 Kinetic Theory: Atomic and Molecular Explanation of Pressure and Temperature', url: 'https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature', note: '交叉核验分子碰撞形成平均压强、动能与绝对温度的关系，并区分方均根速率与速率分布中的其他特征速率。' },
+    { label: 'OpenStax《College Physics 2e》§13.3 The Ideal Gas Law', url: 'https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law', note: '与微观推导联立的宏观理想气体状态方程 pV=nRT。' },
+    { label: 'NIST 2022 CODATA：Boltzmann constant', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?k', note: '玻尔兹曼常量 k_B=1.380649×10⁻²³ J/K，为 SI 精确值。' },
+    { label: 'NIST 2022 CODATA：Avogadro constant', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?na', note: '阿伏伽德罗常量 N_A=6.02214076×10²³ mol⁻¹，为 SI 精确值；R=N_Ak_B。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasPressureRmsSpeedTopic));

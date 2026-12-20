@@ -189,6 +189,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'senior-vacuum-plane-wave-2d': Zap,
   'senior-transverse-string-traveling-wave-2d': Waypoints,
   'senior-ideal-gas-state-equation-2d': Thermometer,
+  'senior-ideal-gas-pressure-rms-speed-2d': Thermometer,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -351,6 +352,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-vacuum-plane-wave-2d': '真空正弦平面电磁波传播与 E×B 方向',
   'senior-transverse-string-traveling-wave-2d': '均匀弦横向正弦行波与质点振动',
   'senior-ideal-gas-state-equation-2d': '理想气体活塞两态比较与状态方程',
+  'senior-ideal-gas-pressure-rms-speed-2d': '理想气体分子碰壁、压强与方均根速率',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'senior-rc-discharging-2d': '理想 RC 电路电容放电',

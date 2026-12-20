@@ -8,6 +8,16 @@
 
 **Production 与线上验收**：公开 `main` 源码提交 `78ea6c21f970d40b62d6b47122a556894b7ab83e`；Cloudflare Pages Production/main 部署 `c3e7fa40-9c6d-4cef-94ae-603ff807e771`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名 [c3e7fa40.mathphysics-3d.pages.dev](https://c3e7fa40.mathphysics-3d.pages.dev) 的专题 Chromium 各 **3/3**；入口、样式、专题动画及首页共 **8/8** 次 GET 返回 200，且与 `dist` 逐字节一致。完整资源哈希见 `ROADMAP.md`。
 
+## 理想气体压强的微观解释与方均根速率（2026-12-20）
+
+理想气体分子以随机、各向同性运动撞击刚性器壁；一次弹性碰撞的法向动量变化量大小为 `2m|vₓ|`。对大量分子取统计平均，并使用 `⟨vₓ²⟩=⟨v²⟩/3`，得到 `pV=(1/3)Nm⟨v²⟩`。定义 `v_rms=√⟨v²⟩`、`ρ=Nm/V`，则 `p=(1/3)ρv_rms²`。联立宏观状态式 `pV=Nk_BT=nRT`，有 `⟨K_trans⟩=(1/2)m⟨v²⟩=(3/2)k_BT`，并由 `m=M/N_A`、`R=N_Ak_B` 得 `v_rms=√(3k_BT/m)=√(3RT/M)`。
+
+输入摩尔质量由 `28.0 g/mol` 换算为 `0.0280 kg/mol`，体积由 `10.0 L` 换算为 `0.0100 m³`。默认 `n=0.50 mol、T=300 K`：`v_rms=516.962846 m/s`，`ρ=nM/V=1.400 kg/m³`，`p_kinetic=(1/3)ρv_rms²=124716.939272 Pa`，`p_ideal=nRT/V=124716.939272 Pa`，二者在浮点误差内一致；`⟨K_trans⟩=6.2129205×10⁻²¹ J/分子`。这里 `v_rms` 不是平均速率或最概然速率；平均速度矢量可为零。平动动能不是任意分子气体的总内能。
+
+动理论的随机各向同性、粒子尺度可忽略、分子间作用弱及弹性碰撞假设依据 [OpenStax University Physics Volume 2 §2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)，并由 [OpenStax College Physics 2e §13.4](https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature) 交叉核验。`k_B=1.380649×10⁻²³ J/K`、`N_A=6.02214076×10²³ mol⁻¹` 均为精确 SI 值，来源：[NIST Boltzmann constant](https://physics.nist.gov/cgi-bin/cuu/Value?k)、[NIST Avogadro constant](https://physics.nist.gov/cgi-bin/cuu/Value?na)；由此 `R=8.31446261815324 J/(mol·K)`。主题仍为 `draft`、`lastReviewed=null`，自动检查不替代人工学科审核，教材模块映射待完成。
+
+本地验收：完整 Vitest **341 文件、2026/2026**，专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **795/795**；严格 TypeScript、主题索引 **177/177**、索引检查与根路径 Production 构建通过。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 封闭系统中 `n` 不变的理想气体满足 `pV=nRT=Nk_B T`，其中 `N` 是分子数、`k_B` 是玻尔兹曼常数、`n` 是物质的量、`R=N_Ak_B=8.314462618 J/(mol·K)`。两态关系 `p₁V₁/T₁=p₂V₂/T₂` 仅在两态物质的量相同时使用。`p` 必须为绝对压强，`T` 必须为热力学温度 K；体积代入 SI 形式时用 m³，界面以 L 接收后除以 1000。默认 `n=0.50 mol、T₁=300 K、V₁=0.010 m³` 得 `p₁≈124.716939 kPa`；目标 `T₂=450 K、V₂=0.015 m³` 同比例变化，故 `p₂=p₁`，且两态 `pV/T=nR≈4.157231309 J/K`。

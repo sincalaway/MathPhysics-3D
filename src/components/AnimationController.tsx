@@ -18,6 +18,7 @@ const explanationAnimationTypes = new Set<string>([
   'newtons-third-law-2d',
   'universal-gravitation-2d',
   'senior-ideal-gas-state-equation-2d',
+  'senior-ideal-gas-pressure-rms-speed-2d',
   'uniform-electric-potential-2d',
   'newtons-first-law-2d',
   'junior-newtons-second-law-2d',
