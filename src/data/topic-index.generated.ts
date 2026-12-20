@@ -375,6 +375,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "二元一次方程组的消元法 数与代数 · 二元一次方程组 七至九年级（常见编排参考） 将两式写成 ax+y=u 与 x−ky=v；倍乘第一式使 y 系数相反，逐项相加消去 y，再解 x、回代求 y，并以有序对检验原方程组。 \\begin{cases}ax+y=u\\\\x-ky=v\\end{cases}\\quad(a,k\\in\\mathbb{Z}_{>0}) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x、y 方程组的两个未知数 a、k 正整数系数 u、v 方程右侧常数 数与代数 方程组 二元一次方程组 消元法"
   },
   {
+    "id": "junior-inverse-proportional-function",
+    "title": "反比例函数 y=k/x 的图像与象限",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "函数 · 反比例函数",
+    "formulaLatex": "y=\\frac{k}{x}\\quad(k\\ne0,\\;x\\ne0)",
+    "summary": "调节非零 k 与非零 x 示例，观察对应点、两支图像、象限以及坐标轴渐近线。",
+    "animationType": "junior-inverse-proportional-function",
+    "searchText": "反比例函数 y=k/x 的图像与象限 函数 · 反比例函数 七至九年级（常见编排参考） 调节非零 k 与非零 x 示例，观察对应点、两支图像、象限以及坐标轴渐近线。 y=\\frac{k}{x}\\quad(k\\ne0,\\;x\\ne0) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x 自变量；定义域排除 0 y 函数值；y=k/x k 非零常数 数与代数 函数 反比例函数 象限 渐近线"
+  },
+  {
     "id": "junior-pythagorean-theorem",
     "title": "勾股定理的面积拼图证明",
     "subject": "math",
