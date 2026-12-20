@@ -2056,3 +2056,13 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 
 发布验收：公开 `main` 源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf`；Cloudflare Pages Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838、正式域与部署别名专题各 4/4 均通过；双域 271 个 dist 文件的 542/542 次请求与本地文件大小及 SHA-256 一致。构建共 5,211,870 B；已记录根路径 ZIP SHA-256 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。
+
+
+## 平方差公式（共轭二项式）（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-difference-of-squares` | 平方差公式（共轭二项式） | 初中数学 | `draft` |
+
+限定单变量形式 `(x+a)(x−a)=x²−a²`，其中 `a` 为 1–6 正整数示例参数；默认 `(x+4)(x−4)=x²−4x+4x−16=x²−16`，练习 `(x+5)(x−5)=x²−25`。动画依次呈现四次分配，再展示 `−ax+ax=0`。恒等式对所有实数 `x` 成立。公式参考 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 的共轭二项式模式，并用 [OpenStax College Algebra 2e §1.4](https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials) 交叉核对中间项相消；不据此推定中国教材年级或单元。主题保持 `draft`、`lastReviewed=null`。
+
+发布验收：公开 `main` 源码提交 `a27305a0ad50007111b52364211787b22ac0d309`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `5b0f0ffd-c0d6-4e12-8606-90839f57f886`，来源 `a27305a`。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares) 与[部署别名](https://5b0f0ffd.mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)专题 Chromium 各 4/4 通过。严格 TypeScript、主题索引 192 项、全量 Vitest 2206/2206、全站根路径 Production 预览 Chromium 842/842 通过；两域全部 272 个 dist 文件共 544/544 次请求均为 HTTP 200，字节数和 SHA-256 全部匹配本地。根路径构建 272 个文件、5,220,312 B；ZIP SHA-256 为 `3f53bb42f635756dc60d2ba03dbaa1532123bbc6ac611039b1ac328d69de8923`。

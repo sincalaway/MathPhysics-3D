@@ -1,5 +1,8 @@
-## 当前初中数学专题：提取公因式
+## 已发布初中数学专题：提取公因式
 `src/lib/juniorCommonFactor.ts` 是独立纯模型，校验两个 1–12 正整数系数，使用欧几里得算法求 `gcd(a,b)`，并返回 `gx`、逐项因子拆分商、括号表达式和乘回表达式。专题明确 x¹ 与 x² 的最低指数为 1、变量部分为 x¹=x，故公因式是 `g×x¹=gx`；动画与内容把“除以”限定为多项式层面的因子拆分，避免把 x=0 时无定义的数值除法当作普遍等式，并用拆因子和分配律说明对所有实数 x 的恒等关系。`JuniorCommonFactorAnimation` 经 `junior-common-factor` 在 `src/animations/registry.ts` 中独立 `React.lazy` 加载，按进度展示识别、提出和展开验证；`src/data/junior-math/topics.ts` 记录边界、推导、OpenStax §7.1 提公因式来源与 `draft`/`lastReviewed=null`。模型、组件、结构化内容和专项 Chromium 测试分别维护；不涉及分组法或无关方程专题。
+
+## 当前初中数学专题：平方差公式（共轭二项式）
+`src/lib/juniorDifferenceOfSquares.ts` 是独立纯模型，校验正整数示例参数 `a=1–6` 并按分配律求 `(x+a)(x−a)=x²−ax+ax−a²=x²−a²`；`JuniorDifferenceOfSquaresAnimation` 通过 `junior-difference-of-squares` 在 `src/animations/registry.ts` 中独立懒加载，五阶段呈现四项分配及相反中项抵消。`src/data/junior-math/topics.ts` 保存恒等式、适用条件、推导、示例、练习、OpenStax 来源与 `draft`/`lastReviewed=null`；首页入口、生成索引和 `e2e/junior-difference-of-squares.pw.ts` 分别接入与测试。参数范围只是交互演示范围，恒等式对所有实数 `x` 成立。
 
 # 工程架构说明
 
@@ -82,6 +85,7 @@
 Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算、动画读数、练习答题和应用路由；包含学习状态、小数位值百分格、小数加法进位、小数减法两级连续借位及小数乘整数带整数部分的百分之一重组；小数减法模型边界与结果格式的测试已通过，Production 部署 ID `204cbcff-6a3d-4c42-8399-13a9d1681ec0`、比值精确小数格式化/穷举边界和分步显隐、凹透镜负焦距虚像模型与边界、百分数模型 0–100 全范围及百分格进度、百分率非有限/负值/零基准拒绝；新基准量反求模型的边界由历史批次测试覆盖；连续变化模型覆盖两次变化、-100% 边界、总变化率和练习；分数约分与近似格式化、长方体/正方体体积公式与单位/练习数据，以及公式预览延迟挂载回归测试。历史平均数批次结果：严格类型检查通过；Vitest 40 个文件、241 项通过；Playwright 开发服务器和根路径生产预览各 38 项通过；入口 JS 514.94 kB（gzip 157.58 kB），平均数懒加载块 3.59 kB（gzip 1.65 kB），3D 块 891.51 kB（gzip 239.44 kB）；Cloudflare 部署 `d5914c07-df3f-4a8b-acc2-b3226e0b8bc7` 成功，正式站 3 项 Chromium Playwright 验收通过：390/320px 桌面 CSS 视口模拟覆盖首页交互、无横向溢出、三道练习、Hash 刷新、草稿提示、四柱进度、`20÷4=5`、`24÷4=6` 与播放/暂停/重置；不等同真机/触屏/读屏验收。
 
 液体压强主题页面测试位于 `e2e/junior-liquid-pressure.pw.ts`，凹透镜虚像主题测试位于 `e2e/junior-diverging-lens-virtual-image.pw.ts`；其余 Playwright 浏览器用例位于 `e2e/phase-seven.pw.ts`、`e2e/next-content.pw.ts`、`e2e/primary-percent-of-quantity.pw.ts`、`e2e/primary-percent-rate.pw.ts`、`e2e/primary-percent-change.pw.ts`、`e2e/primary-whole-from-percent.pw.ts`、`e2e/primary-cuboid-volume.pw.ts`、`e2e/primary-bar-chart.pw.ts` 和 `e2e/decimal-integer-multiplication.pw.ts`。基准量用例覆盖默认读数、参数端点、进度、近似、三道练习和深链刷新；连续变化用例覆盖 `O→M→N`、两次基准、端点、总体变化率、三道练习和深链刷新；凹透镜用例覆盖入口、默认/联动读数、窄屏与练习；小数乘整数 E2E 覆盖 `0.00–9.99` 输入、`89.91` 最大端点、整单位摘要、零乘数、练习及 320 px 深链刷新；小数减法的 E2E 验收结果待补录；目标覆盖混合补零、默认与连续借位读数、参数边界、负差提示、练习、320/390/1265 px 公式适配及 Hash 深链刷新。默认配置以 Vite 开发服务器运行；生产预览先用 `VITE_BASE_PATH=/ npm run build` 构建，并以 `VITE_BASE_PATH=/ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` 启动；两个步骤都必须使用根路径配置，避免 Vite 默认的 GitHub Pages 子路径重定向。结果不等同真机、触控或读屏验收。
+
 
 小数乘整数模型 `src/lib/decimalIntegerMultiplication.ts` 将 `0.00–9.99` 因数换算为整数个百分之一；纯模型以整数乘法得到最多 8991 个百分之一，并拆为整单位和余数。`DecimalIntegerMultiplicationAnimation` 按进度展示重复组、百分之一数和结果；整单位示意最多画 8 个方块，额外数量用完整计数摘要表示，避免生成超出 SVG 视口的图形。新参数 `wholePart` 与十分位/百分位、整数乘数使用相同的 0–9 归一化规则。主题维持 `draft`、`lastReviewed=null`。
 
@@ -208,3 +212,6 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 
 
 源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 已推送公开 `main`，并部署到 Cloudflare Pages `mathphysics-3d` Production/main，部署 ID `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838；双域专题 Chromium 各 4/4，dist 资源 542/542 与本地文件大小及 SHA-256 一致。根路径构建 271 个文件、5,211,870 B；已生成并逐文件核验 ZIP 归档，SHA-256 为 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。
+
+## 已发布初中数学专题：平方差公式（共轭二项式）
+源码提交 `a27305a0ad50007111b52364211787b22ac0d309` 已推送公开 `main`，Cloudflare Pages `mathphysics-3d` Production/main 部署 `5b0f0ffd-c0d6-4e12-8606-90839f57f886`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)、[部署别名](https://5b0f0ffd.mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)）。全量 Vitest 371 个文件/2206 项、全站根路径 Production 预览 Chromium 842/842、正式域与部署别名专题 Chromium 各 4/4、主题索引 192 项及严格 TypeScript 检查均通过。双域全部 272 个 dist 文件共 544/544 次请求均为 HTTP 200，响应字节数和 SHA-256 与本地构建一致；主题仍为 `draft`，教材映射与人工审核待核。

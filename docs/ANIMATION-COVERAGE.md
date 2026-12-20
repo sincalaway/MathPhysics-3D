@@ -1666,5 +1666,7 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 ## 两个二项式相乘（正系数）（2026-12-20）
 新增 `junior-binomial-multiply-binomial` 专属懒加载 SVG，将 `(ax+b)(cx+d)` 分成首×首、首×末、末×首、末×末四个可见乘积，再第五步合并 `adx+bcx=(ad+bc)x`。四个正整数参数 `a,b,c,d` 在 1–6 范围内联动输入、四项读数、合并表达式及最终展开式；默认结果 `2x²+11x+12`，最大参数时结果 `36x²+72x+36`。SVG 可访问名称说明分配路径、合并规则与有限参数范围；进度仅切换讲解阶段，不代表真实时间。
 
-
 Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/junior-binomial-multiply-binomial)与[部署别名主题页](https://001fd7f1.mathphysics-3d.pages.dev/#/topic/junior-binomial-multiply-binomial)专项 Chromium 各 4/4 通过，验证默认/练习表达式、来源与草稿标记、参数联动、五阶段、最大系数 SVG 边界和窄屏布局；全站 Chromium 838/838 通过。两域 271 个 dist 文件共 542/542 次请求返回成功，字节长度及 SHA-256 匹配本地构建。
+
+## 平方差公式（共轭二项式）（2026-12-20）
+新增 `junior-difference-of-squares` 专属懒加载 SVG 动画 `JuniorDifferenceOfSquaresAnimation`。五阶段依次展示两个共轭括号的四项分配，并在第五阶段把 `−ax` 与 `+ax` 合并为 0，得到 `x²−a²`；参数 `a=1–6` 联动各项读数，进度只切换讲解阶段，不表示真实时间。专项检查覆盖默认公式与来源/草稿标记、参数变化、最大参数在 320px 视口下的图文边界、窄屏练习提交与刷新恢复默认值；正式域与[Production 部署别名](https://5b0f0ffd.mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)线上 Chromium 各 4/4 通过。全站根路径 Production 预览 Chromium 842/842 通过；两域 272 个发布文件共 544/544 次 HTTP 200 响应的字节数和 SHA-256 均匹配本地构建。真实设备触控和人工读屏尚未验收。

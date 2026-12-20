@@ -1696,11 +1696,10 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 - 记录继续为 `draft`、`lastReviewed=null`；中国课程中的年级、教材版本和单元顺序映射以及教师/学科专家审核待核。自动化验证只说明软件与算例行为，不替代课程或学科审查。
 
 ## 阶段三：初中数学首批交付
-
 - 建立七至九年级目录参考，统一标注为义务教育课程标准第四学段；逐年内容仅为常见教材编排参考，不声称全国教材有统一年级或册次顺序。
-- 当前 10 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、有理数除法、合并同类项、实数的分类与数轴表示；后六项各有独立专属动画。
+- 当前 14 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、有理数除法、合并同类项、实数的分类与数轴表示、提取公因式、单项式乘多项式、两个二项式相乘、平方差公式；原列后六项及新增四项各有独立专属动画。
 - 记录包含公式、变量、适用条件、推导、数值示例、可提交练习、课程标准来源和 `draft` 审核状态。
-- 有理数运算、实数及整式仍仅覆盖上述有限专题；其他整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
+- 有理数运算、实数及整式仍仅覆盖上述有限专题；更广泛的整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
 - 初中数学仍按知识点逐项推进；高中数学进入阶段四，初中物理首批由阶段五另行建设。
 
 ## 阶段四：高中数学首批交付
@@ -2276,3 +2275,16 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 发布归档：源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`，上传 200 个新文件、复用 71 个缓存文件。全量 Vitest 369 个文件、2200/2200 通过；严格 TypeScript、191 条主题索引检查、根路径 Production 构建通过；全站 Chromium 838/838 通过。正式主题页与[部署别名主题页](https://001fd7f1.mathphysics-3d.pages.dev/#/topic/junior-binomial-multiply-binomial)专项 Chromium 各 4/4 通过。两域 271 个 dist 文件共 542/542 次 HTTP 请求全部成功，资源字节数与 SHA-256 均匹配本地构建。
 
 根路径 `dist` 共 271 个文件、5,211,870 B；ZIP 归档 2,140,454 B，SHA-256 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。关键 SHA-256：`index.html`=`70e57959aa660089c78778f93a0257ba75a45a8c53a443f6f464b87644507cfe`；`assets/index-RecouFAE.js`=`d246885a8d454f093f4daa98da5e07be756cdf12a52218b6af6694a7075351cd`；`assets/index-BAYlv0XA.css`=`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`；`assets/TopicPage-Cb1S2oYS.js`=`2bcac99a02f99ae46821facebca8a6f284e0ce9cae3243c0b7d93a7687135088`；`assets/JuniorBinomialMultiplyBinomialAnimation-CH94RANv.js`=`bbea6c6a5222c603654d31f0dc866aab1ec89fe994e18ca53d279bd2a004c5cf`。主题仍为 `draft`、`lastReviewed=null`；教材映射、学科审核、真机触控及人工读屏仍待人工核实。
+
+## 平方差公式（共轭二项式）（2026-12-20）
+新增初中数学专题 `junior-difference-of-squares`，限定 `x∈ℝ`，控件参数 `a∈{1,…,6}` 仅为正整数示例范围；演示 `(x+a)(x−a)=x²−ax+ax−a²=x²−a²`。默认 `a=4`，即 `(x+4)(x−4)=x²−4x+4x−16=x²−16`；练习使用 `a=5`，得 `x²−25`。专属五阶段 SVG 依次呈现四次分配并在第五步显示相反中项相消。参考 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 与 [OpenStax College Algebra 2e §1.4](https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials)；不据此推定中国教材年级或单元。主题保持 `draft`、`lastReviewed=null`，教材映射及人工学科审核待核。
+
+本地验收：严格 TypeScript、主题索引 192 项、Vitest 371 个文件/2206 项、平方差 Chromium 4/4、全站根路径 Production 预览 Chromium 842/842 均通过；根路径 `dist` 为 272 个文件、5,220,312 B。源码提交 `a27305a0ad50007111b52364211787b22ac0d309` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `5b0f0ffd-c0d6-4e12-8606-90839f57f886`，来源 `a27305a`，上传 201 个新文件并复用 71 个缓存文件；[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares) 与[部署别名主题页](https://5b0f0ffd.mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)线上 Chromium 各 4/4 通过。两域全部 272 个文件均 HTTP 200，544/544 次响应的字节数和 SHA-256 与本地构建完全一致。根路径 ZIP 为 2,143,588 B，SHA-256 `3f53bb42f635756dc60d2ba03dbaa1532123bbc6ac611039b1ac328d69de8923`。
+
+| 关键资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `7d619db09209032357c8fe8e97a193ca1ddae0804ce3924162a7a230ce5b0386` |
+| `assets/index-BjYQR6pR.js` | 584,196 B | `277120cbda94030333c6acdd7e78ce52fc127becee5d77a2dcbf4f54693f9217` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-DjOFACdF.js` | 81,697 B | `afc516320bfe65198598b668a91e0dc9447083811046fac9e53dbff76cea7c37` |
+| `assets/JuniorDifferenceOfSquaresAnimation-utxjbVPE.js` | 4,613 B | `25139e5f79004f5485ee18376c37f61a9cfd81560330a542bed64fb3437aff6e` |

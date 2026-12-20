@@ -1986,5 +1986,11 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 ## 两个二项式相乘（正系数）（2026-12-20）
 参数 `a,b,c,d∈{1,…,6}`，公式为 `(ax+b)(cx+d)=acx²+adx+bcx+bd=acx²+(ad+bc)x+bd`。四项分别来自两个括号各两项之间的四次相乘；中间 `adx` 和 `bcx` 都是一次项，合并系数得到 `(ad+bc)x`。恒等式对所有实数 `x` 成立。默认 `(2x+3)(x+4)=2x²+11x+12`；练习 `(3x+2)(2x+1)=6x²+7x+2`。来源：[OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Binomial by a Binomial” 分配律示例。只覆盖正系数二项式，不延伸到负系数、更多项、特殊乘法公式或方程。
 
-
 发布核验：源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 推至公开 `main`；Cloudflare Pages Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838；正式域和部署别名专项各 4/4，双域 dist 资源 542/542 均逐字节及 SHA-256 匹配本地构建。公式范围和来源见上节；课程年级/单元映射、人工学科审核仍待核实。
+
+## 平方差公式（共轭二项式）（2026-12-20）
+由分配律逐项相乘：`(x+a)(x−a)=x²−ax+ax−a²`；中间两项互为相反数，故对任意实数 `x` 有 `(x+a)(x−a)=x²−a²`。专题仅将 `a∈{1,…,6}` 作为交互演示的正整数范围，不限制恒等式的一般适用范围。默认 `a=4` 得 `(x+4)(x−4)=x²−16`，练习 `a=5` 得 `(x+5)(x−5)=x²−25`。
+
+概念依据为 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 中共轭二项式乘积，交叉核对 [OpenStax College Algebra 2e §1.4](https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials) 对平方差与交叉项相消的表述。来源用于核对代数恒等式，不表示中国教材的年级或单元映射。主题保持 `draft`、`lastReviewed=null`，教师/学科专家审核待核。
+
+发布核验：源码提交 `a27305a0ad50007111b52364211787b22ac0d309` 已推送公开 `main`，Cloudflare Pages Production 部署 `5b0f0ffd-c0d6-4e12-8606-90839f57f886`。全量 Vitest 2206/2206、严格 TypeScript 和主题索引 192 项通过；正式域与部署别名专题 Chromium 各 4/4，双域 272 个 dist 文件共 544/544 次 HTTP 200 响应均与本地字节数及 SHA-256 一致。
