@@ -20,6 +20,10 @@ Production 归档：源码提交 `db2d45161f38e08e75427730d0db3c3ba110c635` 已�
 
 限定法向入射的理想透射光栅，`g` 以条/mm 计、`d=10⁻³/g` m，主极大满足 `d sinθₘ=mλ`。传播条件为 `|m|λ≤d`；等号是 `±90°` 掠射，不与有限屏相交，大于时不传播；有限屏最高正整数级为 `ceil(d/λ)−1`。动画显示 `N` 条等振幅狭缝的归一化干涉因子 `[sin(Nα)/(N sinα)]²`，不含单缝衍射包络；增加 `N` 使峰变窄但不移动主极大。局部角分散 `dθ/dλ=m/(d cosθ)` 仅适用于远离掠射处，不能单独视作仪器分辨能力。默认 500 条/mm、550 nm、m=2 得 `d=2.000 μm`、`θ≈33.367°`、有限屏最高正级次 3。公式与适用条件参照 [OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis LibreTexts §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings) 和 [RIT 光栅方程讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`，高中教材映射和人工学科审核待完成。
 
+本地验收：完整 Vitest **333 文件、1986/1986**；光栅专项 Chromium **6/6**；根路径 Production 预览全站 Chromium **783/783**；严格 TypeScript、索引 **173/173**、索引检查和根路径生产构建通过。专题仍为 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。
+
+**Production 与线上验收**：源码提交 `71483e09acda59e4de05698c8120e08704726fe9` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production/main 部署 `f23b264a-5226-4e63-b44e-b13be82a3905` 完成。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://f23b264a.mathphysics-3d.pages.dev 的光栅专题 Chromium 各 **6/6**；两域名首页、入口、样式、动画共八次 GET 均 HTTP 200 且与本地构建逐字节一致。资源哈希详见 `ROADMAP.md`。
+
 ## 单缝菲涅耳近场/过渡衍射（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

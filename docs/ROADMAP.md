@@ -1,3 +1,16 @@
+## 衍射光栅：主极大、级次与角分散（2026-12-20）
+
+新增高中物理专题 `senior-diffraction-grating` 和专属懒加载 SVG 动画。限定单色光法向入射理想透射光栅，`d=10⁻³/g`（g 单位条/mm）、`d sinθₘ=mλ`；`|m|λ=d` 对应 ±90° 掠射，不能与有限平面屏相交，大于则不传播，有限屏最高正级次为 `ceil(d/λ)−1`。归一化干涉因子 `[sin(Nα)/(N sinα)]²`、`α=πd sinθ/λ` 不包含单缝包络；局部角分散 `dθ/dλ=m/(d cosθ)` 不能单独视为仪器分辨率。默认 500 条/mm、550 nm、m=2 时 d=2 μm、θ≈33.367°、最高有限屏正级次 3、角分散约 0.068604°/nm；500 nm 时 m=4 为掠射、m=5 不传播。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
+本地验收：完整 Vitest **333 文件、1986/1986**；光栅 Chromium 专项 **6/6**；根路径 Production 预览全站 Chromium **783/783**（4 workers、无重试）；严格 TypeScript、结构化索引 **173/173**、索引检查及根路径 Production 构建通过。动画块 9.72 kB（gzip 3.90 kB）。窄屏测试是桌面 Chromium 视口模拟。
+
+**Production 发布与线上核验**：源码提交 `71483e09acda59e4de05698c8120e08704726fe9` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并经 fetch 核对。Cloudflare Pages `mathphysics-3d` Production/main 部署 `f23b264a-5226-4e63-b44e-b13be82a3905`，正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，本次部署地址 [f23b264a.mathphysics-3d.pages.dev](https://f23b264a.mathphysics-3d.pages.dev)；共 252 个静态文件，新上传 182、复用 70。两个域名的光栅 Chromium 专项各 **6/6**（单 worker、无重试）；首页、入口 JS、CSS 与动画 JS 共 **8/8** curl GET 为 HTTP 200 且与本地构建逐字节一致。资源 SHA-256：
+
+- `index.html`：`9bca7674b26960f31ee2bdd04696288a933c850c775fb44eada44977308c3e6d`
+- `assets/index-C7Cl581q.js`：`d310d6abdd0988a99355826dc482575327db3388b1b2f585442aade23e361ee0`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/DiffractionGratingAnimation-mact0AT_.js`：`91652224144e63bbd0e6c82db5f226e4a40fc72ddb42c39118d8285a98b7bc1b`
+
 ## 布儒斯特角与反射偏振（2026-12-20）
 
 新增高中物理专题 `senior-brewster-angle`。限定平面界面、非偏振入射、`n₁=1.00`、`n₂=1.10–2.00`（步长 0.01，默认 1.52）及入射角 `0–80°`（步长 0.001°，默认 56.659°）。由 `tanθB=n₂/n₁` 得布儒斯特角；反射角 `θᵣ=θᵢ`，折射角由 Snell 定律 `n₁sinθᵢ=n₂sinθₜ` 求得。精确 Brewster 条件下 `θB+θₜ=90°`；非偏振入射时反射光完全线偏振，折射光通常部分偏振。依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
