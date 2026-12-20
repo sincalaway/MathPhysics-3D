@@ -1,3 +1,9 @@
+## Maxwell–Boltzmann 分子速率分布（2026-12-20）
+
+新增高中物理专题 `senior-maxwell-boltzmann-speed-distribution` 与专属懒加载 SVG 曲线。经典非相对论、稀薄理想气体处于热平衡时，速率分布 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，`v≥0`、`M` 用 kg/mol；`∫₀∞f(v)dv=1`，密度单位 s/m。`vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，且 `vₚ<v̄<vᵣₘₛ`。默认 300 K、28 g/mol 的速率分别约 422.098396、476.287037、516.962846 m/s，峰值密度约 0.001966876 s/m。温度 200–1000 K、摩尔质量 2–200 g/mol；进度用于扫描曲线上的速率，不表示真实时间或单分子运动，绘图窗口外的尾部未重新归一化。依据 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds) 和 [§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**；根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。Maxwell 专属动画块 **7,199 B**（gzip **3,020 B**）。320px 键盘滚动使用桌面 Chromium 视口模拟；真机与读屏验收待完成。源码与 Production 发布核验待进行。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 新增高中物理专题 `senior-vacuum-plane-wave` 与专属懒加载 SVG 动画。限定均匀真空、单色线偏振理想平面行波，传播符号 `s=±1`：`Eᵧ=E₀sin(kx−sωt)`、`B_z=sEᵧ/c`、`λ=c/f`、`k=2π/λ`、`ω=2πf`、`B₀=E₀/c`，其中 `c=299792458 m/s`。`s=−1` 时固定坐标分量反相；除数学精确节点外瞬时 `E×B` 沿传播方向，精确节点 `E=B=0` 时瞬时能流为零、无方向，平均能流沿传播方向。默认 `f=100 MHz、E₀=120 V/m`，`λ=2.99792458 m`、`B₀≈0.400 μT`、`T=10 ns`。进度映射 `t=p/f` 的一个周期，不表示真实波速或波的产生过程；不模拟天线/源、介质、边界激励、反射或驻波。相位距最近 `nπ` 不超过 `1e−12 rad` 时仅分类为显示分辨率内近似节点，瞬时能流按零显示；计算场值不钳位，容差内仍可能是非零。依据 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。

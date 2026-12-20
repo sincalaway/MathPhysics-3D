@@ -1,3 +1,13 @@
+## Maxwell–Boltzmann 分子速率分布（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-maxwell-boltzmann-speed-distribution` | Maxwell–Boltzmann 分子速率分布 | 高中物理 | `draft` |
+
+热平衡下的经典稀薄理想气体，速率概率密度 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，单位 s/m，积分面积是概率。温度用 K，界面摩尔质量由 g/mol 换算为 kg/mol。三种统计速率依次满足 `vₚ<v̄<vᵣₘₛ`；默认 300 K、28 g/mol 下分别约 422.098、476.287、516.963 m/s。详见 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds)。有限绘图窗口未将尾部分布重新归一，模型不用于量子简并、显著非平衡和强相互作用气体；专题 `draft`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**、根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和根路径 Production 构建通过。Production 发布与线上核验待完成。
+
 ## 均匀弦上的横向正弦行波（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

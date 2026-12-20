@@ -1,3 +1,11 @@
+## Maxwell–Boltzmann 分子速率分布（2026-12-20）
+
+在经典、非相对论、稀薄、热平衡理想气体条件下，由三维速度分布的球壳因子 `4πv²` 得到速率概率密度 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`（`v≥0`）；`∫₀∞f(v)dv=1`。密度单位为 s/m，不是无量纲概率，速率落在区间的概率是相应曲线下面积。`T` 以 K、`M` 以 kg/mol 代入，界面值以 g/mol 输入后除以 1000；`R=8.31446261815324 J/(mol·K)`。
+
+由最大值和分布的一、二阶矩分别得 `vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，因此严格 `vₚ<v̄<vᵣₘₛ`。独立数值核算 300 K、28.0 g/mol：`vₚ=422.098396233963 m/s`、`v̄=476.287036774831 m/s`、`vᵣₘₛ=516.962846010161 m/s`、`f(vₚ)=0.001966875502 s/m`、`f(500 m/s)=0.001844130806 s/m`。对有限极端输入用对数域计算指数项、归一化因子和特征速率，避免速度平方或温度/质量乘积中间溢出；高精度回归基准 `T=1e120 K、M=1e−200 kg/mol、v=1e160 m/s` 得 `f(v)=3.133805033839643×10⁻¹⁶² s/m`。来源：[OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds)、[§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。主题 `draft`、`lastReviewed=null`，人工学科审核和教材映射待完成。
+
+本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**、根路径 Production 预览全站 Chromium **797/797**；严格 TypeScript、索引 **178/178**、索引检查与根路径 Production 构建通过。线上发布待验收。
+
 ## 均匀弦上的横向正弦行波（2026-12-20）
 
 新增高中物理主题 `senior-transverse-string-traveling-wave`。限定理想均匀绷紧弦上的横向小振幅、小斜率正弦波：`y=A sin(kx−sωt)`，`k=2π/λ`、`ω=2πf`、`s=±1`；相位恒定给出有符号波形相速 `v_ph=sω/k`，理想弦关系为 `|v_ph|=λf=√(T/μ)`。固定空间坐标处的质点横向速度为 `vᵧ|ₓ=∂y/∂t=−sAωcosθ`，加速度 `aᵧ=−ω²y`，弦斜率 `∂y/∂x=kAcosθ`；因此质点只沿 y 振动，不能把它的速度同波形传播速度混为一谈。

@@ -2092,3 +2092,49 @@ const idealGasPressureRmsSpeedTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(idealGasPressureRmsSpeedTopic));
+const maxwellBoltzmannSpeedDistributionTopic: Topic = {
+  id: 'senior-maxwell-boltzmann-speed-distribution', title: 'Maxwell–Boltzmann 分子速率分布', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 气体分子动理论',
+  formulaLatex: String.raw`f(v)=4\pi\left(\frac{M}{2\pi RT}\right)^{3/2}v^2e^{-Mv^2/(2RT)},\quad v\ge0,\quad\int_0^\infty f(v)\,dv=1`,
+  summary: '用连续概率密度描述热平衡理想气体分子速率；调节温度与摩尔质量，比较最概然、平均和方均根速率。',
+  variables: [
+    { symbol: 'v', name: '分子速率（非带方向速度）', unit: 'm/s' },
+    { symbol: 'f(v)', name: '速率概率密度；f(v)dv 是速率落在 [v,v+dv] 的概率', unit: 's/m' },
+    { symbol: 'T', name: '热力学温度', unit: 'K' },
+    { symbol: 'M', name: '摩尔质量；公式中必须用 SI 单位', unit: 'kg/mol（界面输入 g/mol）' },
+    { symbol: 'R', name: '摩尔气体常量', unit: 'J/(mol·K)' },
+    { symbol: 'vₚ、v̄、vᵣₘₛ', name: '最概然、平均、方均根速率', unit: 'm/s' },
+  ],
+  conditions: [
+    '适用于热平衡、稀薄理想气体的经典平动速率分布；分子相互作用和量子简并效应可忽略。非平衡、强相互作用或高密度气体不能直接套用。',
+    'v 是速率 v=|⃗v|，定义域仅为 v≥0；f(v) 是一维速率的概率密度，不是三维速度向量的密度。它的单位是 s/m，积分面积才是无量纲概率。',
+    'M 在公式中必须用 kg/mol；界面以 g/mol 输入并除以 1000。T 必须是开尔文，不能用摄氏温度直接代入。T>0、M>0；输入边界仅为教学可视化范围，不是公式的全部物理范围。',
+    '归一化要求 ∫₀∞f(v)dv=1；曲线尾部被截断只是绘图窗口，不是把概率重新归一到有限窗口。vₚ=√(2RT/M)、v̄=√(8RT/(πM))、vᵣₘₛ=√(3RT/M)，并且 vₚ<v̄<vᵣₘₛ。',
+    '曲线是大量分子的统计模型，不表示单个分子随播放进度改变速率；三个标记是同一分布的不同统计量，不是三个真实粒子或三次测量。',
+  ],
+  derivation: [
+    '三维平衡速度向量的各分量分别服从高斯分布；把球壳体积因子 4πv² 与分量分布相乘，得到速率密度 f(v)。',
+    '用 M=N_A m 与 R=N_A k_B 将单分子质量形式改写为摩尔质量形式：f(v)=4π(M/(2πRT))^{3/2}v²exp[−Mv²/(2RT)]。',
+    '由峰值条件 df/dv=0 得 vₚ=√(2RT/M)；对 f(v) 求一阶矩和二阶矩的平方根，分别得到 v̄=√(8RT/(πM)) 与 vᵣₘₛ=√(3RT/M)。',
+    '概率密度的归一化来自高斯积分：∫₀∞f(v)dv=1；因此曲线在任意速率区间下的面积代表该区间的分子比例。',
+  ],
+  parameters: [
+    { key: 'temperatureK', label: '温度 T', min: 200, max: 1000, step: 25, initial: 300, unit: 'K' },
+    { key: 'molarMassGPerMol', label: '摩尔质量 M', min: 2, max: 200, step: 1, initial: 28, unit: 'g/mol' },
+  ],
+  animationType: 'senior-maxwell-boltzmann-speed-distribution-2d', difficulty: '基础',
+  examples: [{ prompt: 'T=300 K、M=28.0 g/mol 时，求最概然、平均和方均根速率。', answer: '422.098 m/s；476.287 m/s；516.963 m/s', explanation: '把 M=28.0 g/mol 换成 0.0280 kg/mol，分别代入 vₚ=√(2RT/M)、v̄=√(8RT/(πM))、vᵣₘₛ=√(3RT/M)，得到三个不同统计速率。' }],
+  exercises: [
+    { id: 'senior-maxwell-boltzmann-speed-distribution-1', prompt: 'T=300 K、M=28.0 g/mol 时，最概然速率是多少 m/s？保留三位小数，只输入数值。', answer: '422.098', explanation: 'M=0.0280 kg/mol；vₚ=√(2×8.31446261815324×300/0.0280)=422.098 m/s。' },
+    { id: 'senior-maxwell-boltzmann-speed-distribution-2', prompt: 'T=300 K、M=28.0 g/mol 时，平均速率是多少 m/s？保留三位小数，只输入数值。', answer: '476.287', explanation: 'v̄=√(8RT/(πM))=√(8×8.31446261815324×300/(π×0.0280))=476.287 m/s。' },
+    { id: 'senior-maxwell-boltzmann-speed-distribution-3', prompt: 'T=300 K、M=28.0 g/mol 时，方均根速率是多少 m/s？保留三位小数，只输入数值。', answer: '516.963', explanation: 'vᵣₘₛ=√(3RT/M)=√(3×8.31446261815324×300/0.0280)=516.963 m/s。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-pressure-rms-speed'], curriculumTags: ['热学', '分子动理论', '理想气体', 'Maxwell–Boltzmann 分布', '概率密度'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§2.4 Distribution of Molecular Speeds', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds', note: '核对 Maxwell–Boltzmann 速率分布、最概然速率、平均速率与方均根速率公式。' },
+    { label: 'OpenStax《University Physics Volume 2》§2.2 Pressure, Temperature, and RMS Speed', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed', note: '交叉核验方均根速率的摩尔质量形式与绝对温度条件。' },
+    { label: 'NIST Chemistry WebBook：Gas phase thermochemistry and molecular properties', url: 'https://webbook.nist.gov/chemistry/', note: '作为气相分子性质与 SI 常量的补充权威入口；本动画不把具体气体数据硬编码为分布参数。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(maxwellBoltzmannSpeedDistributionTopic));

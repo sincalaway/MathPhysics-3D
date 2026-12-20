@@ -132,6 +132,7 @@ export const AnimationTypeSchema = z.enum([
   'senior-transverse-string-traveling-wave-2d',
   'senior-ideal-gas-state-equation-2d',
   'senior-ideal-gas-pressure-rms-speed-2d',
+  'senior-maxwell-boltzmann-speed-distribution-2d',
   'universal-gravitation-2d',
   'senior-doppler-effect-2d',
   'mechanical-power-2d',

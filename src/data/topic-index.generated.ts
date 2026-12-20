@@ -2115,6 +2115,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想气体压强的微观解释与方均根速率 热学 · 气体分子动理论 高中（课程模块与教材版本待映射） 从分子与器壁的弹性碰撞出发，经各向同性统计平均得到气体压强，并联系方均根速率、温度和单分子的平均平动动能。 pV=\\frac13Nm\\langle v^2\\rangle,\\quad p=\\frac13\\rho v_{\\mathrm{rms}}^2,\\quad v_{\\mathrm{rms}}=\\sqrt{\\langle v^2\\rangle}=\\sqrt{\\frac{3k_{\\mathrm B}T}{m}}=\\sqrt{\\frac{3RT}{M}},\\quad \\langle K_{\\mathrm{trans}}\\rangle=\\frac32k_{\\mathrm B}T physics 普通高中物理（课程模块与教材版本待映射） p 绝对压强 V 气体体积 N、n 分子数、物质的量 m、M 单个分子质量、摩尔质量 v_rms 方均根速率 √⟨v²⟩ ρ 气体质量密度 Nm/V T 热力学温度 k_B、R、N_A 玻尔兹曼常量、摩尔气体常量、阿伏伽德罗常量 热学 分子动理论 理想气体 气体压强 方均根速率 平均平动动能"
   },
   {
+    "id": "senior-maxwell-boltzmann-speed-distribution",
+    "title": "Maxwell–Boltzmann 分子速率分布",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 气体分子动理论",
+    "formulaLatex": "f(v)=4\\pi\\left(\\frac{M}{2\\pi RT}\\right)^{3/2}v^2e^{-Mv^2/(2RT)},\\quad v\\ge0,\\quad\\int_0^\\infty f(v)\\,dv=1",
+    "summary": "用连续概率密度描述热平衡理想气体分子速率；调节温度与摩尔质量，比较最概然、平均和方均根速率。",
+    "animationType": "senior-maxwell-boltzmann-speed-distribution-2d",
+    "searchText": "Maxwell–Boltzmann 分子速率分布 热学 · 气体分子动理论 高中（课程模块与教材版本待映射） 用连续概率密度描述热平衡理想气体分子速率；调节温度与摩尔质量，比较最概然、平均和方均根速率。 f(v)=4\\pi\\left(\\frac{M}{2\\pi RT}\\right)^{3/2}v^2e^{-Mv^2/(2RT)},\\quad v\\ge0,\\quad\\int_0^\\infty f(v)\\,dv=1 physics 普通高中物理（课程模块与教材版本待映射） v 分子速率（非带方向速度） f(v) 速率概率密度；f(v)dv 是速率落在 [v,v+dv] 的概率 T 热力学温度 M 摩尔质量；公式中必须用 SI 单位 R 摩尔气体常量 vₚ、v̄、vᵣₘₛ 最概然、平均、方均根速率 热学 分子动理论 理想气体 Maxwell–Boltzmann 分布 概率密度"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
