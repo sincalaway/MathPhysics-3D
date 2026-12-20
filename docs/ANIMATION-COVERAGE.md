@@ -1,3 +1,9 @@
+## 真空正弦平面电磁波传播（2026-12-20）
+
+新增 `senior-vacuum-plane-wave` 专属懒加载 SVG 动画，显示传播方向、沿 y 的电场与沿 z 的磁场分量曲线、波长和当前瞬时/平均能流方向；频率、电场幅值、方向及一个周期相位进度均与读数联动。方向反转时固定坐标场分量反相，动画标签和课堂说明分别交代数学精确节点与相位容差内的近似节点；容差内按零显示瞬时能流但不钳位非零场值。进度滑块无障碍值描述说明 `t=p/f` 以及播放速度不是物理传播速度或波的产生过程。区域可聚焦、窄屏横向查看；窄屏回归是桌面 Chromium 视口模拟，真实设备和读屏验收待完成。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **335 文件、1994/1994**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **786/786**；严格 TypeScript、索引 **174/174**、索引检查和根路径 Production 构建通过。动画块约 **5.9 kB**（gzip **2.8 kB**）。线上发布与核验待完成。
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 新增 `senior-diffraction-grating` 专属懒加载 SVG 动画，光栅线密度、波长、级次和受照狭缝数联动主极大角度、传播/掠射状态与归一化干涉曲线；N 增加使峰变窄而不移动主极大。观察角扫描进度表示空间角度而非时间，SVG 图示及滑块提供相应无障碍名称。模型限定法向入射理想透射光栅，不含单缝包络；图示不按实际尺度。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
@@ -1538,3 +1544,9 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 | `assets/SphereSurfaceAreaAnimation-BwmUXwtB.js` | `fd3bf4c776ef9fbf8f5ee167c00988524962e351c88b76b8099836c62ba5c914` |
 
 ## 本地验证完成、Production 待部署：理想 RC 电路的电容充电（2026-12-13）
+
+
+## 本地验证完成、Production 待部署：真空正弦平面电磁波传播（2026-12-20）
+新增 `senior-vacuum-plane-wave` 与专属懒加载 SVG 动画 `senior-vacuum-plane-wave-2d`。模型限定均匀无限真空中的单色线偏振平面行波，坐标为 +x 向右、+y 向上、+z 出屏，采用 `E_y=E₀ sin(kx−sωt)`、`B_z=sE_y/c`（s=±1），明确 `c=fλ=ω/k`、`B₀=E₀/c`；方向反转同时翻转固定坐标中的 B_z，保证 E×B 指向传播方向。动画参数 f、E₀、传播方向均真实联动；进度 p 映射 `t=p/f` 的一个周期，不表示波产生或实时传播，SVG 纵向幅度为可读性缩放。排除天线/振荡电荷/边界激励、介质、吸收、反射、驻波、衍射和近场。来源：[OpenStax University Physics 2 §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves)、[§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves) 与 [LibreTexts §12.2](https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/The_Physics_of_Waves_(Goergi)/12%3A_Polarization/12.02%3A_Electromagnetic_Waves)。
+
+本地定向 Vitest **23/23**（模型、动画、主题）通过；严格 TypeScript、`npm run check:topic-index` **174/174** 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。新增 Playwright 专项覆盖目录计数、方向反转、频率/波长、进度映射、练习和 320px CSS 窄屏；尚未执行浏览器专项。保留已有 Zod 注释及大分块警告。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；自动化不等同人工学科审核、教材版本映射、真机触控或真实读屏验收。

@@ -1,3 +1,11 @@
+## 真空正弦平面电磁波传播（2026-12-20）
+
+采用右手坐标 `x×y=z`，真空中沿 `s x̂` 传播、`s∈{+1,−1}` 的单色线偏振理想平面行波为 `E=E₀ sin(kx−sωt) ŷ`、`B=(sE₀/c) sin(kx−sωt) ẑ`。由 `∇×E=−∂B/∂t` 和 `∇×B=μ₀ε₀∂E/∂t` 得 `ω=ck`，故 `λ=c/f`、`k=2π/λ`、`ω=2πf`，且幅值关系 `E₀/B₀=c`。注意 `B_z=sE_y/c` 有符号：沿 −x 时固定坐标分量反相，不可把带符号比值误写为恒正 `c`。坡印廷矢量 `S=(E×B)/μ₀=s ε₀ c E₀² sin²(kx−sωt) x̂`；非节点时沿传播方向，周期平均为 `<S>=s ε₀cE₀²/2 x̂`。数学精确节点 `sinφ=0` 时 `E=B=S=0`，瞬时能流无方向。
+
+默认 `f=100 MHz、E₀=120 V/m`：`λ=2.99792458 m`、`T=10 ns`、`B₀=E₀/c≈0.400277 μT`（界面显示 `0.400 μT`）。相位容差 `1e−12 rad` 是数值重建节点的显示分类阈值：容差内按近似节点并把瞬时能流显示为零/无方向；未把非零 `E`、`B` 钳为零，故可能是微小但非零场，不能把近似分类说成数学精确节点。进度 `p` 映射 `t=p/f` 的一个周期，播放速度不代表波速。模型外包括介质、边界反射/驻波、波源与产生过程。理论关系参照 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves)。主题保持 `draft`、`lastReviewed=null`，教材映射及人工学科审核待完成。
+
+完整 Vitest **335 文件、1994/1994**；模型、动画节点/方向与无障碍相关测试通过；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **786/786**；严格 TypeScript、索引 **174/174** 和根路径生产构建通过。
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 法向入射、理想等间距透射光栅：线密度 `g` 以条/mm 计，栅距 `d=10⁻³/g` m；主极大 `d sinθₘ=mλ`。`|m|λ=d` 的 ±90° 为掠射，不在有限平面屏上形成有限位置；`|m|λ>d` 不传播，有限屏最高正级次为 `ceil(d/λ)−1`。`N` 条等振幅狭缝的干涉因子为 `[sin(Nα)/(N sinα)]²`，`α=πd sinθ/λ`，在分母为零的主极大以极限取 1；模型不包含单缝包络。固定级次的局部角分散 `dθ/dλ=m/(d cosθ)` 不适用于掠射处，也不等同仪器分辨本领。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。

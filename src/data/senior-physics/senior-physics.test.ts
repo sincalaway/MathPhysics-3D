@@ -49,6 +49,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-brewster-angle',
       'senior-malus-law',
       'senior-diffraction-grating',
+      'senior-vacuum-plane-wave',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -149,6 +150,16 @@ describe('阶段六高中物理首批内容', () => {
     expect(grating?.sources.some(({ url }) => url === 'https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings')).toBe(true);
     expect(grating?.sources.some(({ url }) => url?.includes('UCD%3A_Physics_9B'))).toBe(true);
     expect(grating?.sources.some(({ url }) => url === 'https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf')).toBe(true);
+    const wave = seniorPhysicsTopics.find(({ id }) => id === 'senior-vacuum-plane-wave');
+    expect(wave).toMatchObject({ animationType: 'senior-vacuum-plane-wave-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(wave?.conditions.join(' ')).toContain('B_z=sE_y/c');
+    expect(wave?.conditions.join(' ')).toContain('s=+1 时固定坐标分量 E_y、B_z 同相，s=−1 时反相');
+    expect(wave?.conditions.join(' ')).toContain('数学精确节点 E=B=0 时瞬时 E×B=0、无方向');
+    expect(wave?.conditions.join(' ')).toContain('显示分辨率内的近似节点');
+    expect(wave?.conditions.join(' ')).toContain('阈值内仍可能有非零场值');
+    expect(wave?.conditions.join(' ')).toContain('不模拟天线');
+    expect(wave?.sources.find(({ url }) => url?.includes('/16-2-plane-electromagnetic-waves'))?.note).toContain('E₀/B₀=c');
+    expect(wave?.sources.some(({ url }) => url?.includes('/16-2-plane-electromagnetic-waves'))).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

@@ -2067,6 +2067,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "衍射光栅：主极大、级次与角分散 光学 · 干涉与衍射 高中（课程模块与教材版本待映射） 在法向入射条件下改变线密度、波长、级次与受照狭缝数，观察正负级主极大的角位置、可传播边界及多缝干涉峰宽。 d=\\frac{10^{-3}}{g},\\quad d\\sin\\theta_m=m\\lambda,\\quad \\frac{I(\\theta)}{I_{\\max}}=\\left[\\frac{\\sin(N\\alpha)}{N\\sin\\alpha}\\right]^2,\\quad\\alpha=\\frac{\\pi d\\sin\\theta}{\\lambda},\\quad\\frac{d\\theta}{d\\lambda}=\\frac{m}{d\\cos\\theta} physics 普通高中物理（课程模块与教材版本待映射） g 光栅线密度；每毫米的等间距刻线数 d 相邻透射缝中心间距，d=1/g λ 单色入射光在光栅处的波长 m 主极大级次，含零级及正、负整数级 θₘ 第 m 级主极大相对光栅法线的衍射角 N 被相干、均匀照亮的等间距狭缝数 α 相邻狭缝相位差的一半，α=πd sinθ/λ 光学 波动光学 多缝干涉 衍射光栅 主极大 角分散"
   },
   {
+    "id": "senior-vacuum-plane-wave",
+    "title": "真空正弦平面电磁波传播",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 电磁波",
+    "formulaLatex": "E_y=E_0\\sin(kx-s\\omega t),\\quad B_z=\\frac{sE_y}{c},\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad \\lambda=\\frac{c}{f}",
+    "summary": "在真空中给定单色线偏振平面行波，联动频率、电场幅值与传播方向，观察 E、B 的正弦空间分布、相位和 E×B 能流方向。",
+    "animationType": "senior-vacuum-plane-wave-2d",
+    "searchText": "真空正弦平面电磁波传播 电磁学 · 电磁波 高中（课程模块与教材版本待映射） 在真空中给定单色线偏振平面行波，联动频率、电场幅值与传播方向，观察 E、B 的正弦空间分布、相位和 E×B 能流方向。 E_y=E_0\\sin(kx-s\\omega t),\\quad B_z=\\frac{sE_y}{c},\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad \\lambda=\\frac{c}{f} physics 普通高中物理（课程模块与教材版本待映射） E₀ 电场峰值幅度，沿 y 方向 f 单色波频率 s 传播方向符号：+1 为 +x，−1 为 −x λ 真空波长，λ=c/f k、ω 波数、角频率 E_y、B_z 固定坐标系中的瞬时场分量 电磁学 电磁波 平面波 线偏振 真空"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

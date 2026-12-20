@@ -1917,3 +1917,43 @@ const diffractionGratingTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(diffractionGratingTopic));
+
+
+const vacuumPlaneWaveTopic: Topic = {
+  id: 'senior-vacuum-plane-wave', title: '真空正弦平面电磁波传播', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '电磁学 · 电磁波',
+  formulaLatex: String.raw`E_y=E_0\sin(kx-s\omega t),\quad B_z=\frac{sE_y}{c},\quad k=\frac{2\pi}{\lambda},\quad \omega=2\pi f,\quad \lambda=\frac{c}{f}`,
+  summary: '在真空中给定单色线偏振平面行波，联动频率、电场幅值与传播方向，观察 E、B 的正弦空间分布、相位和 E×B 能流方向。',
+  variables: [
+    { symbol: 'E₀', name: '电场峰值幅度，沿 y 方向', unit: 'V/m' },
+    { symbol: 'f', name: '单色波频率', unit: 'Hz' },
+    { symbol: 's', name: '传播方向符号：+1 为 +x，−1 为 −x', unit: '无量纲' },
+    { symbol: 'λ', name: '真空波长，λ=c/f', unit: 'm' },
+    { symbol: 'k、ω', name: '波数、角频率', unit: 'rad/m、rad/s' },
+    { symbol: 'E_y、B_z', name: '固定坐标系中的瞬时场分量', unit: 'V/m、T' },
+  ],
+  conditions: [
+    '坐标约定：+x 向右、+y 向上、+z 出屏；线偏振电场沿 y，磁场沿 z，真空中 ε=ε₀、μ=μ₀，c=299792458 m/s。',
+    '限定已经给定的单色、单一波矢、均匀无限真空理想平面行波；不模拟天线、振荡电荷、边界激励或电磁波产生。',
+    '采用 E_y=E₀sin(kx−sωt)，B_z=sE_y/c，s=+1 表示 +x、s=−1 表示 −x；s=+1 时固定坐标分量 E_y、B_z 同相，s=−1 时反相；相位容差外的非节点瞬时 E×B 沿 s，平均能流沿传播方向；数学精确节点 E=B=0 时瞬时 E×B=0、无方向。',
+    'λ=c/f、k=2π/λ、ω=2πf、B₀=E₀/c；实现将距最近 nπ 不超过 1e−12 rad 的相位作为显示分辨率内的近似节点，瞬时能流按零显示，但阈值内仍可能有非零场值；不把瞬时 0/0 当作幅值比。进度 p 映射 t=p/f 的一个周期，播放不是物理时间。',
+    '不含介质、色散、吸收、反射、驻波、衍射、近场、有限孔径或波包；SVG 纵向振幅为可读性缩放，不按空间实际尺度绘制。',
+  ],
+  derivation: ['真空平面波满足 c=fλ=ω/k；给定频率后由 λ=c/f 得 k=2π/λ。', '由电磁波横向性和 E×B 指向传播方向，取 E 沿 y 后得到 B_z=sE_y/c。', '将 p∈[0,1] 映射为 t=p/f，只展示一个周期内的场快照和空间分布，不表示波的产生。'],
+  parameters: [
+    { key: 'frequencyMHz', label: '频率 f', min: 10, max: 300, step: 10, initial: 100, unit: 'MHz' },
+    { key: 'electricFieldVPerM', label: '电场幅值 E₀', min: 10, max: 300, step: 10, initial: 120, unit: 'V/m' },
+    { key: 'propagationDirection', label: '传播方向', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: 1, label: '+x' }, { value: -1, label: '−x' }] },
+  ],
+  animationType: 'senior-vacuum-plane-wave-2d', difficulty: '基础',
+  examples: [{ prompt: '真空中 f=100 MHz、E₀=120 V/m 的波沿 +x 传播，求 λ、B₀。', answer: 'λ≈2.998 m；B₀≈0.400 μT', explanation: 'λ=c/f=299792458/10⁸≈2.998 m；B₀=E₀/c≈4.003×10⁻⁷ T。' }],
+  exercises: [
+    { id: 'senior-vacuum-plane-wave-1', prompt: '真空中 f=100 MHz，波长 λ 约为多少米？保留三位小数。', answer: '2.998', explanation: 'λ=c/f=299792458/(100×10⁶)=2.99792458 m，保留三位小数为 2.998 m。' },
+    { id: 'senior-vacuum-plane-wave-2', prompt: 'E₀=120 V/m 时磁场幅值 B₀=E₀/c 约为多少 μT？保留三位小数。', answer: '0.400', explanation: 'B₀=120/299792458 T≈0.4003 μT，保留三位小数为 0.400 μT。' },
+    { id: 'senior-vacuum-plane-wave-3', prompt: '若波沿 −x 传播且 E 沿 +y，B_z 应取什么符号？', answer: '负', explanation: 'B_z=sE_y/c，s=−1，所以固定坐标中的 B_z 与 E_y 符号相反，E×B 指向 −x。' },
+  ],
+  relatedTopics: ['senior-ideal-lc-oscillation', 'senior-young-double-slit-interference'], curriculumTags: ['电磁学', '电磁波', '平面波', '线偏振', '真空'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 2》§16.2 Plane Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves', note: '核对真空平面波的 E、B 横向性、幅值关系 E₀/B₀=c（非节点绝对值 |E_y|/|B_z|=c）、ω=2πf、k=2π/λ 与 c=fλ。' }, { label: 'OpenStax《University Physics Volume 2》§16.3 Energy Carried by Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves', note: '核对 Poynting 向量 S=(1/μ₀)E×B 的方向；本专题只展示方向，不模拟能量产生。' }, { label: 'LibreTexts《The Physics of Waves》§12.2 Electromagnetic Waves', url: 'https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/The_Physics_of_Waves_(Goergi)/12%3A_Polarization/12.02%3A_Electromagnetic_Waves', note: '核对一般传播方向下 B=(1/ω)k×E 的方向关系；本专题取真空 n=1，分量符号关系为 B_z=sE_y/c。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(vacuumPlaneWaveTopic));

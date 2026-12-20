@@ -1,3 +1,9 @@
+## 真空正弦平面电磁波传播（2026-12-20）
+
+新增高中物理专题 `senior-vacuum-plane-wave` 与专属懒加载 SVG 动画。限定均匀真空、单色线偏振理想平面行波，传播符号 `s=±1`：`Eᵧ=E₀sin(kx−sωt)`、`B_z=sEᵧ/c`、`λ=c/f`、`k=2π/λ`、`ω=2πf`、`B₀=E₀/c`，其中 `c=299792458 m/s`。`s=−1` 时固定坐标分量反相；除数学精确节点外瞬时 `E×B` 沿传播方向，精确节点 `E=B=0` 时瞬时能流为零、无方向，平均能流沿传播方向。默认 `f=100 MHz、E₀=120 V/m`，`λ=2.99792458 m`、`B₀≈0.400 μT`、`T=10 ns`。进度映射 `t=p/f` 的一个周期，不表示真实波速或波的产生过程；不模拟天线/源、介质、边界激励、反射或驻波。相位距最近 `nπ` 不超过 `1e−12 rad` 时仅分类为显示分辨率内近似节点，瞬时能流按零显示；计算场值不钳位，容差内仍可能是非零。依据 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **335 文件、1994/1994**；电磁波专项 Chromium **3/3**；根路径 Production 预览全站 Chromium **786/786**（4 workers、无重试）；严格 TypeScript、结构化索引 **174/174**、索引检查及根路径 Production 构建通过。动画块约 **5.9 kB**（gzip **2.8 kB**）。窄屏为桌面 Chromium 视口模拟，真实设备和读屏验收待完成。
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 新增高中物理专题 `senior-diffraction-grating` 和专属懒加载 SVG 动画。限定单色光法向入射理想透射光栅，`d=10⁻³/g`（g 单位条/mm）、`d sinθₘ=mλ`；`|m|λ=d` 对应 ±90° 掠射，不能与有限平面屏相交，大于则不传播，有限屏最高正级次为 `ceil(d/λ)−1`。归一化干涉因子 `[sin(Nα)/(N sinα)]²`、`α=πd sinθ/λ` 不包含单缝包络；局部角分散 `dθ/dλ=m/(d cosθ)` 不能单独视为仪器分辨率。默认 500 条/mm、550 nm、m=2 时 d=2 μm、θ≈33.367°、最高有限屏正级次 3、角分散约 0.068604°/nm；500 nm 时 m=4 为掠射、m=5 不传播。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。

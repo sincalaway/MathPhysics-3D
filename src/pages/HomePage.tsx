@@ -186,6 +186,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'senior-series-rlc-resonance-2d': LineChart,
   'senior-critical-overdamped-series-rlc-response-2d': Zap,
   'senior-diffraction-grating-2d': LineChart,
+  'senior-vacuum-plane-wave-2d': Zap,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -345,6 +346,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-series-rlc-resonance-2d': '受迫 RLC 正弦稳态与共振',
   'senior-critical-overdamped-series-rlc-response-2d': '临界与过阻尼串联 RLC 自由响应',
   'senior-diffraction-grating-2d': '衍射光栅主极大、N 缝干涉与观察角扫描',
+  'senior-vacuum-plane-wave-2d': '真空正弦平面电磁波传播与 E×B 方向',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'senior-rc-discharging-2d': '理想 RC 电路电容放电',

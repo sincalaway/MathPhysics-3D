@@ -1,3 +1,13 @@
+## 真空正弦平面电磁波传播（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-vacuum-plane-wave` | 真空正弦平面电磁波传播 | 高中物理 | `draft` |
+
+限均匀真空中的单色线偏振理想平面行波：`Eᵧ=E₀sin(kx−sωt)`、`B_z=sEᵧ/c`，`s=±1`；反向传播时固定坐标分量反相。默认 100 MHz、120 V/m，λ≈2.997925 m、B₀≈0.400 μT、周期 10 ns。数学精确节点瞬时能流为零；距最近 `nπ` 不超过 `1e−12 rad` 的相位只作近似节点显示，瞬时能流按零展示且字段数值不钳位。来源为 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) 和 [§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **335 文件、1994/1994**；专题 Chromium **3/3**，全站根路径 Production 预览 Chromium **786/786**（4 workers、无重试）；严格 TypeScript、索引 **174/174**、索引检查与根路径构建通过。生产发布与线上核验待完成。
+
 ## 布儒斯特角与反射偏振（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |
@@ -1867,3 +1877,9 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | --- | --- | --- | --- |
 | `senior-sphere-surface-area` | 球的表面积：平方关系 | 高中数学 | `draft` |
 结构化索引 **125/132**（按唯一主题 ID 计），仍缺此前列明的 7 个历史 ID。
+
+### 本批新增结构化主题索引
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-vacuum-plane-wave` | 真空正弦平面电磁波传播 | 高中物理 | `draft` |
+结构化索引由生成脚本核对为 **174/174**；本批保持每个运行时主题唯一一行。
