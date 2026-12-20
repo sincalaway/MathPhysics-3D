@@ -4,6 +4,12 @@
 
 完整 Vitest **325 文件、1938/1938**，单缝组件 **11/11**、本地专题 Chromium **7/7**、生产预览全站 Chromium **758/758**，严格 TypeScript、索引及根路径构建通过。Cloudflare Pages Production 部署 `67e1b6b5-dd3d-4194-a499-8bb5af129a06` 状态 `success`；正式域名和本次部署地址的专题 Chromium 各 **7/7**，首页、入口、样式及动画均 HTTP 200 且与本地构建逐字节一致。源码、地址和资源哈希见 `ROADMAP.md`。
 
+## 单缝菲涅耳近场/过渡衍射（2026-12-20）
+
+限定单色均匀平面波照射无限长狭缝，并采用傍轴标量传播。观察屏横坐标 `x`、缝内坐标 `ξ∈[-a/2,a/2]`、传播距离 `D` 下，忽略与横向位置无关的整体相位及振幅因子后，复振幅为 `U(x,D)∝∫[-a/2,a/2]exp[iπ(x−ξ)²/(λD)]dξ`。相对强度以轴上值归一化：`Iₙ(x)=|U(x,D)|²/|U(0,D)|²`；因此 `Iₙ(0)=1` 是定义基准，不意味着屏上中心必为全局强度最大。Fresnel 数 `NF=a²/(λD)` 采用全缝宽 `a`；`NF≪1` 时趋向远场单缝 sinc² 模型，但该近似不适用于任意近距离，亦不等同非傍轴精确解。默认 `λ=550 nm、a=0.20 mm、D=0.10 m`，`NF≈0.727273`。数值实现采用 1024 段复合 Simpson 积分；401 个屏幕采样点与独立 Gauss–Legendre 数值 oracle 对照。物理定义和 Fresnel 积分参照 [NIST DLMF §7.2(iii)](https://dlmf.nist.gov/7.2.iii) 与 [§7.21](https://dlmf.nist.gov/7.21)，过渡近远场范围参照 [多伦多讲义](https://www.physics.utoronto.ca/~phy485/LaserPhysics/dloads/ModOptNotes2010.pdf)、[Fresnel–Fraunhofer 过渡研究](https://arxiv.org/html/2110.06782v2) 及 [OpenStax 单缝夫琅禾费强度](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)。专题保持 `draft`、`lastReviewed=null`，自动化计算不替代人工学科审核，教材映射待完成。
+
+图示审查已确认缝隙中心、中心光线和屏幕轴线一致；条带长度/明暗图例与实际映射一致，采样条带间距不会重叠。完整 Vitest **327 文件、1953/1953**，严格 TypeScript、索引 **170/170**、根路径构建与专题 Chromium **7/7** 通过。Production 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17`，正式域名及部署别名上的专题 Chromium 各 **7/7**；四项关键资源在两域名均 HTTP 200 并与本地构建逐字节一致。提交、完整资源哈希及先前失败的部署尝试详见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 设双缝位于 `(0,±d/2)`、屏上点为 `(D,y)`，距离 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)`，有符号几何路差 `Δl=r₂−r₁`。远屏 `D≫d` 时 `Δl≈d sinθ`，其中 `θ=atan(y/D)`；进一步在小角下 `sinθ≈tanθ=y/D`。单色等振幅、相干且双缝初相位差为零时，`Δφ=2πΔl/λ`、`I/Imax=cos²(Δφ/2)`。相长条件 `Δl=mλ`，相消 `Δl=(m+½)λ`，小角亮纹位置 `y_m≈mλD/d`、间距 `β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`；在这些假设下扫描 ±6.6 mm。公式和近似条件参照 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 和 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。模型不描述有限缝宽衍射包络及非相干照明；专题保持 `draft`，人工学科审核与教材映射待完成。

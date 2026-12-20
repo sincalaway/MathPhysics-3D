@@ -13,6 +13,21 @@
 - `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
 - `assets/SingleSlitDiffractionAnimation-BJ6mqNPV.js`：`b1af270d952199af824da9466880fe852316d73682e0fa337c58360d385fccb7`
 
+## 单缝菲涅耳近场/过渡衍射：几何修复与 Production 归档（2026-12-20）
+
+新增高中物理专题 `senior-fresnel-single-slit-diffraction` 与专属懒加载 SVG `fresnel-single-slit-diffraction-2d`，采用单色均匀平面波照射无限长缝的傍轴标量 Fresnel 模型：`U(x,D) ∝ ∫[-a/2,a/2] exp[iπ(x−ξ)²/(λD)]dξ`，`Iₙ(x)=|U(x,D)|²/|U(0,D)|²`，其中轴上强度仅作归一化基准、不保证为全局最大。菲涅耳数 `NF=a²/(λD)` 按全缝宽定义；默认 `λ=550 nm、a=0.20 mm、D=0.10 m`，`NF≈0.727273`。远场极限与近场模型的适用范围按 [NIST DLMF Fresnel 积分](https://dlmf.nist.gov/7.2.iii)、[应用](https://dlmf.nist.gov/7.21)、[多伦多光学讲义](https://www.physics.utoronto.ca/~phy485/LaserPhysics/dloads/ModOptNotes2010.pdf)、[Fresnel–Fraunhofer 过渡研究](https://arxiv.org/html/2110.06782v2) 与 [OpenStax 单缝远场强度](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)核对。数值积分使用 1024 段复合 Simpson，SVG 屏上强度采样 401 点，并用独立 Gauss–Legendre oracle 测试交叉验证。进度扫描屏上位置，不表示时间；模型不涵盖非傍轴超近场、有限缝长、偏振或绝对强度。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+几何修复把缝隙中心、中心光线与屏幕光轴统一到 `y=183`；图例更正为“条带长度与明暗按采样最大值缩放”，条带高度调整为 `0.46` 以避免相邻重叠。完整 Vitest **327 文件、1953/1953**，严格 TypeScript、结构化索引 **170/170**、`VITE_BASE_PATH=/` 根路径生产构建通过；本专题本地 Chromium **7/7**、根路径生产预览全站 Chromium **765/765**。专题原先标为 `draft`，教材映射和人工学科审核待完成。
+
+**Production 发布与线上核验**：几何修复源码提交 `fea5d57b4e193caa0d5b8eb2a97875f347253dd0` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并核验远端一致。Cloudflare Pages `mathphysics-3d` Production / `main` 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17` 成功，来源提交 `fea5d57`，上传 **249** 个文件；通过 Cloudflare 官方 Wrangler 发布，产物 ZIP `/tmp/mathphysics-fresnel-geometry-production.zip` 的 SHA-256 为 `c06ec5379a4f5bab6e1d5b704037bb72b95dbaad02f53cdb71e0dfe9c175c46e`，ZIP 与本地 `dist` 逐文件一致。正式域名 https://mathphysics-3d.pages.dev 与本次部署地址 https://7476c6e8.mathphysics-3d.pages.dev 的专题 Chromium 各 **7/7 通过**（单 worker、无重试、退出码 0）；两域名首页、入口 JS、样式和专题动画共八次 GET 均 HTTP 200，且与本地构建逐字节一致。更早的子路径部署 `dd09d172-fd1d-418b-bc33-062030d7594d` 因根域名下错误引用 `/MathPhysics-3D/assets/` 未通过功能验收；其后成功的根路径部署 `fc1246d9-f840-42be-9120-4c2c7f6ed460` 是几何修复前构建。网页 ZIP 上传多次只传完 76/249 个文件，均未对不完整包执行发布；随后改用 Wrangler 完成完整 Production 部署。
+
+线上关键资源在两个域名均返回 HTTP 200，且内容与 `dist` 逐字节一致；SHA-256：
+
+- `index.html`：`38b4bb3a28dc903a9d69162c0f4831e44315a342e67116cda41d58254e60c67e`
+- `assets/index-DmyIdnTj.js`：`e06795f41261a81ee155e0ae74582fdac22a1f6620a6ed2edf3168c23f217ebe`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/FresnelSingleSlitDiffractionAnimation-DJJ_or0c.js`：`f838fba45c8a5a8ff6ea985114e9295e8275a28ff4db1765f92b31938a88244f`
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。

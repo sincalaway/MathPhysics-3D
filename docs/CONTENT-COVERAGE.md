@@ -6,6 +6,10 @@
 
 单色均匀平面波、无限长缝的傍轴标量 Fresnel 模型：`U(x,D)∝∫[-a/2,a/2] exp[iπ(x−ξ)²/(λD)]dξ`，相对强度定义为 `Iₙ(x)=|U(x,D)|²/|U(0,D)|²`，不把轴上值误称为全局最大。`NF=a²/(λD)` 使用全缝宽定义；默认 `λ=550 nm、a=0.20 mm、D=0.10 m`，`NF≈0.727`。`NF≪1` 时说明远场 sinc² 极限，但本条仍是傍轴近似，不是任意近距离的精确解；教材映射和人工学科审核待完成。
 
+**本地验证**：严格 TypeScript、结构化索引 **170/170**、根路径 Production 构建通过；完整 Vitest **327 文件、1953/1953**，本专题 Chromium **7/7**、根路径 Production 预览全站 Chromium **765/765**。修复图示光轴不对齐、易误解图例和重叠采样条带后，全量回归通过。
+
+**Production 与线上验收**：源码提交 `fea5d57b4e193caa0d5b8eb2a97875f347253dd0` 已推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production / `main` 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17` 成功，上传 **249** 个文件；正式域名 https://mathphysics-3d.pages.dev 与部署地址 https://7476c6e8.mathphysics-3d.pages.dev 的本专题 Chromium 各 **7/7**。两域名首页、入口 JS、样式和专题动画共八次 GET 均 HTTP 200 且与本地构建逐字节一致。曾有错误子路径部署和不完整网页 ZIP 上传尝试，均未作为通过或发布；最终使用 Wrangler 完成完整部署。资源哈希及过程细节见 `ROADMAP.md`。
+
 ## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

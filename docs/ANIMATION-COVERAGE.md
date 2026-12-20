@@ -6,6 +6,12 @@
 
 **Production 与线上验收**：Cloudflare Pages Production 部署 `67e1b6b5-dd3d-4194-a499-8bb5af129a06` 状态 `success`，上传 **248** 个文件。正式域名 https://mathphysics-3d.pages.dev 和本次部署地址 https://67e1b6b5.mathphysics-3d.pages.dev 的专题 Chromium 各 **7/7**（单 worker、无重试、退出码 0）；两域名首页、入口、样式和动画块均 HTTP 200 且与本地构建逐字节一致，部署与资源哈希详见 `ROADMAP.md`。
 
+## 单缝菲涅耳近场/过渡衍射（2026-12-20）
+
+新增专题 `senior-fresnel-single-slit-diffraction` 专属懒加载 SVG 动画 `fresnel-single-slit-diffraction-2d`，通过缝宽、波长、屏距和屏上位置展示傍轴 Fresnel 积分得到的复振幅、相对强度、相位与菲涅耳数。数值积分使用 1024 段复合 Simpson，屏上强度曲线由 401 点采样；横向屏位扫描代表空间位置，不是时间。几何修复使缝隙中心、中心光线和屏中心共轴；图例准确说明采样条带的长度与明暗按采样最大值缩放，条带高度取 `0.46` 以避免相邻重叠。图形仍是示意，不表达绝对照度或真实器件尺度。
+
+完整 Vitest **327 文件、1953/1953**，专题 Chromium **7/7**、根路径生产预览全站 Chromium **765/765**，严格 TypeScript 和索引 **170/170** 通过。Cloudflare Pages Production 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17` 成功；正式域名 https://mathphysics-3d.pages.dev 与部署地址 https://7476c6e8.mathphysics-3d.pages.dev 上的专题 Chromium 各 **7/7**，两域名的首页、入口、样式及动画均 HTTP 200、与本地构建逐字节一致。专题仍为 `draft`，人工学科审核和教材映射待完成，窄屏测试是桌面浏览器视口模拟。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 新增 `senior-young-double-slit-interference` 与专属懒加载 SVG `young-double-slit-2d`，展示双缝到屏上选定点的两条光路；位置扫描、波长、缝距和屏距联动有限源点路差、远场近似、相位差与归一化强度。进度扫描屏上位置而不是传播时间。模型限单色、相干、等振幅和零初相位差，不模拟有限缝宽包络、非相干光或近场衍射；图示不按实际尺度绘制。
