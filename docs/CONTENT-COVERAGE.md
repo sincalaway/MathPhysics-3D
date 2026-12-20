@@ -1,3 +1,12 @@
+## 数轴上的有理数减法（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-number-line-subtraction` | 数轴上的有理数减法 | 初中数学 | `draft` |
+
+以 `a−b=a+(−b)` 将减法转成加相反数：数轴上先从 0 定位 a，再沿 −b 的方向移动；减正数向左、减负数向右、减零不移动。示例输入范围 −10 至 10、步长 0.5，仅为有限交互样例，不代表任意有理数输入能力。依据 [OpenStax Elementary Algebra 2e §1.3](https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers) 与 [CK-12 有理数减法](https://flexbooks.ck12.org/cbook/meghalaya:-ck-12-cbse-maths-class-8/section/1.2/related/lesson/subtraction-of-rational-numbers-bsc-alg/)。主题保持 `draft`、`lastReviewed=null`；自动化测试不等于人工学科审核。
+
+本地回归：相关内容数据和结构化索引检查通过；完整 Vitest **355 文件、2130/2130**，专题 Chromium **3/3**、全站根路径 Production 预览 Chromium **815/815**（4 workers、零重试）；主题状态仍为 `draft`、`lastReviewed=null`。
+
 ## 单原子理想气体等温过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

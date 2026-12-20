@@ -1,3 +1,10 @@
+## 数轴上的有理数减法（2026-12-20）
+数轴从左向右递增。第一段由 0 到被减数 a，第二段位移是减数的相反数 −b，因此 `a−b=a+(−b)`，终点为 `a−b`。b>0 时第二段向左移动 b，b<0 时向右移动 |b|，b=0 时位移为零。路径进度 p∈[0,1] 的当前点 `x(p)=a−bp`，只定位第二段，不代表时间。示例 `−2−3=−5`；练习 `−4−(−1.5)=−4+1.5=−2.5`。
+
+数学规则覆盖有理数；交互参数仅限 −10 至 10、步长 0.5，故只展示整数和部分半整数，不宣称支持全部有理数。数轴减法与相反数关系见 [OpenStax Elementary Algebra 2e §1.3](https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers)；有理数例题和数轴移动见 [CK-12 Subtraction of Rational Numbers](https://flexbooks.ck12.org/cbook/meghalaya:-ck-12-cbse-maths-class-8/section/1.2/related/lesson/subtraction-of-rational-numbers-bsc-alg/)。这两份教材是概念参考，不用于推定中国教材的固定年级或单元顺序。专题保持 `draft`、`lastReviewed=null`，自动化核验不替代人工学科审核。
+
+本地验收：模型测试 **10/10**、主题和来源数据断言通过；完整 Vitest **355 文件、2130/2130**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **815/815**（4 workers、零重试）；严格 TypeScript 与 184 项索引检查通过。自动化结果不是人工学科审核。
+
 ## 数轴上的有理数加法（2026-12-20）
 令数轴从左向右递增。第一步由 0 移至有向位置 a；第二步把 b 解释为带符号位移，终点为 `a+b`：b>0 时向右移动 b，b<0 时向左移动 |b|，b=0 时位置不变。对路径进度 p∈[0,1]，当前点 `x(p)=a+bp`，完整结果 `a+b`；滑块仅控制第二段路径位置，不代表时间或“答案完成比例”。
 

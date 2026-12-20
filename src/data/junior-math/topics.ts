@@ -221,6 +221,52 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-number-line-subtraction',
+    title: '数轴上的有理数减法',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '数与代数 · 有理数',
+    formulaLatex: 'a-b=a+(-b)',
+    summary: '把减法转化为加上减数的相反数；先在数轴上定位 a，再沿 −b 的方向移动到差 a−b。',
+    variables: [
+      { symbol: 'a', name: '被减数（第一段终点）', unit: '无固定单位（示意）' },
+      { symbol: 'b', name: '减数（第二段位移方向相反）', unit: '无固定单位（示意）' },
+      { symbol: '−b', name: '减数 b 的相反数（第二段有向位移）', unit: '无固定单位（示意）' },
+      { symbol: 'a−b', name: '差（终点位置）', unit: '无固定单位（示意）' },
+    ],
+    conditions: [
+      '数轴从左向右数值增大；正数对应向右，负数对应向左，0 既不是正数也不是负数。',
+      '减法规则 a−b=a+(−b)：减去正数向左移动，减去负数向右移动，减去 0 不移动。',
+      '动画先从 0 移到 a，再沿 −b 的方向移动到 a−b；进度只表示第二段路径上的当前点，不表示真实时间。',
+      '数学规则适用于有理数；交互演示仅使用 −10 到 10 范围、步长 0.5 的有限示例值，不声称提供任意有理数输入。',
+    ],
+    derivation: [
+      '第一段从 0 到 a，确定被减数在数轴上的位置。',
+      '用相反数把减法改写为加法：a−b=a+(−b)。',
+      '第二段从 a 出发，移动量是 −b：b>0 时向左移动 b 个单位，b<0 时向右移动 |b| 个单位，b=0 时保持不动。',
+      '第二段的终点就是差 a−b；例如 −4−(−1.5)=−4+1.5=−2.5。',
+    ],
+    parameters: [
+      { key: 'a', label: '被减数 a', min: -10, max: 10, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '减数 b', min: -10, max: 10, step: 0.5, initial: 3, unit: '' },
+    ],
+    animationType: 'junior-number-line-subtraction',
+    difficulty: '基础',
+    examples: [{ prompt: '在数轴上计算 −2−3。', answer: '-5', explanation: '从 0 到 −2；减数 3 的相反数是 −3，所以再向左移动 3 个单位，终点 −5。' }],
+    exercises: [{ id: 'junior-number-line-subtraction-1', prompt: '在数轴上计算 −4−(−1.5)。请输入差。', answer: '-2.5', explanation: '减去 −1.5 等于加上它的相反数 1.5；从 −4 向右移动 1.5 个单位，得到 −2.5。' }],
+    relatedTopics: ['junior-number-line-addition'],
+    curriculumTags: ['数与代数', '有理数', '数轴', '有理数减法', '相反数'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；具体教材版本待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax Elementary Algebra 2e · 1.3 Add and Subtract Integers', url: 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers', note: '明确给出 a−b=a+(−b) 及减负数等于加正数；整数规则可作为本专题相反数转化的公开参考，不用于中国教材年级映射。' },
+      { label: 'CK-12 · Subtraction of Rational Numbers', url: 'https://flexbooks.ck12.org/cbook/meghalaya:-ck-12-cbse-maths-class-8/section/1.2/related/lesson/subtraction-of-rational-numbers-bsc-alg/', note: '有理数减法规则与数轴示例：从 9 向左移动 12 得 −3，并说明减去一个数等于加上其相反数。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

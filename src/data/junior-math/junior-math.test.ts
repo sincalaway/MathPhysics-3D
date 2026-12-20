@@ -18,6 +18,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
       'junior-number-line-addition',
+      'junior-number-line-subtraction',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -25,6 +26,7 @@ describe('阶段三初中数学首批内容', () => {
       'pythagorean-proof-2d',
       'quadratic-function-2d',
       'junior-number-line-addition',
+      'junior-number-line-subtraction',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -47,6 +49,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
+      'junior-number-line-subtraction': '-2.5',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -73,6 +76,24 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.derivation.join(' ')).toContain('从 0 到 a');
     expect(topic?.conditions.join(' ')).toContain('进度仅代表第二段路径的位置');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('数轴减法专题展示相反数规则、有限交互范围和有效练习', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-number-line-subtraction');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toBe('a-b=a+(-b)');
+    expect(topic?.animationType).toBe('junior-number-line-subtraction');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: '被减数 a', min: -10, max: 10, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '减数 b', min: -10, max: 10, step: 0.5, initial: 3, unit: '' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('a−b=a+(−b)');
+    expect(topic?.conditions.join(' ')).toContain('不声称提供任意有理数输入');
+    expect(topic?.derivation.join(' ')).toContain('b>0 时向左移动');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers')).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('ck12.org/cbook'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

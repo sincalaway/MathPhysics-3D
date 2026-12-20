@@ -387,6 +387,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "数轴上的有理数加法 数与代数 · 有理数 七至九年级（常见编排参考） 在数轴上从 0 定位 a，再沿 b 所表示的方向移动，直观呈现和 a+b 的位置。 a+b math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a 第一个有理数（起点） b 第二个有理数（带方向的位移） a+b 和（终点位置） 数与代数 有理数 数轴 有理数加法"
   },
   {
+    "id": "junior-number-line-subtraction",
+    "title": "数轴上的有理数减法",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 有理数",
+    "formulaLatex": "a-b=a+(-b)",
+    "summary": "把减法转化为加上减数的相反数；先在数轴上定位 a，再沿 −b 的方向移动到差 a−b。",
+    "animationType": "junior-number-line-subtraction",
+    "searchText": "数轴上的有理数减法 数与代数 · 有理数 七至九年级（常见编排参考） 把减法转化为加上减数的相反数；先在数轴上定位 a，再沿 −b 的方向移动到差 a−b。 a-b=a+(-b) math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a 被减数（第一段终点） b 减数（第二段位移方向相反） −b 减数 b 的相反数（第二段有向位移） a−b 差（终点位置） 数与代数 有理数 数轴 有理数减法 相反数"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

@@ -1,3 +1,8 @@
+## 数轴上的有理数减法（2026-12-20）
+新增初中数学专题 `junior-number-line-subtraction`，以 `a−b=a+(−b)` 描述减数相反数对应的第二段有向移动。默认 `a=−2,b=3` 得 `−5`；练习 `−4−(−1.5)=−2.5`。专属懒加载 SVG 从 0 先到 a，再按 −b 的方向移动；进度 `current=a−b·clamp(progress,0,1)` 仅定位第二段当前点，不表示时间。交互范围 −10 至 10、步长 0.5，仅为有限演示例值。来源、状态及验收结果见 `CONTENT-COVERAGE.md`、`FORMULA-REVIEW.md` 与 `ANIMATION-COVERAGE.md`。
+
+本地验收：完整 Vitest **355 文件、2130/2130**；减法模型 **10/10**、SVG 组件 **6/6**、相关定向回归 **33/33**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **815/815**（4 workers、零重试）；严格 TypeScript、184 项结构化索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **264** 个文件，专属动画块 **5,631 B**（Vite gzip **2.32 kB**）。构建出现项目既有的 Zod 注释提示和 891.51 kB Cuboid 分块警告。
+
 ## 数轴上的有理数加法（2026-12-20）
 新增初中数学专题 `junior-number-line-addition`，使用专属懒加载 SVG 呈现有向数轴路径：先从 0 移到 a，再按 b 的正负从 a 向右或向左移动到 a+b；b=0 时不位移。模型 `current=a+b·clamp(progress,0,1)`，进度只定位第二段上的当前点，并非时间或计算完成百分比。交互值限定 −10 至 10、步长 0.5，默认 −2+3=1；练习例 −4+1.5=−2.5。有限取值模型检查溢出并规范普通十进制浮点尾数。来源、有限演示范围和未完成的学科审核状态见 `CONTENT-COVERAGE.md` 与 `FORMULA-REVIEW.md`。
 本地验收：完整 Vitest **353 文件、2113/2113**；数轴模型测试 **9/9**、动画组件测试 **9/9**；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、183 项结构化索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **262** 个文件，专属动画块 **5,953 B**（gzip **2,480 B**）。
