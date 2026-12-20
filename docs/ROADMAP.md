@@ -1,3 +1,21 @@
+## 单原子理想气体等温过程与热力学第一定律（2026-12-20）
+新增 `senior-ideal-gas-isothermal-first-law`，包含稳健数值模型、专属懒加载 SVG 和练习。模型限定封闭系统、n 不变、单原子理想气体、恒温准静态路径与仅边界功：`pV=nRT`、`W_by=nRT ln(V₂/V₁)`、`ΔU=0`、`Q=W_by`。默认 n=0.50 mol、T=300 K、V₁=10 L、V₂=15 L，p₁≈124716.93927 Pa、p₂≈83144.62618 Pa、W_by=Q≈505.683673 J；中途 V=12.5 L 的累计功≈278.297807 J，按对数路径计算。膨胀做功为正、压缩为负；准静态不自动等于可逆，进度表示路径位置而非真实时间。专题保持 `draft`、`lastReviewed=null`。
+本地验收：完整 Vitest **349 文件、2083/2083**；关联定向回归 **61/61**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **806/806**（4 workers）；严格 TypeScript、结构化索引 **181 项（高中物理 52 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **260** 个文件；专属动画块 **10,834 B**（gzip **3,852 B**）。构建保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 大分块警告。
+**Production 与线上核验**：源码提交 `352f1b7` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `3f6c4231-9082-455b-a472-bab9b94424f5` 完成，上传 **260** 个文件（新上传 **190**、复用 **70**）。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://3f6c4231.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**。本地构建 ZIP 共 **260** 个文件且逐文件与 `dist` 一致，SHA-256 `679f9bd5cb1d7b23c948da859db2f61ef1f319d9a8b3be0213d04b2ea1e8b1f7`；ZIP 仅作本地归档。两域名的首页、入口 JS、CSS、详情页、主题数据/索引模块、专属动画、KaTeX 与字体共 **20/20** 次 GET 均 HTTP 200 且与 `dist` 逐字节一致。
+
+| 资源 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | --- |
+| `index.html` | `56e2aa90ac571412fb0644f9824fb602e94dc10602f7d6140c0c9bc57f52c7cb` |
+| `assets/index-5PaX_tv0.js` | `fd63bf1c70080a88f99f509bdae1cc932f00588d8cd13d50ea729abf864c6664` |
+| `assets/index-BAYlv0XA.css` | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-BaxCeHrF.js` | `c05d559b1649dd63ea6074ef7389e8cfaba380eadbad60c067180e6bd942fbb2` |
+| `assets/topics-DYOspy6K.js` | `41599a4adb42c0bc0f2885446f39b676b61b646de19bdb766f241a2d973635e7` |
+| `assets/topic-CsHryfe5.js` | `6773a12868735f473a0fac259c58b59cd41ea34e10cb94943b22ba84a56ce664` |
+| `assets/SeniorIdealGasIsothermalFirstLawAnimation-DQO9tkrE.js` | `113034d433130237c125df3da29d18e1dc25a0d210b310f5bf46491f40500c92` |
+| `assets/katex-DFbIS0RS.js` | `a5f4454e2930d91a57aa9dbddbb4b5974b0506fa2fe7f024aec7d4953aa1f07e` |
+| `assets/KaTeX_Math-Italic-t53AETM-.woff2` | `7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264` |
+| `assets/KaTeX_Main-Regular-B22Nviop.woff2` | `c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866` |
+
 ## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
 新增 `senior-ideal-gas-isobaric-first-law`，采用专属懒加载 SVG、数值模型与练习。默认 n=0.50 mol、p=100 kPa、T₁=300 K、T₂=450 K：V₁=12.471694 L、V₂=18.707541 L、W_by=623.585 J、ΔU=935.377 J、Q=1558.962 J。参数真实驱动活塞方向、p–V 等压线和能量读数，覆盖升温/降温/零变化；图示以封闭横向气缸和竖直密封活塞呈现，p–V 图包含零压基线、带方向的状态点/箭头和功的绝对值阴影面积。限定封闭 n 不变、单原子理想气体、无摩擦无其他功、近机械平衡且 p外=p内；准静态不直接等同可逆，进度不是真实时间。数值模型避免端点体积相减的消去误差，并对不可表示的压力、体积和能量明确抛出范围错误。来源与公式见 `FORMULA-REVIEW.md`。主题保持 `draft`、`lastReviewed=null`。
 本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **800/800**（4 workers）；严格 TypeScript、结构化索引 **179/179**、索引检查与根路径 Production 构建通过。专属动画块 **9,436 B**（gzip **3,580 B**）。320px 键盘滚动为桌面 Chromium 视口模拟；方向键单次滚动、返回滚动及练习提交均由专题 E2E 覆盖。构建保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 大分块警告。
