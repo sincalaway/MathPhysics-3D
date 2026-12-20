@@ -1,3 +1,21 @@
+## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
+
+新增 `junior-perpendicular-chord-bisector`：在同一圆 O 中，直径 OM 垂直弦 AB 于 M，则 `AM=MB`。令 `r=OA=OB`、`d=OM`、`h=AM=MB`，有 `h²+d²=r²`、`h=√(r²−d²)`、`AB=2h`。交互范围 `r∈[3,6] cm`、`ρ=d/r∈[0.1,0.8]`，默认 `r=5,d=3,h=4,AB=8`；练习 `r=5,d=4`，求得弦长 6 cm。专属三阶段 SVG 以两个直角三角形的斜边—直角边全等（RHS）说明垂径平分弦，并以勾股关系计算半弦长。不扩展到弧平分、逆命题、切线、割线、相交弦或圆周角；主题保持 `draft`、`lastReviewed=null`，不声称已完成教材映射或人工学科审核。概念依据 [LibreTexts · Elementary College Geometry §7.02](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles) 与 [Texas Instruments Education · Geometry: Chords of a Circle](https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对。
+
+本地验收：模型/动画/数据定向 **31/31**；完整 Vitest **389 个文件、2322/2322**；专题 Chromium **3/3**；全站根路径 Production 预览 Chromium **870/870**；严格 TypeScript、**201** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。构建保留既有 Cuboid **891.51 kB** 分块警告。`dist` 共 **281** 个文件、**5,323,509 B**。
+
+**Production 与归档**：源码提交 `30189d4557f3f88321d5073e82db8180008b682e` 已推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `92189afb-071d-4c1c-9e8e-28b678dd91c3` 为 Production/main、来源 `30189d4`；Wrangler 上传 **210** 个新文件、复用 **71** 个。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-perpendicular-chord-bisector) 与[部署别名专题页](https://92189afb.mathphysics-3d.pages.dev/#/topic/junior-perpendicular-chord-bisector) 的交互核验均通过：默认定理与草稿/来源、参数联动与练习、320px 键盘横向滚动及深链刷新；无页面错误。两域对全部 **281** 个 `dist` 文件共 **562/562** 次浏览器请求均 HTTP 200，响应字节数及 SHA-256 与本地逐项一致。ZIP `/tmp/mathphysics-3d-junior-perpendicular-chord-bisector-root-2026-12-21.zip` 含 **281** 个文件、**2,179,297 B**，逐文件匹配 `dist`，SHA-256 `cb4f575c4fcc4b58e5f27bd9d7d23e1d8b7ada24ea45ec9ac8c73527823d8c95`；ZIP 仅作本地归档，发布内容为 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `02070c4d7a535f6672d0ca32b99e0e1fd898a6539359334dc15c3b65c4a95cdf` |
+| `assets/index-xI6Iw0JG.js` | 595,817 B | `43c1622c37670c6060aae5fe7589ffaec96eda7504cd7407fca061a5bfbce514` |
+| `assets/index-C6Jo3I1x.css` | 198,262 B | `e6730bb98828a33f665236548f44116c3bf63aac08d1c6e7f6c30f6082955779` |
+| `assets/TopicPage-OLF5GBx_.js` | 89,215 B | `a1ec7c966c51c782a947c8318d058af00c7badea5a4768e3051998eaf00b1409` |
+| `assets/topic-Xi0npHcX.js` | 95,857 B | `0cf7bc958a5964194bb1aca3d41ddedf84005596bb3239e0775508d025c8154f` |
+| `assets/topics-D40A60ix.js` | 74,935 B | `0177676cb084f8dc34538da20fc2e5dc7483c8fb6209a216286193a7cf60ae4c` |
+| `assets/JuniorPerpendicularChordBisectorAnimation-BN4jdkgM.js` | 6,069 B | `a238b52dea2ffe7fbe8c8aa6acee33d990f8f94cad1c1ea073827443eafee90b` |
+
 ## 初中数学：同圆中圆周角与圆心角的关系（2026-12-21）
 
 新增 `junior-inscribed-central-angle`：仅讨论同圆 O 中圆心角 θ 与其所对小弧 AB，以及该小弧在 AB 优弧内所对的圆周角 C；A、B 关于过 O 的水平中心线对称，故 `∠ACB=θ/2=½∠AOB`。θ 控件范围 `40°–160°`，C 的圆周位置 `140°–220°`，步长均为 1°；默认 θ=80°、C=180°。专属三阶段懒加载 SVG 说明弧与角的关系。不涵盖 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明。数学概念来源为 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/6%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，不据此推定中国教材映射。主题保持 `draft`、`lastReviewed=null`，待人工学科审核和教材映射。
