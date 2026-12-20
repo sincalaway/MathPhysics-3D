@@ -5,6 +5,10 @@
 
 只演示 `ax+y=u`、`x−ky=v` 这一有限参数族：`a、k∈{1,2,3,4}`，`u、v∈[−6,12]` 整数。两边及每项将第一式同乘 `k`，与第二式相加消去 `y`，得 `(ak+1)x=ku+v`；因 `ak+1>0`，本参数族每组都有唯一解，再回代求 `y`、写成 `(x,y)` 并逐式检验。只覆盖倍乘、相加消元和回代，不涵盖图像法、代入法、三元方程组、无解/无穷多解分类、含参讨论或应用题。方法参考 [OpenStax Elementary Algebra 2e §5.3](https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination)；教育部《义务教育数学课程标准（2022年版）》只作第四学段背景，不推断具体教材年级或单元。主题保持 `draft`、`lastReviewed=null`，待人工学科审核。
 
+本地验收：模型/动画/内容定向 Vitest **27/27**；完整 Vitest **377 文件、2244/2244**；根路径 Production 预览全站 Chromium **852/852**；严格 TypeScript、**195** 条主题索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **275** 个文件、**5,255,396 B**。
+
+**Production 与归档**：源码提交 `8c6b223fc8d901248223073dc2068ce83af34b29` 已推送并 fetch 核对公开 `main`；Cloudflare Pages `mathphysics-3d` 部署 `59c1c5bc-b9f6-4737-9d1e-14be841e2336` 确认为 Production/main、来源 `8c6b223`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://59c1c5bc.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **275** 个构建文件共 **550/550** 次浏览器请求 HTTP 200，大小及 SHA-256 与本地逐项一致。ZIP 和关键资源哈希见 `ROADMAP.md`。
+
 ## 数字系数一元一次不等式与数轴解集（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

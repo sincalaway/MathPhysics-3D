@@ -1,3 +1,18 @@
+## 初中数学：二元一次方程组的消元法（2026-12-21）
+
+新增 `junior-linear-system-elimination`：对有限参数族 `ax+y=u`、`x−ky=v`，将第一式同乘 `k` 后相加消去 `y`，解出 `x=(ku+v)/(ak+1)`，再回代求 `y=(u−av)/(ak+1)` 并检验两式。`a,k∈{1,2,3,4}`，`u,v∈[−6,12]` 整数；`ak+1>0` 只保证该参数族唯一解。默认解 `(4,−1)`，练习 `(4,−2)`，支持精确分数。七步 SVG 讲解不扩展到其他解法或无解/多解分类；专题保持 `draft`、`lastReviewed=null`，待人工学科审核。方法依据 [OpenStax Elementary Algebra 2e §5.3](https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination)。
+
+本地验收：模型/动画/内容定向 Vitest **27/27**，完整 Vitest **377 文件、2244/2244**；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **852/852**；严格 TypeScript、**195** 条索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **275** 个文件、**5,255,396 B**，专属动画块 **4,861 B**。保留既有 Zod 注释提示和 Cuboid 分块警告。
+
+**Production 与归档**：源码提交 `8c6b223fc8d901248223073dc2068ce83af34b29` 已推送并 fetch 核对公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `59c1c5bc-b9f6-4737-9d1e-14be841e2336`，Wrangler 确认为 Production/main、来源 `8c6b223`；上传 **205** 个新文件、复用 **70** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://59c1c5bc.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**；两域全部 **275** 个构建文件共 **550/550** 次浏览器请求均 HTTP 200，大小与 SHA-256 和本地 `dist` 一致。本地 ZIP `/tmp/mathphysics-3d-junior-linear-system-elimination-root-2026-12-21.zip` 含 **275** 个文件、**2,155,589 B**，逐文件匹配 `dist`，SHA-256 `accff9c20008b4789ee9aae280e4dae3496d46607ed6e73349944752848c16e1`；ZIP 仅供本地归档，发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `409651a941264673510288e037a1476f10d3a450ebdc4ea7e7f07f773fd98e70` |
+| `assets/index-DnZNzBnN.js` | 587,533 B | `90f6725f654017a7c41ee75110f342b96dd597915ac0b7f94d5d137977771649` |
+| `assets/index-DvqmV2e-.css` | 197,408 B | `63a9e47ff56ce76f41dc81b86a2520fd90191b4ca0f1d78fa65adc33bb79981b` |
+| `assets/JuniorLinearSystemEliminationAnimation-Ci79L4RU.js` | 4,861 B | `e77de2b05185188071991293356c8a6d81c86bd37286c3ac7819f23ccb2b5fef` |
+
 ## 初中数学：数字系数一元一次不等式与数轴解集（2026-12-21）
 
 新增 `junior-linear-inequality`，范围限定为数字系数单个一元一次不等式 `ax+b⋈c`（`a≠0`）：同减常数项后同除系数，除数为负时反转关系符；严格/非严格关系分别用空心/实心端点，化简后的关系决定左/右射线。端点以约分有理数表示。默认 `−2x+2<6→x>−2`，练习 `3x−5≤7→x≤4`。控件仅作有限演示：`a∈{−3,−2,−1,1,2,3}`、`b,c∈[−6,6]` 整数；不含不等式组、绝对值、含参或应用题解析器。方法依据 [OpenStax Elementary Algebra 2e §2.7](https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities)；教育部课标只作第四学段“方程与不等式”的宽泛背景，不推断教材具体年级或单元。专题保持 `draft`、`lastReviewed=null`，人工学科审核待完成。
