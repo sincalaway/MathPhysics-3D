@@ -2261,3 +2261,8 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `index.html` | `beba32755e9a38913aae406b0962b02a628d4bb4fdc8f9afa877933e895ae92d` |
 | `assets/index-DD7AoBqE.js` | `ba40b60d27285b9d73514ca17a3b81fb57f341d4846e7faab16729e78dc96f1c` |
 | `assets/SphereSurfaceAreaAnimation-BwmUXwtB.js` | `fd3bf4c776ef9fbf8f5ee167c00988524962e351c88b76b8099836c62ba5c914` |
+
+## 单项式乘多项式（两项正系数）（2026-12-20）
+新增初中数学专题 `junior-monomial-multiply-polynomial`，仅讲 `kx(a+bx)=kax+kbx²`。`k,a,b` 取 1–6 正整数；默认 `3x(2+3x)=6x+9x²`，练习 `4x(2+3x)=8x+12x²`。动画独立展示逐项分配、`x·x=x²` 与汇总，参数改变实时更新，进度只切换讲解阶段；恒等式对所有实数 `x`（含 0）成立。范围不扩展至负系数、多个括号、公式法、分组、方程或一般多项式乘法解析器。来源采用 OpenStax Elementary Algebra 2e §6.3 的 “Multiply a Polynomial by a Monomial” 小节；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：全量 Vitest 367 个文件、2193 项通过；专题 Chromium 4/4、全站根路径 Production 预览 Chromium 834/834 通过；严格 TypeScript、主题索引检查（190 条）及根路径 Production 构建通过。公开 `main` 推送、Cloudflare Pages Production 部署、双域线上验收与最终归档待完成。

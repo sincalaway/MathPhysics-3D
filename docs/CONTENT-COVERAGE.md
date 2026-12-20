@@ -2037,3 +2037,10 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 结构化索引 **125/132**（按唯一主题 ID 计），仍缺此前列明的 7 个历史 ID。
 
 结构化索引由生成脚本核对为 **175/175**；每个运行时主题保持唯一一行。
+
+## 单项式乘多项式（两项正系数）（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-monomial-multiply-polynomial` | 单项式乘多项式（两项正系数） | 初中数学 | `draft` |
+
+仅讲 `kx(a+bx)=kax+kbx²`：`k,a,b` 为 1–6 正整数，默认 `3x(2+3x)=6x+9x²`，练习 `4x(2+3x)=8x+12x²`。动画依次展示逐项分配、`x·x=x²` 和汇总；等式对所有实数 `x`（包括 0）成立。范围限定正系数有限示例，不讲负系数、多个括号、公式法、分组、方程或一般多项式乘法解析器。来源为 [OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的单项式乘多项式小节；教材映射待核对，主题保持 `draft`、`lastReviewed=null`。

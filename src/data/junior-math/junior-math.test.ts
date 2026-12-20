@@ -21,6 +21,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
       'junior-common-factor',
+      'junior-monomial-multiply-polynomial',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-classification',
@@ -34,6 +35,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
       'junior-common-factor',
+      'junior-monomial-multiply-polynomial',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-line',
@@ -62,6 +64,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction': '-2.5',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
+      'junior-monomial-multiply-polynomial': '8x+12x²',
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
       'junior-real-number-classification': '无理数',
@@ -72,6 +75,21 @@ describe('阶段三初中数学首批内容', () => {
     const quadratic = juniorMathTopics.find((topic) => topic.id === 'junior-quadratic-function');
     expect(quadratic?.conditions.join(' ')).toContain('a=0');
     expect(quadratic?.sources.some((source) => source.url?.includes('openstax.org'))).toBe(true);
+  });
+
+  it('单项式乘多项式专题明确正整数范围、分配律和 x=0 边界', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-monomial-multiply-polynomial');
+    expect(topic?.formulaLatex).toBe('kx(a+bx)=kax+kbx^2');
+    expect(topic?.parameters.map(({ key, min, max, initial }) => ({ key, min, max, initial }))).toEqual([
+      { key: 'k', min: 1, max: 6, initial: 3 },
+      { key: 'a', min: 1, max: 6, initial: 2 },
+      { key: 'b', min: 1, max: 6, initial: 3 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('包括 x=0');
+    expect(topic?.derivation.join(' ')).toContain('x·x');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 
   it('二次函数公式保留 LaTeX 的 quad 命令而不是把反斜杠吞掉', () => {

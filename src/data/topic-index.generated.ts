@@ -423,6 +423,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "提取公因式（两个正系数单项式） 数与代数 · 整式 七至九年级（常见编排参考） 对两个正系数单项式提取公因式：整数系数最大公约数 g 与变量部分 x¹=x 相乘形成 gx，再用因子拆分和分配律写出括号形式。 ax+bx^2=gx\\left(\\frac{a}{g}+\\frac{b}{g}x\\right)\\quad g=\\gcd(a,b) math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b 两个单项式的正整数系数 g a、b 的最大公约数 x 共同变量；x¹ 与 x² 的最低指数为 1，变量部分为 x¹=x 数与代数 整式 单项式 公因式 最大公约数"
   },
   {
+    "id": "junior-monomial-multiply-polynomial",
+    "title": "单项式乘多项式（两项正系数）",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "kx(a+bx)=kax+kbx^2",
+    "summary": "把单项式 kx 分别分配给括号内两项，逐项相乘并用 x·x=x²，得到 kax+kbx²。",
+    "animationType": "junior-monomial-multiply-polynomial",
+    "searchText": "单项式乘多项式（两项正系数） 数与代数 · 整式 七至九年级（常见编排参考） 把单项式 kx 分别分配给括号内两项，逐项相乘并用 x·x=x²，得到 kax+kbx²。 kx(a+bx)=kax+kbx^2 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 k、a、b 单项式与括号内两项的正整数系数 x 共同变量；x·x=x² 数与代数 整式 单项式 多项式 分配律"
+  },
+  {
     "id": "junior-combine-like-terms",
     "title": "合并同类项",
     "subject": "math",
