@@ -1799,3 +1799,27 @@ seniorPhysicsTopics.push(TopicSchema.parse(youngDoubleSlitTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(singleSlitDiffractionTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(fresnelSingleSlitDiffractionTopic));
+const malusLawTopic: Topic = {
+  id: 'senior-malus-law', title: '理想线偏振通过检偏器的马吕斯定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 偏振',
+  formulaLatex: String.raw`I=I_0\cos^2\theta,\quad E=E_0\cos\theta,\quad 0^\circ\leq\theta\leq90^\circ`,
+  summary: '旋转理想检偏器，观察已线偏振入射光的电场投影与透射强度如何按 cos²θ 变化；把 0°、45°、90° 三个关键角度与模型边界连起来。',
+  variables: [
+    { symbol: 'I₀', name: '到达检偏器的线偏振入射强度', unit: '相对强度；默认 100' }, { symbol: 'I', name: '通过理想检偏器的透射强度', unit: '与 I₀ 同单位' },
+    { symbol: 'E₀', name: '入射电场振幅', unit: '相对振幅' }, { symbol: 'θ', name: '入射偏振方向与检偏器透振轴夹角', unit: '0°–90°' },
+  ],
+  conditions: [
+    '入射光在到达检偏器前已经是理想线偏振光；θ 是电场偏振方向与检偏器透振轴的夹角，取 0°–90° 的等效夹角。',
+    '检偏器视为理想线性偏振片：只透过沿透振轴的电场分量，不引入额外吸收、反射、散射、相位延迟或有限消光比。',
+    '由 E=E₀cosθ 且光强与电场振幅平方成正比，得到 I/I₀=cos²θ；θ=0° 全透，45° 透射率 50%，90° 理想交叉时为 0。',
+    '本式不直接描述未偏振光首次通过偏振片的平均减半；也不模拟真实 Polaroid 的非理想漏光、波长依赖、双折射或偏振态变化。',
+  ],
+  derivation: ['检偏器只保留入射电场在透振轴方向的投影，因此透射振幅为 E=E₀cosθ。', '对同一频率的平面光，平均光强与电场振幅平方成正比，故 I/I₀=(E/E₀)²=cos²θ。', '将 θ=0°、45°、90° 代入，即分别得到 100%、50% 和 0% 的理想透射率。'],
+  parameters: [{ key: 'relativeAngleDeg', label: '偏振方向夹角 θ', min: 0, max: 90, step: 1, initial: 45, unit: '°' }, { key: 'incidentIntensity', label: '入射强度 I₀', min: 20, max: 160, step: 5, initial: 100, unit: '相对单位' }],
+  animationType: 'senior-malus-law-2d', difficulty: '基础',
+  examples: [{ prompt: '理想线偏振光以 I₀=100 到达检偏器，θ=60° 时透射强度是多少？', answer: '25', explanation: 'I=I₀cos²60°=100×(1/2)²=25。' }],
+  exercises: [{ id: 'senior-malus-law-1', prompt: 'θ=0° 时理想检偏器的透射率是多少？', answer: '100%', explanation: 'I/I₀=cos²0°=1。' }, { id: 'senior-malus-law-2', prompt: 'I₀=100、θ=45° 时透射强度是多少？', answer: '50', explanation: 'I=100cos²45°=100×1/2=50。' }, { id: 'senior-malus-law-3', prompt: '为什么 θ=90° 时理想模型没有透射光？', answer: '电场在透振轴上的投影为零', explanation: 'E=E₀cos90°=0，故 I∝E²=0。' }],
+  relatedTopics: ['senior-young-double-slit-interference'], curriculumTags: ['光学', '偏振', '马吕斯定律', '检偏器', '电场投影'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'HyperPhysics《Law of Malus / Crossed Polarizers》', url: 'https://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html', note: '核对两理想偏振片、马吕斯定律和交叉偏振片的零透射；也注明真实 Polaroid 并非理想。' }, { label: 'OpenStax《University Physics Volume 3》§1.7 Polarization', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization', note: '核对线偏振、马吕斯定律 I=I₀cos²θ 与理想检偏器；本专题以已线偏振入射为前提，具体课程映射待审核。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(malusLawTopic));

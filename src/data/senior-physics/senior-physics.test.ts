@@ -46,6 +46,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-young-double-slit-interference',
       'senior-single-slit-diffraction',
       'senior-fresnel-single-slit-diffraction',
+      'senior-malus-law',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');

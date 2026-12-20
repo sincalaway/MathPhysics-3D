@@ -28,6 +28,12 @@
 - `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
 - `assets/FresnelSingleSlitDiffractionAnimation-DJJ_or0c.js`：`f838fba45c8a5a8ff6ea985114e9295e8275a28ff4db1765f92b31938a88244f`
 
+## 理想线偏振通过检偏器的马吕斯定律（2026-12-20）
+
+新增高中物理专题 `senior-malus-law` 与专属懒加载二维 SVG。限定到达检偏器前已线偏振的光和理想线性检偏器：电场投影 `E=E₀cosθ`、强度关系 `I=I₀cos²θ`，其中 `θ` 为偏振方向与透振轴夹角，范围 `0°–90°`。默认 `I₀=100、θ=45°`，透射率 50%、透射强度 50；`θ=0°` 全透，`θ=90°` 理想消光。演示不涵盖未偏振光首次通过偏振片的平均减半、真实偏振片有限消光比、吸收/反射/散射或波长效应。动画依次讲解入射方向、电场投影和强度平方，进度不是物理时间；90° 时精确显示零透射并隐藏透射线。依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization) 与 [HyperPhysics Crossed Polarizers](https://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+**本地验收**：运行时专题 **171**、高中物理 **42**、结构化索引 **171/171**；完整 Vitest **329 文件、1962/1962 通过**，严格 TypeScript、根路径 Production 构建通过。边界测试覆盖 89.9999°、90°精确归零和负入射强度；Malus 专项 Chromium **6/6**（1 worker、无重试），全站根路径 Production 预览 Chromium **771/771**（4 workers、无重试），均退出码 0。来源链接修正后的主题数据与索引定向测试 **27/27** 通过。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
@@ -300,7 +306,7 @@
 | 本次别名 | `assets/index-C8gH0ijw.js` | 200 | 0 | `13985c42e3565cacde0635abcacfbae435005c03a3e117b1833527303d90e4cb` | 是 |
 | 本次别名 | `assets/SeniorParallelPlateCapacitorAnimation-D_4QXNci.js` | 200 | 0 | `c59db4da1d48804702dbd053226bc00a8b0201fdb6e248d25e1897cf074f3173` | 是 |
 
-下一候选路线已改为光电效应，范围与来源列于本文件最新 RC 批次记录；尚未开始实现。
+此前列为候选的光电效应专题现已实现并发布；当前下一小批为布儒斯特角与反射偏振，限定平面界面上的入射/反射/折射几何及 `tanθ_B=n₂/n₁`，暂不展开完整 Fresnel 振幅系数模型，依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
 
 ## 已发布 Production 草稿批次：固定线圈在匀强磁场中的电磁感应（2026-12-06）
 

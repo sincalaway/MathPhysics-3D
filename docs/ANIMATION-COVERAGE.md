@@ -12,6 +12,12 @@
 
 完整 Vitest **327 文件、1953/1953**，专题 Chromium **7/7**、根路径生产预览全站 Chromium **765/765**，严格 TypeScript 和索引 **170/170** 通过。Cloudflare Pages Production 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17` 成功；正式域名 https://mathphysics-3d.pages.dev 与部署地址 https://7476c6e8.mathphysics-3d.pages.dev 上的专题 Chromium 各 **7/7**，两域名的首页、入口、样式及动画均 HTTP 200、与本地构建逐字节一致。专题仍为 `draft`，人工学科审核和教材映射待完成，窄屏测试是桌面浏览器视口模拟。
 
+## 理想线偏振通过检偏器的马吕斯定律（2026-12-20）
+
+新增 `senior-malus-law` 专属懒加载 SVG 动画，入射偏振方向、检偏器透振轴、投影电场和透射光随夹角 `θ` 联动，并显示 `E/E₀=cosθ` 与 `I/I₀=cos²θ`。讲解按“入射方向—电场投影—强度平方”三步切换，进度不是传播时间；`θ=90°` 时电场投影和透射强度精确为零，隐藏出射光线，不显示浮点残差。`I₀` 和夹角参数由舞台控件同步更新；舞台可聚焦，窄屏横向查看与方向键由宿主事件委托处理。图示表达理想偏振片，不模拟真实器件的漏光、吸收、反射或波长效应。
+
+完整 Vitest **329 文件、1962/1962**，严格 TypeScript、索引 **171/171** 和根路径 Production 构建通过；Malus 专项 Chromium **6/6**、全站根路径 Production 预览 Chromium **771/771**（分别 1 与 4 workers、无重试、退出码 0）。窄屏为桌面浏览器视口模拟，真实设备触控和读屏仍待人工验收；线上发布证据见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
 
 新增 `senior-young-double-slit-interference` 与专属懒加载 SVG `young-double-slit-2d`，展示双缝到屏上选定点的两条光路；位置扫描、波长、缝距和屏距联动有限源点路差、远场近似、相位差与归一化强度。进度扫描屏上位置而不是传播时间。模型限单色、相干、等振幅和零初相位差，不模拟有限缝宽包络、非相干光或近场衍射；图示不按实际尺度绘制。
@@ -74,7 +80,7 @@
 **2026-12-13 续查**：远端 `main` 与本地 `fe968ee1e70e57f3237d3d258c73638e557960cb` 一致；基于该提交重新执行 `VITE_BASE_PATH=/ npm run build` 成功，既有 RC 上传包与新构建的 227 个文件逐文件字节一致。新构建 SHA-256：`index.html` 为 `89795d1b747ef7df58e236ec50f14a5e1c3419b2f5a18ce41adfcdf1f020bcda`；`assets/index-DDWIPR3R.js` 为 `b7029ff38d3b2a23665f4f1c3a8578f832ea63361bc869e87217161f9428f1ab`；`assets/SeniorRcChargingAnimation-Bt1LxNn6.js` 为 `15d5dbaaeba018be8130cc61d292fa07d7d8073c6195340538c62f6c2df4215e`。已登录项目页重开仍停留 Loading；Wrangler 的过期认证令牌因认证服务不可达无法刷新，当前环境访问 Cloudflare API 和正式站连接超时。独立网页提取读取正式站首页显示旧版 153 个专题、高中物理 24 个；其不替代部署记录或浏览器专题核验。RC Production 仍未确认，部署 ID、正式域名和本批部署别名的线上 Chromium、HTTP 与资源字节核验仍待完成。
 **2026-12-13 11:30 续查**：公开仓库仍为 `sincalaway/MathPhysics-3D`，默认分支 `main`，实查远端当时指向 `f8bf694e16a558f25406e3f2ef31851215f91d05`；对应 RC 本地构建的首页、入口 JS 和 RC 动画 JS SHA-256 与上一轮记录一致。当前环境直接请求正式站、Cloudflare API 与控制台均在 TLS 握手超时（curl 退出码 28）；项目页刷新仍未加载出部署列表。另一路独立网页提取显示正式首页仍为 153 个结构化专题、高中物理 24 个，不能当作本批部署记录或线上浏览器测试。尚未确认 RC Production 部署，正式域名与本批部署别名的 Chromium 专项及资源 HTTP/SHA-256/逐字节核验仍待完成。
 
-下一候选专题：光电效应，拟仅研究单色光照射单一金属的单光子能量收支、阈频/阈波长和反向截止电压，不延伸到光伏器件或多光子过程；此为待检索分阶段实现候选，并非已经实现。参考候选来源：[OpenStax College Physics 2e §29.2](https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect) 与 [OpenStax University Physics Volume 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)。
+此前列为候选的光电效应专题现已实现并发布；当前下一小批为布儒斯特角与反射偏振，限定平面界面上的入射/反射/折射几何及 `tanθ_B=n₂/n₁`，暂不展开完整 Fresnel 振幅系数模型，依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
 新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。
@@ -96,7 +102,7 @@
 | 本次别名 | `assets/index-C8gH0ijw.js` | 200 | 0 | `13985c42e3565cacde0635abcacfbae435005c03a3e117b1833527303d90e4cb` | 是 |
 | 本次别名 | `assets/SeniorParallelPlateCapacitorAnimation-D_4QXNci.js` | 200 | 0 | `c59db4da1d48804702dbd053226bc00a8b0201fdb6e248d25e1897cf074f3173` | 是 |
 
-下一候选路线已改为光电效应，范围与来源列于本文件最新 RC 批次记录；尚未开始实现。
+此前列为候选的光电效应专题现已实现并发布；后续路线为布儒斯特角与反射偏振，范围与来源见 `ROADMAP.md` 当前候选说明。
 
 ## 已发布 Production 草稿批次：固定线圈在匀强磁场中的电磁感应（2026-12-06）
 

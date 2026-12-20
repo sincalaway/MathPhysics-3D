@@ -10,6 +10,18 @@
 
 **Production 与线上验收**：源码提交 `fea5d57b4e193caa0d5b8eb2a97875f347253dd0` 已推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production / `main` 部署 `7476c6e8-62f8-4f57-ae6b-b82b84518b17` 成功，上传 **249** 个文件；正式域名 https://mathphysics-3d.pages.dev 与部署地址 https://7476c6e8.mathphysics-3d.pages.dev 的本专题 Chromium 各 **7/7**。两域名首页、入口 JS、样式和专题动画共八次 GET 均 HTTP 200 且与本地构建逐字节一致。曾有错误子路径部署和不完整网页 ZIP 上传尝试，均未作为通过或发布；最终使用 Wrangler 完成完整部署。资源哈希及过程细节见 `ROADMAP.md`。
 
+## 理想线偏振通过检偏器的马吕斯定律（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-malus-law` | 理想线偏振通过检偏器的马吕斯定律 | 高中物理 | `draft` |
+
+仅研究已线偏振的入射光通过理想线性检偏器：相对夹角 `0°≤θ≤90°`，振幅投影 `E=E₀cosθ`，透射强度 `I=I₀cos²θ`。默认 `I₀=100、θ=45°`，振幅比约 `0.707`、透射率 `50%`、透射强度 `50`；平行时透射率为 100%，正交时为 0。未偏振光经过第一片偏振片后的平均减半不属于本模型；不包含有限消光比、反射、吸收、散射、双折射或相位延迟。依据 [HyperPhysics：Crossed Polarizers](https://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html) 与 [OpenStax §1.7 Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
+讲解进度只切换“入射方向—电场投影—强度平方”三步，不代表光传播时间；当 `θ=90°` 时图示不保留残余出射光。窄屏横向查看与键盘操作由桌面 Chromium 视口模拟验证，真实设备触控和读屏审核待完成。
+
+本地验收：运行时专题 **171**、高中物理 **42**、结构化索引 **171/171**；完整 Vitest **329 文件、1962/1962**，严格 TypeScript 和根路径 Production 构建通过；Malus 专项 Chromium **6/6**，全站根路径 Production 预览 Chromium **771/771**（分别 1 与 4 workers、无重试、退出码 0）。来源链接修正后的主题数据与索引定向测试 **27/27** 通过；线上部署证据见下方发布记录及 `ROADMAP.md`。
+
 ## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |
@@ -184,7 +196,7 @@
 **2026-12-13 续查**：远端 `main` 与本地 `fe968ee1e70e57f3237d3d258c73638e557960cb` 一致；基于该提交重新执行 `VITE_BASE_PATH=/ npm run build` 成功，既有 RC 上传包与新构建的 227 个文件逐文件字节一致。新构建 SHA-256：`index.html` 为 `89795d1b747ef7df58e236ec50f14a5e1c3419b2f5a18ce41adfcdf1f020bcda`；`assets/index-DDWIPR3R.js` 为 `b7029ff38d3b2a23665f4f1c3a8578f832ea63361bc869e87217161f9428f1ab`；`assets/SeniorRcChargingAnimation-Bt1LxNn6.js` 为 `15d5dbaaeba018be8130cc61d292fa07d7d8073c6195340538c62f6c2df4215e`。已登录项目页重开仍停留 Loading；Wrangler 的过期认证令牌因认证服务不可达无法刷新，当前环境访问 Cloudflare API 和正式站连接超时。独立网页提取读取正式站首页显示旧版 153 个专题、高中物理 24 个；其不替代部署记录或浏览器专题核验。RC Production 仍未确认，部署 ID、正式域名和本批部署别名的线上 Chromium、HTTP 与资源字节核验仍待完成。
 **2026-12-13 11:30 续查**：公开仓库仍为 `sincalaway/MathPhysics-3D`，默认分支 `main`，实查远端当时指向 `f8bf694e16a558f25406e3f2ef31851215f91d05`；对应 RC 本地构建的首页、入口 JS 和 RC 动画 JS SHA-256 与上一轮记录一致。当前环境直接请求正式站、Cloudflare API 与控制台均在 TLS 握手超时（curl 退出码 28）；项目页刷新仍未加载出部署列表。另一路独立网页提取显示正式首页仍为 153 个结构化专题、高中物理 24 个，不能当作本批部署记录或线上浏览器测试。尚未确认 RC Production 部署，正式域名与本批部署别名的 Chromium 专项及资源 HTTP/SHA-256/逐字节核验仍待完成。
 
-下一候选专题：光电效应，拟仅研究单色光照射单一金属的单光子能量收支、阈频/阈波长和反向截止电压，不延伸到光伏器件或多光子过程；此为待检索分阶段实现候选，并非已经实现。参考候选来源：[OpenStax College Physics 2e §29.2](https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect) 与 [OpenStax University Physics Volume 3 §6.2](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)。
+此前列为候选的光电效应专题现已实现并发布；当前下一小批为布儒斯特角与反射偏振，限定平面界面上的入射/反射/折射几何及 `tanθ_B=n₂/n₁`，暂不展开完整 Fresnel 振幅系数模型，依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
 
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
@@ -207,7 +219,7 @@
 | 本次别名 | `assets/index-C8gH0ijw.js` | 200 | 0 | `13985c42e3565cacde0635abcacfbae435005c03a3e117b1833527303d90e4cb` | 是 |
 | 本次别名 | `assets/SeniorParallelPlateCapacitorAnimation-D_4QXNci.js` | 200 | 0 | `c59db4da1d48804702dbd053226bc00a8b0201fdb6e248d25e1897cf074f3173` | 是 |
 
-下一候选路线已改为光电效应，范围与来源列于本文件最新 RC 批次记录；尚未开始实现。
+此前列为候选的光电效应专题现已实现并发布；后续路线为布儒斯特角与反射偏振，范围与来源见 `ROADMAP.md` 当前候选说明。
 
 ### 本批新增结构化主题索引
 | ID | 主题 | 学段 | 状态 |

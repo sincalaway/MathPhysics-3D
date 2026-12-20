@@ -3,5 +3,5 @@
  * Keep these values independent from application/runtime data so assertions
  * do not derive their expected values from the system under test.
  */
-export const COURSE_TOTAL_COUNT = 170;
-export const SENIOR_PHYSICS_TOPIC_COUNT = 41;
+export const COURSE_TOTAL_COUNT = 171;
+export const SENIOR_PHYSICS_TOPIC_COUNT = 42;
