@@ -1,3 +1,20 @@
+## 有理数乘法的符号法则（2026-12-20）
+新增初中数学专题 `junior-rational-multiplication-sign`，以 `ab=(sgn(a)sgn(b))|a||b|` 说明同号积正、异号积负，任一因数为零时积为零。横纵坐标分别表示有向因数，矩形边长为 `|a|`、`|b|`；普通面积始终非负，象限/方向组合承载乘积符号。交互输入限 −4 至 4、步长 0.5，默认 `−2×−3=6`，练习 `−1.5×2=−3`；有限样例不代表有理数定义域。参考 [OpenStax §1.4](https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers) 与 [CK-12 有理数乘法](https://flexbooks.ck12.org/cbook/ck-12-basic-algebra-concepts/section/2.6/primary/lesson/multiplication-of-rational-numbers-bsc-alg/)。中国教材年级/单元映射未核对，专题保持 `draft`、`lastReviewed=null`。
+
+本地验收：完整 Vitest **357 文件、2144/2144**；专题 Chromium **3/3**（同号/异号、半整数、零因数、面积进度、320px 模拟视口、练习提交与深链刷新）；根路径 Production 预览全站 Chromium **818/818**（4 workers、零失败）；严格 TypeScript、185 项结构化索引检查、`git diff --check` 与 Production 构建通过。`dist` 共 **265** 个文件，专属动画块 **5,767 B**。保留既有 Zod 注释提示及约 891.51 kB Cuboid 分块警告。
+
+**Production 部署与线上归档**：源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 成功，来源 `ed9df01`，别名 [部署地址](https://e7e0c877.mathphysics-3d.pages.dev)；Wrangler 上传 **194** 个新文件、复用 **71** 个。[正式域名](https://mathphysics-3d.pages.dev)与部署别名的专题 Chromium 各 **3/3**。通过 Chromium 对两域名全部 **265** 个 `dist` 文件逐项请求，共 **530/530** 次均 HTTP 200 且 SHA-256 与本地逐字节一致。本地 ZIP `/tmp/mathphysics-3d-junior-rational-multiplication-sign-2026-12-20.zip` 含 **265** 个文件、**2,119,357 B**，逐文件匹配 `dist`，SHA-256 `a65911c28b439e599af786fdf499fe81c489d0893b24f4c52190ea492200c34d`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `fb668573aac8a38f3d309f81ceaeaeca72a5c4d18ab043b3ece3f7281c6fd31f` |
+| `assets/index-BelnRn-2.js` | 576,302 B | `c9d5bfcb7050da2ef8e4520b03cb101397fdc4e3c7a0f2c1b04876637de5efd0` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-C2hu3Dr3.js` | 80,370 B | `33c328576f3cff9f800670c1cd11511db3d90b73768dc26bece164159c9c5aa5` |
+| `assets/topic-C-lL_ElG.js` | 95,336 B | `2516b34afd5c87197fef32f1a7d0e309488132962877330bf7b5b8d0f97f1430` |
+| `assets/topics-BqdMWgrg.js` | 19,763 B | `f4924c7f2f3dc1d1744bf96feaf58e84c1ae462adc16e62b2484880cc7e1978d` |
+| `assets/JuniorRationalMultiplicationSignAnimation-CinpH3_Q.js` | 5,767 B | `e78e5aaf3c29e8a50bbb4f42abb70f461778476bcbb82c86ca8a0f480f7d8ac1` |
+
 ## 数轴上的有理数减法（2026-12-20）
 新增初中数学专题 `junior-number-line-subtraction`，以 `a−b=a+(−b)` 描述减数相反数对应的第二段有向移动。默认 `a=−2,b=3` 得 `−5`；练习 `−4−(−1.5)=−2.5`。专属懒加载 SVG 从 0 先到 a，再按 −b 的方向移动；进度 `current=a−b·clamp(progress,0,1)` 仅定位第二段当前点，不表示时间。交互范围 −10 至 10、步长 0.5，仅为有限演示例值。来源、状态及验收结果见 `CONTENT-COVERAGE.md`、`FORMULA-REVIEW.md` 与 `ANIMATION-COVERAGE.md`。
 

@@ -7,6 +7,8 @@
 
 本地验收：完整 Vitest **357 文件、2144/2144**；专题模型/动画定向测试及数据断言通过；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **818/818**（4 workers、零失败）；严格 TypeScript、185 项结构化索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **265** 个文件；专属动画块 **5,767 B**。构建保留既有 Zod 注释提示及约 891.51 kB 的 Cuboid 分块警告。
 
+**Production 归档**：源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送并核对公开 `main`；Cloudflare Pages Production/main 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 成功。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://e7e0c877.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **265** 个构建文件共 **530/530** 次浏览器请求均 HTTP 200 且与本地 `dist` 逐字节一致。ZIP、关键资源 SHA-256 与完整验收记录见 `ROADMAP.md`。专题仍为 `draft`、`lastReviewed=null`；自动化验收不等于人工学科审核。
+
 ## 数轴上的有理数减法（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

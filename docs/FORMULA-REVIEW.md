@@ -1,3 +1,10 @@
+## 有理数乘法的符号法则（2026-12-20）
+将有理数写成符号与绝对值的乘积：`ab=(sgn(a)sgn(b))|a||b|`。两个非零因数同号时符号乘积为正，异号时为负；至少一个因数为零时 `ab=0`。默认 `a=−2,b=−3`，得 `|a||b|=6` 且 `ab=6`；练习 `a=−1.5,b=2`，得 `ab=−3`。图中普通矩形面积只表达 `|a||b|≥0`，不能解释成负面积；乘积正负由两个有向坐标方向的组合表示。
+
+运算规则针对有理数；本专题控件只取 −4 至 4、步长 0.5 的有限示例，不声称覆盖任意精度或全部有理数输入。概念参考 [OpenStax Elementary Algebra 2e §1.4](https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers) 与 [CK-12 Multiplication of Rational Numbers](https://flexbooks.ck12.org/cbook/ck-12-basic-algebra-concepts/section/2.6/primary/lesson/multiplication-of-rational-numbers-bsc-alg/)。这些来源不用于推定中国教材年级或单元顺序。主题保持 `draft`、`lastReviewed=null`；自动化验收不替代人工学科审核。
+
+本地验收：完整 Vitest **357 文件、2144/2144**；定向数据断言、严格 TypeScript、185 项索引检查、`git diff --check` 和 Production 构建通过；专题 Chromium **3/3**、全站根路径 Production 预览 **818/818**。Production 源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送公开 `main`，Cloudflare Pages 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 已完成；正式域名与部署别名专题各 **3/3**，两域全部 **265** 个资源 **530/530** 次请求均 HTTP 200 且与本地逐字节一致。完整部署、ZIP 和资源哈希记录见 `ROADMAP.md`。
+
 ## 数轴上的有理数减法（2026-12-20）
 数轴从左向右递增。第一段由 0 到被减数 a，第二段位移是减数的相反数 −b，因此 `a−b=a+(−b)`，终点为 `a−b`。b>0 时第二段向左移动 b，b<0 时向右移动 |b|，b=0 时位移为零。路径进度 p∈[0,1] 的当前点 `x(p)=a−bp`，只定位第二段，不代表时间。示例 `−2−3=−5`；练习 `−4−(−1.5)=−4+1.5=−2.5`。
 
