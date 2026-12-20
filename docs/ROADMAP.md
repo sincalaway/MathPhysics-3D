@@ -19,6 +19,22 @@
 
 本地验收：完整 Vitest **341 文件、2026/2026**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **795/795**（4 workers）；严格 TypeScript、结构化索引 **177/177**、索引检查及根路径 Production 构建全部通过。专属动画块 **7,921 B**（gzip **3,308 B**）。
 
+**Production 发布与线上核验**：源码提交 `a0ddce3020b75e287e247c7f2f2c38fc512a85ab` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production/main 部署 `fdb92058-00fc-4aa2-bfe1-cdf93a2691b7` 状态 `success`，上传 **256** 个文件；正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署地址 [fdb92058.mathphysics-3d.pages.dev](https://fdb92058.mathphysics-3d.pages.dev)。上传 ZIP 为 256 个文件，与本地 `dist` 逐文件一致，ZIP SHA-256 `7f20364749c75162389acdc882fcedc691ed22f39c78b5fe0245aacf3d12cf1f`；直接上传元数据不独立证明源码提交，故另行核对源码与构建资源。
+
+两个域名的专题 Chromium 各 **3/3**（单 worker、无重试）；两域名首页、入口 JS、CSS、专题索引、详情页、5 个主题数据块及专属动画共 **22/22** 次 GET 均为 HTTP 200，且与本地构建逐字节一致。首次 Python urllib 批量核验遇到 HTTP 403，改用 curl 对上述所有资源重新实测通过。两域名一致的资源 SHA-256：
+
+- `index.html`：`7e1708b8cdd4506ab90bbef0c5da6fe93fffd53623f092088ffcdc51a5564408`
+- `assets/index-2ysGkKc3.js`：`d5bffb196f46f98582aaf24694f97bb97f11d9ad067b8bc496150a2dbd659b07`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/topic-DXbAPQ4x.js`：`4e6a08a23f3498664bf4c435799d2d276848fc7acbabde121fe80202448773d5`
+- `assets/TopicPage-DQc0zWEr.js`：`379662f809730096798532b51899d7672dce073f64234d3fa08f6eddff5efcd7`
+- `assets/SeniorIdealGasPressureRmsSpeedAnimation-1uQaN1Oj.js`：`2f8e831eed7bff4fcbc395e0885661097dd9fe0ee0d13600b97e5c80bdf40af2`
+- `assets/topics-BqII82fR.js`：`c8723d25e7a0094a04976ea05881f5ee1dc4aa2218818c9a3997a9528397e02b`
+- `assets/topics-CV3ogQoZ.js`：`535ea39c932ef03a4a585d10221c0b4c85698b51a6a760add82e7e2e61c3cdf5`
+- `assets/topics-Cj3mfm_i.js`：`6d566d569689cb79d3ea04b8763b5e72fa41d648b7ab81ad2ac66eb2787e7af3`
+- `assets/topics-Dw6XxpsN.js`：`8a9c8ce421bc6becb76cd945b595518f506dce81e7f152e3b54c93a9dc8bd786`
+- `assets/topics-fSUXiY_L.js`：`ffc70ff0df142b8b473765605e5cd4d2a14c195de45e589d020c4ae7a1b92bb2`
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 新增高中物理专题 `senior-ideal-gas-state-equation` 和专属懒加载双态活塞动画。限定封闭系统中物质的量不变的理想气体：`pV=Nk_B T=nRT`、`R=N_Ak_B`，比较两态时 `p₁V₁/T₁=p₂V₂/T₂`。压强用绝对压强，温度用 K，升数先换算为 m³；理想模型忽略分子自身体积和分子间作用，通常适用于低密度、远离液化条件的气体。默认 `n=0.50 mol`，参考态 `300 K、10 L`，目标态 `450 K、15 L`，两态 `p≈124.716939 kPa`、`pV/T=nR≈4.157231309 J/K`。播放进度只在两个状态参数间插值，不表示真实热力学过程或物理时间。公式与近似条件依据 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 和 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。

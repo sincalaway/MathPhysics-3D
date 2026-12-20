@@ -18,6 +18,8 @@
 
 本地验收：完整 Vitest **341 文件、2026/2026**，专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **795/795**；严格 TypeScript、主题索引 **177/177**、索引检查与根路径 Production 构建通过。
 
+**Production 与线上验收**：公开 `main` 源码提交 `a0ddce3020b75e287e247c7f2f2c38fc512a85ab`；Cloudflare Pages Production/main 部署 `fdb92058-00fc-4aa2-bfe1-cdf93a2691b7` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 和部署别名 https://fdb92058.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域名共 **22/22** 项关键资源 HTTP 200 且与本地构建逐字节一致。上传包及资源哈希详见 `ROADMAP.md`。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 封闭系统中 `n` 不变的理想气体满足 `pV=nRT=Nk_B T`，其中 `N` 是分子数、`k_B` 是玻尔兹曼常数、`n` 是物质的量、`R=N_Ak_B=8.314462618 J/(mol·K)`。两态关系 `p₁V₁/T₁=p₂V₂/T₂` 仅在两态物质的量相同时使用。`p` 必须为绝对压强，`T` 必须为热力学温度 K；体积代入 SI 形式时用 m³，界面以 L 接收后除以 1000。默认 `n=0.50 mol、T₁=300 K、V₁=0.010 m³` 得 `p₁≈124.716939 kPa`；目标 `T₂=450 K、V₂=0.015 m³` 同比例变化，故 `p₂=p₁`，且两态 `pV/T=nR≈4.157231309 J/K`。

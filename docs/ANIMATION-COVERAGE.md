@@ -14,6 +14,8 @@
 
 本地验收：完整 Vitest **341 文件、2026/2026**，专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **795/795**；严格 TypeScript、结构化索引 **177/177**、索引检查及根路径构建通过。动画块 **7,921 B**（gzip **3,308 B**）。
 
+**Production 与线上验收**：公开 `main` 源码提交 `a0ddce3020b75e287e247c7f2f2c38fc512a85ab`；Cloudflare Pages Production/main 部署 `fdb92058-00fc-4aa2-bfe1-cdf93a2691b7` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://fdb92058.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域名共 **22/22** 项关键资源包括专属动画均 HTTP 200 且与本地构建逐字节一致。上传包及资源哈希详见 `ROADMAP.md`。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 新增 `senior-ideal-gas-state-equation` 专属懒加载双态活塞动画，显示参考态与目标态的压强、体积、温度及 `pV/T=nR`，并可分别调整目标温度和体积。进度明确表示状态参数插值，只用于比较两端状态，不模拟真实热力学过程或物理时间；舞台说明使用绝对压强和 K，输入体积按 L 转为 m³。专属动画块 **5,962 B**。可访问区域与有名称的滑块由专题 E2E 覆盖，320px 窄屏无页面横向溢出并可完成练习；此窄屏检查是桌面 Chromium 视口模拟，不代表真机触控或读屏人工验收。专题仍为 `draft`、`lastReviewed=null`。

@@ -16,6 +16,8 @@
 
 本地验收：完整 Vitest **341 文件、2026/2026**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **795/795**；严格 TypeScript、结构化索引 **177/177**、索引检查和根路径 Production 构建通过。动画块 **7,921 B**（gzip **3,308 B**）。
 
+**Production 归档**：源码提交 `a0ddce3020b75e287e247c7f2f2c38fc512a85ab` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `fdb92058-00fc-4aa2-bfe1-cdf93a2691b7` 状态 `success`，上传 256 个文件。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 和部署地址 [fdb92058.mathphysics-3d.pages.dev](https://fdb92058.mathphysics-3d.pages.dev) 的专题 Chromium 各 **3/3**；两域名共 **22/22** 项关键资源为 HTTP 200 且与本地构建逐字节一致。资源哈希和上传包核验见 [路线图](ROADMAP.md)。
+
 ## 理想气体状态方程与状态变化（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |
