@@ -5,7 +5,9 @@
 
 仅覆盖 `y=k/x`、`k≠0`、`x≠0`：`k>0` 时两支在第一、第三象限，`k<0` 时两支在第二、第四象限；通过非零示例点联动展示 `y=k/x`。坐标轴 `x=0` 与 `y=0` 是渐近线，图形不与坐标轴相交。控件只提供 `k∈{−6,…,−1,1,…,6}`、`x∈{−6,…,−1,1,…,6}` 的有限整数样例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器。参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation)；主题保持 `draft`、`lastReviewed=null`，待人工学科审核。
 
-本地验收：模型/动画定向 Vitest 9/9；全量 Vitest 379 个文件、2254/2254；根路径 Production 预览全站 Chromium 855/855；严格 TypeScript、196 条主题索引、`git diff --check` 与根路径 Production 构建通过。构建保留既有 Zod 注释提示与 891.51 kB 3D 分块体积警告。源码提交、Production 发布、双域资源核验及归档尚待完成。
+本地验收：模型/动画定向 Vitest 9/9；全量 Vitest 379 个文件、2254/2254；根路径 Production 预览全站 Chromium 855/855；严格 TypeScript、196 条主题索引、`git diff --check` 与根路径 Production 构建通过。构建保留既有 Zod 注释提示与 891.51 kB 3D 分块体积警告。
+
+**Production 与归档：**源码提交 `8fc3f7480ff33e9d9c3a0d9f22cc57d6ca328a27` 已推至公开 `main` 并 fetch 核对一致；Cloudflare Pages `mathphysics-3d` 部署 `041c5d8e-b207-497d-a0a7-ad1d5649f983` 为 Production/main，来源 `8fc3f74`。正式站 [反比例函数专题](https://mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 与[本次部署别名](https://041c5d8e.mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 的 Chromium 交互验收各 3/3；320px 窄屏无页面横向溢出。两域全部 276 个构建文件共 552/552 次浏览器请求均为 HTTP 200，大小与 SHA-256 均逐项匹配本地；`dist` 共 276 个文件、5,264,990 B。归档 `/tmp/mathphysics-3d-junior-inverse-proportional-function-root-2026-12-21.zip` 已逐文件比对一致，ZIP SHA-256：`4f57eb833295949f48eecef2a746cdac5fd862067982d895911fd759b1a71547`。
 
 ## 二元一次方程组的消元法（2026-12-21）
 | ID | 主题 | 学段 | 状态 |

@@ -2,7 +2,9 @@
 
 新增 `junior-inverse-proportional-function`：专属懒加载 SVG 真实联动 `k`、非零 `x`、对应点、象限和两支图像；明确 `k>0` 对应第一/第三象限，`k<0` 对应第二/第四象限，坐标轴为渐近线且图形不相交。仅提供有限非零整数示例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器；参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) 的 inverse variation。专题保持 `draft`、`lastReviewed=null`。
 
-本地验收：模型/动画定向 Vitest 9/9；全量 Vitest 379 个文件、2254/2254；根路径 Production 预览全站 Chromium 855/855；严格 TypeScript、196 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。构建保留既有 Zod 注释提示及 891.51 kB 3D 分块警告。源码提交、Production 发布、双域验证和归档待执行。
+本地验收：模型/动画定向 Vitest 9/9；全量 Vitest 379 个文件、2254/2254；根路径 Production 预览全站 Chromium 855/855；严格 TypeScript、196 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。构建保留既有 Zod 注释提示及 891.51 kB 3D 分块警告。
+
+公开 `main` 源码提交 `8fc3f7480ff33e9d9c3a0d9f22cc57d6ca328a27` 已 fetch 核对；Cloudflare Pages `mathphysics-3d` Production/main 部署 `041c5d8e-b207-497d-a0a7-ad1d5649f983`，来源 `8fc3f74`。正式站 [专题页](https://mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 与[本次部署别名](https://041c5d8e.mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 各完成 3/3 专题交互验收，320px 窄屏无页面横向溢出；两域全部 276 个 dist 文件共 552/552 次浏览器请求均为 HTTP 200，大小与 SHA-256 全部匹配。归档 ZIP `/tmp/mathphysics-3d-junior-inverse-proportional-function-root-2026-12-21.zip` 共 276 个文件、2,175,532 B，SHA-256 `4f57eb833295949f48eecef2a746cdac5fd862067982d895911fd759b1a71547`，归档内容逐文件与 dist 一致。
 
 ## 初中数学：二元一次方程组的消元法（2026-12-21）
 
