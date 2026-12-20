@@ -203,5 +203,8 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 
 公开 `main` 源码提交 `baf9a5cd8ba265431905768d41aacf20c6d5cc17` 已部署至 Cloudflare Pages `mathphysics-3d` Production/main，部署 ID `2ee2bbb5-192d-4a97-81e3-61a9b509bea4`。正式主题页与[部署别名](https://2ee2bbb5.mathphysics-3d.pages.dev/#/topic/junior-monomial-multiply-polynomial)均通过专题 Chromium 4/4；全量 Vitest 367 文件、2193 项通过；双域 dist 资源 540/540 均与本地大小及 SHA-256 一致。
 
-## 当前初中数学专题：两个二项式相乘（正系数）
+## 已发布初中数学专题：两个二项式相乘（正系数）
 `src/lib/juniorBinomialMultiplyBinomial.ts` 是独立纯模型，验证四个正整数系数均在 1–6 范围内，计算四次乘积、中间同类项和最终三项式。`JuniorBinomialMultiplyBinomialAnimation` 通过 `junior-binomial-multiply-binomial` 在注册表按需懒加载，分五步展示过程；主题数据、首页入口、生成索引和 Playwright 专项分别验证目录、公式与交互。范围不实现负系数、更多项、特殊公式或方程。
+
+
+源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 已推送公开 `main`，并部署到 Cloudflare Pages `mathphysics-3d` Production/main，部署 ID `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838；双域专题 Chromium 各 4/4，dist 资源 542/542 与本地文件大小及 SHA-256 一致。根路径构建 271 个文件、5,211,870 B；已生成并逐文件核验 ZIP 归档，SHA-256 为 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。

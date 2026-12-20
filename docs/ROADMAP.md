@@ -2271,3 +2271,8 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 两个二项式相乘（正系数）（2026-12-20）
 新增初中数学专题 `junior-binomial-multiply-binomial`，限定 `(ax+b)(cx+d)=acx²+(ad+bc)x+bd`，控件系数 `a,b,c,d` 均为 1–6 正整数。默认 `(2x+3)(x+4)=2x²+8x+3x+12=2x²+11x+12`，练习 `(3x+2)(2x+1)=6x²+7x+2`。动画按顺序呈现四次分配，并在第五步合并两个一次项；进度只控制讲解阶段。来源为 OpenStax Elementary Algebra 2e §6.3 “Multiply a Binomial by a Binomial” 的分配律方法；教材映射待核，主题保持 `draft`、`lastReviewed=null`。
+
+
+发布归档：源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`，上传 200 个新文件、复用 71 个缓存文件。全量 Vitest 369 个文件、2200/2200 通过；严格 TypeScript、191 条主题索引检查、根路径 Production 构建通过；全站 Chromium 838/838 通过。正式主题页与[部署别名主题页](https://001fd7f1.mathphysics-3d.pages.dev/#/topic/junior-binomial-multiply-binomial)专项 Chromium 各 4/4 通过。两域 271 个 dist 文件共 542/542 次 HTTP 请求全部成功，资源字节数与 SHA-256 均匹配本地构建。
+
+根路径 `dist` 共 271 个文件、5,211,870 B；ZIP 归档 2,140,454 B，SHA-256 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。关键 SHA-256：`index.html`=`70e57959aa660089c78778f93a0257ba75a45a8c53a443f6f464b87644507cfe`；`assets/index-RecouFAE.js`=`d246885a8d454f093f4daa98da5e07be756cdf12a52218b6af6694a7075351cd`；`assets/index-BAYlv0XA.css`=`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`；`assets/TopicPage-Cb1S2oYS.js`=`2bcac99a02f99ae46821facebca8a6f284e0ce9cae3243c0b7d93a7687135088`；`assets/JuniorBinomialMultiplyBinomialAnimation-CH94RANv.js`=`bbea6c6a5222c603654d31f0dc866aab1ec89fe994e18ca53d279bd2a004c5cf`。主题仍为 `draft`、`lastReviewed=null`；教材映射、学科审核、真机触控及人工读屏仍待人工核实。

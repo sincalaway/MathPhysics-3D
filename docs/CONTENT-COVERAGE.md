@@ -2053,3 +2053,6 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-binomial-multiply-binomial` | 两个二项式相乘（正系数） | 初中数学 | `draft` |
 
 范围限定 `(ax+b)(cx+d)` 且 `a,b,c,d` 为 1–6 正整数；默认 `(2x+3)(x+4)=2x²+8x+3x+12=2x²+11x+12`，练习为 `(3x+2)(2x+1)=6x²+7x+2`。动画呈现四次分配，再把 `adx` 与 `bcx` 合并为 `(ad+bc)x`。来源为 [OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Binomial by a Binomial” 小节；不据此推定中国教材年级或单元，主题保持 `draft`、`lastReviewed=null`。
+
+
+发布验收：公开 `main` 源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf`；Cloudflare Pages Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838、正式域与部署别名专题各 4/4 均通过；双域 271 个 dist 文件的 542/542 次请求与本地文件大小及 SHA-256 一致。构建共 5,211,870 B；已记录根路径 ZIP SHA-256 `bb7cadd1213d09a39fd1435e24432e70e213fc726a9208106432d67672a70078`。

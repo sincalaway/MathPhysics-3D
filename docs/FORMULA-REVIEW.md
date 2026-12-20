@@ -1985,3 +1985,6 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 
 ## 两个二项式相乘（正系数）（2026-12-20）
 参数 `a,b,c,d∈{1,…,6}`，公式为 `(ax+b)(cx+d)=acx²+adx+bcx+bd=acx²+(ad+bc)x+bd`。四项分别来自两个括号各两项之间的四次相乘；中间 `adx` 和 `bcx` 都是一次项，合并系数得到 `(ad+bc)x`。恒等式对所有实数 `x` 成立。默认 `(2x+3)(x+4)=2x²+11x+12`；练习 `(3x+2)(2x+1)=6x²+7x+2`。来源：[OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Binomial by a Binomial” 分配律示例。只覆盖正系数二项式，不延伸到负系数、更多项、特殊乘法公式或方程。
+
+
+发布核验：源码提交 `86e7e7d6974d2fc3ace5d7c9034a2939144b3ddf` 推至公开 `main`；Cloudflare Pages Production/main 部署 `001fd7f1-2420-4671-b922-a3e097193b49`。全量 Vitest 2200/2200、全站 Chromium 838/838；正式域和部署别名专项各 4/4，双域 dist 资源 542/542 均逐字节及 SHA-256 匹配本地构建。公式范围和来源见上节；课程年级/单元映射、人工学科审核仍待核实。
