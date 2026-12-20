@@ -135,6 +135,7 @@ export const AnimationTypeSchema = z.enum([
   'senior-maxwell-boltzmann-speed-distribution-2d',
   'senior-ideal-gas-isobaric-first-law-2d',
   'senior-ideal-gas-isochoric-first-law-2d',
+  'senior-ideal-gas-isothermal-first-law-2d',
   'universal-gravitation-2d',
   'senior-doppler-effect-2d',
   'mechanical-power-2d',

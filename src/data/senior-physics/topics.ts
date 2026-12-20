@@ -2219,3 +2219,56 @@ W_{\rm by}=0,
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsochoricFirstLawTopic));
+
+const idealGasIsothermalFirstLawTopic: Topic = {
+  id: 'senior-ideal-gas-isothermal-first-law', title: '单原子理想气体准静态等温过程与热力学第一定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 热力学第一定律与气体过程',
+  formulaLatex: String.raw`pV=nRT,\quad T=\mathrm{const},\quad W_{\rm by}=nRT\ln\frac{V_2}{V_1},\quad \Delta U=0,\quad Q=W_{\rm by}`,
+  summary: '在封闭、n 不变的单原子理想气体准静态等温过程中，用双曲线 p–V 路径说明对数体积功、内能不变及热量与系统对外功相等。',
+  variables: [
+    { symbol: 'n', name: '气体物质的量（封闭系统中不变）', unit: 'mol' },
+    { symbol: 'T', name: '恒定热力学温度', unit: 'K' },
+    { symbol: 'V', name: '气体体积', unit: 'm³（界面以 L 显示）' },
+    { symbol: 'p', name: '绝对压强', unit: 'Pa' },
+    { symbol: 'W_by', name: '系统对外做功', unit: 'J' },
+    { symbol: 'ΔU', name: '内能变化', unit: 'J' },
+    { symbol: 'Q', name: '系统吸收的热量', unit: 'J' },
+  ],
+  conditions: [
+    '只研究封闭、物质的量 n 不变的单原子理想气体；温度沿路径恒定，准静态过程使每一中间态均可用 p、V、T 描述。',
+    '气体与理想恒温热源保持热平衡以维持等温；模型仅计 p–V 边界功，不含轴功、搅拌功、电功等其他功，也不模拟有限速率传热。',
+    '绝对压强满足 p=nRT/V，p–V 路径为双曲线；体积以 L 输入和显示，代入状态方程前换算为 m³，温度必须用 K。',
+    '采用系统对外做功符号：膨胀 V₂>V₁ 时 W_by>0 且吸热 Q>0；压缩 V₂<V₁ 时 W_by<0 且放热 Q<0；相同初末体积时功和热量均为零。',
+    '准静态允许绘制平衡态路径，但并不自动等于可逆；动画进度只表示理想路径位置，不表示真实时间、传热速率或气体微观运动。',
+  ],
+  derivation: [
+    '理想气体状态方程 pV=nRT；在 n、T 不变时 p=nRT/V，因此等温 p–V 路径是双曲线。',
+    '准静态边界功 W_by=∫p dV=∫(nRT/V)dV=nRT ln(V₂/V₁)，自然给出膨胀正功、压缩负功。',
+    '单原子理想气体 U=3nRT/2，只依赖温度；等温时 ΔT=0，所以 ΔU=0。',
+    '采用第一定律 ΔU=Q−W_by，代入 ΔU=0 得 Q=W_by；热源供给或吸收的热量在此理想过程中与边界功相等。',
+  ],
+  parameters: [
+    { key: 'amountMol', label: '物质的量 n', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'mol' },
+    { key: 'temperatureK', label: '恒定温度 T', min: 200, max: 600, step: 25, initial: 300, unit: 'K' },
+    { key: 'initialVolumeL', label: '初始体积 V₁', min: 6, max: 20, step: 1, initial: 10, unit: 'L' },
+    { key: 'finalVolumeL', label: '终态体积 V₂', min: 6, max: 20, step: 1, initial: 15, unit: 'L' },
+  ],
+  animationType: 'senior-ideal-gas-isothermal-first-law-2d', difficulty: '基础',
+  examples: [{ prompt: 'n=0.50 mol、T=300 K 的单原子理想气体由 10.0 L 准静态等温膨胀到 15.0 L，求 p₁、p₂、W_by、ΔU 和 Q。', answer: 'p₁=124.717 kPa；p₂=83.145 kPa；W_by=505.684 J；ΔU=0 J；Q=505.684 J', explanation: 'p=nRT/V 得 p₁≈124.717 kPa、p₂≈83.145 kPa；W_by=nRT ln(V₂/V₁)=0.50×8.314462618×300×ln(15/10)=505.684 J；等温理想气体 ΔU=0，第一定律给 Q=W_by。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-isothermal-first-law-1', prompt: 'n=0.50 mol、T=300 K 的单原子理想气体由 10.0 L 准静态等温膨胀到 15.0 L，W_by 是多少 J？保留三位小数，只输入数值。', answer: '505.684', explanation: 'W_by=nRT ln(V₂/V₁)=0.50×8.314462618×300×ln(15/10)=505.684 J。' },
+    { id: 'senior-ideal-gas-isothermal-first-law-2', prompt: '同一等温膨胀过程中 ΔU 是多少 J？只输入数值。', answer: '0', explanation: '理想气体内能只由温度决定，等温过程 ΔT=0，故 ΔU=0 J。' },
+    { id: 'senior-ideal-gas-isothermal-first-law-3', prompt: 'n=0.50 mol、T=300 K 的气体由 15.0 L 准静态等温压缩到 10.0 L，W_by 是多少 J？保留三位小数，只输入数值。', answer: '-505.684', explanation: 'W_by=nRT ln(10/15)=−505.684 J；负号表示压缩时外界对气体做功。' },
+    { id: 'senior-ideal-gas-isothermal-first-law-4', prompt: '若等温过程的初末体积相同，W_by、ΔU、Q 各是多少 J？用顿号分隔。', answer: '0、0、0', explanation: '体积相同使 ln(V₂/V₁)=0，故 W_by=0；等温使 ΔU=0，第一定律因此给 Q=0。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-state-equation', 'senior-ideal-gas-isobaric-first-law', 'senior-ideal-gas-isochoric-first-law'],
+  curriculumTags: ['热学', '热力学第一定律', '理想气体', '等温过程', '单原子气体', '体积功'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§3.2 Work, Heat, and Internal Energy', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy', note: '核对准静态边界功 W_by=∫p dV、理想气体等温功 nRT ln(V₂/V₁) 及膨胀/压缩符号。' },
+    { label: 'OpenStax《University Physics Volume 2》§3.3 First Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics', note: '核对 ΔU=Q−W、单原子理想气体等温时 ΔU=0，以及 Q=W_by。' },
+    { label: 'OpenStax《University Physics Volume 2》§3.4 Thermodynamic Processes', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes', note: '核对等温过程、恒温热源与准静态平衡态路径的理想化条件。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsothermalFirstLawTopic));

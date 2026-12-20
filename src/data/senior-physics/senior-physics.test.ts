@@ -56,6 +56,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-maxwell-boltzmann-speed-distribution',
       'senior-ideal-gas-isobaric-first-law',
       'senior-ideal-gas-isochoric-first-law',
+      'senior-ideal-gas-isothermal-first-law',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -82,6 +83,19 @@ describe('阶段六高中物理首批内容', () => {
     ]));
     expect(brewster?.exercises.map(({ answer }) => answer)).toEqual(['56.7', '33.3', '反射光完全偏振']);
     expect(brewster?.sources.some(({ url }) => url === 'https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization')).toBe(true);
+    const isothermal = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-gas-isothermal-first-law');
+    expect(isothermal).toMatchObject({ id: 'senior-ideal-gas-isothermal-first-law', animationType: 'senior-ideal-gas-isothermal-first-law-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(isothermal?.formulaLatex).toContain(String.raw`\ln\frac{V_2}{V_1}`);
+    expect(isothermal?.formulaLatex).toContain(String.raw`Q=W_{\rm by}`);
+    expect(isothermal?.conditions.join(' ')).toContain('理想恒温热源');
+    expect(isothermal?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'temperatureK', initial: 300 }),
+      expect.objectContaining({ key: 'initialVolumeL', initial: 10 }),
+      expect.objectContaining({ key: 'finalVolumeL', initial: 15 }),
+    ]));
+    expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-2-work-heat-and-internal-energy'))).toBe(true);
+    expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-3-first-law-of-thermodynamics'))).toBe(true);
+    expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-4-thermodynamic-processes'))).toBe(true);
     const doppler = seniorPhysicsTopics.find(({ id }) => id === 'senior-doppler-effect');
     expect(doppler).toMatchObject({ id: 'senior-doppler-effect', animationType: 'senior-doppler-effect-2d', reviewStatus: 'draft', lastReviewed: null });
     expect(doppler?.formulaLatex).toContain(String.raw`\lambda_+`);
