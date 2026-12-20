@@ -447,6 +447,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "两个二项式相乘（正系数） 数与代数 · 整式 七至九年级（常见编排参考） 将两个二项式逐项相乘得到四项，再合并两个 x 项的同类项，化为 acx²+(ad+bc)x+bd。 (ax+b)(cx+d)=acx^2+(ad+bc)x+bd math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b、c、d 两个二项式中各项的正整数系数 x 两个二项式共用的变量 数与代数 整式 二项式 多项式乘法 分配律 合并同类项"
   },
   {
+    "id": "junior-difference-of-squares",
+    "title": "平方差公式（共轭二项式）",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "(x+a)(x-a)=x^2-a^2",
+    "summary": "两个二项式的两项分别相同而符号相反；四次分配后，中间的相反项相消，留下两项平方之差。",
+    "animationType": "junior-difference-of-squares",
+    "searchText": "平方差公式（共轭二项式） 数与代数 · 整式 七至九年级（常见编排参考） 两个二项式的两项分别相同而符号相反；四次分配后，中间的相反项相消，留下两项平方之差。 (x+a)(x-a)=x^2-a^2 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 x 两个共轭二项式共用的实数变量 a 常数项的正整数绝对值 数与代数 整式 二项式 平方差公式 乘法公式"
+  },
+  {
     "id": "junior-combine-like-terms",
     "title": "合并同类项",
     "subject": "math",

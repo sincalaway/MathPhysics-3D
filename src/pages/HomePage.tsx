@@ -42,6 +42,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'junior-common-factor': Calculator,
   'junior-monomial-multiply-polynomial': Calculator,
   'junior-binomial-multiply-binomial': Calculator,
+  'junior-difference-of-squares': Calculator,
   'junior-rational-division': Calculator,
   'junior-real-number-line': Waypoints,
   'decimal-place-value-2d': Waypoints,
@@ -235,6 +236,7 @@ const animationLabels: Record<AnimationType, string> = {
   'junior-common-factor': '提取公因式：最大公约数与最低指数',
   'junior-monomial-multiply-polynomial': '单项式乘多项式：逐项分配与汇总',
   'junior-binomial-multiply-binomial': '两个二项式相乘：四次分配与合并同类项',
+  'junior-difference-of-squares': '平方差公式：共轭二项式中间项相消',
   'junior-rational-division': '有理数除法：除以数等于乘倒数',
   'junior-real-number-line': '实数的分类与数轴表示',
   'decimal-place-value-2d': '小数位值与百分之一',
@@ -532,7 +534,7 @@ export function HomePage() {
             {juniorMathTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。当前 13 条内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
+        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。当前 14 条内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-catalog-section" id="senior-catalog" aria-labelledby="senior-catalog-heading">
