@@ -1697,7 +1697,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 阶段三：初中数学首批交付
 - 建立七至九年级目录参考，统一标注为义务教育课程标准第四学段；逐年内容仅为常见教材编排参考，不声称全国教材有统一年级或册次顺序。
-- 当前 14 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、有理数除法、合并同类项、实数的分类与数轴表示、提取公因式、单项式乘多项式、两个二项式相乘、平方差公式；原列后六项及新增四项各有独立专属动画。
+- 当前 15 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、有理数除法、合并同类项、实数的分类与数轴表示、提取公因式、单项式乘多项式、两个二项式相乘、平方差公式、完全平方公式；原列后六项及新增五项各有独立专属动画。
 - 记录包含公式、变量、适用条件、推导、数值示例、可提交练习、课程标准来源和 `draft` 审核状态。
 - 有理数运算、实数及整式仍仅覆盖上述有限专题；更广泛的整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
 - 初中数学仍按知识点逐项推进；高中数学进入阶段四，初中物理首批由阶段五另行建设。
@@ -2288,3 +2288,16 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
 | `assets/TopicPage-DjOFACdF.js` | 81,697 B | `afc516320bfe65198598b668a91e0dc9447083811046fac9e53dbff76cea7c37` |
 | `assets/JuniorDifferenceOfSquaresAnimation-utxjbVPE.js` | 4,613 B | `25139e5f79004f5485ee18376c37f61a9cfd81560330a542bed64fb3437aff6e` |
+
+## 完全平方公式（平方二项式）（2026-12-20）
+新增初中数学专题 `junior-binomial-square`，范围为 `(x+a)²=x²+2ax+a²` 与 `(x−a)²=x²−2ax+a²`，其中 `x,a∈ℝ`；控件 `a=1–6` 只用于交互示例。默认 `(x+4)²=x²+8x+16`，减号示例与练习用 `a=5`，结果为 `x²−10x+25`。专属五阶段 SVG 展示两个同号交叉项相加为 `±2ax`；这与共轭乘积中间项相消不同。依据 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 的 binomial squares pattern；不据此推定中国教材年级或单元。主题保持 `draft`、`lastReviewed=null`，课程映射和人工学科审核待核。
+
+本地验收：严格 TypeScript 与根路径 `VITE_BASE_PATH=/` Production 构建通过，主题索引 193 条；全量 Vitest 373 个文件、2,214/2,214 通过；本地根路径预览与专题专项均通过。公开 `main` 源码提交 `b75fc4ca7e9d867c10e7617fc50d0df8afe83100` 已推送。首次 Production 上传仍引用 GitHub Pages 子路径，已用根路径构建重新部署并确认交互可用；最终 Cloudflare Pages `mathphysics-3d` 部署 ID `f2a9c65d-aa78-4e7c-bd8a-fed511314221`，Production/main，来源 `b75fc4c`，上传 196 个新文件并复用 77 个。[正式主题页](https://mathphysics-3d.pages.dev/#/topic/junior-binomial-square) 与[最终部署别名主题页](https://f2a9c65d.mathphysics-3d.pages.dev/#/topic/junior-binomial-square)线上 Chromium 各 4/4 通过。根路径 `dist` 共 273 个文件、5,229,444 B；两域全部 273 个文件合计 546/546 次请求均为 HTTP 200，字节数与 SHA-256 全部匹配本地构建。
+
+| 关键资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `bd93b179c0687c8b6a86c58469694ee0f4dff42c651fad0eeae8649034e12ef8` |
+| `assets/index-DrqbHODi.js` | 585,173 B | `6c2f37746de56686222ac5883017e726f708ea5ab432b7dcdc3a5e264ac0bc0a` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-DagFSCtu.js` | 81,873 B | `645ef31595b3fe87619819bbe5390a82ccc84e97471d19825f93e2fe203f9193` |
+| `assets/JuniorBinomialSquareAnimation-fbiI5j3X.js` | 5,101 B | `f551775b295bee0fea7684d9f9f524d33103f46700cb41e7df06d4d69c5a1522` |

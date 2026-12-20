@@ -1670,3 +1670,6 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 ## 平方差公式（共轭二项式）（2026-12-20）
 新增 `junior-difference-of-squares` 专属懒加载 SVG 动画 `JuniorDifferenceOfSquaresAnimation`。五阶段依次展示两个共轭括号的四项分配，并在第五阶段把 `−ax` 与 `+ax` 合并为 0，得到 `x²−a²`；参数 `a=1–6` 联动各项读数，进度只切换讲解阶段，不表示真实时间。专项检查覆盖默认公式与来源/草稿标记、参数变化、最大参数在 320px 视口下的图文边界、窄屏练习提交与刷新恢复默认值；正式域与[Production 部署别名](https://5b0f0ffd.mathphysics-3d.pages.dev/#/topic/junior-difference-of-squares)线上 Chromium 各 4/4 通过。全站根路径 Production 预览 Chromium 842/842 通过；两域 272 个发布文件共 544/544 次 HTTP 200 响应的字节数和 SHA-256 均匹配本地构建。真实设备触控和人工读屏尚未验收。
+
+## 完全平方公式（平方二项式）（2026-12-20）
+新增 `junior-binomial-square` 专属懒加载 SVG 动画 `JuniorBinomialSquareAnimation`。五阶段分别展示平方二项式、逐项相乘、两项同号交叉项和最终展开式；加/减号切换与 `a=1–6` 参数同步更新公式、读数和可访问名称。动画进度只切换讲解阶段，不表示真实时间。专题 Chromium 覆盖入口、OpenStax 来源与草稿状态、正负号及参数联动、五阶段读数、320px 窄屏 SVG 文字边界、练习提交和刷新恢复；正式域与[最终 Production 部署别名](https://f2a9c65d.mathphysics-3d.pages.dev/#/topic/junior-binomial-square)线上各 4/4 通过。两域 273 个 dist 文件共 546/546 次响应均为 HTTP 200，字节数和 SHA-256 与本地根路径构建一致。真实设备触控和人工读屏尚未验收。

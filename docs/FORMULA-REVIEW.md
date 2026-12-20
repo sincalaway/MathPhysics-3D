@@ -1994,3 +1994,10 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 概念依据为 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 中共轭二项式乘积，交叉核对 [OpenStax College Algebra 2e §1.4](https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials) 对平方差与交叉项相消的表述。来源用于核对代数恒等式，不表示中国教材的年级或单元映射。主题保持 `draft`、`lastReviewed=null`，教师/学科专家审核待核。
 
 发布核验：源码提交 `a27305a0ad50007111b52364211787b22ac0d309` 已推送公开 `main`，Cloudflare Pages Production 部署 `5b0f0ffd-c0d6-4e12-8606-90839f57f886`。全量 Vitest 2206/2206、严格 TypeScript 和主题索引 192 项通过；正式域与部署别名专题 Chromium 各 4/4，双域 272 个 dist 文件共 544/544 次 HTTP 200 响应均与本地字节数及 SHA-256 一致。
+
+## 完全平方公式（平方二项式）（2026-12-20）
+平方表示二项式乘以自身：`(x+a)²=(x+a)(x+a)=x²+ax+ax+a²=x²+2ax+a²`；同理 `(x−a)²=x²−ax−ax+a²=x²−2ax+a²`。两式对所有实数 `x,a` 成立，参数 `a∈{1,…,6}` 仅为交互示例范围。默认加号例为 `(x+4)²=x²+8x+16`，减号例及练习为 `(x−5)²=x²−10x+25`。完全平方的两个交叉项同号，合并后是 `±2ax`；它不同于共轭二项式乘积中的相反项相消。
+
+概念依据为 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 的 “Square a Binomial Using the Binomial Squares Pattern”：首项和末项分别平方，两个相等的交叉乘积合并成两项乘积的两倍。来源用于核对代数恒等式，不代表中国教材年级或单元映射。主题保持 `draft`、`lastReviewed=null`，人工学科审核待核。
+
+发布核验：源码提交 `b75fc4ca7e9d867c10e7617fc50d0df8afe83100` 已推送公开 `main`；最终 Cloudflare Pages Production/main 部署 `f2a9c65d-aa78-4e7c-bd8a-fed511314221`，来源 `b75fc4c`。正式域与部署别名专题 Chromium 各 4/4；双域 273 个 dist 文件共 546/546 次请求均为 HTTP 200，字节数与 SHA-256 匹配。全量 Vitest 2,214/2,214、严格 TypeScript、193 条结构化主题索引及根路径 Production 构建通过。

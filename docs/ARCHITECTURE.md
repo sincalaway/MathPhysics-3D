@@ -1,7 +1,10 @@
 ## 已发布初中数学专题：提取公因式
 `src/lib/juniorCommonFactor.ts` 是独立纯模型，校验两个 1–12 正整数系数，使用欧几里得算法求 `gcd(a,b)`，并返回 `gx`、逐项因子拆分商、括号表达式和乘回表达式。专题明确 x¹ 与 x² 的最低指数为 1、变量部分为 x¹=x，故公因式是 `g×x¹=gx`；动画与内容把“除以”限定为多项式层面的因子拆分，避免把 x=0 时无定义的数值除法当作普遍等式，并用拆因子和分配律说明对所有实数 x 的恒等关系。`JuniorCommonFactorAnimation` 经 `junior-common-factor` 在 `src/animations/registry.ts` 中独立 `React.lazy` 加载，按进度展示识别、提出和展开验证；`src/data/junior-math/topics.ts` 记录边界、推导、OpenStax §7.1 提公因式来源与 `draft`/`lastReviewed=null`。模型、组件、结构化内容和专项 Chromium 测试分别维护；不涉及分组法或无关方程专题。
 
-## 当前初中数学专题：平方差公式（共轭二项式）
+## 当前初中数学专题：完全平方公式（平方二项式）
+`src/lib/juniorBinomialSquare.ts` 是独立参数化模型，支持 `(x+a)²=x²+2ax+a²` 与 `(x−a)²=x²−2ax+a²`；交互参数 `a=1–6` 仅为演示范围，恒等式对所有实数 `x,a` 成立。`JuniorBinomialSquareAnimation` 经 `junior-binomial-square` 在 `src/animations/registry.ts` 中独立懒加载，以五阶段 SVG 展示平方二项式、两次相同分配、同号交叉项合并与最终三项式。`src/data/junior-math/topics.ts` 保存公式、边界、OpenStax §6.4 来源、练习及 `draft`/`lastReviewed=null`；模型、动画、结构化内容与 `e2e/junior-binomial-square.pw.ts` 分别验证。
+
+## 已发布初中数学专题：平方差公式（共轭二项式）
 `src/lib/juniorDifferenceOfSquares.ts` 是独立纯模型，校验正整数示例参数 `a=1–6` 并按分配律求 `(x+a)(x−a)=x²−ax+ax−a²=x²−a²`；`JuniorDifferenceOfSquaresAnimation` 通过 `junior-difference-of-squares` 在 `src/animations/registry.ts` 中独立懒加载，五阶段呈现四项分配及相反中项抵消。`src/data/junior-math/topics.ts` 保存恒等式、适用条件、推导、示例、练习、OpenStax 来源与 `draft`/`lastReviewed=null`；首页入口、生成索引和 `e2e/junior-difference-of-squares.pw.ts` 分别接入与测试。参数范围只是交互演示范围，恒等式对所有实数 `x` 成立。
 
 # 工程架构说明
