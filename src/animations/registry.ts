@@ -30,6 +30,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-monomial-multiply-polynomial': lazy(() => import('./JuniorMonomialMultiplyPolynomialAnimation')),
   'junior-binomial-multiply-binomial': lazy(() => import('./JuniorBinomialMultiplyBinomialAnimation')),
   'junior-difference-of-squares': lazy(() => import('./JuniorDifferenceOfSquaresAnimation')),
+  'junior-binomial-square': lazy(() => import('./JuniorBinomialSquareAnimation')),
   'junior-rational-division': lazy(() => import('./JuniorRationalDivisionAnimation')),
   'junior-real-number-line': lazy(() => import('./JuniorRealNumberLineAnimation')),
   'decimal-place-value-2d': lazy(() => import('./DecimalPlaceValueAnimation').then((module) => ({ default: module.DecimalPlaceValueAnimation }))),

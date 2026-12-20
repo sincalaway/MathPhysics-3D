@@ -28,6 +28,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-monomial-multiply-polynomial',
   'junior-binomial-multiply-binomial',
   'junior-difference-of-squares',
+  'junior-binomial-square',
   'junior-rational-division',
   'junior-real-number-line',
   'decimal-place-value-2d',

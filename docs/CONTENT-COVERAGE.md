@@ -1682,6 +1682,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-linear-equation` | 一元一次方程的等式变形 | 七至九年级常见编排参考 | `ax + b = c`，`a ≠ 0` | 草稿 | 两边同减、同除的天平步骤；1 道练习 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |
+| `junior-binomial-square` | 完全平方公式（平方二项式） | 初中数学 | `draft` |
 | `senior-unit-circle-trigonometry` | 单位圆上的三角函数 | 高中数学主题；教材模块与年级待核 | `cos θ = x`、`sin θ = y`、`x²+y²=1` | 草稿 | 单位圆投影与正弦曲线同步；1 道练习 |
 | `senior-arithmetic-sequence` | 等差数列通项与前 n 项和 | 高中数学主题；教材模块与年级待核 | `aₙ=a₁+(n−1)d`；`Sₙ=n(a₁+aₙ)/2` | 草稿 | 参数化数列柱图、当前项定位与首末项配对；1 道练习 |
 | `senior-exponential-function-growth` | 指数函数增长与衰减 | 高中数学主题；教材模块与年级待核 | `y=aˣ`；`a>0、a≠1` | 草稿 | 专属曲线与动态点演示增长/衰减；底数与图窗只是示例范围；5 道练习 |

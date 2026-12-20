@@ -459,6 +459,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平方差公式（共轭二项式） 数与代数 · 整式 七至九年级（常见编排参考） 两个二项式的两项分别相同而符号相反；四次分配后，中间的相反项相消，留下两项平方之差。 (x+a)(x-a)=x^2-a^2 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 x 两个共轭二项式共用的实数变量 a 常数项的正整数绝对值 数与代数 整式 二项式 平方差公式 乘法公式"
   },
   {
+    "id": "junior-binomial-square",
+    "title": "完全平方公式（平方二项式）",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "(x\\pm a)^2=x^2\\pm2ax+a^2",
+    "summary": "把二项式与自身相乘，逐项展开后合并两个同号交叉项，得到正负两种完全平方公式。",
+    "animationType": "junior-binomial-square",
+    "searchText": "完全平方公式（平方二项式） 数与代数 · 整式 七至九年级（常见编排参考） 把二项式与自身相乘，逐项展开后合并两个同号交叉项，得到正负两种完全平方公式。 (x\\pm a)^2=x^2\\pm2ax+a^2 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 x 实数变量 a 实数常数；交互示例取 1–6 正整数 数与代数 整式 二项式 完全平方公式 乘法公式"
+  },
+  {
     "id": "junior-combine-like-terms",
     "title": "合并同类项",
     "subject": "math",

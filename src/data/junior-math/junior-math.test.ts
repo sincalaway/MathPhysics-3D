@@ -24,6 +24,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-monomial-multiply-polynomial',
       'junior-binomial-multiply-binomial',
       'junior-difference-of-squares',
+      'junior-binomial-square',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-classification',
@@ -40,6 +41,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-monomial-multiply-polynomial',
       'junior-binomial-multiply-binomial',
       'junior-difference-of-squares',
+      'junior-binomial-square',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-line',
@@ -71,6 +73,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-monomial-multiply-polynomial': '8x+12x²',
       'junior-binomial-multiply-binomial': '6x²+7x+2',
       'junior-difference-of-squares': 'x²−25',
+      'junior-binomial-square': 'x²−10x+25',
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
       'junior-real-number-classification': '无理数',
@@ -110,6 +113,28 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.conditions.join(' ')).toContain('四项');
     expect(topic?.derivation.join(' ')).toContain('ad+bc');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('完全平方公式并列呈现正负两式，说明同号交叉项及有限示例范围', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-binomial-square');
+    expect(topic?.formulaLatex).toBe(String.raw`(x\pm a)^2=x^2\pm2ax+a^2`);
+    expect(topic?.animationType).toBe('junior-binomial-square');
+    expect(topic?.parameters.map(({ key, min, max, initial }) => ({ key, min, max, initial }))).toEqual([
+      { key: 'a', min: 1, max: 6, initial: 4 },
+      { key: 'sign', min: -1, max: 1, initial: 1 },
+    ]);
+    expect(topic?.parameters[1]?.choices?.map(({ value, label }) => ({ value, label }))).toEqual([
+      { value: 1, label: '加号 (x+a)' },
+      { value: -1, label: '减号 (x−a)' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('对所有实数 x、a 均成立');
+    expect(topic?.conditions.join(' ')).toContain('不限制恒等式的适用范围');
+    expect(topic?.derivation.join(' ')).toContain('不是平方差公式中的相反项，不会相消');
+    expect(topic?.examples[0]?.answer).toBe('x²+8x+16');
+    expect(topic?.exercises[0]?.answer).toBe('x²−10x+25');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products')).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });
