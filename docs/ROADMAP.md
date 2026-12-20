@@ -22,6 +22,17 @@
 
 本地验收：专题定向 Vitest **28/28**，完整 Vitest **385 个文件、2,292/2,292**，根路径 Production 预览 Chromium **864/864**；严格 TypeScript、199 条主题索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 为 **279** 个文件、**5,300,811 B**；专题动画 chunk **6,818 B**（gzip **2.62 KB**）。构建仍提示既有大分块（Cuboid **891.51 kB**、主入口 **593.32 kB**），与本专题独立；自动化验收不替代人工学科审核。
 
+**Production 与归档：**源码提交 `615e08a717eb7764e698fc380c0b940f321e6f14` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `311e9b17-2c73-49ae-8999-721d6ff11ba9` 为 Production/main、来源 `615e08a`，上传 **209** 个文件、复用 **70** 个。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-congruent-triangle-correspondence) 与[部署别名专题页](https://311e9b17.mathphysics-3d.pages.dev/#/topic/junior-congruent-triangle-correspondence) 的 Chromium 交互各 **3/3**；两域全部 **279** 个构建文件共 **558/558** 次浏览器请求均 HTTP 200，响应大小和 SHA-256 与本地 `dist` 逐项一致。ZIP `/tmp/mathphysics-3d-junior-congruent-triangle-correspondence-root-2026-12-21.zip` 含 **279** 个文件、**2,170,961 B**，逐文件匹配 `dist`，SHA-256 `bcd989126d25a4562ccf82669cb35a1ffdedd8204a08a4a771b064aa78b0bbef`；ZIP 只用于归档，实际发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `6773e6a86f64bb96c4cee969f796399466288ca6afb84ca082d43d2faf991dd3` |
+| `assets/index-Du2DVcCN.js` | 593,319 B | `4ae4c007d0efb17313c040b5f3e29ef8f5a3ff4a23fea759540d56b9990b195a` |
+| `assets/index-CPEzSzWw.css` | 198,142 B | `6fff6d641c51134b24487a41ffd9a417e8b114ff9d8c49920755c30b76de7639` |
+| `assets/TopicPage-9Z0EXmvH.js` | 88,721 B | `69d79e5266e895448acc09bc2d314d481ab4ae2b584094d9746c225cca5f2b5a` |
+| `assets/topic-BRVwqHiN.js` | 95,786 B | `e9f56000414eff9425e9cad477bab655ab9531949d47c1e279c4f829c09c4825` |
+| `assets/JuniorCongruentTriangleCorrespondenceAnimation-CeYx9890.js` | 6,818 B | `373b634885d2c87e5fe3b30bf4a5a772a5b0c842b88a7d5a377df684e7ac7eec` |
+
 ## 初中数学：反比例函数 y=k/x 的图像与象限（2026-12-21）
 
 新增 `junior-inverse-proportional-function`：专属懒加载 SVG 真实联动 `k`、非零 `x`、对应点、象限和两支图像；明确 `k>0` 对应第一/第三象限，`k<0` 对应第二/第四象限，坐标轴为渐近线且图形不相交。仅提供有限非零整数示例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器；参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) 的 inverse variation。专题保持 `draft`、`lastReviewed=null`。

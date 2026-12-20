@@ -18,6 +18,8 @@
 
 本地验收：专题定向 Vitest **28/28**；完整 Vitest **385 个文件、2,292/2,292**；根路径 Production 预览全站 Chromium **864/864**；严格 TypeScript、**199** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **279** 个文件、**5,300,811 B**；专属动画 chunk **6,818 B**（gzip **2.62 KB**）。这些自动化结果不替代人工学科审核或教材映射。
 
+**Production 与归档：**源码提交 `615e08a717eb7764e698fc380c0b940f321e6f14` 已推送公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `311e9b17-2c73-49ae-8999-721d6ff11ba9` 为 Production/main、来源 `615e08a`。[正式站专题页](https://mathphysics-3d.pages.dev/#/topic/junior-congruent-triangle-correspondence) 与[部署别名专题页](https://311e9b17.mathphysics-3d.pages.dev/#/topic/junior-congruent-triangle-correspondence) 的 Chromium 专题交互各 **3/3**；两域全部 **279** 个文件共 **558/558** 次浏览器请求 HTTP 200，响应大小及 SHA-256 与本地逐项一致。本地根路径归档 `/tmp/mathphysics-3d-junior-congruent-triangle-correspondence-root-2026-12-21.zip` 含 **279** 个文件、**2,170,961 B**，逐文件匹配 `dist`，SHA-256 `bcd989126d25a4562ccf82669cb35a1ffdedd8204a08a4a771b064aa78b0bbef`；ZIP 用于归档，发布内容为 `dist`。
+
 ## 反比例函数 y=k/x 的图像与象限（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
