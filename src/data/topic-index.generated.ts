@@ -435,6 +435,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单项式乘多项式（两项正系数） 数与代数 · 整式 七至九年级（常见编排参考） 把单项式 kx 分别分配给括号内两项，逐项相乘并用 x·x=x²，得到 kax+kbx²。 kx(a+bx)=kax+kbx^2 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 k、a、b 单项式与括号内两项的正整数系数 x 共同变量；x·x=x² 数与代数 整式 单项式 多项式 分配律"
   },
   {
+    "id": "junior-binomial-multiply-binomial",
+    "title": "两个二项式相乘（正系数）",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "(ax+b)(cx+d)=acx^2+(ad+bc)x+bd",
+    "summary": "将两个二项式逐项相乘得到四项，再合并两个 x 项的同类项，化为 acx²+(ad+bc)x+bd。",
+    "animationType": "junior-binomial-multiply-binomial",
+    "searchText": "两个二项式相乘（正系数） 数与代数 · 整式 七至九年级（常见编排参考） 将两个二项式逐项相乘得到四项，再合并两个 x 项的同类项，化为 acx²+(ad+bc)x+bd。 (ax+b)(cx+d)=acx^2+(ad+bc)x+bd math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b、c、d 两个二项式中各项的正整数系数 x 两个二项式共用的变量 数与代数 整式 二项式 多项式乘法 分配律 合并同类项"
+  },
+  {
     "id": "junior-combine-like-terms",
     "title": "合并同类项",
     "subject": "math",

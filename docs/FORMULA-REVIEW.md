@@ -1982,3 +1982,6 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 来源仅采用 [OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Polynomial by a Monomial” 小节：逐项分配单项式并化简。该来源不用于推定中国教材年级或单元；专题保持 `draft`、`lastReviewed=null`，自动化测试不替代人工学科审核。
 
 发布核验：源码提交 `baf9a5cd8ba265431905768d41aacf20c6d5cc17` 已推送 `main`；Production 部署 `2ee2bbb5-192d-4a97-81e3-61a9b509bea4`。全量 Vitest 2193/2193 通过，正式域与部署别名专项 Chromium 各 4/4；两域 270 个发布文件全部逐字节和 SHA-256 匹配本地构建。公式仍严格限于上述正系数范围，课程映射与人工学科审核待核。
+
+## 两个二项式相乘（正系数）（2026-12-20）
+参数 `a,b,c,d∈{1,…,6}`，公式为 `(ax+b)(cx+d)=acx²+adx+bcx+bd=acx²+(ad+bc)x+bd`。四项分别来自两个括号各两项之间的四次相乘；中间 `adx` 和 `bcx` 都是一次项，合并系数得到 `(ad+bc)x`。恒等式对所有实数 `x` 成立。默认 `(2x+3)(x+4)=2x²+11x+12`；练习 `(3x+2)(2x+1)=6x²+7x+2`。来源：[OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Binomial by a Binomial” 分配律示例。只覆盖正系数二项式，不延伸到负系数、更多项、特殊乘法公式或方程。

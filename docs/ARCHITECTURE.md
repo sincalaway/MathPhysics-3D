@@ -202,3 +202,6 @@ Vitest 覆盖数据 Schema、年级目录、关联链接、搜索、关键计算
 `src/lib/juniorMonomialMultiplyPolynomial.ts` 是独立纯模型，校验 `k,a,b` 为 1–6 正整数并返回两次分配结果及展开式；`JuniorMonomialMultiplyPolynomialAnimation` 经 `junior-monomial-multiply-polynomial` 在动画注册表中独立懒加载，按进度展示分配、逐项相乘和汇总。`src/data/junior-math/topics.ts` 记录 `kx(a+bx)=kax+kbx²`、OpenStax §6.3 来源与 `draft`/`lastReviewed=null`。内容边界仅覆盖两项正系数示例，不实现负系数、多个括号、公式法、分组、方程或一般多项式乘法解析器。
 
 公开 `main` 源码提交 `baf9a5cd8ba265431905768d41aacf20c6d5cc17` 已部署至 Cloudflare Pages `mathphysics-3d` Production/main，部署 ID `2ee2bbb5-192d-4a97-81e3-61a9b509bea4`。正式主题页与[部署别名](https://2ee2bbb5.mathphysics-3d.pages.dev/#/topic/junior-monomial-multiply-polynomial)均通过专题 Chromium 4/4；全量 Vitest 367 文件、2193 项通过；双域 dist 资源 540/540 均与本地大小及 SHA-256 一致。
+
+## 当前初中数学专题：两个二项式相乘（正系数）
+`src/lib/juniorBinomialMultiplyBinomial.ts` 是独立纯模型，验证四个正整数系数均在 1–6 范围内，计算四次乘积、中间同类项和最终三项式。`JuniorBinomialMultiplyBinomialAnimation` 通过 `junior-binomial-multiply-binomial` 在注册表按需懒加载，分五步展示过程；主题数据、首页入口、生成索引和 Playwright 专项分别验证目录、公式与交互。范围不实现负系数、更多项、特殊公式或方程。

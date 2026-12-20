@@ -22,6 +22,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign',
       'junior-common-factor',
       'junior-monomial-multiply-polynomial',
+      'junior-binomial-multiply-binomial',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-classification',
@@ -36,6 +37,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign',
       'junior-common-factor',
       'junior-monomial-multiply-polynomial',
+      'junior-binomial-multiply-binomial',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-line',
@@ -65,6 +67,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',
+      'junior-binomial-multiply-binomial': '6x²+7x+2',
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
       'junior-real-number-classification': '无理数',
@@ -87,6 +90,22 @@ describe('阶段三初中数学首批内容', () => {
     ]);
     expect(topic?.conditions.join(' ')).toContain('包括 x=0');
     expect(topic?.derivation.join(' ')).toContain('x·x');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('两个二项式相乘专题覆盖四次分配、同类项合并和正整数范围', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-binomial-multiply-binomial');
+    expect(topic?.formulaLatex).toBe('(ax+b)(cx+d)=acx^2+(ad+bc)x+bd');
+    expect(topic?.parameters.map(({ key, min, max, initial }) => ({ key, min, max, initial }))).toEqual([
+      { key: 'a', min: 1, max: 6, initial: 2 },
+      { key: 'b', min: 1, max: 6, initial: 3 },
+      { key: 'c', min: 1, max: 6, initial: 1 },
+      { key: 'd', min: 1, max: 6, initial: 4 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('四项');
+    expect(topic?.derivation.join(' ')).toContain('ad+bc');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials')).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
