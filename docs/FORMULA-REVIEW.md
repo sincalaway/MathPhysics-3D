@@ -3,6 +3,7 @@
 
 演示输入 a、b 均在 [−10,10]，步长 0.5，因而覆盖整数和部分半整数示例，而非所有有理数。默认 `a=−2,b=3` 得 `x(1)=1`；练习 `a=−4,b=1.5` 得 `x(1)=−2.5`。模型拒绝非有限输入或溢出，并对普通十进制输入消除常见二进制浮点尾数。依据 [GoOpenNC 数轴整数加法](https://goopennc.oercommons.org/courseware/lesson/5087/overview)、[OpenStax 数轴与整数](https://openstax.org/books/prealgebra-2e/pages/3-1-introduction-to-integers)、[OpenStax 整数加法](https://openstax.org/books/prealgebra-2e/pages/3-2-add-integers) 与 [CK-12 有理数加法](https://flexbooks.ck12.org/cbook/ck-12-cbse-maths-class-8/section/1.2/related/lesson/addition-of-rational-numbers-alg-i/)。这些是概念参考，不代表中国教材年级映射已核实。主题保持 `draft`、`lastReviewed=null`，自动化测试不替代人工学科审核。
 本地验收：完整 Vitest **353 文件、2113/2113**；数轴模型 **9/9**、动画组件 **9/9**、专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、183 项索引检查及根路径 Production 构建通过。
+**Production 验收**：公开 `main` 源码提交 `632bc64f4f2ea5b79ceedfb6142decb9dec2c38c`；Cloudflare Pages Production/main 部署 `b635a2e0-b305-49a3-bfdd-0b040021fa69`。正式域名与部署别名的数轴专题 Chromium 各 **3/3**；两域名所有构建文件共 **524/524** 次 GET 均 HTTP 200 且逐字节匹配。262 文件 ZIP 的 SHA-256 和资源哈希见 `ROADMAP.md`。
 
 ## 单原子理想气体等温过程与热力学第一定律（2026-12-20）
 限定封闭系统、物质的量 n 不变、单原子理想气体、恒温准静态路径且仅有边界功。`pV=nRT`，`W_by=∫[V₁,V₂]p dV=nRT ln(V₂/V₁)`；单原子理想气体内能只依赖温度，所以 `ΔU=0`，由 `ΔU=Q−W_by` 得 `Q=W_by`。采用系统对外做功为正：膨胀吸热且 `W_by,Q>0`，压缩放热且 `W_by,Q<0`。准静态让过程可用状态路径描述，但本身不充分证明可逆；本模型只覆盖边界功。

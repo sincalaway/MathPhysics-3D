@@ -1,6 +1,16 @@
 ## 数轴上的有理数加法（2026-12-20）
 新增初中数学专题 `junior-number-line-addition`，使用专属懒加载 SVG 呈现有向数轴路径：先从 0 移到 a，再按 b 的正负从 a 向右或向左移动到 a+b；b=0 时不位移。模型 `current=a+b·clamp(progress,0,1)`，进度只定位第二段上的当前点，并非时间或计算完成百分比。交互值限定 −10 至 10、步长 0.5，默认 −2+3=1；练习例 −4+1.5=−2.5。有限取值模型检查溢出并规范普通十进制浮点尾数。来源、有限演示范围和未完成的学科审核状态见 `CONTENT-COVERAGE.md` 与 `FORMULA-REVIEW.md`。
-本地验收：完整 Vitest **353 文件、2113/2113**；数轴模型测试 **9/9**、动画组件测试 **9/9**；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、183 项结构化索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **262** 个文件，专属动画块 **5,953 B**（gzip **2,480 B**）。Production 发布、线上核验和归档数据完成后会记录于此。
+本地验收：完整 Vitest **353 文件、2113/2113**；数轴模型测试 **9/9**、动画组件测试 **9/9**；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、183 项结构化索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **262** 个文件，专属动画块 **5,953 B**（gzip **2,480 B**）。
+**Production 发布与线上核验**：源码提交 `632bc64f4f2ea5b79ceedfb6142decb9dec2c38c` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `b635a2e0-b305-49a3-bfdd-0b040021fa69` 完成，上传 **192** 个文件、复用 **70** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://b635a2e0.mathphysics-3d.pages.dev)的数轴专题 Chromium 各 **3/3**。两域名的 `dist` 全部 **262** 个文件合计 **524/524** 次 GET 均 HTTP 200 且与本地逐字节一致。本地 ZIP `/tmp/mathphysics-3d-junior-number-line-2026-12-20.zip` 共 **262** 个文件且逐项匹配 `dist`，SHA-256 `8386050dc83f17bb535d0e62ee9e0f125773b83e5dfce3582447b18b972e13da`。
+
+| 资源 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | --- |
+| `index.html` | `5b2881e8b5b97703ad69da4dd3aca0bfcbe0602c7d4ff1962247746ddfcaf810` |
+| `assets/index-BKVoe-a5.js` | `a974084f61c9718e319f19d5f6bff3035f26cb4bae438fd9e95fe423880f660d` |
+| `assets/index-BAYlv0XA.css` | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-BqPBeDSA.js` | `690d72bc7afc18aee2656af9e211a8e9d8a3fb07e717e9f50773d5290e18e280` |
+| `assets/topic-CEuJdG6v.js` | `46167fcbf153186d0d5adfe3714e43f781bdb016c5634e22fed13793e4077070` |
+| `assets/JuniorNumberLineAdditionAnimation-C9efsFae.js` | `d677a60f8304cff02347d31edfb9788fa49fe5a671489eca357ec92360cf3153` |
 
 ## 单原子理想气体等温过程与热力学第一定律（2026-12-20）
 新增 `senior-ideal-gas-isothermal-first-law`，包含稳健数值模型、专属懒加载 SVG 和练习。模型限定封闭系统、n 不变、单原子理想气体、恒温准静态路径与仅边界功：`pV=nRT`、`W_by=nRT ln(V₂/V₁)`、`ΔU=0`、`Q=W_by`。默认 n=0.50 mol、T=300 K、V₁=10 L、V₂=15 L，p₁≈124716.93927 Pa、p₂≈83144.62618 Pa、W_by=Q≈505.683673 J；中途 V=12.5 L 的累计功≈278.297807 J，按对数路径计算。膨胀做功为正、压缩为负；准静态不自动等于可逆，进度表示路径位置而非真实时间。专题保持 `draft`、`lastReviewed=null`。
