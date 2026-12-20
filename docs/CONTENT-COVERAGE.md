@@ -6,6 +6,14 @@
 
 限定理想均匀绷紧弦上的小振幅、小斜率正弦横波：`y=A sin(kx−sωt)`，波形相速 `v_ph=sω/k`，固定空间坐标处质点横向速度 `v_y=−sAω cosθ`，且 `|v_ph|=λf=√(T/μ)`。默认 `A=0.010 m、λ=1.00 m、f=2.00 Hz、μ=0.005 kg/m`，故波速大小 `2.00 m/s`、张力 `0.020 N`。明确区分波形传播速度和弦质点速度；观察坐标 `x=λ` 不是固定端，进度演示一个周期而不代表实际时间尺度。依据 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
+## 理想气体状态方程与状态变化（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-gas-state-equation` | 理想气体状态方程与状态变化 | 高中物理 | `draft` |
+
+限定封闭且物质的量不变的理想气体：`pV=Nk_B T=nRT`，因此 `p₁V₁/T₁=p₂V₂/T₂`。必须使用绝对压强与开尔文温度；体积以 L 输入后换算为 m³。动画固定 `n=0.50 mol`，参考态为 `300 K、10 L、124.716939 kPa`，目标态默认 `450 K、15 L`，温度和体积同增 1.5 倍，故压强仍为 `124.716939 kPa`。参考依据为 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 与 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。模型忽略分子自身体积和分子间作用；插值仅用于比较两端状态，不表示真实热力学过程或物理时间。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

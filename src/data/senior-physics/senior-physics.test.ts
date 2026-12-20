@@ -51,6 +51,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-diffraction-grating',
       'senior-vacuum-plane-wave',
       'senior-transverse-string-traveling-wave',
+      'senior-ideal-gas-state-equation',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -697,5 +698,29 @@ describe('康普顿散射专题', () => {
     expect(topic?.sources.some(({ url }) => url?.endsWith('/6-3-the-compton-effect'))).toBe(true);
     expect(topic?.sources.some(({ url }) => url === 'https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl')).toBe(true);
     expect(topic?.grade).toContain('课程模块与教材版本待映射');
+  });
+});
+
+
+describe('理想气体状态方程与状态变化专题', () => {
+  it('记录固定物质的量的两态方程、单位边界和教材来源', () => {
+    const topic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-gas-state-equation');
+    expect(topic?.animationType).toBe('senior-ideal-gas-state-equation-2d');
+    expect(topic?.formulaLatex).toContain('pV=Nk_');
+    expect(topic?.formulaLatex).toContain(String.raw`\frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}`);
+    expect(topic?.conditions.join(' ')).toContain('固定');
+    expect(topic?.conditions.join(' ')).toContain('绝对压强');
+    expect(topic?.conditions.join(' ')).toContain('开尔文');
+    expect(topic?.conditions.join(' ')).toContain('不指定真实热力学过程');
+    expect(topic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'targetTemperatureK', min: 200, max: 600, initial: 450, unit: 'K' }),
+      expect.objectContaining({ key: 'targetVolumeL', min: 6, max: 20, initial: 15, unit: 'L' }),
+    ]));
+    expect(topic?.examples[0].answer).toContain('124.72 kPa');
+    expect(topic?.exercises.map(({ answer }) => answer)).toEqual(['97.002', '140', '1.00']);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/13-3-the-ideal-gas-law'))).toBe(true);
+    expect(topic?.sources.some(({ url }) => url?.endsWith('/2-1-molecular-model-of-an-ideal-gas'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 });

@@ -2001,3 +2001,42 @@ const transverseStringTravelingWaveTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(transverseStringTravelingWaveTopic));
+
+const idealGasStateEquationTopic: Topic = {
+  id: 'senior-ideal-gas-state-equation', title: '理想气体状态方程与状态变化', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 气体实验定律与理想气体',
+  formulaLatex: String.raw`pV=Nk_{\mathrm B}T=nRT,\quad R=N_{\mathrm A}k_{\mathrm B},\quad n=\mathrm{const}:\ \frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}`,
+  summary: '在固定气体物质的量下，对比参考态与目标态的温度、体积和绝对压强，观察 pV/T=nR 如何约束状态变化。',
+  variables: [
+    { symbol: 'p', name: '绝对压强（不是表压）', unit: 'Pa' },
+    { symbol: 'V', name: '气体体积', unit: 'm³' },
+    { symbol: 'N、n', name: '分子数、物质的量', unit: '个、mol' },
+    { symbol: 'T', name: '热力学温度', unit: 'K' },
+    { symbol: 'k_B、R', name: '玻尔兹曼常量、摩尔气体常量', unit: 'J/K、J/(mol·K)' },
+  ],
+  conditions: [
+    '只研究封闭系统内气体物质的量 n 固定的状态变化；pV=nRT，且 pV/T=nR 为常量。压强必须取绝对压强，温度必须用开尔文；摄氏温度不能直接代入。',
+    '理想气体是近似模型，忽略分子自身体积和分子间作用；低密度或远离液化条件时通常更适用。动画使用 0.50 mol 作为固定示意气体量，L 会先换算为 m³ 再计算。',
+    '播放进度只在参考态和目标态之间对 T 与 V 作线性参数插值，不指定真实热力学过程，不计算热量、功或过程路径，也不表示物理时间；示意粒子数量和活塞尺寸不按真实尺度绘制。',
+  ],
+  derivation: [
+    '宏观理想气体状态方程 pV=nRT 与微观形式 pV=Nk_BT 等价，其中 R=N_Ak_B。',
+    '同一封闭气体的 n 不变，因此 pV/T=nR 恒定；对任意两态相等，得到 p₁V₁/T₁=p₂V₂/T₂。',
+    '模型滑块以 L 显示体积，代入方程前按 1 L=10⁻³ m³ 换算；温度输入直接使用 K，输出 p 为 Pa 并附 kPa 显示。',
+  ],
+  parameters: [
+    { key: 'targetTemperatureK', label: '目标温度 T₂', min: 200, max: 600, step: 25, initial: 450, unit: 'K' },
+    { key: 'targetVolumeL', label: '目标体积 V₂', min: 6, max: 20, step: 1, initial: 15, unit: 'L' },
+  ],
+  animationType: 'senior-ideal-gas-state-equation-2d', difficulty: '基础',
+  examples: [{ prompt: '固定 n=0.50 mol 的理想气体由 T₁=300 K、V₁=10.0 L 变为 T₂=450 K、V₂=15.0 L。求两态的绝对压强。', answer: '124.72 kPa；124.72 kPa', explanation: '参考态 p₁=nRT₁/V₁=0.50×8.314462618×300/0.0100≈124.72 kPa；T、V 同比例增至 1.5 倍，p₂=p₁V₁T₂/(T₁V₂)=p₁≈124.72 kPa。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-state-equation-1', prompt: 'n=0.40 mol、T=350 K、V=12.0 L 的理想气体，绝对压强是多少 kPa？保留三位小数，只输入数值。', answer: '97.002', explanation: 'V=0.0120 m³；p=nRT/V=0.40×8.314462618×350/0.0120≈97002.064 Pa=97.002 kPa。' },
+    { id: 'senior-ideal-gas-state-equation-2', prompt: '固定气体量，p₁=100 kPa、V₁=12.0 L、T₁=300 K；若 V₂=10.0 L、T₂=350 K，p₂ 是多少 kPa？只输入数值。', answer: '140', explanation: 'p₂=p₁V₁T₂/(T₁V₂)=100×12.0×350/(300×10.0)=140 kPa。' },
+    { id: 'senior-ideal-gas-state-equation-3', prompt: '固定气体量时，若 T₂=2T₁ 且 V₂=2V₁，压强比 p₂/p₁ 是多少？保留两位小数，只输入数值。', answer: '1.00', explanation: 'p₂/p₁=(T₂/T₁)/(V₂/V₁)=2/2=1，因此压强不变。' },
+  ],
+  relatedTopics: [], curriculumTags: ['热学', '热力学', '理想气体', '状态方程', '绝对压强', '热力学温度'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《College Physics 2e》§13.3 The Ideal Gas Law', url: 'https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law', note: '核对 pV=nRT、固定物质的量下 p₁V₁/T₁=p₂V₂/T₂ 以及绝对温度用于状态关系。' }, { label: 'OpenStax《University Physics Volume 2》§2.1 Molecular Model of an Ideal Gas', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas', note: '核对理想气体的微观模型与 pV=Nk_BT；模型忽略分子自身体积和分子间作用。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasStateEquationTopic));

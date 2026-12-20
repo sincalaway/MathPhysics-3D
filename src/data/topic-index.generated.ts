@@ -2091,6 +2091,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "均匀弦上的横向正弦行波 波动 · 横波与机械波 高中（课程模块与教材版本待映射） 观察均匀弦上横向正弦行波的空间波形和固定空间坐标处弦质点的振动，区分波形传播速度与质点横向速度。 y(x,t)=A\\sin(kx-s\\omega t),\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad v_{\\rm ph}=s\\frac{\\omega}{k},\\quad |v_{\\rm ph}|=\\lambda f=\\sqrt{\\frac{T}{\\mu}}\\\\ v_y\\big|_x=\\frac{\\partial y}{\\partial t}=-sA\\omega\\cos\\theta,\\quad a_y\\big|_x=-\\omega^2y,\\quad \\frac{\\partial y}{\\partial x}=kA\\cos\\theta,\\quad \\theta=kx-s\\omega t physics 普通高中物理（课程模块与教材版本待映射） A 横向位移振幅 λ、k 波长、波数 k=2π/λ f、ω 频率、角频率 ω=2πf s 传播方向符号：+1 为 +x，−1 为 −x T、μ 弦张力、线密度 y、vᵧ、aᵧ 弦质点横向位移、速度、加速度 波动 机械波 横波 正弦行波 波速"
   },
   {
+    "id": "senior-ideal-gas-state-equation",
+    "title": "理想气体状态方程与状态变化",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 气体实验定律与理想气体",
+    "formulaLatex": "pV=Nk_{\\mathrm B}T=nRT,\\quad R=N_{\\mathrm A}k_{\\mathrm B},\\quad n=\\mathrm{const}:\\ \\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2}",
+    "summary": "在固定气体物质的量下，对比参考态与目标态的温度、体积和绝对压强，观察 pV/T=nR 如何约束状态变化。",
+    "animationType": "senior-ideal-gas-state-equation-2d",
+    "searchText": "理想气体状态方程与状态变化 热学 · 气体实验定律与理想气体 高中（课程模块与教材版本待映射） 在固定气体物质的量下，对比参考态与目标态的温度、体积和绝对压强，观察 pV/T=nR 如何约束状态变化。 pV=Nk_{\\mathrm B}T=nRT,\\quad R=N_{\\mathrm A}k_{\\mathrm B},\\quad n=\\mathrm{const}:\\ \\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2} physics 普通高中物理（课程模块与教材版本待映射） p 绝对压强（不是表压） V 气体体积 N、n 分子数、物质的量 T 热力学温度 k_B、R 玻尔兹曼常量、摩尔气体常量 热学 热力学 理想气体 状态方程 绝对压强 热力学温度"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

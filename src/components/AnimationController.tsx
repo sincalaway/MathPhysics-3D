@@ -17,6 +17,7 @@ const explanationAnimationTypes = new Set<string>([
   'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d', 'kinetic-friction-2d',
   'newtons-third-law-2d',
   'universal-gravitation-2d',
+  'senior-ideal-gas-state-equation-2d',
   'uniform-electric-potential-2d',
   'newtons-first-law-2d',
   'junior-newtons-second-law-2d',
