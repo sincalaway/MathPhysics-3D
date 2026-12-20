@@ -24,6 +24,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-number-line-subtraction',
   'junior-rational-multiplication-sign',
   'junior-combine-like-terms',
+  'junior-rational-division',
   'decimal-place-value-2d',
   'decimal-addition-2d',
   'decimal-subtraction-2d',

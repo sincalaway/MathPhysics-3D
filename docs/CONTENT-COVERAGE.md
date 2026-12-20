@@ -1,3 +1,10 @@
+## 有理数除法（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-rational-division` | 有理数除法 | 初中数学 | `draft` |
+
+以 `a÷b=a×(1/b)`（`b≠0`）演示除以非零数转化为乘以除数倒数；同号商为正、异号商为负，`0÷非零=0`，除数为 0 时未定义。默认 `−3÷1.5=−2`，练习 `4÷(−2)=−2`；控件仅限 −5 至 5、步长 0.5 的有限样例，不宣称覆盖全部有理数。规则参考 [Mathematics LibreTexts 9.2.4](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers) 与 [OpenStax Prealgebra 2e §1.5](https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers)。教材年级/单元映射待核对；主题保持 `draft`、`lastReviewed=null`。
+
 ## 有理数乘法的符号法则（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

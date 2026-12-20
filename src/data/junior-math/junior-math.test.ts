@@ -21,6 +21,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
       'junior-combine-like-terms',
+      'junior-rational-division',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -31,6 +32,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
       'junior-combine-like-terms',
+      'junior-rational-division',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -56,6 +58,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-subtraction': '-2.5',
       'junior-rational-multiplication-sign': '-3',
       'junior-combine-like-terms': '5',
+      'junior-rational-division': '-2',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -121,6 +124,26 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.exercises[0].answer).toBe('-3');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers')).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('multiplication-of-rational-numbers-bsc-alg'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('有理数除法专题限定半步参数、除数非零规则与来源', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-rational-division');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('junior-rational-division');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: '被除数 a', min: -5, max: 5, step: 0.5, initial: -3, unit: '' },
+      { key: 'b', label: '除数 b', min: -5, max: 5, step: 0.5, initial: 1.5, unit: '' },
+    ]);
+    expect(topic?.formulaLatex).toContain(String.raw`a\div b=a\times`);
+    expect(topic?.conditions.join(' ')).toContain('不能除以 0');
+    expect(topic?.conditions.join(' ')).toContain('不宣称覆盖全部有理数');
+    expect(topic?.derivation.join(' ')).toContain('a÷b=a×(1/b)');
+    expect(topic?.examples[0].answer).toBe('−2');
+    expect(topic?.exercises[0].answer).toBe('-2');
+    expect(topic?.sources.some((source) => source.url === 'https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers')).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

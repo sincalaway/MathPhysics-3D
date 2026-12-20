@@ -359,6 +359,51 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-rational-division',
+    title: '有理数除法',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '数与代数 · 有理数',
+    formulaLatex: String.raw`a\div b=a\times\left(\frac{1}{b}\right)\quad(b\ne 0)`,
+    summary: '把除法改写为乘以除数的倒数，判断符号后完成有限示例的有理数除法。',
+    variables: [
+      { symbol: 'a', name: '被除数', unit: '无固定单位（示意）' },
+      { symbol: 'b', name: '除数（不能为 0）', unit: '无固定单位（示意）' },
+      { symbol: 'a÷b', name: '商；b≠0 时有定义', unit: '无固定单位（示意）' },
+    ],
+    conditions: [
+      '除数 b≠0；b=0 时明示“不能除以 0”，结果未定义。',
+      'a÷b=a×(1/b)；同号相除得正，异号相除得负，0÷非零=0。',
+      'a、b 的控件输入限定为 −5 至 5、步长 0.5，默认 a=−3、b=1.5，商为 −2；这里只展示有限示例，不宣称覆盖全部有理数。',
+      '动画进度只切换“改写、判断符号、得到商”的讲解步骤，不表示真实时间或全部计算过程。',
+    ],
+    derivation: [
+      '先确认除数 b 不为 0；除以 0 没有定义。',
+      '将除法改写为乘法：a÷b=a×(1/b)，其中 1/b 是 b 的倒数。',
+      '分别判断符号与绝对值：同号商为正、异号商为负；0 除以非零数仍为 0。',
+      '默认 −3÷1.5=−3×(1/1.5)=−3×(2/3)=−2。',
+    ],
+    parameters: [
+      { key: 'a', label: '被除数 a', min: -5, max: 5, step: 0.5, initial: -3, unit: '' },
+      { key: 'b', label: '除数 b', min: -5, max: 5, step: 0.5, initial: 1.5, unit: '' },
+    ],
+    animationType: 'junior-rational-division',
+    difficulty: '基础',
+    examples: [{ prompt: '计算 −3÷1.5。', answer: '−2', explanation: '−3÷1.5=−3×(1/1.5)=−3×(2/3)=−2；异号相除得负。' }],
+    exercises: [{ id: 'junior-rational-division-1', prompt: '计算 4÷(−2)。请输入商。', answer: '-2', explanation: '4÷(−2)=4×(−1/2)=−2；异号相除得负。' }],
+    relatedTopics: ['junior-rational-multiplication-sign', 'junior-number-line-subtraction'],
+    curriculumTags: ['数与代数', '有理数', '有理数除法', '倒数', '符号法则'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'Mathematics LibreTexts · 9.2.4 Multiplying and Dividing Real Numbers', url: 'https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers', note: '除以一个非零数等于乘以除数的倒数，以及同号/异号商的符号规则参考；不用于推定中国教材年级或单元。' },
+      { label: 'OpenStax Prealgebra 2e · 1.5 Divide Whole Numbers', url: 'https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers', note: '零除以非零数为零、除数为零时未定义的规则参考；不用于推定中国教材年级或单元。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));
