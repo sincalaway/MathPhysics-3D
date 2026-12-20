@@ -72,6 +72,20 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('不把控件范围当定义域');
   });
 
+  it('相似三角形专题在主汇总表中限定给定相似条件和对应边比例', () => {
+    const topic = topics.find((item) => item.id === 'junior-similar-triangle-proportions');
+    expect(topic).toMatchObject({ reviewStatus: 'draft', lastReviewed: null });
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-similar-triangle-proportions` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('△ABC~△DEF');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不演示相似判定');
+  });
+
   it('七个历史索引行与运行时标题、学段及未审核状态一致', () => {
     for (const id of historicalIds) {
       const topic = topics.find((item) => item.id === id);

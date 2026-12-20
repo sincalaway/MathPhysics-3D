@@ -6,6 +6,12 @@
 
 公开 `main` 源码提交 `8fc3f7480ff33e9d9c3a0d9f22cc57d6ca328a27` 已 fetch 核对；Cloudflare Pages `mathphysics-3d` Production/main 部署 `041c5d8e-b207-497d-a0a7-ad1d5649f983`，来源 `8fc3f74`。正式站 [专题页](https://mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 与[本次部署别名](https://041c5d8e.mathphysics-3d.pages.dev/#/topic/junior-inverse-proportional-function) 各完成 3/3 专题交互验收，320px 窄屏无页面横向溢出；两域全部 276 个 dist 文件共 552/552 次浏览器请求均为 HTTP 200，大小与 SHA-256 全部匹配。归档 ZIP `/tmp/mathphysics-3d-junior-inverse-proportional-function-root-2026-12-21.zip` 共 276 个文件、2,175,532 B，SHA-256 `4f57eb833295949f48eecef2a746cdac5fd862067982d895911fd759b1a71547`，归档内容逐文件与 dist 一致。
 
+## 初中数学：相似三角形对应边比例求未知边（2026-12-21）
+
+新增 `junior-similar-triangle-proportions`：仅在已知相似且顶点顺序明确时按 `A↔D、B↔E、C↔F` 对应边列比例并求未知边。固定 3:4:5 小三角形，缩放系数 `λ∈{1/2,1,3/2,2}`；默认 `λ=3/2`、`AB=4、BC=3、AC=5`，对应 `DE=6、EF=x=4.5、DF=7.5`，列 `4/6=3/x`、交叉相乘 `4x=18`。练习 `AB=5、DE=10、BC=3`，求 `EF=6`。不讲相似判定、面积/体积比或应用题；来源为 [OpenStax Contemporary Mathematics §10.3 · Triangles](https://openstax.org/books/contemporary-mathematics/pages/10-3-triangles) 与 [OpenStax Elementary Algebra 2e §8.7](https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications)。主题保持 `draft`、`lastReviewed=null`，待教材映射与人工学科审核。
+
+本地验收：模型/动画/数据定向 Vitest **44/44**；完整 Vitest **381 文件、2269/2269**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **858/858**（4 workers、无重试）；严格 TypeScript、**197** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。预览器启动需同时设置根路径 base，避免跳转到仓库子路径。`dist` **277** 个文件、**5,275,639 B**；专属动画块 **4,928 B**。保留既有 Zod 注释提示与 891.51 kB Cuboid 分块警告。
+
 ## 初中数学：二元一次方程组的消元法（2026-12-21）
 
 新增 `junior-linear-system-elimination`：对有限参数族 `ax+y=u`、`x−ky=v`，将第一式同乘 `k` 后相加消去 `y`，解出 `x=(ku+v)/(ak+1)`，再回代求 `y=(u−av)/(ak+1)` 并检验两式。`a,k∈{1,2,3,4}`，`u,v∈[−6,12]` 整数；`ak+1>0` 只保证该参数族唯一解。默认解 `(4,−1)`，练习 `(4,−2)`，支持精确分数。七步 SVG 讲解不扩展到其他解法或无解/多解分类；专题保持 `draft`、`lastReviewed=null`，待人工学科审核。方法依据 [OpenStax Elementary Algebra 2e §5.3](https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination)。

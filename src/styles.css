@@ -475,6 +475,8 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .junior-linear-system-elimination-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .junior-inverse-proportional-function-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .junior-inverse-proportional-function-stage > .junior-svg { min-width: 760px; }
+.junior-similar-triangle-proportions-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.junior-similar-triangle-proportions-stage > .junior-svg { min-width: 900px; max-height: none; }
 .junior-linear-system-elimination-svg { width: min(100%, 760px); min-width: 620px; max-height: none; }
 .junior-linear-system-equation--accent, .junior-linear-system-equation--result { fill: #70d8c0; }
 .junior-linear-system-equation--cancel { fill: #f0c66f; }

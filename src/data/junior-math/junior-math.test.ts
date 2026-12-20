@@ -18,6 +18,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-inequality',
       'junior-linear-system-elimination',
       'junior-inverse-proportional-function',
+      'junior-similar-triangle-proportions',
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
       'junior-number-line-addition',
@@ -38,6 +39,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-inequality',
       'junior-linear-system-elimination',
       'junior-inverse-proportional-function',
+      'junior-similar-triangle-proportions',
       'pythagorean-proof-2d',
       'quadratic-function-2d',
       'junior-number-line-addition',
@@ -73,6 +75,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-inequality': 'x≤4',
       'junior-linear-system-elimination': '(4,-2)',
       'junior-inverse-proportional-function': '第四象限',
+      'junior-similar-triangle-proportions': '6',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -333,6 +336,28 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.exercises[0].answer).toBe('x≤4');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities')).toBe(true);
     expect(topic?.sources.some((source) => source.url === 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('相似三角形专题只用已知相似关系和对应边比例求未知边', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-similar-triangle-proportions');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toBe(String.raw`\triangle ABC\sim\triangle DEF\Rightarrow\frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF},\quad x=\frac{DE\cdot BC}{AB}`);
+    expect(topic?.animationType).toBe('junior-similar-triangle-proportions');
+    expect(topic?.parameters).toEqual([
+      { key: 'scaleNumerator', label: '相似比 λ（小三角形到大三角形）', min: 1, max: 4, step: 1, initial: 3, unit: '', choices: [{ value: 1, label: '1/2' }, { value: 2, label: '1' }, { value: 3, label: '3/2' }, { value: 4, label: '2' }] },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('A↔D、B↔E、C↔F');
+    expect(topic?.conditions.join(' ')).toContain('不证明两三角形为何相似');
+    expect(topic?.conditions.join(' ')).toContain('不扩展相似判定');
+    expect(topic?.derivation.join(' ')).toContain('4/6=3/x');
+    expect(topic?.derivation.join(' ')).toContain('4x=18');
+    expect(topic?.examples[0].answer).toBe('4.5 cm');
+    expect(topic?.exercises[0].answer).toBe('6');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-3-triangles')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications')).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('/5-3-'))).toBe(false);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

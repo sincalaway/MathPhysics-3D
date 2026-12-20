@@ -387,6 +387,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "反比例函数 y=k/x 的图像与象限 函数 · 反比例函数 七至九年级（常见编排参考） 调节非零 k 与非零 x 示例，观察对应点、两支图像、象限以及坐标轴渐近线。 y=\\frac{k}{x}\\quad(k\\ne0,\\;x\\ne0) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x 自变量；定义域排除 0 y 函数值；y=k/x k 非零常数 数与代数 函数 反比例函数 象限 渐近线"
   },
   {
+    "id": "junior-similar-triangle-proportions",
+    "title": "相似三角形对应边比例求未知边",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 相似三角形",
+    "formulaLatex": "\\triangle ABC\\sim\\triangle DEF\\Rightarrow\\frac{AB}{DE}=\\frac{BC}{EF}=\\frac{AC}{DF},\\quad x=\\frac{DE\\cdot BC}{AB}",
+    "summary": "已知两三角形相似且顶点对应顺序明确，观察对应边成比例并求一个未知边长。",
+    "animationType": "junior-similar-triangle-proportions",
+    "searchText": "相似三角形对应边比例求未知边 图形与几何 · 相似三角形 七至九年级（常见编排参考） 已知两三角形相似且顶点对应顺序明确，观察对应边成比例并求一个未知边长。 \\triangle ABC\\sim\\triangle DEF\\Rightarrow\\frac{AB}{DE}=\\frac{BC}{EF}=\\frac{AC}{DF},\\quad x=\\frac{DE\\cdot BC}{AB} math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 AB、BC、AC 小三角形的对应边长 DE、EF、DF 大三角形的对应边长 λ 从小三角形到大三角形的相似比 x 待求的对应边 EF 图形与几何 三角形 相似三角形 对应边比例"
+  },
+  {
     "id": "junior-pythagorean-theorem",
     "title": "勾股定理的面积拼图证明",
     "subject": "math",
