@@ -1980,3 +1980,5 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 本专题限定 `k,a,b∈{1,…,6}`，演示 `kx(a+bx)=kax+kbx²`。分配律给出 `kx·a=kax` 与 `kx·bx=kb(x·x)=kbx²`，再汇总两项；默认 `3x(2+3x)=6x+9x²`，练习 `4x(2+3x)=8x+12x²`。这是多项式恒等式，对所有实数 `x`（包括 `x=0`）成立；控件边界仅是有限正系数示例，不涵盖负系数、多个括号、公式法、分组、方程或一般多项式乘法解析器。
 
 来源仅采用 [OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的 “Multiply a Polynomial by a Monomial” 小节：逐项分配单项式并化简。该来源不用于推定中国教材年级或单元；专题保持 `draft`、`lastReviewed=null`，自动化测试不替代人工学科审核。
+
+发布核验：源码提交 `baf9a5cd8ba265431905768d41aacf20c6d5cc17` 已推送 `main`；Production 部署 `2ee2bbb5-192d-4a97-81e3-61a9b509bea4`。全量 Vitest 2193/2193 通过，正式域与部署别名专项 Chromium 各 4/4；两域 270 个发布文件全部逐字节和 SHA-256 匹配本地构建。公式仍严格限于上述正系数范围，课程映射与人工学科审核待核。

@@ -1659,4 +1659,6 @@ Production 验收：Cloudflare Pages deployment `6b4bd867-be00-4705-9f8d-6bffb01
 本地定向 Vitest **23/23**（模型、动画、主题）通过；严格 TypeScript、`npm run check:topic-index` **174/174** 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。新增 Playwright 专项覆盖目录计数、方向反转、频率/波长、进度映射、练习和 320px CSS 窄屏；尚未执行浏览器专项。保留已有 Zod 注释及大分块警告。主题保持 `reviewStatus: 'draft'`、`lastReviewed: null`；自动化不等同人工学科审核、教材版本映射、真机触控或真实读屏验收。
 
 ## 单项式乘多项式（两项正系数）（2026-12-20）
-新增 `junior-monomial-multiply-polynomial` 专属懒加载 SVG：左侧固定显示将 `kx` 分配给括号内 `a` 与 `bx`，中部逐项计算 `kx·a=kax`、`kx·bx=kbx²` 并明确 `x·x=x²`，右侧汇总为 `kax+kbx²`。`k,a,b` 改变会同步更新等式、读数和可访问文本；进度只切换分配、相乘、汇总三步，不表示真实时间。舞台 `aria-label` 包含默认等式、两项结果、恒等式对所有实数（含 0）成立及范围说明；320px 桌面 Chromium 模拟检查无容器溢出，真实设备触控和人工读屏仍待完成。
+新增 `junior-monomial-multiply-polynomial` 专属懒加载 SVG：左侧固定显示将 `kx` 分配给括号内 `a` 与 `bx`，中部逐项计算 `kx·a=kax`、`kx·bx=kbx²` 并明确 `x·x=x²`，右侧汇总为 `kax+kbx²`。`k,a,b` 改变会同步更新等式、读数和可访问文本；进度只切换分配、相乘、汇总三步，不表示真实时间。舞台 `aria-label` 包含默认等式、两项结果、恒等式对所有实数（含 0）成立及范围说明；320px Chromium 检查页面与 SVG 文本边界无溢出，真实设备触控和人工读屏仍待完成。
+
+线上验收：正式主题页与[Production 部署别名](https://2ee2bbb5.mathphysics-3d.pages.dev/#/topic/junior-monomial-multiply-polynomial) Chromium 专项各 4/4 通过，涵盖默认表达式、来源/草稿标记、控件驱动、三阶段、最大系数 SVG 文本边界、窄屏练习与刷新；全站 Production 预览 Chromium 834/834 通过。双域 270 个 dist 文件均以 HTTP 200 返回且字节长度与 SHA-256 一致（540/540）。

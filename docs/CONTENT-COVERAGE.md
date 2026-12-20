@@ -2044,3 +2044,5 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-monomial-multiply-polynomial` | 单项式乘多项式（两项正系数） | 初中数学 | `draft` |
 
 仅讲 `kx(a+bx)=kax+kbx²`：`k,a,b` 为 1–6 正整数，默认 `3x(2+3x)=6x+9x²`，练习 `4x(2+3x)=8x+12x²`。动画依次展示逐项分配、`x·x=x²` 和汇总；等式对所有实数 `x`（包括 0）成立。范围限定正系数有限示例，不讲负系数、多个括号、公式法、分组、方程或一般多项式乘法解析器。来源为 [OpenStax Elementary Algebra 2e §6.3](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials) 的单项式乘多项式小节；教材映射待核对，主题保持 `draft`、`lastReviewed=null`。
+
+发布验收：公开 `main` 源码提交 `baf9a5cd8ba265431905768d41aacf20c6d5cc17`；Cloudflare Pages Production/main 部署 `2ee2bbb5-192d-4a97-81e3-61a9b509bea4`。正式主题页与[部署别名](https://2ee2bbb5.mathphysics-3d.pages.dev/#/topic/junior-monomial-multiply-polynomial)专项 Chromium 各 4/4 通过；全量 Vitest 2193/2193，双域全站资源 540/540 按 HTTP 状态、字节数和 SHA-256 匹配本地。
