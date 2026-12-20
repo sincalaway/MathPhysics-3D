@@ -7,6 +7,8 @@
 
 本地回归：相关内容数据和结构化索引检查通过；完整 Vitest **355 文件、2130/2130**，专题 Chromium **3/3**、全站根路径 Production 预览 Chromium **815/815**（4 workers、零重试）；主题状态仍为 `draft`、`lastReviewed=null`。
 
+**Production 归档**：源码提交 `7f9a6032d4570feb2de23cc3e39bc65e8a1287ba` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `45e71c49-bb18-44bd-b525-02085f37f906` 完成。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://45e71c49.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **264** 个构建文件共 **528/528** 次浏览器请求均 HTTP 200 且与本地 `dist` 逐字节一致。ZIP 与资源 SHA-256 见 `ROADMAP.md`。
+
 ## 单原子理想气体等温过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

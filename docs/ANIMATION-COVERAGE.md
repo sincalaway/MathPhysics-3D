@@ -3,6 +3,8 @@
 
 本地验收：SVG 组件 **6/6**；专题 Chromium **3/3**，覆盖减正/减负、零减数、进度、−10/10 边界、320px 视口和练习提交；根路径 Production 预览全站 Chromium **815/815**（4 workers、零重试）。320px 检查为桌面 Chromium 视口模拟，不代表真机触控或人工读屏验收。主题保持 `draft`、`lastReviewed=null`；自动化检查不等同人工学科审核。
 
+**Production 与线上验收**：Cloudflare Pages Production/main 部署 `45e71c49-bb18-44bd-b525-02085f37f906`；正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://45e71c49.mathphysics-3d.pages.dev 上的数轴减法 Chromium 各 **3/3**。两域全部 **264** 个构建文件共 **528/528** 次浏览器请求均 HTTP 200、SHA-256 与本地 `dist` 逐字节一致；自动化通过不等同真机触控、读屏或人工学科审核。资源哈希见 `ROADMAP.md`。
+
 ## 数轴上的有理数加法（2026-12-20）
 新增 `junior-number-line-addition` 专属懒加载 SVG：紫色第一段从 0 指向 a，绿色第二段从 a 指向 a+b；绿色当前点沿第二段移动，金色最终点固定在和的位置。正 b 箭头朝右、负 b 朝左、b=0 不画零长度箭头；数轴刻度按显示范围自适应，避免极端值下标签拥挤。舞台读屏名称说明两步、当前位置、最终结果、位移方向及进度只控制第二段而不是真实时间；不以逐帧 `aria-live` 播报。专题 Chromium 覆盖正负/零加数、进度、边界、窄屏和练习。主题保持 `draft`、`lastReviewed=null`，浏览器自动化不等同人工学科或读屏审核。
 本地验收：完整 Vitest **353 文件、2113/2113**；数轴模型测试 **9/9**、动画组件测试 **9/9**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、索引检查及根路径 Production 构建通过。专属动画块 **5,953 B**（gzip **2,480 B**）。主题保持 `draft`、`lastReviewed=null`；这些自动化测试不构成学科或人工读屏审核。

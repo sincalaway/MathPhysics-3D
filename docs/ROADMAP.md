@@ -2,6 +2,21 @@
 新增初中数学专题 `junior-number-line-subtraction`，以 `a−b=a+(−b)` 描述减数相反数对应的第二段有向移动。默认 `a=−2,b=3` 得 `−5`；练习 `−4−(−1.5)=−2.5`。专属懒加载 SVG 从 0 先到 a，再按 −b 的方向移动；进度 `current=a−b·clamp(progress,0,1)` 仅定位第二段当前点，不表示时间。交互范围 −10 至 10、步长 0.5，仅为有限演示例值。来源、状态及验收结果见 `CONTENT-COVERAGE.md`、`FORMULA-REVIEW.md` 与 `ANIMATION-COVERAGE.md`。
 
 本地验收：完整 Vitest **355 文件、2130/2130**；减法模型 **10/10**、SVG 组件 **6/6**、相关定向回归 **33/33**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **815/815**（4 workers、零重试）；严格 TypeScript、184 项结构化索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **264** 个文件，专属动画块 **5,631 B**（Vite gzip **2.32 kB**）。构建出现项目既有的 Zod 注释提示和 891.51 kB Cuboid 分块警告。
+**Production 部署与线上归档**：源码提交 `7f9a6032d4570feb2de23cc3e39bc65e8a1287ba` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `45e71c49-bb18-44bd-b525-02085f37f906` 成功，部署来源提交 `7f9a603`；Wrangler 上传 **194** 个新文件、复用 **70** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://45e71c49.mathphysics-3d.pages.dev)的数轴减法专题 Chromium 各 **3/3**。通过 Chromium 浏览器会话逐项请求两域的全部 **264** 个 `dist` 文件，共 **528/528** 次请求均 HTTP 200 且 SHA-256 与本地逐字节一致。Production ZIP `/tmp/mathphysics-3d-junior-number-line-subtraction-2026-12-20.zip` 含 **264** 个文件、**2,115,798 B**，逐项匹配 `dist`，SHA-256 `cd6aba049162c921c9d1a5ca590b519a4019c124351e5efbcf0cd87086accef1`。
+
+| 资源 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | --- |
+| `index.html` | `5400effec2d3836558a7b5fabc8381f09beacd233be2f606ea8d39a8e92aa456` |
+| `assets/index-2BGy23la.js`（575,194 B） | `6fec52b0212c375c13f410549beb21166f266fdf41960ae504ae60820e901a39` |
+| `assets/index-BAYlv0XA.css` | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-g81tyV6v.js` | `0045499fe56a30f2d9949260344179b327caa668b04b6477b6b1d9a3293e3145` |
+| `assets/topic-BYxf2Iq-.js` | `5da07a5642e302688c1b987316e83b146e6621c187fb73d74281056fc5748ffd` |
+| `assets/topics-BTMOlnNp.js` | `91ed5689edc1bccebe72c5ec883490b661bc36e10ea0c641cbb24ef093dd9036` |
+| `assets/topics-CKVtStR-.js` | `971f0a4e87d058690c0704a91a57cf7629ffe0b6d6f22fd51d337cc9eec8c108` |
+| `assets/topics-CcNPNjkC.js` | `bed7da004762a28153d42b838dc8ffb374a0031a8469d6c21547c0da77190035` |
+| `assets/topics-INR0aQ1n.js` | `43f61c0d85e26bf0f053b770a77b550c1636d06af8d005f1715e0b30db6ef1ed` |
+| `assets/topics-TAgJu-Xt.js` | `509a1431b181de1238289523ee8918320ca262b52da2346e289a3fbb2a90216b` |
+| `assets/JuniorNumberLineSubtractionAnimation-SnAkj3tf.js`（5,631 B） | `356cb26a50ddf676c01047b206470ceaefa069c0bad98b869bbf2383d22abc23` |
 
 ## 数轴上的有理数加法（2026-12-20）
 新增初中数学专题 `junior-number-line-addition`，使用专属懒加载 SVG 呈现有向数轴路径：先从 0 移到 a，再按 b 的正负从 a 向右或向左移动到 a+b；b=0 时不位移。模型 `current=a+b·clamp(progress,0,1)`，进度只定位第二段上的当前点，并非时间或计算完成百分比。交互值限定 −10 至 10、步长 0.5，默认 −2+3=1；练习例 −4+1.5=−2.5。有限取值模型检查溢出并规范普通十进制浮点尾数。来源、有限演示范围和未完成的学科审核状态见 `CONTENT-COVERAGE.md` 与 `FORMULA-REVIEW.md`。
