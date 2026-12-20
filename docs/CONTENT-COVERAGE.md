@@ -5,6 +5,7 @@
 
 限定封闭系统、n 不变、刚性密闭容器、单原子理想气体、无其他功。`pV=nRT`、`V` 恒定、`p/T` 恒定、`W_by=∫p dV=0`、`ΔU=Q=3nRΔT/2`；默认 n=0.50 mol、V=10.0 L、T₁=300 K、T₂=450 K，p₁≈124716.939 Pa、p₂≈187075.409 Pa、W_by=0 J、ΔU=Q≈935.377 J。升温/降温/零变化与单位均在专题数据和动画中明确。一般第一定律不要求准静态；等容功零依赖边界不位移且排除其他功。来源：[OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes) 与 [§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。主题保持 `draft`、`lastReviewed=null`；教材映射和人工学科审核待完成，自动化验收不替代人工学科审核。
 本地验收：完整 Vitest **347 文件、2071/2071**；专题模型/组件与数据定向测试 **30/30**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **803/803**（4 workers）；严格 TypeScript、结构化专题索引 **180 项（高中物理 51 项）**、索引检查、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。
+**Production 归档**：源码提交 `871d197f2e8b40e671f3c2e54cc28e8581fcadae` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production/main 部署 `85a2307f-72e6-43c2-af0d-aec32bf8957a` 完成，上传 189 个新文件、复用 70 个；正式域名与部署别名专题 Chromium 各 **3/3**。两域名共 **24/24** 次关键 GET 均 HTTP 200 且与本地构建逐字节一致；资源哈希及本地 ZIP 归档见 [路线图](ROADMAP.md)。
 ## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

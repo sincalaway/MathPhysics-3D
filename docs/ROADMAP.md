@@ -21,9 +21,26 @@
 ## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
 新增 `senior-ideal-gas-isochoric-first-law`，采用稳健数值模型、专属懒加载 SVG 与练习。封闭系统 n 不变、刚性密闭容器、单原子理想气体、无其他功：`pV=nRT`、`V=const`、`p/T=const`、`W_by=∫p dV=0`、`ΔU=Q=3nRΔT/2`。默认 n=0.50 mol、V=10.0 L、T₁=300 K、T₂=450 K，p₁≈124716.939 Pa、p₂≈187075.409 Pa、W_by=0 J、ΔU=Q≈935.377 J；覆盖升温、降温与零温差，进度仅为理想化状态插值。来源：[OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes)、[§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。主题保持 `draft`、`lastReviewed=null`；教材映射和人工学科审核待完成。
 本地验收：完整 Vitest **347 文件、2071/2071**；定向模型/组件与数据测试 **30/30**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **803/803**（4 workers）；严格 TypeScript、索引 **180 项（高中物理 51 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。产物 **259** 个文件；专属动画块 **7,649 B**（gzip **2,805 B**）。保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 分块警告。
-**Production 发布与线上核验待执行。**
+**Production 发布与线上核验**：源码提交 `871d197f2e8b40e671f3c2e54cc28e8581fcadae` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `85a2307f-72e6-43c2-af0d-aec32bf8957a`，Wrangler 显示部署完成，列表确认为 Production/main、来源 `871d197`；[正式域名](https://mathphysics-3d.pages.dev) 与[部署地址](https://85a2307f.mathphysics-3d.pages.dev) 的专题 Chromium 各 **3/3**。Wrangler 直接发布已验收的 `dist`：共 **259** 个文件（新上传 **189**、复用 **70**）；本地 ZIP 归档 **259** 个文件且逐文件与 `dist` 一致，SHA-256 `1f532fd3fc06d1df4130ce92b6bca8ff376faccaebcf1780abe2dbee991cdfb0`，仅作本地归档而非上传包。
+两域名的首页、入口 JS、CSS、KaTeX、详情页、5 个主题数据块及专属动画共 **24/24** 次 GET 均 HTTP 200 且与本地构建逐字节一致。资源 SHA-256：
+
+| 资源 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | --- |
+| `index.html` | `930881bb5ceff6d45072f605f9e160f15c34561316f13d8c50b6b8a165b68c44` |
+| `assets/index-BBl7ZIVf.js` | `29255d58d675c21d054b98dc1717ae347d1e276befef289f863959af8d661023` |
+| `assets/index-BAYlv0XA.css` | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/katex-DFbIS0RS.js` | `a5f4454e2930d91a57aa9dbddbb4b5974b0506fa2fe7f024aec7d4953aa1f07e` |
+| `assets/TopicPage-hQACIYb-.js` | `da68e15fb3c4ec4ae3f556ac9536b4adf83cce5bc559a67a44bb731b4d764867` |
+| `assets/topic-DK_99uTS.js` | `611d0812ddfe23396651a1c9efdd924a9179fbb041c8e6634d1df1c2def261ec` |
+| `assets/SeniorIdealGasIsochoricFirstLawAnimation-CxThrMlk.js` | `7a08490e60043fd98ee63b80cacb82a297a30600c140de2919da4338005f48a0` |
+| `assets/topics-Bsi-zDGc.js` | `d1a925fc523844560823abe94e6ba0c21124b3dd1fbb878342008ee2aec30a31` |
+| `assets/topics-Bxis8NNz.js` | `e156faeff627cc39f515715fa1b90cf96c6de3b158e4419d5f98e91c91576377` |
+| `assets/topics-DBOuvxXg.js` | `1e1a395d938ce3c97a2c287ddf4c7b3b856900f29d07f12f934930cdc534d20a` |
+| `assets/topics-DQBgYtEB.js` | `1bfe99ef84ab1b6f3781e26e8d3beec0ccb072a00e98895411ce62abd8553158` |
+| `assets/topics-DouSBoXR.js` | `869f1cf0a24ddba3a6c8588b527eb9ea07815561e5215495b8f45d9a3ccd3b1a` |
 
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
+
 新增高中物理专题 `senior-maxwell-boltzmann-speed-distribution` 与专属懒加载 SVG 曲线。经典非相对论、稀薄理想气体处于热平衡时，速率分布 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，`v≥0`、`M` 用 kg/mol；`∫₀∞f(v)dv=1`，密度单位 s/m。`vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，且 `vₚ<v̄<vᵣₘₛ`。默认 300 K、28 g/mol 的速率分别约 422.098396、476.287037、516.962846 m/s，峰值密度约 0.001966876 s/m。温度 200–1000 K、摩尔质量 2–200 g/mol；进度用于扫描曲线上的速率，不表示真实时间或单分子运动，绘图窗口外的尾部未重新归一化。依据 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds) 和 [§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
 本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**；根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。Maxwell 专属动画块 **7,199 B**（gzip **3,020 B**）。320px 键盘滚动使用桌面 Chromium 视口模拟；真机与读屏验收待完成。
