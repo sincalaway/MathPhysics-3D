@@ -5,6 +5,13 @@
 本地验收：完整 Vitest **349 文件、2083/2083**；关联定向回归 **61/61**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **806/806**；严格 TypeScript、索引检查 **181 项**及根路径 Production 构建通过。
 **Production 线上验收**：源码提交 `352f1b7` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `3f6c4231-9082-455b-a472-bab9b94424f5` 完成。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://3f6c4231.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域名共 **20/20** 项首页/入口、主题数据、动画与公式资源 HTTP 200 且与本地 `dist` 逐字节一致。资源 SHA-256 和本地 ZIP 归档见 `ROADMAP.md`。
 
+## 单原子理想气体准静态可逆绝热过程与热力学第一定律（2026-12-20）
+封闭系统、物质的量不变且只做 p–V 边界功时，第一定律采用 `ΔU=Q−W_by`，其中系统对外做功为正。可逆绝热路径有 `δQ=0`；单原子理想气体 `Cᵥ=3R/2`、`γ=Cₚ/Cᵥ=5/3`。结合 `dU=nCᵥdT`、`pV=nRT` 与 `dU=−p dV`，积分得 `TV^(γ−1)=常量`、`pV^γ=常量`；于是 `ΔU=3nR(T₂−T₁)/2`、`Q=0`、`W_by=−ΔU`。膨胀时终温下降、`ΔU<0`、`W_by>0`；压缩时终温上升、`ΔU>0`、`W_by<0`。绝热仅表示无热交换，不自行保证可逆；自由膨胀也不遵从这条准静态 p–V 路径关系。
+
+默认值独立核算：n=0.50 mol、T₁=600 K、V₁=0.010 m³、V₂=0.015 m³、R=8.314462618 J/(mol·K)。`T₂=T₁(V₁/V₂)^(2/3)=457.885697021333 K`；`p₁=nRT₁/V₁=249433.87854 Pa`，`p₂=nRT₂/V₂=126902.450373358195 Pa`；`ΔU≈−886.203044699441 J`、`W_by≈+886.203044699441 J`、`Q=0`。中间 `V=12.5 L` 时 `T≈517.064325607652 K`、累计 `W_by≈517.174173325347 J`。数值模型通过对数域比值求温度、对数域计算压力和能量，避免中间乘积溢出造成可表示结果被误拒；等体积端点精确保留初温，零温差输出正零功。来源：[OpenStax §3.6](https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas)、[§3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics) 与 [§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。主题保持 `draft`、`lastReviewed=null`；自动化核验不替代人工学科审核。
+
+本地验收：完整 Vitest **351 文件、2094/2094**；绝热模型、动画组件和数据定向测试 **31/31**；绝热专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **809/809**（4 workers）；严格 TypeScript、索引 **182 项** 和根路径 Production 构建通过。
+
 ## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
 公式核对：`pV=nRT` 且刚性容器 `ΔV=0`，故 n、V 不变时 `p/T=nR/V` 恒定；在无其他功条件下 `W_by=∫p dV=0`。单原子理想气体 `ΔU=3nRΔT/2`，采用 `ΔU=Q−W_by` 得 `Q=ΔU=3nRΔT/2`。升温时 Q、ΔU 为正（吸热），降温时为负，零温差三者为零。第一定律一般不要求准静态；本专题的等容零功结论则明确依赖刚性边界和无其他功，不能推广至移动边界或存在其他功的过程。数值模型以稳健乘积/比值计算避免中间溢出误拒可表示结果，并在最终状态或能量不可表示时抛 `RangeError`。来源：[OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes) 与 [§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。专题保持 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。
 默认值核算：n=0.50 mol、V=10.0 L、T₁=300 K、T₂=450 K，`p=nRT/V` 得 p₁≈124716.939 Pa、p₂≈187075.409 Pa；`ΔT=150 K` 时 `W_by=0 J`、`ΔU=Q=3nRΔT/2≈935.377 J`。测试还覆盖 `n=Number.MIN_VALUE、T=Number.MAX_VALUE` 等极端组合，验证有限且可表示的压力不会因中间乘积溢出而被误拒；不可表示状态和能量明确报范围错误。

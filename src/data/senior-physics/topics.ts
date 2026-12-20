@@ -2272,3 +2272,58 @@ const idealGasIsothermalFirstLawTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsothermalFirstLawTopic));
+
+const idealGasAdiabaticFirstLawTopic: Topic = {
+  id: 'senior-ideal-gas-adiabatic-first-law', title: '单原子理想气体准静态可逆绝热过程与热力学第一定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 热力学第一定律与气体过程',
+  formulaLatex: String.raw`pV^{5/3}=\mathrm{const},\quad TV^{2/3}=\mathrm{const},\quad Q=0,\quad \Delta U=\frac32nR(T_2-T_1),\quad W_{\rm by}=-\Delta U`,
+  summary: '在封闭、n 不变的单原子理想气体准静态可逆绝热路径中，用绝热 p–V 曲线说明 Q=0、膨胀降温与压缩升温，并追踪系统对外功与内能变化。',
+  variables: [
+    { symbol: 'n', name: '气体物质的量（封闭系统中不变）', unit: 'mol' },
+    { symbol: 'T₁、T₂', name: '初态和终态热力学温度', unit: 'K' },
+    { symbol: 'V₁、V₂', name: '初态和终态气体体积', unit: 'm³（界面以 L 显示）' },
+    { symbol: 'p', name: '绝对压强', unit: 'Pa' },
+    { symbol: 'γ', name: '定压与定容摩尔热容比 Cₚ/Cᵥ', unit: '无量纲；单原子理想气体为 5/3' },
+    { symbol: 'W_by', name: '系统对外做功', unit: 'J' },
+    { symbol: 'ΔU', name: '内能变化', unit: 'J' },
+    { symbol: 'Q', name: '系统吸收的热量', unit: 'J；本过程为 0' },
+  ],
+  conditions: [
+    '只研究封闭、物质的量 n 不变的单原子理想气体；过程为准静态可逆绝热路径，中间态始终可用平衡态 p、V、T 描述。',
+    '绝热表示 Q=0；准静态可逆条件与理想气体假设共同给出 pV^γ=常量。本专题仅计 p–V 边界功，不含轴功、搅拌功、电功或摩擦耗散。',
+    '单原子理想气体 Cᵥ=3R/2、Cₚ=5R/2，故 γ=Cₚ/Cᵥ=5/3；由状态方程可得 TV^(γ−1)=常量。',
+    '采用系统对外做功为正：膨胀 V₂>V₁ 时 T₂<T₁、W_by>0、ΔU<0；压缩 V₂<V₁ 时 T₂>T₁、W_by<0、ΔU>0；两种方向均 Q=0。',
+    '绝热本身不保证过程可逆，也不等于自由膨胀；自由膨胀的 p–V 中间路径不可用 pV^γ 描述。动画进度表示理想路径位置，不表示实际时间或传热速率。',
+    '压力为绝对压强，温度必须用 K，体积以 L 输入并在公式中换算为 m³；只接受正且有限的状态参数。',
+  ],
+  derivation: [
+    '第一定律采用 ΔU=Q−W_by；绝热 Q=0，因此 W_by=−ΔU。',
+    '单原子理想气体内能变化 ΔU=nCᵥ(T₂−T₁)=3nR(T₂−T₁)/2，所以系统对外功 W_by=3nR(T₁−T₂)/2。',
+    '准静态可逆 p–V 边界功微元为 dW_by=p dV；联立 pV=nRT、Q=0 与 dU=nCᵥdT，得到 pV^γ=常量，其中 γ=Cₚ/Cᵥ=5/3。',
+    '结合状态方程，T₂=T₁(V₁/V₂)^(γ−1)，p₂=p₁(V₁/V₂)^γ；沿绝热路径积分亦有 W_by=(p₁V₁−p₂V₂)/(γ−1)，与第一定律结果一致。',
+  ],
+  parameters: [
+    { key: 'amountMol', label: '物质的量 n', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'mol' },
+    { key: 'initialTemperatureK', label: '初始温度 T₁', min: 200, max: 800, step: 50, initial: 600, unit: 'K' },
+    { key: 'initialVolumeL', label: '初始体积 V₁', min: 6, max: 20, step: 1, initial: 10, unit: 'L' },
+    { key: 'finalVolumeL', label: '终态体积 V₂', min: 6, max: 20, step: 1, initial: 15, unit: 'L' },
+  ],
+  animationType: 'senior-ideal-gas-adiabatic-first-law-2d', difficulty: '基础',
+  examples: [{ prompt: 'n=0.50 mol、T₁=600 K 的单原子理想气体由 V₁=10.0 L 准静态可逆绝热膨胀到 V₂=15.0 L，求 T₂、p₁、p₂、W_by、ΔU 和 Q。', answer: 'T₂=457.886 K；p₁=249.434 kPa；p₂=126.902 kPa；W_by=886.203 J；ΔU=−886.203 J；Q=0 J', explanation: 'γ=5/3，T₂=T₁(V₁/V₂)^(2/3)=457.886 K；p=nRT/V 得 p₁≈249.434 kPa、p₂≈126.902 kPa。ΔU=3nR(T₂−T₁)/2=−886.203 J；绝热 Q=0，由 ΔU=Q−W_by 得 W_by=886.203 J。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-adiabatic-first-law-1', prompt: '默认膨胀的终态温度 T₂ 是多少 K？保留三位小数，只输入数值。', answer: '457.886', explanation: 'T₂=T₁(V₁/V₂)^(γ−1)=600×(10/15)^(2/3)=457.886 K。' },
+    { id: 'senior-ideal-gas-adiabatic-first-law-2', prompt: '默认过程中系统对外做功 W_by 是多少 J？保留三位小数，只输入数值。', answer: '886.203', explanation: 'Q=0 且 ΔU=3nR(T₂−T₁)/2=−886.203 J；由 ΔU=Q−W_by，得到 W_by=886.203 J。' },
+    { id: 'senior-ideal-gas-adiabatic-first-law-3', prompt: '若气体准静态可逆绝热压缩，W_by 的符号是什么？请输入“负”。', answer: '负', explanation: '压缩时体积减小、温度升高，ΔU>0；由于 Q=0，W_by=−ΔU<0，表示外界对气体做功。' },
+    { id: 'senior-ideal-gas-adiabatic-first-law-4', prompt: '若初末体积相同，W_by、ΔU、Q 各是多少 J？用顿号分隔。', answer: '0、0、0', explanation: '相同体积使理想绝热路径的温度、压强也回到初态，因此边界功、内能变化和热量均为零。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-state-equation', 'senior-ideal-gas-isothermal-first-law', 'senior-ideal-gas-isobaric-first-law', 'senior-ideal-gas-isochoric-first-law'],
+  curriculumTags: ['热学', '热力学第一定律', '理想气体', '绝热过程', '单原子气体', '体积功'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 2》§3.6 Adiabatic Processes for an Ideal Gas', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas', note: '核对准静态绝热理想气体 pV^γ=常量、相关温度/体积关系、膨胀降温压缩升温，并区分自由膨胀。' },
+    { label: 'OpenStax《University Physics Volume 2》§3.3 First Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics', note: '核对 ΔU=Q−W、Q>0 吸热、W_by>0 为系统对外做功；本过程绝热 Q=0。' },
+    { label: 'OpenStax《University Physics Volume 2》§3.5 Heat Capacities of an Ideal Gas', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas', note: '核对单原子理想气体 Cᵥ=3R/2、Cₚ=5R/2、γ=5/3 及 ΔU=nCᵥΔT。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasAdiabaticFirstLawTopic));

@@ -7,6 +7,14 @@
 本地验收：完整 Vitest **349 文件、2083/2083**；关联定向回归 **61/61**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **806/806**（4 workers）；严格 TypeScript、结构化索引 **181 项（高中物理 52 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。构建产物 **260** 个文件；专属动画块 **10,834 B**（gzip **3,852 B**）。
 **Production 归档**：源码提交 `352f1b7` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production/main 部署 `3f6c4231-9082-455b-a472-bab9b94424f5` 完成，上传新文件 **190** 个、复用 **70** 个；[正式域名](https://mathphysics-3d.pages.dev) 与[部署别名](https://3f6c4231.mathphysics-3d.pages.dev)专题 Chromium 各 **3/3**。两域名专题页面实际加载资源共 **20/20** 次 HTTP 200 且与本地 `dist` 逐字节一致。本地 ZIP 含 **260** 个文件并逐项匹配 `dist`，SHA-256 `679f9bd5cb1d7b23c948da859db2f61ef1f319d9a8b3be0213d04b2ea1e8b1f7`；资源哈希见[路线图](ROADMAP.md)。
 
+## 单原子理想气体准静态可逆绝热过程与热力学第一定律（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-gas-adiabatic-first-law` | 单原子理想气体准静态可逆绝热过程与热力学第一定律 | 高中物理 | `draft` |
+
+限定封闭系统、n 不变、单原子理想气体、准静态可逆绝热路径、仅有 p–V 边界功：`pV^(5/3)=const`、`TV^(2/3)=const`、`Q=0`、`ΔU=3nR(T₂−T₁)/2`、`W_by=−ΔU`。默认 n=0.50 mol、T₁=600 K、V₁=10 L、V₂=15 L，T₂≈457.886 K、p₁≈249.434 kPa、p₂≈126.902 kPa、W_by≈886.203 J、ΔU≈−886.203 J。膨胀降温且系统对外功为正；压缩升温且系统对外功为负。绝热不自动等于可逆，也不等于自由膨胀。来源：[OpenStax §3.6](https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas)、[§3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。专题保持 `draft`、`lastReviewed=null`；自动化验收不替代人工学科审核。
+本地验收：完整 Vitest **351 文件、2094/2094**；绝热模型/动画/数据定向测试 **31/31**；绝热专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **809/809**（4 workers）；严格 TypeScript、结构化索引 **182 项（高中物理 53 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。构建产物 **261** 个文件；专属动画块 **10,642 B**（gzip **3,741 B**）。
+
 ## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

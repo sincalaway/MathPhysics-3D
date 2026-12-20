@@ -57,6 +57,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-gas-isobaric-first-law',
       'senior-ideal-gas-isochoric-first-law',
       'senior-ideal-gas-isothermal-first-law',
+      'senior-ideal-gas-adiabatic-first-law',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -96,6 +97,20 @@ describe('阶段六高中物理首批内容', () => {
     expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-2-work-heat-and-internal-energy'))).toBe(true);
     expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-3-first-law-of-thermodynamics'))).toBe(true);
     expect(isothermal?.sources.some(({ url }) => url?.endsWith('/3-4-thermodynamic-processes'))).toBe(true);
+    const adiabatic = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-gas-adiabatic-first-law');
+    expect(adiabatic).toMatchObject({ id: 'senior-ideal-gas-adiabatic-first-law', animationType: 'senior-ideal-gas-adiabatic-first-law-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(adiabatic?.formulaLatex).toContain(String.raw`pV^{5/3}`);
+    expect(adiabatic?.formulaLatex).toContain(String.raw`W_{\rm by}=-\Delta U`);
+    expect(adiabatic?.conditions.join(' ')).toContain('准静态可逆绝热');
+    expect(adiabatic?.conditions.join(' ')).toContain('不等于自由膨胀');
+    expect(adiabatic?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'initialTemperatureK', initial: 600 }),
+      expect.objectContaining({ key: 'initialVolumeL', initial: 10 }),
+      expect.objectContaining({ key: 'finalVolumeL', initial: 15 }),
+    ]));
+    expect(adiabatic?.sources.some(({ url }) => url?.endsWith('/3-6-adiabatic-processes-for-an-ideal-gas'))).toBe(true);
+    expect(adiabatic?.sources.some(({ url }) => url?.endsWith('/3-3-first-law-of-thermodynamics'))).toBe(true);
+    expect(adiabatic?.sources.some(({ url }) => url?.endsWith('/3-5-heat-capacities-of-an-ideal-gas'))).toBe(true);
     const doppler = seniorPhysicsTopics.find(({ id }) => id === 'senior-doppler-effect');
     expect(doppler).toMatchObject({ id: 'senior-doppler-effect', animationType: 'senior-doppler-effect-2d', reviewStatus: 'draft', lastReviewed: null });
     expect(doppler?.formulaLatex).toContain(String.raw`\lambda_+`);

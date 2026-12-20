@@ -192,6 +192,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'senior-ideal-gas-pressure-rms-speed-2d': Thermometer,
   'senior-maxwell-boltzmann-speed-distribution-2d': LineChart,
   'senior-ideal-gas-isothermal-first-law-2d': Thermometer,
+  'senior-ideal-gas-adiabatic-first-law-2d': Thermometer,
   'senior-ideal-gas-isobaric-first-law-2d': Thermometer,
   'senior-ideal-gas-isochoric-first-law-2d': Thermometer,
 };
@@ -361,6 +362,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-ideal-gas-isobaric-first-law-2d': '单原子理想气体准静态等压过程与第一定律',
   'senior-ideal-gas-isochoric-first-law-2d': '单原子理想气体等容过程与第一定律',
   'senior-ideal-gas-isothermal-first-law-2d': '单原子理想气体准静态等温过程与第一定律',
+  'senior-ideal-gas-adiabatic-first-law-2d': '单原子理想气体准静态可逆绝热过程与第一定律',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'senior-rc-discharging-2d': '理想 RC 电路电容放电',

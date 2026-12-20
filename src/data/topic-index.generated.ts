@@ -2163,6 +2163,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单原子理想气体准静态等温过程与热力学第一定律 热学 · 热力学第一定律与气体过程 高中（课程模块与教材版本待映射） 在封闭、n 不变的单原子理想气体准静态等温过程中，用双曲线 p–V 路径说明对数体积功、内能不变及热量与系统对外功相等。 pV=nRT,\\quad T=\\mathrm{const},\\quad W_{\\rm by}=nRT\\ln\\frac{V_2}{V_1},\\quad \\Delta U=0,\\quad Q=W_{\\rm by} physics 普通高中物理（课程模块与教材版本待映射） n 气体物质的量（封闭系统中不变） T 恒定热力学温度 V 气体体积 p 绝对压强 W_by 系统对外做功 ΔU 内能变化 Q 系统吸收的热量 热学 热力学第一定律 理想气体 等温过程 单原子气体 体积功"
   },
   {
+    "id": "senior-ideal-gas-adiabatic-first-law",
+    "title": "单原子理想气体准静态可逆绝热过程与热力学第一定律",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 热力学第一定律与气体过程",
+    "formulaLatex": "pV^{5/3}=\\mathrm{const},\\quad TV^{2/3}=\\mathrm{const},\\quad Q=0,\\quad \\Delta U=\\frac32nR(T_2-T_1),\\quad W_{\\rm by}=-\\Delta U",
+    "summary": "在封闭、n 不变的单原子理想气体准静态可逆绝热路径中，用绝热 p–V 曲线说明 Q=0、膨胀降温与压缩升温，并追踪系统对外功与内能变化。",
+    "animationType": "senior-ideal-gas-adiabatic-first-law-2d",
+    "searchText": "单原子理想气体准静态可逆绝热过程与热力学第一定律 热学 · 热力学第一定律与气体过程 高中（课程模块与教材版本待映射） 在封闭、n 不变的单原子理想气体准静态可逆绝热路径中，用绝热 p–V 曲线说明 Q=0、膨胀降温与压缩升温，并追踪系统对外功与内能变化。 pV^{5/3}=\\mathrm{const},\\quad TV^{2/3}=\\mathrm{const},\\quad Q=0,\\quad \\Delta U=\\frac32nR(T_2-T_1),\\quad W_{\\rm by}=-\\Delta U physics 普通高中物理（课程模块与教材版本待映射） n 气体物质的量（封闭系统中不变） T₁、T₂ 初态和终态热力学温度 V₁、V₂ 初态和终态气体体积 p 绝对压强 γ 定压与定容摩尔热容比 Cₚ/Cᵥ W_by 系统对外做功 ΔU 内能变化 Q 系统吸收的热量 热学 热力学第一定律 理想气体 绝热过程 单原子气体 体积功"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
