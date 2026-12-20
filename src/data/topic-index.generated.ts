@@ -351,6 +351,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "一元一次方程的等式变形 数与代数 · 方程 七至九年级（常见编排参考） 通过等式两边同时进行相同运算，把方程逐步化为 x 的值。 ax+b=c\\quad(a\\ne 0) math 义务教育数学课程标准（2022年版）；具体教材版本待核对 x 未知数 a x 的系数（本演示取正整数） b、c 常数项与等式右边 数与代数 方程 等式性质 一元一次方程"
   },
   {
+    "id": "junior-linear-inequality",
+    "title": "数字系数一元一次不等式与数轴解集",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 不等式",
+    "formulaLatex": "ax+b\\bowtie c\\quad(a\\ne0)",
+    "summary": "通过两边同减常数项、再同除非零系数求解；系数为负时反转不等号，并用数轴射线表示解集。",
+    "animationType": "junior-linear-inequality",
+    "searchText": "数字系数一元一次不等式与数轴解集 数与代数 · 不等式 七至九年级（常见编排参考） 通过两边同减常数项、再同除非零系数求解；系数为负时反转不等号，并用数轴射线表示解集。 ax+b\\bowtie c\\quad(a\\ne0) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x 未知数 a x 的非零系数 b、c 常数项与不等式右边 ⋈ 四种关系符之一：<、≤、>、≥ 数与代数 不等式 一元一次不等式 数轴解集"
+  },
+  {
     "id": "junior-pythagorean-theorem",
     "title": "勾股定理的面积拼图证明",
     "subject": "math",

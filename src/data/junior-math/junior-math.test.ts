@@ -15,6 +15,7 @@ describe('阶段三初中数学首批内容', () => {
     expect(juniorMathTopics.map((topic) => topic.id)).toEqual([
       'linear-function',
       'junior-linear-equation',
+      'junior-linear-inequality',
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
       'junior-number-line-addition',
@@ -32,6 +33,7 @@ describe('阶段三初中数学首批内容', () => {
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
       'linear-equation-2d',
+      'junior-linear-inequality',
       'pythagorean-proof-2d',
       'quadratic-function-2d',
       'junior-number-line-addition',
@@ -64,6 +66,7 @@ describe('阶段三初中数学首批内容', () => {
     expect(answers).toEqual({
       'linear-function': '5',
       'junior-linear-equation': '5',
+      'junior-linear-inequality': 'x≤4',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -279,6 +282,29 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.examples[0].answer).toBe('3x(2+3x)');
     expect(topic?.exercises[0].answer).toBe('4x(2+3x)');
     expect(topic?.sources.some((source) => source.url?.includes('7-1-greatest-common-factor'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('一元一次不等式专题说明负数除法反向、数轴端点和有限演示范围', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-linear-inequality');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toBe('ax+b\\bowtie c\\quad(a\\ne0)');
+    expect(topic?.animationType).toBe('junior-linear-inequality');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: '系数 a（不取 0）', min: -3, max: 3, step: 1, initial: -2, unit: '', choices: [{ value: -3, label: '−3' }, { value: -2, label: '−2' }, { value: -1, label: '−1' }, { value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }] },
+      { key: 'b', label: '常数项 b', min: -6, max: 6, step: 1, initial: 2, unit: '' },
+      { key: 'c', label: '右侧常数 c', min: -6, max: 6, step: 1, initial: 6, unit: '' },
+      { key: 'relation', label: '不等号', min: 0, max: 3, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '<' }, { value: 1, label: '≤' }, { value: 2, label: '>' }, { value: 3, label: '≥' }] },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('a≠0');
+    expect(topic?.conditions.join(' ')).toContain('乘除负数时方向反转');
+    expect(topic?.conditions.join(' ')).toContain('不等式组、绝对值不等式');
+    expect(topic?.derivation.join(' ')).toContain('关系符反向');
+    expect(topic?.examples[0].answer).toBe('x>−2');
+    expect(topic?.exercises[0].answer).toBe('x≤4');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html')).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

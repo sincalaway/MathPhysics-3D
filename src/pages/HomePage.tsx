@@ -37,6 +37,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'decimal-number-line-2d': Waypoints,
   'junior-number-line-addition': Waypoints,
   'junior-number-line-subtraction': Waypoints,
+  'junior-linear-inequality': Waypoints,
   'junior-rational-multiplication-sign': Calculator,
   'junior-combine-like-terms': Calculator,
   'junior-common-factor': Calculator,
@@ -263,6 +264,7 @@ const animationLabels: Record<AnimationType, string> = {
   'circle-area-rearrangement-2d': '圆面积扇形重排',
   'circle-circumference-unroll-2d': '圆周长展开与直径比较',
   'linear-equation-2d': '等式变形步骤',
+  'junior-linear-inequality': '一元一次不等式与数轴解集',
   'pythagorean-proof-2d': '勾股面积证明',
   'unit-circle-2d': '单位圆与正弦曲线',
   'arithmetic-sequence-2d': '数列项与配对求和',
@@ -517,7 +519,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow"><span className="eyebrow-line" /> JUNIOR MATHEMATICS · GRADES 7–9</span>
             <h2 id="junior-catalog-heading">初中数学 · 七至九年级</h2>
-            <p>依第四学段建立参考目录；当前已有 13 个范围明确的专题，仍按知识点分批推进。</p>
+            <p>依第四学段建立参考目录；当前已有 {juniorMathTopics.length} 个范围明确的专题，仍按知识点分批推进。</p>
           </div>
           <span className="result-count">03 <small>年级</small></span>
         </div>
@@ -536,7 +538,7 @@ export function HomePage() {
             {juniorMathTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。当前 14 条内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
+        <p className="curriculum-note"><strong>目录说明：</strong>七至九年级是常见教材编排参考，不代表课程标准统一规定具体年级、册次或顺序。当前 {juniorMathTopics.length} 条内容仍为草稿；教材版本映射、教师审核及其他初中数学主题将继续逐项补齐。</p>
       </section>
 
       <section className="primary-catalog-section page-width senior-catalog-section" id="senior-catalog" aria-labelledby="senior-catalog-heading">

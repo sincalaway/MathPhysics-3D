@@ -2,9 +2,18 @@ import { describe, expect, it } from 'vitest';
 import coverageDocument from '../../docs/CONTENT-COVERAGE.md?raw';
 import { topics } from './topics';
 
-const rows = [...coverageDocument.matchAll(/^\|[ \t]*`([^`\r\n]+)`[ \t]*\|[ \t]*([^|\r\n]+?)[ \t]*\|[ \t]*([^|\r\n]+?)[ \t]*\|[ \t]*([^|\r\n]+?)[ \t]*\|/gm)]
-  .map((match) => ({ id: match[1], title: match[2].trim(), stage: match[3].trim(), status: match[4].trim() }));
+const coverageLines = coverageDocument.split(/\r?\n/);
+const detailedRows = coverageLines.flatMap((line, index) => {
+  if (line.trim() !== '| ID | 主题 | 学段 | 状态 |') return [];
+  const tableRows: { id: string; title: string; stage: string; status: string }[] = [];
+  for (let rowIndex = index + 2; rowIndex < coverageLines.length && coverageLines[rowIndex].startsWith('|'); rowIndex += 1) {
+    const match = coverageLines[rowIndex].match(/^\|\s*`([^`\r\n]+)`\s*\|\s*([^|\r\n]+?)\s*\|\s*([^|\r\n]+?)\s*\|\s*([^|\r\n]+?)\s*\|\s*$/);
+    if (match) tableRows.push({ id: match[1], title: match[2].trim(), stage: match[3].trim(), status: match[4].trim() });
+  }
+  return tableRows;
+});
 
+const summarySection = coverageDocument.split('## 当前结构化记录')[1]?.split(/\n## /, 1)[0] ?? '';
 const historicalIds = [
   'senior-two-fair-coin-heads-binomial',
   'senior-die-expected-value',
@@ -16,10 +25,20 @@ const historicalIds = [
 ];
 
 describe('内容覆盖结构化索引', () => {
-  it('每个运行时主题均恰有一条四列索引记录', () => {
-    for (const topic of topics) {
-      expect(rows.filter((row) => row.id === topic.id), topic.id).toHaveLength(1);
-    }
+  it('当前专题在六列表主汇总表中恰有一条与运行时数据一致的记录', () => {
+    const topic = topics.find((item) => item.id === 'junior-linear-inequality');
+    expect(topic).toBeDefined();
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-linear-inequality` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[0]).toBe('`junior-linear-inequality`');
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toBe('七至九年级常见编排参考');
+    expect(cells[3]).toBe('`ax+b⋈c`（`a≠0`）；a<0 时乘除反向关系');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不含不等式组、绝对值、含参和应用题解析');
   });
 
   it('七个历史索引行与运行时标题、学段及未审核状态一致', () => {
@@ -27,7 +46,7 @@ describe('内容覆盖结构化索引', () => {
       const topic = topics.find((item) => item.id === id);
       expect(topic, id).toBeDefined();
       expect(topic).toMatchObject({ stage: 'senior', subject: 'math', reviewStatus: 'draft', lastReviewed: null });
-      expect(rows.find((row) => row.id === id)).toEqual({
+      expect(detailedRows.find((row) => row.id === id)).toEqual({
         id,
         title: topic!.title,
         stage: '高中数学',

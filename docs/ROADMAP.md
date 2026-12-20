@@ -1,3 +1,11 @@
+## 初中数学：数字系数一元一次不等式与数轴解集（2026-12-21）
+
+新增 `junior-linear-inequality`，范围限定为数字系数单个一元一次不等式 `ax+b⋈c`（`a≠0`）：同减常数项后同除系数，除数为负时反转关系符；严格/非严格关系分别用空心/实心端点，化简后的关系决定左/右射线。端点以约分有理数表示。默认 `−2x+2<6→x>−2`，练习 `3x−5≤7→x≤4`。控件仅作有限演示：`a∈{−3,−2,−1,1,2,3}`、`b,c∈[−6,6]` 整数；不含不等式组、绝对值、含参或应用题解析器。方法依据 [OpenStax Elementary Algebra 2e §2.7](https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities)；教育部课标只作第四学段“方程与不等式”的宽泛背景，不推断教材具体年级或单元。专题保持 `draft`、`lastReviewed=null`，人工学科审核待完成。
+
+本地验收：本专题模型/动画/数据定向回归 **4 文件、36/36**；完整 Vitest **375 文件、2234/2234**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **849/849**；严格 TypeScript、**194** 条主题索引检查、`git diff --check` 与根路径 Production 构建均通过。`dist` 共 **274** 个文件、**5,242,661 B**，专属动画块 **5,566 B**。保留既有 Zod 源码注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与归档**：待本批提交推送、Cloudflare Pages Production 部署及正式域名/部署别名双域核验后补录。
+
 ## 提取公因式（两个正系数单项式）（2026-12-20）
 
 新增初中数学专题 `junior-common-factor`，仅讲 `ax+bx²=gx((a/g)+(b/g)x)`：`a,b` 为控件选择的 1–12 正整数，`g=gcd(a,b)`；x¹ 与 x² 的最低指数为 1，变量部分为 `x¹=x`，公因式由 `g×x¹=gx` 构成，不是 g 与数字指数相乘。默认 `6x+9x²=3x(2+3x)`，动画循序识别、因子拆分、展开验证；逐项改写使用 `6x=3x×2`、`9x²=3x×(3x)`，不把 x=0 时无定义的数值除法当作普遍等式，恒等关系对所有实数 x（含 x=0）成立。不涵盖零或负系数、更多变量、公式法、分组法或解方程。依据 OpenStax Elementary Algebra 2e §7.1 的提公因式部分；主题保持 `draft`、`lastReviewed=null`。

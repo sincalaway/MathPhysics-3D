@@ -1,3 +1,6 @@
+## 当前初中数学专题：数字系数一元一次不等式与数轴解集
+`src/lib/juniorLinearInequality.ts` 独立计算 `ax+b⋈c`（`a≠0`），拒绝零系数、非安全整数与无效关系符；按 `a` 的符号决定是否反转 `<、≤、>、≥`，将 `(c−b)/a` 约分为分子/正分母，并返回解集方向及开/闭端点。`src/animations/JuniorLinearInequalityAnimation.tsx` 由 `junior-linear-inequality` 在注册表中 `React.lazy` 加载，按四步显示推导和最终数轴射线；控制器提供相应讲解进度/可访问名称，窄屏舞台使用内部横向滚动。`src/data/junior-math/topics.ts` 保留公式边界、来源、练习与 `draft`/`lastReviewed=null`；生成索引、首页目录及独立模型/动画/E2E 测试同步更新。范围不含不等式组、绝对值、含参或应用题解析。
+
 ## 已发布初中数学专题：提取公因式
 `src/lib/juniorCommonFactor.ts` 是独立纯模型，校验两个 1–12 正整数系数，使用欧几里得算法求 `gcd(a,b)`，并返回 `gx`、逐项因子拆分商、括号表达式和乘回表达式。专题明确 x¹ 与 x² 的最低指数为 1、变量部分为 x¹=x，故公因式是 `g×x¹=gx`；动画与内容把“除以”限定为多项式层面的因子拆分，避免把 x=0 时无定义的数值除法当作普遍等式，并用拆因子和分配律说明对所有实数 x 的恒等关系。`JuniorCommonFactorAnimation` 经 `junior-common-factor` 在 `src/animations/registry.ts` 中独立 `React.lazy` 加载，按进度展示识别、提出和展开验证；`src/data/junior-math/topics.ts` 记录边界、推导、OpenStax §7.1 提公因式来源与 `draft`/`lastReviewed=null`。模型、组件、结构化内容和专项 Chromium 测试分别维护；不涉及分组法或无关方程专题。
 
