@@ -4,6 +4,18 @@
 
 本地验收：模型/动画/主题数据定向 Vitest **44/44**；完整 Vitest **383 个文件、2282/2282**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **861/861**（4 workers）；严格 TypeScript、**198** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。预览器与构建均使用根路径配置。`dist` 共 **278** 个文件、**5,288,500 B**；专属动画块 **6,033 B**（gzip **2.32 kB**）。保留既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。
 
+**Production 与归档**：源码提交 `a15782863854a9197a1ea5a2409e6ab24b941040` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `093e3731-00ef-42b4-8088-4c251baec116`，Wrangler 确认为 Production/main、来源 `a157828`，上传 **208** 个新文件、复用 **70** 个。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-acute-angle-trigonometry) 与[本次部署别名专题页](https://093e3731.mathphysics-3d.pages.dev/#/topic/junior-acute-angle-trigonometry)的专题 Chromium 各 **3/3**；两域全部 **278** 个构建文件共 **556/556** 次浏览器请求均 HTTP 200，响应大小和 SHA-256 与本地 `dist` 逐项一致。ZIP `/tmp/mathphysics-3d-junior-acute-angle-trigonometry-root-2026-12-21.zip` 含 **278** 个文件、**2,166,432 B**，逐文件与 `dist` 一致，SHA-256 `593df7a0fdc581244a0fd58c00b0bd06cf1ce4116cf3666b74b0142f9d69d299`；ZIP 仅作本地归档，发布内容为 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `e9ca8a7918fc649d7cfc2aed48503443344b05d5b88f52a29ac5408a5c92741b` |
+| `assets/index-BpgcMro-.js` | 591,615 B | `43142d36718082de57e1f44b380dd46357d93164d257590280528eee5a527f46` |
+| `assets/index-DiV5kM81.css` | 197,920 B | `2af3d5281119fa2001843678270e135e0c4a97cd4f7220e57d034f453fd314db` |
+| `assets/TopicPage-DxSgHFEe.js` | 88,444 B | `f0a5ca9ce986fd4ff1935a9ae61401262953b845912f6d190ae4e505158d5f6f` |
+| `assets/topic-DegR0eWA.js` | 95,743 B | `a00988e047854a8f631b2e70befeea11e41cbe4ea4db0e80d8c1b6d262800705` |
+| `assets/topics-mgUMQwr9.js` | 64,593 B | `755a3060d41c642efa3e987826e18c3eb0953ad9047849336921f5c71aea3b86` |
+| `assets/JuniorAcuteAngleTrigonometryAnimation-BQgU4FrK.js` | 6,033 B | `5fe4312ec4145512c9c34562ac7adb4b0364c8afc78911faa30b6866d8151bd1` |
+
 ## 初中数学：反比例函数 y=k/x 的图像与象限（2026-12-21）
 
 新增 `junior-inverse-proportional-function`：专属懒加载 SVG 真实联动 `k`、非零 `x`、对应点、象限和两支图像；明确 `k>0` 对应第一/第三象限，`k<0` 对应第二/第四象限，坐标轴为渐近线且图形不相交。仅提供有限非零整数示例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器；参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) 的 inverse variation。专题保持 `draft`、`lastReviewed=null`。
