@@ -1,9 +1,11 @@
-## 单原子理想气体准静态等压过程与热力学第一定律（本地验收通过，Production 待发布，2026-12-20）
+## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
 公式核对：封闭单原子理想气体的内能变化为 `ΔU=3nRΔT/2`；无摩擦准静态近机械平衡且 `p外=p内` 时，`dW_by=p dV`，等压积分得 `W_by=pΔV=nRΔT`；采用 `ΔU=Q−W_by`，故 `Q=ΔU+W_by=5nRΔT/2`。正号明确采用系统对外做功约定。OpenStax §3.3 还指出第一定律本身不要求准静态；§3.4 指出准静态过程可绘制状态路径、准静态不必然可逆。本专题排除摩擦等耗散后才将 pΔV 与水平 p–V 路径用于理想过程。
 
 默认值独立核算：n=0.50 mol、p=100 kPa、T₁=300 K、T₂=450 K；`V=nRT/p` 得 V₁=0.012471694 m³、V₂=0.018707541 m³，`ΔV=0.006235847 m³`，W_by=623.585 J、ΔU=935.377 J、Q=1558.962 J。降温时三者为负，零温变时三者为零。极端数值测试确认可表示状态仍保持有限正体积与第一定律一致；无法表示的状态和能量会显式抛出范围错误。来源：[§3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes)。主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **800/800**；严格 TypeScript、结构化索引 **179/179**、索引检查和根路径 Production 构建通过。
+
+**Production 与线上验收**：公开 `main` 源码提交 `c1428ab4344fd82c05add1218ff81793e46b0083`；Cloudflare Pages Production/main 部署 `8b3e252b-281d-4ae1-a27a-59637071fff1` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://8b3e252b.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域名 **22/22** 项关键资源 HTTP 200 且与本地构建逐字节一致。资源哈希见 `ROADMAP.md`。
 
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 

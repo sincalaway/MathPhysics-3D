@@ -1,6 +1,22 @@
-## 单原子理想气体准静态等压过程与热力学第一定律（本地验收通过，Production 待发布，2026-12-20）
+## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
 新增 `senior-ideal-gas-isobaric-first-law`，采用专属懒加载 SVG、数值模型与练习。默认 n=0.50 mol、p=100 kPa、T₁=300 K、T₂=450 K：V₁=12.471694 L、V₂=18.707541 L、W_by=623.585 J、ΔU=935.377 J、Q=1558.962 J。参数真实驱动活塞方向、p–V 等压线和能量读数，覆盖升温/降温/零变化；图示以封闭横向气缸和竖直密封活塞呈现，p–V 图包含零压基线、带方向的状态点/箭头和功的绝对值阴影面积。限定封闭 n 不变、单原子理想气体、无摩擦无其他功、近机械平衡且 p外=p内；准静态不直接等同可逆，进度不是真实时间。数值模型避免端点体积相减的消去误差，并对不可表示的压力、体积和能量明确抛出范围错误。来源与公式见 `FORMULA-REVIEW.md`。主题保持 `draft`、`lastReviewed=null`。
 本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **800/800**（4 workers）；严格 TypeScript、结构化索引 **179/179**、索引检查与根路径 Production 构建通过。专属动画块 **9,436 B**（gzip **3,580 B**）。320px 键盘滚动为桌面 Chromium 视口模拟；方向键单次滚动、返回滚动及练习提交均由专题 E2E 覆盖。构建保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 大分块警告。
+
+**Production 与线上验收**：源码提交 `c1428ab4344fd82c05add1218ff81793e46b0083` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production/main 部署 `8b3e252b-281d-4ae1-a27a-59637071fff1` 控制台显示 `success`，共 **258** 个文件（新上传 **188**、复用 **70**）；[正式域名](https://mathphysics-3d.pages.dev) 与[部署地址](https://8b3e252b.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**。Wrangler 直接发布已验收的 `dist`，本地归档 ZIP 包含 258 个文件并与 `dist` 逐文件一致，SHA-256 `85008f2c74932b76d39c1a3a5e69ee3a7c2a0dd8e0c5b92bb26a1915584e5b99`；ZIP 仅为本地归档而非上传包。
+
+两域名的首页、入口 JS、CSS、专题索引、详情页、5 个主题数据块及专属动画共 **22/22** 次 GET 均 HTTP 200 且与本地构建逐字节一致。资源 SHA-256：
+
+- `index.html`：`5737fe09200337f5914b7893502ae019281c794fc5dec4de549eb69f54cca486`
+- `assets/index-DY_tj6RY.js`：`9e692357ac1eab2025fc99c3f696a10fad1ba6840a316ab700b16cfe4ed35803`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/SeniorIdealGasIsobaricFirstLawAnimation-DX7wkuw9.js`：`4ed62cde84d59706dee1210a73acaf789fd177b187f2c43414436c5c1f3ae5d9`
+- `assets/TopicPage-DjtLBpwf.js`：`123b4d58a335a85861b4d5a4654cabc8a69ec248eab5642f50ced42745d0c1c5`
+- `assets/topic-CJDpJ-7l.js`：`7322eda06572f9dd463a7833580b4c9a5251ce83788493c5fb2aaefaaa273b3b`
+- `assets/topics-BDpNGwE-.js`：`75afa330037c54cc631042d6731ddcd9c1286010ab49147038e1030e00d08864`
+- `assets/topics-Ds2kF1gn.js`：`b5b3d49ecf104b86d98358d92d032af9718f4a68b1331e6a4952d354f2572f5e`
+- `assets/topics-Du7pxNTZ.js`：`2adfe679347fe4e690505d97adbea7afac3961fc32bcb5e91891b3b226ffbae3`
+- `assets/topics-W0eDcfB3.js`：`6bf92683e39475ede7805cfad8f49f7e03c53550a395d4261e1e2ec739d8fa81`
+- `assets/topics-ZmGJ-IbY.js`：`59a66ca91239ec9507b4c379e9730fcfe98a3be3e9162767ced6474a526a493d`
 
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 

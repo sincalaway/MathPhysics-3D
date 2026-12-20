@@ -1,6 +1,10 @@
+## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
+
 新增 `senior-ideal-gas-isobaric-first-law` 专属懒加载 SVG：参数 n、绝对压强 p、初温和终温真实驱动封闭横向气缸中的气体宽度与竖直密封活塞；宽度按绝对体积映射，升温活塞向右、降温向左。p–V 图包含 p=0 基线、水平等压路径、初末态标记、方向箭头及 `|W_by|` 阴影面积；符号由路径方向判定，零变化隐藏箭头与阴影。模型限封闭 n 不变、单原子理想气体、无摩擦活塞、无其他功、近机械平衡且 p外=p内；进度只表示讲解状态，不表示真实时间。覆盖升温膨胀、降温压缩和零变化，明确 Q>0 吸热、W_by>0 系统对外做功，并说明教材的外界对气体做功符号可能相反。键盘方向键通过宿主单一处理器横向滚动；320px E2E 还验证可访问区域和练习提交。窄屏为桌面 Chromium 视口模拟，真实设备/读屏人工验收待完成。主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **800/800**（4 workers）；严格 TypeScript、结构化索引 **179/179**、索引检查及根路径 Production 构建通过。动画块 **9,436 B**（gzip **3,580 B**）。
+
+**Production 与线上验收**：公开 `main` 源码提交 `c1428ab4344fd82c05add1218ff81793e46b0083`；Cloudflare Pages Production/main 部署 `8b3e252b-281d-4ae1-a27a-59637071fff1` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 和部署地址 https://8b3e252b.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域名 **22/22** 项关键资源 HTTP 200 且与本地构建逐字节一致。资源哈希见 `ROADMAP.md`。
 
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 
