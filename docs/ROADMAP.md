@@ -2,7 +2,23 @@
 
 新增高中物理专题 `senior-maxwell-boltzmann-speed-distribution` 与专属懒加载 SVG 曲线。经典非相对论、稀薄理想气体处于热平衡时，速率分布 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，`v≥0`、`M` 用 kg/mol；`∫₀∞f(v)dv=1`，密度单位 s/m。`vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，且 `vₚ<v̄<vᵣₘₛ`。默认 300 K、28 g/mol 的速率分别约 422.098396、476.287037、516.962846 m/s，峰值密度约 0.001966876 s/m。温度 200–1000 K、摩尔质量 2–200 g/mol；进度用于扫描曲线上的速率，不表示真实时间或单分子运动，绘图窗口外的尾部未重新归一化。依据 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds) 和 [§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
-本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**；根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。Maxwell 专属动画块 **7,199 B**（gzip **3,020 B**）。320px 键盘滚动使用桌面 Chromium 视口模拟；真机与读屏验收待完成。源码与 Production 发布核验待进行。
+本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**；根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。Maxwell 专属动画块 **7,199 B**（gzip **3,020 B**）。320px 键盘滚动使用桌面 Chromium 视口模拟；真机与读屏验收待完成。
+
+**Production 发布与线上核验**：源码提交 `7190aa5e8d36f995edd780c93b71ef44a9b8a285` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages Production/main 部署 `cae85946-93d8-431f-b1c8-d913cafb6cf3` 状态 `success`；[正式域名](https://mathphysics-3d.pages.dev) 与[本次部署地址](https://cae85946.mathphysics-3d.pages.dev) 的专题 Chromium 各 **2/2**。使用已授权 Wrangler 发布 257 个文件（新上传 187、复用 70）；本地归档 ZIP 共 257 个文件且与 `dist` 逐文件一致，SHA-256 `5a939257edf2045e49214a35e450f851daa40996198e6e568262bcadff43b62b`。Wrangler 直接发布 `dist`，ZIP 为本地验收归档而非上传包；发布元数据携带源码提交，源码和线上资源分别核对。
+
+两域名的首页、入口 JS、CSS、专题索引、详情页、5 个主题数据块及专属动画共 **22/22** 次 GET 均为 HTTP 200，且与本地构建逐字节一致。资源 SHA-256：
+
+- `index.html`：`4e3959ed52d2b0bed5b53709c61f023532c47f4f2c0579632cc44662e94e0415`
+- `assets/index-DMzrD2Df.js`：`1925a44e1c43badbe7a34dfcb534021c67de1a4a320d757b059f030c927238e0`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/topic-DOpBVEhY.js`：`030463d0de27a5e6ad4171836730e0120c149c22a8e46ccf5db0d55f3928c237`
+- `assets/TopicPage-CVv_th3i.js`：`1dc1596307bfe045933a97c509ea7be728e368aa5f56156bf1be544306ad3266`
+- `assets/topics-BNldGVfu.js`：`ecd7ea395666fe65b990b3d5b61829e7bb10f4864ff19bb96663eb27de6ce297`
+- `assets/topics-BbNM74kf.js`：`57fde5437532bdd9ee76c12028bd7c97318e02ac7d5048646e85780e8d3723da`
+- `assets/topics-C6bAEGSf.js`：`36336e0def26b0defd36b7966c3658b8b7217ab8dd42db84a01b8c6fdc6bb0a9`
+- `assets/topics-Cb2HF7tX.js`：`548d0a8e342cf8f20315c559d5de18db94c16fadc011c35c7b03110f0886a9ac`
+- `assets/topics-DAZDhYsI.js`：`99be09796d8dcb44a6cb62b3587fefac8dfd189da22bab3d9e02679c91f0355b`
+- `assets/SeniorMaxwellBoltzmannSpeedDistributionAnimation-DeolW50W.js`：`f4ebcd90d487bbd6e7a7e1359f1af2a9550e89e018e0da04ab95d9decbb783c9`
 
 ## 真空正弦平面电磁波传播（2026-12-20）
 

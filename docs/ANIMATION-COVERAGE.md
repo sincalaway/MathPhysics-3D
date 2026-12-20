@@ -2,7 +2,9 @@
 
 新增 `senior-maxwell-boltzmann-speed-distribution` 专属懒加载 SVG 曲线及最概然、平均、方均根速率标记；温度与摩尔质量共同影响分布和数值。进度用于在显示的有限速率窗口扫描分布并观察概率密度，不代表真实时间或单个粒子的运动；完整曲线积分范围为 0 到无穷大，有限绘图窗口未重新归一化。单位为 s/m 的密度不是概率，区间下的面积才是概率。纵轴标示 0、绘图上限的一半及上限，扫描读数标记随曲线点定位，避免与下方三个特征速率图例叠字。专题仍为 `draft`，教材映射与人工学科审核待完成。
 
-本地验收：完整 Vitest **343 文件、2050/2050**；专题 Chromium **2/2**，320px 视口真实执行右/左方向键并断言舞台横向滚动；根路径 Production 预览全站 Chromium **797/797**；严格 TypeScript、索引 **178/178**、索引检查与根路径构建通过。动画块 **7,199 B**（gzip **3,020 B**）。窄屏是桌面 Chromium 视口模拟。Production 发布与线上验收待完成。
+本地验收：完整 Vitest **343 文件、2050/2050**；专题 Chromium **2/2**，320px 视口真实执行右/左方向键并断言舞台横向滚动；根路径 Production 预览全站 Chromium **797/797**；严格 TypeScript、索引 **178/178**、索引检查与根路径构建通过。动画块 **7,199 B**（gzip **3,020 B**）。窄屏是桌面 Chromium 视口模拟。
+
+**Production 与线上验收**：公开 `main` 源码提交 `7190aa5e8d36f995edd780c93b71ef44a9b8a285`；Cloudflare Pages Production/main 部署 `cae85946-93d8-431f-b1c8-d913cafb6cf3` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 和部署别名 https://cae85946.mathphysics-3d.pages.dev 的专题 Chromium 各 **2/2**；两域名 **22/22** 项关键资源包括动画块均 HTTP 200 且与本地构建逐字节一致。资源哈希见 `ROADMAP.md`。
 
 ## 均匀弦上的横向正弦行波（2026-12-20）
 

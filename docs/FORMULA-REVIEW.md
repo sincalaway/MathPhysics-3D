@@ -4,7 +4,9 @@
 
 由最大值和分布的一、二阶矩分别得 `vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，因此严格 `vₚ<v̄<vᵣₘₛ`。独立数值核算 300 K、28.0 g/mol：`vₚ=422.098396233963 m/s`、`v̄=476.287036774831 m/s`、`vᵣₘₛ=516.962846010161 m/s`、`f(vₚ)=0.001966875502 s/m`、`f(500 m/s)=0.001844130806 s/m`。对有限极端输入用对数域计算指数项、归一化因子和特征速率，避免速度平方或温度/质量乘积中间溢出；高精度回归基准 `T=1e120 K、M=1e−200 kg/mol、v=1e160 m/s` 得 `f(v)=3.133805033839643×10⁻¹⁶² s/m`。来源：[OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds)、[§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。主题 `draft`、`lastReviewed=null`，人工学科审核和教材映射待完成。
 
-本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**、根路径 Production 预览全站 Chromium **797/797**；严格 TypeScript、索引 **178/178**、索引检查与根路径 Production 构建通过。线上发布待验收。
+本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**、根路径 Production 预览全站 Chromium **797/797**；严格 TypeScript、索引 **178/178**、索引检查与根路径 Production 构建通过。
+
+**Production 与线上验收**：公开 `main` 源码提交 `7190aa5e8d36f995edd780c93b71ef44a9b8a285`；Cloudflare Pages Production/main 部署 `cae85946-93d8-431f-b1c8-d913cafb6cf3` 状态 `success`。正式域名 https://mathphysics-3d.pages.dev 和部署别名 https://cae85946.mathphysics-3d.pages.dev 的专题 Chromium 各 **2/2**；两域名 **22/22** 项关键资源 HTTP 200 且与本地构建逐字节一致。资源哈希见 `ROADMAP.md`。
 
 ## 均匀弦上的横向正弦行波（2026-12-20）
 
