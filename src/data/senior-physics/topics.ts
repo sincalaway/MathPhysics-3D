@@ -1799,6 +1799,45 @@ seniorPhysicsTopics.push(TopicSchema.parse(youngDoubleSlitTopic));
 seniorPhysicsTopics.push(TopicSchema.parse(singleSlitDiffractionTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(fresnelSingleSlitDiffractionTopic));
+const brewsterAngleTopic: Topic = {
+  id: 'senior-brewster-angle', title: '布儒斯特角与反射光的偏振', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 偏振',
+  formulaLatex: String.raw`n_1\sin\theta_i=n_2\sin\theta_t,\quad\theta_r=\theta_i,\quad\tan\theta_B=\frac{n_2}{n_1},\quad\theta_i+\theta_t=90^\circ\ (\theta_i=\theta_B)`,
+  summary: '调节空气到另一透明介质的入射角与折射率，观察反射、折射几何和布儒斯特角；区分滑块分辨率内的近似匹配与精确偏振条件。',
+  variables: [
+    { symbol: 'n₁', name: '入射侧与反射侧介质折射率（本专题固定为空气）', unit: '无量纲；1.00' },
+    { symbol: 'n₂', name: '界面另一侧透明介质折射率', unit: '无量纲；1.10–2.00' },
+    { symbol: 'θᵢ', name: '入射角，相对界面法线测量', unit: '0°–80°' },
+    { symbol: 'θᵣ', name: '反射角，相对界面法线测量', unit: 'θᵣ=θᵢ' },
+    { symbol: 'θₜ', name: '折射角，相对界面法线测量', unit: '由 Snell 定律计算' },
+    { symbol: 'θB', name: '布儒斯特角', unit: 'tan θB=n₂/n₁' },
+  ],
+  conditions: [
+    '界面为平面；介质视为透明、各向同性、非吸收介质。n₁ 是入射侧及反射侧折射率，n₂ 是界面另一侧折射率；本动画固定 n₁=1.00、允许 n₂=1.10–2.00，因此在此范围内不会发生全反射。',
+    'θᵢ、θᵣ、θₜ 和 θB 均从界面法线量起；使用反射定律 θᵣ=θᵢ、Snell 定律 n₁sinθᵢ=n₂sinθₜ 和 Brewster 关系 tanθB=n₂/n₁。精确 Brewster 条件下 θᵢ+θₜ=90°。',
+    '偏振结论以非偏振入射光为前提：理想非吸收平面界面在精确 θᵢ=θB 时，反射光为完全线偏振，折射光通常为部分偏振。滑块步长为 0.001°，界面只把相差不超过半步（±0.0005°）标作“角度分辨率内接近”；这是显示阈值，不是物理容差，也不表示精确相等。',
+    '动画只计算光线方向、布儒斯特角与角差；不计算 Fresnel 振幅系数、反射率、透射率或偏振度，不据此判断反射光强。线条只示意方向，不表示光强、电场振幅或不同偏振分量。',
+  ],
+  derivation: [
+    '入射角、反射角和折射角均从界面法线测量；几何反射定律给出 θᵣ=θᵢ，折射角由 n₁sinθᵢ=n₂sinθₜ 求得。',
+    '在精确布儒斯特条件下，反射光线与折射光线垂直，因此 θᵢ+θₜ=90°，即 sinθₜ=cosθᵢ。',
+    '将 sinθₜ=cosθᵢ 代入 Snell 定律 n₁sinθᵢ=n₂sinθₜ，得到 tanθB=n₂/n₁；滑块只用半步阈值显示近似角度匹配。',
+  ],
+  parameters: [
+    { key: 'refractiveIndexN2', label: '另一侧介质折射率 n₂', min: 1.1, max: 2, step: 0.01, initial: 1.52, unit: '无量纲' },
+    { key: 'incidenceAngleDeg', label: '入射角 θᵢ', min: 0, max: 80, step: 0.001, initial: 56.659, unit: '°' },
+  ],
+  animationType: 'senior-brewster-angle-2d', difficulty: '基础',
+  examples: [{ prompt: '空气 n₁=1.00 入射折射率 n₂=1.52 的冠玻璃，布儒斯特角约为多少？若入射角精确取布儒斯特角，折射角约为多少？', answer: 'θB≈56.7°；θₜ≈33.3°', explanation: 'θB=arctan(1.52/1.00)=56.659…°；精确 Brewster 条件下 θᵢ+θₜ=90°，所以 θₜ≈33.341°。' }],
+  exercises: [
+    { id: 'senior-brewster-angle-1', prompt: '空气（n₁=1.00）入射冠玻璃（n₂=1.52），布儒斯特角约是多少度？保留一位小数，只输入数值。', answer: '56.7', explanation: 'θB=arctan(n₂/n₁)=arctan(1.52/1.00)=56.659…°，保留一位小数为 56.7°。' },
+    { id: 'senior-brewster-angle-2', prompt: '在上一题的精确布儒斯特角处，折射角约是多少度？保留一位小数，只输入数值。', answer: '33.3', explanation: '精确 Brewster 条件下 θᵢ+θₜ=90°，故 θₜ=90°−56.659…°=33.341…°，约为 33.3°。' },
+    { id: 'senior-brewster-angle-3', prompt: '理想非吸收界面上，非偏振入射光精确以布儒斯特角入射时，反射光的偏振性质是什么？', answer: '反射光完全偏振', explanation: '精确 Brewster 条件下反射光的 p 分量消失；对非偏振入射光，剩余反射光为完全线偏振。该专题不计算 Fresnel 系数或反射率。' },
+  ],
+  relatedTopics: ['senior-malus-law'], curriculumTags: ['光学', '偏振', '反射', '折射', '布儒斯特角'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 3》§1.7 Polarization', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization', note: '核对布儒斯特定律、反射光完全偏振、折射光部分偏振及反射/折射光线垂直关系；本专题将偏振结论限定在非偏振入射和精确 Brewster 条件。' }], reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(brewsterAngleTopic));
 const malusLawTopic: Topic = {
   id: 'senior-malus-law', title: '理想线偏振通过检偏器的马吕斯定律', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 偏振',

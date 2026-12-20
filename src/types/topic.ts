@@ -125,6 +125,7 @@ export const AnimationTypeSchema = z.enum([
   'young-double-slit-2d',
   'single-slit-diffraction-2d',
   'fresnel-single-slit-diffraction-2d',
+  'senior-brewster-angle-2d',
   'senior-malus-law-2d',
   'universal-gravitation-2d',
   'senior-doppler-effect-2d',

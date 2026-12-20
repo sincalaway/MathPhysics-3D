@@ -2031,6 +2031,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单缝菲涅耳近场/过渡衍射 光学 · 单缝衍射 高中（课程模块与教材版本待映射） 用傍轴标量 Fresnel 积分观察单色均匀平面波通过无限长单缝后的近场/过渡强度剖面；归一化以同一参数下的轴上强度为基准，并保留可能超过基准的离轴峰值。 U(x,D)\\propto\\int_{-a/2}^{a/2}e^{i\\pi(x-\\xi)^2/(\\lambda D)}d\\xi,\\quad I_n(x)=\\frac{|U(x,D)|^2}{|U(0,D)|^2},\\quad NF=\\frac{a^2}{\\lambda D} physics 普通高中物理（课程模块与教材版本待映射） λ 单色光波长 a 全缝宽（定义 NF 的口径） D 缝到屏的轴向距离 x、ξ 屏上横向位置、缝内积分坐标 U 傍轴标量复振幅（省略共同比例因子） Iₙ 相对轴上强度 |U(x)|²/|U(0)|² NF 全缝宽口径 Fresnel 数 a²/(λD) 光学 波动光学 单缝衍射 菲涅耳衍射 近场 傍轴近似 Fresnel 数"
   },
   {
+    "id": "senior-brewster-angle",
+    "title": "布儒斯特角与反射光的偏振",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 偏振",
+    "formulaLatex": "n_1\\sin\\theta_i=n_2\\sin\\theta_t,\\quad\\theta_r=\\theta_i,\\quad\\tan\\theta_B=\\frac{n_2}{n_1},\\quad\\theta_i+\\theta_t=90^\\circ\\ (\\theta_i=\\theta_B)",
+    "summary": "调节空气到另一透明介质的入射角与折射率，观察反射、折射几何和布儒斯特角；区分滑块分辨率内的近似匹配与精确偏振条件。",
+    "animationType": "senior-brewster-angle-2d",
+    "searchText": "布儒斯特角与反射光的偏振 光学 · 偏振 高中（课程模块与教材版本待映射） 调节空气到另一透明介质的入射角与折射率，观察反射、折射几何和布儒斯特角；区分滑块分辨率内的近似匹配与精确偏振条件。 n_1\\sin\\theta_i=n_2\\sin\\theta_t,\\quad\\theta_r=\\theta_i,\\quad\\tan\\theta_B=\\frac{n_2}{n_1},\\quad\\theta_i+\\theta_t=90^\\circ\\ (\\theta_i=\\theta_B) physics 普通高中物理（课程模块与教材版本待映射） n₁ 入射侧与反射侧介质折射率（本专题固定为空气） n₂ 界面另一侧透明介质折射率 θᵢ 入射角，相对界面法线测量 θᵣ 反射角，相对界面法线测量 θₜ 折射角，相对界面法线测量 θB 布儒斯特角 光学 偏振 反射 折射 布儒斯特角"
+  },
+  {
     "id": "senior-malus-law",
     "title": "理想线偏振通过检偏器的马吕斯定律",
     "subject": "physics",

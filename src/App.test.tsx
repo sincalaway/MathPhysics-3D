@@ -174,10 +174,10 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批42项');
-    expect(container.textContent).toContain('42 种专属交互');
-    expect(container.textContent).toContain('当前已实现的 42 项内容');
-    expect(container.textContent).toContain('42 条记录均为草稿');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批43项');
+    expect(container.textContent).toContain('43 种专属交互');
+    expect(container.textContent).toContain('当前已实现的 43 项内容');
+    expect(container.textContent).toContain('43 条记录均为草稿');
     expect(container.textContent).toContain('电磁学和波动的其余内容');
     expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
@@ -192,6 +192,7 @@ describe('应用流程', () => {
     expect(container.textContent).toContain('静止介质中的一维声波多普勒效应');
     expect(container.textContent).toContain('康普顿散射：光子波长位移与电子反冲');
     expect(container.textContent).toContain('杨氏双缝干涉：路差、亮暗纹与小角条纹');
+    expect(container.textContent).toContain('布儒斯特角与反射光的偏振');
 
     fireEvent.click(container.querySelector('a[href*="senior-momentum-conservation-inelastic-collision"]') as HTMLAnchorElement);
     expect(await screen.findByRole('heading', { name: '动量守恒：一维完全非弹性碰撞', level: 1 })).toBeInTheDocument();

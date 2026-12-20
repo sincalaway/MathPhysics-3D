@@ -3,7 +3,7 @@ import { topics } from '../topics';
 import { seniorPhysicsTopics } from './topics';
 
 describe('阶段六高中物理首批内容', () => {
-  it('录入四十个代表主题，全部为草稿且保留来源和合法参数', () => {
+  it('录入高中物理首批主题，全部为草稿且保留来源和合法参数', () => {
     expect(seniorPhysicsTopics.map((topic) => topic.id)).toEqual([
       'senior-horizontal-projectile',
       'senior-newton-second-law',
@@ -46,6 +46,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-young-double-slit-interference',
       'senior-single-slit-diffraction',
       'senior-fresnel-single-slit-diffraction',
+      'senior-brewster-angle',
       'senior-malus-law',
     ]);
     for (const topic of seniorPhysicsTopics) {
@@ -60,6 +61,19 @@ describe('阶段六高中物理首批内容', () => {
         expect(parameter.initial).toBeLessThanOrEqual(parameter.max);
       }
     }
+    const brewster = seniorPhysicsTopics.find(({ id }) => id === 'senior-brewster-angle');
+    expect(brewster).toMatchObject({ id: 'senior-brewster-angle', animationType: 'senior-brewster-angle-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(brewster?.formulaLatex).toContain(String.raw`\tan\theta_B=\frac{n_2}{n_1}`);
+    expect(brewster?.formulaLatex).toContain(String.raw`\theta_i+\theta_t=90^\circ`);
+    expect(brewster?.conditions.join(' ')).toContain('非偏振入射光');
+    expect(brewster?.conditions.join(' ')).toContain('不是物理容差');
+    expect(brewster?.conditions.join(' ')).toContain('不计算 Fresnel 振幅系数');
+    expect(brewster?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'refractiveIndexN2', min: 1.1, max: 2, initial: 1.52 }),
+      expect.objectContaining({ key: 'incidenceAngleDeg', min: 0, max: 80, step: 0.001, initial: 56.659 }),
+    ]));
+    expect(brewster?.exercises.map(({ answer }) => answer)).toEqual(['56.7', '33.3', '反射光完全偏振']);
+    expect(brewster?.sources.some(({ url }) => url === 'https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization')).toBe(true);
     const doppler = seniorPhysicsTopics.find(({ id }) => id === 'senior-doppler-effect');
     expect(doppler).toMatchObject({ id: 'senior-doppler-effect', animationType: 'senior-doppler-effect-2d', reviewStatus: 'draft', lastReviewed: null });
     expect(doppler?.formulaLatex).toContain(String.raw`\lambda_+`);
