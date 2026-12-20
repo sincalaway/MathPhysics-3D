@@ -4,6 +4,13 @@
 
 本地验收：完整 Vitest **335 文件、1994/1994**；电磁波专项 Chromium **3/3**；根路径 Production 预览全站 Chromium **786/786**（4 workers、无重试）；严格 TypeScript、结构化索引 **174/174**、索引检查及根路径 Production 构建通过。动画块约 **5.9 kB**（gzip **2.8 kB**）。窄屏为桌面 Chromium 视口模拟，真实设备和读屏验收待完成。
 
+**Production 发布与线上核验**：源码提交 `3125946bd47bdc09d0f8df05aac7e52d2f3aa5df` 已推送公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 并经 fetch/API 核对。Cloudflare Pages `mathphysics-3d` Production/main 部署 `44ad1a00-8cab-4278-ac54-d2c72728ee82`，正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，本次部署地址 [44ad1a00.mathphysics-3d.pages.dev](https://44ad1a00.mathphysics-3d.pages.dev)；上传 **183** 个静态文件，复用 **70** 个。两个域名的电磁波专题 Chromium 专项各 **3/3**（单 worker、无重试）；首页、入口 JS、CSS 与动画 JS 共 **8/8** 次 GET 均 HTTP 200 且与本地构建逐字节一致。资源 SHA-256：
+
+- `index.html`：`f1df4058e0ed90a6d2e796387546d180048ce171874e13fdb26eb9a5304b2010`
+- `assets/index-6PR-OOi_.js`：`80096485afe6d4153bae5fa75a14fabca53aaad48e26b7f3c7d71f286bc5d103`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/SeniorVacuumPlaneWaveAnimation-Bh4txZWj.js`：`36843e923e188c8197e1fee1eb06d07c14aa73c32856d618ce2d63f029d2a153`
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 新增高中物理专题 `senior-diffraction-grating` 和专属懒加载 SVG 动画。限定单色光法向入射理想透射光栅，`d=10⁻³/g`（g 单位条/mm）、`d sinθₘ=mλ`；`|m|λ=d` 对应 ±90° 掠射，不能与有限平面屏相交，大于则不传播，有限屏最高正级次为 `ceil(d/λ)−1`。归一化干涉因子 `[sin(Nα)/(N sinα)]²`、`α=πd sinθ/λ` 不包含单缝包络；局部角分散 `dθ/dλ=m/(d cosθ)` 不能单独视为仪器分辨率。默认 500 条/mm、550 nm、m=2 时 d=2 μm、θ≈33.367°、最高有限屏正级次 3、角分散约 0.068604°/nm；500 nm 时 m=4 为掠射、m=5 不传播。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。

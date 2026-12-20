@@ -6,7 +6,9 @@
 
 限均匀真空中的单色线偏振理想平面行波：`Eᵧ=E₀sin(kx−sωt)`、`B_z=sEᵧ/c`，`s=±1`；反向传播时固定坐标分量反相。默认 100 MHz、120 V/m，λ≈2.997925 m、B₀≈0.400 μT、周期 10 ns。数学精确节点瞬时能流为零；距最近 `nπ` 不超过 `1e−12 rad` 的相位只作近似节点显示，瞬时能流按零展示且字段数值不钳位。来源为 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) 和 [§16.3](https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
-本地验收：完整 Vitest **335 文件、1994/1994**；专题 Chromium **3/3**，全站根路径 Production 预览 Chromium **786/786**（4 workers、无重试）；严格 TypeScript、索引 **174/174**、索引检查与根路径构建通过。生产发布与线上核验待完成。
+本地验收：完整 Vitest **335 文件、1994/1994**；专题 Chromium **3/3**，全站根路径 Production 预览 Chromium **786/786**（4 workers、无重试）；严格 TypeScript、索引 **174/174**、索引检查与根路径构建通过。
+
+Production 归档：源码提交 `3125946bd47bdc09d0f8df05aac7e52d2f3aa5df` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `44ad1a00-8cab-4278-ac54-d2c72728ee82`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [44ad1a00.mathphysics-3d.pages.dev](https://44ad1a00.mathphysics-3d.pages.dev)。两域名专题 Chromium 各 **3/3**；首页、入口 JS、CSS、动画 JS 共 **8/8** HTTP 200 且逐字节匹配本地构建，哈希详见 `ROADMAP.md`。
 
 ## 布儒斯特角与反射偏振（2026-12-20）
 

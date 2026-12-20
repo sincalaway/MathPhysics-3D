@@ -6,6 +6,8 @@
 
 完整 Vitest **335 文件、1994/1994**；模型、动画节点/方向与无障碍相关测试通过；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **786/786**；严格 TypeScript、索引 **174/174** 和根路径生产构建通过。
 
+Production 与线上验收：Cloudflare Pages Production/main 部署 `44ad1a00-8cab-4278-ac54-d2c72728ee82`；正式域名和部署别名的专题 Chromium 各 **3/3**，首页、入口、样式及专题动画共 **8/8** 次 HTTP 200 且与本地构建逐字节一致。资源哈希和推送源码提交见 `ROADMAP.md`。
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 法向入射、理想等间距透射光栅：线密度 `g` 以条/mm 计，栅距 `d=10⁻³/g` m；主极大 `d sinθₘ=mλ`。`|m|λ=d` 的 ±90° 为掠射，不在有限平面屏上形成有限位置；`|m|λ>d` 不传播，有限屏最高正级次为 `ceil(d/λ)−1`。`N` 条等振幅狭缝的干涉因子为 `[sin(Nα)/(N sinα)]²`，`α=πd sinθ/λ`，在分母为零的主极大以极限取 1；模型不包含单缝包络。固定级次的局部角分散 `dθ/dλ=m/(d cosθ)` 不适用于掠射处，也不等同仪器分辨本领。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。
