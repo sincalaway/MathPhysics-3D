@@ -472,6 +472,11 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .junior-animation-note { margin: 9px 0 0; color: #899bac; font-size: 9px; line-height: 1.55; }
 .junior-linear-inequality-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .junior-linear-inequality-svg { width: min(100%, 760px); min-width: 560px; max-height: none; }
+.junior-linear-system-elimination-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.junior-linear-system-elimination-svg { width: min(100%, 760px); min-width: 620px; max-height: none; }
+.junior-linear-system-equation--accent, .junior-linear-system-equation--result { fill: #70d8c0; }
+.junior-linear-system-equation--cancel { fill: #f0c66f; }
+.junior-linear-system-equation--warning { fill: #ffaaaa; }
 .equation-beam { stroke: #8ba3b5; stroke-width: 4; stroke-linecap: round; }
 .equation-pivot { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 2; }
 .equation-hanger { stroke: #8ba3b5; stroke-width: 2; }

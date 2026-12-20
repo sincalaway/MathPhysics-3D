@@ -363,6 +363,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "数字系数一元一次不等式与数轴解集 数与代数 · 不等式 七至九年级（常见编排参考） 通过两边同减常数项、再同除非零系数求解；系数为负时反转不等号，并用数轴射线表示解集。 ax+b\\bowtie c\\quad(a\\ne0) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x 未知数 a x 的非零系数 b、c 常数项与不等式右边 ⋈ 四种关系符之一：<、≤、>、≥ 数与代数 不等式 一元一次不等式 数轴解集"
   },
   {
+    "id": "junior-linear-system-elimination",
+    "title": "二元一次方程组的消元法",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 二元一次方程组",
+    "formulaLatex": "\\begin{cases}ax+y=u\\\\x-ky=v\\end{cases}\\quad(a,k\\in\\mathbb{Z}_{>0})",
+    "summary": "将两式写成 ax+y=u 与 x−ky=v；倍乘第一式使 y 系数相反，逐项相加消去 y，再解 x、回代求 y，并以有序对检验原方程组。",
+    "animationType": "junior-linear-system-elimination",
+    "searchText": "二元一次方程组的消元法 数与代数 · 二元一次方程组 七至九年级（常见编排参考） 将两式写成 ax+y=u 与 x−ky=v；倍乘第一式使 y 系数相反，逐项相加消去 y，再解 x、回代求 y，并以有序对检验原方程组。 \\begin{cases}ax+y=u\\\\x-ky=v\\end{cases}\\quad(a,k\\in\\mathbb{Z}_{>0}) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x、y 方程组的两个未知数 a、k 正整数系数 u、v 方程右侧常数 数与代数 方程组 二元一次方程组 消元法"
+  },
+  {
     "id": "junior-pythagorean-theorem",
     "title": "勾股定理的面积拼图证明",
     "subject": "math",

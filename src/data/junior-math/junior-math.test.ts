@@ -16,6 +16,7 @@ describe('阶段三初中数学首批内容', () => {
       'linear-function',
       'junior-linear-equation',
       'junior-linear-inequality',
+      'junior-linear-system-elimination',
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
       'junior-number-line-addition',
@@ -34,6 +35,7 @@ describe('阶段三初中数学首批内容', () => {
       'function-2d',
       'linear-equation-2d',
       'junior-linear-inequality',
+      'junior-linear-system-elimination',
       'pythagorean-proof-2d',
       'quadratic-function-2d',
       'junior-number-line-addition',
@@ -67,6 +69,7 @@ describe('阶段三初中数学首批内容', () => {
       'linear-function': '5',
       'junior-linear-equation': '5',
       'junior-linear-inequality': 'x≤4',
+      'junior-linear-system-elimination': '(4,-2)',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -87,6 +90,28 @@ describe('阶段三初中数学首批内容', () => {
     const quadratic = juniorMathTopics.find((topic) => topic.id === 'junior-quadratic-function');
     expect(quadratic?.conditions.join(' ')).toContain('a=0');
     expect(quadratic?.sources.some((source) => source.url?.includes('openstax.org'))).toBe(true);
+  });
+
+  it('方程组消元专题限定唯一解参数族，步骤、练习和方法来源一致', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-linear-system-elimination');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toBe(String.raw`\begin{cases}ax+y=u\\x-ky=v\end{cases}\quad(a,k\in\mathbb{Z}_{>0})`);
+    expect(topic?.animationType).toBe('junior-linear-system-elimination');
+    expect(topic?.parameters.map(({ key, min, max, initial }) => ({ key, min, max, initial }))).toEqual([
+      { key: 'a', min: 1, max: 4, initial: 2 },
+      { key: 'k', min: 1, max: 4, initial: 2 },
+      { key: 'u', min: -6, max: 12, initial: 7 },
+      { key: 'v', min: -6, max: 12, initial: 6 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('每组参数都对应唯一解');
+    expect(topic?.conditions.join(' ')).toContain('不包括图像法、代入法、三元方程组');
+    expect(topic?.derivation.join(' ')).toContain('(ak+1)x=ku+v');
+    expect(topic?.examples[0]?.answer).toBe('(4,−1)');
+    expect(topic?.exercises[0]?.answer).toBe('(4,-2)');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 
   it('单项式乘多项式专题明确正整数范围、分配律和 x=0 边界', () => {

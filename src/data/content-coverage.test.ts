@@ -41,6 +41,22 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('不含不等式组、绝对值、含参和应用题解析');
   });
 
+  it('方程组消元专题在六列表主汇总表中明确唯一解边界与懒加载动画', () => {
+    const topic = topics.find((item) => item.id === 'junior-linear-system-elimination');
+    expect(topic).toBeDefined();
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-linear-system-elimination` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[0]).toBe('`junior-linear-system-elimination`');
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toBe('七至九年级常见编排参考');
+    expect(cells[3]).toContain('ak+1');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不含图像法、代入法、三元方程组');
+  });
+
   it('七个历史索引行与运行时标题、学段及未审核状态一致', () => {
     for (const id of historicalIds) {
       const topic = topics.find((item) => item.id === id);
