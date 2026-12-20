@@ -18,8 +18,12 @@
 - `assets/topics-W0eDcfB3.js`：`6bf92683e39475ede7805cfad8f49f7e03c53550a395d4261e1e2ec739d8fa81`
 - `assets/topics-ZmGJ-IbY.js`：`59a66ca91239ec9507b4c379e9730fcfe98a3be3e9162767ced6474a526a493d`
 
-## Maxwell–Boltzmann 分子速率分布（2026-12-20）
+## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
+新增 `senior-ideal-gas-isochoric-first-law`，采用稳健数值模型、专属懒加载 SVG 与练习。封闭系统 n 不变、刚性密闭容器、单原子理想气体、无其他功：`pV=nRT`、`V=const`、`p/T=const`、`W_by=∫p dV=0`、`ΔU=Q=3nRΔT/2`。默认 n=0.50 mol、V=10.0 L、T₁=300 K、T₂=450 K，p₁≈124716.939 Pa、p₂≈187075.409 Pa、W_by=0 J、ΔU=Q≈935.377 J；覆盖升温、降温与零温差，进度仅为理想化状态插值。来源：[OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes)、[§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。主题保持 `draft`、`lastReviewed=null`；教材映射和人工学科审核待完成。
+本地验收：完整 Vitest **347 文件、2071/2071**；定向模型/组件与数据测试 **30/30**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **803/803**（4 workers）；严格 TypeScript、索引 **180 项（高中物理 51 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。产物 **259** 个文件；专属动画块 **7,649 B**（gzip **2,805 B**）。保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 分块警告。
+**Production 发布与线上核验待执行。**
 
+## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 新增高中物理专题 `senior-maxwell-boltzmann-speed-distribution` 与专属懒加载 SVG 曲线。经典非相对论、稀薄理想气体处于热平衡时，速率分布 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，`v≥0`、`M` 用 kg/mol；`∫₀∞f(v)dv=1`，密度单位 s/m。`vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，且 `vₚ<v̄<vᵣₘₛ`。默认 300 K、28 g/mol 的速率分别约 422.098396、476.287037、516.962846 m/s，峰值密度约 0.001966876 s/m。温度 200–1000 K、摩尔质量 2–200 g/mol；进度用于扫描曲线上的速率，不表示真实时间或单分子运动，绘图窗口外的尾部未重新归一化。依据 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds) 和 [§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
 本地验收：完整 Vitest **343 文件、2050/2050**；Maxwell 专题 Chromium **2/2**；根路径 Production 预览全站 Chromium **797/797**（4 workers）；严格 TypeScript、结构化索引 **178/178**、索引检查和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。Maxwell 专属动画块 **7,199 B**（gzip **3,020 B**）。320px 键盘滚动使用桌面 Chromium 视口模拟；真机与读屏验收待完成。

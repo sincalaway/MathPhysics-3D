@@ -1,3 +1,10 @@
+## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-gas-isochoric-first-law` | 单原子理想气体等容过程与热力学第一定律 | 高中物理 | `draft` |
+
+限定封闭系统、n 不变、刚性密闭容器、单原子理想气体、无其他功。`pV=nRT`、`V` 恒定、`p/T` 恒定、`W_by=∫p dV=0`、`ΔU=Q=3nRΔT/2`；默认 n=0.50 mol、V=10.0 L、T₁=300 K、T₂=450 K，p₁≈124716.939 Pa、p₂≈187075.409 Pa、W_by=0 J、ΔU=Q≈935.377 J。升温/降温/零变化与单位均在专题数据和动画中明确。一般第一定律不要求准静态；等容功零依赖边界不位移且排除其他功。来源：[OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)、[§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes) 与 [§3.5](https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas)。主题保持 `draft`、`lastReviewed=null`；教材映射和人工学科审核待完成，自动化验收不替代人工学科审核。
+本地验收：完整 Vitest **347 文件、2071/2071**；专题模型/组件与数据定向测试 **30/30**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **803/803**（4 workers）；严格 TypeScript、结构化专题索引 **180 项（高中物理 51 项）**、索引检查、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。
 ## 单原子理想气体准静态等压过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

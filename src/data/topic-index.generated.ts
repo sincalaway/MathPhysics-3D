@@ -2139,6 +2139,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单原子理想气体准静态等压过程与热力学第一定律 热学 · 热力学第一定律与气体过程 高中（课程模块与教材版本待映射） 在封闭、n 不变、单原子理想气体的无摩擦准静态等压理想过程中，用有方向的活塞与 p–V 水平路径追踪体积功、内能变化和热量。 W_{\\rm by}=p\\Delta V,\\quad \\Delta U=\\frac32nR\\Delta T,\\quad Q=\\Delta U+W_{\\rm by}=\\frac52nR\\Delta T physics 普通高中物理（课程模块与教材版本待映射） n 气体物质的量（封闭系统中不变） p 绝对压强 V 气体体积 T 热力学温度 W_by 系统对外做功 ΔU 内能变化 Q 系统吸收的热量 热学 热力学第一定律 理想气体 等压过程 单原子气体 体积功"
   },
   {
+    "id": "senior-ideal-gas-isochoric-first-law",
+    "title": "单原子理想气体等容过程与热力学第一定律",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 热力学第一定律与气体过程",
+    "formulaLatex": "pV=nRT,\nV=\\mathrm{const},\nW_{\\rm by}=0,\n\\Delta U=Q=\\frac32nR\\Delta T",
+    "summary": "在封闭、n 不变、单原子理想气体的刚性密闭容器中，温度变化只改变绝对压强；无其他功时等容边界功为零，热量等于内能变化。",
+    "animationType": "senior-ideal-gas-isochoric-first-law-2d",
+    "searchText": "单原子理想气体等容过程与热力学第一定律 热学 · 热力学第一定律与气体过程 高中（课程模块与教材版本待映射） 在封闭、n 不变、单原子理想气体的刚性密闭容器中，温度变化只改变绝对压强；无其他功时等容边界功为零，热量等于内能变化。 pV=nRT,\nV=\\mathrm{const},\nW_{\\rm by}=0,\n\\Delta U=Q=\\frac32nR\\Delta T physics 普通高中物理（课程模块与教材版本待映射） n 气体物质的量（封闭系统中不变） V 固定气体体积 p 绝对压强 T 热力学温度 W_by 系统对外做功 ΔU 内能变化 Q 系统吸收的热量 热学 热力学第一定律 理想气体 等容过程 单原子气体"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

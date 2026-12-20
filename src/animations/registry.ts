@@ -136,6 +136,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-ideal-gas-pressure-rms-speed-2d': lazy(() => import('./SeniorIdealGasPressureRmsSpeedAnimation')),
   'senior-maxwell-boltzmann-speed-distribution-2d': lazy(() => import('./SeniorMaxwellBoltzmannSpeedDistributionAnimation')),
   'senior-ideal-gas-isobaric-first-law-2d': lazy(() => import('./SeniorIdealGasIsobaricFirstLawAnimation')),
+  'senior-ideal-gas-isochoric-first-law-2d': lazy(() => import('./SeniorIdealGasIsochoricFirstLawAnimation')),
   'senior-doppler-effect-2d': lazy(() => import('./DopplerEffectAnimation').then((module) => ({ default: module.DopplerEffectAnimation }))),
   'universal-gravitation-2d': lazy(() => import('./UniversalGravitationAnimation')),
   'mechanical-power-2d': lazy(() => import('./MechanicalPowerAnimation')),

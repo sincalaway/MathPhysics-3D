@@ -2177,3 +2177,45 @@ const idealGasIsobaricFirstLawTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsobaricFirstLawTopic));
+const idealGasIsochoricFirstLawTopic: Topic = {
+  id: 'senior-ideal-gas-isochoric-first-law', title: '单原子理想气体等容过程与热力学第一定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 热力学第一定律与气体过程',
+  formulaLatex: String.raw`pV=nRT,
+V=\mathrm{const},
+W_{\rm by}=0,
+\Delta U=Q=\frac32nR\Delta T`,
+  summary: '在封闭、n 不变、单原子理想气体的刚性密闭容器中，温度变化只改变绝对压强；无其他功时等容边界功为零，热量等于内能变化。',
+  variables: [
+    { symbol: 'n', name: '气体物质的量（封闭系统中不变）', unit: 'mol' }, { symbol: 'V', name: '固定气体体积', unit: 'm³（界面以 L 显示）' }, { symbol: 'p', name: '绝对压强', unit: 'Pa' }, { symbol: 'T', name: '热力学温度', unit: 'K' }, { symbol: 'W_by', name: '系统对外做功', unit: 'J' }, { symbol: 'ΔU', name: '内能变化', unit: 'J' }, { symbol: 'Q', name: '系统吸收的热量', unit: 'J' },
+  ],
+  conditions: [
+    '只研究封闭、物质的量 n 不变的单原子理想气体；容器刚性且密闭，边界体积恒定，无轴功、搅拌功、电功等其他功。',
+    '由 pV=nRT，固定 V 时 p/T 不变；压强为绝对压强，温度必须用 K，体积界面以 L 显示并换算为 m³。',
+    '采用系统对外做功符号：Q>0 表示系统吸热，W_by>0 表示系统对外做功；等容且无其他功时 W_by=∫p dV=0，第一定律 ΔU=Q−W_by 因而给出 Q=ΔU=3nRΔT/2。',
+    '一般热力学第一定律适用于任意过程，不要求准静态；本条的等容功为零依赖刚性边界不位移且排除其他功，不能把该零功结论推广到有移动边界或其他功的过程。',
+    '升温时 p、ΔU、Q 为正（吸热），降温时为负（放热），零温差时三者均为零；进度是理想化状态插值而非真实时间，不模拟传热速率或非平衡细节。',
+  ],
+  derivation: [
+    '理想气体状态方程为 pV=nRT；n 和 V 固定时，p 随 T 成正比。',
+    '系统对外边界功定义为 W_by=∫p_ext dV；刚性容器 dV=0，因此在无其他功时 W_by=0。',
+    '单原子理想气体的内能变化为 ΔU=3nRΔT/2；用 ΔU=Q−W_by 得 Q=ΔU。',
+  ],
+  parameters: [
+    { key: 'amountMol', label: '物质的量 n', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'mol' },
+    { key: 'volumeL', label: '固定体积 V', min: 6, max: 20, step: 1, initial: 10, unit: 'L' },
+    { key: 'initialTemperatureK', label: '初温 T₁', min: 200, max: 600, step: 25, initial: 300, unit: 'K' },
+    { key: 'finalTemperatureK', label: '终温 T₂', min: 200, max: 600, step: 25, initial: 450, unit: 'K' },
+  ],
+  animationType: 'senior-ideal-gas-isochoric-first-law-2d', difficulty: '基础',
+  examples: [{ prompt: 'n=0.50 mol、V=10.0 L 的单原子理想气体在刚性容器中由 300 K 加热至 450 K，求末态压强、W_by、ΔU 和 Q。', answer: 'p₂=187.075 kPa；W_by=0 J；ΔU=935.377 J；Q=935.377 J', explanation: 'p₂=nRT₂/V=0.50×8.314462618×450/0.0100=187.075 kPa（取显示精度）；刚性容器 ΔV=0，所以 W_by=0；ΔU=3nRΔT/2=935.377 J，且 Q=ΔU。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-isochoric-first-law-1', prompt: 'n=0.50 mol、V=10.0 L 的单原子理想气体由 300 K 加热至 450 K，W_by 是多少 J？只输入数值。', answer: '0', explanation: '刚性容器体积不变，ΔV=0；且无其他功，所以 W_by=∫p dV=0 J。' },
+    { id: 'senior-ideal-gas-isochoric-first-law-2', prompt: '同一过程的 ΔU 是多少 J？保留三位小数，只输入数值。', answer: '935.377', explanation: 'ΔU=3nRΔT/2=3×0.50×8.314462618×150/2=935.377 J。' },
+    { id: 'senior-ideal-gas-isochoric-first-law-3', prompt: '若由 450 K 等容降温至 300 K，Q 的符号是什么？请输入“负”。', answer: '负', explanation: '降温时 ΔT<0，因此 ΔU=Q=3nRΔT/2<0，表示系统放热。' },
+    { id: 'senior-ideal-gas-isochoric-first-law-4', prompt: '若 T₂=T₁，等容过程的 W_by、ΔU、Q 各是多少 J？请输入三个数并用顿号分隔。', answer: '0、0、0', explanation: '零温差时状态不变，ΔU=0；刚性容器无其他功，W_by=0，第一定律给 Q=0。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-state-equation', 'senior-ideal-gas-isobaric-first-law'], curriculumTags: ['热学', '热力学第一定律', '理想气体', '等容过程', '单原子气体'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 2》§3.3 First Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics', note: '核对 ΔU=Q−W、Q>0 吸热、第一定律适用于任意过程且不要求准静态；本专题采用系统对外做功符号。' }, { label: 'OpenStax《University Physics Volume 2》§3.4 Thermodynamic Processes', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes', note: '核对准静态与等容过程定义以及状态空间路径；明确第一定律不依赖准静态假设。' }, { label: 'OpenStax《University Physics Volume 2》§3.5 Heat Capacities of an Ideal Gas', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas', note: '核对定容热容关系与单原子理想气体 C_V=3R/2；由此得 ΔU=3nRΔT/2。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsochoricFirstLawTopic));
