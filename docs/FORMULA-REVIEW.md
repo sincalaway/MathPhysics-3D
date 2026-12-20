@@ -3,6 +3,11 @@
 
 边比定义依据 [OpenStax Algebra and Trigonometry 2e §7.2](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry)，并由 [OpenStax Contemporary Mathematics §10.8](https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry) 表 10.1 交叉核对。来源用于核对概念公式，不用于推定中国教材版本、年级或单元；本专题不扩展到单位圆、反三角函数、一般三角形或解三角形。主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
 
+## 初中数学：全等三角形的对应元素识别（2026-12-21）
+已知 `△ABC≅△DEF` 时，书写顺序给出顶点对应 `A↔D、B↔E、C↔F`。依端点替换得到对应边 `AB↔DE、BC↔EF、AC↔DF`；此处边名表示长度，故 `|AB|=|DE|`、`|BC|=|EF|`、`|AC|=|DF|`。对应角为 `∠A↔∠D、∠B↔∠E、∠C↔∠F`，其角度相等。全等图形可经平移、旋转或反射重合，刚体移动保持距离和角度。
+
+对应顺序、对应部分相等及刚体重合含义参照 [CK-12 Triangle Congruence Study Guide](https://www.ck12.org/studyguides/geometry/triangle-congruence-study-guide.html) 与 [CK-12 Congruent Figures](https://flexbooks.ck12.org/cbook/ck-12-cbse-maths-class-7-as-per-nep-2020-ii/section/1.1/primary/lesson/congruent-figures-27447903/)。来源仅用于核对数学概念，不据此声称中国教材年级或单元已核实。本专题以给定全等为前提，不讨论 SSS/SAS/ASA/AAS 等判定、不作证明、不讲相似比例或应用题；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
 ## 数字系数一元一次不等式与数轴解集（2026-12-21）
 对 `ax+b⋈c` 且 `a≠0`，两边同减 `b` 得 `ax⋈c−b`，关系符不变；再同除 `a`。若 `a>0` 关系符不变，若 `a<0` 关系符反向。边界 `(c−b)/a` 用有理数分子/正分母约分表示；最终 `<`/`≤` 表示端点左侧，`>`/`≥` 表示右侧，严格关系端点不包含、含等号关系端点包含。默认 `−2x+2<6` 化为 `x>−2`；练习 `3x−5≤7` 化为 `x≤4`。
 

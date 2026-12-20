@@ -8,7 +8,7 @@ test.describe('junior similar triangle proportions', () => {
   test('首页入口、草稿来源与默认对应边比例正确', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 20 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 21 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-similar-triangle-proportions"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-similar-triangle-proportions$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

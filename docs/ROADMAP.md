@@ -16,6 +16,12 @@
 | `assets/topics-mgUMQwr9.js` | 64,593 B | `755a3060d41c642efa3e987826e18c3eb0953ad9047849336921f5c71aea3b86` |
 | `assets/JuniorAcuteAngleTrigonometryAnimation-BQgU4FrK.js` | 6,033 B | `5fe4312ec4145512c9c34562ac7adb4b0364c8afc78911faa30b6866d8151bd1` |
 
+## 初中数学：全等三角形的对应元素识别（2026-12-21）
+
+新增 `junior-congruent-triangle-correspondence`：以已知 `△ABC≅△DEF` 为前提，按顶点书写位置识别对应顶点、对应边和对应角，并说明对应边长及角度相等；用 SVG 重叠轮廓示意刚体移动后重合。不扩展到全等判定、证明、相似比例或应用题。数学来源为 [CK-12 Triangle Congruence Study Guide](https://www.ck12.org/studyguides/geometry/triangle-congruence-study-guide.html) 与 [CK-12 Congruent Figures](https://flexbooks.ck12.org/cbook/ck-12-cbse-maths-class-7-as-per-nep-2020-ii/section/1.1/primary/lesson/congruent-figures-27447903/)；这些来源不构成中国教材映射。主题保持 `draft`、`lastReviewed=null`，待人工学科审核。
+
+本地验收：专题定向 Vitest **28/28**，完整 Vitest **385 个文件、2,292/2,292**，根路径 Production 预览 Chromium **864/864**；严格 TypeScript、199 条主题索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 为 **279** 个文件、**5,300,811 B**；专题动画 chunk **6,818 B**（gzip **2.62 KB**）。构建仍提示既有大分块（Cuboid **891.51 kB**、主入口 **593.32 kB**），与本专题独立；自动化验收不替代人工学科审核。
+
 ## 初中数学：反比例函数 y=k/x 的图像与象限（2026-12-21）
 
 新增 `junior-inverse-proportional-function`：专属懒加载 SVG 真实联动 `k`、非零 `x`、对应点、象限和两支图像；明确 `k>0` 对应第一/第三象限，`k<0` 对应第二/第四象限，坐标轴为渐近线且图形不相交。仅提供有限非零整数示例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器；参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) 的 inverse variation。专题保持 `draft`、`lastReviewed=null`。

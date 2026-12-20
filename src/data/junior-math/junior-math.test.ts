@@ -19,6 +19,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-system-elimination',
       'junior-inverse-proportional-function',
       'junior-similar-triangle-proportions',
+      'junior-congruent-triangle-correspondence',
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
       'junior-number-line-addition',
@@ -41,6 +42,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-system-elimination',
       'junior-inverse-proportional-function',
       'junior-similar-triangle-proportions',
+      'junior-congruent-triangle-correspondence',
       'pythagorean-proof-2d',
       'quadratic-function-2d',
       'junior-number-line-addition',
@@ -82,6 +84,15 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry')).toBe(true);
   });
 
+  it('全等三角形专题只按给定顺序识别对应元素并保留草稿审核状态', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-congruent-triangle-correspondence');
+    expect(topic).toMatchObject({ animationType: 'junior-congruent-triangle-correspondence', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('A\\leftrightarrow D');
+    expect(topic?.conditions.join(' ')).toContain('不讨论如何判定');
+    expect(topic?.conditions.join(' ')).toContain('对应边长相等');
+    expect(topic?.sources.some((source) => source.url === 'https://www.ck12.org/studyguides/geometry/triangle-congruence-study-guide.html')).toBe(true);
+  });
+
   it('练习结果与逐步推导一致，并注明已有专题的适用边界', () => {
     const answers = Object.fromEntries(juniorMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
@@ -91,6 +102,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-system-elimination': '(4,-2)',
       'junior-inverse-proportional-function': '第四象限',
       'junior-similar-triangle-proportions': '6',
+      'junior-congruent-triangle-correspondence': 'DF',
       'junior-acute-angle-trigonometry': '3/5',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',

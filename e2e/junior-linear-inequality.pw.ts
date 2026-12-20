@@ -15,8 +15,8 @@ test.describe('junior linear inequality', () => {
   test('首页入口、默认负系数翻转、数轴延后显示和来源草稿状态正确', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 20 个范围明确的专题')).toBeVisible();
-    await expect(page.locator('.curriculum-note').filter({ hasText: '当前 20 条内容仍为草稿' })).toBeVisible();
+    await expect(page.getByText('当前已有 21 个范围明确的专题')).toBeVisible();
+    await expect(page.locator('.curriculum-note').filter({ hasText: '当前 21 条内容仍为草稿' })).toBeVisible();
     await page.locator('a[href*="junior-linear-inequality"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-linear-inequality$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

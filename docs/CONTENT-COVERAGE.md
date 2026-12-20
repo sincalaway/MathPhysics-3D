@@ -9,6 +9,15 @@
 
 **Production 与归档：**源码提交 `94362aeeefdb5d3acaa634c7480c7bf01df778f0` 已推送并核对公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `72a213c6-dba9-4b7f-9717-4baa9934c412` 为 Production/main、来源 `94362ae`。正式站 [专题页](https://mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 与[本次部署别名](https://72a213c6.mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 的 Chromium 专题交互各 **3/3**；两域全部 **277** 个构建文件共 **554/554** 次浏览器请求均 HTTP 200，响应大小与 SHA-256 逐项匹配本地。归档 `/tmp/mathphysics-3d-junior-similar-triangle-proportions-root-2026-12-21.zip` 含 **277** 个文件、**2,179,203 B**，逐文件匹配 `dist`，ZIP SHA-256 `07614bccf534abc007caf95f0155897145cbb9e74b25c43a1d3ecf39106a1d62`；ZIP 仅供本地归档，发布的是 `dist`。
 
+## 全等三角形的对应元素识别（2026-12-21）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-congruent-triangle-correspondence` | 全等三角形的对应元素识别 | 初中数学 | `draft` |
+
+只在已知 `△ABC≅△DEF` 时按书写位置匹配顶点 `A↔D、B↔E、C↔F`，再得到边 `AB↔DE、BC↔EF、AC↔DF` 及角 `∠A↔∠D、∠B↔∠E、∠C↔∠F`；对应边长与角度相等。动画用重合轮廓示意全等的刚体移动含义。本专题不演示全等判定、证明、相似比例或应用题。数学概念参照 [CK-12 Triangle Congruence Study Guide](https://www.ck12.org/studyguides/geometry/triangle-congruence-study-guide.html) 与 [CK-12 Congruent Figures](https://flexbooks.ck12.org/cbook/ck-12-cbse-maths-class-7-as-per-nep-2020-ii/section/1.1/primary/lesson/congruent-figures-27447903/)；不据此推定中国教材年级或单元。主题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
+本地验收：专题定向 Vitest **28/28**；完整 Vitest **385 个文件、2,292/2,292**；根路径 Production 预览全站 Chromium **864/864**；严格 TypeScript、**199** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **279** 个文件、**5,300,811 B**；专属动画 chunk **6,818 B**（gzip **2.62 KB**）。这些自动化结果不替代人工学科审核或教材映射。
+
 ## 反比例函数 y=k/x 的图像与象限（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1728,6 +1737,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-inverse-proportional-function` | 反比例函数 y=k/x 的图像与象限 | 七至九年级常见编排参考 | `y=k/x`（`k≠0`、`x≠0`） | 草稿 | 专属懒加载 SVG；k、x 为非零有限整数示例；对应点与两支图像联动；k>0 在 I/III 象限、k<0 在 II/IV 象限；坐标轴为渐近线且图形不相交；不把控件范围当定义域，不含一般有理函数或应用题解析器 |
 | `junior-similar-triangle-proportions` | 相似三角形对应边比例求未知边 | 七至九年级常见编排参考 | `△ABC~△DEF`；`AB/DE=BC/EF=AC/DF` | 草稿 | 专属懒加载 SVG；3:4:5 cm 示例，λ∈{1/2,1,3/2,2}；默认 4/6=3/x→x=4.5 cm；只讲已知相似后的对应边比例与求未知边，不演示相似判定或应用题 |
 | `junior-acute-angle-trigonometry` | 锐角三角函数：直角三角形中的边比 | 七至九年级常见编排参考 | `sin θ=对边/斜边`；`cos θ=邻边/斜边`；`tan θ=对边/邻边` | 草稿 | 专属懒加载 SVG；θ 的定义域 0°<θ<90°，控件仅展示 15°–75°、斜边 2–8 cm；以所选角命名对边/邻边，演示 tan θ=sin θ/cos θ 和固定角度下同比缩放边比不变；不含单位圆、反三角函数、一般三角形或解三角形 |
+| `junior-congruent-triangle-correspondence` | 全等三角形的对应元素识别 | 七至九年级常见编排参考 | `△ABC≅△DEF`；按顺序配对顶点、边、角，且对应长度与角度相等 | 草稿 | 专属懒加载 SVG；展示顶点、对应边、对应角及重合示意；只处理已知全等后的对应关系，不演示全等判定或证明 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |
@@ -1910,7 +1920,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 数据质量约定
 
-每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成课程映射和教师/学科专家审核的记录必须保持 `draft`；当前注册表有 198 条唯一记录，其中高中数学 26 条、初中物理 44 条、高中物理 27 条。状态以每条记录为准，不因本统计宣称人工审核完成。小学与初中课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；来源只作范围参照，不代表教材逐项映射或学科审核完成。小数加法和减法条目均注明课标相关条目写明“一位小数的加减法”（印刷页 21），这里的两位小数仅作为位值模型扩展示例；百分率计算方法参考 OpenStax Prealgebra 2e §6.2，均不用于推断中国教材年级。高中主题的具体来源详见各知识记录与公式审核清单。
+每条知识记录保留唯一 ID、章节、LaTeX 公式、变量及单位、适用条件、推导、示例、参数范围、练习、关联知识、教材适用信息、来源与审核状态。没有完成课程映射和教师/学科专家审核的记录必须保持 `draft`；当前注册表有 199 条唯一记录，其中高中数学 26 条、初中物理 44 条、高中物理 27 条。状态以每条记录为准，不因本统计宣称人工审核完成。小学与初中课程范围参考[教育部《义务教育课程方案和课程标准（2022年版）》](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf)；来源只作范围参照，不代表教材逐项映射或学科审核完成。小数加法和减法条目均注明课标相关条目写明“一位小数的加减法”（印刷页 21），这里的两位小数仅作为位值模型扩展示例；百分率计算方法参考 OpenStax Prealgebra 2e §6.2，均不用于推断中国教材年级。高中主题的具体来源详见各知识记录与公式审核清单。
 
 ## 百分数相关主题范围
 

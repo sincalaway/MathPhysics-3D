@@ -399,6 +399,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "相似三角形对应边比例求未知边 图形与几何 · 相似三角形 七至九年级（常见编排参考） 已知两三角形相似且顶点对应顺序明确，观察对应边成比例并求一个未知边长。 \\triangle ABC\\sim\\triangle DEF\\Rightarrow\\frac{AB}{DE}=\\frac{BC}{EF}=\\frac{AC}{DF},\\quad x=\\frac{DE\\cdot BC}{AB} math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 AB、BC、AC 小三角形的对应边长 DE、EF、DF 大三角形的对应边长 λ 从小三角形到大三角形的相似比 x 待求的对应边 EF 图形与几何 三角形 相似三角形 对应边比例"
   },
   {
+    "id": "junior-congruent-triangle-correspondence",
+    "title": "全等三角形的对应元素识别",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 全等三角形",
+    "formulaLatex": "\\triangle ABC\\cong\\triangle DEF\\Rightarrow\\begin{cases}A\\leftrightarrow D,\\ B\\leftrightarrow E,\\ C\\leftrightarrow F\\\\AB=DE,\\ BC=EF,\\ AC=DF\\\\\\angle A=\\angle D,\\ \\angle B=\\angle E,\\ \\angle C=\\angle F\\end{cases}",
+    "summary": "已知两个三角形全等且顶点书写顺序明确，按位置识别对应顶点、边和角，并说明对应边长与角度相等。",
+    "animationType": "junior-congruent-triangle-correspondence",
+    "searchText": "全等三角形的对应元素识别 图形与几何 · 全等三角形 七至九年级（常见编排参考） 已知两个三角形全等且顶点书写顺序明确，按位置识别对应顶点、边和角，并说明对应边长与角度相等。 \\triangle ABC\\cong\\triangle DEF\\Rightarrow\\begin{cases}A\\leftrightarrow D,\\ B\\leftrightarrow E,\\ C\\leftrightarrow F\\\\AB=DE,\\ BC=EF,\\ AC=DF\\\\\\angle A=\\angle D,\\ \\angle B=\\angle E,\\ \\angle C=\\angle F\\end{cases} math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 A、B、C 与 D、E、F 两三角形的顶点；相同位置给出对应关系 AB、BC、AC 与 DE、EF、DF 按对应顶点顺序配成的边 ∠A、∠B、∠C 与 ∠D、∠E、∠F 按对应顶点顺序配成的角 图形与几何 三角形 全等三角形 对应元素"
+  },
+  {
     "id": "junior-pythagorean-theorem",
     "title": "勾股定理的面积拼图证明",
     "subject": "math",
