@@ -14,6 +14,10 @@
 
 限定封闭且物质的量不变的理想气体：`pV=Nk_B T=nRT`，因此 `p₁V₁/T₁=p₂V₂/T₂`。必须使用绝对压强与开尔文温度；体积以 L 输入后换算为 m³。动画固定 `n=0.50 mol`，参考态为 `300 K、10 L、124.716939 kPa`，目标态默认 `450 K、15 L`，温度和体积同增 1.5 倍，故压强仍为 `124.716939 kPa`。参考依据为 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 与 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。模型忽略分子自身体积和分子间作用；插值仅用于比较两端状态，不表示真实热力学过程或物理时间。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
+本地验收：完整 Vitest **339 文件、2015/2015**；专题 Chromium **3/3**；全站根路径 Production 预览 Chromium **792/792**；严格 TypeScript、主题索引 **176/176**、索引检查与根路径构建通过。窄屏为桌面 Chromium 视口模拟。部署提交、两域名线上结果及资源哈希见 [路线图](ROADMAP.md)。
+
+Production 归档：源码提交 `d07bd1c85ab0718bc93dec777647c7ac8d89dfc4` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `117b6464-6716-4848-92f4-41fc305dc3b3`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [117b6464.mathphysics-3d.pages.dev](https://117b6464.mathphysics-3d.pages.dev)。两个域名专题 Chromium 各 **3/3**，14 项关键资源全部 HTTP 200 且与本地构建逐字节一致。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

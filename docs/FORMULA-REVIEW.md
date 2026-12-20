@@ -8,6 +8,12 @@
 
 **Production 与线上验收**：公开 `main` 源码提交 `78ea6c21f970d40b62d6b47122a556894b7ab83e`；Cloudflare Pages Production/main 部署 `c3e7fa40-9c6d-4cef-94ae-603ff807e771`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名 [c3e7fa40.mathphysics-3d.pages.dev](https://c3e7fa40.mathphysics-3d.pages.dev) 的专题 Chromium 各 **3/3**；入口、样式、专题动画及首页共 **8/8** 次 GET 返回 200，且与 `dist` 逐字节一致。完整资源哈希见 `ROADMAP.md`。
 
+## 理想气体状态方程与状态变化（2026-12-20）
+
+封闭系统中 `n` 不变的理想气体满足 `pV=nRT=Nk_B T`，其中 `N` 是分子数、`k_B` 是玻尔兹曼常数、`n` 是物质的量、`R=N_Ak_B=8.314462618 J/(mol·K)`。两态关系 `p₁V₁/T₁=p₂V₂/T₂` 仅在两态物质的量相同时使用。`p` 必须为绝对压强，`T` 必须为热力学温度 K；体积代入 SI 形式时用 m³，界面以 L 接收后除以 1000。默认 `n=0.50 mol、T₁=300 K、V₁=0.010 m³` 得 `p₁≈124.716939 kPa`；目标 `T₂=450 K、V₂=0.015 m³` 同比例变化，故 `p₂=p₁`，且两态 `pV/T=nR≈4.157231309 J/K`。
+
+理想气体近似不计分子自身体积及分子间作用，低密度、远离液化条件时较适用；动画进度只是端点间参数插值，不指定真实过程路径，不能据此推断等压、等容或等温过程。来源为 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 和 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。完整 Vitest **339 文件、2015/2015**、专题 Chromium **3/3**、全站根路径回归 **792/792**、严格 TypeScript、索引 **176/176** 及 Production 构建通过；主题仍为 `draft`、`lastReviewed=null`，人工学科审核和教材映射待完成。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 采用右手坐标 `x×y=z`，真空中沿 `s x̂` 传播、`s∈{+1,−1}` 的单色线偏振理想平面行波为 `E=E₀ sin(kx−sωt) ŷ`、`B=(sE₀/c) sin(kx−sωt) ẑ`。由 `∇×E=−∂B/∂t` 和 `∇×B=μ₀ε₀∂E/∂t` 得 `ω=ck`，故 `λ=c/f`、`k=2π/λ`、`ω=2πf`，且幅值关系 `E₀/B₀=c`。注意 `B_z=sE_y/c` 有符号：沿 −x 时固定坐标分量反相，不可把带符号比值误写为恒正 `c`。坡印廷矢量 `S=(E×B)/μ₀=s ε₀ c E₀² sin²(kx−sωt) x̂`；非节点时沿传播方向，周期平均为 `<S>=s ε₀cE₀²/2 x̂`。数学精确节点 `sinφ=0` 时 `E=B=S=0`，瞬时能流无方向。

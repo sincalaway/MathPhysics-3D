@@ -11,6 +11,24 @@
 - `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
 - `assets/SeniorVacuumPlaneWaveAnimation-Bh4txZWj.js`：`36843e923e188c8197e1fee1eb06d07c14aa73c32856d618ce2d63f029d2a153`
 
+## 理想气体状态方程与状态变化（2026-12-20）
+
+新增高中物理专题 `senior-ideal-gas-state-equation` 和专属懒加载双态活塞动画。限定封闭系统中物质的量不变的理想气体：`pV=Nk_B T=nRT`、`R=N_Ak_B`，比较两态时 `p₁V₁/T₁=p₂V₂/T₂`。压强用绝对压强，温度用 K，升数先换算为 m³；理想模型忽略分子自身体积和分子间作用，通常适用于低密度、远离液化条件的气体。默认 `n=0.50 mol`，参考态 `300 K、10 L`，目标态 `450 K、15 L`，两态 `p≈124.716939 kPa`、`pV/T=nR≈4.157231309 J/K`。播放进度只在两个状态参数间插值，不表示真实热力学过程或物理时间。公式与近似条件依据 [OpenStax College Physics 2e §13.3](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law) 和 [University Physics Volume 2 §2.1](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **339 文件、2015/2015**；理想气体专项 Chromium **3/3**，全站根路径 Production 预览 Chromium **792/792**（4 workers、无重试）；严格 TypeScript、主题索引 **176/176**、索引检查及根路径 Production 构建通过。动画块 **5,962 B**；窄屏用桌面 Chromium 视口模拟。构建保留既有 Zod 注释提示及 Cuboid 动画约 **891.51 kB** 大分块警告。
+
+**Production 发布与线上核验**：源码提交 `d07bd1c85ab0718bc93dec777647c7ac8d89dfc4` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `117b6464-6716-4848-92f4-41fc305dc3b3`，正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [117b6464.mathphysics-3d.pages.dev](https://117b6464.mathphysics-3d.pages.dev)；共 **255** 个静态文件，本次上传 **185**、复用 **70**。两个域名的专题 Chromium 各 **3/3**；首页、入口 JS、CSS、专题索引数据、详情页、物理主题数据和动画 JS 共 **14/14** 项均 HTTP 200 且与本地构建逐字节一致。
+
+线上关键资源 SHA-256：
+
+- `index.html`：`f15857cd9466fb76fc817dddb179ec8f2a27fd0552d3620619be36364a7e5b3d`
+- `assets/index-BMBGJvfG.js`：`ebb7e37b98c288cb5bc83d94c36affa9edfbe472a355c719988a489f32a94188`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/topic-BSTx59XM.js`：`0c0e5cdab7e7763a051f0d41b9c8555d9f5dd8212b5e7e2b47111d8118a627f9`
+- `assets/TopicPage-X7oefuK1.js`：`877100a0ed810282313a068f69383fe5e1814b2d9175fb5c7b443fb6c2b9dce2`
+- `assets/topics-BDVOlrC6.js`：`5be268b5f9d903ba099fc84dcb4cf26585a51a065974ba68d297e69f9d7d910b`
+- `assets/SeniorIdealGasStateEquationAnimation-DLpgaNEw.js`：`c4487c1ba3c58930bf8c0367f24c540dc243440cf9202c5fc8399e1079887ddf`
+
 ## 衍射光栅：主极大、级次与角分散（2026-12-20）
 
 新增高中物理专题 `senior-diffraction-grating` 和专属懒加载 SVG 动画。限定单色光法向入射理想透射光栅，`d=10⁻³/g`（g 单位条/mm）、`d sinθₘ=mλ`；`|m|λ=d` 对应 ±90° 掠射，不能与有限平面屏相交，大于则不传播，有限屏最高正级次为 `ceil(d/λ)−1`。归一化干涉因子 `[sin(Nα)/(N sinα)]²`、`α=πd sinθ/λ` 不包含单缝包络；局部角分散 `dθ/dλ=m/(d cosθ)` 不能单独视为仪器分辨率。默认 500 条/mm、550 nm、m=2 时 d=2 μm、θ≈33.367°、最高有限屏正级次 3、角分散约 0.068604°/nm；500 nm 时 m=4 为掠射、m=5 不传播。来源：[OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings)、[RIT 光栅讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。

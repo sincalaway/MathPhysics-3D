@@ -6,6 +6,14 @@
 
 **Production 与线上验收**：Cloudflare Pages Production/main 部署 `c3e7fa40-9c6d-4cef-94ae-603ff807e771`；正式域名 https://mathphysics-3d.pages.dev 和部署别名 https://c3e7fa40.mathphysics-3d.pages.dev 的行波 Chromium 各 **3/3**。入口、样式、专题动画及首页共 **8/8** 次 GET 均 HTTP 200，且与本地构建逐字节一致；源码提交和资源哈希见 `ROADMAP.md`。
 
+## 理想气体状态方程与状态变化（2026-12-20）
+
+新增 `senior-ideal-gas-state-equation` 专属懒加载双态活塞动画，显示参考态与目标态的压强、体积、温度及 `pV/T=nR`，并可分别调整目标温度和体积。进度明确表示状态参数插值，只用于比较两端状态，不模拟真实热力学过程或物理时间；舞台说明使用绝对压强和 K，输入体积按 L 转为 m³。专属动画块 **5,962 B**。可访问区域与有名称的滑块由专题 E2E 覆盖，320px 窄屏无页面横向溢出并可完成练习；此窄屏检查是桌面 Chromium 视口模拟，不代表真机触控或读屏人工验收。专题仍为 `draft`、`lastReviewed=null`。
+
+完整 Vitest **339 文件、2015/2015**，专题 Chromium **3/3**，全站根路径 Production 预览 Chromium **792/792**，严格 TypeScript、索引 **176/176**、根路径构建通过。
+
+**Production 与线上验收**：Cloudflare Pages Production/main 部署 `117b6464-6716-4848-92f4-41fc305dc3b3`；正式域名 https://mathphysics-3d.pages.dev 和部署别名 https://117b6464.mathphysics-3d.pages.dev 上的专题 Chromium 各 **3/3**。两域名首页、入口、主题数据、详情页、样式及专属动画共 **14/14** 项 HTTP 200 且与本地构建逐字节一致。源码提交和完整资源哈希见 `ROADMAP.md`。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 新增 `senior-vacuum-plane-wave` 专属懒加载 SVG 动画，显示传播方向、沿 y 的电场与沿 z 的磁场分量曲线、波长和当前瞬时/平均能流方向；频率、电场幅值、方向及一个周期相位进度均与读数联动。方向反转时固定坐标场分量反相，动画标签和课堂说明分别交代数学精确节点与相位容差内的近似节点；容差内按零显示瞬时能流但不钳位非零场值。进度滑块无障碍值描述说明 `t=p/f` 以及播放速度不是物理传播速度或波的产生过程。区域可聚焦、窄屏横向查看；窄屏回归是桌面 Chromium 视口模拟，真实设备和读屏验收待完成。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
