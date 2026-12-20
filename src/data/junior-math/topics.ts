@@ -176,6 +176,51 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-number-line-addition',
+    title: '数轴上的有理数加法',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '数与代数 · 有理数',
+    formulaLatex: 'a+b',
+    summary: '在数轴上从 0 定位 a，再沿 b 所表示的方向移动，直观呈现和 a+b 的位置。',
+    variables: [
+      { symbol: 'a', name: '第一个有理数（起点）', unit: '无固定单位（示意）' },
+      { symbol: 'b', name: '第二个有理数（带方向的位移）', unit: '无固定单位（示意）' },
+      { symbol: 'a+b', name: '和（终点位置）', unit: '无固定单位（示意）' },
+    ],
+    conditions: [
+      '数轴从左向右数值增大；正数对应向右移动，负数对应向左移动，0 既不是正数也不是负数。',
+      '动画先从 0 移到 a，再沿 b 的方向移动到 a+b；进度仅代表第二段路径的位置，不表示 a+b 的比例或计算完成度。',
+      'a、b 可以是整数或分数等有理数；本演示用 −10 到 10 的连续示意范围，并以 0.5 为调节步长。',
+    ],
+    derivation: [
+      '第一段从 0 到 a，确定第一个加数在数轴上的位置。',
+      '第二段从 a 出发：b>0 向右移动 b 个单位，b<0 向左移动 |b| 个单位，b=0 保持在 a。',
+      '第二段结束的位置就是和 a+b；例如 a=−2、b=3 时，先到 −2，再向右 3 个单位到 1。',
+    ],
+    parameters: [
+      { key: 'a', label: '第一个加数 a', min: -10, max: 10, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '第二个加数 b', min: -10, max: 10, step: 0.5, initial: 3, unit: '' },
+    ],
+    animationType: 'junior-number-line-addition',
+    difficulty: '基础',
+    examples: [{ prompt: '在数轴上计算 −2+3。', answer: '1', explanation: '从 0 移到 −2，再因第二个加数 3 为正数向右移动 3 个单位，终点为 1。' }],
+    exercises: [{ id: 'junior-number-line-addition-1', prompt: '在数轴上计算 −4+1.5。请输入和。', answer: '-2.5', explanation: '从 −4 出发，第二个加数 1.5 为正数，向右移动 1.5 个单位，得到 −2.5。' }],
+    relatedTopics: [],
+    curriculumTags: ['数与代数', '有理数', '数轴', '有理数加法'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；具体教材版本待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax Elementary Algebra 2e · 1.3 Add and Subtract Integers', url: 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers', note: '数轴上从左到右数值增大、负数位于 0 左侧，以及整数加法的方向性参考。' },
+      { label: 'OpenStax Elementary Algebra 2e · 1.6 Add and Subtract Fractions', url: 'https://openstax.org/books/elementary-algebra-2e/pages/1-6-add-and-subtract-fractions', note: '分数作为有理数示例及同分母分数加法规则参考；不用于中国教材年级映射。' },
+      { label: 'GoOpenNC OER · Adding Integers on a Number Line', url: 'https://goopennc.oercommons.org/courseware/lesson/5087/overview', note: '从 0 到第一个加数，再按第二个加数正向右、负向左移动的数轴模型；该规则可扩展到有理数。' },
+      { label: 'OpenStax Prealgebra 2e · 3.1 Introduction to Integers', url: 'https://openstax.org/books/prealgebra-2e/pages/3-1-introduction-to-integers', note: '数轴以及正负数位置和大小关系的基础参考。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

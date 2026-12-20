@@ -17,12 +17,14 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-equation',
       'junior-pythagorean-theorem',
       'junior-quadratic-function',
+      'junior-number-line-addition',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
       'linear-equation-2d',
       'pythagorean-proof-2d',
       'quadratic-function-2d',
+      'junior-number-line-addition',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -44,6 +46,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-equation': '5',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
+      'junior-number-line-addition': '-2.5',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -56,5 +59,21 @@ describe('阶段三初中数学首批内容', () => {
   it('二次函数公式保留 LaTeX 的 quad 命令而不是把反斜杠吞掉', () => {
     const quadratic = juniorMathTopics.find((topic) => topic.id === 'junior-quadratic-function');
     expect(quadratic?.formulaLatex).toBe('y=ax^2+bx+c\\quad(a\\ne 0)');
+  });
+
+  it('数轴加法专题使用 a、b 参数并明确第二段进度语义', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-number-line-addition');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toBe('a+b');
+    expect(topic?.animationType).toBe('junior-number-line-addition');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: '第一个加数 a', min: -10, max: 10, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '第二个加数 b', min: -10, max: 10, step: 0.5, initial: 3, unit: '' },
+    ]);
+    expect(topic?.derivation.join(' ')).toContain('从 0 到 a');
+    expect(topic?.conditions.join(' ')).toContain('进度仅代表第二段路径的位置');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
   });
 });

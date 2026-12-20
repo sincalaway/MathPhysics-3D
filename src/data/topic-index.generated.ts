@@ -375,6 +375,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "二次函数 y=ax²+bx+c 的图像与参数 函数 · 二次函数 七至九年级（常见编排参考） 调节 a、b、c，观察抛物线开口、顶点、对称轴、判别式与实数零点如何联动。 y=ax^2+bx+c\\quad(a\\ne 0) math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 x 自变量 y 函数值 a 二次项系数 b 一次项系数 c 常数项 Δ 判别式 b²−4ac 数与代数 函数 二次函数 抛物线 判别式"
   },
   {
+    "id": "junior-number-line-addition",
+    "title": "数轴上的有理数加法",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 有理数",
+    "formulaLatex": "a+b",
+    "summary": "在数轴上从 0 定位 a，再沿 b 所表示的方向移动，直观呈现和 a+b 的位置。",
+    "animationType": "junior-number-line-addition",
+    "searchText": "数轴上的有理数加法 数与代数 · 有理数 七至九年级（常见编排参考） 在数轴上从 0 定位 a，再沿 b 所表示的方向移动，直观呈现和 a+b 的位置。 a+b math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a 第一个有理数（起点） b 第二个有理数（带方向的位移） a+b 和（终点位置） 数与代数 有理数 数轴 有理数加法"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

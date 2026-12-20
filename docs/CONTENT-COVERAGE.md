@@ -16,6 +16,14 @@
 本地验收：完整 Vitest **351 文件、2094/2094**；绝热模型/动画/数据定向测试 **31/31**；绝热专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **809/809**（4 workers）；严格 TypeScript、结构化索引 **182 项（高中物理 53 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。构建产物 **261** 个文件；专属动画块 **10,642 B**（gzip **3,741 B**）。
 **Production 归档**：源码提交 `97da1e068c0167ca48ae1b3f4550cf57983d2a0b` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `8bf3fe4a-9775-4e4b-bee7-0d4cf45ec0fd` 完成，上传 **191** 个文件、复用 **70** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://8bf3fe4a.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**；两域名全部 261 个构建文件共 **522/522** 次 GET 均 HTTP 200 且与本地 `dist` 逐字节一致。ZIP 共 **261** 个文件且逐项匹配 `dist`，SHA-256 `bd42c3b21f037dd80611a3182471e5a40b1c3619b174eb658963bf4a24365eb7`；资源哈希见[路线图](ROADMAP.md)。
 
+## 数轴上的有理数加法（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-number-line-addition` | 数轴上的有理数加法 | 初中数学 | `draft` |
+
+以有向线段呈现 `a+b`：先由 0 移至 a，再依 b 的符号向右或向左移动，终点为 `a+b`；动画进度仅控制第二段位置。GoOpenNC 的整数数轴模型与 OpenStax 的数轴方向、整数加法模型共同支持此规则；CK-12 提供有理数数轴加法示例。交互步长为 0.5，参数限于 −10 至 10，仅覆盖有限演示样例，不代表任意有理数输入。来源：[GoOpenNC](https://goopennc.oercommons.org/courseware/lesson/5087/overview)、[OpenStax §3.1](https://openstax.org/books/prealgebra-2e/pages/3-1-introduction-to-integers)、[OpenStax §3.2](https://openstax.org/books/prealgebra-2e/pages/3-2-add-integers)、[CK-12](https://flexbooks.ck12.org/cbook/ck-12-cbse-maths-class-8/section/1.2/related/lesson/addition-of-rational-numbers-alg-i/)。主题保持 `draft`、`lastReviewed=null`；自动化测试不等于人工学科审核。
+本地验收：完整 Vitest **353 文件、2113/2113**；模型测试 **9/9**、动画组件测试 **9/9**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **812/812**（4 workers、零重试）；严格 TypeScript、结构化索引 **183 项（高中物理 53 项）**、索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **262** 个文件；专属动画块 **5,953 B**（gzip **2,480 B**）。
+
 ## 单原子理想气体等容过程与热力学第一定律（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
