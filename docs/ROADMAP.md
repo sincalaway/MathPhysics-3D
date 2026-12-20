@@ -1,3 +1,19 @@
+## 实数的分类与数轴表示（2026-12-20）
+
+新增初中数学专题 `junior-real-number-classification`，演示实数由有理数与无理数组成、`ℕ⊂ℤ⊂ℚ⊂ℝ` 和实数与数轴点的一一对应。整数根号示例限 2–10，完全平方数如 `√4=2` 为有理数，非完全平方数如 `√2`、`√7` 的算术平方根为无理数。数轴示意使用有限小数近似；进度只切换讲解步骤。教材年级和单元映射待核对，主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：完整 Vitest **363 文件、2180/2180**；本地专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **827/827**；严格 TypeScript、**188** 项结构化索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **268** 个文件、**5,182,770 B**，保留项目已有的 Zod 注释提示和约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与归档**：源码提交 `8e0bfdc5393de9040d0904c5f36655644ebe63f0` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `c0521891-b7ed-4765-9858-fc221d154d37`，来源 `8e0bfdc`，上传 **197** 个新文件、复用 **71** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://c0521891.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**；通过 Chromium 对两域全部 **268** 个 `dist` 文件的 **536/536** 次请求均为 HTTP 200，字节数和 SHA-256 与本地一致。本地 ZIP `/tmp/mathphysics-3d-junior-real-number-classification-root-2026-12-20.zip` 含 **268** 个文件、**2,131,130 B**，逐文件匹配 `dist`，SHA-256 `3da936ea85245e99e47ce9514e221e7b70d8cb31d20d524e20fecd95e5af165e`；ZIP 仅供归档，发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `0bb3001564d5e0a982da3bc82b938706a229ecf9cb2c67f51692743de5acaca7` |
+| `assets/index-DGm8hiRJ.js` | 579,871 B | `433de97974795f23891ea12ba3f296ebdd70d0613c49ca46c908e93e49c57fbf` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-DTChclKN.js` | 80,912 B | `3f17f21eacbaa84ea449148b9f7f2c779f2afd9f2b654b3d14de46ed8c8c1367` |
+| `assets/JuniorRealNumberLineAnimation-DDMF4f8C.js` | 6,098 B | `cfdfcd5b7aa3e286d8c35b2969f7961e39af8cb2121c716cbc64400d234bcb11` |
+
 ## 合并同类项（2026-12-20）
 
 新增初中数学专题 `junior-combine-like-terms`：仅将字母部分与指数相同的项合并，系数相加并保留字母部分；常数彼此为同类项。默认 `−2x²+3x²+3x+2x−1+5=x²+5x+4`，交互系数 a、b、c 的范围为 −5 至 5、步长 0.5；分组动画依次显示识别、系数求和和整理结果，范围不延伸至多项式乘法、因式分解或解方程。来源与审核状态见 `FORMULA-REVIEW.md`。

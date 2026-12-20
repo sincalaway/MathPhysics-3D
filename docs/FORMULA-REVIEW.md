@@ -3,6 +3,8 @@
 
 对正整数 `n`，若 `n` 是完全平方数，则 `√n` 为整数；若 `n` 不是完全平方数，则 `√n` 为无理数。示例 `√2≈1.414` 且 `1<√2<2`，`√4=2` 用于提醒根号记号本身不意味着无理数。计算器小数值仅用于有限精度定位，夹逼整数不表示已精确作图。控件范围仅为整数 `2–10`；该有限交互范围不限制所述数学结论。概念参照 [OpenStax Elementary Algebra 2e §1.8](https://openstax.org/books/elementary-algebra-2e/pages/1-8-the-real-numbers) 与 [LibreTexts · The Real Number Line and the Real Numbers](https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_(Ellis_and_Burzynski)/02%3A_Basic_Properties_of_Real_Numbers/2.03%3A_The_Real_Number_Line_and_the_Real_Numbers)。教育部页面确认《义务教育数学课程标准（2022年版）》发布及附件；华东师范大学出版社文件是课标解读，不能称作课标原文或据此推定具体教材年级/单元。专题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
 
+本地验收：完整 Vitest **363 文件、2180/2180**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **827/827**；严格 TypeScript、188 项索引检查和 Production 构建通过。公开 `main` 源码提交 `8e0bfdc5393de9040d0904c5f36655644ebe63f0`；Cloudflare Pages Production/main 部署 `c0521891-b7ed-4765-9858-fc221d154d37`。正式域与部署别名专题 Chromium 各 **3/3**，两域全量构建资源 **536/536** 次请求的状态、字节数和 SHA-256 均与本地一致；ZIP 与资源哈希见 `ROADMAP.md`。
+
 ## 有理数乘法的符号法则（2026-12-20）
 将有理数写成符号与绝对值的乘积：`ab=(sgn(a)sgn(b))|a||b|`。两个非零因数同号时符号乘积为正，异号时为负；至少一个因数为零时 `ab=0`。默认 `a=−2,b=−3`，得 `|a||b|=6` 且 `ab=6`；练习 `a=−1.5,b=2`，得 `ab=−3`。图中普通矩形面积只表达 `|a||b|≥0`，不能解释成负面积；乘积正负由两个有向坐标方向的组合表示。
 

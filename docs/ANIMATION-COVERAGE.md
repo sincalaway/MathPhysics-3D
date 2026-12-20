@@ -3,6 +3,10 @@
 
 本地组件测试 **4/4**，专题 Chromium **3/3** 覆盖首页入口与来源、根号类别切换、320px 桌面视口模拟、练习提交和深链刷新；结构化内容与索引定向检查通过。窄屏模拟不代表真机触控或人工读屏验收，主题保持 `draft`、`lastReviewed=null`。
 
+完整 Vitest **363 文件、2180/2180**，根路径 Production 预览全站 Chromium **827/827**。专属动画块 `JuniorRealNumberLineAnimation-DDMF4f8C.js` **6,098 B**，SHA-256 `cfdfcd5b7aa3e286d8c35b2969f7961e39af8cb2121c716cbc64400d234bcb11`。
+
+**Production 与线上验收**：公开 `main` 源码提交 `8e0bfdc5393de9040d0904c5f36655644ebe63f0`；Cloudflare Pages Production/main 部署 `c0521891-b7ed-4765-9858-fc221d154d37`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://c0521891.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **268** 个构建文件共 **536/536** 次浏览器请求均 HTTP 200、字节数和 SHA-256 与本地一致。完整归档见 `ROADMAP.md`。
+
 ## 有理数乘法的符号法则（2026-12-20）
 新增 `junior-rational-multiplication-sign` 专属懒加载 SVG：横纵坐标分别呈现有向因数 a、b，方向表达因数正负，点 `(a,b)` 所在象限/方向组合表达乘积符号；矩形边长为 `|a|` 与 `|b|`，普通面积始终非负。若有零因数则乘积为零且不画非零矩形。进度只逐步展开面积，不表示时间或计算完成度。具名图像替代文本说明因数、符号规则、绝对值乘积、当前展开面积与进度；状态文字不进行逐帧 `aria-live` 播报。
 

@@ -5,6 +5,10 @@
 
 说明实数由互不相交的有理数与无理数组成，`ℕ⊂ℤ⊂ℚ⊂ℝ`，并呈现数轴点与实数的一一对应。有理数可写成分母非零的整数之比；有限小数和循环小数为有理数，无理数不能写成整数之比。根号示例仅取 2–10 的整数：完全平方根如 `√4=2` 为有理数，非完全平方根如 `√2`、`√7` 为无理数；数轴位置用近似小数绘制，并明确近似不代表精确刻度。教育部发布页与附件用于确认课标来源；华东师范大学出版社材料是课标解读而非课标原文；概念另参 [OpenStax Elementary Algebra 2e §1.8](https://openstax.org/books/elementary-algebra-2e/pages/1-8-the-real-numbers) 与 [LibreTexts · The Real Number Line](https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_(Ellis_and_Burzynski)/02%3A_Basic_Properties_of_Real_Numbers/2.03%3A_The_Real_Number_Line_and_the_Real_Numbers)。具体年级、教材和单元映射待核对，主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：完整 Vitest **363 文件、2180/2180**；本地专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **827/827**；严格 TypeScript、**188** 项索引检查、`git diff --check` 和根路径 Production 构建通过。
+
+**Production 归档**：源码提交 `8e0bfdc5393de9040d0904c5f36655644ebe63f0` 已推送并核对公开 `main`；Cloudflare Pages Production/main 部署 `c0521891-b7ed-4765-9858-fc221d154d37`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://c0521891.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **268** 个构建文件共 **536/536** 次浏览器请求均 HTTP 200 且字节数和 SHA-256 与本地一致。ZIP 及关键资源哈希见 `ROADMAP.md`。
+
 ## 有理数除法（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
