@@ -1,4 +1,7 @@
-## 当前初中数学专题：数字系数一元一次不等式与数轴解集
+## 当前初中数学专题：锐角三角函数——直角三角形中的边比
+`src/lib/juniorAcuteAngleTrigonometry.ts` 独立计算所选锐角与斜边给定时的对边、邻边及 `sin`、`cos`、`tan`，拒绝非锐角、非正长度和非有限结果。`src/animations/JuniorAcuteAngleTrigonometryAnimation.tsx` 由 `junior-acute-angle-trigonometry` 在注册表中 `React.lazy` 加载，按三步显示三边相对所选角的命名、三个边比与固定角缩放时比例不变；首页入口、讲解进度、方向键滚动和窄屏舞台同步接入。`src/data/junior-math/topics.ts` 记录公式、条件、推导、练习、OpenStax 来源及 `draft`/`lastReviewed=null`；模型、动画、内容和 E2E 分别验证。范围仅限直角三角形内 `0°<θ<90°` 的三个边比，不含单位圆、反三角函数、一般三角形或解三角形。
+
+## 近期初中数学专题：数字系数一元一次不等式与数轴解集
 `src/lib/juniorLinearInequality.ts` 独立计算 `ax+b⋈c`（`a≠0`），拒绝零系数、非安全整数与无效关系符；按 `a` 的符号决定是否反转 `<、≤、>、≥`，将 `(c−b)/a` 约分为分子/正分母，并返回解集方向及开/闭端点。`src/animations/JuniorLinearInequalityAnimation.tsx` 由 `junior-linear-inequality` 在注册表中 `React.lazy` 加载，按四步显示推导和最终数轴射线；控制器提供相应讲解进度/可访问名称，窄屏舞台使用内部横向滚动。`src/data/junior-math/topics.ts` 保留公式边界、来源、练习与 `draft`/`lastReviewed=null`；生成索引、首页目录及独立模型/动画/E2E 测试同步更新。范围不含不等式组、绝对值、含参或应用题解析。
 
 ## 已发布初中数学专题：提取公因式

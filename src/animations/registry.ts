@@ -28,6 +28,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-linear-system-elimination': lazy(() => import('./JuniorLinearSystemEliminationAnimation')),
   'junior-inverse-proportional-function': lazy(() => import('./JuniorInverseProportionalFunctionAnimation')),
   'junior-similar-triangle-proportions': lazy(() => import('./JuniorSimilarTriangleProportionsAnimation')),
+  'junior-acute-angle-trigonometry': lazy(() => import('./JuniorAcuteAngleTrigonometryAnimation')),
   'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'junior-combine-like-terms': lazy(() => import('./JuniorCombineLikeTermsAnimation')),
   'junior-common-factor': lazy(() => import('./JuniorCommonFactorAnimation')),

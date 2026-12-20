@@ -840,6 +840,57 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-acute-angle-trigonometry',
+    title: '锐角三角函数：直角三角形中的边比',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '图形与几何 · 直角三角形与锐角三角函数',
+    formulaLatex: String.raw`\sin\theta=\frac{\text{对边}}{\text{斜边}},\quad\cos\theta=\frac{\text{邻边}}{\text{斜边}},\quad\tan\theta=\frac{\text{对边}}{\text{邻边}}`,
+    summary: '在直角三角形中选定一个锐角 θ，以该角为参照定义对边和邻边；sin、cos、tan 分别是对边/斜边、邻边/斜边、对边/邻边，且 tan θ=sin θ/cos θ。',
+    variables: [
+      { symbol: 'θ', name: '直角三角形内选定的一个锐角', unit: '度（°），0°<θ<90°' },
+      { symbol: 'a', name: '相对 θ 的对边长度', unit: 'cm（交互示例）' },
+      { symbol: 'b', name: '相对 θ 的邻边长度（不含斜边）', unit: 'cm（交互示例）' },
+      { symbol: 'c', name: '斜边长度，位于直角的对面', unit: 'cm（交互示例）' },
+      { symbol: 'sin θ、cos θ、tan θ', name: '无量纲的边长比', unit: '无单位' },
+    ],
+    conditions: [
+      '三角形有一个 90° 角；θ 是另一个角中的一个锐角，数学定义范围为 0°<θ<90°。滑块仅展示 15°–75° 的有限示例。',
+      '对边和邻边均以所选锐角 θ 为参照命名；斜边始终在直角的对面，不因选择哪个锐角而改变。',
+      '三个三角函数值是边长比，长度单位相消；同一个 θ 下，所有相似直角三角形的三个比值相同。斜边控件 2–8 cm 仅为示例范围。',
+      '本专题只定义锐角在直角三角形中的 sin、cos、tan，不包含单位圆、反三角函数、一般三角形或解三角形。',
+    ],
+    derivation: [
+      '令 a 为 θ 的对边，b 为 θ 的邻边，c 为斜边；直角三角形满足 a²+b²=c²。',
+      '按边比定义：sin θ=a/c，cos θ=b/c，tan θ=a/b。每个比值的分子与分母使用相同长度单位，因此比值无量纲。',
+      '由 (sin θ)/(cos θ)=(a/c)/(b/c)=a/b=tan θ，得到 tan θ=sin θ/cos θ。',
+      '固定 θ 把三边同时乘以同一正数 λ 时，(λa)/(λc)=a/c、(λb)/(λc)=b/c、(λa)/(λb)=a/b，故三边比保持不变。',
+    ],
+    parameters: [
+      { key: 'angleDeg', label: '锐角 θ', min: 15, max: 75, step: 0.01, initial: 36.87, unit: '°' },
+      { key: 'hypotenuseCm', label: '斜边 c', min: 2, max: 8, step: 0.5, initial: 5, unit: 'cm' },
+    ],
+    animationType: 'junior-acute-angle-trigonometry',
+    difficulty: '基础',
+    examples: [{ prompt: '直角三角形中，某锐角 θ 的对边、邻边、斜边分别为 3 cm、4 cm、5 cm。写出 sin θ、cos θ、tan θ。', answer: 'sin θ=3/5，cos θ=4/5，tan θ=3/4', explanation: '分别按定义计算：sin θ=3/5，cos θ=4/5，tan θ=3/4；tan θ 也等于 (3/5)/(4/5)=3/4。' }],
+    exercises: [
+      { id: 'junior-acute-angle-trigonometry-1', prompt: '某锐角 θ 的对边为 3 cm，斜边为 5 cm。sin θ 等于多少？请用最简分数输入。', answer: '3/5', explanation: 'sin θ=对边/斜边=3/5。' },
+      { id: 'junior-acute-angle-trigonometry-2', prompt: '某锐角 θ 的邻边为 4 cm，斜边为 5 cm。cos θ 等于多少？请用最简分数输入。', answer: '4/5', explanation: 'cos θ=邻边/斜边=4/5。' },
+      { id: 'junior-acute-angle-trigonometry-3', prompt: '某锐角 θ 的对边为 3 cm，邻边为 4 cm。tan θ 等于多少？请用最简分数输入。', answer: '3/4', explanation: 'tan θ=对边/邻边=3/4。' },
+    ],
+    relatedTopics: ['junior-pythagorean-theorem', 'junior-similar-triangle-proportions'],
+    curriculumTags: ['图形与几何', '直角三角形', '锐角三角函数', '正弦', '余弦', '正切'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax Algebra and Trigonometry 2e · §7.2 Right Triangle Trigonometry', url: 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry', note: '核对直角三角形中 sin、cos、tan 的对边/斜边、邻边/斜边、对边/邻边定义；不用于推定中国教材年级或单元。本专题不扩展到该节的任意角、单位圆或倒数函数。' },
+      { label: 'OpenStax Contemporary Mathematics · §10.8 Right Triangle Trigonometry', url: 'https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry', note: '表 10.1 交叉核对 sin θ=y/r、cos θ=x/r、tan θ=y/x 及相应边比定义；不用于推定中国教材年级或单元。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

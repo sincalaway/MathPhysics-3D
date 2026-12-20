@@ -555,6 +555,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "实数的分类与数轴表示 数与代数 · 实数 七至九年级（常见编排参考） 实数由互不相交的有理数与无理数组成；自然数、整数、有理数依次包含，数轴上的点与实数一一对应。 \\mathbb{R}=\\mathbb{Q}\\cup(\\mathbb{R}\\setminus\\mathbb{Q})\\quad\\mathbb{Q}\\cap(\\mathbb{R}\\setminus\\mathbb{Q})=\\varnothing math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 ℝ 实数集合，由有理数与无理数组成 ℚ 有理数集合，可写为两个整数之比且分母非零 ℝ∖ℚ 无理数集合，不能写为两个整数之比 n 根号内的非负整数示例；交互范围为 2 至 10 数与代数 实数 有理数 无理数 数轴"
   },
   {
+    "id": "junior-acute-angle-trigonometry",
+    "title": "锐角三角函数：直角三角形中的边比",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 直角三角形与锐角三角函数",
+    "formulaLatex": "\\sin\\theta=\\frac{\\text{对边}}{\\text{斜边}},\\quad\\cos\\theta=\\frac{\\text{邻边}}{\\text{斜边}},\\quad\\tan\\theta=\\frac{\\text{对边}}{\\text{邻边}}",
+    "summary": "在直角三角形中选定一个锐角 θ，以该角为参照定义对边和邻边；sin、cos、tan 分别是对边/斜边、邻边/斜边、对边/邻边，且 tan θ=sin θ/cos θ。",
+    "animationType": "junior-acute-angle-trigonometry",
+    "searchText": "锐角三角函数：直角三角形中的边比 图形与几何 · 直角三角形与锐角三角函数 七至九年级（常见编排参考） 在直角三角形中选定一个锐角 θ，以该角为参照定义对边和邻边；sin、cos、tan 分别是对边/斜边、邻边/斜边、对边/邻边，且 tan θ=sin θ/cos θ。 \\sin\\theta=\\frac{\\text{对边}}{\\text{斜边}},\\quad\\cos\\theta=\\frac{\\text{邻边}}{\\text{斜边}},\\quad\\tan\\theta=\\frac{\\text{对边}}{\\text{邻边}} math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对 θ 直角三角形内选定的一个锐角 a 相对 θ 的对边长度 b 相对 θ 的邻边长度（不含斜边） c 斜边长度，位于直角的对面 sin θ、cos θ、tan θ 无量纲的边长比 图形与几何 直角三角形 锐角三角函数 正弦 余弦 正切"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

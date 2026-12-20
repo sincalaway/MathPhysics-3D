@@ -1,3 +1,9 @@
+## 初中数学：锐角三角函数——直角三角形中的边比（2026-12-21）
+
+新增 `junior-acute-angle-trigonometry`，范围限定为直角三角形中选定锐角 `0°<θ<90°` 的 `sin θ=对边/斜边`、`cos θ=邻边/斜边`、`tan θ=对边/邻边`，并说明 `tan θ=sin θ/cos θ`。控件仅展示 `15°–75°`、斜边 `2–8 cm`；默认 `36.87°`、`5 cm`，近似 `3:4:5`。专属懒加载 SVG 展示固定角度同比缩放时边比不变；不把有限控件范围当作完整定义域。参考 [OpenStax Algebra and Trigonometry 2e §7.2](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry) 与 [OpenStax Contemporary Mathematics §10.8](https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry)。专题保持 `draft`、`lastReviewed=null`，待教材版本映射与人工学科审核。
+
+本地验收：模型/动画/主题数据定向 Vitest **44/44**；完整 Vitest **383 个文件、2282/2282**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **861/861**（4 workers）；严格 TypeScript、**198** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。预览器与构建均使用根路径配置。`dist` 共 **278** 个文件、**5,288,500 B**；专属动画块 **6,033 B**（gzip **2.32 kB**）。保留既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。
+
 ## 初中数学：反比例函数 y=k/x 的图像与象限（2026-12-21）
 
 新增 `junior-inverse-proportional-function`：专属懒加载 SVG 真实联动 `k`、非零 `x`、对应点、象限和两支图像；明确 `k>0` 对应第一/第三象限，`k<0` 对应第二/第四象限，坐标轴为渐近线且图形不相交。仅提供有限非零整数示例，不把控件范围当作数学定义域，不扩展一般有理函数或应用题解析器；参考 [OpenStax College Algebra 2e §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) 的 inverse variation。专题保持 `draft`、`lastReviewed=null`。

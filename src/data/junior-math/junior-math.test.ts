@@ -32,6 +32,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-classification',
+      'junior-acute-angle-trigonometry',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -53,6 +54,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-line',
+      'junior-acute-angle-trigonometry',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -67,6 +69,19 @@ describe('阶段三初中数学首批内容', () => {
     }
   });
 
+  it('锐角三角函数专题只覆盖直角三角形中的三个边比，并保留未审核状态', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-acute-angle-trigonometry');
+    expect(topic).toMatchObject({ animationType: 'junior-acute-angle-trigonometry', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('\\sin\\theta');
+    expect(topic?.formulaLatex).toContain('\\cos\\theta');
+    expect(topic?.formulaLatex).toContain('\\tan\\theta');
+    expect(topic?.conditions.join(' ')).toContain('0°<θ<90°');
+    expect(topic?.conditions.join(' ')).toContain('不包含单位圆、反三角函数');
+    expect(topic?.derivation.join(' ')).toContain('tan θ=sin θ/cos θ');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry')).toBe(true);
+  });
+
   it('练习结果与逐步推导一致，并注明已有专题的适用边界', () => {
     const answers = Object.fromEntries(juniorMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
@@ -76,6 +91,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-linear-system-elimination': '(4,-2)',
       'junior-inverse-proportional-function': '第四象限',
       'junior-similar-triangle-proportions': '6',
+      'junior-acute-angle-trigonometry': '3/5',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',

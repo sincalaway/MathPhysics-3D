@@ -26,6 +26,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-linear-system-elimination',
   'junior-inverse-proportional-function',
   'junior-similar-triangle-proportions',
+  'junior-acute-angle-trigonometry',
   'junior-rational-multiplication-sign',
   'junior-combine-like-terms',
   'junior-common-factor',

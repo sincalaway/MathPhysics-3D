@@ -1,3 +1,8 @@
+## 锐角三角函数：直角三角形中的边比（2026-12-21）
+取直角三角形内一个锐角 `θ`，令 `a`、`b`、`c` 分别为相对该角的对边、邻边和斜边，则 `sin θ=a/c`、`cos θ=b/c`、`tan θ=a/b`。由 `(sin θ)/(cos θ)=(a/c)/(b/c)=a/b` 得 `tan θ=sin θ/cos θ`。边长单位在比值中相消；固定角度同比缩放三边时三个边比不变。数学角度定义域为 `0°<θ<90°`，控件仅展示 `15°–75°`、斜边 `2–8 cm` 的有限例子。
+
+边比定义依据 [OpenStax Algebra and Trigonometry 2e §7.2](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry)，并由 [OpenStax Contemporary Mathematics §10.8](https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry) 表 10.1 交叉核对。来源用于核对概念公式，不用于推定中国教材版本、年级或单元；本专题不扩展到单位圆、反三角函数、一般三角形或解三角形。主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
 ## 数字系数一元一次不等式与数轴解集（2026-12-21）
 对 `ax+b⋈c` 且 `a≠0`，两边同减 `b` 得 `ax⋈c−b`，关系符不变；再同除 `a`。若 `a>0` 关系符不变，若 `a<0` 关系符反向。边界 `(c−b)/a` 用有理数分子/正分母约分表示；最终 `<`/`≤` 表示端点左侧，`>`/`≥` 表示右侧，严格关系端点不包含、含等号关系端点包含。默认 `−2x+2<6` 化为 `x>−2`；练习 `3x−5≤7` 化为 `x≤4`。
 
