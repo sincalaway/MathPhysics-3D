@@ -18,7 +18,11 @@
 
 完整 Vitest **329 文件、1962/1962**，严格 TypeScript、索引 **171/171** 和根路径 Production 构建通过；Malus 专项 Chromium **6/6**、全站根路径 Production 预览 Chromium **771/771**（分别 1 与 4 workers、无重试、退出码 0）。窄屏为桌面浏览器视口模拟，真实设备触控和读屏仍待人工验收；线上发布证据见 `ROADMAP.md`。
 
+**Production 与线上验收**：Cloudflare Pages Production 部署 `b56dd690-ae3d-41ba-bfc5-adf78c35881c` 已完成；正式域名与部署别名 Malus 专项 Chromium 各 **6/6**，首页、入口 JS、CSS 和动画块均 HTTP 200、与本地构建逐字节一致。资源 SHA-256 与公开源码提交见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+新增 `senior-young-double-slit-interference` 与专属懒加载 SVG `young-double-slit-2d`，展示双缝到屏上选定点的两条光路；位置扫描、波长、缝距和屏距联动有限源点路差、远场近似、相位差与归一化强度。进度扫描屏上位置而不是传播时间。模型限单色、相干、等振幅和零初相位差，不模拟有限缝宽包络、非相干光或近场衍射；图示不按实际尺度绘制。
 
 新增 `senior-young-double-slit-interference` 与专属懒加载 SVG `young-double-slit-2d`，展示双缝到屏上选定点的两条光路；位置扫描、波长、缝距和屏距联动有限源点路差、远场近似、相位差与归一化强度。进度扫描屏上位置而不是传播时间。模型限单色、相干、等振幅和零初相位差，不模拟有限缝宽包络、非相干光或近场衍射；图示不按实际尺度绘制。
 

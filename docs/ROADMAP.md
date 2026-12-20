@@ -34,7 +34,16 @@
 
 **本地验收**：运行时专题 **171**、高中物理 **42**、结构化索引 **171/171**；完整 Vitest **329 文件、1962/1962 通过**，严格 TypeScript、根路径 Production 构建通过。边界测试覆盖 89.9999°、90°精确归零和负入射强度；Malus 专项 Chromium **6/6**（1 worker、无重试），全站根路径 Production 预览 Chromium **771/771**（4 workers、无重试），均退出码 0。来源链接修正后的主题数据与索引定向测试 **27/27** 通过。
 
+**Production 发布与线上核验**：合并提交 `7181d5aa6a854751ae6a7d6f4f63cd175628d555` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Wrangler 4.176.0 将 250 个根路径构建文件部署到 Cloudflare Pages `mathphysics-3d` Production/main，部署 `b56dd690-ae3d-41ba-bfc5-adf78c35881c` 完成；本次新上传 180 个、复用已存在 70 个。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://b56dd690.mathphysics-3d.pages.dev 的 Malus 专项 Chromium 各 **6/6**（1 worker、无重试）。两域名首页、入口 JS、CSS 与 Malus 动画共八次 GET 均 HTTP 200，并与本地构建逐字节一致；发布包 `/tmp/mathphysics-malus-production.zip` 的 250 个文件与 `dist` 一致，SHA-256 `e3b5ac8e45d7fb3a7f68b78afb292e8fe113e8fb0837819db6be3b836458d99e`。
+
+- `index.html`：`e8db44cf3cc6553c18cd007ddad48d03c9d67012a75ac557a13769099b284376`
+- `assets/index-ePOzzrS0.js`：`abe50984e0b96ac3ddcd1fb3da6948f3a794b1b3a8ea565e1a56cfccd15a57c0`
+- `assets/index-BAYlv0XA.css`：`064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`
+- `assets/MalusLawAnimation-CDy_a6jP.js`：`d0c5f1d2635005a49ca8dc52332bb62572f3ab4dce45827c648369b35874a700`
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
 新增高中物理专题 `senior-young-double-slit-interference` 与专属懒加载 SVG，限定单色、相干、等振幅、零初始相位差的理想窄缝模型。用 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)` 计算有限源点路差 `Δl=r₂−r₁`；远屏近似 `Δl≈d sinθ`、`θ=atan(y/D)`；归一化强度 `I/Imax=cos²(πΔl/λ)`，亮纹 `Δl=mλ`，暗纹 `Δl=(m+½)λ`，小角时 `y_m≈mλD/d`、`β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`，屏上位置扫描 ±6.6 mm。参数范围 λ 450–650 nm、d 0.20–1.00 mm、D 0.5–2.0 m；不模拟有限缝宽包络、非相干光或近场菲涅耳衍射。依据 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 与 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。主题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 

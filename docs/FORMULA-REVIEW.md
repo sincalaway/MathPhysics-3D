@@ -18,7 +18,11 @@
 
 来源链接修正后专题数据与索引定向测试 **27/27** 通过；Malus 专项 Chromium **6/6**、全站根路径 Production 预览 Chromium **771/771**（4 workers、无重试），退出码均为 0。部署与线上资源验收见 `ROADMAP.md`。
 
+Cloudflare Pages Production 部署 `b56dd690-ae3d-41ba-bfc5-adf78c35881c` 完成；正式域名与部署别名上的 Malus 专项 Chromium 各 **6/6**，两域名首页、入口、样式及动画资源均 HTTP 200 并与本地构建逐字节一致。公开源码提交和各资源 SHA-256 见 `ROADMAP.md`。
+
 ## 杨氏双缝干涉：路差、亮暗纹与小角条纹（2026-12-20）
+
+设双缝位于 `(0,±d/2)`、屏上点为 `(D,y)`，距离 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)`，有符号几何路差 `Δl=r₂−r₁`。远屏 `D≫d` 时 `Δl≈d sinθ`，其中 `θ=atan(y/D)`；进一步在小角下 `sinθ≈tanθ=y/D`。单色等振幅、相干且双缝初相位差为零时，`Δφ=2πΔl/λ`、`I/Imax=cos²(Δφ/2)`。相长条件 `Δl=mλ`，相消 `Δl=(m+½)λ`，小角亮纹位置 `y_m≈mλD/d`、间距 `β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`；在这些假设下扫描 ±6.6 mm。公式和近似条件参照 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 和 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。模型不描述有限缝宽衍射包络及非相干照明；专题保持 `draft`，人工学科审核与教材映射待完成。
 
 设双缝位于 `(0,±d/2)`、屏上点为 `(D,y)`，距离 `r₁=√(D²+(y−d/2)²)`、`r₂=√(D²+(y+d/2)²)`，有符号几何路差 `Δl=r₂−r₁`。远屏 `D≫d` 时 `Δl≈d sinθ`，其中 `θ=atan(y/D)`；进一步在小角下 `sinθ≈tanθ=y/D`。单色等振幅、相干且双缝初相位差为零时，`Δφ=2πΔl/λ`、`I/Imax=cos²(Δφ/2)`。相长条件 `Δl=mλ`，相消 `Δl=(m+½)λ`，小角亮纹位置 `y_m≈mλD/d`、间距 `β≈λD/d`。默认 `λ=550 nm、d=0.50 mm、D=1 m`，`β≈1.10 mm`；在这些假设下扫描 ±6.6 mm。公式和近似条件参照 [OpenStax §3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) 和 [§3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)。模型不描述有限缝宽衍射包络及非相干照明；专题保持 `draft`，人工学科审核与教材映射待完成。
 
