@@ -11,7 +11,7 @@ describe('阶段三初中数学首批内容', () => {
     expect(juniorMathGrades.every((grade) => grade.focusAreas.length >= 3 && grade.plannedTopics.length >= 2)).toBe(true);
   });
 
-  it('结构化记录涵盖函数、方程、几何证明和有理数运算，并保留草稿状态', () => {
+  it('结构化记录涵盖函数、方程、几何证明、有理数运算和整式化简，并保留草稿状态', () => {
     expect(juniorMathTopics.map((topic) => topic.id)).toEqual([
       'linear-function',
       'junior-linear-equation',
@@ -20,6 +20,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition',
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
+      'junior-combine-like-terms',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -29,6 +30,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition',
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
+      'junior-combine-like-terms',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -53,6 +55,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition': '-2.5',
       'junior-number-line-subtraction': '-2.5',
       'junior-rational-multiplication-sign': '-3',
+      'junior-combine-like-terms': '5',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -118,6 +121,26 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.exercises[0].answer).toBe('-3');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers')).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('multiplication-of-rational-numbers-bsc-alg'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('合并同类项专题区分字母部分与指数，且只演示系数相加', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-combine-like-terms');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('junior-combine-like-terms');
+    expect(topic?.formulaLatex).toContain('ax^2+3x^2=(a+3)x^2');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: 'x² 项系数 a', min: -5, max: 5, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: 'x 项系数 b', min: -5, max: 5, step: 0.5, initial: 3, unit: '' },
+      { key: 'c', label: '常数项系数 c', min: -5, max: 5, step: 0.5, initial: -1, unit: '' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('x² 与 x、x 与 y');
+    expect(topic?.conditions.join(' ')).toContain('不涉及多项式乘法、因式分解或方程求解');
+    expect(topic?.examples[0].answer).toBe('x²+5x+4');
+    expect(topic?.exercises[0].answer).toBe('5');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-1-add-and-subtract-polynomials')).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('khanacademy.org/math/cc-sixth-grade-math'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

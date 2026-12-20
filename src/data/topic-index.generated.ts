@@ -411,6 +411,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "有理数乘法的符号法则 数与代数 · 有理数 七至九年级（常见编排参考） 先判断两个因数的符号，再把绝对值相乘：同号得正、异号得负，含零因数时积为零。 ab=(\\operatorname{sgn}(a)\\operatorname{sgn}(b))|a||b| math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b 两个有理数因数 |a|、|b| 两个因数的绝对值 ab 乘积；符号由因数方向组合决定 数与代数 有理数 有理数乘法 符号法则 绝对值"
   },
   {
+    "id": "junior-combine-like-terms",
+    "title": "合并同类项",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "ax^2+3x^2=(a+3)x^2\\quad bx+2x=(b+2)x\\quad c\\cdot1+5\\cdot1=(c+5)\\cdot1",
+    "summary": "同类项的字母与指数完全相同，合并时将系数相加并保留字母部分；不同字母或不同指数不合并，常数项彼此为同类项。",
+    "animationType": "junior-combine-like-terms",
+    "searchText": "合并同类项 数与代数 · 整式 七至九年级（常见编排参考） 同类项的字母与指数完全相同，合并时将系数相加并保留字母部分；不同字母或不同指数不合并，常数项彼此为同类项。 ax^2+3x^2=(a+3)x^2\\quad bx+2x=(b+2)x\\quad c\\cdot1+5\\cdot1=(c+5)\\cdot1 math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 x 示例中的字母变量 a、b、c 三个可调项的系数 x²、x、1 三种不同字母部分；常数项的字母部分为 1 数与代数 整式 单项式 同类项 合并同类项"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

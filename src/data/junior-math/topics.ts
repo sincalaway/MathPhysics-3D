@@ -312,6 +312,53 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-combine-like-terms',
+    title: '合并同类项',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '数与代数 · 整式',
+    formulaLatex: 'ax^2+3x^2=(a+3)x^2\\quad bx+2x=(b+2)x\\quad c\\cdot1+5\\cdot1=(c+5)\\cdot1',
+    summary: '同类项的字母与指数完全相同，合并时将系数相加并保留字母部分；不同字母或不同指数不合并，常数项彼此为同类项。',
+    variables: [
+      { symbol: 'x', name: '示例中的字母变量', unit: '无固定单位（示意）' },
+      { symbol: 'a、b、c', name: '三个可调项的系数', unit: '无固定单位（示意）' },
+      { symbol: 'x²、x、1', name: '三种不同字母部分；常数项的字母部分为 1', unit: '无固定单位（示意）' },
+    ],
+    conditions: [
+      '同类项的每个字母及对应指数都相同；字母种类或指数任一不同（如 x² 与 x、x 与 y）就不是同类项。',
+      '合并时只把同类项的系数相加，并保留相同的字母部分；常数项的字母部分视为 1，因此常数项彼此为同类项。',
+      '本专题示例分别呈现 x² 项、x 项和常数项，不涉及多项式乘法、因式分解或方程求解。',
+      '交互参数 a、b、c 限定在 −5 至 5、步长 0.5；固定项系数为 3、2、5。该范围只用于有限示例，不是运算法则的限制或任意表达式解析器。',
+      '动画进度只切换“识别、合并、整理”讲解步骤，不表示真实时间或运算完成率。',
+    ],
+    derivation: [
+      '示例原式为 ax²+3x²+bx+2x+c+5；先依照完全相同的字母部分分组：x² 项、x 项与常数项。',
+      '分别合并系数：ax²+3x²=(a+3)x²，bx+2x=(b+2)x，c+5=(c+5)·1；每组字母部分保持不变。',
+      '默认 a=−2、b=3、c=−1，得到 x² 项系数 1、x 项系数 5、常数项 4，因此化简为 x²+5x+4。',
+      '若某组系数和为 0，该组项相互抵消并从整理后的表达式中省略；不同指数或不同字母部分始终保留在不同组。',
+    ],
+    parameters: [
+      { key: 'a', label: 'x² 项系数 a', min: -5, max: 5, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: 'x 项系数 b', min: -5, max: 5, step: 0.5, initial: 3, unit: '' },
+      { key: 'c', label: '常数项系数 c', min: -5, max: 5, step: 0.5, initial: -1, unit: '' },
+    ],
+    animationType: 'junior-combine-like-terms',
+    difficulty: '基础',
+    examples: [{ prompt: '化简 −2x²+3x²+3x+2x−1+5。', answer: 'x²+5x+4', explanation: 'x² 项系数 −2+3=1，x 项系数 3+2=5，常数 −1+5=4；保留各自的字母部分后，结果为 x²+5x+4。' }],
+    exercises: [{ id: 'junior-combine-like-terms-1', prompt: '化简 2x²+3x−4x²+2x+1 后，x 项的系数是多少？', answer: '5', explanation: 'x 项为 3x 和 2x，字母部分相同，系数相加 3+2=5；x² 项单独合并，不与 x 项合并。' }],
+    relatedTopics: ['junior-linear-equation', 'junior-quadratic-function'],
+    curriculumTags: ['数与代数', '整式', '单项式', '同类项', '合并同类项'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax Elementary Algebra 2e · 6.1 Add and Subtract Polynomials', url: 'https://openstax.org/books/elementary-algebra-2e/pages/6-1-add-and-subtract-polynomials', note: '同类项须有相同字母及相同指数，合并时对系数作加减；不据此推定中国教材年级或单元。' },
+      { label: 'Khan Academy · Variables and expressions FAQ', url: 'https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-expressions-and-variables/cc-6th-equivalent-expressions/a/variables-and-expressions-faq', note: '同类项定义、系数相加以及不同变量或指数的项不能合并的参考。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));
