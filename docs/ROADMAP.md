@@ -1,3 +1,13 @@
+## 布儒斯特角与反射偏振（2026-12-20）
+
+新增高中物理专题 `senior-brewster-angle`。限定平面界面、非偏振入射、`n₁=1.00`、`n₂=1.10–2.00`（步长 0.01，默认 1.52）及入射角 `0–80°`（步长 0.001°，默认 56.659°）。由 `tanθB=n₂/n₁` 得布儒斯特角；反射角 `θᵣ=θᵢ`，折射角由 Snell 定律 `n₁sinθᵢ=n₂sinθₜ` 求得。精确 Brewster 条件下 `θB+θₜ=90°`；非偏振入射时反射光完全线偏振，折射光通常部分偏振。依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
+
+默认冠玻璃 `n₂=1.52` 的理论 `θB=56.659292653523°`；滑块输入 `56.659°` 与理论值差 `−0.000292653523°`，实际 Snell 折射角 `33.340580678175°`。仅当角差落在输入步长半值 `±0.0005°` 内时标为“角度分辨率内接近”；这只是显示分辨率阈值，不是物理容差，界面同时显示实际角差，不将近似角度说成精确条件。空气到水的模型理论算例 `n₂=1.333` 得 `θB≈53.123225760392°`，输入 `53.123°` 时折射角约 `36.876647185640°`；`n₂=1.333` 不符合网页 `0.01` 步长，不能由滑块精确选取。网页可选 `n₂=1.33` 时 `θB≈53.061237267710°`，输入 `53.061°` 的折射角约 `36.938628599125°`。模型不计算 Fresnel 振幅系数、反射率或偏振度，也不推断非 Brewster 条件下的偏振状态；全反射边界有保护。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **331 文件、1972/1972**；布儒斯特 Chromium 专项 **6/6**；根路径 Production 预览全站 Chromium **777/777**；严格 TypeScript、索引 **172/172**、索引检查及根路径 Production 构建通过。首轮全量单测因覆盖文档缺少索引行失败，补齐后全量通过；首轮专项浏览器测试使用了不符合 `0.01` 步长的折射率，改用有效值 `1.33` 后通过。
+
+**Production 发布与线上核验**：源码提交 `db2d45161f38e08e75427730d0db3c3ba110c635` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `cc85db05-ec91-408f-8644-0067113772f7`，部署别名 [cc85db05.mathphysics-3d.pages.dev](https://cc85db05.mathphysics-3d.pages.dev)，正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)。共 **251** 个静态文件（本次上传 **181**、复用 **70**）；归档 ZIP 共 251 个文件且与本地 `dist` 逐文件一致，SHA-256 `1a54b59668cc480c4723970cac0a648be5ca69d2959bed899283b9d530a39968`。两域名上的布儒斯特 Chromium 专项分别 **6/6**（单 worker、零重试）；两域名首页、入口 JS、CSS、动画 JS 共 **8/8** HTTP 200 且逐字节等于本地构建。资源 SHA-256：`index.html` `d7a9cb425152ebc7aa14d354b514bdac7921c2d9eb7e6a287f3591e89298918c`；`index-BWiOK0_G.js` `9f08cfc7964b9b41d35c700a79a33f732b23f950c6ff2702a22d3297249a759c`；`index-BAYlv0XA.css` `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`；`BrewsterAngleAnimation-BHEo7UNK.js` `a6baefde2c3752922d9f00c675f2649c6e4cf75a112cf3a5cd9ef538589d5fbc`。
+
 ## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
 
 新增高中物理专题 `senior-single-slit-diffraction` 与专属懒加载 SVG，限定单色相干均匀照明、理想长直单缝的夫琅禾费远场。`β=πa sinθ/λ`，`I/I₀=(sinβ/β)²` 且 `β=0` 连续取 1；暗纹 `a sinθ=mλ`，小角中央宽度约 `2λD/a`。有限平面屏要求 `|mλ/a|<1`，等于 1 时对应 ±90°、无有限屏位置。默认 `λ=550 nm、a=20 μm、D=1 m`，中央宽度约 55 mm；滑块范围内 `a²/(λD)` 最大约 0.0112。进度扫描屏位而非时间；不模拟近场、多缝、有限缝长、偏振或绝对强度。依据 [OpenStax §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction) 与 [§4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)。专题为 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
@@ -315,7 +325,7 @@
 | 本次别名 | `assets/index-C8gH0ijw.js` | 200 | 0 | `13985c42e3565cacde0635abcacfbae435005c03a3e117b1833527303d90e4cb` | 是 |
 | 本次别名 | `assets/SeniorParallelPlateCapacitorAnimation-D_4QXNci.js` | 200 | 0 | `c59db4da1d48804702dbd053226bc00a8b0201fdb6e248d25e1897cf074f3173` | 是 |
 
-此前列为候选的光电效应专题现已实现并发布；当前下一小批为布儒斯特角与反射偏振，限定平面界面上的入射/反射/折射几何及 `tanθ_B=n₂/n₁`，暂不展开完整 Fresnel 振幅系数模型，依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
+布儒斯特角与反射偏振专题已完成实现并进入本批发布验收；物理范围、测试和 Production 证据见本文件前部的专题归档。
 
 ## 已发布 Production 草稿批次：固定线圈在匀强磁场中的电磁感应（2026-12-06）
 

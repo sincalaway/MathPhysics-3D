@@ -1,3 +1,11 @@
+## 布儒斯特角与反射偏振（2026-12-20）
+
+新增 `senior-brewster-angle` 专属懒加载 SVG 四步交互动画，展示平面界面、入射/反射/折射光线、界面法线、介质折射率及角度读数。折射率与入射角滑块联动 `θB=arctan(n₂/n₁)`、`θᵣ=θᵢ` 和 Snell 折射角；舞台显示实际角差，只按入射角滑块半步 `±0.0005°` 标示“分辨率内接近”，不把近似匹配说成精确条件或物理容差。仅对非偏振入射且精确 Brewster 条件说明反射光完全线偏振及折射光通常部分偏振；明确模型不计算 Fresnel 系数、反射率或偏振度，也不宣称近似条件已精确满足。全反射边界有保护。舞台图形有无障碍名称、窄屏键盘横向滚动；窄屏 Chromium 是桌面视口模拟。专题保持 `draft`，人工学科审核与教材映射待完成。
+
+本地验收：布儒斯特 Chromium 专项 **6/6**，根路径 Production 预览全站 Chromium **777/777**；完整 Vitest **331 文件、1972/1972**，严格 TypeScript、索引 **172/172**、索引检查及根路径 Production 构建通过。全站为桌面 Chromium 自动化，窄屏检查使用桌面视口模拟；真实设备、读屏及人工学科审核待完成。
+
+Production 归档：源码提交 `db2d45161f38e08e75427730d0db3c3ba110c635` 已推送至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production/main 部署 `cc85db05-ec91-408f-8644-0067113772f7`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [cc85db05.mathphysics-3d.pages.dev](https://cc85db05.mathphysics-3d.pages.dev)。共 251 个文件（上传 181、复用 70）；251 文件 ZIP 与 `dist` 逐字节一致，SHA-256 `1a54b59668cc480c4723970cac0a648be5ca69d2959bed899283b9d530a39968`。两域名布儒斯特专项 Chromium 各 **6/6**；首页、入口 JS、CSS、动画 JS 共 **8/8** HTTP 200 且与本地逐字节一致。资源 SHA-256：`index.html` `d7a9cb425152ebc7aa14d354b514bdac7921c2d9eb7e6a287f3591e89298918c`；`index-BWiOK0_G.js` `9f08cfc7964b9b41d35c700a79a33f732b23f950c6ff2702a22d3297249a759c`；`index-BAYlv0XA.css` `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`；`BrewsterAngleAnimation-BHEo7UNK.js` `a6baefde2c3752922d9f00c675f2649c6e4cf75a112cf3a5cd9ef538589d5fbc`。详见路线图。
+
 ## 单缝夫琅禾费衍射：强度、暗纹与中央亮纹（2026-12-20）
 
 新增专题 `senior-single-slit-diffraction` 与专属懒加载 SVG `single-slit-diffraction-2d`。波长、缝宽和屏距联动单缝图示、601 点屏上强度采样、屏位、角度、`β`、强度及第一暗纹和中央宽度；进度扫描屏位而非时间。模型限定理想单缝夫琅禾费远场，图示不按实际尺度。修复了非有限输入、不可达暗纹及 ±90° 有限屏边界、缝隙图示与窄屏方向键滚动；靠近暗纹的分类使用近似阈值。
@@ -84,7 +92,7 @@
 **2026-12-13 续查**：远端 `main` 与本地 `fe968ee1e70e57f3237d3d258c73638e557960cb` 一致；基于该提交重新执行 `VITE_BASE_PATH=/ npm run build` 成功，既有 RC 上传包与新构建的 227 个文件逐文件字节一致。新构建 SHA-256：`index.html` 为 `89795d1b747ef7df58e236ec50f14a5e1c3419b2f5a18ce41adfcdf1f020bcda`；`assets/index-DDWIPR3R.js` 为 `b7029ff38d3b2a23665f4f1c3a8578f832ea63361bc869e87217161f9428f1ab`；`assets/SeniorRcChargingAnimation-Bt1LxNn6.js` 为 `15d5dbaaeba018be8130cc61d292fa07d7d8073c6195340538c62f6c2df4215e`。已登录项目页重开仍停留 Loading；Wrangler 的过期认证令牌因认证服务不可达无法刷新，当前环境访问 Cloudflare API 和正式站连接超时。独立网页提取读取正式站首页显示旧版 153 个专题、高中物理 24 个；其不替代部署记录或浏览器专题核验。RC Production 仍未确认，部署 ID、正式域名和本批部署别名的线上 Chromium、HTTP 与资源字节核验仍待完成。
 **2026-12-13 11:30 续查**：公开仓库仍为 `sincalaway/MathPhysics-3D`，默认分支 `main`，实查远端当时指向 `f8bf694e16a558f25406e3f2ef31851215f91d05`；对应 RC 本地构建的首页、入口 JS 和 RC 动画 JS SHA-256 与上一轮记录一致。当前环境直接请求正式站、Cloudflare API 与控制台均在 TLS 握手超时（curl 退出码 28）；项目页刷新仍未加载出部署列表。另一路独立网页提取显示正式首页仍为 153 个结构化专题、高中物理 24 个，不能当作本批部署记录或线上浏览器测试。尚未确认 RC Production 部署，正式域名与本批部署别名的 Chromium 专项及资源 HTTP/SHA-256/逐字节核验仍待完成。
 
-此前列为候选的光电效应专题现已实现并发布；当前下一小批为布儒斯特角与反射偏振，限定平面界面上的入射/反射/折射几何及 `tanθ_B=n₂/n₁`，暂不展开完整 Fresnel 振幅系数模型，依据 [OpenStax University Physics Volume 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)。
+布儒斯特角与反射偏振动画已完成实现并进入本批发布验收；动画范围、测试和 Production 证据见本文件前部的专题归档。
 ## 已发布 Production 草稿批次：理想平行板电容器的电容与储能（2026-12-06）
 
 新增高中物理专题 `senior-parallel-plate-capacitor-energy` 与静态二维 SVG `senior-parallel-plate-capacitor-energy-2d`。仅研究真空或空气近似、忽略边缘场的理想平行板：`C=ε₀A/d`、`Q=CV`、`U=½CV²`、`E=V/d`，`ε₀=8.8541878128×10⁻¹² F/m`。参数窗口 A=0.02…0.2 m²、d=0.5…5 mm、V=0…100 V；默认 A=0.1 m²、d=1 mm、V=10 V，得 C≈885.419 pF、|Q|≈8.854 nC、U≈44.271 nJ、E=10000 V/m。V=0 时仍保留几何电容，电荷、能量与场强均为零，极板为同一中性色并隐藏正负号和电场箭头；非零电场方向为正板指向负板。模型不含充放电过程、RC 回路、串并联、介质插入力学、边缘场、击穿与漏电。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)、[University Physics 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)。
@@ -106,7 +114,7 @@
 | 本次别名 | `assets/index-C8gH0ijw.js` | 200 | 0 | `13985c42e3565cacde0635abcacfbae435005c03a3e117b1833527303d90e4cb` | 是 |
 | 本次别名 | `assets/SeniorParallelPlateCapacitorAnimation-D_4QXNci.js` | 200 | 0 | `c59db4da1d48804702dbd053226bc00a8b0201fdb6e248d25e1897cf074f3173` | 是 |
 
-此前列为候选的光电效应专题现已实现并发布；后续路线为布儒斯特角与反射偏振，范围与来源见 `ROADMAP.md` 当前候选说明。
+布儒斯特角与反射偏振动画已完成实现并进入本批发布验收；动画范围、测试和 Production 证据见本文件前部的专题归档。
 
 ## 已发布 Production 草稿批次：固定线圈在匀强磁场中的电磁感应（2026-12-06）
 
