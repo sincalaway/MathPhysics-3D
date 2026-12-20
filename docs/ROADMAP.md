@@ -12,6 +12,15 @@
 
 本地验收：模型/动画/数据定向 Vitest **44/44**；完整 Vitest **381 文件、2269/2269**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **858/858**（4 workers、无重试）；严格 TypeScript、**197** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。预览器启动需同时设置根路径 base，避免跳转到仓库子路径。`dist` **277** 个文件、**5,275,639 B**；专属动画块 **4,928 B**。保留既有 Zod 注释提示与 891.51 kB Cuboid 分块警告。
 
+**Production 与归档**：源码提交 `94362aeeefdb5d3acaa634c7480c7bf01df778f0` 已推送并核对公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `72a213c6-dba9-4b7f-9717-4baa9934c412`，Wrangler 确认为 Production/main、来源 `94362ae`。[正式站专题页](https://mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 与[部署别名专题页](https://72a213c6.mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 的 Chromium 各 **3/3**；320px 窄屏无页面横向溢出。两域全部 **277** 个 `dist` 文件共 **554/554** 次浏览器请求均为 HTTP 200，响应大小与 SHA-256 全部逐项匹配。ZIP `/tmp/mathphysics-3d-junior-similar-triangle-proportions-root-2026-12-21.zip` 共 **277** 个文件、**2,179,203 B**，逐文件与 `dist` 一致，SHA-256 `07614bccf534abc007caf95f0155897145cbb9e74b25c43a1d3ecf39106a1d62`；ZIP 仅作本地归档，发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `678eb98d236049f4d1343df46c7b3358add3b901adb6e671645e36b656b4b1cf` |
+| `assets/index-B_MX2ZUw.js` | 589,927 B | `a77d061c6afe4b69da8e9f9ea31855320baeeafb7921f07f0c7cd2024b07cf26` |
+| `assets/index-D-DHuKdl.css` | 197,716 B | `b095563c053e7816e106d97e0a113929614968d1b38124de2ba399536a0c2006` |
+| `assets/JuniorSimilarTriangleProportionsAnimation-Cp4LBLe6.js` | 4,928 B | `945078c22f8bfc06d90fa608dcafc3b5c3f281fed2231f0c2d9c0f9d99d123a5` |
+
 ## 初中数学：二元一次方程组的消元法（2026-12-21）
 
 新增 `junior-linear-system-elimination`：对有限参数族 `ax+y=u`、`x−ky=v`，将第一式同乘 `k` 后相加消去 `y`，解出 `x=(ku+v)/(ak+1)`，再回代求 `y=(u−av)/(ak+1)` 并检验两式。`a,k∈{1,2,3,4}`，`u,v∈[−6,12]` 整数；`ak+1>0` 只保证该参数族唯一解。默认解 `(4,−1)`，练习 `(4,−2)`，支持精确分数。七步 SVG 讲解不扩展到其他解法或无解/多解分类；专题保持 `draft`、`lastReviewed=null`，待人工学科审核。方法依据 [OpenStax Elementary Algebra 2e §5.3](https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination)。

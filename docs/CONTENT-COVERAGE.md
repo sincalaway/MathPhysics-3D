@@ -7,6 +7,8 @@
 
 本地验收：专题模型/动画/数据定向 Vitest **44/44**；完整 Vitest **381 个文件、2269/2269**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **858/858**（4 workers、无重试）；严格 TypeScript、**197** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。预览器启动时需同时传入根路径 base；默认配置会重定向到项目子路径并导致资源 404，使用正确环境重跑后全站通过。`dist` 共 **277** 个文件、**5,275,639 B**；专属动画块 **4,928 B**。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
 
+**Production 与归档：**源码提交 `94362aeeefdb5d3acaa634c7480c7bf01df778f0` 已推送并核对公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `72a213c6-dba9-4b7f-9717-4baa9934c412` 为 Production/main、来源 `94362ae`。正式站 [专题页](https://mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 与[本次部署别名](https://72a213c6.mathphysics-3d.pages.dev/#/topic/junior-similar-triangle-proportions) 的 Chromium 专题交互各 **3/3**；两域全部 **277** 个构建文件共 **554/554** 次浏览器请求均 HTTP 200，响应大小与 SHA-256 逐项匹配本地。归档 `/tmp/mathphysics-3d-junior-similar-triangle-proportions-root-2026-12-21.zip` 含 **277** 个文件、**2,179,203 B**，逐文件匹配 `dist`，ZIP SHA-256 `07614bccf534abc007caf95f0155897145cbb9e74b25c43a1d3ecf39106a1d62`；ZIP 仅供本地归档，发布的是 `dist`。
+
 ## 反比例函数 y=k/x 的图像与象限（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
