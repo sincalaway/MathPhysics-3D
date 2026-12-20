@@ -5,6 +5,13 @@
 
 **Production 与线上验收**：源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 完成。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://e7e0c877.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **265** 个构建文件共 **530/530** 次请求 HTTP 200 且 SHA-256 与本地 `dist` 逐字节一致。自动化不等同真机触控、人工读屏或学科审核；ZIP 及关键资源哈希见 `ROADMAP.md`。
 
+## 有理数除法（2026-12-20）
+新增 `junior-rational-division` 专属懒加载 SVG，分三步说明先确认除数非零、把除法改写为乘以除数倒数、再判断符号并得出商。被除数、除数和分步进度同步更新；除数为零时明确显示倒数与商均未定义，不继续伪算。图像替代文本包含等式、倒数、符号规则、结果和进度语义；进度只切换讲解阶段，不表示真实时间或运算完成率。控件范围 −5 至 5、步长 0.5，为有限演示样例。
+
+本地验收：完整 Vitest **361 文件、2169/2169**；专题 Chromium **3/3**（入口与默认示例、调整参数/零除数处理、320px 桌面 Chromium 视口模拟/练习/深链刷新）；根路径 Production 预览全站 Chromium **824/824**。专属块 `JuniorRationalDivisionAnimation-SZsqU8lh.js` **6,239 B**，SHA-256 `3dba08ad7a18f135f6b0903caad5f59f89e2f9372e3d1f21634bcf820a8f9901`。窄屏自动化不替代真机触控、人工读屏或学科审核；主题保持 `draft`、`lastReviewed=null`。
+
+**Production 与线上验收**：公开 `main` 源码提交 `0c830ae1cad4b76936333ca7f18c42a7248cfc68`；Cloudflare Pages Production/main 部署 `34629ae9-fda3-410d-bae2-8dc1e1aaaa8e`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://34629ae9.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **267** 个构建文件共 **534/534** 次请求均 HTTP 200，字节数与 SHA-256 和本地 `dist` 一致。完整归档见 `ROADMAP.md`。
+
 ## 合并同类项（2026-12-20）
 新增 `junior-combine-like-terms` 专属懒加载 SVG，将输入按 `x²`、`x`、常数三种字母部分分组；每组单独显示两项、系数加法和合并项，系数和为零时明确标出抵消。参数改变会同步更新原式、三组读数和整理后的表达式。进度依次说明识别、相加系数、整理结果，只控制步骤显示，不表示真实时间或计算完成率。SVG 的具名图像替代文本包含原式、每组系数算式、最终结果与进度语义；状态文本不使用逐帧 `aria-live` 播报。不同指数和变量保留在独立组，交互范围仅是有限例题。
 

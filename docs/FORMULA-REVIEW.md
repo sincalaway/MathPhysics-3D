@@ -5,6 +5,13 @@
 
 本地验收：完整 Vitest **357 文件、2144/2144**；定向数据断言、严格 TypeScript、185 项索引检查、`git diff --check` 和 Production 构建通过；专题 Chromium **3/3**、全站根路径 Production 预览 **818/818**。Production 源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送公开 `main`，Cloudflare Pages 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 已完成；正式域名与部署别名专题各 **3/3**，两域全部 **265** 个资源 **530/530** 次请求均 HTTP 200 且与本地逐字节一致。完整部署、ZIP 和资源哈希记录见 `ROADMAP.md`。
 
+## 有理数除法（2026-12-20）
+对有理数 `a` 和非零有理数 `b`，`a÷b=a×(1/b)`：除以非零数等价于乘以该数的倒数。非零被除数与除数同号时商为正，异号时商为负；`0÷b=0`（`b≠0`），而除数为 0 时商未定义。默认例 `−3÷1.5=−3×(2/3)=−2`；练习 `4÷(−2)=−2`。规则针对有理数，但交互输入仅为 −5 至 5、步长 0.5 的有限样例，不代表全部有理数或任意精度。
+
+来源核对：[Mathematics LibreTexts 9.2.4](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers) 说明除以非零数转为乘以倒数，并列出同号/异号商的符号规则；[OpenStax Prealgebra 2e §1.5](https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers) 支持零作被除数时商为零及除数为零时未定义。两者用于核实运算规则，不推定中国教材年级或单元映射；主题保持 `draft`、`lastReviewed=null`，仍待人工学科审核。
+
+本地验收：完整 Vitest **361 文件、2169/2169**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **824/824**；严格 TypeScript、187 项结构化索引检查和根路径 Production 构建通过。公开 `main` 源码提交 `0c830ae1cad4b76936333ca7f18c42a7248cfc68`；Cloudflare Pages Production/main 部署 `34629ae9-fda3-410d-bae2-8dc1e1aaaa8e`。正式域名与部署别名专项各 **3/3**，两域 **534/534** 个全量构建资源请求的状态、字节数和 SHA-256 均与本地一致；ZIP 与资源哈希详见 `ROADMAP.md`。
+
 ## 合并同类项（2026-12-20）
 若两项的字母与对应指数完全相同，它们是同类项；相加时系数相加、字母部分保留：`ax²+3x²=(a+3)x²`、`bx+2x=(b+2)x`。常数项可视为字母部分为 1，故 `c+5=(c+5)·1`。默认 `a=−2,b=3,c=−1`，原式 `−2x²+3x²+3x+2x−1+5` 化简为 `x²+5x+4`。`x²` 与 `x`、`x` 与 `y` 的字母部分或指数不同，不能互相合并；系数和为零时该类项抵消。
 

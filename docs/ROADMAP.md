@@ -31,6 +31,20 @@
 | `assets/topics-BqdMWgrg.js` | 19,763 B | `f4924c7f2f3dc1d1744bf96feaf58e84c1ae462adc16e62b2484880cc7e1978d` |
 | `assets/JuniorRationalMultiplicationSignAnimation-CinpH3_Q.js` | 5,767 B | `e78e5aaf3c29e8a50bbb4f42abb70f461778476bcbb82c86ca8a0f480f7d8ac1` |
 
+## 有理数除法（2026-12-20）
+新增初中数学专题 `junior-rational-division`：`a÷b=a×(1/b)`（`b≠0`），并说明同号商正、异号商负、零作被除数时商为零以及除数为零时未定义。默认 `−3÷1.5=−2`，练习 `4÷(−2)=−2`；控件范围 −5 至 5、步长 0.5，只是有限样例。专属懒加载 SVG 逐步确认除数、显示倒数并计算商；公式来源、状态和课程映射说明见 `CONTENT-COVERAGE.md` 与 `FORMULA-REVIEW.md`。
+
+本地验收：完整 Vitest **361 文件、2169/2169**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **824/824**；严格 TypeScript、结构化索引 **187/187**、索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。`dist` 共 **267** 个文件、**5,170,304 B**；专属动画块 **6,239 B**。保留既有 Zod 注释提示与约 **891.51 kB** 的 3D 分块警告。
+
+**Production 发布与线上核验**：源码提交 `0c830ae1cad4b76936333ca7f18c42a7248cfc68` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `34629ae9-fda3-410d-bae2-8dc1e1aaaa8e` 完成，来源 `0c830ae`，上传 **196** 个新文件、复用 **71** 个；[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://34629ae9.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**。两域全部 **267** 个构建文件共 **534/534** 次 HTTP 请求均为 200，字节数与 SHA-256 均和本地 `dist` 一致。本地 ZIP `/tmp/mathphysics-3d-junior-rational-division-root-2026-12-20.zip` 含 **267** 个文件、**2,127,057 B**，逐文件匹配 `dist`，SHA-256 `8b2a71d714506ff7bc05c2c1954236817d8294be8955595e87657b90de192282`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `921324c5f09c85931cf6b4492a848694a07e93e656d84a053a77d141ea925bb3` |
+| `assets/index-3SqO8XkT.js` | 578,461 B | `b069562b5fbf65faf9f3643acc26ee223fcfc29ed14c1fb0f44e05b949f8a853` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/JuniorRationalDivisionAnimation-SZsqU8lh.js` | 6,239 B | `3dba08ad7a18f135f6b0903caad5f59f89e2f9372e3d1f21634bcf820a8f9901` |
+
 ## 数轴上的有理数减法（2026-12-20）
 新增初中数学专题 `junior-number-line-subtraction`，以 `a−b=a+(−b)` 描述减数相反数对应的第二段有向移动。默认 `a=−2,b=3` 得 `−5`；练习 `−4−(−1.5)=−2.5`。专属懒加载 SVG 从 0 先到 a，再按 −b 的方向移动；进度 `current=a−b·clamp(progress,0,1)` 仅定位第二段当前点，不表示时间。交互范围 −10 至 10、步长 0.5，仅为有限演示例值。来源、状态及验收结果见 `CONTENT-COVERAGE.md`、`FORMULA-REVIEW.md` 与 `ANIMATION-COVERAGE.md`。
 
@@ -1652,9 +1666,9 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 ## 阶段三：初中数学首批交付
 
 - 建立七至九年级目录参考，统一标注为义务教育课程标准第四学段；逐年内容仅为常见教材编排参考，不声称全国教材有统一年级或册次顺序。
-- 当前 8 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、合并同类项；后四项各有独立专属动画。
+- 当前 9 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、有理数除法、合并同类项；后五项各有独立专属动画。
 - 记录包含公式、变量、适用条件、推导、数值示例、可提交练习、课程标准来源和 `draft` 审核状态。
-- 有理数/实数及整式仅覆盖上述有限专题；有理数除法、实数、其他整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
+- 有理数运算、实数及整式仍仅覆盖上述有限专题；实数、其他整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
 - 初中数学仍按知识点逐项推进；高中数学进入阶段四，初中物理首批由阶段五另行建设。
 
 ## 阶段四：高中数学首批交付

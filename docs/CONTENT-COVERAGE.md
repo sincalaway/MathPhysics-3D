@@ -5,6 +5,10 @@
 
 以 `a÷b=a×(1/b)`（`b≠0`）演示除以非零数转化为乘以除数倒数；同号商为正、异号商为负，`0÷非零=0`，除数为 0 时未定义。默认 `−3÷1.5=−2`，练习 `4÷(−2)=−2`；控件仅限 −5 至 5、步长 0.5 的有限样例，不宣称覆盖全部有理数。规则参考 [Mathematics LibreTexts 9.2.4](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers) 与 [OpenStax Prealgebra 2e §1.5](https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers)。教材年级/单元映射待核对；主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：完整 Vitest **361 文件、2169/2169**；专题模型、动画和内容定向测试通过；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **824/824**；严格 TypeScript、结构化主题索引 **187/187**、索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。`dist` 共 **267** 个文件（**5,170,304 B**），专属动画块 **6,239 B**，SHA-256 `3dba08ad7a18f135f6b0903caad5f59f89e2f9372e3d1f21634bcf820a8f9901`。
+
+**Production 归档**：源码提交 `0c830ae1cad4b76936333ca7f18c42a7248cfc68` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `34629ae9-fda3-410d-bae2-8dc1e1aaaa8e` 完成，来源 `0c830ae`；正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://34629ae9.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**。两域全部 **267** 个构建文件共 **534/534** 次请求均 HTTP 200，字节数与 SHA-256 和本地 `dist` 一致。本地 ZIP `/tmp/mathphysics-3d-junior-rational-division-root-2026-12-20.zip` 含 **267** 个文件、**2,127,057 B**，逐文件匹配 `dist`，SHA-256 `8b2a71d714506ff7bc05c2c1954236817d8294be8955595e87657b90de192282`。主题仍为 `draft`、`lastReviewed=null`；自动化验收不等同人工学科审核。
+
 ## 有理数乘法的符号法则（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
