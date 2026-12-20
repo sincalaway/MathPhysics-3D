@@ -54,6 +54,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-gas-state-equation',
       'senior-ideal-gas-pressure-rms-speed',
       'senior-maxwell-boltzmann-speed-distribution',
+      'senior-ideal-gas-isobaric-first-law',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');

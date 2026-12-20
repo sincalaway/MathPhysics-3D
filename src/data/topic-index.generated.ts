@@ -2127,6 +2127,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "Maxwell–Boltzmann 分子速率分布 热学 · 气体分子动理论 高中（课程模块与教材版本待映射） 用连续概率密度描述热平衡理想气体分子速率；调节温度与摩尔质量，比较最概然、平均和方均根速率。 f(v)=4\\pi\\left(\\frac{M}{2\\pi RT}\\right)^{3/2}v^2e^{-Mv^2/(2RT)},\\quad v\\ge0,\\quad\\int_0^\\infty f(v)\\,dv=1 physics 普通高中物理（课程模块与教材版本待映射） v 分子速率（非带方向速度） f(v) 速率概率密度；f(v)dv 是速率落在 [v,v+dv] 的概率 T 热力学温度 M 摩尔质量；公式中必须用 SI 单位 R 摩尔气体常量 vₚ、v̄、vᵣₘₛ 最概然、平均、方均根速率 热学 分子动理论 理想气体 Maxwell–Boltzmann 分布 概率密度"
   },
   {
+    "id": "senior-ideal-gas-isobaric-first-law",
+    "title": "单原子理想气体准静态等压过程与热力学第一定律",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "热学 · 热力学第一定律与气体过程",
+    "formulaLatex": "W_{\\rm by}=p\\Delta V,\\quad \\Delta U=\\frac32nR\\Delta T,\\quad Q=\\Delta U+W_{\\rm by}=\\frac52nR\\Delta T",
+    "summary": "在封闭、n 不变、单原子理想气体的无摩擦准静态等压理想过程中，用有方向的活塞与 p–V 水平路径追踪体积功、内能变化和热量。",
+    "animationType": "senior-ideal-gas-isobaric-first-law-2d",
+    "searchText": "单原子理想气体准静态等压过程与热力学第一定律 热学 · 热力学第一定律与气体过程 高中（课程模块与教材版本待映射） 在封闭、n 不变、单原子理想气体的无摩擦准静态等压理想过程中，用有方向的活塞与 p–V 水平路径追踪体积功、内能变化和热量。 W_{\\rm by}=p\\Delta V,\\quad \\Delta U=\\frac32nR\\Delta T,\\quad Q=\\Delta U+W_{\\rm by}=\\frac52nR\\Delta T physics 普通高中物理（课程模块与教材版本待映射） n 气体物质的量（封闭系统中不变） p 绝对压强 V 气体体积 T 热力学温度 W_by 系统对外做功 ΔU 内能变化 Q 系统吸收的热量 热学 热力学第一定律 理想气体 等压过程 单原子气体 体积功"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

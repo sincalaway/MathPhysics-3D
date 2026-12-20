@@ -191,6 +191,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'senior-ideal-gas-state-equation-2d': Thermometer,
   'senior-ideal-gas-pressure-rms-speed-2d': Thermometer,
   'senior-maxwell-boltzmann-speed-distribution-2d': LineChart,
+  'senior-ideal-gas-isobaric-first-law-2d': Thermometer,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -355,6 +356,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-ideal-gas-state-equation-2d': '理想气体活塞两态比较与状态方程',
   'senior-ideal-gas-pressure-rms-speed-2d': '理想气体分子碰壁、压强与方均根速率',
   'senior-maxwell-boltzmann-speed-distribution-2d': 'Maxwell–Boltzmann 分子速率分布',
+  'senior-ideal-gas-isobaric-first-law-2d': '单原子理想气体准静态等压过程与第一定律',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'senior-rc-discharging-2d': '理想 RC 电路电容放电',

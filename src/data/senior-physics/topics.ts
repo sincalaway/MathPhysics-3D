@@ -2138,3 +2138,42 @@ const maxwellBoltzmannSpeedDistributionTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(maxwellBoltzmannSpeedDistributionTopic));
+const idealGasIsobaricFirstLawTopic: Topic = {
+  id: 'senior-ideal-gas-isobaric-first-law', title: '单原子理想气体准静态等压过程与热力学第一定律', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '热学 · 热力学第一定律与气体过程',
+  formulaLatex: String.raw`W_{\rm by}=p\Delta V,\quad \Delta U=\frac32nR\Delta T,\quad Q=\Delta U+W_{\rm by}=\frac52nR\Delta T`,
+  summary: '在封闭、n 不变、单原子理想气体的无摩擦准静态等压理想过程中，用有方向的活塞与 p–V 水平路径追踪体积功、内能变化和热量。',
+  variables: [
+    { symbol: 'n', name: '气体物质的量（封闭系统中不变）', unit: 'mol' }, { symbol: 'p', name: '绝对压强', unit: 'Pa' }, { symbol: 'V', name: '气体体积', unit: 'm³（界面以 L 显示）' }, { symbol: 'T', name: '热力学温度', unit: 'K' }, { symbol: 'W_by', name: '系统对外做功', unit: 'J' }, { symbol: 'ΔU', name: '内能变化', unit: 'J' }, { symbol: 'Q', name: '系统吸收的热量', unit: 'J' },
+  ],
+  conditions: [
+    '只研究封闭系统、物质的量 n 不变的单原子理想气体；无摩擦活塞、无其他形式的功，过程保持近机械平衡并取外压等于内压。',
+    '在上述理想准静态等压过程中 p 为常量，且 p 为绝对压强；由 pV=nRT，等压时 V/T 不变，体积由 L 换算为 m³。',
+    '采用系统对外做功符号：W_by>0 表示膨胀时系统对外做功，W_by<0 表示压缩时外界对系统做功；Q>0 表示系统吸热，Q<0 表示放热。教材若采用“外界对气体做功为正”，功的符号相反。',
+    '准静态是可逆过程的必要条件但不是充分条件；一般准静态过程仍可能因摩擦等耗散而不可逆。本专题另行排除摩擦和耗散，不能把“准静态”直接等同于“可逆”。第一定律本身适用于任意过程，但 pΔV 与本条 p–V 路径只限上述理想过程。',
+    '进度仅展示从初态到终态的讲解状态，不表示真实时间；范围允许升温、降温和零变化边界。理想气体近似不含分子自身体积、分子间作用及非平衡细节。',
+  ],
+  derivation: [
+    '单原子理想气体只有三维平动自由度，内能是状态量且 U=3nRT/2，因此 ΔU=3nRΔT/2。',
+    '准静态且外压与内压相等时，气体微元对外做功 dW_by=p dV；等压积分得到 W_by=p(V₂−V₁)=pΔV。',
+    '按 ΔU=Q−W_by，整理得 Q=ΔU+W_by=5nRΔT/2；等压状态方程还给出 pΔV=nRΔT，故三种能量读数相互校核。',
+  ],
+  parameters: [
+    { key: 'amountMol', label: '物质的量 n', min: 0.1, max: 1, step: 0.1, initial: 0.5, unit: 'mol' },
+    { key: 'pressureKPa', label: '绝对压强 p', min: 50, max: 200, step: 10, initial: 100, unit: 'kPa' },
+    { key: 'initialTemperatureK', label: '初温 T₁', min: 200, max: 600, step: 25, initial: 300, unit: 'K' },
+    { key: 'finalTemperatureK', label: '终温 T₂', min: 200, max: 600, step: 25, initial: 450, unit: 'K' },
+  ],
+  animationType: 'senior-ideal-gas-isobaric-first-law-2d', difficulty: '基础',
+  examples: [{ prompt: 'n=0.50 mol 的单原子理想气体在 p=100 kPa 下由 300 K 等压升温至 450 K，求 ΔV、W_by、ΔU 和 Q。', answer: 'ΔV=6.236 L；W_by=623.585 J；ΔU=935.377 J；Q=1558.962 J', explanation: '等压状态方程给 ΔV=nRΔT/p=0.00623585 m³；W_by=pΔV=623.585 J；ΔU=3nRΔT/2=935.377 J；Q=ΔU+W_by=1558.962 J，均按系统对外做功为正。' }],
+  exercises: [
+    { id: 'senior-ideal-gas-isobaric-first-law-1', prompt: 'n=0.50 mol、p=100 kPa 的单原子理想气体由 300 K 等压升温至 450 K，W_by 是多少 J？保留三位小数，只输入数值。', answer: '623.585', explanation: 'W_by=pΔV=nRΔT=0.50×8.314462618×150=623.585 J。' },
+    { id: 'senior-ideal-gas-isobaric-first-law-2', prompt: '同一过程的热量 Q 是多少 J？保留三位小数，只输入数值。', answer: '1558.962', explanation: '单原子气体 Q=5nRΔT/2=2.5×0.50×8.314462618×150=1558.962 J，正号表示吸热。' },
+    { id: 'senior-ideal-gas-isobaric-first-law-3', prompt: '若由 400 K 等压降温至 250 K，W_by 的符号是什么？请输入“负”。', answer: '负', explanation: '降温时等压状态方程给 ΔV<0，故 W_by=pΔV<0，表示外界对气体做功；ΔU 和 Q 也均为负。' },
+    { id: 'senior-ideal-gas-isobaric-first-law-4', prompt: '若 T₂=T₁，等压过程的 W_by、ΔU、Q 各是多少 J？请输入三个数并用顿号分隔。', answer: '0、0、0', explanation: '零温度变化导致 ΔV=0；因此 W_by=pΔV=0、ΔU=3nRΔT/2=0、Q=5nRΔT/2=0。' },
+  ],
+  relatedTopics: ['senior-ideal-gas-state-equation'], curriculumTags: ['热学', '热力学第一定律', '理想气体', '等压过程', '单原子气体', '体积功'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 2》§3.3 First Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics', note: '核对 ΔU=Q−W、Q>0 吸热、系统对外做功 W>0 的符号约定，以及第一定律本身不要求准静态。' }, { label: 'OpenStax《University Physics Volume 2》§3.4 Thermodynamic Processes', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes', note: '核对准静态过程、等压过程及 p–V 路径；明确准静态是可逆必要条件而非充分条件。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(idealGasIsobaricFirstLawTopic));

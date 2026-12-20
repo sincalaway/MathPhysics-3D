@@ -1,3 +1,7 @@
+## 单原子理想气体准静态等压过程与热力学第一定律（本地验收通过，Production 待发布，2026-12-20）
+新增 `senior-ideal-gas-isobaric-first-law`，采用专属懒加载 SVG、数值模型与练习。默认 n=0.50 mol、p=100 kPa、T₁=300 K、T₂=450 K：V₁=12.471694 L、V₂=18.707541 L、W_by=623.585 J、ΔU=935.377 J、Q=1558.962 J。参数真实驱动活塞方向、p–V 等压线和能量读数，覆盖升温/降温/零变化；图示以封闭横向气缸和竖直密封活塞呈现，p–V 图包含零压基线、带方向的状态点/箭头和功的绝对值阴影面积。限定封闭 n 不变、单原子理想气体、无摩擦无其他功、近机械平衡且 p外=p内；准静态不直接等同可逆，进度不是真实时间。数值模型避免端点体积相减的消去误差，并对不可表示的压力、体积和能量明确抛出范围错误。来源与公式见 `FORMULA-REVIEW.md`。主题保持 `draft`、`lastReviewed=null`。
+本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **800/800**（4 workers）；严格 TypeScript、结构化索引 **179/179**、索引检查与根路径 Production 构建通过。专属动画块 **9,436 B**（gzip **3,580 B**）。320px 键盘滚动为桌面 Chromium 视口模拟；方向键单次滚动、返回滚动及练习提交均由专题 E2E 覆盖。构建保留既有 Zod 注释提示与约 **891.51 kB** 的 Cuboid 3D 大分块警告。
+
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 
 新增高中物理专题 `senior-maxwell-boltzmann-speed-distribution` 与专属懒加载 SVG 曲线。经典非相对论、稀薄理想气体处于热平衡时，速率分布 `f(v)=4π(M/(2πRT))^(3/2)v²exp[−Mv²/(2RT)]`，`v≥0`、`M` 用 kg/mol；`∫₀∞f(v)dv=1`，密度单位 s/m。`vₚ=√(2RT/M)`、`v̄=√(8RT/(πM))`、`vᵣₘₛ=√(3RT/M)`，且 `vₚ<v̄<vᵣₘₛ`。默认 300 K、28 g/mol 的速率分别约 422.098396、476.287037、516.962846 m/s，峰值密度约 0.001966876 s/m。温度 200–1000 K、摩尔质量 2–200 g/mol；进度用于扫描曲线上的速率，不表示真实时间或单分子运动，绘图窗口外的尾部未重新归一化。依据 [OpenStax §2.4](https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds) 和 [§2.2](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。

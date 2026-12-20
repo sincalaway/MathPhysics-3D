@@ -1,3 +1,12 @@
+## 单原子理想气体准静态等压过程与热力学第一定律（本地验收通过，Production 待发布，2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-ideal-gas-isobaric-first-law` | 单原子理想气体准静态等压过程与热力学第一定律 | 高中物理 | `draft` |
+
+限定封闭系统、n 不变的单原子理想气体，无摩擦活塞、无其他功、近机械平衡且 p外=p内的准静态等压理想极限。采用 `W_by=pΔV`、`ΔU=3nRΔT/2`、`Q=ΔU+W_by=5nRΔT/2`；Q>0 为吸热，W_by>0 为系统对外做功。温度用 K、压强为绝对压强、L 换算为 m³；准静态是可逆必要条件但非充分条件，本专题另行排除耗散，且第一定律本身不限准静态。默认 n=0.50 mol、p=100 kPa、T₁=300 K、T₂=450 K，V₁=12.471694 L、V₂=18.707541 L、W_by=623.585 J、ΔU=935.377 J、Q=1558.962 J。依据 [OpenStax §3.3](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics) 与 [§3.4](https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes)。主题 `draft`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **345 文件、2061/2061**；专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **800/800**（4 workers）；严格 TypeScript、结构化索引 **179/179**、索引检查及根路径 Production 构建通过。专题仍为 `draft`、`lastReviewed=null`；教材映射和人工学科审核待完成。
+
 ## Maxwell–Boltzmann 分子速率分布（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |
