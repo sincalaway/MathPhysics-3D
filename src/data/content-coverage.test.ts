@@ -28,7 +28,26 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(200);
+    expect(topics).toHaveLength(201);
+  });
+
+  it('垂径定理专题在登记表与六列表主索引中各有一条一致的草稿记录', () => {
+    const topic = topics.find((item) => item.id === 'junior-perpendicular-chord-bisector');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', title: '垂径定理：圆心垂线平分弦', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'junior-perpendicular-chord-bisector')).toEqual([
+      { id: 'junior-perpendicular-chord-bisector', title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-perpendicular-chord-bisector` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[0]).toBe('`junior-perpendicular-chord-bisector`');
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('七至九年级常见编排参考');
+    expect(cells[3]).toContain('OM⊥AB⇒AM=MB');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不含弧平分、逆命题');
   });
 
   it('圆周角专题在六列表主汇总表中标明同圆、所对小弧与范围边界', () => {

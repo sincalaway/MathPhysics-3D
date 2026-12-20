@@ -3,6 +3,13 @@
 
 圆心角与圆周角关系参照 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，用于核对所对弧及角度关系，不用于推定中国教材年级、版本或单元。本专题不延展到 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
 
+## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
+在同一圆 O 中，直径 OM 垂直弦 AB 于 M。于是 `∠OMA=∠OMB=90°`，`OA=OB=r`（同圆半径），且 OM 是两三角形公共直角边；由直角三角形斜边及一条直角边对应相等（RHS）可得 `△OMA≅△OMB`，对应边 `AM=MB`。令 `h=AM=MB`、`d=OM`，直角三角形 OMA 满足 `h²+d²=r²`；由于长度非负，`h=√(r²−d²)`，因而 `AB=AM+MB=2h=2√(r²−d²)`。
+
+交互参数 `r∈[3,6] cm`（步长 0.5，默认 5）与 `ρ=d/r∈[0.1,0.8]`（步长 0.1，默认 0.6）仅为有限示例；`d=ρr` 保证 `0<d<r`，默认值为 `d=3 cm、h=4 cm、AB=8 cm`。练习 `r=5 cm、d=4 cm` 得 `h=3 cm、AB=6 cm`。参数范围不限制定理的一般成立条件。本专题不扩展至弧平分、逆命题、切线、割线、相交弦或圆周角。
+
+垂直于弦的直径平分该弦及斜边—直角边全等证明参照 [LibreTexts · Elementary College Geometry §7.02](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles)；圆心到弦的垂线平分弦与直角三角形应用目标由 [Texas Instruments Education · Geometry: Chords of a Circle](https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB) 交叉核对。来源只用于数学关系核对，不用于推定中国教材版本、年级或单元；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
 ## 锐角三角函数：直角三角形中的边比（2026-12-21）
 取直角三角形内一个锐角 `θ`，令 `a`、`b`、`c` 分别为相对该角的对边、邻边和斜边，则 `sin θ=a/c`、`cos θ=b/c`、`tan θ=a/b`。由 `(sin θ)/(cos θ)=(a/c)/(b/c)=a/b` 得 `tan θ=sin θ/cos θ`。边长单位在比值中相消；固定角度同比缩放三边时三个边比不变。数学角度定义域为 `0°<θ<90°`，控件仅展示 `15°–75°`、斜边 `2–8 cm` 的有限例子。
 

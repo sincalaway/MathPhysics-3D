@@ -34,6 +34,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-division',
       'junior-real-number-classification',
       'junior-acute-angle-trigonometry',
+      'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
@@ -58,6 +59,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-division',
       'junior-real-number-line',
       'junior-acute-angle-trigonometry',
+      'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
     ]);
     for (const topic of juniorMathTopics) {
@@ -106,6 +108,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-similar-triangle-proportions': '6',
       'junior-congruent-triangle-correspondence': 'DF',
       'junior-acute-angle-trigonometry': '3/5',
+      'junior-perpendicular-chord-bisector': '6',
       'junior-inscribed-central-angle': '60',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
@@ -406,3 +409,21 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.derivation.join(' ')).toContain('∠ACB=θ/2');
     expect(topic?.sources.some((source) => source.url === 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles')).toBe(true);
   });
+
+it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形求弦长', () => {
+  const topic = juniorMathTopics.find((item) => item.id === 'junior-perpendicular-chord-bisector');
+  expect(topic).toMatchObject({ animationType: 'junior-perpendicular-chord-bisector', reviewStatus: 'draft', lastReviewed: null });
+  expect(topic?.formulaLatex).toBe(String.raw`OM\perp AB\Rightarrow AM=MB,\quad AB=2\sqrt{r^2-d^2}`);
+  expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+    { key: 'radius', min: 3, max: 6, step: 0.5, initial: 5 },
+    { key: 'distanceRatio', min: 0.1, max: 0.8, step: 0.1, initial: 0.6 },
+  ]);
+  expect(topic?.conditions.join(' ')).toContain('AM=MB');
+  expect(topic?.conditions.join(' ')).toContain('0<d<r');
+  expect(topic?.conditions.join(' ')).toContain('不扩展到弧平分、逆命题');
+  expect(topic?.derivation.join(' ')).toContain('斜边及一条直角边对应相等');
+  expect(topic?.examples[0]?.answer).toBe('AM=MB=4 cm，AB=8 cm');
+  expect(topic?.exercises[0]?.answer).toBe('6');
+  expect(topic?.sources.some((source) => source.url === 'https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles')).toBe(true);
+  expect(topic?.sources.some((source) => source.url === 'https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB')).toBe(true);
+});

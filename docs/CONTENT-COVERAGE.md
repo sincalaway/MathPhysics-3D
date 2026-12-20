@@ -5,6 +5,13 @@
 
 在同一个圆 O 中，A、B 关于经过 O 的水平中心线对称；圆心角 θ 对应小弧 AB，C 位于 AB 优弧内部，因此 ∠ACB=θ/2。θ 控件范围为 40°–160°，C 的圆周位置为 140°–220°，步长均为 1°；默认 θ=80°、C=180°。仅展示同圆中圆心角和圆周角的关系，不扩展到 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明。概念来源为 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，用于核对数学关系，不用于推定中国教材映射。专题保持 `draft`、`lastReviewed=null`，学科审核与教材映射待核。
 
+## 垂径定理：圆心垂线平分弦（2026-12-21）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-perpendicular-chord-bisector` | 垂径定理：圆心垂线平分弦 | 初中数学 | `draft` |
+
+在同一圆 O 中，直径 OM 垂直弦 AB 于 M，则 `AM=MB`。令 `r=OA=OB`、`d=OM`、`h=AM=MB`，半弦直角三角形满足 `h²+d²=r²`，故 `h=√(r²−d²)`、`AB=2h`。有限示例控件为 `r=3–6 cm`（步长 0.5、默认 5）和 `ρ=d/r=0.1–0.8`（步长 0.1、默认 0.6）；默认 `d=3 cm、h=4 cm、AB=8 cm`，练习 `r=5 cm、d=4 cm` 得 `AB=6 cm`。控件保证 `0<d<r`，不展示直径弦或退化极限，但这不是定理的一般限制。范围仅包括圆心垂线平分弦及半弦长关系，不延展至弧平分、逆命题、切线、割线、相交弦或圆周角。数学关系参照 [LibreTexts · Circles §7.02](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles) 与 [Texas Instruments · Geometry: Chords of a Circle](https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对，不用于推定中国教材版本、年级或单元。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待核。
+
 ## 相似三角形对应边比例求未知边（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1675,7 +1682,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 代码提交 `a6d7596d29cdb631742496001dec16705f50c259` 已推送公开 `main`；Cloudflare Pages Production 部署 ID `e9ea638a-4e5f-441a-91bd-4b919a1f6640`（[正式主题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)，[部署别名](https://e9ea638a.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-decimal)）。 严格类型检查通过；Vitest 140 个文件/884 项；开发服务器及根路径生产预览 Chromium E2E 各 176/176；`VITE_BASE_PATH=/ npm run build` 通过，保留既有依赖注释和大分块警告。正式域名和别名各 2/2 项线上 Chromium 专项通过，覆盖首页计数 81/28、草稿、公式、两种模式、补零与切回恢复、零/满格边界、四道练习、320/390/1265 px 布局和 Hash 深链刷新。桌面自动化及模拟视口不等于真机、触控、读屏、课程映射或学科审核。
 
 
-本清单当前记录 98 条结构化数据：小学数学 28、初中数学 4、高中数学 14、初中物理 44、高中物理 8；工程演示 0 条。表格行数已按当前条目更新，但不把它表述为源码注册表完成 98/98 一对一复核；清单亦不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
+历史统计快照曾记录 98 条结构化数据：小学数学 28、初中数学 4、高中数学 14、初中物理 44、高中物理 8；工程演示 0 条。该数字不是当前源码注册表或运行时总数；本清单亦不等同于课程标准映射完成或学科审查结论。年级标注为常见教材编排参考；课程标准按学段/课程内容组织要求，具体教材的年级、单元顺序可能不同。
 
 ## 小学数学目录骨架
 
@@ -1710,7 +1717,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **200**，其中初中数学 **22** 个。
+当前运行时主题总数 **201**，其中初中数学 **23** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1750,6 +1757,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-acute-angle-trigonometry` | 锐角三角函数：直角三角形中的边比 | 七至九年级常见编排参考 | `sin θ=对边/斜边`；`cos θ=邻边/斜边`；`tan θ=对边/邻边` | 草稿 | 专属懒加载 SVG；θ 的定义域 0°<θ<90°，控件仅展示 15°–75°、斜边 2–8 cm；以所选角命名对边/邻边，演示 tan θ=sin θ/cos θ 和固定角度下同比缩放边比不变；不含单位圆、反三角函数、一般三角形或解三角形 |
 | `junior-congruent-triangle-correspondence` | 全等三角形的对应元素识别 | 七至九年级常见编排参考 | `△ABC≅△DEF`；按顺序配对顶点、边、角，且对应长度与角度相等 | 草稿 | 专属懒加载 SVG；展示顶点、对应边、对应角及重合示意；只处理已知全等后的对应关系，不演示全等判定或证明 |
 | `junior-inscribed-central-angle` | 同圆中圆周角与圆心角的关系 | 七至九年级常见编排参考 | `∠ACB=½∠AOB` | 草稿 | 专属懒加载 SVG；A、B 关于 O 的水平中心线对称，C 位于 AB 优弧内部，`40°≤θ≤160°`、C 的圆周位置为 `140°–220°`；`∠ACB=θ/2`；不含直径/半圆特例、C 在小弧、切线、圆内外角、内接四边形或一般证明 |
+| `junior-perpendicular-chord-bisector` | 垂径定理：圆心垂线平分弦 | 七至九年级常见编排参考；教材映射待核 | `OM⊥AB⇒AM=MB`；`h²+d²=r²`；`AB=2√(r²−d²)` | 草稿 | 专属懒加载 SVG；`r=3–6 cm`、`ρ=d/r=0.1–0.8`；默认 `r=5,d=3,h=4,AB=8`；练习弦长 6 cm；仅展示圆心垂线平分弦与半弦勾股关系，不含弧平分、逆命题、切线或其他圆性质 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |

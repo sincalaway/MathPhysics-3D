@@ -8,7 +8,7 @@ test.describe('junior acute-angle trigonometry', () => {
   test('首页入口、来源、草稿状态与默认三边比正确', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 22 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 23 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-acute-angle-trigonometry"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-acute-angle-trigonometry$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

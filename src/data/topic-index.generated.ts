@@ -579,6 +579,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "锐角三角函数：直角三角形中的边比 图形与几何 · 直角三角形与锐角三角函数 七至九年级（常见编排参考） 在直角三角形中选定一个锐角 θ，以该角为参照定义对边和邻边；sin、cos、tan 分别是对边/斜边、邻边/斜边、对边/邻边，且 tan θ=sin θ/cos θ。 \\sin\\theta=\\frac{\\text{对边}}{\\text{斜边}},\\quad\\cos\\theta=\\frac{\\text{邻边}}{\\text{斜边}},\\quad\\tan\\theta=\\frac{\\text{对边}}{\\text{邻边}} math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对 θ 直角三角形内选定的一个锐角 a 相对 θ 的对边长度 b 相对 θ 的邻边长度（不含斜边） c 斜边长度，位于直角的对面 sin θ、cos θ、tan θ 无量纲的边长比 图形与几何 直角三角形 锐角三角函数 正弦 余弦 正切"
   },
   {
+    "id": "junior-perpendicular-chord-bisector",
+    "title": "垂径定理：圆心垂线平分弦",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 圆 · 垂径定理",
+    "formulaLatex": "OM\\perp AB\\Rightarrow AM=MB,\\quad AB=2\\sqrt{r^2-d^2}",
+    "summary": "在同一圆中，过圆心且垂直于弦的直径平分这条弦；用半弦长直角三角形展示弦心距与弦长的关系。",
+    "animationType": "junior-perpendicular-chord-bisector",
+    "searchText": "垂径定理：圆心垂线平分弦 图形与几何 · 圆 · 垂径定理 七至九年级（常见编排参考） 在同一圆中，过圆心且垂直于弦的直径平分这条弦；用半弦长直角三角形展示弦心距与弦长的关系。 OM\\perp AB\\Rightarrow AM=MB,\\quad AB=2\\sqrt{r^2-d^2} math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 O、A、B、M 圆心、弦端点与垂足 r 圆半径 OA=OB d 弦心距 OM h 半弦长 AM=MB ρ=d/r 弦心距与半径之比 图形与几何 圆 垂径定理 弦 弦心距 勾股定理"
+  },
+  {
     "id": "junior-inscribed-central-angle",
     "title": "同圆中圆周角与圆心角的关系",
     "subject": "math",
