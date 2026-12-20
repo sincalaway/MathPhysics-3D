@@ -435,6 +435,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "有理数除法 数与代数 · 有理数 七至九年级（常见编排参考） 把除法改写为乘以除数的倒数，判断符号后完成有限示例的有理数除法。 a\\div b=a\\times\\left(\\frac{1}{b}\\right)\\quad(b\\ne 0) math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a 被除数 b 除数（不能为 0） a÷b 商；b≠0 时有定义 数与代数 有理数 有理数除法 倒数 符号法则"
   },
   {
+    "id": "junior-real-number-classification",
+    "title": "实数的分类与数轴表示",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 实数",
+    "formulaLatex": "\\mathbb{R}=\\mathbb{Q}\\cup(\\mathbb{R}\\setminus\\mathbb{Q})\\quad\\mathbb{Q}\\cap(\\mathbb{R}\\setminus\\mathbb{Q})=\\varnothing",
+    "summary": "实数由互不相交的有理数与无理数组成；自然数、整数、有理数依次包含，数轴上的点与实数一一对应。",
+    "animationType": "junior-real-number-line",
+    "searchText": "实数的分类与数轴表示 数与代数 · 实数 七至九年级（常见编排参考） 实数由互不相交的有理数与无理数组成；自然数、整数、有理数依次包含，数轴上的点与实数一一对应。 \\mathbb{R}=\\mathbb{Q}\\cup(\\mathbb{R}\\setminus\\mathbb{Q})\\quad\\mathbb{Q}\\cap(\\mathbb{R}\\setminus\\mathbb{Q})=\\varnothing math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对 ℝ 实数集合，由有理数与无理数组成 ℚ 有理数集合，可写为两个整数之比且分母非零 ℝ∖ℚ 无理数集合，不能写为两个整数之比 n 根号内的非负整数示例；交互范围为 2 至 10 数与代数 实数 有理数 无理数 数轴"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

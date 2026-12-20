@@ -1,3 +1,8 @@
+## 实数的分类与数轴表示（2026-12-20）
+实数分成互不相交的有理数与无理数：`ℝ=ℚ∪(ℝ∖ℚ)` 且 `ℚ∩(ℝ∖ℚ)=∅`。有理数可写成 `p/q`（`p,q∈ℤ,q≠0`）；有限小数和循环小数可化为分数，无理数不能写成两个整数之比。每个整数都可写为分母为 1 的有理数，因此 `ℕ⊂ℤ⊂ℚ⊂ℝ`；不论自然数是否约定包含 0，此包含关系均成立。数轴从左向右递增，每个点唯一对应一个实数，每个实数也对应唯一数轴点。
+
+对正整数 `n`，若 `n` 是完全平方数，则 `√n` 为整数；若 `n` 不是完全平方数，则 `√n` 为无理数。示例 `√2≈1.414` 且 `1<√2<2`，`√4=2` 用于提醒根号记号本身不意味着无理数。计算器小数值仅用于有限精度定位，夹逼整数不表示已精确作图。控件范围仅为整数 `2–10`；该有限交互范围不限制所述数学结论。概念参照 [OpenStax Elementary Algebra 2e §1.8](https://openstax.org/books/elementary-algebra-2e/pages/1-8-the-real-numbers) 与 [LibreTexts · The Real Number Line and the Real Numbers](https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_(Ellis_and_Burzynski)/02%3A_Basic_Properties_of_Real_Numbers/2.03%3A_The_Real_Number_Line_and_the_Real_Numbers)。教育部页面确认《义务教育数学课程标准（2022年版）》发布及附件；华东师范大学出版社文件是课标解读，不能称作课标原文或据此推定具体教材年级/单元。专题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
 ## 有理数乘法的符号法则（2026-12-20）
 将有理数写成符号与绝对值的乘积：`ab=(sgn(a)sgn(b))|a||b|`。两个非零因数同号时符号乘积为正，异号时为负；至少一个因数为零时 `ab=0`。默认 `a=−2,b=−3`，得 `|a||b|=6` 且 `ab=6`；练习 `a=−1.5,b=2`，得 `ab=−3`。图中普通矩形面积只表达 `|a||b|≥0`，不能解释成负面积；乘积正负由两个有向坐标方向的组合表示。
 

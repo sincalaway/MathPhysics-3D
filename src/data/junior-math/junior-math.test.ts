@@ -22,6 +22,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign',
       'junior-combine-like-terms',
       'junior-rational-division',
+      'junior-real-number-classification',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -33,6 +34,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign',
       'junior-combine-like-terms',
       'junior-rational-division',
+      'junior-real-number-line',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -59,6 +61,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-multiplication-sign': '-3',
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
+      'junior-real-number-classification': '无理数',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -144,6 +147,27 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.exercises[0].answer).toBe('-2');
     expect(topic?.sources.some((source) => source.url === 'https://math.libretexts.org/Bookshelves/Applied_Mathematics/Developmental_Math_(NROC)/09%3A_Real_Numbers/9.02%3A_Operations_with_Real_Numbers/9.2.04%3A_Multiplying_and_Dividing_Real_Numbers')).toBe(true);
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/1-5-divide-whole-numbers')).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('实数专题区分有理数、无理数与数轴点，并保留官方课程来源', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-real-number-classification');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toContain(String.raw`\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})`);
+    expect(topic?.animationType).toBe('junior-real-number-line');
+    expect(topic?.parameters).toEqual([
+      { key: 'radicand', label: '根号内整数 n', min: 2, max: 10, step: 1, initial: 2, unit: '' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('数轴上的每个点对应唯一一个实数');
+    expect(topic?.conditions.join(' ')).toContain('无限且不循环');
+    expect(topic?.derivation.join(' ')).toContain('√4=2 是有理数');
+    expect(topic?.examples[0].answer).toContain('π 是无理数');
+    expect(topic?.exercises[0].answer).toBe('无理数');
+    expect(topic?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('ecnupress.com.cn'))).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-8-the-real-numbers')).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('2.03%3A_The_Real_Number_Line'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });
