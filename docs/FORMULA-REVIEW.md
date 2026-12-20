@@ -5,6 +5,13 @@
 
 本地验收：完整 Vitest **357 文件、2144/2144**；定向数据断言、严格 TypeScript、185 项索引检查、`git diff --check` 和 Production 构建通过；专题 Chromium **3/3**、全站根路径 Production 预览 **818/818**。Production 源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送公开 `main`，Cloudflare Pages 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 已完成；正式域名与部署别名专题各 **3/3**，两域全部 **265** 个资源 **530/530** 次请求均 HTTP 200 且与本地逐字节一致。完整部署、ZIP 和资源哈希记录见 `ROADMAP.md`。
 
+## 合并同类项（2026-12-20）
+若两项的字母与对应指数完全相同，它们是同类项；相加时系数相加、字母部分保留：`ax²+3x²=(a+3)x²`、`bx+2x=(b+2)x`。常数项可视为字母部分为 1，故 `c+5=(c+5)·1`。默认 `a=−2,b=3,c=−1`，原式 `−2x²+3x²+3x+2x−1+5` 化简为 `x²+5x+4`。`x²` 与 `x`、`x` 与 `y` 的字母部分或指数不同，不能互相合并；系数和为零时该类项抵消。
+
+交互系数仅为 −5 至 5、步长 0.5，固定项系数分别为 3、2、5；这是讲解示例范围，不限制代数规则。概念来源为 [OpenStax Elementary Algebra 2e §6.1](https://openstax.org/books/elementary-algebra-2e/pages/6-1-add-and-subtract-polynomials) 和 [Khan Academy · Variables and expressions FAQ](https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-expressions-and-variables/cc-6th-equivalent-expressions/a/variables-and-expressions-faq)。未据此推定中国教材年级或单元，专题保持 `draft`、`lastReviewed=null`，自动化测试不替代人工学科审核。
+
+验收：完整 Vitest **359 文件、2154/2154**，全站 Chromium **821/821**，根路径 Production 构建及本地专题 Chromium **3/3**；严格 TypeScript、186 项索引检查通过。Cloudflare Pages Production/main 部署 `97cdb009-696a-4ba7-ac95-98767e872555`，正式域名及部署别名专题 Chromium 各 **3/3**；两域 **532/532** 次文件请求的状态、大小和 SHA-256 均与本地一致。源码和资源归档见 `ROADMAP.md`。
+
 ## 数轴上的有理数减法（2026-12-20）
 数轴从左向右递增。第一段由 0 到被减数 a，第二段位移是减数的相反数 −b，因此 `a−b=a+(−b)`，终点为 `a−b`。b>0 时第二段向左移动 b，b<0 时向右移动 |b|，b=0 时位移为零。路径进度 p∈[0,1] 的当前点 `x(p)=a−bp`，只定位第二段，不代表时间。示例 `−2−3=−5`；练习 `−4−(−1.5)=−4+1.5=−2.5`。
 

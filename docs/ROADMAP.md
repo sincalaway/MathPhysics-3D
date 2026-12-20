@@ -1,3 +1,19 @@
+## 合并同类项（2026-12-20）
+
+新增初中数学专题 `junior-combine-like-terms`：仅将字母部分与指数相同的项合并，系数相加并保留字母部分；常数彼此为同类项。默认 `−2x²+3x²+3x+2x−1+5=x²+5x+4`，交互系数 a、b、c 的范围为 −5 至 5、步长 0.5；分组动画依次显示识别、系数求和和整理结果，范围不延伸至多项式乘法、因式分解或解方程。来源与审核状态见 `FORMULA-REVIEW.md`。
+
+本地验收：严格 TypeScript、186 项主题索引检查、完整 Vitest **359 文件、2154/2154**、全站 Chromium **821/821**、根路径 Production 构建和本地专题 Chromium **3/3** 通过。初次 Production 部署 `140b3fb9-6710-4705-9a42-46186fc95fbf` 错用 `/MathPhysics-3D/` 子路径构建，两个域名专题测试均失败，未算通过；以 `VITE_BASE_PATH=/` 重新构建并重新部署后，正式域和新别名的专题 Chromium 各 **3/3**。
+
+**Production 与归档**：源码提交 `9dde41920dfa4d64e9a846853dc6b076085a9d17` 已推送公开 `main`；Wrangler 列表显示部署 `97cdb009-696a-4ba7-ac95-98767e872555` 为 Production/main、来源 `9dde419`，新上传 189 个文件、复用 77 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://97cdb009.mathphysics-3d.pages.dev)的全部 **266** 个构建文件共 **532/532** 次 Playwright 请求 HTTP 200，字节数和 SHA-256 均与本地一致。本地 ZIP `/tmp/mathphysics-3d-junior-combine-like-terms-root-2026-12-20.zip` 含 266 文件、2,123,540 B，逐文件匹配 `dist`，SHA-256 `45a903c34a82e9c0c9ce396d5e76cc0ddbbe30d70c8c4c3ef2c24ed0d65c093b`；ZIP 仅为归档，Wrangler 发布的是 `dist`。部署携带提交元数据，构建资源和公开源码分别核对。
+
+| 资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `629a1d96e4a745c8f2c9c63f942f2f2741401bf8e4992c7f7dc066040ad69cb0` |
+| `assets/index-D6XBc6fR.js` | 577,487 B | `492359b10c086f2442896ccc21b73a1067cf9387e97d2b6f5adaa5f31f58448a` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-CCYcE8ju.js` | 80,553 B | `f2475b078228dfd3dea616586a2620c2f7b6f074015b780ebe2847dd71c16b5c` |
+| `assets/JuniorCombineLikeTermsAnimation-BM2xxCTb.js` | 5,771 B | `9474e712af1b74ddf38b4fb0a4bf2abdf52b21b75aa7e1be0cc465678e8fdeb9` |
+
 ## 有理数乘法的符号法则（2026-12-20）
 新增初中数学专题 `junior-rational-multiplication-sign`，以 `ab=(sgn(a)sgn(b))|a||b|` 说明同号积正、异号积负，任一因数为零时积为零。横纵坐标分别表示有向因数，矩形边长为 `|a|`、`|b|`；普通面积始终非负，象限/方向组合承载乘积符号。交互输入限 −4 至 4、步长 0.5，默认 `−2×−3=6`，练习 `−1.5×2=−3`；有限样例不代表有理数定义域。参考 [OpenStax §1.4](https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers) 与 [CK-12 有理数乘法](https://flexbooks.ck12.org/cbook/ck-12-basic-algebra-concepts/section/2.6/primary/lesson/multiplication-of-rational-numbers-bsc-alg/)。中国教材年级/单元映射未核对，专题保持 `draft`、`lastReviewed=null`。
 
@@ -1636,9 +1652,9 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 ## 阶段三：初中数学首批交付
 
 - 建立七至九年级目录参考，统一标注为义务教育课程标准第四学段；逐年内容仅为常见教材编排参考，不声称全国教材有统一年级或册次顺序。
-- 当前 4 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数；方程、勾股和二次函数均有独立专属动画。
+- 当前 8 条结构化知识记录：一次函数图像、一元一次方程的等式变形、勾股定理的面积拼图证明、二次函数图像与参数、数轴上的有理数加法、数轴上的有理数减法、有理数乘法的符号法则、合并同类项；后四项各有独立专属动画。
 - 记录包含公式、变量、适用条件、推导、数值示例、可提交练习、课程标准来源和 `draft` 审核状态。
-- 尚待补充有理数/实数、整式与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等。
+- 有理数/实数及整式仅覆盖上述有限专题；有理数除法、实数、其他整式运算与因式分解、方程组和不等式、反比例函数、全等与相似、四边形、圆、锐角三角函数、统计与概率等仍待逐项补充。
 - 初中数学仍按知识点逐项推进；高中数学进入阶段四，初中物理首批由阶段五另行建设。
 
 ## 阶段四：高中数学首批交付

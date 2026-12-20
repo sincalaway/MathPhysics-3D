@@ -5,6 +5,13 @@
 
 **Production 与线上验收**：源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 完成。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://e7e0c877.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **265** 个构建文件共 **530/530** 次请求 HTTP 200 且 SHA-256 与本地 `dist` 逐字节一致。自动化不等同真机触控、人工读屏或学科审核；ZIP 及关键资源哈希见 `ROADMAP.md`。
 
+## 合并同类项（2026-12-20）
+新增 `junior-combine-like-terms` 专属懒加载 SVG，将输入按 `x²`、`x`、常数三种字母部分分组；每组单独显示两项、系数加法和合并项，系数和为零时明确标出抵消。参数改变会同步更新原式、三组读数和整理后的表达式。进度依次说明识别、相加系数、整理结果，只控制步骤显示，不表示真实时间或计算完成率。SVG 的具名图像替代文本包含原式、每组系数算式、最终结果与进度语义；状态文本不使用逐帧 `aria-live` 播报。不同指数和变量保留在独立组，交互范围仅是有限例题。
+
+本地专题 Chromium **3/3**，全站 Chromium **821/821**，完整 Vitest **359 文件、2154/2154**；320px 检查为桌面视口模拟。根路径动画块 `JuniorCombineLikeTermsAnimation-BM2xxCTb.js` **5,771 B**，SHA-256 `9474e712af1b74ddf38b4fb0a4bf2abdf52b21b75aa7e1be0cc465678e8fdeb9`。
+
+**Production 与线上验收**：Cloudflare Pages Production/main 部署 `97cdb009-696a-4ba7-ac95-98767e872555`；正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://97cdb009.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部构建文件共 **532/532** 次请求 HTTP 200 且字节数及 SHA-256 一致。主题保持 `draft`、`lastReviewed=null`；真机触控、人工读屏和学科审核待完成。
+
 ## 数轴上的有理数减法（2026-12-20）
 新增 `junior-number-line-subtraction` 专属懒加载 SVG：紫色第一段从 0 指向 a，绿色第二段从 a 指向 a−b，移动方向由相反数 −b 决定；绿色当前点沿第二段移动，金色最终点固定在差的位置。减去正数向左，减去负数向右，b=0 时不画零长度第二段；刻度按有限参数范围自适应。舞台读屏名称说明两步、相反数、当前点、最终差、方向及进度只控制第二段而不是真实时间；不以逐帧 `aria-live` 播报。
 

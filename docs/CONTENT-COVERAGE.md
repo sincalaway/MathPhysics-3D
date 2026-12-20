@@ -9,6 +9,17 @@
 
 **Production 归档**：源码提交 `ed9df0175bd76c0007ee7ff2e930b6faa57aa144` 已推送并核对公开 `main`；Cloudflare Pages Production/main 部署 `e7e0c877-d74a-47ba-a9d7-a5baea22e7b0` 成功。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://e7e0c877.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **265** 个构建文件共 **530/530** 次浏览器请求均 HTTP 200 且与本地 `dist` 逐字节一致。ZIP、关键资源 SHA-256 与完整验收记录见 `ROADMAP.md`。专题仍为 `draft`、`lastReviewed=null`；自动化验收不等于人工学科审核。
 
+## 合并同类项（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-combine-like-terms` | 合并同类项 | 初中数学 | `draft` |
+
+同类项的字母部分与对应指数完全相同，合并时将系数相加并保留字母部分；不同指数或不同字母的项不能合并，常数项彼此为同类项。演示分别处理 x² 项、x 项和常数项；交互范围 −5 至 5、步长 0.5 仅是示例。依据 [OpenStax §6.1](https://openstax.org/books/elementary-algebra-2e/pages/6-1-add-and-subtract-polynomials) 与 [Khan Academy](https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-expressions-and-variables/cc-6th-equivalent-expressions/a/variables-and-expressions-faq)。教材年级/单元映射仍待核对，专题保持 `draft`、`lastReviewed=null`。
+
+本地验收：完整 Vitest **359 文件、2154/2154**；全站 Chromium **821/821**；根路径 Production 构建和本地专题 Chromium **3/3**；严格 TypeScript 与 186 项结构化索引检查通过。
+
+**Production 归档**：源码提交 `9dde41920dfa4d64e9a846853dc6b076085a9d17` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `97cdb009-696a-4ba7-ac95-98767e872555` 完成。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://97cdb009.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **266** 个构建文件共 **532/532** 次请求均 HTTP 200，大小与 SHA-256 与本地 `dist` 一致。ZIP、资源哈希及初次子路径构建问题见 `ROADMAP.md`。
+
 ## 数轴上的有理数减法（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
