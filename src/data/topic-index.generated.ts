@@ -411,6 +411,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "有理数乘法的符号法则 数与代数 · 有理数 七至九年级（常见编排参考） 先判断两个因数的符号，再把绝对值相乘：同号得正、异号得负，含零因数时积为零。 ab=(\\operatorname{sgn}(a)\\operatorname{sgn}(b))|a||b| math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b 两个有理数因数 |a|、|b| 两个因数的绝对值 ab 乘积；符号由因数方向组合决定 数与代数 有理数 有理数乘法 符号法则 绝对值"
   },
   {
+    "id": "junior-common-factor",
+    "title": "提取公因式（两个正系数单项式）",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 整式",
+    "formulaLatex": "ax+bx^2=gx\\left(\\frac{a}{g}+\\frac{b}{g}x\\right)\\quad g=\\gcd(a,b)",
+    "summary": "对两个正系数单项式提取公因式：整数系数最大公约数 g 与变量部分 x¹=x 相乘形成 gx，再用因子拆分和分配律写出括号形式。",
+    "animationType": "junior-common-factor",
+    "searchText": "提取公因式（两个正系数单项式） 数与代数 · 整式 七至九年级（常见编排参考） 对两个正系数单项式提取公因式：整数系数最大公约数 g 与变量部分 x¹=x 相乘形成 gx，再用因子拆分和分配律写出括号形式。 ax+bx^2=gx\\left(\\frac{a}{g}+\\frac{b}{g}x\\right)\\quad g=\\gcd(a,b) math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b 两个单项式的正整数系数 g a、b 的最大公约数 x 共同变量；x¹ 与 x² 的最低指数为 1，变量部分为 x¹=x 数与代数 整式 单项式 公因式 最大公约数"
+  },
+  {
     "id": "junior-combine-like-terms",
     "title": "合并同类项",
     "subject": "math",

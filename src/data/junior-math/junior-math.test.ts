@@ -20,6 +20,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition',
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
+      'junior-common-factor',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-classification',
@@ -32,6 +33,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition',
       'junior-number-line-subtraction',
       'junior-rational-multiplication-sign',
+      'junior-common-factor',
       'junior-combine-like-terms',
       'junior-rational-division',
       'junior-real-number-line',
@@ -59,6 +61,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition': '-2.5',
       'junior-number-line-subtraction': '-2.5',
       'junior-rational-multiplication-sign': '-3',
+      'junior-common-factor': '4x(2+3x)',
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
       'junior-real-number-classification': '无理数',
@@ -188,6 +191,29 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.exercises[0].answer).toBe('5');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/6-1-add-and-subtract-polynomials')).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('khanacademy.org/math/cc-sixth-grade-math'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('提取公因式专题限定两个正系数单项式并保留来源与边界', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-common-factor');
+    expect(topic).toBeDefined();
+    expect(topic?.animationType).toBe('junior-common-factor');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: 'x 项系数 a', min: 1, max: 12, step: 1, initial: 6, unit: '' },
+      { key: 'b', label: 'x² 项系数 b', min: 1, max: 12, step: 1, initial: 9, unit: '' },
+    ]);
+    expect(topic?.formulaLatex).toContain('g=\\gcd(a,b)');
+    expect(topic?.conditions.join(' ')).toContain('不涵盖零或负系数');
+    expect(topic?.conditions.join(' ')).toContain('x¹=x');
+    expect(topic?.conditions.join(' ')).toContain('所有实数 x（包括 x=0）');
+    expect(topic?.conditions.join(' ')).toContain('不是把 g 与数字指数相乘');
+    expect(topic?.derivation.join(' ')).toContain('gcd(6,9)=3');
+    expect(topic?.derivation.join(' ')).toContain('6x=3x·2');
+    expect(topic?.derivation.join(' ')).not.toContain('÷');
+    expect(topic?.examples[0].answer).toBe('3x(2+3x)');
+    expect(topic?.exercises[0].answer).toBe('4x(2+3x)');
+    expect(topic?.sources.some((source) => source.url?.includes('7-1-greatest-common-factor'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });
