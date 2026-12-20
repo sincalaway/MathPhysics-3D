@@ -2,7 +2,17 @@
 
 新增初中数学专题 `junior-common-factor`，仅讲 `ax+bx²=gx((a/g)+(b/g)x)`：`a,b` 为控件选择的 1–12 正整数，`g=gcd(a,b)`；x¹ 与 x² 的最低指数为 1，变量部分为 `x¹=x`，公因式由 `g×x¹=gx` 构成，不是 g 与数字指数相乘。默认 `6x+9x²=3x(2+3x)`，动画循序识别、因子拆分、展开验证；逐项改写使用 `6x=3x×2`、`9x²=3x×(3x)`，不把 x=0 时无定义的数值除法当作普遍等式，恒等关系对所有实数 x（含 x=0）成立。不涵盖零或负系数、更多变量、公式法、分组法或解方程。依据 OpenStax Elementary Algebra 2e §7.1 的提公因式部分；主题保持 `draft`、`lastReviewed=null`。
 
-本次新增模型、独立懒加载 SVG、结构化内容/索引、组件与模型 Vitest、专项 Chromium E2E。本地定向验收：Vitest **3 个文件、17/17**；专题 Chromium **3/3**；严格 TypeScript、**189** 项索引检查、`git diff --check` 和 `VITE_BASE_PATH=/ npm run build` 通过。构建保留既有 Zod 注释提示与约 891.51 kB Cuboid 分块警告；未执行全量回归，未提交、未推送、未部署，未创建线上归档。
+本地验收：模型/动画/内容定向 Vitest **3 文件、17/17**；完整 Vitest **365 文件、2187/2187**；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **830/830**；严格 TypeScript、**189** 项索引检查、`git diff --check` 和根路径 Production 构建通过。全量单测首次因主题计数仍为旧值而失败，更新总数与初中数学数量断言后全量重跑通过。构建保留既有 Zod 注释提示与约 891.51 kB Cuboid 分块警告。`dist` 共 **269** 个文件、**5,193,602 B**。
+
+**Production 与归档**：源码提交 `652cb1739dc3f2e5ca0d3d5f2977fddc26f12966` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `0691b5a1-8379-41d3-8486-e0ed7bfae7f4`，来源 `652cb17`，上传 **198** 个新文件、复用 **71** 个。[正式域名](https://mathphysics-3d.pages.dev)与[部署别名](https://0691b5a1.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**；通过 Chromium 对两域全部 **269** 个构建文件的 **538/538** 次请求均为 HTTP 200，字节数和 SHA-256 与本地一致。本地 ZIP `/tmp/mathphysics-3d-junior-common-factor-root-2026-12-20.zip` 含 **269** 个文件、**2,134,837 B**，逐文件匹配 `dist`，SHA-256 `955abeaeaf08ac0e216e3de9f910b8701e0e0d60d71fb40a53025452f472e987`；ZIP 仅供归档，发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `ce7ab904abc28abe0baf2db2fe8156e6651abbfc24167f210676edf93f4385ac` |
+| `assets/index-zTzlhdUX.js` | 581,121 B | `07bdd35d844721bdbc5faf64d1fce2922fc512aad1bce935c9d195d7096e8c7c` |
+| `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TopicPage-CfvuHspL.js` | 81,085 B | `20abb100fe79438015139af9425118b8c41d16160da86e57198dc35deadf2d3c` |
+| `assets/JuniorCommonFactorAnimation-D1H13gls.js` | 5,948 B | `f4e4e9493defcaa619088bbb16bd0d8dca98e3998984dcd5e5a1190d957ce0da` |
 
 ## 实数的分类与数轴表示（2026-12-20）
 

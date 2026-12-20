@@ -5,7 +5,9 @@
 
 仅演示 `ax+bx²=gx((a/g)+(b/g)x)`，其中 `a,b` 为控件选择的 1–12 正整数，`g=gcd(a,b)`；x¹ 与 x² 的最低指数为 1，变量部分是 `x¹=x`，所以公因式为 `g×x¹=gx`，而不是 g 与数字指数相乘。动画以 `6x+9x²=3x(2+3x)` 为默认例，按“识别—因子拆分—乘回验证”推进；`6x=3x×2`、`9x²=3x×(3x)` 是多项式层面的改写，不把 x=0 时无定义的数值除法当作普遍等式。由拆因子和分配律得到的恒等关系对所有实数 x（包括 x=0）成立。不涵盖零或负系数、更多变量、公式法、分组法或解方程。来源为 [OpenStax Elementary Algebra 2e §7.1](https://openstax.org/books/elementary-algebra-2e/pages/7-1-greatest-common-factor-and-factor-by-grouping) 的提公因式部分；不据此推定中国教材年级或单元，主题保持 `draft`、`lastReviewed=null`。
 
-本地定向验收：模型/动画/内容 Vitest **17/17**，专项 Chromium **3/3**，严格 TypeScript、**189** 条结构化索引检查、根路径 Production 构建和 `git diff --check` 通过；未执行全量回归。自动化验收不等同人工学科审核、教材映射或真机读屏验收。
+本地验收：模型/动画/内容定向 Vitest **17/17**、完整 Vitest **365 文件、2187/2187**，专题 Chromium **3/3**、根路径 Production 预览全站 Chromium **830/830**，严格 TypeScript、**189** 条结构化索引检查、根路径 Production 构建和 `git diff --check` 通过。自动化验收不等同人工学科审核、教材映射或真机读屏验收。
+
+**Production 归档**：源码提交 `652cb1739dc3f2e5ca0d3d5f2977fddc26f12966` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `0691b5a1-8379-41d3-8486-e0ed7bfae7f4`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://0691b5a1.mathphysics-3d.pages.dev 专题 Chromium 各 **3/3**；两域全部 **269** 个文件共 **538/538** 次浏览器请求 HTTP 200，字节数及 SHA-256 与本地一致。ZIP 和资源哈希见 `ROADMAP.md`。
 
 ## 实数的分类与数轴表示（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
