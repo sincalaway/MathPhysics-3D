@@ -1483,7 +1483,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 阶段六：高中物理代表主题分批交付
 
-- 当前实现 8 个结构化主题：**平抛运动（水平抛出）**、**牛顿第二定律（一维恒力）**、**机械能守恒（重力势能与动能转化）**、**动量守恒（一维完全非弹性碰撞）**、**一维冲量与动量变化**、**一维理想弹性碰撞**、**匀速圆周运动与向心加速度**、**匀强电场中的带电粒子运动**；不声称覆盖完整高中物理目录。
+- 首批实现 8 个结构化主题：**平抛运动（水平抛出）**、**牛顿第二定律（一维恒力）**、**机械能守恒（重力势能与动能转化）**、**动量守恒（一维完全非弹性碰撞）**、**一维冲量与动量变化**、**一维理想弹性碰撞**、**匀速圆周运动与向心加速度**、**匀强电场中的带电粒子运动**；此后按小批次持续扩展，不声称覆盖完整高中物理目录。
 - 八项均有独立懒加载 SVG 动画、带参数边界检查的数值模型、公式变量与 SI 单位、适用条件、推导、数值示例、可提交练习、来源及自动测试。所有记录继续为 `draft`，`lastReviewed` 为空。
 - 平抛限定 `0≤t≤T` 且忽略空气阻力，向上为正、竖直速度为负；牛顿模型为惯性系中的恒质量/恒合力一维运动、初速度为零，带符号合力决定方向；机械能演示从静止释放、以地面为势能零点，忽略空气阻力/摩擦/转动能且不模拟碰撞。
 - 动量主题限定一维、碰后粘连；+x 向右，速度保留正负号，碰撞期系统净外冲量需可忽略。显示总动量、个体动量变化、系统动量变化及动能；明确每个物体净冲量等于其动量变化，只有该物体其他外力冲量也可忽略时才近似视为碰撞相互作用冲量；完全非弹性碰撞中动量守恒而动能通常不守恒。
@@ -1492,6 +1492,21 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 - 新增匀强电场主题限定粒子由中线沿 +x 水平进入，电场沿 +y；输入单位为 mg/nC/N·C⁻¹ 并换算至 SI，方向由带符号 q 决定。场区固定长 0.40 m、板间距 0.080 m，只计算至首次碰板或右端出场；角点同时到达按碰板处理，不模拟反弹和场外运动；忽略重力、磁场、阻力及板端边缘效应。
 - 课程模块和教材版本映射尚未逐条核验。基础关系参考 OpenStax《College Physics 2e》：[平抛运动 §3.4](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion)、[牛顿第二定律 §4.3](https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system)、[恒加速度 §2.5](https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension)、[重力势能 §7.3](https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy)、[能量守恒 §7.6](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)、[动量守恒 §8.3](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)、[一维弹性碰撞 §8.4](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)、[一维非弹性碰撞 §8.5](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)、[向心加速度 §6.2](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)、[向心力 §6.3](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)、[电场概念 §18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)、[导体与静电平衡中的电场 §18.7](https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium)和[匀强电场中的电势 §19.2](https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field)。华南师范大学课程教材研究所的 2025 年修订版信息页仅作版本提示，并非课程标准原文；教育部 2020 年通知对应 2017 版 2020 年修订，不能当作 2025 版的官方印发文件。
 - 阶段六交付时未进入阶段七/八，未批量补齐所有高中物理主题，未初始化 Git、提交、推送或远程发布。
+
+### 本批：均匀弦上的横向正弦行波（2026-12-20）
+
+- 新增 `senior-transverse-string-traveling-wave`；本批后高中物理共 **46** 项，全站结构化主题 **175** 项。限定均匀绷紧理想弦上的小振幅、小斜率正弦横波：`y=A sin(kx−sωt)`、`v_ph=sω/k`、`vᵧ|ₓ=−sAωcosθ`、`aᵧ=−ω²y`、`∂y/∂x=kAcosθ`、`|v_ph|=λf=√(T/μ)`；明确区分波形相速与弦质点横向速度。
+- 懒加载 SVG 显示三波长弦形及固定空间点 `x=λ` 处质点的横向运动；参数范围 `A=0–0.010 m、λ=0.80–1.20 m、f=1–4 Hz、μ=0.001–0.020 kg/m`，默认 `A=0.010 m、λ=1.00 m、f=2.00 Hz、μ=0.005 kg/m`，得波速 `2.00 m/s`、张力 `0.020 N`。`x=λ` 不是固定端；进度映射 `t=p/f` 的一个周期而非真实时间尺度；参数范围内最大斜率约 `0.0786`。排除阻尼、驱动、反射、色散、波包和纵向运动。
+- 来源为 [OpenStax University Physics Volume 1 §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。主题保持 `draft`、`lastReviewed=null`；教材映射与人工学科审核待完成。
+- 本地验收：严格 TypeScript、索引 **175/175**、完整 Vitest **337 文件/2004 项**、行波专项 Chromium **3/3**、根路径 Production 预览全站 Chromium **789/789**、`VITE_BASE_PATH=/ npm run build` 均通过。根路径产物 **254** 个文件；行波动画块 **7,406 B**（gzip **3,135 B**）。构建仍有既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。
+- 发布验收：源码提交 `78ea6c21f970d40b62d6b47122a556894b7ab83e` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `c3e7fa40-9c6d-4cef-94ae-603ff807e771`；正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [c3e7fa40.mathphysics-3d.pages.dev](https://c3e7fa40.mathphysics-3d.pages.dev)。本地上传 **184** 文件、复用 **70** 文件，总计 254；两域名的行波专项 Chromium 各 **3/3**，首页、入口 JS、CSS、动画 JS 共 **8/8** 次 GET 均 HTTP 200 且与 `dist` 逐字节一致。
+
+| 资源 | SHA-256（本地 `dist` 与两域名一致） |
+| --- | --- |
+| `index.html` | `5a4206d33667352942cb1885e22108054cf19cd83f5dfb476a00c6532dedce33` |
+| `assets/index-CqofMPDL.js` | `1002e71e352abb6cea031ecfc95d2d4c2ecd6f848a2e336d509ad8ca37b6b570` |
+| `assets/index-BAYlv0XA.css` | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
+| `assets/TransverseStringTravelingWaveAnimation-C2b9ypf_.js` | `c3827680bb94f497d0b93acab03a6d43dcf2586eae021e609e8022da46278da6` |
 
 ## 阶段七：质量与体验完善（进行中）
 

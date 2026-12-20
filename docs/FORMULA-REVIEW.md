@@ -1,3 +1,13 @@
+## 均匀弦上的横向正弦行波（2026-12-20）
+
+新增高中物理主题 `senior-transverse-string-traveling-wave`。限定理想均匀绷紧弦上的横向小振幅、小斜率正弦波：`y=A sin(kx−sωt)`，`k=2π/λ`、`ω=2πf`、`s=±1`；相位恒定给出有符号波形相速 `v_ph=sω/k`，理想弦关系为 `|v_ph|=λf=√(T/μ)`。固定空间坐标处的质点横向速度为 `vᵧ|ₓ=∂y/∂t=−sAωcosθ`，加速度 `aᵧ=−ω²y`，弦斜率 `∂y/∂x=kAcosθ`；因此质点只沿 y 振动，不能把它的速度同波形传播速度混为一谈。
+
+默认 `A=0.010 m、λ=1.00 m、f=2.00 Hz、μ=0.005 kg/m、s=+1`，故波速大小 `2.00 m/s`、张力 `T=μ(λf)²=0.020 N`。取观察位置 `x=λ`，在 `t=0` 有 `y=0`、`vᵧ=−0.010×4π≈−0.126 m/s`。参数窗口 `A≤0.010 m、λ≥0.80 m` 下最大斜率 `Ak≤0.07854`，与小斜率假设一致。模型不含阻尼、色散、端点反射、驱动源、波包或纵向运动；`x=λ` 是跟踪的固定空间坐标，不是固定端。进度 `p` 映射 `t=p/f` 的一个周期，只用于演示。关系与假设依据 [OpenStax University Physics Volume 1 §16.2 Mathematics of Waves](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) 及 [§16.3 Wave Speed on a Stretched String](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。主题保持 `draft`、`lastReviewed=null`；自动化复核不替代教师/学科专家审核，教材模块映射待完成。
+
+本地验收：完整 Vitest **337 文件、2004/2004**，行波专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **789/789**，严格 TypeScript、索引 **175/175** 与根路径 Production 构建通过。
+
+**Production 与线上验收**：公开 `main` 源码提交 `78ea6c21f970d40b62d6b47122a556894b7ab83e`；Cloudflare Pages Production/main 部署 `c3e7fa40-9c6d-4cef-94ae-603ff807e771`。正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名 [c3e7fa40.mathphysics-3d.pages.dev](https://c3e7fa40.mathphysics-3d.pages.dev) 的专题 Chromium 各 **3/3**；入口、样式、专题动画及首页共 **8/8** 次 GET 返回 200，且与 `dist` 逐字节一致。完整资源哈希见 `ROADMAP.md`。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 采用右手坐标 `x×y=z`，真空中沿 `s x̂` 传播、`s∈{+1,−1}` 的单色线偏振理想平面行波为 `E=E₀ sin(kx−sωt) ŷ`、`B=(sE₀/c) sin(kx−sωt) ẑ`。由 `∇×E=−∂B/∂t` 和 `∇×B=μ₀ε₀∂E/∂t` 得 `ω=ck`，故 `λ=c/f`、`k=2π/λ`、`ω=2πf`，且幅值关系 `E₀/B₀=c`。注意 `B_z=sE_y/c` 有符号：沿 −x 时固定坐标分量反相，不可把带符号比值误写为恒正 `c`。坡印廷矢量 `S=(E×B)/μ₀=s ε₀ c E₀² sin²(kx−sωt) x̂`；非节点时沿传播方向，周期平均为 `<S>=s ε₀cE₀²/2 x̂`。数学精确节点 `sinφ=0` 时 `E=B=S=0`，瞬时能流无方向。
