@@ -11,7 +11,7 @@ describe('阶段三初中数学首批内容', () => {
     expect(juniorMathGrades.every((grade) => grade.focusAreas.length >= 3 && grade.plannedTopics.length >= 2)).toBe(true);
   });
 
-  it('首批知识点涵盖函数、方程和几何证明，均有来源且保持草稿', () => {
+  it('结构化记录涵盖函数、方程、几何证明和有理数运算，并保留草稿状态', () => {
     expect(juniorMathTopics.map((topic) => topic.id)).toEqual([
       'linear-function',
       'junior-linear-equation',
@@ -19,6 +19,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-quadratic-function',
       'junior-number-line-addition',
       'junior-number-line-subtraction',
+      'junior-rational-multiplication-sign',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -27,6 +28,7 @@ describe('阶段三初中数学首批内容', () => {
       'quadratic-function-2d',
       'junior-number-line-addition',
       'junior-number-line-subtraction',
+      'junior-rational-multiplication-sign',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -41,7 +43,7 @@ describe('阶段三初中数学首批内容', () => {
     }
   });
 
-  it('练习结果与逐步推导一致，并注明一次函数和勾股定理的边界', () => {
+  it('练习结果与逐步推导一致，并注明已有专题的适用边界', () => {
     const answers = Object.fromEntries(juniorMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
       'linear-function': '5',
@@ -50,6 +52,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
       'junior-number-line-subtraction': '-2.5',
+      'junior-rational-multiplication-sign': '-3',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
@@ -94,6 +97,27 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.derivation.join(' ')).toContain('b>0 时向左移动');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-3-add-and-subtract-integers')).toBe(true);
     expect(topic?.sources.some((source) => source.url?.includes('ck12.org/cbook'))).toBe(true);
+    expect(topic?.reviewStatus).toBe('draft');
+    expect(topic?.lastReviewed).toBeNull();
+  });
+
+  it('有理数乘法专题分别呈现符号规则与绝对值乘法并标注有限演示范围', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-rational-multiplication-sign');
+    expect(topic).toBeDefined();
+    expect(topic?.formulaLatex).toContain('sgn');
+    expect(topic?.animationType).toBe('junior-rational-multiplication-sign');
+    expect(topic?.parameters).toEqual([
+      { key: 'a', label: '第一个因数 a', min: -4, max: 4, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '第二个因数 b', min: -4, max: 4, step: 0.5, initial: -3, unit: '' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('同号');
+    expect(topic?.conditions.join(' ')).toContain('普通几何面积始终非负');
+    expect(topic?.conditions.join(' ')).toContain('不代表只适用于这些输入');
+    expect(topic?.derivation.join(' ')).toContain('ab=(sgn(a)sgn(b))|a||b|');
+    expect(topic?.examples[0].answer).toBe('6');
+    expect(topic?.exercises[0].answer).toBe('-3');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers')).toBe(true);
+    expect(topic?.sources.some((source) => source.url?.includes('multiplication-of-rational-numbers-bsc-alg'))).toBe(true);
     expect(topic?.reviewStatus).toBe('draft');
     expect(topic?.lastReviewed).toBeNull();
   });

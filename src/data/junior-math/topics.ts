@@ -267,6 +267,51 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-rational-multiplication-sign',
+    title: '有理数乘法的符号法则',
+    subject: 'math',
+    stage: 'junior',
+    grade: '七至九年级（常见编排参考）',
+    chapter: '数与代数 · 有理数',
+    formulaLatex: 'ab=(\\operatorname{sgn}(a)\\operatorname{sgn}(b))|a||b|',
+    summary: '先判断两个因数的符号，再把绝对值相乘：同号得正、异号得负，含零因数时积为零。',
+    variables: [
+      { symbol: 'a、b', name: '两个有理数因数', unit: '无固定单位（示意）' },
+      { symbol: '|a|、|b|', name: '两个因数的绝对值', unit: '无固定单位（示意）' },
+      { symbol: 'ab', name: '乘积；符号由因数方向组合决定', unit: '无固定单位（示意）' },
+    ],
+    conditions: [
+      '适用于任意两个有理数；同号（均为正或均为负）时乘积为正，异号时乘积为负，任一因数为 0 时乘积为 0。',
+      '乘积的绝对值满足 |ab|=|a||b|；负号决定乘积方向，不改变绝对值相乘的规则。',
+      '坐标矩形将 a、b 分别放在横、纵方向，以象限呈现符号组合；普通几何面积始终非负，所谓有符号面积仅是代数方向记号。',
+      '交互参数限定 −4 至 4、步长 0.5，只展示整数和部分半整数示例，不代表只适用于这些输入或支持任意精度输入。',
+    ],
+    derivation: [
+      '将每个非零因数写成“符号 × 绝对值”，于是 ab=(sgn(a)sgn(b))|a||b|；若任一因数为 0，乘积直接为 0。',
+      '两个符号相同，符号乘积为正；两个符号不同，符号乘积为负；绝对值部分始终相乘。',
+      '例如 (−2)×(−3)：负号与负号相乘得正，|−2|×|−3|=2×3=6，所以积为 6。',
+      '练习示例 (−1.5)×2：符号不同，|−1.5|×|2|=1.5×2=3，所以积为 −3。',
+    ],
+    parameters: [
+      { key: 'a', label: '第一个因数 a', min: -4, max: 4, step: 0.5, initial: -2, unit: '' },
+      { key: 'b', label: '第二个因数 b', min: -4, max: 4, step: 0.5, initial: -3, unit: '' },
+    ],
+    animationType: 'junior-rational-multiplication-sign',
+    difficulty: '基础',
+    examples: [{ prompt: '计算 (−2)×(−3)。', answer: '6', explanation: '两个因数同号，积为正；绝对值相乘为 2×3=6，所以结果是 6。' }],
+    exercises: [{ id: 'junior-rational-multiplication-sign-1', prompt: '计算 (−1.5)×2。请输入乘积。', answer: '-3', explanation: '两个因数异号，积为负；绝对值相乘为 1.5×2=3，所以结果是 −3。' }],
+    relatedTopics: ['junior-number-line-addition', 'junior-number-line-subtraction'],
+    curriculumTags: ['数与代数', '有理数', '有理数乘法', '符号法则', '绝对值'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对'],
+    sources: [
+      curriculumSource,
+      { label: 'OpenStax Elementary Algebra 2e · 1.4 Multiply and Divide Integers', url: 'https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers', note: '同号乘积为正、异号乘积为负及负数乘法示例参考；不用于推定中国教材年级或单元顺序。' },
+      { label: 'CK-12 Basic Algebra Concepts · Multiplication of Rational Numbers', url: 'https://flexbooks.ck12.org/cbook/ck-12-basic-algebra-concepts/section/2.6/primary/lesson/multiplication-of-rational-numbers-bsc-alg/', note: '有理数乘法的符号规则、零因数和分数示例参考；不用于推定中国教材年级或单元顺序。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

@@ -24,6 +24,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'decimal-number-line-2d': lazy(() => import('./DecimalNumberLineAnimation').then((module) => ({ default: module.DecimalNumberLineAnimation }))),
   'junior-number-line-addition': lazy(() => import('./JuniorNumberLineAdditionAnimation')),
   'junior-number-line-subtraction': lazy(() => import('./JuniorNumberLineSubtractionAnimation')),
+  'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'decimal-place-value-2d': lazy(() => import('./DecimalPlaceValueAnimation').then((module) => ({ default: module.DecimalPlaceValueAnimation }))),
   'decimal-addition-2d': lazy(() => import('./DecimalAdditionAnimation')),
   'decimal-subtraction-2d': lazy(() => import('./DecimalSubtractionAnimation')),

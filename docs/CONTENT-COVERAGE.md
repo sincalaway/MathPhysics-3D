@@ -1,3 +1,12 @@
+## 有理数乘法的符号法则（2026-12-20）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-rational-multiplication-sign` | 有理数乘法的符号法则 | 初中数学 | `draft` |
+
+以 `ab=(sgn(a)sgn(b))|a||b|` 分开处理符号和绝对值：同号得正、异号得负，含零因数时积为零。坐标矩形把因数放在横纵方向，象限表示符号组合；普通几何面积始终非负。控制范围 −4 至 4、步长 0.5 仅是交互示例，不代表有理数运算的定义域。概念参考 [OpenStax §1.4](https://openstax.org/books/elementary-algebra-2e/pages/1-4-multiply-and-divide-integers) 与 [CK-12 有理数乘法](https://flexbooks.ck12.org/cbook/ck-12-basic-algebra-concepts/section/2.6/primary/lesson/multiplication-of-rational-numbers-bsc-alg/)；教材年级和单元映射待核对。主题保持 `draft`、`lastReviewed=null`，自动化验收不等同人工学科审核。
+
+本地验收：完整 Vitest **357 文件、2144/2144**；专题模型/动画定向测试及数据断言通过；专题 Chromium **3/3**，根路径 Production 预览全站 Chromium **818/818**（4 workers、零失败）；严格 TypeScript、185 项结构化索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **265** 个文件；专属动画块 **5,767 B**。构建保留既有 Zod 注释提示及约 891.51 kB 的 Cuboid 分块警告。
+
 ## 数轴上的有理数减法（2026-12-20）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

@@ -399,6 +399,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "数轴上的有理数减法 数与代数 · 有理数 七至九年级（常见编排参考） 把减法转化为加上减数的相反数；先在数轴上定位 a，再沿 −b 的方向移动到差 a−b。 a-b=a+(-b) math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a 被减数（第一段终点） b 减数（第二段位移方向相反） −b 减数 b 的相反数（第二段有向位移） a−b 差（终点位置） 数与代数 有理数 数轴 有理数减法 相反数"
   },
   {
+    "id": "junior-rational-multiplication-sign",
+    "title": "有理数乘法的符号法则",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "数与代数 · 有理数",
+    "formulaLatex": "ab=(\\operatorname{sgn}(a)\\operatorname{sgn}(b))|a||b|",
+    "summary": "先判断两个因数的符号，再把绝对值相乘：同号得正、异号得负，含零因数时积为零。",
+    "animationType": "junior-rational-multiplication-sign",
+    "searchText": "有理数乘法的符号法则 数与代数 · 有理数 七至九年级（常见编排参考） 先判断两个因数的符号，再把绝对值相乘：同号得正、异号得负，含零因数时积为零。 ab=(\\operatorname{sgn}(a)\\operatorname{sgn}(b))|a||b| math 义务教育数学课程标准（2022年版）；具体教材版本、年级与单元待核对 a、b 两个有理数因数 |a|、|b| 两个因数的绝对值 ab 乘积；符号由因数方向组合决定 数与代数 有理数 有理数乘法 符号法则 绝对值"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",
