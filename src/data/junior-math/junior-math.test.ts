@@ -36,6 +36,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-acute-angle-trigonometry',
       'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
+      'junior-circle-tangent-radius-perpendicular',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -61,6 +62,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-acute-angle-trigonometry',
       'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
+      'junior-circle-tangent-radius-perpendicular',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -110,6 +112,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-acute-angle-trigonometry': '3/5',
       'junior-perpendicular-chord-bisector': '6',
       'junior-inscribed-central-angle': '60',
+      'junior-circle-tangent-radius-perpendicular': '90',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -426,4 +429,21 @@ it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形�
   expect(topic?.exercises[0]?.answer).toBe('6');
   expect(topic?.sources.some((source) => source.url === 'https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles')).toBe(true);
   expect(topic?.sources.some((source) => source.url === 'https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB')).toBe(true);
+});
+
+it('圆的切线性质专题仅说明切线在切点处垂直于半径，并保留草稿状态', () => {
+  const topic = juniorMathTopics.find((item) => item.id === 'junior-circle-tangent-radius-perpendicular');
+  expect(topic).toMatchObject({ animationType: 'junior-circle-tangent-radius-perpendicular', reviewStatus: 'draft', lastReviewed: null });
+  expect(topic?.formulaLatex).toBe(String.raw`\ell\text{ 在 }T\text{ 处切圆 }O\Rightarrow OT\perp\ell,\quad \vec{OT}\cdot\vec{u}_{\ell}=0`);
+  expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+    { key: 'radius', min: 3, max: 6, step: 0.5, initial: 5 },
+    { key: 'angleDeg', min: 30, max: 150, step: 1, initial: 60 },
+  ]);
+  expect(topic?.conditions.join(' ')).toContain('夹角为 90°');
+  expect(topic?.conditions.join(' ')).toContain('不讨论逆命题、两条切线段关系');
+  expect(topic?.derivation.join(' ')).toContain('OT·uℓ=');
+  expect(topic?.examples[0]?.answer).toBe('90°');
+  expect(topic?.exercises[0]?.answer).toBe('90');
+  expect(topic?.sources.some((source) => source.url === 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines')).toBe(true);
+  expect(topic?.sources.some((source) => source.url?.includes('id=781A8E99FD1843E19F448C7AF38667CA'))).toBe(true);
 });

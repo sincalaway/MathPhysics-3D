@@ -1,3 +1,12 @@
+## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-circle-tangent-radius-perpendicular` | 圆的切线性质：切线垂直于切点半径 | 初中数学 | `draft` |
+
+只讨论圆 O 在 T 点的切线 ℓ 与半径 OT 的正向性质：`OT⊥ℓ`，夹角为 90°。坐标模型令 `T=(r cosθ,r sinθ)`、单位切向量 `uℓ=(−sinθ,cosθ)`，由 `OT·uℓ=0` 表示垂直关系。控件仅展示 `r=3–6 cm`、`θ=30°–150°` 的有限示例，默认 `r=5 cm、θ=60°`。概念参考 [K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines) 与 [Texas Instruments Education · Geometry: Tangents to a Circle](https://education.ti.com/en/timathnspired/us/detail?id=781A8E99FD1843E19F448C7AF38667CA&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于数学关系核对，不据此推定中国教材映射。本专题不讨论逆命题、两条切线段关系或其他圆性质；保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：专题定向 Vitest **5 文件、59/59**；完整 Vitest **391 文件、2341/2341**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **873/873**（4 workers）；严格 TypeScript、**202** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **282** 个文件、**5,335,047 B**，专属动画 chunk **5,288 B**。构建保留既有 Zod 源码注释提示与约 **891.51 kB** Cuboid 分块警告。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1717,7 +1726,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **201**，其中初中数学 **23** 个。
+当前运行时主题总数 **202**，其中初中数学 **24** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1758,6 +1767,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-congruent-triangle-correspondence` | 全等三角形的对应元素识别 | 七至九年级常见编排参考 | `△ABC≅△DEF`；按顺序配对顶点、边、角，且对应长度与角度相等 | 草稿 | 专属懒加载 SVG；展示顶点、对应边、对应角及重合示意；只处理已知全等后的对应关系，不演示全等判定或证明 |
 | `junior-inscribed-central-angle` | 同圆中圆周角与圆心角的关系 | 七至九年级常见编排参考 | `∠ACB=½∠AOB` | 草稿 | 专属懒加载 SVG；A、B 关于 O 的水平中心线对称，C 位于 AB 优弧内部，`40°≤θ≤160°`、C 的圆周位置为 `140°–220°`；`∠ACB=θ/2`；不含直径/半圆特例、C 在小弧、切线、圆内外角、内接四边形或一般证明 |
 | `junior-perpendicular-chord-bisector` | 垂径定理：圆心垂线平分弦 | 七至九年级常见编排参考；教材映射待核 | `OM⊥AB⇒AM=MB`；`h²+d²=r²`；`AB=2√(r²−d²)` | 草稿 | 专属懒加载 SVG；`r=3–6 cm`、`ρ=d/r=0.1–0.8`；默认 `r=5,d=3,h=4,AB=8`；练习弦长 6 cm；仅展示圆心垂线平分弦与半弦勾股关系，不含弧平分、逆命题、切线或其他圆性质 |
+| `junior-circle-tangent-radius-perpendicular` | 圆的切线性质：切线垂直于切点半径 | 七至九年级常见编排参考；教材映射待核 | `ℓ 在 T 处切圆 O⇒OT⊥ℓ`；`OT·uℓ=0`；夹角 `90°` | 草稿 | 专属懒加载 SVG 三阶段展示切点、切线与半径及 90° 垂直标记；`r=3–6 cm`、`θ=30°–150°`，默认 `r=5、θ=60°`；不含逆命题、两切线段关系或其他圆性质 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |

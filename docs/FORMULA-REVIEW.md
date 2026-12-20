@@ -1,3 +1,10 @@
+## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
+只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
+
+切线与切点半径的关系参照 [K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines) 和 [Texas Instruments Education · Geometry: Tangents to a Circle](https://education.ti.com/en/timathnspired/us/detail?id=781A8E99FD1843E19F448C7AF38667CA&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)。来源只用于核对数学关系；不据此推定中国教材版本、年级或单元。本专题不涉及逆命题、两条切线段关系或其他圆性质，主题保持 `draft`、`lastReviewed=null`，自动化结果不替代人工学科审核。
+
+本地验收：模型/动画/内容覆盖定向回归 **5 文件、59/59**；完整 Vitest **391 文件、2341/2341**；专题 Chromium **3/3**、全站根路径 Production 预览 Chromium **873/873**；严格 TypeScript、**202** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` **282** 个文件、**5,335,047 B**；专属动画块 **5,288 B**。自动化验收不替代人工学科审核。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 设 A、B 在同一圆 O 上，并关于经过 O 的水平中心线对称；圆心角 `∠AOB=θ` 对应小弧 AB。取 C 位于 AB 优弧内部，则小弧 AB 不含 C，圆周角 `∠ACB` 所截的正是该小弧。圆心角的度数等于所对小弧度数，而圆周角等于所截弧度数的一半，因此 `∠ACB=θ/2=½∠AOB`。控件展示 `40°≤θ≤160°`、C 的圆周位置 `140°–220°`（步长均为 1°），默认 `θ=80°、C=180°`；这些是有限演示值，不限制一般定理输入。
 

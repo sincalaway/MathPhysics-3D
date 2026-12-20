@@ -603,6 +603,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "同圆中圆周角与圆心角的关系 图形与几何 · 圆 七至九年级（常见编排参考） 在同一个圆中，弧 AB 不含圆周角顶点 C 时，圆周角等于所对圆心角的一半；拖动参数观察二者联动。 \\angle ACB=\\frac{1}{2}\\angle AOB=\\frac{1}{2}\\theta math 义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 θ 圆心角 ∠AOB；对应小弧 AB 的度数 ∠ACB 截取小弧 AB 的圆周角 vertexAngle 圆周位置 C 的极角 A、B、C、O 圆周点与圆心 图形与几何 圆 圆周角 圆心角 弧"
   },
   {
+    "id": "junior-circle-tangent-radius-perpendicular",
+    "title": "圆的切线性质：切线垂直于切点半径",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 圆 · 切线性质",
+    "formulaLatex": "\\ell\\text{ 在 }T\\text{ 处切圆 }O\\Rightarrow OT\\perp\\ell,\\quad \\vec{OT}\\cdot\\vec{u}_{\\ell}=0",
+    "summary": "若直线 ℓ 在圆 O 上的 T 点相切，则半径 OT 垂直于切线 ℓ；通过切点位置与半径参数观察直角关系。",
+    "animationType": "junior-circle-tangent-radius-perpendicular",
+    "searchText": "圆的切线性质：切线垂直于切点半径 图形与几何 · 圆 · 切线性质 七至九年级（常见编排参考） 若直线 ℓ 在圆 O 上的 T 点相切，则半径 OT 垂直于切线 ℓ；通过切点位置与半径参数观察直角关系。 \\ell\\text{ 在 }T\\text{ 处切圆 }O\\Rightarrow OT\\perp\\ell,\\quad \\vec{OT}\\cdot\\vec{u}_{\\ell}=0 math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 O、T、ℓ 圆心、切点与在 T 处的切线 r=OT 圆半径 θ 切点 T 的极角 uℓ 切线 ℓ 的单位方向向量 图形与几何 圆 切线 半径 垂直"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(201);
+    expect(topics).toHaveLength(202);
   });
 
   it('垂径定理专题在登记表与六列表主索引中各有一条一致的草稿记录', () => {
@@ -63,6 +63,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('关于 O 的水平中心线对称');
     expect(cells[5]).toContain('位于 AB 优弧内部');
     expect(cells[5]).toContain('不含直径/半圆特例');
+  });
+
+  it('圆切线专题在登记表和六列表主表中仅登记切点处垂直性质', () => {
+    const topic = topics.find((item) => item.id === 'junior-circle-tangent-radius-perpendicular');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', title: '圆的切线性质：切线垂直于切点半径', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'junior-circle-tangent-radius-perpendicular')).toEqual([
+      { id: 'junior-circle-tangent-radius-perpendicular', title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-circle-tangent-radius-perpendicular` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[0]).toBe('`junior-circle-tangent-radius-perpendicular`');
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('七至九年级常见编排参考');
+    expect(cells[2]).toContain('教材映射待核');
+    expect(cells[3]).toContain('OT⊥ℓ');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不含逆命题、两切线段关系');
   });
 
   it('当前专题在六列表主汇总表中恰有一条与运行时数据一致的记录', () => {

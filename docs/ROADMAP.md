@@ -1,3 +1,11 @@
+## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
+
+新增 `junior-circle-tangent-radius-perpendicular`，严格限定为圆 O 在 T 点的切线 ℓ 满足 `OT⊥ℓ`、夹角 90°。几何模型取 `T=(r cosθ,r sinθ)`、`uℓ=(−sinθ,cosθ)` 并检查 `OT·uℓ=0`；交互范围 `r∈[3,6] cm`、`θ∈[30°,150°]`，默认 `r=5 cm、θ=60°`。专属懒加载 SVG 三阶段展示取切点、过 T 作切线并连半径、显示垂直和 90°。不扩展逆命题、两条切线段关系或其他圆性质。概念参考 [K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines) 与 [Texas Instruments Education · Geometry: Tangents to a Circle](https://education.ti.com/en/timathnspired/us/detail?id=781A8E99FD1843E19F448C7AF38667CA&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对，不代表已完成中国教材映射。主题保持 `draft`、`lastReviewed=null`，人工学科审核与教材映射待完成。
+
+本地验收：专题定向 Vitest **5 文件、59/59**；完整 Vitest **391 文件、2341/2341**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **873/873**（4 workers）；严格 TypeScript、**202** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **282** 个文件、**5,335,047 B**，专属动画块 **5,288 B**。构建保留项目已有 Zod 源码注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+源码推送、Cloudflare Production 双域核验与 ZIP 归档结果待本条后续补记。
+
 ## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
 
 新增 `junior-perpendicular-chord-bisector`：在同一圆 O 中，直径 OM 垂直弦 AB 于 M，则 `AM=MB`。令 `r=OA=OB`、`d=OM`、`h=AM=MB`，有 `h²+d²=r²`、`h=√(r²−d²)`、`AB=2h`。交互范围 `r∈[3,6] cm`、`ρ=d/r∈[0.1,0.8]`，默认 `r=5,d=3,h=4,AB=8`；练习 `r=5,d=4`，求得弦长 6 cm。专属三阶段 SVG 以两个直角三角形的斜边—直角边全等（RHS）说明垂径平分弦，并以勾股关系计算半弦长。不扩展到弧平分、逆命题、切线、割线、相交弦或圆周角；主题保持 `draft`、`lastReviewed=null`，不声称已完成教材映射或人工学科审核。概念依据 [LibreTexts · Elementary College Geometry §7.02](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles) 与 [Texas Instruments Education · Geometry: Chords of a Circle](https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对。

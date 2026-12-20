@@ -31,6 +31,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-acute-angle-trigonometry': lazy(() => import('./JuniorAcuteAngleTrigonometryAnimation')),
   'junior-inscribed-central-angle': lazy(() => import('./JuniorInscribedCentralAngleAnimation')),
   'junior-perpendicular-chord-bisector': lazy(() => import('./JuniorPerpendicularChordBisectorAnimation')),
+  'junior-circle-tangent-radius-perpendicular': lazy(() => import('./JuniorCircleTangentRadiusPerpendicularAnimation')),
   'junior-congruent-triangle-correspondence': lazy(() => import('./JuniorCongruentTriangleCorrespondenceAnimation')),
   'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'junior-combine-like-terms': lazy(() => import('./JuniorCombineLikeTermsAnimation')),

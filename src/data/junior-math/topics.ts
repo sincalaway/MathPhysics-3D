@@ -1009,6 +1009,48 @@ const juniorTopicRecords = [
     sources: [curriculumSource, { label: 'K12 LibreTexts · Inscribed Angles in Circles', url: 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles', note: '核对圆周角等于所截弧度数一半、圆心角等于所截弧度数；不用于推定中国教材映射。' }],
     reviewStatus: 'draft', lastReviewed: null,
   },
+  {
+    id: 'junior-circle-tangent-radius-perpendicular',
+    title: '圆的切线性质：切线垂直于切点半径',
+    subject: 'math', stage: 'junior', grade: '七至九年级（常见编排参考）',
+    chapter: '图形与几何 · 圆 · 切线性质',
+    formulaLatex: String.raw`\ell\text{ 在 }T\text{ 处切圆 }O\Rightarrow OT\perp\ell,\quad \vec{OT}\cdot\vec{u}_{\ell}=0`,
+    summary: '若直线 ℓ 在圆 O 上的 T 点相切，则半径 OT 垂直于切线 ℓ；通过切点位置与半径参数观察直角关系。',
+    variables: [
+      { symbol: 'O、T、ℓ', name: '圆心、切点与在 T 处的切线', unit: '无' },
+      { symbol: 'r=OT', name: '圆半径', unit: 'cm（交互示例）' },
+      { symbol: 'θ', name: '切点 T 的极角', unit: '度（°），30°–150°（交互示例）' },
+      { symbol: 'uℓ', name: '切线 ℓ 的单位方向向量', unit: '无量纲' },
+    ],
+    conditions: [
+      '在圆 O 上取切点 T，直线 ℓ 是该圆在 T 处的切线；OT 是从圆心到切点的半径。',
+      '采用 O=(0,0)、T=(r cos θ,r sin θ) 的坐标表示；切线的单位方向向量可取 uℓ=(−sin θ,cos θ)。',
+      '半径 OT 与切线 ℓ 垂直，夹角为 90°；等价地，OT·uℓ=0。',
+      '交互仅示例 r∈[3,6] cm、θ∈[30°,150°]；有限控件范围不限制该几何性质的一般条件。',
+      '只陈述“切线在切点处垂直于半径”这一方向；不讨论逆命题、两条切线段关系或圆的其他性质。',
+    ],
+    derivation: [
+      '设圆心 O=(0,0)，半径为 r，切点 T 的极角为 θ，则 OT=(r cos θ,r sin θ)。',
+      '切线方向向量可取 uℓ=(−sin θ,cos θ)，所以 OT·uℓ=(r cos θ)(−sin θ)+(r sin θ)(cos θ)=0。',
+      'OT 与 uℓ 均为非零向量且数量积为 0，因此 OT⊥ℓ，切线与半径的夹角为 90°。',
+    ],
+    parameters: [
+      { key: 'radius', label: '圆半径 r', min: 3, max: 6, step: 0.5, initial: 5, unit: 'cm' },
+      { key: 'angleDeg', label: '切点位置 θ', min: 30, max: 150, step: 1, initial: 60, unit: '°' },
+    ],
+    animationType: 'junior-circle-tangent-radius-perpendicular', difficulty: '基础',
+    examples: [{ prompt: '圆 O 的半径 OT=5 cm，直线 ℓ 在 T 处与圆相切。求 OT 与 ℓ 的夹角。', answer: '90°', explanation: '圆的切线在切点处垂直于过该切点的半径，因此 OT⊥ℓ，夹角为 90°。' }],
+    exercises: [{ id: 'junior-circle-tangent-radius-perpendicular-1', prompt: '圆 O 的切线 ℓ 在切点 T 处，半径 OT 与 ℓ 的夹角是多少度？请输入数值（°）。', answer: '90', explanation: '切线在切点处垂直于半径，所以夹角为 90°。' }],
+    relatedTopics: [],
+    curriculumTags: ['图形与几何', '圆', '切线', '半径', '垂直'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射'],
+    sources: [
+      curriculumSource,
+      { label: 'K12 LibreTexts · Tangent Lines', url: 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines', note: '核对“切线在切点处垂直于半径”这一正向结论；该页写成当且仅当及另有切线段结论，本专题不采用逆命题或其他结论，不用于推定中国教材映射。' },
+      { label: 'Texas Instruments Education · Geometry: Tangents to a Circle', url: 'https://education.ti.com/en/timathnspired/us/detail?id=781A8E99FD1843E19F448C7AF38667CA&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB', note: '教学目标交叉核对切线与切点处半径垂直；该活动还包含其他圆性质，本专题不采纳那些内容，也不用于推定中国教材映射。' },
+    ],
+    reviewStatus: 'draft', lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));
