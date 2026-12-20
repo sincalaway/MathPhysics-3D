@@ -12,6 +12,14 @@
 
 Production 归档：源码提交 `db2d45161f38e08e75427730d0db3c3ba110c635` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages Production/main 部署 `cc85db05-ec91-408f-8644-0067113772f7`，正式域名 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev)，部署别名 [cc85db05.mathphysics-3d.pages.dev](https://cc85db05.mathphysics-3d.pages.dev)。静态文件 **251**（上传 **181**、复用 **70**）；归档 ZIP 为 251 个文件且与 `dist` 逐字节一致，SHA-256 `1a54b59668cc480c4723970cac0a648be5ca69d2959bed899283b9d530a39968`。两域名专题 Chromium 各 **6/6**；首页、入口 JS、CSS、动画 JS 共 **8/8** HTTP 200 并逐字节一致。资源 SHA-256：`index.html` `d7a9cb425152ebc7aa14d354b514bdac7921c2d9eb7e6a287f3591e89298918c`；`index-BWiOK0_G.js` `9f08cfc7964b9b41d35c700a79a33f732b23f950c6ff2702a22d3297249a759c`；`index-BAYlv0XA.css` `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd`；`BrewsterAngleAnimation-BHEo7UNK.js` `a6baefde2c3752922d9f00c675f2649c6e4cf75a112cf3a5cd9ef538589d5fbc`。详见路线图。
 
+## 衍射光栅：主极大、级次与角分散（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-diffraction-grating` | 衍射光栅：主极大、级次与角分散 | 高中物理 | `draft` |
+
+限定法向入射的理想透射光栅，`g` 以条/mm 计、`d=10⁻³/g` m，主极大满足 `d sinθₘ=mλ`。传播条件为 `|m|λ≤d`；等号是 `±90°` 掠射，不与有限屏相交，大于时不传播；有限屏最高正整数级为 `ceil(d/λ)−1`。动画显示 `N` 条等振幅狭缝的归一化干涉因子 `[sin(Nα)/(N sinα)]²`，不含单缝衍射包络；增加 `N` 使峰变窄但不移动主极大。局部角分散 `dθ/dλ=m/(d cosθ)` 仅适用于远离掠射处，不能单独视作仪器分辨能力。默认 500 条/mm、550 nm、m=2 得 `d=2.000 μm`、`θ≈33.367°`、有限屏最高正级次 3。公式与适用条件参照 [OpenStax §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)、[UC Davis LibreTexts §3.3](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings) 和 [RIT 光栅方程讲义](https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf)。专题保持 `draft`，高中教材映射和人工学科审核待完成。
+
 ## 单缝菲涅耳近场/过渡衍射（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |

@@ -48,6 +48,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-fresnel-single-slit-diffraction',
       'senior-brewster-angle',
       'senior-malus-law',
+      'senior-diffraction-grating',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -129,6 +130,25 @@ describe('阶段六高中物理首批内容', () => {
     expect(fresnel?.sources.some(({ url }) => url === 'https://dlmf.nist.gov/7.21')).toBe(true);
     expect(fresnel?.sources.some(({ url }) => url?.includes('ModOptNotes2010.pdf'))).toBe(true);
     expect(fresnel?.sources.some(({ url }) => url?.includes('arxiv.org/html/2110.06782v2'))).toBe(true);
+    const grating = seniorPhysicsTopics.find(({ id }) => id === 'senior-diffraction-grating');
+    expect(grating).toMatchObject({ id: 'senior-diffraction-grating', animationType: 'senior-diffraction-grating-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(grating?.formulaLatex).toContain(String.raw`d=\frac{10^{-3}}{g}`);
+    expect(grating?.formulaLatex).toContain(String.raw`d\sin\theta_m=m\lambda`);
+    expect(grating?.formulaLatex).toContain(String.raw`\frac{d\theta}{d\lambda}`);
+    expect(grating?.conditions.join(' ')).toContain('法向入射');
+    expect(grating?.conditions.join(' ')).toContain('掠射边界');
+    expect(grating?.conditions.join(' ')).toContain('最高正整数级次为 ceil(d/λ)−1');
+    expect(grating?.conditions.join(' ')).toContain('不单独等于仪器的谱线分辨能力');
+    expect(grating?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'linesPerMm', min: 100, max: 1000, initial: 500 }),
+      expect.objectContaining({ key: 'wavelengthNm', min: 400, max: 700, initial: 550 }),
+      expect.objectContaining({ key: 'diffractionOrder', min: 0, max: 5, initial: 2 }),
+      expect.objectContaining({ key: 'slitCount', min: 2, max: 32, initial: 8 }),
+    ]));
+    expect(grating?.exercises.map(({ answer }) => answer)).toEqual(['33.4', '3', '主极大角位置不变，峰变窄']);
+    expect(grating?.sources.some(({ url }) => url === 'https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings')).toBe(true);
+    expect(grating?.sources.some(({ url }) => url?.includes('UCD%3A_Physics_9B'))).toBe(true);
+    expect(grating?.sources.some(({ url }) => url === 'https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf')).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

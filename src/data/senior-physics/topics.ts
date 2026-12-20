@@ -1862,3 +1862,58 @@ const malusLawTopic: Topic = {
   sources: [...curriculumSources, { label: 'HyperPhysics《Law of Malus / Crossed Polarizers》', url: 'https://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html', note: '核对两理想偏振片、马吕斯定律和交叉偏振片的零透射；也注明真实 Polaroid 并非理想。' }, { label: 'OpenStax《University Physics Volume 3》§1.7 Polarization', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization', note: '核对线偏振、马吕斯定律 I=I₀cos²θ 与理想检偏器；本专题以已线偏振入射为前提，具体课程映射待审核。' }], reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(malusLawTopic));
+
+const diffractionGratingTopic: Topic = {
+  id: 'senior-diffraction-grating', title: '衍射光栅：主极大、级次与角分散', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '光学 · 干涉与衍射',
+  formulaLatex: String.raw`d=\frac{10^{-3}}{g},\quad d\sin\theta_m=m\lambda,\quad \frac{I(\theta)}{I_{\max}}=\left[\frac{\sin(N\alpha)}{N\sin\alpha}\right]^2,\quad\alpha=\frac{\pi d\sin\theta}{\lambda},\quad\frac{d\theta}{d\lambda}=\frac{m}{d\cos\theta}`,
+  summary: '在法向入射条件下改变线密度、波长、级次与受照狭缝数，观察正负级主极大的角位置、可传播边界及多缝干涉峰宽。',
+  variables: [
+    { symbol: 'g', name: '光栅线密度；每毫米的等间距刻线数', unit: '条/mm' },
+    { symbol: 'd', name: '相邻透射缝中心间距，d=1/g', unit: 'm；d=10⁻³/g（g 以条/mm 计）' },
+    { symbol: 'λ', name: '单色入射光在光栅处的波长', unit: 'm' },
+    { symbol: 'm', name: '主极大级次，含零级及正、负整数级', unit: '整数' },
+    { symbol: 'θₘ', name: '第 m 级主极大相对光栅法线的衍射角', unit: '°；正负号表示法线两侧' },
+    { symbol: 'N', name: '被相干、均匀照亮的等间距狭缝数', unit: '条' },
+    { symbol: 'α', name: '相邻狭缝相位差的一半，α=πd sinθ/λ', unit: 'rad' },
+  ],
+  conditions: [
+    '模型只描述法向入射的理想透射光栅：狭缝等间距、入射单色且相干、各狭缝受照振幅相同；θ 从光栅法线量起，法线前向为 0°，两侧以正负号表示。',
+    '线密度 g 的单位为条/mm，故 d=1/(1000g) m=10⁻³/g m；相邻狭缝路差为 d sinθ，主极大条件为 d sinθₘ=mλ。',
+    '传播条件为 |m|λ≤d。严格小于时 θₘ 有限；等于时 |θₘ|=90° 是掠射边界，不能与有限距离的平面屏相交；大于时不存在实衍射角。有限平面屏可见的最高正整数级次为 ceil(d/λ)−1，几何传播的最高级次 floor(d/λ) 在整数比值时包含掠射级次。',
+    'N 条等振幅狭缝的理想归一化干涉因子为 [sin(Nα)/(N sinα)]²，主极大处取极限 1。增大 N 使主峰变窄，但不改变 d、λ、m 给出的主峰角位置；不包含单缝衍射包络。',
+    '固定级次且远离掠射时局部角分散 dθ/dλ=m/(d cosθ)。有限波长间隔应比较两次 arcsin(mλ/d) 的精确角度；角分离或局部角分散都不单独等于仪器的谱线分辨能力。',
+    '动画以进度扫描观察角而不是时间；不模拟斜入射符号约定、有限缝宽包络、光栅闪耀、偏振、像差、探测器响应、绝对光强或实际仪器分辨率。',
+  ],
+  derivation: [
+    '若线密度 g 按条/mm 给出，每条刻线对应的间隔是 1/g mm，换成米即 d=10⁻³/g m。',
+    '法向入射时，相邻缝到观察方向 θ 的几何路差为 Δℓ=d sinθ；相邻波同相要求 Δℓ=mλ，因此 d sinθₘ=mλ，其中 m 为整数。',
+    '由 |sinθₘ|≤1 得传播条件 |m|λ≤d；严格小于时有有限角度，等号对应 θ=±90° 掠射，超出则无实角度。若只看有限平面屏，必须用严格条件 |m|λ<d。',
+    'N 个等间距等振幅波的相位依次相差 2α，振幅几何级数相加后归一化强度为 [sin(Nα)/(N sinα)]²；当 α=mπ 时取连续极限 1。',
+    '对 d sinθ=mλ 在固定 m 下微分，得 d cosθ·dθ=m·dλ，因此 dθ/dλ=m/(d cosθ)；cosθ→0 的掠射边界处该局部导数不再适用。',
+  ],
+  parameters: [
+    { key: 'linesPerMm', label: '光栅线密度 g', min: 100, max: 1000, step: 100, initial: 500, unit: '条/mm' },
+    { key: 'wavelengthNm', label: '真空波长 λ', min: 400, max: 700, step: 10, initial: 550, unit: 'nm' },
+    { key: 'diffractionOrder', label: '选定主极大级次 |m|', min: 0, max: 5, step: 1, initial: 2, unit: '' },
+    { key: 'slitCount', label: '受照狭缝数 N', min: 2, max: 32, step: 2, initial: 8, unit: '条' },
+  ],
+  animationType: 'senior-diffraction-grating-2d', difficulty: '基础',
+  examples: [{ prompt: '法向入射光栅的线密度为 500 条/mm，波长为 550 nm，第二级主极大的衍射角约为多少？', answer: 'd=2.0 μm；θ₂≈33.4°（另一侧为 −33.4°）', explanation: 'd=10⁻³/500 m=2.0×10⁻⁶ m；sinθ₂=2×550×10⁻⁹/(2.0×10⁻⁶)=0.55，故 θ₂=arcsin(0.55)=33.367…°。' }],
+  exercises: [
+    { id: 'senior-diffraction-grating-1', prompt: '法向入射光栅为 500 条/mm，λ=550 nm。第二级主极大的角度大小约为多少度？保留一位小数，只输入数值。', answer: '33.4', explanation: 'd=10⁻³/500=2.0×10⁻⁶ m；sinθ₂=2×550×10⁻⁹/d=0.55，θ₂=arcsin(0.55)=33.367…°，取一位小数为 33.4°。' },
+    { id: 'senior-diffraction-grating-2', prompt: '500 条/mm 的光栅用 λ=500 nm 法向照射。|m|=4 时是掠射边界，有限平面屏上最高可见的正整数级次是多少？', answer: '3', explanation: 'd=2.0 μm，d/λ=4。m=4 给 sinθ=1、θ=90°，不与有限屏相交；因此可见有限级次为 0、±1、±2、±3，最高正级次为 3。' },
+    { id: 'senior-diffraction-grating-3', prompt: '保持 d、λ 和 m 不变，仅增加被照亮的等间距狭缝数 N，理想主极大的角位置和峰宽分别如何变化？', answer: '主极大角位置不变，峰变窄', explanation: '主极大角位置仍由 d sinθₘ=mλ 决定，与 N 无关；N 缝干涉因子让相邻狭缝的相干叠加更集中，峰宽随 N 增大而减小。' },
+  ],
+  relatedTopics: ['senior-young-double-slit-interference', 'senior-single-slit-diffraction'],
+  curriculumTags: ['光学', '波动光学', '多缝干涉', '衍射光栅', '主极大', '角分散'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [
+    ...curriculumSources,
+    { label: 'OpenStax《University Physics Volume 3》§4.4 Diffraction Gratings', url: 'https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings', note: '核对多缝光栅主极大条件、波长导致的角位置分离和增加狭缝数使主峰变窄；本专题限定法向入射。' },
+    { label: 'UC Davis Open Textbook《3.3 Diffraction Gratings》', url: 'https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9B__Waves_Sound_Optics_Thermodynamics_and_Fluids/03%3A_Physical_Optics/3.03%3A_Diffraction_Gratings', note: '核对 d sinθ=mλ、线密度与缝间距换算、多缝强度分布及狭缝数增加时峰变窄。' },
+    { label: 'Rochester Institute of Technology《Diffraction Grating Equation with Example Problems》', url: 'https://www.cis.rit.edu/class/simg401/DiffractionGratingEquation.pdf', note: '核对法向入射光栅方程、正负级对称、角度求解和条/mm 到 d 的换算；该讲义的一般斜入射符号约定不用于本专题。' },
+  ],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(diffractionGratingTopic));

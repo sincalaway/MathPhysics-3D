@@ -185,6 +185,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'proportion-2d': Calculator,
   'senior-series-rlc-resonance-2d': LineChart,
   'senior-critical-overdamped-series-rlc-response-2d': Zap,
+  'senior-diffraction-grating-2d': LineChart,
 };
 const animationLabels: Record<AnimationType, string> = {
   'cuboid-3d': '3D 体积模型',
@@ -343,6 +344,7 @@ const animationLabels: Record<AnimationType, string> = {
   'senior-underdamped-series-rlc-oscillation-2d': '欠阻尼串联RLC自由振荡与焦耳耗散',
   'senior-series-rlc-resonance-2d': '受迫 RLC 正弦稳态与共振',
   'senior-critical-overdamped-series-rlc-response-2d': '临界与过阻尼串联 RLC 自由响应',
+  'senior-diffraction-grating-2d': '衍射光栅主极大、N 缝干涉与观察角扫描',
   'senior-parallel-plate-capacitor-energy-2d': '平行板电容器的电容与储能',
   'senior-rc-charging-2d': '理想 RC 电路电容充电',
   'senior-rc-discharging-2d': '理想 RC 电路电容放电',
@@ -584,7 +586,7 @@ export function HomePage() {
             {seniorPhysicsTopics.map((topic) => <Link key={topic.id} to={`/topic/${topic.id}`}><span>{topic.title}</span><small>{topic.chapter}</small><ArrowRight size={14} /></Link>)}
           </div>
         </div>
-        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；{seniorPhysicsTopics.length} 条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；分段变力专题在首次 K=0 处截停，不模拟停后再启动或反向运动；万有引力专题只比较两个点质量的静态参数与比例，不模拟时间或轨道；电磁学和波动的其余内容，以及近代物理等方向留待后续阶段六逐步推进。</p>
+        <p className="curriculum-note"><strong>课程说明：</strong>高中物理课程模块与具体教材版本尚未逐条映射；{seniorPhysicsTopics.length} 条记录均为草稿，自动测试不等于教师或学科专家审核。冲量主题只画平均合外力矩形，不表示瞬时力必为恒定；弹性碰撞动画只对照理想碰前/碰后状态，不模拟接触过程；分段变力专题在首次 K=0 处截停，不模拟停后再启动或反向运动；万有引力专题只比较两个点质量的静态参数与比例，不模拟时间或轨道；当前已覆盖杨氏双缝、单缝衍射、偏振与衍射光栅，其他电磁学与波动内容、热学及近代物理留待后续阶段六逐步推进。</p>
       </section>
 
       <section className="library-section page-width" id="library">

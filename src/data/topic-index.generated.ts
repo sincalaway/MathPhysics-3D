@@ -2055,6 +2055,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想线偏振通过检偏器的马吕斯定律 光学 · 偏振 高中（课程模块与教材版本待映射） 旋转理想检偏器，观察已线偏振入射光的电场投影与透射强度如何按 cos²θ 变化；把 0°、45°、90° 三个关键角度与模型边界连起来。 I=I_0\\cos^2\\theta,\\quad E=E_0\\cos\\theta,\\quad 0^\\circ\\leq\\theta\\leq90^\\circ physics 普通高中物理（课程模块与教材版本待映射） I₀ 到达检偏器的线偏振入射强度 I 通过理想检偏器的透射强度 E₀ 入射电场振幅 θ 入射偏振方向与检偏器透振轴夹角 光学 偏振 马吕斯定律 检偏器 电场投影"
   },
   {
+    "id": "senior-diffraction-grating",
+    "title": "衍射光栅：主极大、级次与角分散",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "光学 · 干涉与衍射",
+    "formulaLatex": "d=\\frac{10^{-3}}{g},\\quad d\\sin\\theta_m=m\\lambda,\\quad \\frac{I(\\theta)}{I_{\\max}}=\\left[\\frac{\\sin(N\\alpha)}{N\\sin\\alpha}\\right]^2,\\quad\\alpha=\\frac{\\pi d\\sin\\theta}{\\lambda},\\quad\\frac{d\\theta}{d\\lambda}=\\frac{m}{d\\cos\\theta}",
+    "summary": "在法向入射条件下改变线密度、波长、级次与受照狭缝数，观察正负级主极大的角位置、可传播边界及多缝干涉峰宽。",
+    "animationType": "senior-diffraction-grating-2d",
+    "searchText": "衍射光栅：主极大、级次与角分散 光学 · 干涉与衍射 高中（课程模块与教材版本待映射） 在法向入射条件下改变线密度、波长、级次与受照狭缝数，观察正负级主极大的角位置、可传播边界及多缝干涉峰宽。 d=\\frac{10^{-3}}{g},\\quad d\\sin\\theta_m=m\\lambda,\\quad \\frac{I(\\theta)}{I_{\\max}}=\\left[\\frac{\\sin(N\\alpha)}{N\\sin\\alpha}\\right]^2,\\quad\\alpha=\\frac{\\pi d\\sin\\theta}{\\lambda},\\quad\\frac{d\\theta}{d\\lambda}=\\frac{m}{d\\cos\\theta} physics 普通高中物理（课程模块与教材版本待映射） g 光栅线密度；每毫米的等间距刻线数 d 相邻透射缝中心间距，d=1/g λ 单色入射光在光栅处的波长 m 主极大级次，含零级及正、负整数级 θₘ 第 m 级主极大相对光栅法线的衍射角 N 被相干、均匀照亮的等间距狭缝数 α 相邻狭缝相位差的一半，α=πd sinθ/λ 光学 波动光学 多缝干涉 衍射光栅 主极大 角分散"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",
