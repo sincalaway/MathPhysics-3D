@@ -4,7 +4,14 @@
 
 本地验收：本专题模型/动画/数据定向回归 **4 文件、36/36**；完整 Vitest **375 文件、2234/2234**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **849/849**；严格 TypeScript、**194** 条主题索引检查、`git diff --check` 与根路径 Production 构建均通过。`dist` 共 **274** 个文件、**5,242,661 B**，专属动画块 **5,566 B**。保留既有 Zod 源码注释提示及约 **891.51 kB** Cuboid 分块警告。
 
-**Production 与归档**：待本批提交推送、Cloudflare Pages Production 部署及正式域名/部署别名双域核验后补录。
+**Production 与归档**：源码提交 `c3ffb62e2937f4ccb144bd2581a499fe873c804a` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `b9668860-619f-4a88-b7ca-1d5ce62dca54`，Wrangler 列表确认为 Production/main、来源 `c3ffb62`。正式域名 https://mathphysics-3d.pages.dev 与[部署别名](https://b9668860.mathphysics-3d.pages.dev)的专题 Chromium 各 **3/3**；两域全部 **274** 个构建文件共 **548/548** 次 Chromium 请求均 HTTP 200，响应大小及 SHA-256 与本地 `dist` 逐项一致。本地 ZIP `/tmp/mathphysics-3d-junior-linear-inequality-root-2026-12-21.zip` 含 **274** 个文件、**2,167,361 B**，逐文件匹配 `dist`，SHA-256 `5fe8b47a5eb6c54dade2aa413317e7a290f8c149f2f07e538e51e8a8242af9c0`；ZIP 仅供本地归档，发布的是 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `c14f0cb57ac8b8c42a340ff979ab01aef973cf7ed4598a608e7e841ceaf54b8c` |
+| `assets/index-DTdmgL2D.js` | 586,288 B | `e6a481b59c507e4304d02ad7e148bf002a05d62817a9d8f24dc7541c1cb8f984` |
+| `assets/index-DInXBVbw.css` | 197,021 B | `5e159243299ed6aa0d3f2bc151d925c12890d4b06c43c42d196e91d3250d11f4` |
+| `assets/JuniorLinearInequalityAnimation-ArImNfKx.js` | 5,566 B | `57a06503b5f51f45009f8721b65b4bfe3de52972e5a97bfac8c452df6aa97fff` |
 
 ## 提取公因式（两个正系数单项式）（2026-12-20）
 

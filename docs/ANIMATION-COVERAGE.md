@@ -1,7 +1,9 @@
 ## 数字系数一元一次不等式与数轴解集（2026-12-21）
 新增专属懒加载 SVG，分四步显示原式、两边同减常数项、同除非零系数、在数轴上表示最终解集。负系数步骤清楚标出关系符反向；最终步骤以空心/实心端点区分严格/非严格关系，并用左/右射线表达解集。分数端点在公式和数轴标签中保持约分形式，数轴刻度随边界自适应且数量受控。SVG 可访问名称包含当前步骤、原式、当前推导、方向和端点语义；进度只切换讲解步骤、不表示时间。窄屏舞台可横向滚动并由方向键查看，首页页面本身不横向溢出。
 
-本地动画组件测试 **4/4**，专题 Chromium **3/3**，完整 Vitest **2234/2234**、根路径 Production 预览全站 Chromium **849/849**。专属动画 chunk `JuniorLinearInequalityAnimation-ArImNfKx.js` 为 **5,566 B**。窄屏为桌面 Chromium 320px 视口模拟，不等同真实设备触控或人工读屏审核；主题仍为 `draft`、`lastReviewed=null`。线上核验待部署后补录。
+本地动画组件测试 **4/4**，专题 Chromium **3/3**，完整 Vitest **2234/2234**、根路径 Production 预览全站 Chromium **849/849**。专属动画 chunk `JuniorLinearInequalityAnimation-ArImNfKx.js` 为 **5,566 B**。窄屏为桌面 Chromium 320px 视口模拟，不等同真实设备触控或人工读屏审核；主题仍为 `draft`、`lastReviewed=null`。线上结果详见下文。
+
+**Production 与线上验收**：部署 `b9668860-619f-4a88-b7ca-1d5ce62dca54` 为 Cloudflare Pages Production/main、来源 `c3ffb62`。正式域名 https://mathphysics-3d.pages.dev 与部署别名 https://b9668860.mathphysics-3d.pages.dev 的专题 Chromium 各 **3/3**；两域全部 **274** 个构建文件共 **548/548** 次请求均 HTTP 200 且与本地 `dist` 的大小和 SHA-256 一致。动画块 SHA-256 `57a06503b5f51f45009f8721b65b4fe3de52972e5a97bfac8c452df6aa97fff`；完整资源哈希及 ZIP 归档见 `ROADMAP.md`。
 
 ## 提取公因式（两个正系数单项式）（2026-12-20）
 新增 `junior-common-factor` 专属懒加载 SVG：左侧分别识别整数系数最大公约数与 `x¹、x²` 的最低指数（最低指数为 1，变量部分为 `x¹=x`），中部用多项式因子拆分而非未说明的数值除法展示括号内因式，右侧逆用分配律乘回原式。公因式是 `g×x¹=gx`，不是把 g 与数字指数相乘；因子拆分与分配律对所有实数 x（包括 x=0）成立。参数改变会同步更新输入、最大公约数、公因式、括号形式和乘回结果；进度只切换识别、提出、验证三步，不表示真实时间或完成率。具名图像替代文本包含默认等式、公因式、因子拆分和乘回核验；状态不使用逐帧 `aria-live`。
