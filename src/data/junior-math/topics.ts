@@ -927,6 +927,44 @@ const juniorTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'junior-inscribed-central-angle',
+    title: '同圆中圆周角与圆心角的关系',
+    subject: 'math', stage: 'junior', grade: '七至九年级（常见编排参考）',
+    chapter: '图形与几何 · 圆',
+    formulaLatex: String.raw`\angle ACB=\frac{1}{2}\angle AOB=\frac{1}{2}\theta`,
+    summary: '在同一个圆中，弧 AB 不含圆周角顶点 C 时，圆周角等于所对圆心角的一半；拖动参数观察二者联动。',
+    variables: [
+      { symbol: 'θ', name: '圆心角 ∠AOB；对应小弧 AB 的度数', unit: '度（°），40°≤θ≤160°' },
+      { symbol: '∠ACB', name: '截取小弧 AB 的圆周角', unit: '度（°）' },
+      { symbol: 'vertexAngle', name: '圆周位置 C 的极角', unit: '度（°），140°–220°' },
+      { symbol: 'A、B、C、O', name: '圆周点与圆心', unit: '无' },
+    ],
+    conditions: [
+      '只讨论同一个圆内的圆周角与圆心角；A、B 关于过 O 的右侧中心线对称，小弧 AB 不含圆周角顶点 C。',
+      '圆心角 θ 限定为 40°–160°，步长 1°；C 的圆周位置 vertexAngle 限定为 140°–220°，步长 1°，保证 C 位于 AB 优弧内部。',
+      '圆心角等于所对小弧的度数，圆周角等于所对弧度数的一半，所以 ∠ACB=θ/2。',
+      '不讨论 C 落在小弧 AB 上、直径所对圆周角、圆内接四边形或不同圆等情形；有限控件范围不代表定理全部输入范围。',
+    ],
+    derivation: [
+      'A、B 关于经过圆心 O 的水平中心线对称，因此小弧 AB 的圆心角为 θ。',
+      '圆心角的度数等于所对小弧的度数，因此小弧 AB 的度数为 θ。',
+      'C 选在 AB 的优弧上且不在小弧 AB 上，圆周角 ∠ACB 截取小弧 AB，等于该弧度数的一半。',
+      '合并得到 ∠ACB=θ/2；改变 vertexAngle 只改变顶点位置，圆周角大小仍为 θ/2。',
+    ],
+    parameters: [
+      { key: 'angle', label: '圆心角 θ', min: 40, max: 160, step: 1, initial: 80, unit: '°' },
+      { key: 'vertexAngle', label: '顶点位置 C', min: 140, max: 220, step: 1, initial: 180, unit: '°' },
+    ],
+    animationType: 'junior-inscribed-central-angle', difficulty: '基础',
+    examples: [{ prompt: '同圆中小弧 AB 所对的圆心角为 80°，C 在该小弧之外。求 ∠ACB。', answer: '40°', explanation: '圆周角等于所对圆心角的一半，因此 ∠ACB=80°÷2=40°。' }],
+    exercises: [{ id: 'junior-inscribed-central-angle-1', prompt: '同圆中圆心角 θ=120°，C 在小弧 AB 之外。∠ACB 等于多少度？请输入数值。', answer: '60', explanation: '圆周角等于所对圆心角的一半，所以 ∠ACB=120°÷2=60°。' }],
+    relatedTopics: ['junior-similar-triangle-proportions', 'junior-congruent-triangle-correspondence', 'primary-circle-circumference'],
+    curriculumTags: ['图形与几何', '圆', '圆周角', '圆心角', '弧'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）第四学段参考；具体教材版本、年级与单元待核对，不据此声称已审核教材映射'],
+    sources: [curriculumSource, { label: 'K12 LibreTexts · Inscribed Angles in Circles', url: 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles', note: '核对圆周角等于所截弧度数一半、圆心角等于所截弧度数；不用于推定中国教材映射。' }],
+    reviewStatus: 'draft', lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

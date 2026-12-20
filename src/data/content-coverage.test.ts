@@ -25,6 +25,27 @@ const historicalIds = [
 ];
 
 describe('内容覆盖结构化索引', () => {
+  it('内容覆盖文档记录当前运行时主题总数', () => {
+    const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
+    expect(match?.[1]).toBe(String(topics.length));
+    expect(topics).toHaveLength(200);
+  });
+
+  it('圆周角专题在六列表主汇总表中标明同圆、所对小弧与范围边界', () => {
+    const topic = topics.find((item) => item.id === 'junior-inscribed-central-angle');
+    expect(topic).toMatchObject({ reviewStatus: 'draft', lastReviewed: null });
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-inscribed-central-angle` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toBe('`∠ACB=½∠AOB`');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('关于 O 的水平中心线对称');
+    expect(cells[5]).toContain('位于 AB 优弧内部');
+    expect(cells[5]).toContain('不含直径/半圆特例');
+  });
+
   it('当前专题在六列表主汇总表中恰有一条与运行时数据一致的记录', () => {
     const topic = topics.find((item) => item.id === 'junior-linear-inequality');
     expect(topic).toBeDefined();

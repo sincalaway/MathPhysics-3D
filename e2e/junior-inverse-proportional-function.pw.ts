@@ -7,7 +7,7 @@ test.describe('junior inverse proportional function', () => {
   test('首页入口、草稿来源和默认两支图像可用', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 21 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 22 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-inverse-proportional-function"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-inverse-proportional-function$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

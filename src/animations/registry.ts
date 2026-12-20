@@ -29,6 +29,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-inverse-proportional-function': lazy(() => import('./JuniorInverseProportionalFunctionAnimation')),
   'junior-similar-triangle-proportions': lazy(() => import('./JuniorSimilarTriangleProportionsAnimation')),
   'junior-acute-angle-trigonometry': lazy(() => import('./JuniorAcuteAngleTrigonometryAnimation')),
+  'junior-inscribed-central-angle': lazy(() => import('./JuniorInscribedCentralAngleAnimation')),
   'junior-congruent-triangle-correspondence': lazy(() => import('./JuniorCongruentTriangleCorrespondenceAnimation')),
   'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'junior-combine-like-terms': lazy(() => import('./JuniorCombineLikeTermsAnimation')),

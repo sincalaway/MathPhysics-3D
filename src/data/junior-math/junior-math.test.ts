@@ -34,6 +34,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-division',
       'junior-real-number-classification',
       'junior-acute-angle-trigonometry',
+      'junior-inscribed-central-angle',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -57,6 +58,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-rational-division',
       'junior-real-number-line',
       'junior-acute-angle-trigonometry',
+      'junior-inscribed-central-angle',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -104,6 +106,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-similar-triangle-proportions': '6',
       'junior-congruent-triangle-correspondence': 'DF',
       'junior-acute-angle-trigonometry': '3/5',
+      'junior-inscribed-central-angle': '60',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -390,3 +393,16 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.lastReviewed).toBeNull();
   });
 });
+
+  it('圆周角与圆心角专题限定同圆、小弧与 C 的位置并保留草稿审核状态', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-inscribed-central-angle');
+    expect(topic).toMatchObject({ animationType: 'junior-inscribed-central-angle', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+      { key: 'angle', min: 40, max: 160, step: 1, initial: 80 },
+      { key: 'vertexAngle', min: 140, max: 220, step: 1, initial: 180 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('小弧 AB 不含圆周角顶点 C');
+    expect(topic?.conditions.join(' ')).toContain('C 位于 AB 优弧内部');
+    expect(topic?.derivation.join(' ')).toContain('∠ACB=θ/2');
+    expect(topic?.sources.some((source) => source.url === 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles')).toBe(true);
+  });

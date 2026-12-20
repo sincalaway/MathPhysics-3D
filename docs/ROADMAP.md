@@ -1,3 +1,7 @@
+## 初中数学：同圆中圆周角与圆心角的关系（2026-12-21）
+
+新增 `junior-inscribed-central-angle`：仅讨论同圆 O 中圆心角 θ 与其所对小弧 AB，以及该小弧在 AB 优弧内所对的圆周角 C；A、B 关于过 O 的水平中心线对称，故 `∠ACB=θ/2=½∠AOB`。θ 控件范围 `40°–160°`，C 的圆周位置 `140°–220°`，步长均为 1°；默认 θ=80°、C=180°。专属三阶段懒加载 SVG 说明弧与角的关系。不涵盖 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明。数学概念来源为 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，不据此推定中国教材映射。主题保持 `draft`、`lastReviewed=null`，待人工学科审核和教材映射。
+
 ## 初中数学：锐角三角函数——直角三角形中的边比（2026-12-21）
 
 新增 `junior-acute-angle-trigonometry`，范围限定为直角三角形中选定锐角 `0°<θ<90°` 的 `sin θ=对边/斜边`、`cos θ=邻边/斜边`、`tan θ=对边/邻边`，并说明 `tan θ=sin θ/cos θ`。控件仅展示 `15°–75°`、斜边 `2–8 cm`；默认 `36.87°`、`5 cm`，近似 `3:4:5`。专属懒加载 SVG 展示固定角度同比缩放时边比不变；不把有限控件范围当作完整定义域。参考 [OpenStax Algebra and Trigonometry 2e §7.2](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry) 与 [OpenStax Contemporary Mathematics §10.8](https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry)。专题保持 `draft`、`lastReviewed=null`，待教材版本映射与人工学科审核。
