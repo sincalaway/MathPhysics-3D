@@ -174,10 +174,10 @@ describe('应用流程', () => {
 
   it('阶段六目录包含动量守恒和圆周运动，详情页均提供专属演示和练习', async () => {
     const { container } = render(<App />);
-    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批45项');
-    expect(container.textContent).toContain('45 种专属交互');
-    expect(container.textContent).toContain('当前已实现的 45 项内容');
-    expect(container.textContent).toContain('45 条记录均为草稿');
+    expect(container.querySelector('#senior-physics-catalog-heading')?.textContent).toBe('高中物理 · 首批46项');
+    expect(container.textContent).toContain('46 种专属交互');
+    expect(container.textContent).toContain('当前已实现的 46 项内容');
+    expect(container.textContent).toContain('46 条记录均为草稿');
     expect(container.textContent).toContain('其他电磁学与波动内容');
     expect(container.textContent).toContain('电场、磁场、简谐振动和驻波等代表主题');
     expect(container.textContent).toContain('动量守恒：一维完全非弹性碰撞');
@@ -194,6 +194,7 @@ describe('应用流程', () => {
     expect(container.textContent).toContain('杨氏双缝干涉：路差、亮暗纹与小角条纹');
     expect(container.textContent).toContain('布儒斯特角与反射光的偏振');
     expect(container.textContent).toContain('衍射光栅：主极大、级次与角分散');
+    expect(container.textContent).toContain('均匀弦上的横向正弦行波');
 
     fireEvent.click(container.querySelector('a[href*="senior-momentum-conservation-inelastic-collision"]') as HTMLAnchorElement);
     expect(await screen.findByRole('heading', { name: '动量守恒：一维完全非弹性碰撞', level: 1 })).toBeInTheDocument();

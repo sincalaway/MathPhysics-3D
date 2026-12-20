@@ -1957,3 +1957,47 @@ const vacuumPlaneWaveTopic: Topic = {
   reviewStatus: 'draft', lastReviewed: null,
 };
 seniorPhysicsTopics.push(TopicSchema.parse(vacuumPlaneWaveTopic));
+
+const transverseStringTravelingWaveTopic: Topic = {
+  id: 'senior-transverse-string-traveling-wave', title: '均匀弦上的横向正弦行波', subject: 'physics', stage: 'senior',
+  grade: '高中（课程模块与教材版本待映射）', chapter: '波动 · 横波与机械波',
+  formulaLatex: String.raw`y(x,t)=A\sin(kx-s\omega t),\quad k=\frac{2\pi}{\lambda},\quad \omega=2\pi f,\quad v_{\rm ph}=s\frac{\omega}{k},\quad |v_{\rm ph}|=\lambda f=\sqrt{\frac{T}{\mu}}\\ v_y\big|_x=\frac{\partial y}{\partial t}=-sA\omega\cos\theta,\quad a_y\big|_x=-\omega^2y,\quad \frac{\partial y}{\partial x}=kA\cos\theta,\quad \theta=kx-s\omega t`,
+  summary: '观察均匀弦上横向正弦行波的空间波形和固定空间坐标处弦质点的振动，区分波形传播速度与质点横向速度。',
+  variables: [
+    { symbol: 'A', name: '横向位移振幅', unit: 'm' },
+    { symbol: 'λ、k', name: '波长、波数 k=2π/λ', unit: 'm、rad/m' },
+    { symbol: 'f、ω', name: '频率、角频率 ω=2πf', unit: 'Hz、rad/s' },
+    { symbol: 's', name: '传播方向符号：+1 为 +x，−1 为 −x', unit: '无量纲' },
+    { symbol: 'T、μ', name: '弦张力、线密度', unit: 'N、kg/m' },
+    { symbol: 'y、vᵧ、aᵧ', name: '弦质点横向位移、速度、加速度', unit: 'm、m/s、m/s²' },
+  ],
+  conditions: [
+    '理想、均匀、绷紧的弦，张力 T 与线密度 μ 恒定；考虑横向小振幅、小斜率的正弦行波，不含阻尼、色散、端点反射、驱动源和波包。',
+    '采用 θ=kx−sωt、s=+1 表示 +x、s=−1 表示 −x；波形相速带符号 v_ph=sω/k，大小 λf=√(T/μ)。固定空间坐标 x 处的弦质点速度是 v_y=−sAω cosθ，不是波形相速。',
+    '动画中的观察坐标取当前波长 x=λ；这是弦上指定的空间坐标，不是固定端。一次周期内该 x 不变；改变波长参数时观察坐标随 λ 重新设定。',
+    '进度 p∈[0,1] 映射 t=p/f 的一个周期，只用于演示；SVG 中纵向位移为示意缩放，不按实际空间比例绘制。参数范围内最大斜率 A k≤0.0786，保持小斜率设定。',
+  ],
+  derivation: [
+    '对 y=A sin(kx−sωt) 求时间偏导，得到固定 x 处 v_y=−sAω cosθ；再求一次时间偏导，得到 a_y=−ω²y。',
+    '对位移对空间坐标求偏导得弦的局部斜率 ∂y/∂x=kA cosθ；同相位条件 kx−sωt=常数给出带符号相速度 v_ph=sω/k。',
+    '理想弦横波满足 |v_ph|=√(T/μ)，所以 T=μ(λf)²。播放进度映射一个周期，不代表弦段传播距离或实际时间尺度。',
+  ],
+  parameters: [
+    { key: 'amplitudeM', label: '振幅 A', min: 0, max: 0.01, step: 0.0005, initial: 0.01, unit: 'm' },
+    { key: 'wavelengthM', label: '波长 λ', min: 0.8, max: 1.2, step: 0.05, initial: 1, unit: 'm' },
+    { key: 'frequencyHz', label: '频率 f', min: 1, max: 4, step: 0.1, initial: 2, unit: 'Hz' },
+    { key: 'linearDensityKgPerM', label: '线密度 μ', min: 0.001, max: 0.02, step: 0.001, initial: 0.005, unit: 'kg/m' },
+    { key: 'direction', label: '传播方向 s', min: -1, max: 1, step: 2, initial: 1, unit: '', choices: [{ value: 1, label: '+x' }, { value: -1, label: '−x' }] },
+  ],
+  animationType: 'senior-transverse-string-traveling-wave-2d', difficulty: '基础',
+  examples: [{ prompt: '一根 μ=0.005 kg/m 的均匀弦上有 λ=1.00 m、f=2.00 Hz 的横向正弦行波。求波速大小与所需张力。', answer: '2.00 m/s；0.020 N', explanation: '|v_ph|=λf=2.00 m/s；理想弦关系 T=μv²=0.005×(2.00)²=0.020 N。' }],
+  exercises: [
+    { id: 'senior-transverse-string-traveling-wave-1', prompt: '若 λ=0.80 m、f=1.50 Hz，波形相速大小是多少？只输入数值，单位 m/s。', answer: '1.20', explanation: '|v_ph|=λf=0.80×1.50=1.20 m/s。' },
+    { id: 'senior-transverse-string-traveling-wave-2', prompt: 'μ=0.005 kg/m、T=0.020 N 时，理想弦上波速大小是多少？只输入数值，单位 m/s。', answer: '2.00', explanation: '|v_ph|=√(T/μ)=√(0.020/0.005)=2.00 m/s。' },
+    { id: 'senior-transverse-string-traveling-wave-3', prompt: 'A=0.010 m、f=2.00 Hz、s=+1，观察 x=λ 处 t=0 的弦质点横向速度是多少？保留三位小数，单位 m/s。', answer: '-0.126', explanation: 'θ=kλ=2π，v_y=−sAω cosθ=−(1)(0.010)(4π)(1)≈−0.126 m/s；这是弦质点速度，不是波形相速。' },
+  ],
+  relatedTopics: ['senior-standing-wave-string'], curriculumTags: ['波动', '机械波', '横波', '正弦行波', '波速'], textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources, { label: 'OpenStax《University Physics Volume 1》§16.2 Mathematics of Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves', note: '核对正弦行波 y=A sin(kx−ωt) 的波数、角频率、相速度与质点速度的关系；本专题另显式采用传播方向符号 s。' }, { label: 'OpenStax《University Physics Volume 1》§16.3 Wave Speed on a Stretched String', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string', note: '核对均匀绷紧弦的波速 |v|=√(T/μ)，其中 T 为张力、μ 为线密度。' }],
+  reviewStatus: 'draft', lastReviewed: null,
+};
+seniorPhysicsTopics.push(TopicSchema.parse(transverseStringTravelingWaveTopic));

@@ -2079,6 +2079,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "真空正弦平面电磁波传播 电磁学 · 电磁波 高中（课程模块与教材版本待映射） 在真空中给定单色线偏振平面行波，联动频率、电场幅值与传播方向，观察 E、B 的正弦空间分布、相位和 E×B 能流方向。 E_y=E_0\\sin(kx-s\\omega t),\\quad B_z=\\frac{sE_y}{c},\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad \\lambda=\\frac{c}{f} physics 普通高中物理（课程模块与教材版本待映射） E₀ 电场峰值幅度，沿 y 方向 f 单色波频率 s 传播方向符号：+1 为 +x，−1 为 −x λ 真空波长，λ=c/f k、ω 波数、角频率 E_y、B_z 固定坐标系中的瞬时场分量 电磁学 电磁波 平面波 线偏振 真空"
   },
   {
+    "id": "senior-transverse-string-traveling-wave",
+    "title": "均匀弦上的横向正弦行波",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "波动 · 横波与机械波",
+    "formulaLatex": "y(x,t)=A\\sin(kx-s\\omega t),\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad v_{\\rm ph}=s\\frac{\\omega}{k},\\quad |v_{\\rm ph}|=\\lambda f=\\sqrt{\\frac{T}{\\mu}}\\\\ v_y\\big|_x=\\frac{\\partial y}{\\partial t}=-sA\\omega\\cos\\theta,\\quad a_y\\big|_x=-\\omega^2y,\\quad \\frac{\\partial y}{\\partial x}=kA\\cos\\theta,\\quad \\theta=kx-s\\omega t",
+    "summary": "观察均匀弦上横向正弦行波的空间波形和固定空间坐标处弦质点的振动，区分波形传播速度与质点横向速度。",
+    "animationType": "senior-transverse-string-traveling-wave-2d",
+    "searchText": "均匀弦上的横向正弦行波 波动 · 横波与机械波 高中（课程模块与教材版本待映射） 观察均匀弦上横向正弦行波的空间波形和固定空间坐标处弦质点的振动，区分波形传播速度与质点横向速度。 y(x,t)=A\\sin(kx-s\\omega t),\\quad k=\\frac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f,\\quad v_{\\rm ph}=s\\frac{\\omega}{k},\\quad |v_{\\rm ph}|=\\lambda f=\\sqrt{\\frac{T}{\\mu}}\\\\ v_y\\big|_x=\\frac{\\partial y}{\\partial t}=-sA\\omega\\cos\\theta,\\quad a_y\\big|_x=-\\omega^2y,\\quad \\frac{\\partial y}{\\partial x}=kA\\cos\\theta,\\quad \\theta=kx-s\\omega t physics 普通高中物理（课程模块与教材版本待映射） A 横向位移振幅 λ、k 波长、波数 k=2π/λ f、ω 频率、角频率 ω=2πf s 传播方向符号：+1 为 +x，−1 为 −x T、μ 弦张力、线密度 y、vᵧ、aᵧ 弦质点横向位移、速度、加速度 波动 机械波 横波 正弦行波 波速"
+  },
+  {
     "id": "uniform-motion",
     "title": "路程、速度与时间：匀速直线运动",
     "subject": "math",

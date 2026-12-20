@@ -50,6 +50,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-malus-law',
       'senior-diffraction-grating',
       'senior-vacuum-plane-wave',
+      'senior-transverse-string-traveling-wave',
     ]);
     for (const topic of seniorPhysicsTopics) {
       expect(topic.subject).toBe('physics');
@@ -160,6 +161,20 @@ describe('阶段六高中物理首批内容', () => {
     expect(wave?.conditions.join(' ')).toContain('不模拟天线');
     expect(wave?.sources.find(({ url }) => url?.includes('/16-2-plane-electromagnetic-waves'))?.note).toContain('E₀/B₀=c');
     expect(wave?.sources.some(({ url }) => url?.includes('/16-2-plane-electromagnetic-waves'))).toBe(true);
+    const travelingWave = seniorPhysicsTopics.find(({ id }) => id === 'senior-transverse-string-traveling-wave');
+    expect(travelingWave).toMatchObject({ animationType: 'senior-transverse-string-traveling-wave-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(travelingWave?.formulaLatex).toContain(String.raw`v_{\rm ph}=s\frac{\omega}{k}`);
+    expect(travelingWave?.formulaLatex).toContain(String.raw`v_y\big|_x=\frac{\partial y}{\partial t}=-sA\omega\cos\theta`);
+    expect(travelingWave?.conditions.join(' ')).toContain('不是波形相速');
+    expect(travelingWave?.conditions.join(' ')).toContain('不是固定端');
+    expect(travelingWave?.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'amplitudeM', min: 0, max: 0.01, initial: 0.01 }),
+      expect.objectContaining({ key: 'wavelengthM', min: 0.8, max: 1.2, initial: 1 }),
+      expect.objectContaining({ key: 'linearDensityKgPerM', min: 0.001, max: 0.02, initial: 0.005 }),
+    ]));
+    expect(travelingWave?.exercises.map(({ answer }) => answer)).toEqual(['1.20', '2.00', '-0.126']);
+    expect(travelingWave?.sources.some(({ url }) => url?.endsWith('/16-2-mathematics-of-waves'))).toBe(true);
+    expect(travelingWave?.sources.some(({ url }) => url?.endsWith('/16-3-wave-speed-on-a-stretched-string'))).toBe(true);
     const lc = seniorPhysicsTopics.find(({ id }) => id === 'senior-ideal-lc-oscillation');
     expect(lc?.animationType).toBe('senior-ideal-lc-oscillation-2d');
     expect(lc?.formulaLatex).toContain(String.raw`q(t)=q_0`);

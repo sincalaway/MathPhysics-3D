@@ -1,3 +1,11 @@
+## 均匀弦上的横向正弦行波（2026-12-20）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-transverse-string-traveling-wave` | 均匀弦上的横向正弦行波 | 高中物理 | `draft` |
+
+限定理想均匀绷紧弦上的小振幅、小斜率正弦横波：`y=A sin(kx−sωt)`，波形相速 `v_ph=sω/k`，固定空间坐标处质点横向速度 `v_y=−sAω cosθ`，且 `|v_ph|=λf=√(T/μ)`。默认 `A=0.010 m、λ=1.00 m、f=2.00 Hz、μ=0.005 kg/m`，故波速大小 `2.00 m/s`、张力 `0.020 N`。明确区分波形传播速度和弦质点速度；观察坐标 `x=λ` 不是固定端，进度演示一个周期而不代表实际时间尺度。依据 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) 与 [§16.3](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。专题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
 ## 真空正弦平面电磁波传播（2026-12-20）
 
 | ID | 主题 | 学段 | 状态 |
@@ -1880,8 +1888,4 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-sphere-surface-area` | 球的表面积：平方关系 | 高中数学 | `draft` |
 结构化索引 **125/132**（按唯一主题 ID 计），仍缺此前列明的 7 个历史 ID。
 
-### 本批新增结构化主题索引
-| ID | 主题 | 学段 | 状态 |
-| --- | --- | --- | --- |
-| `senior-vacuum-plane-wave` | 真空正弦平面电磁波传播 | 高中物理 | `draft` |
-结构化索引由生成脚本核对为 **174/174**；本批保持每个运行时主题唯一一行。
+结构化索引由生成脚本核对为 **175/175**；每个运行时主题保持唯一一行。

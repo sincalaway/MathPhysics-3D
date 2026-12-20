@@ -129,6 +129,7 @@ export const AnimationTypeSchema = z.enum([
   'senior-malus-law-2d',
   'senior-diffraction-grating-2d',
   'senior-vacuum-plane-wave-2d',
+  'senior-transverse-string-traveling-wave-2d',
   'universal-gravitation-2d',
   'senior-doppler-effect-2d',
   'mechanical-power-2d',
