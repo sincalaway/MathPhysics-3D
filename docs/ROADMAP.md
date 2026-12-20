@@ -1,6 +1,10 @@
 ## 初中数学：同圆中圆周角与圆心角的关系（2026-12-21）
 
-新增 `junior-inscribed-central-angle`：仅讨论同圆 O 中圆心角 θ 与其所对小弧 AB，以及该小弧在 AB 优弧内所对的圆周角 C；A、B 关于过 O 的水平中心线对称，故 `∠ACB=θ/2=½∠AOB`。θ 控件范围 `40°–160°`，C 的圆周位置 `140°–220°`，步长均为 1°；默认 θ=80°、C=180°。专属三阶段懒加载 SVG 说明弧与角的关系。不涵盖 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明。数学概念来源为 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，不据此推定中国教材映射。主题保持 `draft`、`lastReviewed=null`，待人工学科审核和教材映射。
+新增 `junior-inscribed-central-angle`：仅讨论同圆 O 中圆心角 θ 与其所对小弧 AB，以及该小弧在 AB 优弧内所对的圆周角 C；A、B 关于过 O 的水平中心线对称，故 `∠ACB=θ/2=½∠AOB`。θ 控件范围 `40°–160°`，C 的圆周位置 `140°–220°`，步长均为 1°；默认 θ=80°、C=180°。专属三阶段懒加载 SVG 说明弧与角的关系。不涵盖 C 在小弧、直径/半圆特例、切线、圆内外角、内接四边形或一般证明。数学概念来源为 [K12 LibreTexts · Inscribed Angles in Circles](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/6%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles)，不据此推定中国教材映射。主题保持 `draft`、`lastReviewed=null`，待人工学科审核和教材映射。
+
+本地验收：圆周角模型、动画、覆盖索引定向 Vitest **24/24**；完整 Vitest **387 个文件、2310/2310**；严格 TypeScript、**200** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本地专题 Chromium **3/3**。保留既有 Zod 注释提示与 **891.51 kB** 3D 分块警告。
+
+**Production 与归档**：源码提交 `ae02303649af2d2539b8ac79241a9de8f38f2760` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `eeb737b1-6fe5-4fe5-a6e2-54b560483c51`，Wrangler 确认为 Production/main、来源 `ae02303`，上传 **210** 个新文件、复用 **70** 个缓存文件。正式域 [专题页](https://mathphysics-3d.pages.dev/#/topic/junior-inscribed-central-angle) 与部署别名 [专题页](https://eeb737b1.mathphysics-3d.pages.dev/#/topic/junior-inscribed-central-angle) 的 Chromium 各 **3/3**；两域全部 **280** 个构建文件共 **560/560** 次请求均 HTTP 200，响应字节数和 SHA-256 与本地 `dist` 逐项一致。`dist` 共 **280** 个文件、**5,311,951 B**。ZIP `/tmp/mathphysics-3d-junior-inscribed-central-angle-root-2026-12-21.zip` 含 **280** 个文件、**2,191,441 B**，逐文件与 `dist` 一致，SHA-256 `7403801ed5c67d764216e8b2d9f04f8830148535dc9d4d3c0fb94cba2fff8831`；ZIP 仅作本地归档，发布内容为 `dist`。
 
 ## 初中数学：锐角三角函数——直角三角形中的边比（2026-12-21）
 
