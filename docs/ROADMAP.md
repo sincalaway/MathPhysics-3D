@@ -4,7 +4,17 @@
 
 本地验收：专题定向 Vitest **5 文件、59/59**；完整 Vitest **391 文件、2341/2341**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **873/873**（4 workers）；严格 TypeScript、**202** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **282** 个文件、**5,335,047 B**，专属动画块 **5,288 B**。构建保留项目已有 Zod 源码注释提示与约 **891.51 kB** Cuboid 分块警告。
 
-源码推送、Cloudflare Production 双域核验与 ZIP 归档结果待本条后续补记。
+**Production 与归档**：源码提交 `752550eb5257a2ba99f09e3dc4bccffd961690c0` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `2de22c8e-95b2-49ea-bd16-e62465f5dc9c` 确认为 Production/main、来源 `752550e`；Wrangler 上传 **212** 个新文件、复用 **70** 个。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-circle-tangent-radius-perpendicular) 与[部署别名专题页](https://2de22c8e.mathphysics-3d.pages.dev/#/topic/junior-circle-tangent-radius-perpendicular) 的 Chromium 交互各 **3/3**；两域全部 **282** 个 `dist` 文件共 **564/564** 次浏览器请求均 HTTP 200，响应大小与 SHA-256 和本地逐项一致。ZIP `/workspace/mathphysics-3d-junior-circle-tangent-radius-perpendicular-root-2026-12-21.zip` 含 **282** 个文件、**2,183,039 B**，逐文件匹配 `dist`，SHA-256 `fbbe038595dcea68774d90225f08a4a5397756f4c94e1b18691c79294e6bb89b`；ZIP 仅供归档，发布内容为 `dist`。
+
+| 资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `4a3b1ff2f406b08d91d2b60826e73945130decb4ab01e8d65d36770d96a8c957` |
+| `assets/index-CA66OMk3.js` | 597,203 B | `c41a936f1b7176f223aa74fdb94fcba61be3d43b38bd7ff233b5316444f41347` |
+| `assets/index-CoQz8gR7.css` | 198,502 B | `14760fca6a4845019c01a93b6f5957da7b56fabc6b3c4912db009ef77071cf08` |
+| `assets/TopicPage-C9Zsyl17.js` | 90,277 B | `93cee282543df7eca3665344296db0f39f886328b72c8ab7866940ec84bd3ae0` |
+| `assets/topic-DVW7Qybd.js` | 95,902 B | `2e0d16a52be35f1564676f1cb51f022ef9988ffb39cb6fadb8684231d4e90805` |
+| `assets/topics-CRWqzFA7.js` | 78,452 B | `e007e7c8c3d02588b4c02d5c196516819ae9da8aba6123765eca8c37da44cb6c` |
+| `assets/JuniorCircleTangentRadiusPerpendicularAnimation-B4wo5440.js` | 5,288 B | `d87979bd3fa9db73a264e569282bed37d21e5dbd2d8a06c0f0c0f64b45c97387` |
 
 ## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
 

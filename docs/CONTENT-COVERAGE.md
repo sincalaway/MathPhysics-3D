@@ -7,6 +7,8 @@
 
 本地验收：专题定向 Vitest **5 文件、59/59**；完整 Vitest **391 文件、2341/2341**；专题 Chromium **3/3**；根路径 Production 预览全站 Chromium **873/873**（4 workers）；严格 TypeScript、**202** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **282** 个文件、**5,335,047 B**，专属动画 chunk **5,288 B**。构建保留既有 Zod 源码注释提示与约 **891.51 kB** Cuboid 分块警告。
 
+**Production 与归档**：公开 `main` 源码提交 `752550eb5257a2ba99f09e3dc4bccffd961690c0`；Cloudflare Pages `mathphysics-3d` 部署 `2de22c8e-95b2-49ea-bd16-e62465f5dc9c` 为 Production/main、来源 `752550e`。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **282** 个构建文件共 **564/564** 次请求均 HTTP 200，字节数和 SHA-256 与本地逐项一致。ZIP `/workspace/mathphysics-3d-junior-circle-tangent-radius-perpendicular-root-2026-12-21.zip` 共 **282** 个文件、**2,183,039 B**，逐文件匹配 `dist`，SHA-256 `fbbe038595dcea68774d90225f08a4a5397756f4c94e1b18691c79294e6bb89b`；关键资源哈希见 `ROADMAP.md`。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
