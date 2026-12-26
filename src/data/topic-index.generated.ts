@@ -615,6 +615,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "圆的切线性质：切线垂直于切点半径 图形与几何 · 圆 · 切线性质 七至九年级（常见编排参考） 若直线 ℓ 在圆 O 上的 T 点相切，则半径 OT 垂直于切线 ℓ；通过切点位置与半径参数观察直角关系。 \\ell\\text{ 在 }T\\text{ 处切圆 }O\\Rightarrow OT\\perp\\ell,\\quad \\vec{OT}\\cdot\\vec{u}_{\\ell}=0 math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 O、T、ℓ 圆心、切点与在 T 处的切线 r=OT 圆半径 θ 切点 T 的极角 uℓ 切线 ℓ 的单位方向向量 图形与几何 圆 切线 半径 垂直"
   },
   {
+    "id": "junior-circle-tangent-segments-equal",
+    "title": "圆外一点引两条切线：切线段相等",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 圆 · 切线性质",
+    "formulaLatex": "PA=PB,\\quad PA^2=OP^2-r^2",
+    "summary": "从同一圆外一点 P 引出的两条切线段 PA、PB 长度相等；通过对应的直角三角形全等逐步说明。",
+    "animationType": "junior-circle-tangent-segments-equal",
+    "searchText": "圆外一点引两条切线：切线段相等 图形与几何 · 圆 · 切线性质 七至九年级（常见编排参考） 从同一圆外一点 P 引出的两条切线段 PA、PB 长度相等；通过对应的直角三角形全等逐步说明。 PA=PB,\\quad PA^2=OP^2-r^2 math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 O 圆心 P 圆外一点，满足 OP>r A、B 从 P 引出的两条切线与圆的切点 r=OA=OB 同一圆的半径 δ=OP−r 中心线方向上 P 到圆周的间隙 PA、PB 从 P 到两个切点的切线段 图形与几何 圆 切线 半径 全等三角形"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

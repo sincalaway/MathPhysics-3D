@@ -484,6 +484,8 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .junior-inscribed-central-angle-stage > .junior-svg { min-width: 760px; max-height: none; }
 .junior-circle-tangent-radius-perpendicular-stage { width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
 .junior-circle-tangent-radius-perpendicular-stage > .junior-svg { width: min(100%, 820px); min-width: 820px; max-height: none; }
+.junior-circle-tangent-segments-equal-stage { width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+.junior-circle-tangent-segments-equal-stage > .junior-svg { width: min(100%, 820px); min-width: 820px; max-height: none; }
 .junior-congruent-triangle-correspondence-svg { width: min(100%, 920px); min-width: 920px; max-height: none; }
 .junior-linear-system-elimination-svg { width: min(100%, 760px); min-width: 620px; max-height: none; }
 .junior-linear-system-equation--accent, .junior-linear-system-equation--result { fill: #70d8c0; }

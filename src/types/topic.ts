@@ -30,6 +30,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-inscribed-central-angle',
   'junior-perpendicular-chord-bisector',
   'junior-circle-tangent-radius-perpendicular',
+  'junior-circle-tangent-segments-equal',
   'junior-congruent-triangle-correspondence',
   'junior-rational-multiplication-sign',
   'junior-combine-like-terms',

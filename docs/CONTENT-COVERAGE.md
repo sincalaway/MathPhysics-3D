@@ -9,6 +9,15 @@
 
 **Production 与归档**：公开 `main` 源码提交 `752550eb5257a2ba99f09e3dc4bccffd961690c0`；Cloudflare Pages `mathphysics-3d` 部署 `2de22c8e-95b2-49ea-bd16-e62465f5dc9c` 为 Production/main、来源 `752550e`。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **282** 个构建文件共 **564/564** 次请求均 HTTP 200，字节数和 SHA-256 与本地逐项一致。ZIP `/workspace/mathphysics-3d-junior-circle-tangent-radius-perpendicular-root-2026-12-21.zip` 共 **282** 个文件、**2,183,039 B**，逐文件匹配 `dist`，SHA-256 `fbbe038595dcea68774d90225f08a4a5397756f4c94e1b18691c79294e6bb89b`；关键资源哈希见 `ROADMAP.md`。
 
+## 初中数学：圆外一点引两条切线段相等（2026-12-26）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-circle-tangent-segments-equal` | 圆外一点引两条切线：切线段相等 | 初中数学 | `draft` |
+
+只讨论同一圆 O 外同一点 P（`OP>r`）引出的两条切线 PA、PB。因 `OA=OB=r`、切线半径垂直，且 OP 是两直角三角形的公共斜边，△OAP 与 △OBP 按 HL/RHS 全等，故 `PA=PB`；数值示例用勾股关系 `PA=PB=√(OP²−r²)`。控件令 `δ=OP−r>0`，有限范围 `r=2–6 cm、δ=1–4 cm`，默认 `r=3、δ=2、OP=5`，两段均为 4 cm。来源：[K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines)、[Mathematics LibreTexts · Tangents to the Circle §7.3](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.03%3A_Tangents_to_the_Circle)、[CK-12 FlexBooks · Tangent Lines](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/9.2/primary/lesson/tangent-lines-bsc-geom/)，仅用于概念与证明方法核对，不用于推定中国教材映射。不含逆命题、割线、圆幂、两圆公切线或其他圆性质；保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待核。
+
+本地验收：专题模型/动画/数据定向 Vitest **56/56**（模型与动画单测 **12/12**）；专题 Chromium **3/3**；完整 Vitest **393 文件、2355/2355**。全站根路径 Production 预览 E2E 为 **872/876**，另 4 个不相关失败用例在单 worker 下复测 **4/4**。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1728,7 +1737,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **202**，其中初中数学 **24** 个。
+当前运行时主题总数 **203**，其中初中数学 **25** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1770,6 +1779,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-inscribed-central-angle` | 同圆中圆周角与圆心角的关系 | 七至九年级常见编排参考 | `∠ACB=½∠AOB` | 草稿 | 专属懒加载 SVG；A、B 关于 O 的水平中心线对称，C 位于 AB 优弧内部，`40°≤θ≤160°`、C 的圆周位置为 `140°–220°`；`∠ACB=θ/2`；不含直径/半圆特例、C 在小弧、切线、圆内外角、内接四边形或一般证明 |
 | `junior-perpendicular-chord-bisector` | 垂径定理：圆心垂线平分弦 | 七至九年级常见编排参考；教材映射待核 | `OM⊥AB⇒AM=MB`；`h²+d²=r²`；`AB=2√(r²−d²)` | 草稿 | 专属懒加载 SVG；`r=3–6 cm`、`ρ=d/r=0.1–0.8`；默认 `r=5,d=3,h=4,AB=8`；练习弦长 6 cm；仅展示圆心垂线平分弦与半弦勾股关系，不含弧平分、逆命题、切线或其他圆性质 |
 | `junior-circle-tangent-radius-perpendicular` | 圆的切线性质：切线垂直于切点半径 | 七至九年级常见编排参考；教材映射待核 | `ℓ 在 T 处切圆 O⇒OT⊥ℓ`；`OT·uℓ=0`；夹角 `90°` | 草稿 | 专属懒加载 SVG 三阶段展示切点、切线与半径及 90° 垂直标记；`r=3–6 cm`、`θ=30°–150°`，默认 `r=5、θ=60°`；不含逆命题、两切线段关系或其他圆性质 |
+| `junior-circle-tangent-segments-equal` | 圆外一点引两条切线：切线段相等 | 七至九年级常见编排参考；教材映射待核 | `PA=PB`；`PA²=OP²−r²`（`OP>r`） | 草稿 | 专属懒加载 SVG 三阶段显示圆外点、两切线和直角、HL/RHS 全等；`r=2–6 cm`、`δ=OP−r=1–4 cm`；默认 `r=3、δ=2、OP=5、PA=PB=4 cm`；不含逆命题、割线、圆幂或两圆公切线 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |

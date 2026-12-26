@@ -1051,6 +1051,53 @@ const juniorTopicRecords = [
     ],
     reviewStatus: 'draft', lastReviewed: null,
   },
+  {
+    id: 'junior-circle-tangent-segments-equal',
+    title: '圆外一点引两条切线：切线段相等',
+    subject: 'math', stage: 'junior', grade: '七至九年级（常见编排参考）',
+    chapter: '图形与几何 · 圆 · 切线性质',
+    formulaLatex: String.raw`PA=PB,\quad PA^2=OP^2-r^2`,
+    summary: '从同一圆外一点 P 引出的两条切线段 PA、PB 长度相等；通过对应的直角三角形全等逐步说明。',
+    variables: [
+      { symbol: 'O', name: '圆心', unit: '无' },
+      { symbol: 'P', name: '圆外一点，满足 OP>r', unit: '无' },
+      { symbol: 'A、B', name: '从 P 引出的两条切线与圆的切点', unit: '无' },
+      { symbol: 'r=OA=OB', name: '同一圆的半径', unit: 'cm（交互示例）' },
+      { symbol: 'δ=OP−r', name: '中心线方向上 P 到圆周的间隙', unit: 'cm（交互示例，δ>0）' },
+      { symbol: 'PA、PB', name: '从 P 到两个切点的切线段', unit: 'cm（交互示例）' },
+    ],
+    conditions: [
+      '只讨论同一个圆 O 和同一个圆外点 P（OP>r）；从 P 向该圆引两条切线，分别切于不同点 A、B。',
+      'OA、OB 是同圆半径，所以 OA=OB=r；切线在切点处垂直于半径，因此 OA⊥PA、OB⊥PB。',
+      '△OAP 与 △OBP 是直角三角形，OP 是两者的公共斜边；半径 OA、OB 是对应相等的一条直角边。',
+      '由斜边和一条直角边对应相等（HL/RHS），△OAP≅△OBP，因此对应边 PA=PB。',
+      '交互使用半径 r∈[2,6] cm、间隙 δ∈[1,4] cm，且 δ 定义为 OP−r；默认 r=3、δ=2、OP=5。控件范围仅为有限演示值，不限制定理的一般条件。',
+      '只讨论同一圆外一点引出的两条切线段相等；不扩展到逆命题、割线、圆幂、两圆公切线或其他圆性质。',
+    ],
+    derivation: [
+      '因为 OA、OB 是同一个圆的半径，所以 OA=OB=r。',
+      '切线在切点处垂直于半径，故 ∠OAP=∠OBP=90°；△OAP 与 △OBP 都是直角三角形。',
+      'OP 是两个三角形的公共斜边，且 OA=OB；由直角三角形斜边和一条直角边对应相等（HL/RHS），△OAP≅△OBP。',
+      '全等三角形的对应边相等，因此 PA=PB；再由勾股定理可算出 PA=PB=√(OP²−r²)。',
+    ],
+    parameters: [
+      { key: 'radius', label: '圆半径 r', min: 2, max: 6, step: 1, initial: 3, unit: 'cm' },
+      { key: 'clearance', label: '圆外点间隙 δ', min: 1, max: 4, step: 1, initial: 2, unit: 'cm' },
+    ],
+    animationType: 'junior-circle-tangent-segments-equal', difficulty: '基础',
+    examples: [{ prompt: '圆 O 半径为 3 cm，圆外点 P 满足 OP=5 cm。从 P 向圆引两条切线，求 PA、PB。', answer: 'PA=PB=4 cm', explanation: '△OAP、△OBP 是直角三角形，斜边 OP 相同且 OA=OB=3 cm，由 HL/RHS 全等得 PA=PB。又 PA²=OP²−OA²=25−9=16，因此两条切线段均为 4 cm。' }],
+    exercises: [{ id: 'junior-circle-tangent-segments-equal-1', prompt: '圆 O 半径为 5 cm，圆外点 P 到圆心的距离 OP=13 cm。从 P 向圆引两条切线，求每条切线段的长度（cm）。', answer: '12', explanation: '两条切线段相等。由直角三角形 OAP，PA²=OP²−OA²=13²−5²=144，长度取正值得 PA=12 cm，所以 PB 也为 12 cm。' }],
+    relatedTopics: ['junior-circle-tangent-radius-perpendicular', 'junior-congruent-triangle-correspondence'],
+    curriculumTags: ['图形与几何', '圆', '切线', '半径', '全等三角形'],
+    textbookVersions: ['义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射'],
+    sources: [
+      curriculumSource,
+      { label: 'K12 LibreTexts · Tangent Lines', url: 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines', note: '用于核对 Two Tangents Theorem：从同一圆外一点引出的两条切线段全等；来源页还涵盖其他结论，本专题不采用那些内容，不用于推定中国教材映射。' },
+      { label: 'Mathematics LibreTexts · Tangents to the Circle §7.3', url: 'https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.03%3A_Tangents_to_the_Circle', note: '定理 7.3.3 及证明以等半径、公共斜边和切线半径垂直使用 HL 全等，推出两切线段相等；只用于核对数学关系。' },
+      { label: 'CK-12 FlexBooks · Tangent Lines', url: 'https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/9.2/primary/lesson/tangent-lines-bsc-geom/', note: '交叉核对同一外点引两条切线段相等及其直角三角形证明；来源不用于推定中国教材映射。' },
+    ],
+    reviewStatus: 'draft', lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

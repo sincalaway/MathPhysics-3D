@@ -6,7 +6,7 @@ test.describe('junior inscribed and central angle', () => {
   test('首页入口、来源、草稿状态与默认定理可见', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 24 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 25 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-inscribed-central-angle"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-inscribed-central-angle$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

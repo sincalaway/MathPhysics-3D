@@ -8,8 +8,8 @@ test.describe('junior linear system elimination', () => {
   test('首页入口、草稿来源、默认方程组和键盘进度可用', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 24 个范围明确的专题')).toBeVisible();
-    await expect(page.locator('.curriculum-note').filter({ hasText: '当前 24 条内容仍为草稿' })).toBeVisible();
+    await expect(page.getByText('当前已有 25 个范围明确的专题')).toBeVisible();
+    await expect(page.locator('.curriculum-note').filter({ hasText: '当前 25 条内容仍为草稿' })).toBeVisible();
     await page.locator('a[href*="junior-linear-system-elimination"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-linear-system-elimination$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

@@ -16,6 +16,14 @@
 | `assets/topics-CRWqzFA7.js` | 78,452 B | `e007e7c8c3d02588b4c02d5c196516819ae9da8aba6123765eca8c37da44cb6c` |
 | `assets/JuniorCircleTangentRadiusPerpendicularAnimation-B4wo5440.js` | 5,288 B | `d87979bd3fa9db73a264e569282bed37d21e5dbd2d8a06c0f0c0f64b45c97387` |
 
+## 初中数学：圆外一点引两条切线段相等（2026-12-26）
+
+新增草稿主题 `junior-circle-tangent-segments-equal`，范围限定为同一圆外一点 P 引出的两条切线段 PA、PB。因 OA=OB=r、OA⊥PA、OB⊥PB，且 OP 是两个直角三角形的公共斜边，△OAP≅△OBP（HL/RHS），因此 PA=PB。长度 `PA=PB=√(OP²−r²)`。有限参数为 `r=2–6 cm`、`δ=OP−r=1–4 cm`；默认 `r=3、δ=2、OP=5`，两段切线各长 4 cm。专属三阶段 SVG 展示圆外点、两切线与垂直半径、HL/RHS 全等。不含逆命题、割线、圆幂或两圆公切线；保持 `draft`、`lastReviewed=null`，人工学科审核待完成。
+
+概念来源：[K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines)、[Mathematics LibreTexts · Tangents to the Circle §7.3](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.03%3A_Tangents_to_the_Circle)、[CK-12 FlexBooks · Tangent Lines](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/9.2/primary/lesson/tangent-lines-bsc-geom/)，仅用于数学关系与证明方法核对，不用于推定中国教材映射。
+
+本地验收：本专题模型/动画/数据定向回归 **56/56**（模型与动画单测 **12/12**）；完整 Vitest **393 文件、2355/2355**；专题 Chromium **3/3**。根路径 Production 预览全站 Chromium **872/876**（4 workers）；另外 4 个非本专题失败用例在单 worker 下复测 **4/4**。严格 TypeScript、**203** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **283** 个文件、**5,348,882 B**；专属动画块 **7,646 B**。保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。Production 发布与归档待完成。
+
 ## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
 
 新增 `junior-perpendicular-chord-bisector`：在同一圆 O 中，直径 OM 垂直弦 AB 于 M，则 `AM=MB`。令 `r=OA=OB`、`d=OM`、`h=AM=MB`，有 `h²+d²=r²`、`h=√(r²−d²)`、`AB=2h`。交互范围 `r∈[3,6] cm`、`ρ=d/r∈[0.1,0.8]`，默认 `r=5,d=3,h=4,AB=8`；练习 `r=5,d=4`，求得弦长 6 cm。专属三阶段 SVG 以两个直角三角形的斜边—直角边全等（RHS）说明垂径平分弦，并以勾股关系计算半弦长。不扩展到弧平分、逆命题、切线、割线、相交弦或圆周角；主题保持 `draft`、`lastReviewed=null`，不声称已完成教材映射或人工学科审核。概念依据 [LibreTexts · Elementary College Geometry §7.02](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.02%3A_Circles) 与 [Texas Instruments Education · Geometry: Chords of a Circle](https://education.ti.com/en/timathnspired/us/detail?id=4A7753BDF5514E25A169AFA465EC1FBE&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对。

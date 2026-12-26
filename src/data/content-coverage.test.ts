@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(202);
+    expect(topics).toHaveLength(203);
   });
 
   it('垂径定理专题在登记表与六列表主索引中各有一条一致的草稿记录', () => {
@@ -83,6 +83,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('专属懒加载 SVG');
     expect(cells[5]).toContain('不含逆命题、两切线段关系');
+  });
+
+  it('两切线段相等专题在登记表和六列表主表中限定同圆、同外点与 HL/RHS 证明', () => {
+    const topic = topics.find((item) => item.id === 'junior-circle-tangent-segments-equal');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', title: '圆外一点引两条切线：切线段相等', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'junior-circle-tangent-segments-equal')).toEqual([
+      { id: 'junior-circle-tangent-segments-equal', title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-circle-tangent-segments-equal` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('七至九年级常见编排参考');
+    expect(cells[2]).toContain('教材映射待核');
+    expect(cells[3]).toContain('PA=PB');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('HL/RHS');
+    expect(cells[5]).toContain('不含逆命题、割线、圆幂');
   });
 
   it('当前专题在六列表主汇总表中恰有一条与运行时数据一致的记录', () => {

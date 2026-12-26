@@ -37,6 +37,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
       'junior-circle-tangent-radius-perpendicular',
+      'junior-circle-tangent-segments-equal',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -63,6 +64,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-perpendicular-chord-bisector',
       'junior-inscribed-central-angle',
       'junior-circle-tangent-radius-perpendicular',
+      'junior-circle-tangent-segments-equal',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -113,6 +115,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-perpendicular-chord-bisector': '6',
       'junior-inscribed-central-angle': '60',
       'junior-circle-tangent-radius-perpendicular': '90',
+      'junior-circle-tangent-segments-equal': '12',
       'junior-pythagorean-theorem': '10',
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
@@ -446,4 +449,23 @@ it('圆的切线性质专题仅说明切线在切点处垂直于半径，并保�
   expect(topic?.exercises[0]?.answer).toBe('90');
   expect(topic?.sources.some((source) => source.url === 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines')).toBe(true);
   expect(topic?.sources.some((source) => source.url?.includes('id=781A8E99FD1843E19F448C7AF38667CA'))).toBe(true);
+});
+
+it('圆外一点引两条切线专题限定同圆同外点，并用 HL/RHS 证明切线段相等', () => {
+  const topic = juniorMathTopics.find((item) => item.id === 'junior-circle-tangent-segments-equal');
+  expect(topic).toMatchObject({ animationType: 'junior-circle-tangent-segments-equal', reviewStatus: 'draft', lastReviewed: null });
+  expect(topic?.formulaLatex).toBe(String.raw`PA=PB,\quad PA^2=OP^2-r^2`);
+  expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+    { key: 'radius', min: 2, max: 6, step: 1, initial: 3 },
+    { key: 'clearance', min: 1, max: 4, step: 1, initial: 2 },
+  ]);
+  expect(topic?.conditions.join(' ')).toContain('OP>r');
+  expect(topic?.conditions.join(' ')).toContain('δ 定义为 OP−r');
+  expect(topic?.conditions.join(' ')).toContain('不扩展到逆命题、割线、圆幂');
+  expect(topic?.derivation.join(' ')).toContain('HL/RHS');
+  expect(topic?.examples[0]?.answer).toBe('PA=PB=4 cm');
+  expect(topic?.exercises[0]?.answer).toBe('12');
+  expect(topic?.sources.some((source) => source.url?.includes('Tangent_Lines'))).toBe(true);
+  expect(topic?.sources.some((source) => source.url?.includes('7.03%3A_Tangents_to_the_Circle'))).toBe(true);
+  expect(topic?.sources.some((source) => source.url?.includes('tangent-lines-bsc-geom'))).toBe(true);
 });

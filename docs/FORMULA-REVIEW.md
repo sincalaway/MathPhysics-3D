@@ -7,6 +7,13 @@
 
 **Production 与线上核验**：公开 `main` 源码提交 `752550eb5257a2ba99f09e3dc4bccffd961690c0`；Cloudflare Pages `mathphysics-3d` 部署 `2de22c8e-95b2-49ea-bd16-e62465f5dc9c` 为 Production/main、来源 `752550e`。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **282** 个 `dist` 文件共 **564/564** 次浏览器请求 HTTP 200，大小及 SHA-256 均与本地一致。ZIP 和关键资源哈希见 `ROADMAP.md`。
 
+## 初中数学：圆外一点引两条切线段相等（2026-12-26）
+令 O 为圆心，半径为 r，P 为圆外一点（`OP>r`）；两条切线分别切于 A、B。切线在切点处垂直半径，故 `∠OAP=∠OBP=90°`。在直角三角形 OAP、OBP 中，`OA=OB=r` 是一组对应直角边，OP 是公共斜边；HL/RHS 判定给出 `△OAP≅△OBP`，因此对应边 `PA=PB`。再由任一三角形的勾股关系，`PA²=OP²−r²`，且长度为正，所以 `PA=PB=√(OP²−r²)`。
+
+交互把外点到圆周的中心线间隙定义为 `δ=OP−r>0`，故 `OP=r+δ`；默认 `r=3 cm、δ=2 cm、OP=5 cm`，于是 `PA=PB=√(25−9)=4 cm`。控件 `r=2–6 cm、δ=1–4 cm` 仅为有限示例，不限制定理的一般条件。概念与 HL/RHS 证明参考 [K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines)、[Mathematics LibreTexts · Tangents to the Circle §7.3](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.03%3A_Tangents_to_the_Circle) 与 [CK-12 FlexBooks · Tangent Lines](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/9.2/primary/lesson/tangent-lines-bsc-geom/)。本条不延展至逆命题、割线、圆幂、两圆公切线或其他圆性质；保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
+本地验收：模型/动画/数据定向回归 **56/56**（模型与动画单测 **12/12**）、完整 Vitest **393 文件、2355/2355**，专题 Chromium **3/3**。全站根路径预览 E2E **872/876**；4 个其他专题的失败用例在单 worker 下复测 **4/4**，与本条公式模型无关。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 设 A、B 在同一圆 O 上，并关于经过 O 的水平中心线对称；圆心角 `∠AOB=θ` 对应小弧 AB。取 C 位于 AB 优弧内部，则小弧 AB 不含 C，圆周角 `∠ACB` 所截的正是该小弧。圆心角的度数等于所对小弧度数，而圆周角等于所截弧度数的一半，因此 `∠ACB=θ/2=½∠AOB`。控件展示 `40°≤θ≤160°`、C 的圆周位置 `140°–220°`（步长均为 1°），默认 `θ=80°、C=180°`；这些是有限演示值，不限制一般定理输入。
 
