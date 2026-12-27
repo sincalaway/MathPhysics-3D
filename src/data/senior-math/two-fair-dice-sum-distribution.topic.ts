@@ -13,7 +13,7 @@ export const seniorTwoFairDiceSumDistributionTopic: Topic = {
   stage: 'senior',
   grade: '高中（模块与年级待教材映射）',
   chapter: '概率与统计 · 离散随机变量的概率分布',
-  formulaLatex: 'X=D_1+D_2,\quad P(X=s)=\frac{N_s}{36},\quad N_s=\min(s-1,13-s),\quad s=2,\ldots,12',
+  formulaLatex: String.raw`X=D_1+D_2,\quad P(X=s)=\frac{N_s}{36},\quad N_s=\min(s-1,13-s),\quad s=2,\ldots,12`,
   summary: '枚举两枚相互独立公平六面骰的 36 个等可能有序结果，按点数和聚合为 2 至 12 的概率质量；观察中间和出现的组合较多、两端较少。',
   variables: [
     { symbol: 'D₁', name: '第一枚公平六面骰的点数', unit: '点' },

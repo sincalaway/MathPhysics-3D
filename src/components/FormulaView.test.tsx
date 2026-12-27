@@ -1,5 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import katex from 'katex';
 import { describe, expect, it } from 'vitest';
+import { topics } from '../data/topics';
 import { juniorMathTopics } from '../data/junior-math/topics';
 import { seniorParabolaStandardFormTopic } from '../data/senior-math/parabola.topic';
 import { seniorPhysicsTopics } from '../data/senior-physics/topics';
@@ -11,6 +13,30 @@ describe('FormulaView', () => {
     expect(screen.getByLabelText('公式：s=vt')).toBeInTheDocument();
     await waitFor(() => expect(container.querySelector('.katex')).toBeInTheDocument());
     expect(container.querySelector('.katex-display')).toBeInTheDocument();
+  });
+
+  it('全站主题公式均保留反斜杠且不会生成 KaTeX 错误标记', () => {
+    for (const topic of topics) {
+      expect(topic.formulaLatex, `${topic.id} 不应含由字符串转义产生的控制字符`).not.toMatch(/[\u0000-\u0009\u000B-\u000C\u000E-\u001F\u007F]/);
+      const html = katex.renderToString(topic.formulaLatex, { displayMode: true, throwOnError: false, trust: false });
+      expect(html, topic.id).not.toContain('katex-error');
+    }
+  });
+
+  it('基础公式中的 LaTeX 命令在源字符串中完整保留', () => {
+    const formulas = new Map(topics.map((topic) => [topic.id, topic.formulaLatex]));
+    const requiredCommands = new Map([
+      ['junior-mixed-series-parallel-circuit', [String.raw`\left`, String.raw`\frac`, String.raw`\quad`]],
+      ['junior-hookes-law', [String.raw`\qquad`]],
+      ['senior-two-fair-dice-sum-distribution', [String.raw`\frac`, String.raw`\min`, String.raw`\ldots`]],
+      ['senior-geometric-first-head', [String.raw`\quad`]],
+    ]);
+
+    for (const [topicId, commands] of requiredCommands) {
+      const formula = formulas.get(topicId);
+      expect(formula, topicId).toBeDefined();
+      for (const command of commands) expect(formula, `${topicId} should retain ${command}`).toContain(command);
+    }
   });
 
   it('阶段三首批公式均可由 KaTeX 渲染且不产生错误标记', async () => {

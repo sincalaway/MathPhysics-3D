@@ -7,7 +7,7 @@ export const juniorMixedSeriesParallelCircuitTopic: Topic = {
   stage: 'junior',
   grade: '七至九年级（常见编排参考）',
   chapter: '电学 · 欧姆定律与串并联电路',
-  formulaLatex: 'R_{23}=\left(\frac{1}{R_2}+\frac{1}{R_3}\right)^{-1},\quad R_{\mathrm{eq}}=R_1+R_{23},\quad I=\frac{U}{R_{\mathrm{eq}}},\quad U=U_1+U_{23},\quad I=I_2+I_3',
+  formulaLatex: String.raw`R_{23}=\left(\frac{1}{R_2}+\frac{1}{R_3}\right)^{-1},\quad R_{\mathrm{eq}}=R_1+R_{23},\quad I=\frac{U}{R_{\mathrm{eq}}},\quad U=U_1+U_{23},\quad I=I_2+I_3`,
   summary: '只研究 R₁ 与并联组合 R₂∥R₃ 构成的理想稳态直流电路：先求并联支路等效电阻，再与 R₁ 串联化简，最后分别追踪主干电流、支路电流和电压。',
   variables: [
     { symbol: 'U', name: '理想电源端电压大小', unit: 'V；本演示 0–24 V' },

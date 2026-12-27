@@ -7,7 +7,7 @@ export const seniorGeometricFirstHeadTopic: Topic = {
   stage: 'senior',
   grade: '高中（模块与年级待教材映射）',
   chapter: '概率与统计 · 几何分布（固定 p=1/2）',
-  formulaLatex: 'P(T=k)=(1-p)^{k-1}p=2^{-k},\quad P(T>m)=2^{-m}',
+  formulaLatex: String.raw`P(T=k)=(1-p)^{k-1}p=2^{-k},\quad P(T>m)=2^{-m}`,
   summary: '令 T 为独立公平抛硬币时首次出现正面的抛掷编号。几何分布从 k=1 开始且支持集无限；动画展示前六项，同时保留第六次后仍未出现正面的尾概率 1/64。',
   variables: [
     { symbol: 'T', name: '首次出现正面的抛掷编号', unit: '次，取正整数' },

@@ -26,7 +26,7 @@ export function FormulaView({ formula, compact = false }: FormulaViewProps) {
   }, [formula]);
 
   return (
-    <div className={compact ? 'formula formula--compact' : 'formula'} role="math" aria-label={`公式：${formula}`} aria-busy={!rendered}>
+    <div className={compact ? 'formula formula--compact' : 'formula'} role="math" aria-label={`公式：${formula}`} aria-busy={!rendered} tabIndex={compact ? undefined : 0}>
       <span ref={formulaElement}>{formula}</span>
     </div>
   );

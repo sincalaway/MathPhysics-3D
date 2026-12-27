@@ -189,10 +189,13 @@ button { color: inherit; }
 .card-arrow { margin-left: auto; color: var(--faint); transition: transform .2s, color .2s; }.topic-card:hover .card-arrow { transform: translateX(3px); color: var(--accent); }
 .topic-card h3 { margin: 19px 0 7px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .topic-card > p { min-height: 42px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
-.formula { overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 89px; margin-top: 17px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--surface-soft); }
-.formula .katex-display { margin: .65em 0; }.formula .katex { font-size: 1.55em; }
+.formula { overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; display: flex; align-items: center; justify-content: flex-start; min-height: 89px; margin-top: 17px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--surface-soft); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.formula > span { display: block; flex: 0 0 auto; width: max-content; min-width: 100%; }
+.formula .katex-display { width: max-content; min-width: 100%; margin: .65em 0; }
+.formula .katex { font-size: 1.55em; }
 .formula--compact { min-height: 58px; margin-top: 13px; border-color: transparent; background: transparent; }
 .formula--compact .katex { font-size: 1.18em; }
+.formula:not(.formula--compact):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .topic-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 15px; color: var(--faint); font-size: 10px; }
 .draft-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(237,200,121,.2); border-radius: 999px; color: var(--amber); background: rgba(237,200,121,.055); font-size: 9px; white-space: nowrap; }
 .empty-state { min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: var(--muted); text-align: center; }.empty-state svg { margin-bottom: 4px; color: var(--faint); }.empty-state strong { color: var(--text); font-size: 14px; }.empty-state span { font-size: 12px; }

@@ -7,7 +7,7 @@ export const juniorHookesLawTopic: Topic = {
   stage: 'junior',
   grade: '年级与教材待核',
   chapter: '力学 · 弹力 · 胡克定律',
-  formulaLatex: 'F_s=-kx;\qquad |F_s|=k|x|',
+  formulaLatex: String.raw`F_s=-kx;\qquad |F_s|=k|x|`,
   summary: '把 x 定义为从平衡位置起的带符号位移，向右为正；在线性弹性范围内，弹簧恢复力与位移成正比且方向相反。',
   variables: [
     { symbol: 'Fₛ', name: '弹簧对物体施加的带符号恢复力；向右为正', unit: 'N' },
