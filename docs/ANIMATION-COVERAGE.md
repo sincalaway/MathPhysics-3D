@@ -6,6 +6,8 @@
 
 本地验收：动画/模型单测 **12/12**，专题 Chromium **3/3**（默认 3–4–5 例、参数联动、三阶段进度、320px 舞台方向键滚动与深链刷新）；全量 Vitest **393 文件、2355/2355**。全站 Chromium 并行运行 **872/876**，4 个其他专题的失败用例单 worker 复测 **4/4**。
 
+**Production 与线上验收**：专题随公式显示修复构建 `694ee77` 发布至 Cloudflare Pages Production/main 部署 `be982f02-9c1b-4450-8716-a4a0ddf9af07`。正式域及[部署别名](https://be982f02.mathphysics-3d.pages.dev/#/topic/junior-circle-tangent-segments-equal)专题 Chromium 各 **3/3**，覆盖默认定理、参数与练习、窄屏键盘滚动和深链刷新；两域全部 **566/566** 域-资源请求的字节数和 SHA-256 均与本地一致。公式显示修复未修改动画模型；归档信息见 `ROADMAP.md`。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 新增 `junior-inscribed-central-angle` 专属懒加载 SVG：展示同圆 O、关于过 O 水平中心线对称的 A/B，以及位于 AB 优弧内部的 C；圆心角 θ 与所截小弧 AB 的关系驱动 `∠ACB=θ/2`。三阶段依次说明圆心角与小弧、圆周角截弧、两角关系；进度只切换讲解步骤，不表示时间。窄屏舞台允许内部横向滚动并由方向键查看，页面本身保持无横向溢出；主题保持 `draft`、`lastReviewed=null`，自动化不等同人工学科审核。
 

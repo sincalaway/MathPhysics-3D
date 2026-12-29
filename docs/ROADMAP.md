@@ -22,7 +22,24 @@
 
 概念来源：[K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines)、[Mathematics LibreTexts · Tangents to the Circle §7.3](https://math.libretexts.org/Bookshelves/Geometry/Elementary_College_Geometry_(Africk)/07%3A_Regular_Polygons_and_Circles/7.03%3A_Tangents_to_the_Circle)、[CK-12 FlexBooks · Tangent Lines](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/9.2/primary/lesson/tangent-lines-bsc-geom/)，仅用于数学关系与证明方法核对，不用于推定中国教材映射。
 
-本地验收：本专题模型/动画/数据定向回归 **56/56**（模型与动画单测 **12/12**）；完整 Vitest **393 文件、2355/2355**；专题 Chromium **3/3**。根路径 Production 预览全站 Chromium **872/876**（4 workers）；另外 4 个非本专题失败用例在单 worker 下复测 **4/4**。严格 TypeScript、**203** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **283** 个文件、**5,348,882 B**；专属动画块 **7,646 B**。保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。Production 发布与归档待完成。
+本地验收：本专题模型/动画/数据定向回归 **56/56**（模型与动画单测 **12/12**）；完整 Vitest **393 文件、2355/2355**；专题 Chromium **3/3**。根路径 Production 预览全站 Chromium **872/876**（4 workers）；另外 4 个非本专题失败用例在单 worker 下复测 **4/4**。严格 TypeScript、**203** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **283** 个文件、**5,348,882 B**；专属动画块 **7,646 B**。保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与归档**：专题源码提交 `cd15de4` 随公式修复构建提交 `694ee777523bf3b328fe9f1c352c143b7da2b3c1` 一并发布。Cloudflare Pages 部署 `be982f02-9c1b-4450-8716-a4a0ddf9af07` 为 Production/main、来源 `694ee77`；正式域与[部署别名](https://be982f02.mathphysics-3d.pages.dev/#/topic/junior-circle-tangent-segments-equal)专题 Chromium 各 **3/3**。构建归档和逐项资源验证见下节；仍保留历史全站 E2E **872/876** 与四项复测 **4/4** 的原始结果。
+
+## 基础公式显示修复与 Production 归档（2026-12-28）
+
+长公式容器改为局部横向滚动，详情公式可键盘聚焦；修正混联电路、胡克定律、两骰点数和首次正面几何分布的 LaTeX 字符串转义，更新 **203** 条结构化主题索引。本地完整 Vitest **393 文件、2357/2357**；根路径生产预览公式专项 **1/1**，既有 `next-content.pw.ts` **9/9**；严格 TypeScript、根路径 Production 构建和主题索引检查通过。
+
+源码提交 `694ee777523bf3b328fe9f1c352c143b7da2b3c1` 已推送公开 `main`；Cloudflare Pages 部署 `be982f02-9c1b-4450-8716-a4a0ddf9af07` 为 Production/main、来源 `694ee77`，上传 **213** 个新文件并复用 **70** 个。正式域 https://mathphysics-3d.pages.dev 与[部署别名](https://be982f02.mathphysics-3d.pages.dev)的公式 Chromium 专项各 **5/5 项检查通过**；两域各 **283/283** 个构建文件通过 Playwright API 请求校验，共 **566/566** 响应 HTTP 200，字节数和 SHA-256 与本地一致、无重试。
+
+根路径 `dist` 含 **283** 文件、**5,349,352 B**。ZIP `/workspace/mathphysics-3d-formula-fix-root-694ee77.zip` 为 **2,187,636 B**，与 `dist` 逐文件一致，SHA-256 `6fa49bf8c1701afb1f335a19e92e72458777e3d47ae3949f20f91d2a3e2a3395`；ZIP 仅用于归档，发布内容是 `dist`。
+
+| 关键资源 | SHA-256（本地及两域一致） |
+| --- | --- |
+| `index.html` | `5dcb02e4f47e5ed4b4b69674486fcb29ec7005f0c6c597a1b74b23ebf3552eed` |
+| `assets/index-pR9D4zaP.js` | `8b159f87bd1566bc8c2ee6b811a5d16700489b280e76af3eeeca5d281b0e905e` |
+| `assets/index-Bj8IQ6VO.css` | `dc91ca4e76032b8c2df23cb5ae1eb8ecbecc525c2a208db5602fae66e1a6df48` |
+| `assets/TopicPage-Pc4b3x66.js` | `c799b395f88d22d927b6af7ab76c52b9b263300069ae093d33599ef1b9897450` |
 
 ## 初中数学：垂径定理——圆心垂线平分弦（2026-12-21）
 
