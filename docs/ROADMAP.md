@@ -1,3 +1,21 @@
+## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
+
+新增草稿专题 `senior-two-point-charge-electric-potential-superposition`，只研究真空中同一直线上两个固定点电荷与严格位于其间的场点 P，取 `V(∞)=0`：`V₁=kₑq₁/r₁`、`V₂=kₑq₂/r₂`、`V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`。电势为带符号标量；零总电势只表示代数抵消，不推定电场为零。默认 `q₁=+2 μC、q₂=−1 μC、r₁=20 cm、r₂=40 cm`，得 `V₁≈89875.52 V、V₂≈−22468.88 V、V≈67406.64 V`。范围不含电场矢量、连续电荷、介质、源外场点、试探电荷、电势能或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。来源：[OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential) 和 [《College Physics 2e》第 19 章总结](https://openstax.org/books/college-physics-2e/pages/19-section-summary)。
+
+本地验收：完整 Vitest **408 文件、2,462/2,462**；专题 Chromium **4/4**。全站根路径 Production 预览 Playwright 首轮 **867/905**（8 workers），38 个失败项单 worker 复测 **38/38**，累计 905 项均至少通过一次。严格 TypeScript、**210** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。`dist` 共 **292** 个文件、**5,443,355 B**。
+
+**Production 与归档**：源码提交 `405f06afc083ae8e06830b26e257a56b0ec79ef7` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b` 确认为 Production/main、来源 `405f06a`；Wrangler 上传 **220** 个新文件、复用 **72** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)与[部署别名专题页](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)的专题 Chromium 各 **4/4**，覆盖默认读数、异号等量抵消、三阶段及 320px 键盘横向查看。两域全部 **292** 个构建文件共 **584/584** 次 GET 均 HTTP 200，响应字节数和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-two-point-charge-electric-potential-superposition-root-2026-12-31.zip` 含 **292** 个文件、未压缩 **5,443,355 B**，逐文件匹配 `dist`；压缩后 **2,218,321 B**，SHA-256 `765886f85cd943304ef12292aa603d7dd62b4d4d1af3189b77dca8e5defc368f`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `05fde05a3b749a7349f91139a94fc6885b8cff292412c53fe12f26d5876b4025` |
+| `assets/index-B5ZMEDeL.js` | 608,530 B | `1e60ebb2a7163a0927abd566a97109b09e17a88975bf9c972fff918ec2929b13` |
+| `assets/index-CTDT3aXM.css` | 199,490 B | `2604e45d4942bcb5ba1fc1d747295f2744a06f36962c1f6d92733200e7876b2c` |
+| `assets/TopicPage-BQVjogBa.js` | 92,855 B | `c8d11eb2ab3f1026f2153c48af74378936a80fc035edc1130a4eb37b44175556` |
+| `assets/SeniorTwoPointChargeElectricPotentialSuperpositionAnimation-D_078Zn9.js` | 6,521 B | `52d65d04af9f3f5d615eeb81e29b759453f3968dcad3eb8a990fe846e5f99482` |
+
 ## 基础公式显示：算术平均数 x̄（2026-12-31）
 
 将变量说明中的 `\bar{x}` 接入按需加载的行内 KaTeX 渲染，并调整窄屏变量说明列为可收缩、自动换行布局；主公式与定义符号均断言存在 KaTeX 上横线。本批仅修复符号显示与排版，不改均值计算逻辑。

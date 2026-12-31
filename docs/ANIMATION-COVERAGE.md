@@ -1,6 +1,8 @@
 ## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
 新增 `senior-two-point-charge-electric-potential-superposition-2d` 专属懒加载 SVG 三阶段讲解：先定位 q₁、q₂ 与两者之间的 P 及 r₁/r₂，再分别显示 `V₁=kₑq₁/r₁` 和 `V₂=kₑq₂/r₂`，最后展示 `V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`。控件为 `q₁、q₂=−5…+5 μC`（步长 1 μC）、`r₁、r₂=10…60 cm`（步长 10 cm），默认 `+2 μC、−1 μC、20 cm、40 cm`。电势是带符号标量，动画不画方向箭头；零总电势显示为标量抵消，不推定电场为零。SVG 动态具名替代文本包含当前电荷、距离、电势读数和无穷远零点约定；舞台可聚焦并支持窄屏内部横向滚动和方向键。范围只含真空中两个固定点电荷及二者之间的观察点，不含电场矢量、试探电荷、电势能、介质或连续电荷；主题保持 `draft`、`lastReviewed=null`。
 
+本地专题 Chromium **4/4**；全量 Vitest **408 文件、2,462/2,462**；全站 Playwright 首轮 **867/905**，38 个失败项单 worker 复测 **38/38**。Cloudflare Pages Production/main 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b`、来源 `405f06a`；正式域和[部署别名](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)专题 Chromium 各 **4/4**，包括带符号读数、抵消、阶段和 320px 键盘滚动。两域全部 292 个构建文件共 **584/584** 次 GET 的状态、大小与 SHA-256 一致。专属动画 chunk **6,521 B**，SHA-256 `52d65d04af9f3f5d615eeb81e29b759453f3968dcad3eb8a990fe846e5f99482`；源码与 ZIP 记录见 `ROADMAP.md`。
+
 ## 平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 新增 `junior-parallelogram-opposite-sides` 专属懒加载 SVG。三阶段依次显示定义中的两组平行边、辅助对角线 BD 和两组内错角/公共边、ASA 全等及对应边相等。参数只改变非退化示意平行四边形；公式和两组边长由纯模型同步计算。SVG 具有动态具名替代文本，舞台可聚焦，窄屏在舞台内部横向滚动并支持左右方向键；进度只切换讲解步骤，不表示时间。仅涵盖 `AB=CD、AD=BC` 的上述证明，不演示其他平行四边形性质。自动化验收不等同人工读屏或学科审核。
 

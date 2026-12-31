@@ -5,6 +5,10 @@
 
 仅讨论真空中同一直线上的两个固定点电荷，q₁ 在左、q₂ 在右，场点 P 严格位于两者之间，`r₁、r₂>0`，并取 `V(∞)=0`。两个带符号源电势分别为 `V₁=kₑq₁/r₁`、`V₂=kₑq₂/r₂`，总电势为标量代数和 `V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`；正负号不表示方向，零电势只表示抵消。默认 `q₁=+2 μC、q₂=−1 μC、r₁=20 cm、r₂=40 cm`，得 `V₁≈+89875.52 V、V₂≈−22468.88 V、V≈+67406.64 V`；有限控件为 `q₁、q₂=−5…+5 μC、r₁、r₂=10…60 cm`。不含电场矢量叠加、连续电荷、介质、两源外的观察点、试探电荷或电势能。公式、无穷远参考零点与标量叠加参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential) 和 [《College Physics 2e》第 19 章总结](https://openstax.org/books/college-physics-2e/pages/19-section-summary)。主题保持 `draft`、`lastReviewed=null`，课程模块映射与人工学科审核待完成。
 
+本地验收：完整 Vitest **408 文件、2,462/2,462**；专题 Chromium **4/4**；全站 Playwright 首轮 **867/905**，38 个失败项单 worker 复测 **38/38**，累计 905 项均至少通过一次。严格 TypeScript、**210** 条主题索引、`git diff --check` 和根路径 Production 构建通过。
+
+**Production 与归档**：源码提交 `405f06afc083ae8e06830b26e257a56b0ec79ef7` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main` 并核对远端一致。Cloudflare Pages `mathphysics-3d` 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b` 为 Production/main、来源 `405f06a`；正式域与[部署别名](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)的专题 Chromium 各 **4/4**。两域全部 **292** 个文件共 **584/584** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配 `dist`。ZIP `/workspace/mathphysics-3d-two-point-charge-electric-potential-superposition-root-2026-12-31.zip` 含 **292** 个文件、**2,218,321 B**，逐文件匹配 `dist`，SHA-256 `765886f85cd943304ef12292aa603d7dd62b4d4d1af3189b77dca8e5defc368f`；关键资源哈希见 `ROADMAP.md`。
+
 ## 高中物理：理想平行板间电场能量密度（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
