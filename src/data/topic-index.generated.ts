@@ -1947,6 +1947,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "点电荷的电势与电势能 电磁学 · 电势与电势能 高中（课程模块与教材版本待映射） 在真空中计算单个固定点电荷 Q 在距离 r 处产生的标量电势，并用试探电荷 q 求两电荷相互作用电势能。 V(r)=k_e\\frac{Q}{r},\\quad U=qV=k_e\\frac{Qq}{r},\\quad V(\\infty)=U(\\infty)=0,\\quad r>0 physics 普通高中物理（课程模块与教材版本待映射） Q 固定源电荷量（带符号） q 试探电荷量（带符号） r 源电荷与试探电荷之间的距离 V 源电荷在 r 处产生的电势（标量） U 两电荷系统的相互作用电势能 kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 电势 电势能 标量"
   },
   {
+    "id": "senior-two-point-charge-electric-potential-superposition",
+    "title": "同一直线上两个点电荷的标量电势叠加",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 电势与电势叠加",
+    "formulaLatex": "V(P)=V_1+V_2=k_e\\left(\\frac{q_1}{r_1}+\\frac{q_2}{r_2}\\right),\\quad V(\\infty)=0,\\quad r_1,r_2>0",
+    "summary": "在真空中计算同一直线上两个固定点电荷在两者之间场点产生的带符号标量电势，并将两项作代数相加。",
+    "animationType": "senior-two-point-charge-electric-potential-superposition-2d",
+    "searchText": "同一直线上两个点电荷的标量电势叠加 电磁学 · 电势与电势叠加 高中（课程模块与教材版本待映射） 在真空中计算同一直线上两个固定点电荷在两者之间场点产生的带符号标量电势，并将两项作代数相加。 V(P)=V_1+V_2=k_e\\left(\\frac{q_1}{r_1}+\\frac{q_2}{r_2}\\right),\\quad V(\\infty)=0,\\quad r_1,r_2>0 physics 普通高中物理（课程模块与教材版本待映射） q₁、q₂ 左、右两个固定源点电荷的带符号电荷量 r₁、r₂ 场点 P 到左、右源电荷的距离 V₁、V₂ 两个源电荷分别在 P 处产生的电势（带符号标量） V 场点 P 处的总电势（标量代数和） kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 电势 标量叠加 有符号代数和"
+  },
+  {
     "id": "senior-two-point-charge-electric-field-superposition",
     "title": "同一直线上两个点电荷的电场叠加",
     "subject": "physics",

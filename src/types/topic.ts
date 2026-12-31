@@ -188,6 +188,7 @@ export const AnimationTypeSchema = z.enum([
   'senior-coulombs-law-2d',
   'senior-point-charge-electric-field-2d',
   'senior-point-charge-electric-potential-energy-2d',
+  'senior-two-point-charge-electric-potential-superposition-2d',
   'senior-two-point-charge-electric-field-superposition-2d',
   'senior-rc-charging-2d',
   'senior-rc-discharging-2d',
