@@ -35,6 +35,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-ideal-transformer',
       'senior-ideal-rl-energizing',
       'senior-rc-charging',
+      'senior-parallel-plate-field-energy-density',
       'senior-rc-discharging',
       'senior-ideal-rl-discharging',
       'senior-ideal-lc-oscillation',

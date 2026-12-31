@@ -184,6 +184,7 @@ export const AnimationTypeSchema = z.enum([
   'senior-series-rlc-resonance-2d',
   'senior-critical-overdamped-series-rlc-response-2d',
   'senior-parallel-plate-capacitor-energy-2d',
+  'senior-parallel-plate-field-energy-density-2d',
   'senior-rc-charging-2d',
   'senior-rc-discharging-2d',
   'simple-harmonic-motion-2d',

@@ -1038,6 +1038,52 @@ const seniorParallelPlateCapacitorTopic: Topic = {
     { label:'OpenStax《University Physics Volume 2》§8.3 Energy Stored in a Capacitor',url:'https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor',note:'电容器储能公式。'},
   ], reviewStatus:'draft', lastReviewed:null,
 };
+const seniorParallelPlateFieldEnergyDensityTopic: Topic = {
+  id: 'senior-parallel-plate-field-energy-density',
+  title: '理想平行板间电场能量密度',
+  subject: 'physics', stage: 'senior', grade: '高中（课程模块与教材版本待映射）', chapter: '静电学 · 电场能量密度',
+  formulaLatex: String.raw`u_E=\frac{1}{2}\varepsilon_0 E^2,\quad E=\frac{V}{d},\quad U=u_EAd=\frac{1}{2}CV^2`,
+  summary: '由理想匀强电场的能量密度求平行板间总场能，并用电容储能式交叉核对。',
+  variables: [
+    { symbol:'A', name:'两极板的正对面积', unit:'m²' },
+    { symbol:'d', name:'板间距离', unit:'m' },
+    { symbol:'V', name:'两极板电势差（非负）', unit:'V' },
+    { symbol:'E', name:'板间匀强电场强度大小', unit:'V/m' },
+    { symbol:'u_E', name:'单位体积中的电场能量密度', unit:'J/m³' },
+    { symbol:'U', name:'板间电场总能量', unit:'J' },
+  ],
+  conditions: [
+    '两极板平行且正对，板间为真空，忽略边缘效应；采用均匀场近似，A>0、d>0，ε₀=8.8541878128×10⁻¹² F/m。',
+    '电势差 V≥0，E=V/d 表示场强大小；理想匀强场区域内 u_E 处处相同，板间体积为 Ad。',
+    '本专题只计算静态状态的场能 U=u_EAd；不把面积、间距或电压滑块解释为充放电过程或实际时间。',
+    '不扩展到介质、边缘场、非平行电极、漏电、击穿、寄生效应或 RC/其他电路暂态。',
+  ],
+  derivation: [
+    '理想平行板间电势差沿板间法向均匀变化，因此电场强度大小 E=V/d。',
+    '真空电场的能量密度为 u_E=½ε₀E²；在均匀场体积 Ad 中，总场能 U=u_EAd。',
+    '代入 E=V/d 得 U=½ε₀(V/d)²Ad=½(ε₀A/d)V²；由 C=ε₀A/d，得到 U=½CV²，作为总能量的独立核对式。',
+  ],
+  parameters: [
+    { key:'areaM2', label:'极板面积 A', min:.02, max:.2, step:.01, initial:.1, unit:'m²' },
+    { key:'separationMm', label:'板间距离 d', min:.5, max:5, step:.5, initial:1, unit:'mm' },
+    { key:'voltageV', label:'电势差 V', min:0, max:100, step:10, initial:10, unit:'V' },
+  ],
+  animationType:'senior-parallel-plate-field-energy-density-2d', difficulty:'基础',
+  examples: [{ prompt:'A=0.1 m²、d=1 mm、V=10 V，取 ε₀≈8.854×10⁻¹² F/m，求 E、u_E 和板间总能量 U。', answer:'E=10,000 V/m；u_E≈4.427×10⁻⁴ J/m³；U≈44.271 nJ', explanation:'E=V/d=10/0.001=10,000 V/m；u_E=½ε₀E²≈4.427×10⁻⁴ J/m³。板间体积 Ad=0.1×0.001=10⁻⁴ m³，所以 U=u_EAd≈4.427×10⁻⁸ J=44.271 nJ；代入 C=ε₀A/d 的 ½CV² 得到相同结果。' }],
+  exercises: [
+    { id:'senior-parallel-plate-field-energy-density-1', prompt:'A、d 不变，把 V 加倍，能量密度 u_E 变为原来的多少倍？', answer:'4', explanation:'E=V/d 因而加倍；u_E=½ε₀E² 随 E 的平方变化，所以变为 2²=4 倍。' },
+    { id:'senior-parallel-plate-field-energy-density-2', prompt:'d、V 不变，把正对面积 A 加倍，板间总场能 U 变为原来的多少倍？', answer:'2', explanation:'E 与 u_E 不变，场能占据体积 Ad 加倍，因此 U=u_EAd 加倍。' },
+    { id:'senior-parallel-plate-field-energy-density-3', prompt:'A、V 不变，把板间距离 d 加倍，板间总场能 U 变为原来的多少倍？', answer:'0.5', explanation:'固定 V 时 E=V/d 减半，u_E 降为四分之一；同时体积 Ad 加倍，故 U=u_EAd 降为原来的一半。' },
+  ],
+  relatedTopics: ['senior-parallel-plate-capacitor-energy'],
+  curriculumTags: ['静电场', '平行板', '电场能量', '能量密度', '真空匀强电场'],
+  textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+  sources: [...curriculumSources,
+    { label:'OpenStax《College Physics 2e》§19.5 Capacitors and Dielectrics', url:'https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics', note:'核对真空/空气理想平行板关系 C=ε₀A/d、E=V/d 及其介质区分；本条只使用真空模型。' },
+    { label:'OpenStax《University Physics Volume 2》§8.3 Energy Stored in a Capacitor', url:'https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor', note:'核对真空场能量密度 u_E=½ε₀E²、均匀平行板场体积 Ad，以及 U=u_EAd=½CV²。' },
+  ],
+  reviewStatus:'draft', lastReviewed:null,
+};
 const seniorMotionalEmfTopic: Topic = {
   id: 'senior-motional-emf', title: '滑动导体棒的动生电动势与楞次定律', subject: 'physics', stage: 'senior',
   grade: '高中（课程模块与教材版本待映射）', chapter: '电磁感应 · 动生电动势',
@@ -1779,6 +1825,8 @@ const fresnelSingleSlitDiffractionTopic: Topic = {
 };
 
 export const seniorPhysicsTopics: Topic[] = [...seniorPhysicsRecords, dampedHarmonicMotionTopic, simpleHarmonicMotionTopic, simpleHarmonicEnergyTopic, simplePendulumTopic, finitePendulumTopic, standingWaveStringTopic, magneticWireForceTopic, workEnergyTheoremTopic, linearForceWorkTopic, piecewiseForceWorkTopic, roughInclineWorkTopic, photoelectricEffectTopic, universalGravitationTopic, uniformMagneticFieldParticleTopic, seniorUniformFieldInductionTopic, seniorParallelPlateCapacitorTopic, seniorMotionalEmfTopic, seniorAcGeneratorTopic, seniorIdealTransformerTopic, seniorIdealRlEnergizingTopic, seniorRcChargingTopic].map((topic) => TopicSchema.parse(topic));
+
+seniorPhysicsTopics.push(TopicSchema.parse(seniorParallelPlateFieldEnergyDensityTopic));
 
 seniorPhysicsTopics.push(TopicSchema.parse(seniorRcDischargingTopic));
 

@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(204);
+    expect(topics).toHaveLength(205);
   });
 
   it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {
@@ -136,6 +136,25 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('专属懒加载 SVG');
     expect(cells[5]).toContain('不含不等式组、绝对值、含参和应用题解析');
+  });
+
+  it('平行板电场能量密度专题在登记表与主汇总表中保持独立范围', () => {
+    const topic = topics.find((item) => item.id === 'senior-parallel-plate-field-energy-density');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'physics', title: '理想平行板间电场能量密度', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'senior-parallel-plate-field-energy-density')).toEqual([
+      { id: 'senior-parallel-plate-field-energy-density', title: topic!.title, stage: '高中物理', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-parallel-plate-field-energy-density` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[0]).toBe('`senior-parallel-plate-field-energy-density`');
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('高中物理');
+    expect(cells[3]).toContain('u_E=½ε₀E²');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('静态均匀场 SVG');
+    expect(cells[5]).toContain('不含介质');
   });
 
   it('方程组消元专题在六列表主汇总表中明确唯一解边界与懒加载动画', () => {

@@ -3,6 +3,9 @@
 
 概念定义、正向对边性质和内错角—公共边—ASA 证明参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)。交互尺寸只供构造非退化图形，不影响定理适用性。本批不涉及逆命题、其他平行四边形性质、面积或其他四边形；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
 
+## 高中物理：理想平行板间电场能量密度（2026-12-31）
+对真空、忽略边缘效应的理想平行板，`C=ε₀A/d` 且 `E=V/d`。电场能量密度 `u_E=½ε₀E²`，板间体积为 `Ad`，所以 `U=u_EAd=½ε₀(V/d)²Ad=½(ε₀A/d)V²=½CV²`。单位分别为 `E: V/m`、`u_E: J/m³`、`Ad: m³`、`U: J`。默认 `A=0.1 m²、d=1 mm、V=10 V`，得到 `E=10,000 V/m`、`u_E≈4.4270939×10⁻⁴ J/m³`、`Ad=10⁻⁴ m³`、`U≈4.4270939×10⁻⁸ J`（`44.270939 nJ`）；另以 `½CV²` 交叉核对。`V=0` 时 `E、u_E、U` 均为零。来源：[OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)（平行板 `C` 与 `E` 关系），[OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)（场能密度和电容器能量）。只适用于真空理想匀强场；不扩展到介质、边缘场、击穿、漏电或电路暂态。主题仍为 `draft`、`lastReviewed=null`，教材映射与人工审核待完成。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
 

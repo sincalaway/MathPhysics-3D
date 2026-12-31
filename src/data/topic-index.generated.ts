@@ -2163,6 +2163,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "理想 RC 电路的电容充电 直流电路 · 电容器充电 高中（课程模块与教材版本待映射） 在固定正直流电源、单电阻和单电容的理想串联 RC 电路中，观察从零初始电荷开始的充电瞬态。 \\tau=RC,\\quad q=C\\varepsilon(1-e^{-t/\\tau}),\\quad V_C=\\varepsilon(1-e^{-t/\\tau}),\\quad I=\\frac{\\varepsilon}{R}e^{-t/\\tau},\\quad V_R=\\varepsilon e^{-t/\\tau},\\quad V_C+V_R=\\varepsilon physics 普通高中物理（课程模块与教材版本待映射） ε 固定正直流电源电动势 R 串联电阻 C 电容 τ 时间常数 RC t 接通后的物理时间 q、Vc、I、Vr 电容电荷、电压、电流和电阻电压 直流电路 电容器 RC 电路 时间常数 指数充电"
   },
   {
+    "id": "senior-parallel-plate-field-energy-density",
+    "title": "理想平行板间电场能量密度",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "静电学 · 电场能量密度",
+    "formulaLatex": "u_E=\\frac{1}{2}\\varepsilon_0 E^2,\\quad E=\\frac{V}{d},\\quad U=u_EAd=\\frac{1}{2}CV^2",
+    "summary": "由理想匀强电场的能量密度求平行板间总场能，并用电容储能式交叉核对。",
+    "animationType": "senior-parallel-plate-field-energy-density-2d",
+    "searchText": "理想平行板间电场能量密度 静电学 · 电场能量密度 高中（课程模块与教材版本待映射） 由理想匀强电场的能量密度求平行板间总场能，并用电容储能式交叉核对。 u_E=\\frac{1}{2}\\varepsilon_0 E^2,\\quad E=\\frac{V}{d},\\quad U=u_EAd=\\frac{1}{2}CV^2 physics 普通高中物理（课程模块与教材版本待映射） A 两极板的正对面积 d 板间距离 V 两极板电势差（非负） E 板间匀强电场强度大小 u_E 单位体积中的电场能量密度 U 板间电场总能量 静电场 平行板 电场能量 能量密度 真空匀强电场"
+  },
+  {
     "id": "senior-rc-discharging",
     "title": "理想 RC 电路的电容放电",
     "subject": "physics",

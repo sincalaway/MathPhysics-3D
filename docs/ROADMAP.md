@@ -15,6 +15,10 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 | `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
 | `assets/TopicPage-OdJIdhQd.js` | 91,364 B | `cd04adf560e6de5b6c8337a29a715375c17f89bb1f6258a03425ed13ce7290d8` |
 
+## 高中物理：理想平行板间电场能量密度（2026-12-31）
+
+新增独立草稿专题 `senior-parallel-plate-field-energy-density`，范围为真空理想平行板间均匀电场、忽略边缘效应；由 `E=V/d`、`u_E=½ε₀E²` 与 `U=u_EAd=½CV²` 串联电场强度、能量密度、板间体积和总场能。纯模型使用 SI 单位并以 `½CV²` 交叉核对；专属懒加载 SVG 随 `A、d、V` 控件同步显示数值，默认 `A=0.1 m²、d=1 mm、V=10 V`。不涵盖介质、边缘场、击穿、漏电或电路暂态。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics) 和 [OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)；主题保持 `draft`、`lastReviewed=null`。
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 
 新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。
