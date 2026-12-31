@@ -18,6 +18,10 @@
 
 本地验收：模型、主题与动画相关定向 Vitest **63/63**（5 个文件）；完整 Vitest **406 文件、2,446/2,446**；专题 Chromium **4/4**。根路径 Production 预览全站 Playwright 首轮 **900/901**；唯一失败的既有课程目录键盘用例独立复测 **1/1**，累计 **901 项均至少通过一次**。严格 TypeScript、**209** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **291** 个文件、**5,428,820 B**；专属动画 chunk `SeniorPointChargePotentialEnergyAnimation-CIYfINQ0.js` 为 **5,911 B**，SHA-256 `534e0289d2d7f7fbea76c434e9c9c8f9f003dea92aeb3bf47e3a8a9c83d64160`。
 
+**Production 与归档**：公开 `main` 源码提交 `bb63c700da353d82346291bae064be1cb53deffc` 已推送并核验远端一致。Cloudflare Pages `mathphysics-3d` 部署 `17643a39-f3b9-4baf-b408-d58515c12925` 确认为 Production/main、来源 `bb63c70`；Wrangler 上传 **218** 个文件、复用 **73** 个。正式域 [专题页](https://mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-potential-energy) 与[部署别名专题页](https://17643a39.mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-potential-energy) 的专题 Chromium 各 **4/4**；两域全部 **291** 个 `dist` 文件共 **582/582** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配，页面错误、失败请求和非 2xx 响应均为 **0**。
+
+ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-root-2026-12-31.zip` 含 **291** 个文件、未压缩 **5,428,820 B**，逐文件匹配 `dist`；压缩后 **2,214,037 B**，SHA-256 `5c90a6f9885d533a76ce6d72bf0b0dba43972a306dd61abfd6c27748af041b0b`。ZIP 仅作归档，发布内容为根路径 `dist`；关键资源哈希见 `ROADMAP.md`。
+
 ## 高中物理：库仑定律与两个点电荷（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

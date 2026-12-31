@@ -15,6 +15,24 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 | `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
 | `assets/TopicPage-OdJIdhQd.js` | 91,364 B | `cd04adf560e6de5b6c8337a29a715375c17f89bb1f6258a03425ed13ce7290d8` |
 
+## 高中物理：点电荷的电势与电势能（2026-12-31）
+
+新增草稿专题 `senior-point-charge-electric-potential-energy`，仅研究真空中一个固定源电荷 Q 与一个试探电荷 q，间距 `r>0`，并取 `V(∞)=U(∞)=0`：`V(r)=kₑQ/r`、`U=qV=kₑQq/r`。V 的符号由 Q 决定且不依赖 q；U 的符号由 Qq 决定，q=0 时 V 不变而 U=0。默认 `Q=+2 μC、q=+1 μC、r=30 cm` 得 `V≈59,917.011949 V、U≈0.059917012 J`；控件范围 `Q、q=−5…+5 μC、r=10…60 cm`。范围不含多源叠加、介质或运动过程；主题保持 `draft`、`lastReviewed=null`，课程模块映射与人工学科审核待完成。来源：[OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential)、[《College Physics 2e》§19.3](https://openstax.org/books/college-physics-2e/pages/19-3-electric-potential-due-to-a-point-charge) 和 [§19.1](https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference)。
+
+本地验收：模型、主题与动画相关定向 Vitest **63/63**（5 个文件）；完整 Vitest **406 文件、2,446/2,446**；专题 Chromium **4/4**。根路径 Production 预览全站 Playwright 首轮 **900/901**；唯一失败的既有课程目录键盘用例独立复测 **1/1**，累计 **901 项均至少通过一次**。严格 TypeScript、**209** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。Production 构建保留既有约 **891.51 kB** 的 `CuboidVolumeAnimation` chunk 警告。`dist` 共 **291** 个文件、**5,428,820 B**；专属动画 chunk `SeniorPointChargePotentialEnergyAnimation-CIYfINQ0.js` 为 **5,911 B**，SHA-256 `534e0289d2d7f7fbea76c434e9c9c8f9f003dea92aeb3bf47e3a8a9c83d64160`。
+
+**Production 与归档**：公开仓库 `sincalaway/MathPhysics-3D` 的 `main` 已推送并核对源码提交 `bb63c700da353d82346291bae064be1cb53deffc`。Cloudflare Pages `mathphysics-3d` 部署 `17643a39-f3b9-4baf-b408-d58515c12925` 确认为 Production/main、来源 `bb63c70`；Wrangler 上传 **218** 个文件、复用 **73** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-potential-energy)与[部署别名专题页](https://17643a39.mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-potential-energy)的专题 Chromium 各 **4/4**；两域全部 **291** 个构建文件共 **582/582** 次 HTTP 200，字节数和 SHA-256 逐项与本地一致，页面错误、失败请求及非 2xx 响应均为 **0**。
+
+ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-root-2026-12-31.zip` 含 **291** 个文件、未压缩 **5,428,820 B**，逐文件匹配 `dist`；压缩后 **2,214,037 B**，SHA-256 `5c90a6f9885d533a76ce6d72bf0b0dba43972a306dd61abfd6c27748af041b0b`。ZIP 仅作归档，实际发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `60ed1e46f4147e2242bcd2711649f960992f9316d6b45ef3d58b35f2c060d9d9` |
+| `assets/index-gjxDlxzD.js` | 606,932 B | `cc344326ee73cd782df979046965ad6a084268d0278cefdbd82d5e147f5e4ebe` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/TopicPage-DNh1gI6y.js` | 92,578 B | `1a3a8d6a3daaf4d91ef6698a3dfeb4a007e38f5e62520f1093f6f99b6986f959` |
+| `assets/SeniorPointChargePotentialEnergyAnimation-CIYfINQ0.js` | 5,911 B | `534e0289d2d7f7fbea76c434e9c9c8f9f003dea92aeb3bf47e3a8a9c83d64160` |
+
 ## 高中物理：同一直线上两个点电荷的电场叠加（2026-12-31）
 
 新增草稿专题 `senior-two-point-charge-electric-field-superposition`，仅研究真空中同一直线上的两静止点电荷，q₁ 在左、q₂ 在右，场点 P 严格位于两者之间；从 q₁ 指向 q₂ 取 +x。以 `E₁ₓ=kₑq₁/r₁²`、`E₂ₓ=−kₑq₂/r₂²` 和 `Eₓ=E₁ₓ+E₂ₓ` 进行带符号叠加，结果正向右、负向左、零合场方向无定义。默认 `+2 μC、+1 μC、20 cm、40 cm` 得 `Eₓ≈393205.39 N/C` 向右；等量同号且等距抵消，等量异号且等距两贡献同向。控件范围为电荷 `−5…+5 μC`（步长 1 μC）、距离 `10…60 cm`（步长 10 cm），先换算至 SI；不扩展到两源外场点、二维/三维分量、连续电荷、介质或运动电荷。参考 [OpenStax《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field) 与 [《College Physics 2e》§18.5](https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges)。主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。

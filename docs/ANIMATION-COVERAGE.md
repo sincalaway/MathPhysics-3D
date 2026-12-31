@@ -36,6 +36,8 @@
 
 本地验收：模型、主题与动画相关定向 Vitest **63/63**（5 个文件）；完整 Vitest **406 文件、2,446/2,446**；专题 Chromium **4/4**。根路径 Production 预览全站 Playwright 首轮 **900/901**；唯一失败的既有课程目录键盘用例独立复测 **1/1**，累计 **901 项均至少通过一次**。严格 TypeScript、**209** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。专属动画 chunk `SeniorPointChargePotentialEnergyAnimation-CIYfINQ0.js` 为 **5,911 B**，SHA-256 `534e0289d2d7f7fbea76c434e9c9c8f9f003dea92aeb3bf47e3a8a9c83d64160`；完整 `dist` 资源与双域核验见 `ROADMAP.md`。
 
+**Production 与归档**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `17643a39-f3b9-4baf-b408-d58515c12925`，来源 `bb63c70`。正式域与[部署别名](https://17643a39.mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-potential-energy)上的专题 Chromium 各 **4/4**；两域全部 **291** 个 `dist` 文件共 **582/582** 次 HTTP 200，字节数和 SHA-256 全部逐项匹配，页面错误与失败请求为 **0**。ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-root-2026-12-31.zip` 含 **291** 个文件、未压缩 **5,428,820 B**，压缩后 **2,214,037 B**，SHA-256 `5c90a6f9885d533a76ce6d72bf0b0dba43972a306dd61abfd6c27748af041b0b`；发布及完整资源哈希记录见 `ROADMAP.md`。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 新增 `junior-inscribed-central-angle` 专属懒加载 SVG：展示同圆 O、关于过 O 水平中心线对称的 A/B，以及位于 AB 优弧内部的 C；圆心角 θ 与所截小弧 AB 的关系驱动 `∠ACB=θ/2`。三阶段依次说明圆心角与小弧、圆周角截弧、两角关系；进度只切换讲解步骤，不表示时间。窄屏舞台允许内部横向滚动并由方向键查看，页面本身保持无横向溢出；主题保持 `draft`、`lastReviewed=null`，自动化不等同人工学科审核。
 
