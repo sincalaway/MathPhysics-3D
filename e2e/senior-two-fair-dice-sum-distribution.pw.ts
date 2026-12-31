@@ -63,6 +63,8 @@ test('320px 窄屏无页面级横溢出，动画舞台可聚焦并由方向键�
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto(topicUrl);
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(320);
+  const derivation = await page.locator('.derivation-card').evaluate((element) => ({ clientWidth: element.clientWidth, scrollWidth: element.scrollWidth }));
+  expect(derivation.scrollWidth).toBeLessThanOrEqual(derivation.clientWidth);
   const stage = page.getByRole('region', { name: /两枚公平六面骰点数和分布动画/ });
   await tabUntilFocused(page, stage);
   await expect(stage).toBeFocused();

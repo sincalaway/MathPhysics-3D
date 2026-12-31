@@ -1,3 +1,6 @@
+## 当前初中数学专题：平行四边形的对边相等：对角线与 ASA 全等证明
+`src/lib/juniorParallelogramOppositeSides.ts` 构造非退化平行四边形的顶点并计算两组对边长度；输入要求宽度、高度为正有限数，水平切变为有限数。`src/animations/JuniorParallelogramOppositeSidesAnimation.tsx` 由 `junior-parallelogram-opposite-sides` 经 `React.lazy` 独立加载，按三步展示两组平行边、BD 辅助线/内错角/公共边及 ASA 对应边结论；具名 SVG 与可聚焦窄屏舞台支持方向键内部滚动。`src/data/junior-math/junior-parallelogram-opposite-sides.topic.ts` 记录定义、推导、练习、来源和 `draft`/`lastReviewed=null`，并通过初中数学专题集合进入总目录。模型、动画、内容覆盖与 Chromium E2E 独立测试；范围只包括对边相等的 ASA 证明。
+
 ## 当前初中数学专题：锐角三角函数——直角三角形中的边比
 `src/lib/juniorAcuteAngleTrigonometry.ts` 独立计算所选锐角与斜边给定时的对边、邻边及 `sin`、`cos`、`tan`，拒绝非锐角、非正长度和非有限结果。`src/animations/JuniorAcuteAngleTrigonometryAnimation.tsx` 由 `junior-acute-angle-trigonometry` 在注册表中 `React.lazy` 加载，按三步显示三边相对所选角的命名、三个边比与固定角缩放时比例不变；首页入口、讲解进度、方向键滚动和窄屏舞台同步接入。`src/data/junior-math/topics.ts` 记录公式、条件、推导、练习、OpenStax 来源及 `draft`/`lastReviewed=null`；模型、动画、内容和 E2E 分别验证。范围仅限直角三角形内 `0°<θ<90°` 的三个边比，不含单位圆、反三角函数、一般三角形或解三角形。
 

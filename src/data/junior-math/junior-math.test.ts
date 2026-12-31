@@ -38,6 +38,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-inscribed-central-angle',
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
+      'junior-parallelogram-opposite-sides',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -65,6 +66,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-inscribed-central-angle',
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
+      'junior-parallelogram-opposite-sides',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -120,6 +122,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-quadratic-function': '1',
       'junior-number-line-addition': '-2.5',
       'junior-number-line-subtraction': '-2.5',
+      'junior-parallelogram-opposite-sides': '8',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',

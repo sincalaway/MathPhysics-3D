@@ -1,4 +1,5 @@
 import { TopicSchema, type Topic } from '../../types/topic';
+import { juniorParallelogramOppositeSidesTopic } from './junior-parallelogram-opposite-sides.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育数学课程标准（2022年版）》',
@@ -1098,6 +1099,7 @@ const juniorTopicRecords = [
     ],
     reviewStatus: 'draft', lastReviewed: null,
   },
+  juniorParallelogramOppositeSidesTopic,
 ] satisfies Topic[];
 
 export const juniorMathTopics: Topic[] = juniorTopicRecords.map((topic) => TopicSchema.parse(topic));

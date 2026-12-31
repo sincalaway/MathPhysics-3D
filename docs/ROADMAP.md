@@ -1,3 +1,9 @@
+## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
+
+新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。
+
+本地验收：完整 Vitest **395 文件、2370/2370**；全站根路径 Production 预览 Playwright **880/880**；平行四边形与骰子分布专项 **8/8**，其中骰子页 **320px** 无页面及推导卡横向溢出。严格 TypeScript、**204** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。Cloudflare Production、双域核验与归档记录将在发布后补录。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 
 新增 `junior-circle-tangent-radius-perpendicular`，严格限定为圆 O 在 T 点的切线 ℓ 满足 `OT⊥ℓ`、夹角 90°。几何模型取 `T=(r cosθ,r sinθ)`、`uℓ=(−sinθ,cosθ)` 并检查 `OT·uℓ=0`；交互范围 `r∈[3,6] cm`、`θ∈[30°,150°]`，默认 `r=5 cm、θ=60°`。专属懒加载 SVG 三阶段展示取切点、过 T 作切线并连半径、显示垂直和 90°。不扩展逆命题、两条切线段关系或其他圆性质。概念参考 [K12 LibreTexts · Tangent Lines](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.18%3A_Tangent_Lines) 与 [Texas Instruments Education · Geometry: Tangents to a Circle](https://education.ti.com/en/timathnspired/us/detail?id=781A8E99FD1843E19F448C7AF38667CA&sa=71A40A9FD9E84937B8C6A8A4B4195B58&t=6BE0FB24FE4348FD912CB3ADC4A038FB)，仅用于概念核对，不代表已完成中国教材映射。主题保持 `draft`、`lastReviewed=null`，人工学科审核与教材映射待完成。

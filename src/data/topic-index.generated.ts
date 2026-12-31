@@ -627,6 +627,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "圆外一点引两条切线：切线段相等 图形与几何 · 圆 · 切线性质 七至九年级（常见编排参考） 从同一圆外一点 P 引出的两条切线段 PA、PB 长度相等；通过对应的直角三角形全等逐步说明。 PA=PB,\\quad PA^2=OP^2-r^2 math 义务教育数学课程标准（2022年版）范围参照；具体教材版本、年级与单元待核对，不据此声称已审核教材映射 O 圆心 P 圆外一点，满足 OP>r A、B 从 P 引出的两条切线与圆的切点 r=OA=OB 同一圆的半径 δ=OP−r 中心线方向上 P 到圆周的间隙 PA、PB 从 P 到两个切点的切线段 图形与几何 圆 切线 半径 全等三角形"
   },
   {
+    "id": "junior-parallelogram-opposite-sides",
+    "title": "平行四边形的对边相等：对角线与 ASA 全等证明",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 四边形",
+    "formulaLatex": "AB=CD,\\quad AD=BC",
+    "summary": "在平行四边形 ABCD 中作对角线 BD，利用两组内错角和公共边 BD 按 ASA 证明 △ABD≅△CDB，再由对应边相等得到两组对边相等。",
+    "animationType": "junior-parallelogram-opposite-sides",
+    "searchText": "平行四边形的对边相等：对角线与 ASA 全等证明 图形与几何 · 四边形 七至九年级（常见编排参考） 在平行四边形 ABCD 中作对角线 BD，利用两组内错角和公共边 BD 按 ASA 证明 △ABD≅△CDB，再由对应边相等得到两组对边相等。 AB=CD,\\quad AD=BC math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ABCD 按顺序命名的平行四边形 AB∥CD、AD∥BC 平行四边形定义中的两组对边平行 BD 连接 B、D 的辅助对角线，也是两个三角形的公共边 AB、CD、AD、BC 平行四边形的四条边 图形与几何 四边形 平行四边形 全等三角形 ASA"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

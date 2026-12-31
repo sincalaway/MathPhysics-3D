@@ -107,10 +107,26 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     }
   });
 
+  it('平行四边形对边相等专题保留ASA证明边界和草稿状态', () => {
+    const topic = topics.find((entry) => entry.id === 'junior-parallelogram-opposite-sides');
+    expect(topic).toMatchObject({
+      title: '平行四边形的对边相等：对角线与 ASA 全等证明',
+      animationType: 'junior-parallelogram-opposite-sides',
+      stage: 'junior',
+      subject: 'math',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('AB=CD');
+    expect(topic?.derivation.join(' ')).toContain('ASA');
+    expect(topic?.sources.some((source) => source.url?.includes('5.09%3A_Parallelograms') ?? false)).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(203);
+    expect(topics).toHaveLength(204);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
-    expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(25);
+    expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(26);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(53);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(53);

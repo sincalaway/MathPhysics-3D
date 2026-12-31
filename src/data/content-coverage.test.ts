@@ -28,7 +28,24 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(203);
+    expect(topics).toHaveLength(204);
+  });
+
+  it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {
+    const topic = topics.find((item) => item.id === 'junior-parallelogram-opposite-sides');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'junior-parallelogram-opposite-sides')).toEqual([
+      { id: 'junior-parallelogram-opposite-sides', title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-parallelogram-opposite-sides` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('AB=CD');
+    expect(cells[3]).toContain('ASA');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不含逆命题');
   });
 
   it('垂径定理专题在登记表与六列表主索引中各有一条一致的草稿记录', () => {

@@ -1,3 +1,8 @@
+## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
+平行四边形 ABCD 按定义满足 `AB∥CD`、`AD∥BC`。作对角线 BD，由 `AB∥CD` 得内错角 `∠ABD=∠CDB`，由 `AD∥BC` 得 `∠ADB=∠CBD`；且 `BD=DB` 为公共边。两组角及其夹边相等，故 `△ABD≅△CDB（ASA）`；对应关系 `A↔C、B↔D、D↔B` 给出 `AB=CD`、`AD=CB`。
+
+概念定义、正向对边性质和内错角—公共边—ASA 证明参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)。交互尺寸只供构造非退化图形，不影响定理适用性。本批不涉及逆命题、其他平行四边形性质、面积或其他四边形；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
 
