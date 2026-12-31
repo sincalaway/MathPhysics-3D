@@ -45,7 +45,7 @@ test('声波介质与频率参数按 v=fλ 更新，讲解进度不是传播时�
 
   await page.getByRole('button', { name: '空气' }).click();
   await expect(readout(page)).toContainText('0.343 m');
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('sound-wave-lesson-step')).toContainText('第 4 步');
 });
 

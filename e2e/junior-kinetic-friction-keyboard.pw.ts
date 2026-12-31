@@ -77,7 +77,7 @@ test('动摩擦讲解可用键盘播放暂停、到达末步并重置默认参�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const mass = page.getByRole('slider', { name: '滑动物体质量 m' });
   const coefficient = page.getByRole('slider', { name: '动摩擦因数 μₖ' });
   const directionGroup = page.getByRole('group', { name: '物体相对水平面的滑动方向' });

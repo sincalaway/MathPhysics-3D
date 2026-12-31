@@ -9,7 +9,7 @@ test('比例尺主题可从目录打开，比例含义、单位换算和动画�
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('29');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('30');
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-map-scale$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

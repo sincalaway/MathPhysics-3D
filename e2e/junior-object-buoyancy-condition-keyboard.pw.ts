@@ -21,7 +21,7 @@ test('320px 窄屏浮沉受力图可键盘横移，控件顺序与密度读数�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const fluidDensity = page.getByRole('slider', { name: '液体密度 ρ液' });
   const objectDensity = page.getByRole('slider', { name: '物体密度 ρ物' });
   const volume = page.getByRole('slider', { name: '完全浸没体积 V' });
@@ -58,7 +58,7 @@ test('浮沉讲解可键盘播放暂停、选择速度、推进步骤并重置�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const fluidDensity = page.getByRole('slider', { name: '液体密度 ρ液' });
   const objectDensity = page.getByRole('slider', { name: '物体密度 ρ物' });
   const volume = page.getByRole('slider', { name: '完全浸没体积 V' });

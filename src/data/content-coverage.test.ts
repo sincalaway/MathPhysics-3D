@@ -28,10 +28,28 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(212);
+    expect(topics).toHaveLength(213);
   });
 
-  it('三部分按比例分配在登记表与主汇总表中保持三项范围', () => {
+  it('长度单位换算专题在登记表与主汇总表中保持独立范围', () => {
+    const topic = topics.find((item) => item.id === 'primary-length-unit-conversion');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '长度单位换算：mm、cm、m、km', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe('10\\,\\mathrm{mm}=1\\,\\mathrm{cm},\\quad100\\,\\mathrm{cm}=1\\,\\mathrm{m},\\quad1000\\,\\mathrm{m}=1\\,\\mathrm{km}');
+    expect(detailedRows.filter((row) => row.id === 'primary-length-unit-conversion')).toEqual([
+      { id: 'primary-length-unit-conversion', title: topic!.title, stage: '小学数学长度主题参考；年级与教材版本待核对', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-length-unit-conversion` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('10 mm=1 cm');
+    expect(cells[3]).toContain('1000 m=1 km');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不涉及地图、面积、体积、速度');
+  });
+
+  it('三部分按比例分配专题在登记表与主汇总表中保持三项范围', () => {
     const topic = topics.find((item) => item.id === 'primary-three-part-ratio-allocation');
     expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '三部分按比例分配', reviewStatus: 'draft', lastReviewed: null });
     expect(detailedRows.filter((row) => row.id === 'primary-three-part-ratio-allocation')).toEqual([

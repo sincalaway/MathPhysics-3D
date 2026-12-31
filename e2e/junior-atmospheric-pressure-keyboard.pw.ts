@@ -20,7 +20,7 @@ test('大气压参数与液体选择按实际 Tab 顺序支持键盘操作并同
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const pressure = page.getByRole('slider', { name: '大气压强 p_atm' });
   const water = page.getByRole('button', { name: '水（等效比较）' });
   const mercury = page.getByRole('button', { name: '水银' });
@@ -77,7 +77,7 @@ test('键盘可控制大气压范围、讲解端点、液体切换及播放暂�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const pressure = page.getByRole('slider', { name: '大气压强 p_atm' });
   const water = page.getByRole('button', { name: '水（等效比较）' });
   const mercury = page.getByRole('button', { name: '水银' });

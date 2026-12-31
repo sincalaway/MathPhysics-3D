@@ -20,7 +20,7 @@ test('声强参数按实际 Tab 顺序支持键盘调整并同步计算读数', 
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const referenceLevel = page.getByRole('slider', { name: '1.00 m 参考声强级 β₁' });
   const distance = page.getByRole('slider', { name: '观察距离 r' });
   const readout = page.getByTestId('sound-intensity-readouts');
@@ -66,7 +66,7 @@ test('距离加倍的声强与分贝变化、讲解步骤、播放和重置支�
   const play = page.getByRole('button', { name: '播放动画' });
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const referenceLevel = page.getByRole('slider', { name: '1.00 m 参考声强级 β₁' });
   const distance = page.getByRole('slider', { name: '观察距离 r' });
   const readout = page.getByTestId('sound-intensity-readouts');

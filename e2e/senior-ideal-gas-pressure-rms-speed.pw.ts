@@ -33,7 +33,7 @@ test.describe('senior ideal gas pressure and rms speed', () => {
     await expect(stage).toHaveAttribute('data-pressure-kinetic-kpa', '249.433879');
     await page.getByRole('slider', { name: '体积 V' }).fill('20');
     await expect(stage).toHaveAttribute('data-pressure-kinetic-kpa', '124.716939');
-    await page.getByRole('slider', { name: '动画进度' }).fill('0.5');
+    await page.getByRole('slider', { name: '讲解进度' }).fill('0.5');
     await expect(stage).toHaveAttribute('data-active-molecule-x', '358.000');
     await expect(stage).toHaveAttribute('data-active-molecule-direction', '-1');
   });

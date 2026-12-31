@@ -45,7 +45,7 @@ test.describe('square pyramid circumsphere', () => {
   });
   test('实际比例的轴截面圆经过锥顶与对角线端点', async ({ page }) => {
     await openTopic(page);
-    await page.getByRole('slider', { name: '动画进度' }).fill('1');
+    await page.getByRole('slider', { name: '讲解进度' }).fill('1');
     const circle = await page.getByTestId('circumsphere-circle').evaluate((el) => ({ x: Number(el.getAttribute('cx')), y: Number(el.getAttribute('cy')), r: Number(el.getAttribute('r')) }));
     const points = await page.getByTestId('circumsphere-section-triangle').getAttribute('points');
     expect(points).not.toBeNull();
@@ -58,7 +58,7 @@ test.describe('square pyramid circumsphere', () => {
   });
   test('讲解进度分阶段显示、播放暂停和重置有效', async ({ page }) => {
     await openTopic(page);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     const circle = page.getByTestId('circumsphere-circle');
     const triangle = page.getByTestId('circumsphere-section-triangle');
     await progress.fill('0');
@@ -90,7 +90,7 @@ test.describe('square pyramid circumsphere', () => {
       await expect.poll(() => stage.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
       await page.keyboard.press('ArrowLeft');
       await expect.poll(() => stage.evaluate((element) => element.scrollLeft)).toBe(0);
-      const progress = page.getByRole('slider', { name: '动画进度' });
+      const progress = page.getByRole('slider', { name: '讲解进度' });
       await progress.focus(); await page.keyboard.press('End');
       await expect(progress).toHaveValue('1');
     }

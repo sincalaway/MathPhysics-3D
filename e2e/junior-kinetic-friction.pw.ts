@@ -46,7 +46,7 @@ test('展示 N=mg 与近似 fₖ=μₖN，参数和相对滑动方向联动', as
   await parameter(page, '动摩擦因数 μₖ').fill('0.5');
   await expect(readout(page)).toContainText('39.2 N');
   await expect(readout(page)).toContainText('19.6 N');
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('kinetic-friction-step')).toContainText('讲解步骤 5/5');
 });
 

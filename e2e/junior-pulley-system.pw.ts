@@ -62,7 +62,7 @@ test('显示理想力距功关系，所有预设绳段数都对应正确力值�
   await expect(readout(page)).toContainText('16 N');
   await expect(readout(page)).toContainText('3 m（向上）');
   await expect(readout(page)).toContainText('48 J');
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('pulley-system-step')).toContainText('讲解步骤 5/5');
   await expect(page.getByTestId('pulley-system-step')).toContainText('100% 只属于无损模型');
 });

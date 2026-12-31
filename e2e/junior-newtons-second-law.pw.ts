@@ -59,7 +59,7 @@ test('合外力决定加速度方向，固定合力下质量增大使加速度�
   await expect(readout(page)).toContainText('0 m/s² · 无水平加速度');
   await expect(page.getByTestId('second-law-status')).toContainText('物体不一定静止');
   await expect(page.getByTestId('second-law-acceleration')).toHaveCount(0);
-  await parameter(page, '动画进度').press('End');
+  await parameter(page, '讲解进度').press('End');
   await expect(page.getByTestId('second-law-step')).toContainText('讲解步骤 4/4');
 });
 

@@ -23,7 +23,7 @@ test.describe('senior ideal gas state equation', () => {
   test('进度插值与温度/体积参数实时更新理想气体压强', async ({ page }) => {
     await page.goto(topicUrl);
     const stage = page.getByTestId('ideal-gas-stage');
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await progress.fill('0.5');
     await expect(stage).toHaveAttribute('data-current-temperature-k', '375.000');
     await expect(stage).toHaveAttribute('data-current-volume-l', '12.500');

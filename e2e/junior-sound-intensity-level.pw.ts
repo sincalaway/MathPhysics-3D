@@ -40,7 +40,7 @@ test('球面扩散使距离加倍时声强变为四分之一且声强级约降 6
   await expect(readout(page)).toContainText('2.50 × 10⁻⁷ W/m²');
   await expect(readout(page)).toContainText('53.98 dB');
 
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('sound-intensity-lesson-step')).toContainText('第 4 步');
 });
 

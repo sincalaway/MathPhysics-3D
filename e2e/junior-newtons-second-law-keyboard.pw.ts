@@ -21,7 +21,7 @@ test('320px 窄屏示意区可键盘横移，焦点顺序与力、质量滑块�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const mass = page.getByRole('slider', { name: '质量 m' });
   const forceRight = page.getByRole('slider', { name: '向右水平外力 F_R' });
   const forceLeft = page.getByRole('slider', { name: '向左水平外力 F_L' });
@@ -62,7 +62,7 @@ test('牛顿第二定律讲解可键盘播放、暂停、调整并重置默认�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const mass = page.getByRole('slider', { name: '质量 m' });
   const forceRight = page.getByRole('slider', { name: '向右水平外力 F_R' });
   const forceLeft = page.getByRole('slider', { name: '向左水平外力 F_L' });

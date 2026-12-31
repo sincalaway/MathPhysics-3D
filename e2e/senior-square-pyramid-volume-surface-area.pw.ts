@@ -69,7 +69,7 @@ test.describe('senior square pyramid volume and surface area', () => {
   test('进度 0/50/100 按相似比显示 p³ 体积', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openTopic(page);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     const current = page.getByTestId('square-pyramid-current');
     const currentVolume = page.getByTestId('square-pyramid-current-volume');
 
@@ -93,7 +93,7 @@ test.describe('senior square pyramid volume and surface area', () => {
     await openTopic(page);
     const side = page.getByRole('slider', { name: '底面边长 a' });
     const height = page.getByRole('slider', { name: '垂直高 h' });
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await side.focus();
     await page.keyboard.press('End');
     await height.focus();
@@ -131,7 +131,7 @@ test.describe('senior square pyramid volume and surface area', () => {
       await page.keyboard.press('ArrowLeft');
       await expect.poll(() => stage.evaluate((element) => element.scrollLeft)).toBe(0);
 
-      const progress = page.getByRole('slider', { name: '动画进度' });
+      const progress = page.getByRole('slider', { name: '讲解进度' });
       await progress.focus();
       await page.keyboard.press('End');
       await expect(progress).toHaveValue('1');

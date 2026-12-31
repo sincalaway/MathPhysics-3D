@@ -22,7 +22,7 @@ test('320px 窄屏滑轮组示意区可键盘横移，控件顺序及绳段参�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const weight = page.getByRole('slider', { name: '负载重力 G' });
   const height = page.getByRole('slider', { name: '负载上升高度 h' });
   const strandGroup = page.getByRole('group', { name: '承重绳段数 N' });
@@ -72,7 +72,7 @@ test('滑轮组讲解可键盘播放暂停、选择偶数绳段并恢复默认�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const weight = page.getByRole('slider', { name: '负载重力 G' });
   const height = page.getByRole('slider', { name: '负载上升高度 h' });
   const strandGroup = page.getByRole('group', { name: '承重绳段数 N' });

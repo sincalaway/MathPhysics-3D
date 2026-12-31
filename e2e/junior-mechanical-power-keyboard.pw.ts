@@ -24,7 +24,7 @@ test('320px 窄屏中机械功率控件按 Tab 顺序可达，键盘调节三参
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const force = page.getByRole('slider', { name: '恒力大小 F' });
   const displacement = page.getByRole('slider', { name: '直线位移大小 s' });
   const duration = page.getByRole('slider', { name: '时间间隔 Δt' });
@@ -63,7 +63,7 @@ test('机械功率讲解支持键盘播放、暂停和重置并恢复参数、�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const force = page.getByRole('slider', { name: '恒力大小 F' });
   const displacement = page.getByRole('slider', { name: '直线位移大小 s' });
   const duration = page.getByRole('slider', { name: '时间间隔 Δt' });

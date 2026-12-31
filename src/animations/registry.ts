@@ -53,6 +53,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'ratio-meaning-2d': lazy(() => import('./RatioMeaningAnimation')),
   'proportion-2d': lazy(() => import('./ProportionAnimation')),
   'map-scale-2d': lazy(() => import('./MapScaleAnimation')),
+  'primary-length-unit-conversion-2d': lazy(() => import('./PrimaryLengthUnitConversionAnimation')),
   'ratio-allocation-2d': lazy(() => import('./RatioAllocationAnimation')),
   'three-part-ratio-allocation-2d': lazy(() => import('./ThreePartRatioAllocationAnimation')),
   'percent-meaning-2d': lazy(() => import('./PercentMeaningAnimation')),

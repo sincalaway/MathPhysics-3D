@@ -20,7 +20,7 @@ test('电压、电阻和时间滑块按 Tab 顺序可键盘调整并联动电功
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const voltage = page.getByRole('slider', { name: '电阻两端电压 U' });
   const resistance = page.getByRole('slider', { name: '恒定电阻 R' });
   const duration = page.getByRole('slider', { name: '持续时间 Δt' });
@@ -66,7 +66,7 @@ test('讲解进度、播放暂停和重置支持键盘操作并恢复默认读�
   const play = page.getByRole('button', { name: '播放动画' });
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const voltage = page.getByRole('slider', { name: '电阻两端电压 U' });
   const resistance = page.getByRole('slider', { name: '恒定电阻 R' });
   const duration = page.getByRole('slider', { name: '持续时间 Δt' });

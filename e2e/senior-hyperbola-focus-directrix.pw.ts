@@ -3,7 +3,7 @@ import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-hyperbola-focus-directrix-eccentricity';
 const readout = (page: Page) => page.locator('.hyperbola-focus-directrix-readout');
-const progress = (page: Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: Page) => page.getByRole('slider', { name: '讲解进度' });
 const eccentricity = (page: Page) => page.getByRole('slider', { name: '离心率 e' });
 
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {

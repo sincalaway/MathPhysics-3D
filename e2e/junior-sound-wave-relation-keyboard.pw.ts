@@ -20,7 +20,7 @@ test('声波关系控件按实际 Tab 顺序支持键盘切介质与调频并同
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const air = page.getByRole('button', { name: '空气' });
   const freshwater = page.getByRole('button', { name: '淡水' });
   const frequency = page.getByRole('slider', { name: '声源频率 f' });
@@ -67,7 +67,7 @@ test('频率范围端点、讲解步骤、播放暂停和重置均支持键盘�
   const play = page.getByRole('button', { name: '播放动画' });
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const air = page.getByRole('button', { name: '空气' });
   const freshwater = page.getByRole('button', { name: '淡水' });
   const frequency = page.getByRole('slider', { name: '声源频率 f' });

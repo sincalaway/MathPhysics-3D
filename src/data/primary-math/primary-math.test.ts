@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十九条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -47,10 +47,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-map-scale',
       'primary-ratio-allocation',
       'primary-three-part-ratio-allocation',
+      'primary-length-unit-conversion',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(29);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(29);
+    expect(primaryMathTopics).toHaveLength(30);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(30);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -92,6 +93,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-decimal-integer-division': '0.18',
       'primary-proportion-solving': '10',
       'primary-map-scale': '500',
+      'primary-length-unit-conversion': '350',
       'primary-ratio-allocation': '30',
       'primary-three-part-ratio-allocation': '60',
       'uniform-motion': '36',

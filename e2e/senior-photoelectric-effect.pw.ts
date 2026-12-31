@@ -34,7 +34,7 @@ test('窄屏可横向滚动、讲解进度和练习可达', async ({ page }) => 
   await s.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => s.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-  await page.getByRole('slider', { name: '动画进度' }).fill('0.4');
+  await page.getByRole('slider', { name: '讲解进度' }).fill('0.4');
   await expect(s).toHaveAttribute('data-progress', '0.400');
   await expect(page.getByRole('textbox', { name: '练习答案' }).first()).toBeVisible();
 });

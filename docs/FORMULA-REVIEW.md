@@ -3,6 +3,11 @@
 
 概念定义、正向对边性质和内错角—公共边—ASA 证明参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)。交互尺寸只供构造非退化图形，不影响定理适用性。本批不涉及逆命题、其他平行四边形性质、面积或其他四边形；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
 
+## 小学数学：长度单位换算：mm、cm、m、km（2026-12-31）
+长度是同一个量，改变单位只改变数值表示。相邻关系为 `10 mm=1 cm`、`100 cm=1 m`、`1000 m=1 km`；因此输入值乘以该单位对应的微米整数尺度，再除以目标单位的微米整数尺度，即可得到双向或跨级等值结果。例如 `123 mm=12.3 cm=0.123 m=0.000123 km`，`2 km=2000 m=200000 cm=2000000 mm`。示例输入限制为 1–1000 的整数，仅用于交互；本专题不扩展到面积、体积、速度、地图或混合单位。
+
+单位关系依据 [NIST SI Units of Length](https://www.nist.gov/pml/owm/si-units-length) 与 [BIPM SI prefixes](https://www.bipm.org/en/measurement-units/si-prefixes)：milli 为 `10⁻³`、centi 为 `10⁻²`、kilo 为 `10³`。定点微米模型避免浮点误差；专题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
+
 ## 高中物理：理想平行板间电场能量密度（2026-12-31）
 对真空、忽略边缘效应的理想平行板，`C=ε₀A/d` 且 `E=V/d`。电场能量密度 `u_E=½ε₀E²`，板间体积为 `Ad`，所以 `U=u_EAd=½ε₀(V/d)²Ad=½(ε₀A/d)V²=½CV²`。单位分别为 `E: V/m`、`u_E: J/m³`、`Ad: m³`、`U: J`。默认 `A=0.1 m²、d=1 mm、V=10 V`，得到 `E=10,000 V/m`、`u_E≈4.4270939×10⁻⁴ J/m³`、`Ad=10⁻⁴ m³`、`U≈4.4270939×10⁻⁸ J`（`44.270939 nJ`）；另以 `½CV²` 交叉核对。`V=0` 时 `E、u_E、U` 均为零。来源：[OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)（平行板 `C` 与 `E` 关系），[OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)（场能密度和电容器能量）。只适用于真空理想匀强场；不扩展到介质、边缘场、击穿、漏电或电路暂态。主题仍为 `draft`、`lastReviewed=null`，教材映射与人工审核待完成。
 

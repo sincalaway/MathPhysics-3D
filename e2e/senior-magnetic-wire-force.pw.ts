@@ -28,7 +28,7 @@ test('键盘可操作播放与响应式不溢出', async ({ page }) => {
   await expect(stage).toBeFocused();
   const dimensions = await stage.evaluate((element) => ({ clientWidth: element.clientWidth, scrollWidth: element.scrollWidth }));
   expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   await progress.focus(); await page.keyboard.press('ArrowRight');
   await expect(progress).toHaveValue('0.01');
   await expect(stage).toHaveAttribute('data-explanation-stage', 'vectors');

@@ -3,7 +3,7 @@ import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-parabola-tangent-equation';
 const readout = (page: Page) => page.getByTestId('parabola-tangent-readout');
-const progress = (page: Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: Page) => page.getByRole('slider', { name: '讲解进度' });
 const pParameter = (page: Page) => page.getByRole('slider', { name: '顶点到焦点距离 p' });
 
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {

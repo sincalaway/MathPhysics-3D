@@ -39,7 +39,7 @@ test('默认模型显示定滑轮不省力、等量反向位移及相等的理�
   await expect(page.getByRole('img', { name: /固定滑轮将向下的施力方向改为负载向上运动，但不省力.*绳端向下移动 0.5 米/ })).toBeVisible();
   await expect(page.getByText(/定滑轮只改变施力方向，不省力也不省距离/)).toBeVisible();
 
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('fixed-pulley-step')).toContainText('讲解步骤 4/4');
   await expect(page.getByTestId('fixed-pulley-step')).toContainText('100% 只属于理想模型');
 

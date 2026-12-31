@@ -82,7 +82,7 @@ test.describe('square pyramid insphere', () => {
 
   test('实际比例轴截面验证底边截距与内切圆对三边相切', async ({ page }) => {
     await openTopic(page);
-    await page.getByRole('slider', { name: '动画进度' }).fill('1');
+    await page.getByRole('slider', { name: '讲解进度' }).fill('1');
 
     const triangle = parsePointPair(await page.getByTestId('insphere-section-triangle').getAttribute('points'));
     expect(triangle).toHaveLength(3);
@@ -115,7 +115,7 @@ test.describe('square pyramid insphere', () => {
 
   test('讲解进度分阶段显示，播放暂停和重置有效', async ({ page }) => {
     await openTopic(page);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     const intercept = page.getByTestId('insphere-intercept');
     const triangle = page.getByTestId('insphere-section-triangle');
     const circle = page.getByTestId('insphere-circle');
@@ -166,7 +166,7 @@ test.describe('square pyramid insphere', () => {
       await page.keyboard.press('ArrowLeft');
       await expect.poll(() => stage.evaluate((element) => element.scrollLeft)).toBe(0);
 
-      const progress = page.getByRole('slider', { name: '动画进度' });
+      const progress = page.getByRole('slider', { name: '讲解进度' });
       await progress.focus();
       await page.keyboard.press('End');
       await expect(progress).toHaveValue('1');

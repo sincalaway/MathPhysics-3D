@@ -38,7 +38,7 @@ test('默认值、绝对压强公式和标准气压下的汞柱/水柱读数正�
   await expect(readout(page)).toContainText('0.75947 m');
   await expect(readout(page)).toContainText('10.33 m');
   await expect(page.getByRole('img', { name: /大气绝对压强 101\.325 千帕.*高度为水银槽自由液面与管内液面间的垂直距离.*图示不按比例绘制/ })).toBeVisible();
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('atmospheric-pressure-lesson-step')).toContainText('第 4 步');
 });
 

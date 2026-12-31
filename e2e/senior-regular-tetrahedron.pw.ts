@@ -4,7 +4,7 @@ const topicUrl = '/#/topic/senior-regular-tetrahedron';
 const title = '正四面体的表面积、高与体积';
 
 const edge = (page: Page) => page.getByRole('slider', { name: /边长 a/ });
-const progress = (page: Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: Page) => page.getByRole('slider', { name: '讲解进度' });
 const readout = (page: Page) => page.getByTestId('regular-tetrahedron-readout');
 
 async function expectNoHorizontalOverflow(page: Page, width: number) {
@@ -29,7 +29,7 @@ test.describe('senior regular tetrahedron', () => {
     await expect(page.getByTestId('tetrahedron-total-area')).toContainText('27.71');
     await expect(page.getByTestId('tetrahedron-height')).toContainText('3.27');
     await expect(page.getByTestId('tetrahedron-volume')).toContainText('7.54');
-    await expect(page.getByRole('slider', { name: '动画进度' })).toBeVisible();
+    await expect(page.getByRole('slider', { name: '讲解进度' })).toBeVisible();
     await expect(page.getByRole('button', { name: '播放动画' })).toBeVisible();
     await expect(page.getByRole('button', { name: /重置动画/ })).toBeVisible();
   });

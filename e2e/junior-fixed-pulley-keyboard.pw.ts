@@ -22,7 +22,7 @@ test('定滑轮示意区和参数按实际 Tab 顺序可达并同步力、距离
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const mass = page.getByRole('slider', { name: '负载质量 m' });
   const height = page.getByRole('slider', { name: '负载上升高度 h' });
   const readout = page.getByTestId('fixed-pulley-readout');
@@ -73,7 +73,7 @@ test('键盘可调节质量和高度、控制讲解位移、播放暂停并重�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const mass = page.getByRole('slider', { name: '负载质量 m' });
   const height = page.getByRole('slider', { name: '负载上升高度 h' });
   const readout = page.getByTestId('fixed-pulley-readout');

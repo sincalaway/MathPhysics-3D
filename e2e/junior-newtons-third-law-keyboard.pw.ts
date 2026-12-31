@@ -22,7 +22,7 @@ test('320px 窄屏图形可键盘横移，力值滑块端点与等大反向力�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const force = page.getByRole('slider', { name: '相互作用力大小 F' });
   const readout = page.getByTestId('third-law-readout');
   const visual = page.locator('svg.newtons-third-law-svg');
@@ -77,7 +77,7 @@ test('牛顿第三定律讲解可键盘播放暂停、调整速度并重置默�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const force = page.getByRole('slider', { name: '相互作用力大小 F' });
   const readout = page.getByTestId('third-law-readout');
 

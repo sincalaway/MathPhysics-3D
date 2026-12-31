@@ -3,7 +3,7 @@ import { COURSE_TOTAL_COUNT } from './test-baselines';
 
 const topicUrl = '/#/topic/senior-parabola-latus-rectum';
 const readout = (page: Page) => page.locator('.parabola-latus-rectum-readout');
-const progress = (page: Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: Page) => page.getByRole('slider', { name: '讲解进度' });
 const parameter = (page: Page) => page.getByRole('slider', { name: '顶点到焦点距离 p' });
 
 async function tabUntilFocused(page: Page, target: Locator): Promise<void> {

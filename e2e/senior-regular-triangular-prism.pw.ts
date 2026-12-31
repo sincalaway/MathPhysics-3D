@@ -23,7 +23,7 @@ test.describe('senior regular triangular prism', () => {
 
   test('进度 0、50%、100% 的子棱柱截面沿侧棱移动', async ({ page }) => {
     await page.goto(url);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await expect(page.locator('.timeline-control')).toContainText('讲解进度');
     await expect(page.getByRole('combobox', { name: '讲解速度' })).toBeVisible();
     await expect(page.getByTestId('prism-current-volume')).toHaveCount(0);
@@ -43,7 +43,7 @@ test.describe('senior regular triangular prism', () => {
     await expect(page.getByRole('region', { name: /正三棱柱体积与表面积/ })).toBeVisible();
     expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth))).toBeLessThanOrEqual(390);
     const side = page.getByRole('slider', { name: /底面边长/ });
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await side.focus(); await page.keyboard.press('End'); await expect(side).toHaveValue('8');
     await page.getByRole('button', { name: '播放动画' }).click();
     await expect(page.getByRole('button', { name: '暂停动画' })).toBeVisible();

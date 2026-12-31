@@ -5,7 +5,7 @@ const topicPath = '/#/topic/junior-mechanical-power';
 const title = '恒力与直线位移同向时的平均机械功率';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('mechanical-power-readout');
-const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '讲解进度' });
 
 async function expectNoPageOverflow(page: import('@playwright/test').Page, width: number) {
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);

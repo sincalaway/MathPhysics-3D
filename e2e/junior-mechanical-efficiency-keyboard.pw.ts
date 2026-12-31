@@ -24,7 +24,7 @@ test('320px 窄屏机械效率示意图与控件可访问，Tab 顺序和键盘�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const weight = page.getByRole('slider', { name: '负载重力 G' });
   const height = page.getByRole('slider', { name: '竖直高度 h' });
   const slopeLength = page.getByRole('slider', { name: '斜面长度 s' });
@@ -76,7 +76,7 @@ test('机械效率讲解支持键盘播放、暂停，重置恢复默认参数�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const weight = page.getByRole('slider', { name: '负载重力 G' });
   const height = page.getByRole('slider', { name: '竖直高度 h' });
   const slopeLength = page.getByRole('slider', { name: '斜面长度 s' });

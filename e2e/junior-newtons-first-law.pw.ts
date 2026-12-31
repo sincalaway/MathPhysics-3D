@@ -43,7 +43,7 @@ test('合外力为零时速度不变，不平衡情形不虚构后续速度', as
   await expect(readout(page)).toContainText('后续速度不由本模型计算');
   await expect(page.getByTestId('first-law-status')).toContainText('本页不计算速度变化');
   await expect(page.getByTestId('first-law-force-right')).toHaveAttribute('x2', '500');
-  await parameter(page, '动画进度').press('End');
+  await parameter(page, '讲解进度').press('End');
   await expect(page.getByTestId('first-law-step')).toContainText('讲解步骤 4/4');
 });
 

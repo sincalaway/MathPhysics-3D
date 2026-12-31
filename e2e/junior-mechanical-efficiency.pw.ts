@@ -42,7 +42,7 @@ test('公式、默认能量账目、参数联动与理想 100% 边界一致', as
   await expect(readout(page)).toContainText('70.59%');
   await expect(page.getByRole('img', { name: /s=5 米.*R=5 牛.*输入功 85 焦耳/ })).toBeVisible();
 
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   await progress.press('End');
   await expect(page.getByTestId('mechanical-efficiency-step')).toContainText('讲解步骤 4/4');
   await expect(page.getByTestId('mechanical-efficiency-step')).toContainText('理想无损边界');
@@ -87,6 +87,6 @@ test('320px 视口、三道练习、讲解进度与重置参数均可用', async
   await expect(parameter(page, 'height')).toHaveValue('2');
   await expect(parameter(page, 'slopeLength')).toHaveValue('5');
   await expect(parameter(page, 'resistance')).toHaveValue('5');
-  await expect(page.getByRole('slider', { name: '动画进度' })).toHaveValue('0');
+  await expect(page.getByRole('slider', { name: '讲解进度' })).toHaveValue('0');
   await expectNoPageOverflow(page, 320);
 });

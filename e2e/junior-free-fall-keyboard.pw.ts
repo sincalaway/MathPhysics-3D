@@ -17,7 +17,7 @@ test('320px 窄屏控件可按 Tab 聚焦，时间端点与讲解进度联动更
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const targetTime = page.getByRole('slider', { name: '目标下落时间 t' });
   const readout = page.getByTestId('free-fall-readout');
   const visual = page.getByTestId('free-fall-svg');
@@ -68,7 +68,7 @@ test('自由落体讲解可用键盘播放暂停、调整速度和进度，并�
   const pause = page.getByRole('button', { name: '暂停动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const targetTime = page.getByRole('slider', { name: '目标下落时间 t' });
   const readout = page.getByTestId('free-fall-readout');
 

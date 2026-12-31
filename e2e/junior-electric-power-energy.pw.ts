@@ -6,7 +6,7 @@ const title = '直流电路中的电功率与电能';
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('electric-power-energy-readout');
 const conversion = (page: import('@playwright/test').Page) => page.getByTestId('electric-power-energy-conversion');
-const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '讲解进度' });
 
 async function expectNoPageOverflow(page: import('@playwright/test').Page, width: number) {
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);

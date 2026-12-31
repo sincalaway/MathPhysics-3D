@@ -339,6 +339,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "三部分按比例分配 数与运算 · 比和比例的应用 小学数学比例应用主题参考；年级与教材版本待核对 把一个总量按正整数份数比 p:q:r 分成三部分：先求总份数，再求每一份，最后分别乘回三项份数。 T=(p+q+r)u,\\quad u=\\frac{T}{p+q+r},\\quad A=pu,\\quad B=qu,\\quad C=ru math 教育部《义务教育数学课程标准（2022年版）》仅作课程范围背景；具体年级、教材版本、章节与单元顺序待核对，不据此宣称完成课程映射。 T 要分配的总量 p、q、r 第一、第二、第三部分的份数 u 每一份所对应的数量 A、B、C 第一、第二、第三部分的数量 数与运算 比 比例 按比例分配 三部分分配 数量关系"
   },
   {
+    "id": "primary-length-unit-conversion",
+    "title": "长度单位换算：mm、cm、m、km",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学长度主题参考；年级与教材版本待核对",
+    "chapter": "数与运算 · 常见的量 · 长度",
+    "formulaLatex": "10\\,\\mathrm{mm}=1\\,\\mathrm{cm},\\quad100\\,\\mathrm{cm}=1\\,\\mathrm{m},\\quad1000\\,\\mathrm{m}=1\\,\\mathrm{km}",
+    "summary": "把同一长度用毫米、厘米、米、千米表示，按准确进率逐步换算；不改变长度本身。",
+    "animationType": "primary-length-unit-conversion-2d",
+    "searchText": "长度单位换算：mm、cm、m、km 数与运算 · 常见的量 · 长度 小学数学长度主题参考；年级与教材版本待核对 把同一长度用毫米、厘米、米、千米表示，按准确进率逐步换算；不改变长度本身。 10\\,\\mathrm{mm}=1\\,\\mathrm{cm},\\quad100\\,\\mathrm{cm}=1\\,\\mathrm{m},\\quad1000\\,\\mathrm{m}=1\\,\\mathrm{km} math 教育部《义务教育数学课程标准（2022年版）》仅作课程范围背景；具体年级、教材版本、章节与单元顺序待核对，不据此宣称完成课程映射。 x 输入的整数数值 u 输入单位 L 同一长度的等值表示 数与运算 常见的量 长度单位 单位换算"
+  },
+  {
     "id": "linear-function",
     "title": "一次函数图像",
     "subject": "math",

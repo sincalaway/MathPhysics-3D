@@ -17,7 +17,7 @@ test.describe('senior Maxwell-Boltzmann speed distribution', () => {
     await expect(stage).toHaveAttribute('data-rms-speed-m-per-s', '731.095868');
     await page.getByRole('slider', { name: '摩尔质量 M' }).fill('112');
     await expect(stage).toHaveAttribute('data-rms-speed-m-per-s', '365.547934');
-    const progress = page.getByRole('slider', { name: '观察速率扫描进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await progress.fill('0.5');
     await expect(stage).toHaveAttribute('data-progress', '0.500');
     await expect(stage.locator('[data-testid="scan-speed-marker"]')).toHaveAttribute('data-speed-m-per-s', /[1-9]/);

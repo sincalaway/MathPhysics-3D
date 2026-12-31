@@ -53,7 +53,7 @@ test('调节密度和体积后读数联动，讲解进度切换到合力判断',
   await expect(readout(page)).toContainText('5.88 N');
   await expect(readout(page)).toContainText('-1.96 N · 向下');
   await expect(page.getByRole('img', { name: /下沉趋势/ })).toBeVisible();
-  await page.getByRole('slider', { name: '动画进度' }).press('End');
+  await page.getByRole('slider', { name: '讲解进度' }).press('End');
   await expect(page.getByTestId('buoyancy-condition-step')).toContainText('判断合力与初始加速度');
   await expect(page.getByText(/讲解进度只切换说明步骤，不代表物理时间/)).toBeVisible();
 });

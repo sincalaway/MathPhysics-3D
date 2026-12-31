@@ -43,7 +43,7 @@ test.describe('正四棱锥平行底面的截面', () => {
   });
   test('中间高度及参数调整同步边长和面积', async ({ page }) => {
     await open(page);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await progress.fill('0.25');
     await expect(page.getByTestId('section-z')).toContainText('1.00 cm');
     await expect(page.getByTestId('section-side')).toContainText('4.50 cm');
@@ -60,7 +60,7 @@ test.describe('正四棱锥平行底面的截面', () => {
   });
   test('几何投影的截面顶点随相似比准确收缩', async ({ page }) => {
     await open(page);
-    await page.getByRole('slider', { name: '动画进度' }).fill('0.5');
+    await page.getByRole('slider', { name: '讲解进度' }).fill('0.5');
     const base = points(await page.getByTestId('section-pyramid-base').getAttribute('points'));
     const section = points(await page.getByTestId('parallel-square-section').getAttribute('points'));
     const heightLine = await page.getByTestId('section-height-line').evaluate(el => ({ x: Number(el.getAttribute('x1')) - 45, y: Number(el.getAttribute('y1')) }));
@@ -74,7 +74,7 @@ test.describe('正四棱锥平行底面的截面', () => {
   });
   test('端点退化、讲解控制与重置有效', async ({ page }) => {
     await open(page);
-    const progress = page.getByRole('slider', { name: '动画进度' });
+    const progress = page.getByRole('slider', { name: '讲解进度' });
     await expect(page.locator('.timeline-control')).toContainText('讲解进度');
     await expect(page.getByRole('combobox', { name: '讲解速度' })).toBeVisible();
     await progress.fill('1');
@@ -105,7 +105,7 @@ test.describe('正四棱锥平行底面的截面', () => {
       await expect.poll(() => stage.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
       await page.keyboard.press('ArrowLeft');
       await expect.poll(() => stage.evaluate(el => el.scrollLeft)).toBe(0);
-      await page.getByRole('slider', { name: '动画进度' }).focus();
+      await page.getByRole('slider', { name: '讲解进度' }).focus();
       await page.keyboard.press('End');
       await expect(page.getByTestId('section-area')).toContainText('0.00 cm²');
     }

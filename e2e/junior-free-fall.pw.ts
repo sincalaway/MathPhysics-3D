@@ -5,7 +5,7 @@ const title = '竖直自由落体：下落距离与速度';
 const topicPath = '/#/topic/junior-free-fall';
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('free-fall-readout');
 const targetTime = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '目标下落时间 t' });
-const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '动画进度' });
+const progress = (page: import('@playwright/test').Page) => page.getByRole('slider', { name: '讲解进度' });
 
 async function expectNoPageOverflow(page: import('@playwright/test').Page, width: number) {
   expect(await page.locator('body').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);

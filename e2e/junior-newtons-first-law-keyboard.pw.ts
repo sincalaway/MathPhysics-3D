@@ -21,7 +21,7 @@ test('320px 窄屏图形可键盘横移，控件依次可达且左右力和初�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const left = page.getByRole('slider', { name: '向左的水平力 F_L' });
   const right = page.getByRole('slider', { name: '向右的水平力 F_R' });
   const velocity = page.getByRole('slider', { name: '初速度 v₀' });
@@ -59,7 +59,7 @@ test('牛顿第一定律讲解可键盘播放、暂停与重置并恢复默认�
   const play = page.getByRole('button', { name: '播放动画' });
   const reset = page.getByRole('button', { name: '重置动画和参数' });
   const speed = page.getByRole('combobox', { name: '讲解速度' });
-  const progress = page.getByRole('slider', { name: '动画进度' });
+  const progress = page.getByRole('slider', { name: '讲解进度' });
   const left = page.getByRole('slider', { name: '向左的水平力 F_L' });
   const right = page.getByRole('slider', { name: '向右的水平力 F_R' });
   const velocity = page.getByRole('slider', { name: '初速度 v₀' });
