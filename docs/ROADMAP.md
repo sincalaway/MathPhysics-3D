@@ -15,6 +15,12 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 | `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
 | `assets/TopicPage-OdJIdhQd.js` | 91,364 B | `cd04adf560e6de5b6c8337a29a715375c17f89bb1f6258a03425ed13ce7290d8` |
 
+## 高中物理：同一直线上两个点电荷的电场叠加（2026-12-31）
+
+新增草稿专题 `senior-two-point-charge-electric-field-superposition`，仅研究真空中同一直线上的两静止点电荷，q₁ 在左、q₂ 在右，场点 P 严格位于两者之间；从 q₁ 指向 q₂ 取 +x。以 `E₁ₓ=kₑq₁/r₁²`、`E₂ₓ=−kₑq₂/r₂²` 和 `Eₓ=E₁ₓ+E₂ₓ` 进行带符号叠加，结果正向右、负向左、零合场方向无定义。默认 `+2 μC、+1 μC、20 cm、40 cm` 得 `Eₓ≈393205.39 N/C` 向右；等量同号且等距抵消，等量异号且等距两贡献同向。控件范围为电荷 `−5…+5 μC`（步长 1 μC）、距离 `10…60 cm`（步长 10 cm），先换算至 SI；不扩展到两源外场点、二维/三维分量、连续电荷、介质或运动电荷。参考 [OpenStax《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field) 与 [《College Physics 2e》§18.5](https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges)。主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。
+
+本地验收：模型/动画定向 Vitest **15/15**；完整 Vitest **404 文件、2,430/2,430**；专题 Chromium **4/4**。根路径 Production 预览全站 Playwright 首轮 **769/897**，修正共享主题计数基线后重跑失败子集 **128/128**，全项累计通过。严格 TypeScript、**208** 条主题索引一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **290** 个文件、**5,415,544 B**；专属动画 chunk `SeniorTwoPointChargeElectricFieldSuperpositionAnimation-nj8WD31h.js` 为 **7,351 B**，SHA-256 `120d805f4e78b05d991426cbd2566f3b9cdebbdb55904b4c1a08384bc5d4f1a0`。
+
 ## 高中物理：单个静止点电荷的电场（2026-12-31）
 
 新增 `senior-point-charge-electric-field` 草稿专题，只讨论单个静止点电荷在 `r>0` 处的电场：`E⃗=kₑ(Q/r²)r̂`、`E=kₑ|Q|/r²`，其中 `r̂` 从源电荷指向场点。方向按正试探电荷受力定义：`Q>0` 向外、`Q<0` 向内；`Q=0` 时场强为零且方向无定义，`r=0` 不属于定义域。SI 模型默认 `Q=+2 μC、r=30 cm`，得 `E≈199723.37 N/C`；距离加倍后场强为四分之一。范围不含多源叠加、连续电荷分布或运动电荷。来源：[OpenStax《College Physics 2e》§18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited) 与 [《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field)；主题保持 `draft`、`lastReviewed=null`。

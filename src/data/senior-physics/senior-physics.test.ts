@@ -16,6 +16,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-electric-potential',
       'senior-coulombs-law-point-charges',
       'senior-point-charge-electric-field',
+      'senior-two-point-charge-electric-field-superposition',
       'senior-damped-harmonic-motion',
       'senior-simple-harmonic-motion',
       'senior-simple-harmonic-energy',
@@ -242,12 +243,13 @@ describe('阶段六高中物理首批内容', () => {
     const electricField = seniorPhysicsTopics[7];
     const electricPotential = seniorPhysicsTopics[8];
     const pointChargeElectricField = seniorPhysicsTopics[10];
-    const damped = seniorPhysicsTopics[11];
-    const shm = seniorPhysicsTopics[12];
-    const energyTopic = seniorPhysicsTopics[13];
-    const pendulum = seniorPhysicsTopics[14];
-    const standing = seniorPhysicsTopics[16];
-    const magnetic = seniorPhysicsTopics[17];
+    const superposition = seniorPhysicsTopics[11];
+    const damped = seniorPhysicsTopics[12];
+    const shm = seniorPhysicsTopics[13];
+    const energyTopic = seniorPhysicsTopics[14];
+    const pendulum = seniorPhysicsTopics[15];
+    const standing = seniorPhysicsTopics[17];
+    const magnetic = seniorPhysicsTopics[18];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -337,6 +339,15 @@ describe('阶段六高中物理首批内容', () => {
     expect(pointChargeElectricField.sources.some((source) => source.url?.endsWith('/5-4-electric-field'))).toBe(true);
     expect(pointChargeElectricField.reviewStatus).toBe('draft');
     expect(pointChargeElectricField.lastReviewed).toBeNull();
+    expect(superposition.id).toBe('senior-two-point-charge-electric-field-superposition');
+    expect(superposition.animationType).toBe('senior-two-point-charge-electric-field-superposition-2d');
+    expect(superposition.formulaLatex).toContain(String.raw`\frac{q_1}{r_1^2}-\frac{q_2}{r_2^2}`);
+    expect(superposition.conditions.join(' ')).toContain('P 严格位于两者之间');
+    expect(superposition.conditions.join(' ')).toContain('E₁ₓ=kₑq₁/r₁²、E₂ₓ=−kₑq₂/r₂²');
+    expect(superposition.exercises).toHaveLength(3);
+    expect(superposition.sources.some((source) => source.url?.endsWith('/5-4-electric-field'))).toBe(true);
+    expect(superposition.reviewStatus).toBe('draft');
+    expect(superposition.lastReviewed).toBeNull();
     expect(damped.animationType).toBe('damped-harmonic-motion-2d');
     expect(damped.conditions.join(' ')).toContain('不讨论共振');
     expect(damped.conditions.join(' ')).toContain('A=0');

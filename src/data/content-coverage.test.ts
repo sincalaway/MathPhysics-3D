@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(207);
+    expect(topics).toHaveLength(208);
   });
 
   it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {
@@ -191,6 +191,24 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('单个静止点电荷径向 SVG');
     expect(cells[5]).toContain('不含多源叠加');
+  });
+
+  it('两点电荷场叠加专题在主索引中明确带符号一维方向', () => {
+    const topic = topics.find((item) => item.id === 'senior-two-point-charge-electric-field-superposition');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'physics', title: '同一直线上两个点电荷的电场叠加', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'senior-two-point-charge-electric-field-superposition')).toEqual([
+      { id: 'senior-two-point-charge-electric-field-superposition', title: topic!.title, stage: '高中物理', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-two-point-charge-electric-field-superposition` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('Eₓ=E₁ₓ+E₂ₓ');
+    expect(cells[3]).toContain('q₁/r₁²−q₂/r₂²');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('带符号分量');
+    expect(cells[5]).toContain('不含二维/三维分量');
   });
 
   it('方程组消元专题在六列表主汇总表中明确唯一解边界与懒加载动画', () => {

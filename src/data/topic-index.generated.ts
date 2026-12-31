@@ -1935,6 +1935,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单个点电荷的电场：场强与方向 电磁学 · 静电场与电场强度 高中（课程模块与教材版本待映射） 在真空中观察单个静止点电荷产生的径向电场，比较场强大小、距离平方反比和正负源电荷的方向。 \\vec E=k_e\\frac{Q}{r^2}\\hat r,\\quad E=k_e\\frac{|Q|}{r^2},\\quad E=\\frac{F}{q_{\\mathrm{test}}} physics 普通高中物理（课程模块与教材版本待映射） Q 源点电荷的带符号电荷量 q_test 定义电场用的足够小正试探电荷（不是场的源） r 源电荷到场点 P 的距离 E 场点 P 处的电场强度大小 E⃗ 场点 P 处的电场矢量 kₑ 真空库仑常量 r̂ 从源电荷指向场点的径向单位矢量 电磁学 静电场 点电荷电场 电场强度 平方反比 径向方向"
   },
   {
+    "id": "senior-two-point-charge-electric-field-superposition",
+    "title": "同一直线上两个点电荷的电场叠加",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 静电场与电场强度",
+    "formulaLatex": "\\vec E(P)=\\vec E_1+\\vec E_2=k_e\\left(\\frac{q_1}{r_1^2}-\\frac{q_2}{r_2^2}\\right)\\hat x,\\quad x_1<P<x_2",
+    "summary": "在真空中计算同一直线上两个静止点电荷在两者之间场点产生的带符号电场分量，并按同一坐标轴进行代数相加。",
+    "animationType": "senior-two-point-charge-electric-field-superposition-2d",
+    "searchText": "同一直线上两个点电荷的电场叠加 电磁学 · 静电场与电场强度 高中（课程模块与教材版本待映射） 在真空中计算同一直线上两个静止点电荷在两者之间场点产生的带符号电场分量，并按同一坐标轴进行代数相加。 \\vec E(P)=\\vec E_1+\\vec E_2=k_e\\left(\\frac{q_1}{r_1^2}-\\frac{q_2}{r_2^2}\\right)\\hat x,\\quad x_1<P<x_2 physics 普通高中物理（课程模块与教材版本待映射） q₁、q₂ 左、右两个源点电荷的带符号电荷量 r₁、r₂ 场点 P 到左、右源电荷的距离 E₁ₓ、E₂ₓ 两源分别在所选 +x 方向上的场强分量 Eₓ 场点 P 处合场的 x 分量 kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷电场 电场叠加 矢量相加 一维坐标"
+  },
+  {
     "id": "senior-damped-harmonic-motion",
     "title": "一维水平弹簧—质点线性阻尼运动",
     "subject": "physics",
