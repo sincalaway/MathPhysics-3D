@@ -192,6 +192,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-coulombs-law-2d': lazy(() => import('./SeniorCoulombsLawAnimation')),
   'senior-point-charge-electric-field-2d': lazy(() => import('./SeniorPointChargeElectricFieldAnimation')),
   'senior-point-charge-electric-potential-energy-2d': lazy(() => import('./SeniorPointChargePotentialEnergyAnimation')),
+  'senior-point-charge-potential-difference-2d': lazy(() => import('./SeniorPointChargePotentialDifferenceAnimation')),
   'senior-two-point-charge-electric-potential-superposition-2d': lazy(() => import('./SeniorTwoPointChargeElectricPotentialSuperpositionAnimation')),
   'senior-two-point-charge-electric-field-superposition-2d': lazy(() => import('./SeniorTwoPointChargeElectricFieldSuperpositionAnimation')),
   'senior-rc-charging-2d': lazy(() => import('./SeniorRcChargingAnimation')),

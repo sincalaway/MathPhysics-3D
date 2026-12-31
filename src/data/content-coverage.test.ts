@@ -28,7 +28,23 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(210);
+    expect(topics).toHaveLength(211);
+  });
+
+  it('单点电荷电势差在登记表与主表中保持 B 减 A 的范围', () => {
+    const topic = topics.find((item) => item.id === 'senior-point-charge-potential-difference');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'physics', title: '单个点电荷产生的两点间电势差', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'senior-point-charge-potential-difference')).toEqual([
+      { id: 'senior-point-charge-potential-difference', title: topic!.title, stage: '高中物理', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-point-charge-potential-difference` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('V_B−V_A');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不含电场矢量');
   });
 
   it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {

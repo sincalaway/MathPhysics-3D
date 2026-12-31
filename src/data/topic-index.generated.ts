@@ -1959,6 +1959,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "同一直线上两个点电荷的标量电势叠加 电磁学 · 电势与电势叠加 高中（课程模块与教材版本待映射） 在真空中计算同一直线上两个固定点电荷在两者之间场点产生的带符号标量电势，并将两项作代数相加。 V(P)=V_1+V_2=k_e\\left(\\frac{q_1}{r_1}+\\frac{q_2}{r_2}\\right),\\quad V(\\infty)=0,\\quad r_1,r_2>0 physics 普通高中物理（课程模块与教材版本待映射） q₁、q₂ 左、右两个固定源点电荷的带符号电荷量 r₁、r₂ 场点 P 到左、右源电荷的距离 V₁、V₂ 两个源电荷分别在 P 处产生的电势（带符号标量） V 场点 P 处的总电势（标量代数和） kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 电势 标量叠加 有符号代数和"
   },
   {
+    "id": "senior-point-charge-potential-difference",
+    "title": "单个点电荷产生的两点间电势差",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 电势差",
+    "formulaLatex": "\\Delta V_{AB}=V_B-V_A=k_eQ\\left(\\frac{1}{r_B}-\\frac{1}{r_A}\\right),\\quad V(\\infty)=0,\\quad r_A,r_B>0",
+    "summary": "以无穷远为共同零电势参考，计算单个固定点电荷在观察点 A、B 的电势，并按明确次序 ΔV_AB=V_B−V_A 求两点间电势差。",
+    "animationType": "senior-point-charge-potential-difference-2d",
+    "searchText": "单个点电荷产生的两点间电势差 电磁学 · 电势差 高中（课程模块与教材版本待映射） 以无穷远为共同零电势参考，计算单个固定点电荷在观察点 A、B 的电势，并按明确次序 ΔV_AB=V_B−V_A 求两点间电势差。 \\Delta V_{AB}=V_B-V_A=k_eQ\\left(\\frac{1}{r_B}-\\frac{1}{r_A}\\right),\\quad V(\\infty)=0,\\quad r_A,r_B>0 physics 普通高中物理（课程模块与教材版本待映射） Q 固定源点电荷量（带符号） r_A、r_B 源到观察点 A、B 的距离（仅以距离指定） V_A、V_B 源电荷在 A、B 处产生的标量电势 ΔV_AB 从 A 到 B 的电势差，定义为 V_B−V_A kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 电势 电势差 标量 正负号"
+  },
+  {
     "id": "senior-two-point-charge-electric-field-superposition",
     "title": "同一直线上两个点电荷的电场叠加",
     "subject": "physics",

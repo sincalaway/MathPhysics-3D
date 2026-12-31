@@ -1741,3 +1741,5 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 ## 完全平方公式（平方二项式）（2026-12-20）
 新增 `junior-binomial-square` 专属懒加载 SVG 动画 `JuniorBinomialSquareAnimation`。五阶段分别展示平方二项式、逐项相乘、两项同号交叉项和最终展开式；加/减号切换与 `a=1–6` 参数同步更新公式、读数和可访问名称。动画进度只切换讲解阶段，不表示真实时间。专题 Chromium 覆盖入口、OpenStax 来源与草稿状态、正负号及参数联动、五阶段读数、320px 窄屏 SVG 文字边界、练习提交和刷新恢复；正式域与[最终 Production 部署别名](https://f2a9c65d.mathphysics-3d.pages.dev/#/topic/junior-binomial-square)线上各 4/4 通过。两域 273 个 dist 文件共 546/546 次响应均为 HTTP 200，字节数和 SHA-256 与本地根路径构建一致。真实设备触控和人工读屏尚未验收。
+## 高中物理：单个点电荷产生的两点间电势差（2026-12-31）
+新增 `senior-point-charge-potential-difference-2d` 专属懒加载 SVG 三阶段讲解：第 1 步定位固定源 Q 与观察点 A、B 及 `r_A/r_B>0`，第 2 步分别显示 `V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，第 3 步按明确次序显示 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，显示 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；Q、距离和正负号联动，Q=0 或等距离显示零差。A/B 只由距离指定，径向连线不表示运动或实际比例；动画不引入试探电荷、电势能、电场矢量、多源或介质。SVG 具名替代文本包含 A→B 次序、无穷远零点、当前电势和电势差；舞台可聚焦，通用 320px 舞台内部横向滚动并支持方向键，进度只切换步骤、不表示时间。
