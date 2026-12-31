@@ -3,6 +3,13 @@
 
 本地专题 Chromium **4/4**；全量 Vitest **408 文件、2,462/2,462**；全站 Playwright 首轮 **867/905**，38 个失败项单 worker 复测 **38/38**。Cloudflare Pages Production/main 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b`、来源 `405f06a`；正式域和[部署别名](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)专题 Chromium 各 **4/4**，包括带符号读数、抵消、阶段和 320px 键盘滚动。两域全部 292 个构建文件共 **584/584** 次 GET 的状态、大小与 SHA-256 一致。专属动画 chunk **6,521 B**，SHA-256 `52d65d04af9f3f5d615eeb81e29b759453f3968dcad3eb8a990fe846e5f99482`；源码与 ZIP 记录见 `ROADMAP.md`。
 
+## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
+新增 `senior-square-pyramid-slicing-integral-2d` 专属懒加载 SVG 三阶段讲解：先从底面向顶点标出高度 `z` 与边长为 `s=a(1−z/h)` 的正方形截面，再显示 `A(z)=a²(1−z/h)²` 并累计从底面到当前高度的截面积，最后呈现 `V=∫₀ʰA(z)dz=a²h/3` 及上下端点结果。`a、h` 控件范围均为 1–10 cm，默认 `6 cm、4 cm`；截面面积、累计体积、总量及动态 SVG 可访问描述随参数/进度更新。舞台可聚焦、320px 窄屏内部横向滚动并支持左右方向键，页面本身不溢出；播放、暂停与重置控件可用。范围只含正四棱锥的水平平行底面截面，不演示一般或斜棱锥、棱台、表面积或其他旋转体；主题保持 `draft`、`lastReviewed=null`。
+
+本地专题 Chromium **4/4**；完整 Vitest **417 文件、2,514/2,514**；严格 TypeScript、**214** 条主题索引检查与根路径 Production 构建通过。全站根路径 Production 预览 Playwright 首轮 **918/919**；唯一失败的既有课程目录键盘收起用例单 worker 隔离复跑 **1/1**，累计 **919 项均至少通过一次**。专属动画 chunk **6,422 B**，SHA-256 `252caf049d25556f35bf0b2653e4e7410363f2ac2b0804fb83bf8eeb15955237`。
+
+**Production 与线上验收**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `8ddc0a7c-3287-4c70-ad40-4c8f28a3f70a`，来源 `bb40974`。正式域与[部署别名](https://8ddc0a7c.mathphysics-3d.pages.dev/#/topic/senior-square-pyramid-volume-slicing-integral)专题 Chromium 各 **4/4**；两域全部 **296** 个 `dist` 文件共 **592/592** 次 GET 均 HTTP 200，长度和 SHA-256 逐项匹配本地。完整提交、ZIP 与资源哈希见 `ROADMAP.md`。
+
 ## 小学数学：长度单位换算（2026-12-31）
 新增 `primary-length-unit-conversion-2d` 独立懒加载四步 SVG，展示同一长度在毫米、厘米、米、千米之间的等值读数及 `10 mm=1 cm`、`100 cm=1 m`、`1000 m=1 km` 的进率。输入值为 1–1000 整数，可选四种输入单位；模型用整数微米与定点格式精确换算，默认 `123 mm=12.3 cm=0.123 m=0.000123 km`。讲解进度只控制步骤，不表示时间；SVG 的可访问名称包含当前输入、四种等值结果及进率。范围不包含地图、面积、体积、速度或复合单位；主题保持 `draft`、`lastReviewed=null`。
 

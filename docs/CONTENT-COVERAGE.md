@@ -5,6 +5,10 @@
 
 仅讨论底面边长 `a>0` 的正方形、顶点在底面中心正上方且垂直高 `h>0` 的正四棱锥；高度 `z` 从底面向顶点量取，`0≤z≤h`。相似截面边长 `s=a(1−z/h)`，面积 `A(z)=a²(1−z/h)²`，故 `V=∫₀ʰA(z)dz=a²h/3`。默认 `a=6 cm、h=4 cm`，得 `48 cm³`；边长和高控件均为 1–10 cm 的有限示例范围。范围不扩展到表面积、棱台、一般棱锥、斜截面或其他积分。方法参照 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)；来源例题以距顶点的 x 表示高度，本专题取自底面的 z，坐标关系为 `x=h−z`。专题保持 `draft`、`lastReviewed=null`，课程模块映射与人工学科审核待完成。
 
+本地验收：专题 Chromium **4/4**；完整 Vitest **417 文件、2,514/2,514**；严格 TypeScript、**214** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。全站根路径 Production 预览 Playwright 首轮 **918/919**；唯一失败的既有课程目录键盘收起用例隔离复跑 **1/1**，累计 **919 项均至少通过一次**。
+
+**Production 与归档**：公开 `main` 源码提交 `bb40974a75161e050437443ed18fb6b158647e0c`；Cloudflare Pages `mathphysics-3d` 部署 `8ddc0a7c-3287-4c70-ad40-4c8f28a3f70a` 为 Production/main、来源 `bb40974`。正式域与[部署别名](https://8ddc0a7c.mathphysics-3d.pages.dev/#/topic/senior-square-pyramid-volume-slicing-integral)专题 Chromium 各 **4/4**；两域全部 **296** 个 `dist` 文件共 **592/592** 次 GET HTTP 200，响应大小和 SHA-256 逐项匹配。ZIP `/workspace/mathphysics-3d-senior-square-pyramid-volume-slicing-integral-root-2026-12-31.zip` 含 **296** 个文件、未压缩 **5,496,948 B**，压缩后 **2,234,021 B**，SHA-256 `18de61c17f0e71586f5024ccdc7e17f18f8a5ce10ac079f98e7a2ee96e6a7c5a`；完整关键资源哈希见 `ROADMAP.md`。
+
 ## 小学数学：长度单位换算：mm、cm、m、km（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

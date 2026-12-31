@@ -16,6 +16,24 @@ ZIP `/workspace/mathphysics-3d-decimal-negative-difference-root-2026-12-31.zip` 
 | `assets/TopicPage-CNMZMklA.js` | 93,554 B | `c0dda87db12c213e9a4871bf72655247fc522c85de9375763226f849d3945919` |
 | `assets/DecimalSubtractionAnimation-YnZfr2Jj.js` | 11,713 B | `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854` |
 
+## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
+
+新增草稿专题 `senior-square-pyramid-volume-slicing-integral`，仅研究底面边长 `a>0` 的正方形、顶点在底面中心正上方且垂直高 `h>0` 的正四棱锥。从底面向顶点取 `z∈[0,h]`，相似截面边长 `s=a(1−z/h)`、截面积 `A(z)=a²(1−z/h)²`，故 `V=∫₀ʰA(z)dz=a²h/3`。默认 `a=6 cm、h=4 cm`，得到 `V=48 cm³`。只涵盖水平平行底面的正方形截面与体积积分；排除表面积、棱台、一般/斜四棱锥、斜截面和其他旋转体。方法参照 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)；来源以距顶点的 `x` 量高，本专题从底面量 `z`，两者满足 `x=h−z`。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：完整 Vitest **417 文件、2,514/2,514**；专题 Chromium **4/4**；严格 TypeScript、**214** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。全站根路径 Production 预览 Playwright 首轮 **918/919**；唯一失败的既有课程目录键盘收起用例，在相同根路径、单 worker 下隔离复跑 **1/1**，累计 **919 项均至少通过一次**。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。`dist` 共 **296** 个文件、**5,496,948 B**；专属动画块 `SeniorSquarePyramidSlicingIntegralAnimation-DEO-QyAC.js` 为 **6,422 B**，SHA-256 `252caf049d25556f35bf0b2653e4e7410363f2ac2b0804fb83bf8eeb15955237`。
+
+**Production 与归档**：源码提交 `bb40974a75161e050437443ed18fb6b158647e0c` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `8ddc0a7c-3287-4c70-ad40-4c8f28a3f70a` 确认为 Production/main、来源 `bb40974`；Wrangler 上传 **223** 个文件、复用 **73** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/senior-square-pyramid-volume-slicing-integral)与[部署别名专题页](https://8ddc0a7c.mathphysics-3d.pages.dev/#/topic/senior-square-pyramid-volume-slicing-integral)的专题 Chromium 各 **4/4**；两域全部 **296** 个 `dist` 文件共 **592/592** 次请求均 HTTP 200，响应大小和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-senior-square-pyramid-volume-slicing-integral-root-2026-12-31.zip` 含 **296** 个文件、未压缩 **5,496,948 B**，逐文件匹配 `dist`；压缩后 **2,234,021 B**，SHA-256 `18de61c17f0e71586f5024ccdc7e17f18f8a5ce10ac079f98e7a2ee96e6a7c5a`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `66abe89ad6cf8c246fb011635f534215f379bf8e3a524949836ad992b11dfa24` |
+| `assets/index-M4a8HIf3.js` | 614,313 B | `eb6423ef6fe3b29873affd8a177a07dd55fc681adc402cb2eb830c0379e33dc0` |
+| `assets/index-DZm126yq.css` | 202,648 B | `a7db0e677d9168c5da254e85d9227009a0367f0812c1a68d27cc4835094e4f5e` |
+| `assets/TopicPage-CeVE9sTr.js` | 94,389 B | `d14a49acc30ff9bc9a55e9043d10150ad45fa36110a5a32fc3920cdc6e1798c5` |
+| `assets/SeniorSquarePyramidSlicingIntegralAnimation-DEO-QyAC.js` | 6,422 B | `252caf049d25556f35bf0b2653e4e7410363f2ac2b0804fb83bf8eeb15955237` |
+
 ## 高中物理：单个点电荷产生的两点间电势差（2026-12-31）
 
 新增草稿专题 `senior-point-charge-potential-difference`，只研究真空中一个固定点源电荷 Q 与距源均严格大于零的观察点 A、B，并取 `V(∞)=0`：`V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，按 A→B 次序定义 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，得 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；Q=0 或两点等距时电势差为零，符号不是空间方向。范围不含试探电荷、电势能、电场矢量、多源、介质或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。公式与无穷远零点参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential)。

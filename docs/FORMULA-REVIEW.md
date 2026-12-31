@@ -3,6 +3,9 @@
 
 概念定义、正向对边性质和内错角—公共边—ASA 证明参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)。交互尺寸只供构造非退化图形，不影响定理适用性。本批不涉及逆命题、其他平行四边形性质、面积或其他四边形；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
 
+## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
+对底边为 `a>0` 的正方形底面、垂直高 `h>0` 的正四棱锥，从底面向顶点量 `z∈[0,h]`。平行于底面的截面与底面相似，边长 `s(z)=a(1−z/h)`，故 `A(z)=s(z)²=a²(1−z/h)²`；薄片法给出 `V=∫₀ʰA(z)dz=a²[h·(1−z/h)³/−3]₀ʰ=a²h/3`。端点面积分别为 `A(0)=a²`、`A(h)=0`，积分单位由 cm²·cm 得 cm³。默认 `a=6 cm、h=4 cm`，得到 `V=48 cm³`。该几何与截面积积分方法参照 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)；来源例题从顶点量 `x`，与本专题底面坐标关系为 `x=h−z`。本专题不外推至一般/斜棱锥、棱台、斜截面、表面积或其他旋转体；状态仍为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
+
 ## 小学数学：长度单位换算：mm、cm、m、km（2026-12-31）
 长度是同一个量，改变单位只改变数值表示。相邻关系为 `10 mm=1 cm`、`100 cm=1 m`、`1000 m=1 km`；因此输入值乘以该单位对应的微米整数尺度，再除以目标单位的微米整数尺度，即可得到双向或跨级等值结果。例如 `123 mm=12.3 cm=0.123 m=0.000123 km`，`2 km=2000 m=200000 cm=2000000 mm`。示例输入限制为 1–1000 的整数，仅用于交互；本专题不扩展到面积、体积、速度、地图或混合单位。
 
