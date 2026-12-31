@@ -21,7 +21,11 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 
 本地验收：模型/动画定向 Vitest **16/16**；完整 Vitest **402 文件、2,414/2,414**；点电荷专题 Chromium **4/4**、延迟加载布局专项 **3/3**，根路径 Production 预览全站 Chromium **893/893**。严格 TypeScript、**207** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **289** 个文件、**5,400,774 B**；专属动画 chunk `SeniorPointChargeElectricFieldAnimation-DPW_hgpA.js` 为 **6,802 B**，SHA-256 `350cbf789d0623287412c91e76f0527453d8eef98a5a5822448d170843c28795`。
 
-| 关键资源 | 大小 | SHA-256（本地 `dist`） |
+**Production 与归档**：源码提交 `7a6c337576544b922ac5199fafc20905b650be91` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `4045645a-d574-48fa-9fa1-79a816b88d6d` 确认为 Production/main、来源 `7a6c337`；Wrangler 上传 **217** 个文件、复用 **72** 个缓存文件。正式域 [点电荷专题页](https://mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-field) 与[部署别名专题页](https://4045645a.mathphysics-3d.pages.dev/#/topic/senior-point-charge-electric-field) 的点电荷与延迟加载布局 Chromium 各 **7/7**。两域全部 **289** 个 `dist` 文件共 **578/578** 次浏览器请求均 HTTP 200，响应字节数与 SHA-256 全部逐项匹配。
+
+ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-field-root-2026-12-31.zip` 含 **289** 个文件、**2,225,660 B**，逐文件匹配 `dist`，SHA-256 `a15b20f509cf1ca4286d815efa654d4959e945e299a5cdcd93dde5fc91d1cd6d`；ZIP 仅作归档，发布内容为 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
 | --- | ---: | --- |
 | `index.html` | 628 B | `bf0442cafb9d108fed8a797012757d396085c489228cfb10d810cd9424ba2092` |
 | `assets/index-DhUbcAHb.js` | 603,938 B | `574b8e4b987954e37e280457662d6d5eb88cb36923167b79d81a3dd9d5c82cc2` |
