@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -28,6 +28,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-circumference',
       'primary-decimal-addition',
       'primary-decimal-subtraction',
+      'primary-decimal-subtraction-thousandths',
       'primary-decimal-number-line',
       'primary-decimal-place-value',
       'primary-percent-meaning',
@@ -50,8 +51,8 @@ describe('阶段二小学数学首批内容', () => {
       'primary-length-unit-conversion',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(30);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(30);
+    expect(primaryMathTopics).toHaveLength(31);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(31);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -76,6 +77,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',
       'primary-decimal-subtraction': '2.26',
+      'primary-decimal-subtraction-thousandths': '3.655',
       'primary-decimal-number-line': '1.6',
       'primary-decimal-place-value': '0.90',
       'primary-percent-meaning': '25%；25/100；0.25',
@@ -163,6 +165,29 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalSubtraction?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalSubtraction?.reviewStatus).toBe('draft');
     expect(decimalSubtraction?.lastReviewed).toBeNull();
+    const decimalSubtractionThousandths = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-subtraction-thousandths');
+    expect(decimalSubtractionThousandths).toMatchObject({
+      title: '千分位小数减法中的数位对齐与连续退位',
+      animationType: 'decimal-subtraction-thousandths-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(decimalSubtractionThousandths?.formulaLatex).toBe('\\begin{aligned}N_A&=1000m+100a+10b+c\\\\N_B&=1000n+100d+10e+f\\\\x&=N_A/1000,\\quad y=N_B/1000\\\\x-y&=(N_A-N_B)/1000\\quad(N_A\\ge N_B)\\end{aligned}');
+    expect(decimalSubtractionThousandths?.parameters.map((parameter) => parameter.key)).toEqual(['wholeA', 'tenthsA', 'hundredthsA', 'thousandthsA', 'wholeB', 'tenthsB', 'hundredthsB', 'thousandthsB']);
+    expect(decimalSubtractionThousandths?.parameters.filter((parameter) => parameter.key.startsWith('whole')).every((parameter) => parameter.min === 1 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalSubtractionThousandths?.parameters.filter((parameter) => !parameter.key.startsWith('whole')).every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalSubtractionThousandths?.conditions.join(' ')).toContain('1.000–9.999');
+    expect(decimalSubtractionThousandths?.conditions.join(' ')).toContain('A≥B');
+    expect(decimalSubtractionThousandths?.conditions.join(' ')).toContain('整数千分之一份数');
+    expect(decimalSubtractionThousandths?.conditions.join(' ')).toContain('不交换顺序、不生成负差');
+    expect(decimalSubtractionThousandths?.derivation.join(' ')).toContain('5003−2678=2325');
+    expect(decimalSubtractionThousandths?.examples.map((example) => example.answer)).toEqual(['4.444', '2.325', '3.655', '0.000', '8.999']);
+    expect(decimalSubtractionThousandths?.exercises.map((exercise) => exercise.answer)).toEqual(['3.655', '3.305', '8.998']);
+    expect(decimalSubtractionThousandths?.relatedTopics).toEqual(['primary-decimal-subtraction', 'primary-decimal-place-value']);
+    expect(decimalSubtractionThousandths?.sources.some((source) => source.url === 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf')).toBe(true);
+    expect(decimalSubtractionThousandths?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalSubtractionThousandths?.textbookVersions.join(' ')).toContain('不代表标准原文');
+    expect(TopicSchema.safeParse(decimalSubtractionThousandths).success).toBe(true);
     const circleArea = primaryMathTopics.find((topic) => topic.id === 'primary-circle-area-derivation');
     expect(circleArea?.formulaLatex).toBe('S=\\pi r^2');
     expect(circleArea?.conditions.join(' ')).toContain('极限意义');

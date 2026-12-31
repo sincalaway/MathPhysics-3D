@@ -28,7 +28,33 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(214);
+    expect(topics).toHaveLength(215);
+  });
+
+  it('千分位小数减法在详情登记表和六列表中保持固定三位、非负差范围', () => {
+    const topic = topics.find((item) => item.id === 'primary-decimal-subtraction-thousandths');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '千分位小数减法中的数位对齐与连续退位',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('N_A-N_B');
+    expect(topic?.formulaLatex).toContain('N_A\\ge N_B');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；千分位方法扩展示例，不绑定年级或教材', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-decimal-subtraction-thousandths` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('千分位方法扩展示例');
+    expect(cells[3]).toContain('N_A−N_B');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('5.003−2.678=2.325');
+    expect(cells[5]).toContain('A<B 显示范围提示');
   });
 
   it('正四棱锥截面积积分专题在详情登记表和六列表中保持范围一致', () => {

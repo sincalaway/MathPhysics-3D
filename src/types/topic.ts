@@ -46,6 +46,7 @@ export const AnimationTypeSchema = z.enum([
   'decimal-place-value-2d',
   'decimal-addition-2d',
   'decimal-subtraction-2d',
+  'decimal-subtraction-thousandths-2d',
   'decimal-integer-multiplication-2d',
   'decimal-decimal-multiplication-2d',
   'decimal-integer-division-2d',

@@ -111,6 +111,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "小数减法中的数位对齐与退位 数与运算 · 小数减法 小学数学主题参考；两位小数示例，不绑定年级或教材 把小数点对齐后从百分位逐列相减；缺少的百分位补 0，必要时向高位借位。若 A<B，先用 B−A 求差的大小，再在结果前加负号。支持双百分位、两种混合精度和双十分位模式。 \\begin{aligned}x&=m+\\frac{a}{10}+\\frac{b}{100}\\\\y&=n+\\frac{c}{10}+\\frac{d}{100}\\\\x-y&=\\frac{100m+10a+b-(100n+10c+d)}{100}\\end{aligned} math 教育部《义务教育数学课程标准（2022年版）》仅作课程范围参照；相关条目提到一位小数加减；本条两位小数示例是位值模型扩展，不代表标准原句或全国统一年级/教材编排。 m、n 被减数和减数的整数部分 a、c 被减数和减数的十分位数字 b、d 被减数和减数的百分位数字 x、y 被减数与减数 x−y 两数之差 数与运算 小数 位值 百分之一 减法 退位"
   },
   {
+    "id": "primary-decimal-subtraction-thousandths",
+    "title": "千分位小数减法中的数位对齐与连续退位",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学位值拓展示例；固定千分位，不绑定年级或教材",
+    "chapter": "数与运算 · 小数减法 · 千分位",
+    "formulaLatex": "\\begin{aligned}N_A&=1000m+100a+10b+c\\\\N_B&=1000n+100d+10e+f\\\\x&=N_A/1000,\\quad y=N_B/1000\\\\x-y&=(N_A-N_B)/1000\\quad(N_A\\ge N_B)\\end{aligned}",
+    "summary": "把 A、B 的小数点对齐，从千分位开始逐列相减；不足时从相邻高位借 1 个单位换成 10 个低位单位。固定三位小数，只计算 A≥B 的非负差。",
+    "animationType": "decimal-subtraction-thousandths-2d",
+    "searchText": "千分位小数减法中的数位对齐与连续退位 数与运算 · 小数减法 · 千分位 小学数学位值拓展示例；固定千分位，不绑定年级或教材 把 A、B 的小数点对齐，从千分位开始逐列相减；不足时从相邻高位借 1 个单位换成 10 个低位单位。固定三位小数，只计算 A≥B 的非负差。 \\begin{aligned}N_A&=1000m+100a+10b+c\\\\N_B&=1000n+100d+10e+f\\\\x&=N_A/1000,\\quad y=N_B/1000\\\\x-y&=(N_A-N_B)/1000\\quad(N_A\\ge N_B)\\end{aligned} math 课程标准相关条目提到一位小数加减；本专题固定三位小数仅作千分位位值扩展示例，不代表标准原文或全国统一年级/教材编排。 m、n A、B 的整数部分 a、d A、B 的十分位数字 b、e A、B 的百分位数字 c、f A、B 的千分位数字 x、y 被减数 A 与减数 B x−y 非负差 N_A、N_B A、B 中包含的整数千分之一份数 数与运算 小数 小数减法 位值 百分之一 千分之一 数位对齐 退位"
+  },
+  {
     "id": "primary-decimal-number-line",
     "title": "小数在数轴上的位置",
     "subject": "math",
