@@ -190,6 +190,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-parallel-plate-capacitor-energy-2d': lazy(() => import('./SeniorParallelPlateCapacitorAnimation')),
   'senior-parallel-plate-field-energy-density-2d': lazy(() => import('./SeniorParallelPlateFieldEnergyDensityAnimation')),
   'senior-coulombs-law-2d': lazy(() => import('./SeniorCoulombsLawAnimation')),
+  'senior-point-charge-electric-field-2d': lazy(() => import('./SeniorPointChargeElectricFieldAnimation')),
   'senior-rc-charging-2d': lazy(() => import('./SeniorRcChargingAnimation')),
   'senior-rc-discharging-2d': lazy(() => import('./SeniorRcDischargingAnimation')),
   'simple-harmonic-motion-2d': lazy(() => import('./SimpleHarmonicMotionAnimation')),

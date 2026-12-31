@@ -15,6 +15,13 @@
 
 本地模型/动画定向 Vitest **13/13**，完整 Vitest **400 文件、2,397/2,397**，专题 Chromium **4/4**，根路径 Production 预览全站 **889/889**；严格 TypeScript 和 **206** 条主题索引检查通过。公开 `main` 源码提交 `03a5ae09e1670a7ad9d4df7154fb9db9633805b8`；Cloudflare Pages Production/main 部署 `2ea504de-f321-48d1-9c51-b650364f3e54`。正式域与部署别名专题 Chromium 各 **4/4**；两域全部构建资源共 **574/574** 次 GET 均 HTTP 200 且字节数、SHA-256 与本地逐项一致，pageerror、失败请求及非 2xx 响应为 **0**。ZIP 与关键资源哈希见 `ROADMAP.md`。
 
+## 高中物理：单个静止点电荷的电场（2026-12-31）
+点电荷矢量场写为 `E⃗=kₑ(Q/r²)r̂`，其中 `r>0`、`r̂` 从源电荷指向场点；大小 `E=kₑ|Q|/r²`，单位为 `N/C`（等价 `V/m`）。方向按正试探电荷所受力定义：`Q>0` 向外，`Q<0` 向内；`Q=0` 时 `E=0`、方向无定义。默认 `Q=+2 μC、r=0.30 m`，代入 `kₑ=8.9875517923×10⁹ N·m²/C²` 得 `E≈199723.373162 N/C`。若 `Q=−3 μC、r=0.20 m`，则 `E≈674066.384422 N/C` 且指向源电荷；保持 Q 不变而令 r 加倍，`E` 变为原值的四分之一。模型不定义 `r=0` 处的点电荷场，也不做多个源电荷的矢量叠加。
+
+正试探电荷、场强 `E=F/q` 和 N/C 单位参照 [OpenStax《College Physics 2e》§18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited)；点电荷矢量关系和径向方向参照 [OpenStax《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field)。只作为来源核对，不代表中国教材映射或人工审核已完成；主题保持 `draft`、`lastReviewed=null`。
+
+变量表明确列出定义用的足够小正试探电荷 `q_test`，并注明它不是场的源。模型将输入换为 SI 后计算；若有限非零源电荷换算为零，或非零电荷所得场分量下溢为零，则显式拒绝该数值范围，避免把非零源误作 `Q=0`；实际 `Q=0` 仍返回零场和无定义方向。模型与动画定向 Vitest **16/16**，完整 Vitest **402 文件、2,414/2,414**。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
 

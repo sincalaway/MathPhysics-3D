@@ -1923,6 +1923,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "库仑定律：同一直线上两个点电荷间的作用力 电磁学 · 静电场与库仑定律 高中（课程模块与教材版本待映射） 在真空中计算同一直线上两个点电荷的静电力大小，并由电荷符号判断吸引或排斥方向。 F=k_e\\frac{|q_1q_2|}{r^2},\\quad k_e=\\frac{1}{4\\pi\\varepsilon_0} physics 普通高中物理（课程模块与教材版本待映射） q₁、q₂ 两个点电荷的带符号电荷量 r 两电荷之间的中心距 F 每个电荷所受静电力的大小 kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 库仑定律 作用力方向"
   },
   {
+    "id": "senior-point-charge-electric-field",
+    "title": "单个点电荷的电场：场强与方向",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 静电场与电场强度",
+    "formulaLatex": "\\vec E=k_e\\frac{Q}{r^2}\\hat r,\\quad E=k_e\\frac{|Q|}{r^2},\\quad E=\\frac{F}{q_{\\mathrm{test}}}",
+    "summary": "在真空中观察单个静止点电荷产生的径向电场，比较场强大小、距离平方反比和正负源电荷的方向。",
+    "animationType": "senior-point-charge-electric-field-2d",
+    "searchText": "单个点电荷的电场：场强与方向 电磁学 · 静电场与电场强度 高中（课程模块与教材版本待映射） 在真空中观察单个静止点电荷产生的径向电场，比较场强大小、距离平方反比和正负源电荷的方向。 \\vec E=k_e\\frac{Q}{r^2}\\hat r,\\quad E=k_e\\frac{|Q|}{r^2},\\quad E=\\frac{F}{q_{\\mathrm{test}}} physics 普通高中物理（课程模块与教材版本待映射） Q 源点电荷的带符号电荷量 q_test 定义电场用的足够小正试探电荷（不是场的源） r 源电荷到场点 P 的距离 E 场点 P 处的电场强度大小 E⃗ 场点 P 处的电场矢量 kₑ 真空库仑常量 r̂ 从源电荷指向场点的径向单位矢量 电磁学 静电场 点电荷电场 电场强度 平方反比 径向方向"
+  },
+  {
     "id": "senior-damped-harmonic-motion",
     "title": "一维水平弹簧—质点线性阻尼运动",
     "subject": "physics",

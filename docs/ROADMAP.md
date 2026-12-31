@@ -15,6 +15,19 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 | `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
 | `assets/TopicPage-OdJIdhQd.js` | 91,364 B | `cd04adf560e6de5b6c8337a29a715375c17f89bb1f6258a03425ed13ce7290d8` |
 
+## 高中物理：单个静止点电荷的电场（2026-12-31）
+
+新增 `senior-point-charge-electric-field` 草稿专题，只讨论单个静止点电荷在 `r>0` 处的电场：`E⃗=kₑ(Q/r²)r̂`、`E=kₑ|Q|/r²`，其中 `r̂` 从源电荷指向场点。方向按正试探电荷受力定义：`Q>0` 向外、`Q<0` 向内；`Q=0` 时场强为零且方向无定义，`r=0` 不属于定义域。SI 模型默认 `Q=+2 μC、r=30 cm`，得 `E≈199723.37 N/C`；距离加倍后场强为四分之一。范围不含多源叠加、连续电荷分布或运动电荷。来源：[OpenStax《College Physics 2e》§18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited) 与 [《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field)；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型/动画定向 Vitest **16/16**；完整 Vitest **402 文件、2,414/2,414**；点电荷专题 Chromium **4/4**、延迟加载布局专项 **3/3**，根路径 Production 预览全站 Chromium **893/893**。严格 TypeScript、**207** 条主题索引生成/一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **289** 个文件、**5,400,774 B**；专属动画 chunk `SeniorPointChargeElectricFieldAnimation-DPW_hgpA.js` 为 **6,802 B**，SHA-256 `350cbf789d0623287412c91e76f0527453d8eef98a5a5822448d170843c28795`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist`） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `bf0442cafb9d108fed8a797012757d396085c489228cfb10d810cd9424ba2092` |
+| `assets/index-DhUbcAHb.js` | 603,938 B | `574b8e4b987954e37e280457662d6d5eb88cb36923167b79d81a3dd9d5c82cc2` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/SeniorPointChargeElectricFieldAnimation-DPW_hgpA.js` | 6,802 B | `350cbf789d0623287412c91e76f0527453d8eef98a5a5822448d170843c28795` |
+
 ## 高中物理：理想平行板间电场能量密度（2026-12-31）
 
 新增独立草稿专题 `senior-parallel-plate-field-energy-density`，范围为真空理想平行板间均匀电场、忽略边缘效应；由 `E=V/d`、`u_E=½ε₀E²` 与 `U=u_EAd=½CV²` 串联电场强度、能量密度、板间体积和总场能。纯模型使用 SI 单位并以 `½CV²` 交叉核对；专属懒加载 SVG 随 `A、d、V` 控件同步显示数值，默认 `A=0.1 m²、d=1 mm、V=10 V`。不涵盖介质、边缘场、击穿、漏电或电路暂态。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics) 和 [OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)；主题保持 `draft`、`lastReviewed=null`。

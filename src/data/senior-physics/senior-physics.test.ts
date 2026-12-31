@@ -15,6 +15,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-electric-field-particle-motion',
       'senior-uniform-electric-potential',
       'senior-coulombs-law-point-charges',
+      'senior-point-charge-electric-field',
       'senior-damped-harmonic-motion',
       'senior-simple-harmonic-motion',
       'senior-simple-harmonic-energy',
@@ -240,12 +241,13 @@ describe('阶段六高中物理首批内容', () => {
     const circular = seniorPhysicsTopics[6];
     const electricField = seniorPhysicsTopics[7];
     const electricPotential = seniorPhysicsTopics[8];
-    const damped = seniorPhysicsTopics[10];
-    const shm = seniorPhysicsTopics[11];
-    const energyTopic = seniorPhysicsTopics[12];
-    const pendulum = seniorPhysicsTopics[13];
-    const standing = seniorPhysicsTopics[15];
-    const magnetic = seniorPhysicsTopics[16];
+    const pointChargeElectricField = seniorPhysicsTopics[10];
+    const damped = seniorPhysicsTopics[11];
+    const shm = seniorPhysicsTopics[12];
+    const energyTopic = seniorPhysicsTopics[13];
+    const pendulum = seniorPhysicsTopics[14];
+    const standing = seniorPhysicsTopics[16];
+    const magnetic = seniorPhysicsTopics[17];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');
@@ -326,6 +328,15 @@ describe('阶段六高中物理首批内容', () => {
     expect(electricPotential.formulaLatex).toContain(String.raw`\quad \Delta V_{AB}`);
     expect(electricPotential.formulaLatex).toContain(String.raw`\quad \Delta U=qV`);
     expect(electricPotential.sources.some((source) => source.url?.endsWith('/19-2-electric-potential-in-a-uniform-electric-field'))).toBe(true);
+    expect(pointChargeElectricField.id).toBe('senior-point-charge-electric-field');
+    expect(pointChargeElectricField.animationType).toBe('senior-point-charge-electric-field-2d');
+    expect(pointChargeElectricField.formulaLatex).toContain('k_e');
+    expect(pointChargeElectricField.conditions.join(' ')).toContain('Q=0');
+    expect(pointChargeElectricField.conditions.join(' ')).toContain('r=0');
+    expect(pointChargeElectricField.exercises).toHaveLength(4);
+    expect(pointChargeElectricField.sources.some((source) => source.url?.endsWith('/5-4-electric-field'))).toBe(true);
+    expect(pointChargeElectricField.reviewStatus).toBe('draft');
+    expect(pointChargeElectricField.lastReviewed).toBeNull();
     expect(damped.animationType).toBe('damped-harmonic-motion-2d');
     expect(damped.conditions.join(' ')).toContain('不讨论共振');
     expect(damped.conditions.join(' ')).toContain('A=0');
