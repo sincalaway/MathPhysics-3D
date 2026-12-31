@@ -15,6 +15,15 @@ describe('FormulaView', () => {
     expect(container.querySelector('.katex-display')).toBeInTheDocument();
   });
 
+  it('算术平均数主公式中的 x̄ 保留可见上横线', async () => {
+    const topic = topics.find(({ id }) => id === 'primary-average-meaning');
+    expect(topic).toBeDefined();
+    if (!topic) return;
+    const { container } = render(<FormulaView formula={topic.formulaLatex} />);
+    await waitFor(() => expect(container.querySelector('.katex-accent .accent-body')).toBeInTheDocument());
+    expect(container.querySelector('.katex-error')).not.toBeInTheDocument();
+  });
+
   it('全站主题公式均保留反斜杠且不会生成 KaTeX 错误标记', () => {
     for (const topic of topics) {
       expect(topic.formulaLatex, `${topic.id} 不应含由字符串转义产生的控制字符`).not.toMatch(/[\u0000-\u0009\u000B-\u000C\u000E-\u001F\u007F]/);

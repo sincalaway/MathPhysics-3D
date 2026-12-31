@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Bookmark, Check, CircleHelp, ExternalLink } from
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimationController } from '../components/AnimationController';
 import { FormulaView } from '../components/FormulaView';
+import { InlineMathSymbol } from '../components/InlineMathSymbol';
 import { PracticeCard } from '../components/PracticeCard';
 import { TopicLoadingState } from '../components/TopicLoadingState';
 import type { Topic } from '../types/topic';
@@ -86,7 +87,12 @@ export function TopicPage() {
           </section>
           <section className="detail-card variables-card">
             <div className="side-card-heading"><div><span className="eyebrow">VARIABLES</span><h2>符号说明</h2></div></div>
-            <dl className="variable-list">{topic.variables.map((variable) => <div className="variable-row" key={variable.symbol}><dt>{variable.symbol}</dt><dd><strong>{variable.name}</strong><span>{variable.unit}</span></dd></div>)}</dl>
+            <dl className="variable-list">{topic.variables.map((variable) => (
+              <div className="variable-row" key={variable.symbol}>
+                <dt>{variable.symbol === '\\bar{x}' ? <InlineMathSymbol formula={variable.symbol} label="x 上横线" /> : variable.symbol}</dt>
+                <dd><strong>{variable.name}</strong><span>{variable.unit}</span></dd>
+              </div>
+            ))}</dl>
           </section>
           <section className="detail-card conditions-card">
             <div className="side-card-heading"><div><span className="eyebrow">MODEL NOTES</span><h2>适用条件</h2></div></div>
