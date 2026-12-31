@@ -124,8 +124,8 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(211);
-    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(28);
+    expect(topics).toHaveLength(212);
+    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(29);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(26);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(60);
@@ -140,6 +140,12 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(topics.find((topic) => topic.id === 'primary-ratio-allocation')).toMatchObject({
       id: 'primary-ratio-allocation',
       title: '按比例分配',
+      stage: 'primary',
+    });
+    expect(topics.find((topic) => topic.id === 'primary-three-part-ratio-allocation')).toMatchObject({
+      id: 'primary-three-part-ratio-allocation',
+      title: '三部分按比例分配',
+      animationType: 'three-part-ratio-allocation-2d',
       stage: 'primary',
     });
     expect(topics.find((topic) => topic.id === 'primary-decimal-integer-division')).toMatchObject({

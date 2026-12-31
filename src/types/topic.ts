@@ -52,6 +52,7 @@ export const AnimationTypeSchema = z.enum([
   'proportion-2d',
   'map-scale-2d',
   'ratio-allocation-2d',
+  'three-part-ratio-allocation-2d',
   'percent-meaning-2d',
   'percent-of-quantity-2d',
   'percent-rate-2d',

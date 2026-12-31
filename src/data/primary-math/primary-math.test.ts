@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前二十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前二十九条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -46,10 +46,11 @@ describe('阶段二小学数学首批内容', () => {
       'primary-proportion-solving',
       'primary-map-scale',
       'primary-ratio-allocation',
+      'primary-three-part-ratio-allocation',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(28);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(28);
+    expect(primaryMathTopics).toHaveLength(29);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(29);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -92,6 +93,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-proportion-solving': '10',
       'primary-map-scale': '500',
       'primary-ratio-allocation': '30',
+      'primary-three-part-ratio-allocation': '60',
       'uniform-motion': '36',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
@@ -512,6 +514,33 @@ describe('阶段二小学数学首批内容', () => {
     ]);
     expect(uniformMotion?.exercises).toHaveLength(3);
     expect(uniformMotion?.exercises.map((exercise) => exercise.answer)).toEqual(['36', '5', '6']);
+  });
+
+  it('三部分按比例分配保持独立主题，只输出可整分的三项整数份额', () => {
+    const allocation = primaryMathTopics.find((topic) => topic.id === 'primary-three-part-ratio-allocation');
+    expect(allocation).toMatchObject({
+      title: '三部分按比例分配',
+      stage: 'primary',
+      animationType: 'three-part-ratio-allocation-2d',
+      formulaLatex: 'T=(p+q+r)u,\\quad u=\\frac{T}{p+q+r},\\quad A=pu,\\quad B=qu,\\quad C=ru',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(allocation?.grade).toContain('年级与教材版本待核对');
+    expect(allocation?.parameters).toEqual([
+      { key: 'total', label: '总量 T', min: 0, max: 180, step: 1, initial: 120, unit: '个' },
+      { key: 'firstRatioPart', label: '第一部分份数 p', min: 1, max: 5, step: 1, initial: 2, unit: '份' },
+      { key: 'secondRatioPart', label: '第二部分份数 q', min: 1, max: 5, step: 1, initial: 3, unit: '份' },
+      { key: 'thirdRatioPart', label: '第三部分份数 r', min: 1, max: 5, step: 1, initial: 5, unit: '份' },
+    ]);
+    expect(allocation?.conditions.join(' ')).toContain('T%(p+q+r)=0');
+    expect(allocation?.conditions.join(' ')).toContain('不四舍五入、不丢弃余数');
+    expect(allocation?.conditions.join(' ')).toContain('0:0:0 比值未定义');
+    expect(allocation?.examples.map((example) => example.answer)).toEqual(['24 个、36 个和 60 个', '12 kg、24 kg 和 48 kg', '20 个、30 个和 40 个']);
+    expect(allocation?.exercises.map((exercise) => exercise.answer)).toEqual(['60', '48', '30']);
+    expect(allocation?.relatedTopics).toEqual(['primary-ratio-allocation', 'primary-ratio-meaning', 'primary-proportion-solving']);
+    expect(allocation?.sources.some((source) => source.url === 'https://thirdspacelearning.com/us/math-resources/topic-guides/ratio-and-proportion/dividing-ratios/')).toBe(true);
+    expect(allocation?.sources.some((source) => source.url === officialPdf)).toBe(true);
   });
 
   it('按比例分配主题限定可整分的非负整数总量，并把年级映射留待核对', () => {

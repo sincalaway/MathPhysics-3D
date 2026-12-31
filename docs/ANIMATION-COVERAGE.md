@@ -3,6 +3,11 @@
 
 本地专题 Chromium **4/4**；全量 Vitest **408 文件、2,462/2,462**；全站 Playwright 首轮 **867/905**，38 个失败项单 worker 复测 **38/38**。Cloudflare Pages Production/main 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b`、来源 `405f06a`；正式域和[部署别名](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)专题 Chromium 各 **4/4**，包括带符号读数、抵消、阶段和 320px 键盘滚动。两域全部 292 个构建文件共 **584/584** 次 GET 的状态、大小与 SHA-256 一致。专属动画 chunk **6,521 B**，SHA-256 `52d65d04af9f3f5d615eeb81e29b759453f3968dcad3eb8a990fe846e5f99482`；源码与 ZIP 记录见 `ROADMAP.md`。
 
+## 小学数学：三部分按比例分配（2026-12-31）
+新增 `three-part-ratio-allocation-2d` 独立懒加载 SVG，分五步显示总量与 `p:q:r`、求总份数、求每份、分别求 A/B/C、核对总量和原比。三个颜色区分的份数块按各自参数绘制；默认 `120` 按 `2:3:5` 分成 `24、36、60`。第三项份数有独立控件。若不能整分（如 `121÷10=12 余 1`），动画说明当前组合不产生整数份额，不舍入或分配余数；零总量则说明三份为零但 `0:0:0` 未定义。动画只处理三部分正整数份数比和可整分的非负整数总量，范围仅是示例；不扩展为余数分摊、小数份额或其他比例应用。
+
+本地验收：专题 Chromium **2/2**；相关 5 文件定向 Vitest **58/58**；完整 Vitest **412 文件、2,497/2,497**。根路径 Production 预览全站 Playwright 首轮 **902/911**，9 个失败文件单 worker 复测 **28/28**，911 项均至少通过一次。严格 TypeScript、**212** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **294** 个文件、**5,471,772 B**；专属动画 chunk `ThreePartRatioAllocationAnimation-C2Q9ec_r.js` 为 **6,293 B**，SHA-256 `41e1066872ff85ed972b1b091089a1fd9a2b67644efc518b2ec66222c741c222`。
+
 ## 平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 新增 `junior-parallelogram-opposite-sides` 专属懒加载 SVG。三阶段依次显示定义中的两组平行边、辅助对角线 BD 和两组内错角/公共边、ASA 全等及对应边相等。参数只改变非退化示意平行四边形；公式和两组边长由纯模型同步计算。SVG 具有动态具名替代文本，舞台可聚焦，窄屏在舞台内部横向滚动并支持左右方向键；进度只切换讲解步骤，不表示时间。仅涵盖 `AB=CD、AD=BC` 的上述证明，不演示其他平行四边形性质。自动化验收不等同人工读屏或学科审核。
 

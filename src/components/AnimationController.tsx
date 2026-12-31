@@ -37,6 +37,7 @@ const explanationAnimationTypes = new Set<string>([
   'parabola-normal-2d',
   'parabola-normals-from-point-2d',
   'ratio-allocation-2d',
+  'three-part-ratio-allocation-2d',
   'decimal-integer-division-2d',
   'regular-triangular-prism-3d',
   'regular-tetrahedron-3d',

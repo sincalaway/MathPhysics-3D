@@ -822,6 +822,20 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .ratio-allocation-readout { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
 .ratio-allocation-readout span[data-visible='false'] { opacity: .52; }
 .ratio-allocation-warning { margin: 4px 8px 0; padding: 9px 12px; color: #ffe0b4; background: rgba(199,126,45,.14); border: 1px solid rgba(240,198,111,.28); border-radius: 10px; font-size: 12px; line-height: 1.55; }
+.three-part-ratio-stage { gap: 6px; }
+.three-part-ratio-svg { max-height: 300px; }
+.three-part-ratio-input { fill: #e6f0f5; font: 600 11px 'DM Mono','Noto Sans SC',monospace; }
+.three-part-ratio-group-label { fill: #e6f0f5; font-size: 10px; font-weight: 700; }
+.three-part-ratio-unit { fill: rgba(128,151,169,.2); stroke: rgba(230,240,245,.55); stroke-width: 1; }
+.three-part-ratio-unit--first.is-counted { fill: rgba(121,191,230,.82); }
+.three-part-ratio-unit--second.is-counted { fill: rgba(112,216,192,.78); }
+.three-part-ratio-unit--third.is-counted { fill: rgba(240,198,111,.82); }
+.three-part-ratio-unit-label { fill: #10202e; font-size: 10px; font-weight: 700; }
+.three-part-ratio-share { fill: #dff6ef; font: 600 9px 'DM Mono','Noto Sans SC',monospace; }
+.three-part-ratio-check { fill: #9de0ce; font: 9px 'DM Mono','Noto Sans SC',monospace; }
+.three-part-ratio-readout { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+.three-part-ratio-readout span[data-visible='false'] { opacity: .52; }
+.three-part-ratio-warning { margin: 4px 8px 0; padding: 9px 12px; color: #ffe0b4; background: rgba(199,126,45,.14); border: 1px solid rgba(240,198,111,.28); border-radius: 10px; font-size: 12px; line-height: 1.55; }
 
 @media (max-width: 470px) {
   .decimal-integer-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -834,6 +848,7 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
   .ratio-allocation-svg { max-height: 205px; }
   .ratio-allocation-equation { font-size: 19px; }
   .ratio-allocation-group-label { font-size: 11px; }
+  .three-part-ratio-svg { max-height: 205px; }
 }
 
 .motion-tick { position: absolute; bottom: -8px; display: grid; justify-items: center; transform: translateX(-50%); color: #9aabba; font: 8px 'DM Mono', monospace; }

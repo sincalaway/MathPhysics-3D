@@ -28,7 +28,23 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(211);
+    expect(topics).toHaveLength(212);
+  });
+
+  it('三部分按比例分配在登记表与主汇总表中保持三项范围', () => {
+    const topic = topics.find((item) => item.id === 'primary-three-part-ratio-allocation');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '三部分按比例分配', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'primary-three-part-ratio-allocation')).toEqual([
+      { id: 'primary-three-part-ratio-allocation', title: topic!.title, stage: '小学数学比例应用参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-three-part-ratio-allocation` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('n=p+q+r');
+    expect(cells[3]).toContain('C=ru');
+    expect(cells[5]).toContain('三部分正整数份数比');
+    expect(cells[5]).toContain('零总量三份为 0');
   });
 
   it('单点电荷电势差在登记表与主表中保持 B 减 A 的范围', () => {

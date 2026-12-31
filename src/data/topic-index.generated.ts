@@ -327,6 +327,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "按比例分配 数与运算 · 比和比例的应用 小学数学比例应用主题参考；年级与教材版本待核对 把一个总量按正整数份数比 p:q 分成两部分：先求总份数，再求每一份，最后分别乘回两项份数。 T=(p+q)u,\\quad u=\\frac{T}{p+q},\\quad A=pu,\\quad B=qu math 教育部《义务教育数学课程标准（2022年版）》仅作课程范围背景；具体年级、教材版本、章节与单元顺序待核对，不据此宣称完成课程映射。 T 要分配的总量 p、q 第一部分与第二部分的份数 u 每一份所对应的数量 A、B 第一部分与第二部分的数量 数与运算 比 比例 按比例分配 数量关系"
   },
   {
+    "id": "primary-three-part-ratio-allocation",
+    "title": "三部分按比例分配",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学比例应用主题参考；年级与教材版本待核对",
+    "chapter": "数与运算 · 比和比例的应用",
+    "formulaLatex": "T=(p+q+r)u,\\quad u=\\frac{T}{p+q+r},\\quad A=pu,\\quad B=qu,\\quad C=ru",
+    "summary": "把一个总量按正整数份数比 p:q:r 分成三部分：先求总份数，再求每一份，最后分别乘回三项份数。",
+    "animationType": "three-part-ratio-allocation-2d",
+    "searchText": "三部分按比例分配 数与运算 · 比和比例的应用 小学数学比例应用主题参考；年级与教材版本待核对 把一个总量按正整数份数比 p:q:r 分成三部分：先求总份数，再求每一份，最后分别乘回三项份数。 T=(p+q+r)u,\\quad u=\\frac{T}{p+q+r},\\quad A=pu,\\quad B=qu,\\quad C=ru math 教育部《义务教育数学课程标准（2022年版）》仅作课程范围背景；具体年级、教材版本、章节与单元顺序待核对，不据此宣称完成课程映射。 T 要分配的总量 p、q、r 第一、第二、第三部分的份数 u 每一份所对应的数量 A、B、C 第一、第二、第三部分的数量 数与运算 比 比例 按比例分配 三部分分配 数量关系"
+  },
+  {
     "id": "linear-function",
     "title": "一次函数图像",
     "subject": "math",
