@@ -4,6 +4,18 @@
 
 本地验收：负差定向 Vitest **27/27**；完整 Vitest **414 文件、2,503/2,503**；负差交互 Chromium **1/1**；全站根路径 Production 预览 Playwright **915/915**。严格 TypeScript、**213** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **295** 个文件、**5,484,462 B**；动画块 `DecimalSubtractionAnimation-YnZfr2Jj.js` 为 **11,713 B**，SHA-256 `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854`。
 
+**Production 与归档**：源码提交 `2481695a1d9e5c2a13a719aed79b2b9befde8b69` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `d6212856-b2af-448d-ba20-fe19cab790dd` 确认为 Production/main、来源 `2481695`；Wrangler 上传 **217** 个文件、复用 **78** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)与[部署别名专题页](https://d6212856.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)均通过 320px Chromium 检验，覆盖负差、四种精度模式、连续借位、负差练习及无页面横向溢出，页面错误和失败请求均为 0。两域全部 **295** 个 `dist` 文件共 **590/590** 次 GET 均 HTTP 200，字节数和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-decimal-negative-difference-root-2026-12-31.zip` 含 **295** 个文件、未压缩 **5,484,462 B**，逐文件匹配 `dist`；压缩后 **2,230,289 B**，SHA-256 `157a58abfeacea07ccb07ca011ac6853ac7e7cfa0f4bab40c74e323b646bbcdd`。ZIP 仅作归档，实际发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `000b5684a15aef640338c87dfa1ddcbec5cd8258b2609a000b963186cba9978e` |
+| `assets/index-DmZboKv4.js` | 612,798 B | `0612316c8b4c9e526c97cefd95474149adcf4c853994332f8102c9d527927bcf` |
+| `assets/index-DZm126yq.css` | 202,648 B | `a7db0e677d9168c5da254e85d9227009a0367f0812c1a68d27cc4835094e4f5e` |
+| `assets/TopicPage-CNMZMklA.js` | 93,554 B | `c0dda87db12c213e9a4871bf72655247fc522c85de9375763226f849d3945919` |
+| `assets/DecimalSubtractionAnimation-YnZfr2Jj.js` | 11,713 B | `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854` |
+
 ## 高中物理：单个点电荷产生的两点间电势差（2026-12-31）
 
 新增草稿专题 `senior-point-charge-potential-difference`，只研究真空中一个固定点源电荷 Q 与距源均严格大于零的观察点 A、B，并取 `V(∞)=0`：`V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，按 A→B 次序定义 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，得 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；Q=0 或两点等距时电势差为零，符号不是空间方向。范围不含试探电荷、电势能、电场矢量、多源、介质或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。公式与无穷远零点参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential)。
