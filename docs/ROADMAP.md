@@ -20,7 +20,19 @@ ZIP `/workspace/mathphysics-3d-senior-point-charge-potential-difference-root-202
 
 新增草稿主题 `primary-three-part-ratio-allocation`，与既有两部分 `p:q` 分配主题保持独立。令总份数 `n=p+q+r`，每份 `u=T/n`，再求 `A=pu、B=qu、C=ru`；默认 `T=120、p:q:r=2:3:5`，分成 `24、36、60`。模型只接受正整数 `p,q,r`、非负整数总量，并要求 `n|T`；不可整分时只提示商和余数，不舍入、不丢弃或另行分摊。`T=0` 时三份均为 0，但 `0:0:0` 未定义。范围不含小数份额或其他比例应用；主题保留 `draft`、`lastReviewed=null`。三部分方法参考 [Third Space Learning](https://thirdspacelearning.com/us/math-resources/topic-guides/ratio-and-proportion/dividing-ratios/)；教育部 2022 课标仅作课程范围背景，不据此推断中国年级映射或学科审核。
 
-本地验收：相关 5 文件定向 Vitest **58/58**；完整 Vitest **412 文件、2,497/2,497**；专题 Chromium **2/2**。根路径 Production 预览全站 Playwright 首轮 **902/911**，9 个失败文件单 worker 复测 **28/28**，911 项均至少通过一次。严格 TypeScript、**212** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **294** 个文件、**5,471,772 B**；专属动画 chunk `ThreePartRatioAllocationAnimation-C2Q9ec_r.js` 为 **6,293 B**，SHA-256 `41e1066872ff85ed972b1b091089a1fd9a2b67644efc518b2ec66222c741c222`。
+本地验收：相关 5 文件定向 Vitest **58/58**；完整 Vitest **412 文件、2,497/2,497**；专题 Chromium **2/2**。根路径 Production 预览全站 Playwright 首轮 **902/911**，9 个失败文件单 worker 复测 **28/28**，911 项均至少通过一次。严格 TypeScript、**212** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。最终根路径 `dist` 共 **294** 个文件、**5,470,842 B**；专属动画 chunk `ThreePartRatioAllocationAnimation-KveEabAD.js` 为 **6,293 B**，SHA-256 `4e0869527875810c3b6a58d39ba624d0beab0a8f6a92fde401f3a287c101f380`。首次部署时 `dist` 误用 `/MathPhysics-3D/` 子路径，线上无法启动；已显式以 `VITE_BASE_PATH=/` 重建并重新部署，重建后本地专题 Chromium **2/2**。
+
+**Production 与归档**：源码提交 `e408f59b34a0a1a15d807f602b8f58f38701ceff` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。最终 Cloudflare Pages `mathphysics-3d` 部署 `96f4c73f-bbee-472a-bf31-389046eaab63` 为 Production/main、来源 `e408f59`，上传 **216** 个文件并复用 **78** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-three-part-ratio-allocation)与[部署别名专题页](https://96f4c73f.mathphysics-3d.pages.dev/#/topic/primary-three-part-ratio-allocation)的 Chromium 各 **2/2**，覆盖目录、默认结果、阶段、余数、第三份联动、练习及 320px 深链刷新。两域全部 **294** 个 `dist` 文件共 **588/588** 次 GET 均 HTTP 200，字节数及 SHA-256 与本地逐项一致。
+
+ZIP `/workspace/mathphysics-3d-primary-three-part-ratio-allocation-root-2026-12-31.zip` 含 **294** 个文件、未压缩 **5,470,842 B**，逐文件匹配 `dist`；压缩后 **2,226,236 B**，SHA-256 `f7ef9740927621d28a94b28151c0fa345bd9c262cf2b365d1c80220f3946c609`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `071df632cca9843e1ea8662bbd5e6be556f12f7ed3349d83625d4830f4c84dd9` |
+| `assets/index-CUHFMjdz.js` | 611,404 B | `f95a89e1f42bd7f58cdbb95bdf79f7d6579752a57525a8ff1b534a2ed3c22466` |
+| `assets/index-CMvqGrML.css` | 200,557 B | `8cf63f696d8b029f56eae122eee20de249d0c97d7280d9ab53689b16cf49077f` |
+| `assets/TopicPage-BTk-nqSR.js` | 93,313 B | `11975e997868ebd54879ab56af87c7bb26b4e3c19ac38ee5813b8b872fc52de7` |
+| `assets/ThreePartRatioAllocationAnimation-KveEabAD.js` | 6,293 B | `4e0869527875810c3b6a58d39ba624d0beab0a8f6a92fde401f3a287c101f380` |
 
 ## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
 
