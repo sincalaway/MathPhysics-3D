@@ -16,6 +16,7 @@ describe('阶段六高中物理首批内容', () => {
       'senior-uniform-electric-potential',
       'senior-coulombs-law-point-charges',
       'senior-point-charge-electric-field',
+      'senior-point-charge-electric-potential-energy',
       'senior-two-point-charge-electric-field-superposition',
       'senior-damped-harmonic-motion',
       'senior-simple-harmonic-motion',
@@ -243,13 +244,13 @@ describe('阶段六高中物理首批内容', () => {
     const electricField = seniorPhysicsTopics[7];
     const electricPotential = seniorPhysicsTopics[8];
     const pointChargeElectricField = seniorPhysicsTopics[10];
-    const superposition = seniorPhysicsTopics[11];
-    const damped = seniorPhysicsTopics[12];
-    const shm = seniorPhysicsTopics[13];
-    const energyTopic = seniorPhysicsTopics[14];
-    const pendulum = seniorPhysicsTopics[15];
-    const standing = seniorPhysicsTopics[17];
-    const magnetic = seniorPhysicsTopics[18];
+    const superposition = seniorPhysicsTopics[12];
+    const damped = seniorPhysicsTopics[13];
+    const shm = seniorPhysicsTopics[14];
+    const energyTopic = seniorPhysicsTopics[15];
+    const pendulum = seniorPhysicsTopics[16];
+    const standing = seniorPhysicsTopics[18];
+    const magnetic = seniorPhysicsTopics[19];
     expect(projectile.animationType).toBe('projectile-motion-2d');
     expect(projectile.conditions.join(' ')).toContain('竖直向上');
     expect(projectile.conditions.join(' ')).toContain('空气阻力');

@@ -1935,6 +1935,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "单个点电荷的电场：场强与方向 电磁学 · 静电场与电场强度 高中（课程模块与教材版本待映射） 在真空中观察单个静止点电荷产生的径向电场，比较场强大小、距离平方反比和正负源电荷的方向。 \\vec E=k_e\\frac{Q}{r^2}\\hat r,\\quad E=k_e\\frac{|Q|}{r^2},\\quad E=\\frac{F}{q_{\\mathrm{test}}} physics 普通高中物理（课程模块与教材版本待映射） Q 源点电荷的带符号电荷量 q_test 定义电场用的足够小正试探电荷（不是场的源） r 源电荷到场点 P 的距离 E 场点 P 处的电场强度大小 E⃗ 场点 P 处的电场矢量 kₑ 真空库仑常量 r̂ 从源电荷指向场点的径向单位矢量 电磁学 静电场 点电荷电场 电场强度 平方反比 径向方向"
   },
   {
+    "id": "senior-point-charge-electric-potential-energy",
+    "title": "点电荷的电势与电势能",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 电势与电势能",
+    "formulaLatex": "V(r)=k_e\\frac{Q}{r},\\quad U=qV=k_e\\frac{Qq}{r},\\quad V(\\infty)=U(\\infty)=0,\\quad r>0",
+    "summary": "在真空中计算单个固定点电荷 Q 在距离 r 处产生的标量电势，并用试探电荷 q 求两电荷相互作用电势能。",
+    "animationType": "senior-point-charge-electric-potential-energy-2d",
+    "searchText": "点电荷的电势与电势能 电磁学 · 电势与电势能 高中（课程模块与教材版本待映射） 在真空中计算单个固定点电荷 Q 在距离 r 处产生的标量电势，并用试探电荷 q 求两电荷相互作用电势能。 V(r)=k_e\\frac{Q}{r},\\quad U=qV=k_e\\frac{Qq}{r},\\quad V(\\infty)=U(\\infty)=0,\\quad r>0 physics 普通高中物理（课程模块与教材版本待映射） Q 固定源电荷量（带符号） q 试探电荷量（带符号） r 源电荷与试探电荷之间的距离 V 源电荷在 r 处产生的电势（标量） U 两电荷系统的相互作用电势能 kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 电势 电势能 标量"
+  },
+  {
     "id": "senior-two-point-charge-electric-field-superposition",
     "title": "同一直线上两个点电荷的电场叠加",
     "subject": "physics",

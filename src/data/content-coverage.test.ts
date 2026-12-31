@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(208);
+    expect(topics).toHaveLength(209);
   });
 
   it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {
@@ -209,6 +209,25 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('带符号分量');
     expect(cells[5]).toContain('不含二维/三维分量');
+  });
+
+  it('点电荷电势与电势能专题在主表中区分源电势和相互作用能', () => {
+    const topic = topics.find((item) => item.id === 'senior-point-charge-electric-potential-energy');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'physics', title: '点电荷的电势与电势能', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'senior-point-charge-electric-potential-energy')).toEqual([
+      { id: 'senior-point-charge-electric-potential-energy', title: topic!.title, stage: '高中物理', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-point-charge-electric-potential-energy` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('V=kₑQ/r');
+    expect(cells[3]).toContain('U=qV=kₑQq/r');
+    expect(cells[3]).toContain('V(∞)=U(∞)=0');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('标量');
+    expect(cells[5]).toContain('不含多源叠加');
   });
 
   it('方程组消元专题在六列表主汇总表中明确唯一解边界与懒加载动画', () => {
