@@ -1911,6 +1911,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平行板间匀强电场的电势与电势能 电磁学 · 电势与电势能 高中（课程模块与教材版本待映射） 在忽略边缘效应的理想平行板内部扫描位置，比较电势、电势能、电场做功和受力方向。 V(y)=-E_y y,\\quad \\Delta V_{AB}=-E_y d,\\quad \\Delta U=qV,\\quad W=-\\Delta U,\\quad F_y=qE_y physics 普通高中物理（课程模块与教材版本待映射） y 从下板 A 向上为正的竖直坐标 s 位置/讲解进度，不是时间 d 两板间距 E_y 竖直电场分量 q 测试电荷（带符号） V、ΔV_AB 电势与 A 到 B 的电势差 U、W、F_y 电势能、电场做功、竖直电场力 电磁学 静电场 电势 电势能 平行板"
   },
   {
+    "id": "senior-coulombs-law-point-charges",
+    "title": "库仑定律：同一直线上两个点电荷间的作用力",
+    "subject": "physics",
+    "stage": "senior",
+    "grade": "高中（课程模块与教材版本待映射）",
+    "chapter": "电磁学 · 静电场与库仑定律",
+    "formulaLatex": "F=k_e\\frac{|q_1q_2|}{r^2},\\quad k_e=\\frac{1}{4\\pi\\varepsilon_0}",
+    "summary": "在真空中计算同一直线上两个点电荷的静电力大小，并由电荷符号判断吸引或排斥方向。",
+    "animationType": "senior-coulombs-law-2d",
+    "searchText": "库仑定律：同一直线上两个点电荷间的作用力 电磁学 · 静电场与库仑定律 高中（课程模块与教材版本待映射） 在真空中计算同一直线上两个点电荷的静电力大小，并由电荷符号判断吸引或排斥方向。 F=k_e\\frac{|q_1q_2|}{r^2},\\quad k_e=\\frac{1}{4\\pi\\varepsilon_0} physics 普通高中物理（课程模块与教材版本待映射） q₁、q₂ 两个点电荷的带符号电荷量 r 两电荷之间的中心距 F 每个电荷所受静电力的大小 kₑ 真空库仑常量，约 8.99×10⁹ 电磁学 静电场 点电荷 库仑定律 作用力方向"
+  },
+  {
     "id": "senior-damped-harmonic-motion",
     "title": "一维水平弹簧—质点线性阻尼运动",
     "subject": "physics",

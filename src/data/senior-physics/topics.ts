@@ -489,6 +489,60 @@ const seniorPhysicsRecords = [
       { label: 'OpenStax《College Physics 2e》§19.1 Electric Potential Energy and Potential Difference', url: 'https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference', note: '核对电势能、电势差与保守电场做功的关系；不复制教材文本。' },
     ], reviewStatus: 'draft', lastReviewed: null,
   },
+  {
+    id: 'senior-coulombs-law-point-charges',
+    title: '库仑定律：同一直线上两个点电荷间的作用力',
+    subject: 'physics',
+    stage: 'senior',
+    grade: '高中（课程模块与教材版本待映射）',
+    chapter: '电磁学 · 静电场与库仑定律',
+    formulaLatex: String.raw`F=k_e\frac{|q_1q_2|}{r^2},\quad k_e=\frac{1}{4\pi\varepsilon_0}`,
+    summary: '在真空中计算同一直线上两个点电荷的静电力大小，并由电荷符号判断吸引或排斥方向。',
+    variables: [
+      { symbol: 'q₁、q₂', name: '两个点电荷的带符号电荷量', unit: 'μC（模型内换算为 C）' },
+      { symbol: 'r', name: '两电荷之间的中心距', unit: 'cm（模型内换算为 m）' },
+      { symbol: 'F', name: '每个电荷所受静电力的大小', unit: 'N' },
+      { symbol: 'kₑ', name: '真空库仑常量，约 8.99×10⁹', unit: 'N·m²/C²' },
+    ],
+    conditions: [
+      '只讨论真空中两个静止点电荷，q₁ 放在所选一维坐标的左侧、q₂ 放在右侧，中心距 r>0；SI 关系为 F=kₑ|q₁q₂|/r²。',
+      '库仑公式给出力的大小，电荷量带符号；同号电荷相斥、异号电荷相吸，力沿两电荷连线。两电荷彼此所受力大小相等、方向相反。',
+      '若任一电荷为零，则力大小为零，吸引/排斥方向没有定义。q₁、q₂ 控件使用 μC，r 控件使用 cm，计算时分别换算为 C 与 m。',
+      '范围限定两个点电荷的一维相互作用，不含多电荷矢量叠加、连续电荷分布、非真空介质、运动电荷或电磁辐射；图中距离和箭头不按真实比例绘制。',
+    ],
+    derivation: [
+      '库仑定律给出两个点电荷之间静电力的大小：F=kₑ|q₁q₂|/r²，其中 kₑ=1/(4πε₀)≈8.99×10⁹ N·m²/C²。',
+      '两电荷同号时相斥、异号时相吸；在 q₁ 位于左侧、q₂ 位于右侧的坐标约定下，分别将作用力箭头画在各自电荷处。',
+      '由牛顿第三定律，q₁ 与 q₂ 彼此施加的力大小相等、方向相反；将 q₁、q₂ 从 μC 换算成 C、r 从 cm 换算成 m 后代入，即得牛顿为单位的力大小。',
+    ],
+    parameters: [
+      { key: 'charge1MicroC', label: '电荷 q₁', min: -5, max: 5, step: 1, initial: 2, unit: 'μC' },
+      { key: 'charge2MicroC', label: '电荷 q₂', min: -5, max: 5, step: 1, initial: -3, unit: 'μC' },
+      { key: 'separationCm', label: '中心距 r', min: 10, max: 100, step: 10, initial: 30, unit: 'cm' },
+    ],
+    animationType: 'senior-coulombs-law-2d',
+    difficulty: '基础',
+    examples: [{
+      prompt: '真空中 q₁=+2 μC、q₂=−3 μC，中心距 r=0.30 m。求两电荷之间静电力大小和方向。',
+      answer: '|F|≈0.599 N；相互吸引',
+      explanation: '先换为 SI 单位：|q₁q₂|=|2×10⁻⁶×(−3×10⁻⁶)| C²，r=0.30 m。F=8.98755×10⁹×6×10⁻¹²/0.30²≈0.59917 N；两电荷异号，故相互吸引。',
+    }],
+    exercises: [
+      { id: 'senior-coulombs-law-point-charges-1', prompt: 'q₁=+2 μC、q₂=+3 μC，r=0.30 m。两电荷静电力大小约为多少牛？', answer: '0.599', explanation: 'F=8.98755×10⁹×(2×10⁻⁶×3×10⁻⁶)/0.30²≈0.59917 N；同号电荷相斥。' },
+      { id: 'senior-coulombs-law-point-charges-2', prompt: '电荷量保持不变，中心距从 0.30 m 加倍到 0.60 m。静电力大小变为原来的多少倍？', answer: '0.25', explanation: 'F 与 r² 成反比；距离加倍后 F′/F=(r/r′)²=(1/2)²=1/4。' },
+      { id: 'senior-coulombs-law-point-charges-3', prompt: '若 q₁=0，q₂ 非零且两者间距大于零，库仑力大小是多少牛？', answer: '0', explanation: '由 F=kₑ|q₁q₂|/r²，q₁=0 时电荷乘积为零，所以 F=0；此时没有吸引或排斥方向。' },
+    ],
+    relatedTopics: ['senior-uniform-electric-potential', 'senior-parallel-plate-capacitor-energy'],
+    curriculumTags: ['电磁学', '静电场', '点电荷', '库仑定律', '作用力方向'],
+    textbookVersions: ['普通高中物理（课程模块与教材版本待映射）'],
+    sources: [
+      ...curriculumSources,
+      { label: 'OpenStax《College Physics 2e》§18.3 Coulomb’s Law', url: 'https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law', note: '核对点电荷力大小与平方反比、力沿两电荷连线、同号排斥/异号吸引及作用力等大反向。' },
+      { label: 'OpenStax《University Physics Volume 2》§5.3 Coulomb’s Law', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law', note: '交叉核对真空库仑常量、方向符号和静电点电荷模型；本专题不扩展至该节另述的多源电荷叠加。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 const dampedHarmonicMotionTopic: Topic = {

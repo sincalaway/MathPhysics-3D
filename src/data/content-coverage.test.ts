@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(205);
+    expect(topics).toHaveLength(206);
   });
 
   it('平行四边形对边相等专题在登记表与主汇总表中保持一致', () => {
@@ -155,6 +155,24 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('静态均匀场 SVG');
     expect(cells[5]).toContain('不含介质');
+  });
+
+  it('库仑定律专题在登记表和主汇总表中限定两个静止点电荷', () => {
+    const topic = topics.find((item) => item.id === 'senior-coulombs-law-point-charges');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'physics', reviewStatus: 'draft', lastReviewed: null });
+    expect(detailedRows.filter((row) => row.id === 'senior-coulombs-law-point-charges')).toEqual([
+      { id: 'senior-coulombs-law-point-charges', title: topic!.title, stage: '高中物理', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-coulombs-law-point-charges` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('F=kₑ|q₁q₂|/r²');
+    expect(cells[3]).toContain('同号排斥、异号吸引');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('真空静止点电荷一维 SVG');
+    expect(cells[5]).toContain('不含多电荷叠加、介质和运动电荷');
   });
 
   it('方程组消元专题在六列表主汇总表中明确唯一解边界与懒加载动画', () => {
