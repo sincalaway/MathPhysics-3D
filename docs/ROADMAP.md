@@ -1,3 +1,21 @@
+## 高中物理：单个点电荷产生的两点间电势差（2026-12-31）
+
+新增草稿专题 `senior-point-charge-potential-difference`，只研究真空中一个固定点源电荷 Q 与距源均严格大于零的观察点 A、B，并取 `V(∞)=0`：`V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，按 A→B 次序定义 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，得 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；Q=0 或两点等距时电势差为零，符号不是空间方向。范围不含试探电荷、电势能、电场矢量、多源、介质或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。公式与无穷远零点参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential)。
+
+本地验收：完整 Vitest **410 文件、2,477/2,477**；专题 Chromium **4/4**，正式域与部署别名各 4/4；全站根路径 Production 预览 Playwright **909/909**。严格 TypeScript、**211** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。`dist` 共 **293** 个文件、**5,456,351 B**；专属动画块 `SeniorPointChargePotentialDifferenceAnimation-D-TVXh42.js` 为 **6,047 B**，SHA-256 `050fbec412abec0c21fdb02cd13cd76743ae4e5b01c07063fc6de9ac599c2408`。
+
+**Production 与归档**：源码提交 `fe4b91837ebbe384bc788ad84f2c37cd1f287507` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `3f4c8c52-a0e5-4a28-a942-2b09d9026c7d` 确认为 Production/main、来源 `fe4b918`；Wrangler 上传 **220** 个文件、复用 **73** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/senior-point-charge-potential-difference)与[部署别名专题页](https://3f4c8c52.mathphysics-3d.pages.dev/#/topic/senior-point-charge-potential-difference)的专题 Chromium 各 **4/4**。两域全部 **293** 个构建文件共 **586/586** 次请求均 HTTP 200，响应字节数和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-senior-point-charge-potential-difference-root-2026-12-31.zip` 含 **293** 个文件、未压缩 **5,456,351 B**，逐文件匹配 `dist`；压缩后 **2,222,270 B**，SHA-256 `c698cbc2b05c366efc381ae44519f8d708c946a3d864481ee375c09d05cae5ee`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `c5da4e9454cb3df00fc6f0cf3a451b5e966fdee46b23a8a4f865be04e6673fc4` |
+| `assets/index-CywFyS-3.js` | 610,027 B | `93c8ce1084616a14afed891a15ab7bd7da1aaddbc97382efbe695ebb14c959db` |
+| `assets/index-CTDT3aXM.css` | 199,490 B | `2604e45d4942bcb5ba1fc1d747295f2744a06f36962c1f6d92733200e7876b2c` |
+| `assets/TopicPage-mRCFkfme.js` | 93,088 B | `367e4df2e4b702e264f5d5a8b9faa1c8da25fe054a2a05efbf198dd8002434e6` |
+| `assets/SeniorPointChargePotentialDifferenceAnimation-D-TVXh42.js` | 6,047 B | `050fbec412abec0c21fdb02cd13cd76743ae4e5b01c07063fc6de9ac599c2408` |
+
 ## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
 
 新增草稿专题 `senior-two-point-charge-electric-potential-superposition`，只研究真空中同一直线上两个固定点电荷与严格位于其间的场点 P，取 `V(∞)=0`：`V₁=kₑq₁/r₁`、`V₂=kₑq₂/r₂`、`V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`。电势为带符号标量；零总电势只表示代数抵消，不推定电场为零。默认 `q₁=+2 μC、q₂=−1 μC、r₁=20 cm、r₂=40 cm`，得 `V₁≈89875.52 V、V₂≈−22468.88 V、V≈67406.64 V`。范围不含电场矢量、连续电荷、介质、源外场点、试探电荷、电势能或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。来源：[OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential) 和 [《College Physics 2e》第 19 章总结](https://openstax.org/books/college-physics-2e/pages/19-section-summary)。
