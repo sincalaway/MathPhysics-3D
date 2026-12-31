@@ -8,6 +8,8 @@
 
 本地定向 Vitest **34/34**；完整 Vitest **414 文件、2,503/2,503**；开发预览专题 Chromium **3/3**。根路径 Production 预览全站 Playwright 首轮 **821/914**；原失败集 **48** 个规格文件、**149** 项以 **2 workers** 复测，修正前 **56/149**、首次定位器修正后 **146/149**、同步修正三处共享 helper 参数后最终 **149/149**。93 项初始失败均为 E2E 对过时可访问名称的定位；仅改测试定位器，应用代码未改。根路径 Production 构建共 **295** 文件、**5,482,371 B**，专属动画块为 **3,793 B**，SHA-256 `f5b9b450df256d9e97c78600af664d465e4666f9b70c983d4a19a88ddced8158`。
 
+**Production 与线上验收**：Cloudflare Pages `mathphysics-3d` 部署 `7454aae2-415d-43aa-98c0-e989051ad3fc` 确认为 Production/main、来源提交 `03b4a1a`。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-length-unit-conversion)和[部署别名专题页](https://7454aae2.mathphysics-3d.pages.dev/#/topic/primary-length-unit-conversion)的 Chromium 各 **3/3**；正式域与部署别名的全部 **295** 个构建文件共 **590/590** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配本地。完整资源哈希与 ZIP 归档记录见 `ROADMAP.md`。
+
 ## 小学数学：三部分按比例分配（2026-12-31）
 新增 `three-part-ratio-allocation-2d` 独立懒加载 SVG，分五步显示总量与 `p:q:r`、求总份数、求每份、分别求 A/B/C、核对总量和原比。三个颜色区分的份数块按各自参数绘制；默认 `120` 按 `2:3:5` 分成 `24、36、60`。第三项份数有独立控件。若不能整分（如 `121÷10=12 余 1`），动画说明当前组合不产生整数份额，不舍入或分配余数；零总量则说明三份为零但 `0:0:0` 未定义。动画只处理三部分正整数份数比和可整分的非负整数总量，范围仅是示例；不扩展为余数分摊、小数份额或其他比例应用。
 

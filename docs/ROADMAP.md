@@ -24,6 +24,18 @@ ZIP `/workspace/mathphysics-3d-senior-point-charge-potential-difference-root-202
 
 全站根路径 Production 预览 Playwright 首轮 **821/914**；对原失败集的 **48** 个规格文件（**149** 项）以 **2 workers** 复测，修正前 **56/149**，首轮测试定位器修正后 **146/149**，同步修正三处共享 helper 参数后最终 **149/149**。93 项初始失败均来自过时的 E2E 可访问名称；变更仅更新测试定位器，未改应用行为。
 
+**Production 与归档**：源码提交 `03b4a1ae865d67e8e27856eb8fa36a90c9142d8f` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7454aae2-415d-43aa-98c0-e989051ad3fc` 为 Production/main、来源 `03b4a1a`；Wrangler 上传 **223** 个文件、复用 **72** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-length-unit-conversion)与[部署别名专题页](https://7454aae2.mathphysics-3d.pages.dev/#/topic/primary-length-unit-conversion)的 Chromium 各 **3/3**。正式域和部署别名全部 **295** 个构建文件共 **590/590** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-primary-length-unit-conversion-root-2026-12-31.zip` 含 **295** 个文件、未压缩 **5,482,371 B**，逐文件匹配 `dist`；压缩后 **2,247,312 B**，SHA-256 `46572327fd8fc471d36f7059a241c6fbcba710d259ac69e1918a94d2b5eb7f2b`。ZIP 仅作归档，实际发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `edd58108eb213dce8c160bdfec3c7bfc0040bbfbc81ce08e3c4ceffb2da52608` |
+| `assets/index-CBV54KhM.js` | 612,754 B | `8f390e26529965cba45d96e4ed3cf071cd9565cf1b9733bc85991ab5e89de39a` |
+| `assets/index-DZm126yq.css` | 202,648 B | `a7db0e677d9168c5da254e85d9227009a0367f0812c1a68d27cc4835094e4f5e` |
+| `assets/TopicPage-BojM5Rrz.js` | 93,554 B | `2f1d53335b577b7c8142543294b74236eec6cd0848586c2c0c03d09f94ff5079` |
+| `assets/PrimaryLengthUnitConversionAnimation-DZV_PfSz.js` | 3,793 B | `f5b9b450df256d9e97c78600af664d465e4666f9b70c983d4a19a88ddced8158` |
+
 ## 小学数学：三部分按比例分配（2026-12-31）
 
 新增草稿主题 `primary-three-part-ratio-allocation`，与既有两部分 `p:q` 分配主题保持独立。令总份数 `n=p+q+r`，每份 `u=T/n`，再求 `A=pu、B=qu、C=ru`；默认 `T=120、p:q:r=2:3:5`，分成 `24、36、60`。模型只接受正整数 `p,q,r`、非负整数总量，并要求 `n|T`；不可整分时只提示商和余数，不舍入、不丢弃或另行分摊。`T=0` 时三份均为 0，但 `0:0:0` 未定义。范围不含小数份额或其他比例应用；主题保留 `draft`、`lastReviewed=null`。三部分方法参考 [Third Space Learning](https://thirdspacelearning.com/us/math-resources/topic-guides/ratio-and-proportion/dividing-ratios/)；教育部 2022 课标仅作课程范围背景，不据此推断中国年级映射或学科审核。
