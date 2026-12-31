@@ -1527,6 +1527,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "正四棱锥平行底面的正方形截面边长与面积 立体几何 · 正四棱锥截面 高中数学专题；教材模块与年级待核 在正四棱锥中沿距底面垂直高度 z 作平行底面的正方形截面，观察截面边长与面积如何按相似比缩小。 0\\le z\\le h,\\quad s=a\\left(1-\\frac zh\\right),\\quad A=a^2\\left(1-\\frac zh\\right)^2 math 具体教材版本、年级与模块映射待核；不宣称教材映射。 a 底面正方形边长 h 顶点到底面的垂直高 z 距底面的垂直高度 s 高度 z 处截面的正方形边长 A 高度 z 处截面面积 正四棱锥 平行截面 相似 截面边长 截面面积"
   },
   {
+    "id": "senior-square-pyramid-volume-slicing-integral",
+    "title": "正四棱锥体积：截面积积分",
+    "subject": "math",
+    "stage": "senior",
+    "grade": "高中数学主题；教材模块与年级待核",
+    "chapter": "立体几何 · 截面积积分",
+    "formulaLatex": "a>0,\\ h>0,\\quad s=a\\left(1-\\frac zh\\right),\\quad A=a^2\\left(1-\\frac zh\\right)^2,\\quad V=\\int_0^h A\\,\\mathrm dz=\\frac{a^2h}{3}",
+    "summary": "只讨论底边为 a、高为 h 的正四棱锥，沿距底面高度 z 的平行正方形截面建立 A(z)，并积分得到体积 V=a²h/3。",
+    "animationType": "senior-square-pyramid-slicing-integral-2d",
+    "searchText": "正四棱锥体积：截面积积分 立体几何 · 截面积积分 高中数学主题；教材模块与年级待核 只讨论底边为 a、高为 h 的正四棱锥，沿距底面高度 z 的平行正方形截面建立 A(z)，并积分得到体积 V=a²h/3。 a>0,\\ h>0,\\quad s=a\\left(1-\\frac zh\\right),\\quad A=a^2\\left(1-\\frac zh\\right)^2,\\quad V=\\int_0^h A\\,\\mathrm dz=\\frac{a^2h}{3} math 具体教材版本、年级与模块映射待核；不宣称教材映射。 a 底面正方形边长 h 锥顶到底面的垂直高 z 从底面向顶点量取的高度 s 高度 z 处平行截面的正方形边长 A 高度 z 处截面积 V 正四棱锥体积 正四棱锥 截面积 定积分 体积 相似截面 a²h/3"
+  },
+  {
     "id": "senior-square-pyramid-circumsphere",
     "title": "正四棱锥的外接球",
     "subject": "math",

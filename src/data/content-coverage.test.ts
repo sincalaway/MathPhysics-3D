@@ -28,7 +28,30 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(213);
+    expect(topics).toHaveLength(214);
+  });
+
+  it('正四棱锥截面积积分专题在详情登记表和六列表中保持范围一致', () => {
+    const topic = topics.find((item) => item.id === 'senior-square-pyramid-volume-slicing-integral');
+    expect(topic).toMatchObject({ stage: 'senior', subject: 'math', title: '正四棱锥体积：截面积积分', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('s=a');
+    expect(topic?.formulaLatex).toContain('A=a^2');
+    expect(topic?.formulaLatex).toContain('V=\\int_0^h A');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '高中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-square-pyramid-volume-slicing-integral` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('高中数学');
+    expect(cells[3]).toContain('A=a²(1−z/h)²');
+    expect(cells[3]).toContain('V=∫₀ʰA dz=a²h/3');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('a=6 cm、h=4 cm');
+    expect(cells[5]).toContain('48 cm³');
+    expect(cells[5]).toContain('不扩展表面积、棱台');
   });
 
   it('长度单位换算专题在登记表与主汇总表中保持独立范围', () => {

@@ -28,7 +28,7 @@ const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t2020060
 
 describe('阶段四高中数学主题内容', () => {
   it('路线精选目录数量准确且不作全国统一年级映射', () => {
-    expect(seniorMathDirectory.firstSet).toHaveLength(50);
+    expect(seniorMathDirectory.firstSet).toHaveLength(51);
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的理论期望值');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币首次正面等待时间的几何分布');
@@ -61,6 +61,7 @@ describe('阶段四高中数学主题内容', () => {
       '立体几何：球体积与半径三次方关系',
       '立体几何：正四面体的表面积、高与体积',
       '立体几何：正四棱锥的体积与表面积',
+      '立体几何：正四棱锥截面积积分求体积',
       '立体几何：正四棱锥的外接球',
       '立体几何：正四棱锥的内切球',
       '函数与导数：二次函数割线趋近切线与导数',
@@ -93,7 +94,7 @@ describe('阶段四高中数学主题内容', () => {
   });
 
   it('高中数学记录保持草稿状态并覆盖课程或公式来源', () => {
-    expect(seniorMathTopics).toHaveLength(53);
+    expect(seniorMathTopics).toHaveLength(54);
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -123,6 +124,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-regular-tetrahedron',
       'senior-square-pyramid-volume-surface-area',
       'senior-square-pyramid-parallel-section',
+      'senior-square-pyramid-volume-slicing-integral',
       'senior-square-pyramid-circumsphere',
       'senior-square-pyramid-insphere',
       'senior-quadratic-secant-tangent-derivative',
@@ -167,6 +169,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('parabola-latus-rectum-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-circumsphere-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-insphere-2d');
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-slicing-integral-2d');
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -192,6 +195,8 @@ describe('阶段四高中数学主题内容', () => {
           'https://mathworld.wolfram.com/SlantHeight.html',
           'https://reference.wolfram.com/language/ref/Insphere.html',
         ]));
+      } else if (topic.id === 'senior-square-pyramid-volume-slicing-integral') {
+        expect(topic.sources.map((source) => source.url)).toContain('https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing');
       } else {
         expect(topic.sources.some((source) => source.url === officialNotice)).toBe(true);
       }
@@ -237,7 +242,7 @@ describe('阶段四高中数学主题内容', () => {
     ]));
     expect(geometric?.conditions.join(' ')).toContain('不覆盖级数、无穷和、概率几何分布、复数或连续自变量');
     expect(geometric?.sources.map((source) => source.url)).toContain('https://openstax.org/books/college-algebra-2e/pages/9-3-geometric-sequences');
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '48 cm³', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {

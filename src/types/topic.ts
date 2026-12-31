@@ -12,6 +12,7 @@ export const AnimationTypeSchema = z.enum([
   'regular-tetrahedron-3d',
   'square-pyramid-volume-surface-area-3d',
   'square-pyramid-parallel-section-3d',
+  'senior-square-pyramid-slicing-integral-2d',
   'senior-square-pyramid-circumsphere-2d',
   'senior-square-pyramid-insphere-2d',
   'function-2d',
