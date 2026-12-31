@@ -21,6 +21,18 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 
 本地验收：模型/动画定向 Vitest **15/15**；完整 Vitest **404 文件、2,430/2,430**；专题 Chromium **4/4**。根路径 Production 预览全站 Playwright 首轮 **769/897**，修正共享主题计数基线后重跑失败子集 **128/128**，全项累计通过。严格 TypeScript、**208** 条主题索引一致性检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **290** 个文件、**5,415,544 B**；专属动画 chunk `SeniorTwoPointChargeElectricFieldSuperpositionAnimation-nj8WD31h.js` 为 **7,351 B**，SHA-256 `120d805f4e78b05d991426cbd2566f3b9cdebbdb55904b4c1a08384bc5d4f1a0`。
 
+**Production 与归档**：源码提交 `898a0d3b7ed7dd93b433c3a260df72a74f8ace98` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `721f9f7b-768c-4955-a2b6-dec355c9d714` 确认为 Production/main、来源 `898a0d3`；Wrangler 上传 **217** 个新文件、复用 **73** 个缓存文件。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-field-superposition) 与[部署别名专题页](https://721f9f7b.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-field-superposition)均通过默认读数、等量相消、异号同向叠加、公式阶段与 320px 键盘横向查看验收；pageerror 与失败请求为 **0**。两域全部 **290** 个构建文件共 **580/580** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项与本地一致。Wrangler 提示工作树有未提交文件；仅 `.wrangler/` 与 pnpm 生成文件未纳入提交，部署记录来源仍为 `898a0d3`。Production 构建保留既有 Zod 注释位置提示及超过 500 kB 的 3D 分块警告。
+
+ZIP `/workspace/mathphysics-3d-two-point-charge-electric-field-superposition-root-2026-12-31.zip` 含 **290** 个文件、**2,210,236 B**，逐项与 `dist` 一致；SHA-256 `0f2bbd8b379beee3c9c227a769dbe3386228afea88b46c1d20b17dd399455d42`。ZIP 仅作归档，实际发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `bf44400e255b8d5a3eb40f2efd773c78aad01533cf93f64308b9ff268d231e3b` |
+| `assets/index-BQMElmEM.js` | 605,527 B | `a93f0341575aa6d627293196d4c5d079a0202b68588435149604789d8a395d88` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/TopicPage-C5u_cdtR.js` | 92,348 B | `ac0472bab3da526945b7a92350c2e62212ec89efc087509dceecdcf23b62850c` |
+| `assets/SeniorTwoPointChargeElectricFieldSuperpositionAnimation-nj8WD31h.js` | 7,351 B | `120d805f4e78b05d991426cbd2566f3b9cdebbdb55904b4c1a08384bc5d4f1a0` |
+
 ## 高中物理：单个静止点电荷的电场（2026-12-31）
 
 新增 `senior-point-charge-electric-field` 草稿专题，只讨论单个静止点电荷在 `r>0` 处的电场：`E⃗=kₑ(Q/r²)r̂`、`E=kₑ|Q|/r²`，其中 `r̂` 从源电荷指向场点。方向按正试探电荷受力定义：`Q>0` 向外、`Q<0` 向内；`Q=0` 时场强为零且方向无定义，`r=0` 不属于定义域。SI 模型默认 `Q=+2 μC、r=30 cm`，得 `E≈199723.37 N/C`；距离加倍后场强为四分之一。范围不含多源叠加、连续电荷分布或运动电荷。来源：[OpenStax《College Physics 2e》§18.4](https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited) 与 [《University Physics Volume 2》§5.4](https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field)；主题保持 `draft`、`lastReviewed=null`。
