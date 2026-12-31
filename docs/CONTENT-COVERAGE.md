@@ -16,6 +16,12 @@
 
 限定 `A、B∈[1.000,9.999]` 且 `A≥B`；按整数千分之一份数计算 `A−B=(N_A−N_B)/1000`，逐列演示百分位到千分位、十分位到百分位及个位到十分位的连续借位。默认 `5.003−2.678=2.325`，固定保留三位小数；`A<B` 只显示范围提示。OpenStax Prealgebra 2e §5.2 仅支持对齐小数点和按位值算法的说明；教育部课程标准相关条目涉及一位小数加减，千分位在此仅作拓展示例，不据此声称固定年级或教材映射。专题保持 `draft`、`lastReviewed=null`。
 
+本地验收：专题定向 Vitest **62/62**、专题 Chromium **2/2**；完整 Vitest **417 文件、2,525/2,527** 首轮通过，两个超时用例所在文件单 worker 复测 **14/14**，全部用例均至少通过一次。全站根路径 Production 预览 Playwright 首轮 **920/921**，唯一失败的既有课程目录键盘收起用例单 worker 复测 **1/1**，累计 **921 项均至少通过一次**。严格 TypeScript、**215** 条主题索引、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **297** 个文件、**5,518,829 B**；动画 chunk **12,367 B**，SHA-256 `4da2de630e0d9e01931d3f897b7886df45d47e253b8f2800f897ae817f840c3c`。
+
+**Production 与归档**：源码提交 `ce425e5a637adbf59608ebeabd399615bd6b95b5` 已推送并核对公开 `main`。Cloudflare Pages `mathphysics-3d` 部署 `06df78e0-aeeb-46aa-af9b-2789b54f582b` 为 Production/main、来源 `ce425e5`。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction-thousandths)与[部署别名专题页](https://06df78e0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction-thousandths) Chromium 各 **2/2**；两域全部 **297** 个 `dist` 文件共 **594/594** 次 GET 均 HTTP 200，大小与 SHA-256 逐项匹配。
+
+ZIP `/workspace/mathphysics-3d-primary-decimal-subtraction-thousandths-root-2026-12-31.zip` 含 **297** 个文件、未压缩 **5,518,829 B**，逐文件匹配 `dist`；压缩后 **2,260,556 B**，SHA-256 `5e5daac767f68a8bc2170753742439db0785d88be4e3f643b3a1bdd06c8e4a84`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
 ## 小学数学：长度单位换算：mm、cm、m、km（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

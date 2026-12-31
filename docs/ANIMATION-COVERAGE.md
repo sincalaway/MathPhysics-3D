@@ -3,6 +3,13 @@
 
 本地专题 Chromium **4/4**；全量 Vitest **408 文件、2,462/2,462**；全站 Playwright 首轮 **867/905**，38 个失败项单 worker 复测 **38/38**。Cloudflare Pages Production/main 部署 `9ac03269-d16f-48a4-b6e9-1ea35bbd7c1b`、来源 `405f06a`；正式域和[部署别名](https://9ac03269.mathphysics-3d.pages.dev/#/topic/senior-two-point-charge-electric-potential-superposition)专题 Chromium 各 **4/4**，包括带符号读数、抵消、阶段和 320px 键盘滚动。两域全部 292 个构建文件共 **584/584** 次 GET 的状态、大小与 SHA-256 一致。专属动画 chunk **6,521 B**，SHA-256 `52d65d04af9f3f5d615eeb81e29b759453f3968dcad3eb8a990fe846e5f99482`；源码与 ZIP 记录见 `ROADMAP.md`。
 
+## 小学数学：千分位小数减法中的数位对齐与连续退位（2026-12-31）
+新增 `decimal-subtraction-thousandths-2d` 独立懒加载 SVG 动画，按小数数位对齐并逐列显示跨零连续退位；默认逐步得到 `5.003−2.678=2.325`。输入 A、B 均为 `1.000–9.999` 的固定三位小数示例且需 `A≥B`；若 `A<B`，动画仅呈现范围提示，不生成负差。进度滑块可逐步定位解释阶段，动态图像说明当前运算；页面还支持修改两数并即时联动更新结果。320px 视口无页面横向溢出，专题保持 `draft`、`lastReviewed=null`。
+
+本地专题 Chromium **2/2**；专题定向 Vitest **62/62**。完整 Vitest 首轮 **417 文件、2,525/2,527**，两项超时用例所在文件单 worker 复测 **14/14**；全站 Playwright 首轮 **920/921**，唯一既有课程目录键盘用例单 worker 复测 **1/1**，所有用例均至少通过一次。专属动画 chunk **12,367 B**，SHA-256 `4da2de630e0d9e01931d3f897b7886df45d47e253b8f2800f897ae817f840c3c`。
+
+**Production 与线上验收**：源码提交 `ce425e5a637adbf59608ebeabd399615bd6b95b5`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `06df78e0-aeeb-46aa-af9b-2789b54f582b`，来源 `ce425e5`。正式域和[部署别名](https://06df78e0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction-thousandths)专题 Chromium 各 **2/2**；两域全部 **297** 个 `dist` 文件共 **594/594** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配本地。完整提交、ZIP 与资源哈希见 `ROADMAP.md`。
+
 ## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
 新增 `senior-square-pyramid-slicing-integral-2d` 专属懒加载 SVG 三阶段讲解：先从底面向顶点标出高度 `z` 与边长为 `s=a(1−z/h)` 的正方形截面，再显示 `A(z)=a²(1−z/h)²` 并累计从底面到当前高度的截面积，最后呈现 `V=∫₀ʰA(z)dz=a²h/3` 及上下端点结果。`a、h` 控件范围均为 1–10 cm，默认 `6 cm、4 cm`；截面面积、累计体积、总量及动态 SVG 可访问描述随参数/进度更新。舞台可聚焦、320px 窄屏内部横向滚动并支持左右方向键，页面本身不溢出；播放、暂停与重置控件可用。范围只含正四棱锥的水平平行底面截面，不演示一般或斜棱锥、棱台、表面积或其他旋转体；主题保持 `draft`、`lastReviewed=null`。
 

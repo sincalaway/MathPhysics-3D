@@ -3,6 +3,13 @@
 
 概念定义、正向对边性质和内错角—公共边—ASA 证明参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)。交互尺寸只供构造非退化图形，不影响定理适用性。本批不涉及逆命题、其他平行四边形性质、面积或其他四边形；主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核或中国教材映射。
 
+## 小学数学：千分位小数减法中的数位对齐与连续退位（2026-12-31）
+输入 A、B 限为 `1.000–9.999` 的固定三位小数，且只计算 `A≥B`。把两数换成整数千分之一份数 `N_A=1000A`、`N_B=1000B`，再算 `A−B=(N_A−N_B)/1000`，以固定三位小数呈现；例如 `5.003−2.678` 化成 `5003−2678=2325` 个千分之一，结果为 `2.325`。动画按个位、十分位、百分位、千分位逐列演示；低位不足时从左侧有效位借 1，遇到中间的 0 则连续向更高一位借位。`A<B` 时只给出 `A≥B` 范围提示，不计算负数结果。内部整数算法避免浮点误差并保持结果精确到千分位。
+
+方法参照 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations) 中对齐小数位和按位值计算的做法；本交互两数固定三位精度，使各位及补位明确。课程标准相关条目只作为一位小数运算的背景，不能据此认定千分位对应固定年级或教材。主题保持 `draft`、`lastReviewed=null`，自动化验收不替代人工学科审核。
+
+本地专题 Vitest **62/62**、专题 Chromium **2/2**；完整 Vitest 两项超时用例按单 worker 复测 **14/14**，全站 Playwright 唯一既有课程目录键盘用例单 worker 复测 **1/1**，累计所有测试项均至少通过一次。公开 `main` 源码提交 `ce425e5a637adbf59608ebeabd399615bd6b95b5`；Cloudflare Pages Production/main 部署 `06df78e0-aeeb-46aa-af9b-2789b54f582b`。正式域与部署别名专题 Chromium 各 **2/2**；两域全部 **297** 个构建资源共 **594/594** 次 GET 的 HTTP 状态、大小和 SHA-256 均与本地 `dist` 一致。ZIP 与关键资源哈希见 `ROADMAP.md`。
+
 ## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
 对底边为 `a>0` 的正方形底面、垂直高 `h>0` 的正四棱锥，从底面向顶点量 `z∈[0,h]`。平行于底面的截面与底面相似，边长 `s(z)=a(1−z/h)`，故 `A(z)=s(z)²=a²(1−z/h)²`；薄片法给出 `V=∫₀ʰA(z)dz=a²[h·(1−z/h)³/−3]₀ʰ=a²h/3`。端点面积分别为 `A(0)=a²`、`A(h)=0`，积分单位由 cm²·cm 得 cm³。默认 `a=6 cm、h=4 cm`，得到 `V=48 cm³`。该几何与截面积积分方法参照 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)；来源例题从顶点量 `x`，与本专题底面坐标关系为 `x=h−z`。本专题不外推至一般/斜棱锥、棱台、斜截面、表面积或其他旋转体；状态仍为 `draft`、`lastReviewed=null`，教材映射和人工学科审核待完成。
 

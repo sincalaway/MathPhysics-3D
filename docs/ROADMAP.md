@@ -16,6 +16,24 @@ ZIP `/workspace/mathphysics-3d-decimal-negative-difference-root-2026-12-31.zip` 
 | `assets/TopicPage-CNMZMklA.js` | 93,554 B | `c0dda87db12c213e9a4871bf72655247fc522c85de9375763226f849d3945919` |
 | `assets/DecimalSubtractionAnimation-YnZfr2Jj.js` | 11,713 B | `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854` |
 
+## 小学数学：千分位小数减法中的数位对齐与连续退位（2026-12-31）
+
+新增独立草稿专题 `primary-decimal-subtraction-thousandths`，只覆盖 `A、B∈[1.000,9.999]` 且 `A≥B`。以整数千分之一份数 `N_A=1000A`、`N_B=1000B` 计算 `A−B=(N_A−N_B)/1000`，结果固定显示三位小数；默认 `5.003−2.678=2.325`，逐列说明小数点对齐和连续退位。若 `A<B`，只显示 `需要 A≥B` 的范围提示，不计算负差。方法参照 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；课程标准相关条目仅作为一位小数运算的宽泛背景，千分位在此为方法扩展示例，不推断固定年级或教材映射。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：专题模型、动画和数据定向 Vitest **62/62**，专题 Chromium **2/2**。完整 Vitest **417 文件、2,525/2,527** 首轮通过；两个超时用例所在文件按单 worker 隔离复测 **14/14**，全部 2,527 项均至少通过一次。全站根路径 Production 预览 Playwright 首轮 **920/921**；唯一失败的既有课程目录键盘收起用例单 worker 复测 **1/1**，累计 **921 项均至少通过一次**。严格 TypeScript、**215** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。构建保留既有 Zod 注释位置提示及约 **891.51 kB** Cuboid 分块警告。`dist` 共 **297** 个文件、**5,518,829 B**；专属动画 chunk `DecimalSubtractionThousandthsAnimation-BAYxwk15.js` 为 **12,367 B**，SHA-256 `4da2de630e0d9e01931d3f897b7886df45d47e253b8f2800f897ae817f840c3c`。
+
+**Production 与归档**：源码提交 `ce425e5a637adbf59608ebeabd399615bd6b95b5` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `06df78e0-aeeb-46aa-af9b-2789b54f582b` 确认为 Production/main、来源 `ce425e5`；Wrangler 上传 **224** 个文件、复用 **73** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction-thousandths)与[部署别名专题页](https://06df78e0.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction-thousandths)的 Chromium 各 **2/2**；两域全部 **297** 个 `dist` 文件共 **594/594** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项与本地一致。
+
+ZIP `/workspace/mathphysics-3d-primary-decimal-subtraction-thousandths-root-2026-12-31.zip` 含 **297** 个文件、未压缩 **5,518,829 B**，逐文件匹配 `dist`；压缩后 **2,260,556 B**，SHA-256 `5e5daac767f68a8bc2170753742439db0785d88be4e3f643b3a1bdd06c8e4a84`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `250c0746ea3317b321bccb1b655c8996914ca24643cc2c5157b1eaa43d6da339` |
+| `assets/index-cYvtU_BC.js` | 616,136 B | `9c09078e5f4a1f89c9c9590d123dc88d3da9c935edc5c0d6a77a1a06a9143f11` |
+| `assets/index-DZm126yq.css` | 202,648 B | `a7db0e677d9168c5da254e85d9227009a0367f0812c1a68d27cc4835094e4f5e` |
+| `assets/TopicPage-Cs31bvJ0.js` | 94,595 B | `84fe8db9d981b7732841678ff93283a41dbd64272f7713f5429fedb5ef3a958f` |
+| `assets/DecimalSubtractionThousandthsAnimation-BAYxwk15.js` | 12,367 B | `4da2de630e0d9e01931d3f897b7886df45d47e253b8f2800f897ae817f840c3c` |
+
 ## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
 
 新增草稿专题 `senior-square-pyramid-volume-slicing-integral`，仅研究底面边长 `a>0` 的正方形、顶点在底面中心正上方且垂直高 `h>0` 的正四棱锥。从底面向顶点取 `z∈[0,h]`，相似截面边长 `s=a(1−z/h)`、截面积 `A(z)=a²(1−z/h)²`，故 `V=∫₀ʰA(z)dz=a²h/3`。默认 `a=6 cm、h=4 cm`，得到 `V=48 cm³`。只涵盖水平平行底面的正方形截面与体积积分；排除表面积、棱台、一般/斜四棱锥、斜截面和其他旋转体。方法参照 [OpenStax Calculus Volume 1 §6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)；来源以距顶点的 `x` 量高，本专题从底面量 `z`，两者满足 `x=h−z`。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
