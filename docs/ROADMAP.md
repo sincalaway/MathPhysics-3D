@@ -33,6 +33,23 @@ ZIP `/workspace/mathphysics-3d-senior-parallel-plate-field-energy-density-root-2
 | `assets/TopicPage-CsXDpe30.js` | 91,655 B | `6dc784cac6b4c8fc97cb9652556e0e302c520de6a3b3606dd717977cecadf604` |
 | `assets/SeniorParallelPlateFieldEnergyDensityAnimation-B-hZ7tjs.js` | 5,884 B | `abfa84aca877c06028a90a47695ba3e10d1ad12024708478dcc76a0b3a06ea68` |
 
+## 高中物理：库仑定律——同一直线上两个点电荷的作用力（2026-12-31）
+
+新增专题 `senior-coulombs-law-point-charges`，只讨论真空中同一直线上两个静止点电荷：力的大小 `F=kₑ|q₁q₂|/r²`，`kₑ=8.9875517923×10⁹ N·m²/C²`；同号相斥、异号相吸，两个作用力等大反向。任一电荷为零时力为零且方向无定义。控件范围 `q₁、q₂∈[−5,+5] μC`（步长 1 μC）、`r∈[10,100] cm`（步长 10 cm），内部换算为 SI。默认 `+2 μC、−3 μC、30 cm`，得 `F≈0.5991701195 N`。不扩展到多电荷叠加、连续电荷分布、介质、运动电荷或辐射；主题保持 `draft`、`lastReviewed=null`。公式与作用力方向参照 [OpenStax《College Physics 2e》§18.3](https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law) 和 [《University Physics Volume 2》§5.3](https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law)。
+
+本地验收：模型与动画 Vitest **13/13**、专题 Chromium **4/4**；完整 Vitest **400 文件、2,397/2,397**；根路径 Production 预览全站 Playwright **889/889**；严格 TypeScript、**206** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **287** 个文件、**5,386,961 B**，专属动画 chunk **6,370 B**。构建保留既有 Zod 源码注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与归档**：源码提交 `03a5ae09e1670a7ad9d4df7154fb9db9633805b8` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `2ea504de-f321-48d1-9c51-b650364f3e54` 确认为 Production/main、来源 `03a5ae0`。正式域 [专题页](https://mathphysics-3d.pages.dev/#/topic/senior-coulombs-law-point-charges) 与[本次部署别名专题页](https://2ea504de.mathphysics-3d.pages.dev/#/topic/senior-coulombs-law-point-charges) 的 Chromium 专项各 **4/4**；正式域和部署别名全部 **287** 个 `dist` 文件共 **574/574** 次 GET 均 HTTP 200，大小与 SHA-256 逐项匹配本地；两域 pageerror、失败请求和非 2xx 响应均为 **0**。ZIP `/workspace/mathphysics-3d-senior-coulombs-law-root-2026-12-31.zip` 含 **287** 个文件、**2,200,822 B**，逐文件匹配 `dist`，SHA-256 `14e2c1cdc798f307868c51fdae01178a880c671357a66936c33cf76741c7146b`；ZIP 仅作归档，发布内容为 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `154b5d6fea3436add8791b31821177da800dd8b813a70c8aff8b449b8769d695` |
+| `assets/index-BOB2dXRk.js` | 602,462 B | `38cb8f08cc3c5690591f198e21406070760272846ed90589827349920218a737` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/TopicPage-ChwWyz5o.js` | 91,825 B | `22ae3b75b6347a27b9018ddec0f7eef2e1e53f6e77ca7ff3a38fb7151e9e0abb` |
+| `assets/SeniorCoulombsLawAnimation-DhXDcxaA.js` | 6,370 B | `f5ed2598f803b430856d1affffb6b700ee33d8f28e449097ba6b575ed9db967e` |
+
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 
 新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。

@@ -8,6 +8,13 @@
 
 默认值以 `½CV²` 独立交叉核对通过；完整 Vitest **398 文件、2,383/2,383**，根路径 Production 预览全站 Playwright **885/885**。正式域与部署别名上的专题 Chromium 各 **4/4**，两域全部 **286** 个 `dist` 文件共 **572/572** 次请求均 HTTP 200，响应大小与 SHA-256 逐项匹配本地；页面错误与失败请求为 **0**。源码提交 `b9f3d498faaae0d86fc0b03eb66c27f8d6fa2fce` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `75a6b20f-0a3d-4f02-b880-929c5a246655`，资源哈希和 ZIP 归档见 `ROADMAP.md`。
 
+## 高中物理：库仑定律与两个点电荷（2026-12-31）
+限真空中同一直线上的两个静止点电荷，取 `r>0`。库仑力大小为 `F=kₑ|q₁q₂|/r²`，其中 `kₑ=1/(4πε₀)=8.9875517923×10⁹ N·m²/C²`；两电荷各受沿连线、等大反向的力。同号相斥，异号相吸。若任一电荷为零，`F=0`，不能再给出吸引或排斥方向。输入从 `μC` 乘 `10⁻⁶` 转为 C、从 cm 乘 `10⁻²` 转为 m，代入后量纲为 N。
+
+独立核对默认值 `q₁=+2 μC、q₂=−3 μC、r=0.30 m`：`F=8.9875517923×10⁹×|(2×10⁻⁶)(−3×10⁻⁶)|/(0.30)²≈0.5991701195 N`，且异号表示相吸。规则参照 [OpenStax《College Physics 2e》§18.3](https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law) 与 [《University Physics Volume 2》§5.3](https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law)。内容仅覆盖静止点电荷的静电力，不含多电荷叠加、连续分布、介质或运动电荷；主题保持 `draft`、`lastReviewed=null`，自动化测试不替代人工学科审核。
+
+本地模型/动画定向 Vitest **13/13**，完整 Vitest **400 文件、2,397/2,397**，专题 Chromium **4/4**，根路径 Production 预览全站 **889/889**；严格 TypeScript 和 **206** 条主题索引检查通过。公开 `main` 源码提交 `03a5ae09e1670a7ad9d4df7154fb9db9633805b8`；Cloudflare Pages Production/main 部署 `2ea504de-f321-48d1-9c51-b650364f3e54`。正式域与部署别名专题 Chromium 各 **4/4**；两域全部构建资源共 **574/574** 次 GET 均 HTTP 200 且字节数、SHA-256 与本地逐项一致，pageerror、失败请求及非 2xx 响应为 **0**。ZIP 与关键资源哈希见 `ROADMAP.md`。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
 

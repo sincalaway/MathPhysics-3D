@@ -18,6 +18,8 @@
 
 本地验收：模型与动画 Vitest **13/13**、专题 Chromium **4/4**；完整 Vitest **400 文件、2,397/2,397**；根路径 Production 预览全站 Playwright **889/889**；严格 TypeScript、**206** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。`dist` 共 **287** 个文件、**5,386,961 B**；专属动画 chunk **6,370 B**，SHA-256 `f5ed2598f803b430856d1affffb6b700ee33d8f28e449097ba6b575ed9db967e`。
 
+**Production 与归档**：公开 `main` 源码提交 `03a5ae09e1670a7ad9d4df7154fb9db9633805b8` 已推送并核对；Cloudflare Pages `mathphysics-3d` 部署 `2ea504de-f321-48d1-9c51-b650364f3e54` 为 Production/main、来源 `03a5ae0`。正式域与[部署别名](https://2ea504de.mathphysics-3d.pages.dev/#/topic/senior-coulombs-law-point-charges) 的专题 Chromium 各 **4/4**；两域全部 **287** 个 `dist` 文件共 **574/574** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地，pageerror、失败请求及非 2xx 响应均为 **0**。ZIP `/workspace/mathphysics-3d-senior-coulombs-law-root-2026-12-31.zip` 共 **287** 个文件、**2,200,822 B**，逐文件匹配 `dist`，SHA-256 `14e2c1cdc798f307868c51fdae01178a880c671357a66936c33cf76741c7146b`；完整资源哈希见 `ROADMAP.md`。
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

@@ -18,6 +18,11 @@
 
 **Production 与线上验收**：部署 `75a6b20f-0a3d-4f02-b880-929c5a246655` 为 Cloudflare Pages Production/main、来源 `b9f3d49`；正式域与[部署别名](https://75a6b20f.mathphysics-3d.pages.dev/#/topic/senior-parallel-plate-field-energy-density)的专题 Chromium 各 **4/4**。两域全部 **286** 个 `dist` 文件共 **572/572** 次请求均 HTTP 200，响应大小和 SHA-256 与本地一致；页面错误、失败请求均为 **0**。源码提交、ZIP 与关键资源哈希见 `ROADMAP.md`。
 
+## 高中物理：库仑定律与两个点电荷（2026-12-31）
+新增 `senior-coulombs-law-2d` 专属懒加载 SVG：在同一直线上显示两个静止点电荷，`q₁、q₂、r` 控件驱动电荷符号、中心距、力的大小及两端受力箭头。异号时箭头相向表示吸引，同号时背向表示排斥；任一电荷为零时读数为零且隐藏受力箭头。读数由 SI 换算后的 `F=kₑ|q₁q₂|/r²` 计算。进度只切换讲解步骤，不表示时间；示意图不按真实比例。专题 Chromium **4/4**，涵盖默认例、符号与反平方关系、零电荷和 320px 舞台键盘滚动。
+
+模型与动画定向 Vitest **13/13**；完整 Vitest **400 文件、2,397/2,397**，根路径 Production 预览全站 Chromium **889/889**。正式域与部署别名的专题 Chromium 各 **4/4**；两域全部 **287** 个 `dist` 文件共 **574/574** 次 GET 均 HTTP 200，字节数与 SHA-256 逐项匹配；pageerror、失败请求和非 2xx 响应为 **0**。专属动画 chunk **6,370 B**，SHA-256 `f5ed2598f803b430856d1affffb6b700ee33d8f28e449097ba6b575ed9db967e`；完整归档及部署证据见 `ROADMAP.md`。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 新增 `junior-inscribed-central-angle` 专属懒加载 SVG：展示同圆 O、关于过 O 水平中心线对称的 A/B，以及位于 AB 优弧内部的 C；圆心角 θ 与所截小弧 AB 的关系驱动 `∠ACB=θ/2`。三阶段依次说明圆心角与小弧、圆周角截弧、两角关系；进度只切换讲解步骤，不表示时间。窄屏舞台允许内部横向滚动并由方向键查看，页面本身保持无横向溢出；主题保持 `draft`、`lastReviewed=null`，自动化不等同人工学科审核。
 
