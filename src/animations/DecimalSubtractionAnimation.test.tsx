@@ -40,19 +40,26 @@ describe('小数减法竖式动画', () => {
     expect(screen.getByText('4.64')).toBeInTheDocument();
   });
 
-  it('被减数小于减数时给出边界提示而不伪造负差', () => {
-    render(<DecimalSubtractionAnimation {...props} params={{ wholeA: 1, tenthsA: 1, hundredthsA: 2, wholeB: 1, tenthsB: 1, hundredthsB: 3 }} />);
-    expect(screen.getByRole('img', { name: /1\.12 小于 1\.13；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
-    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
-    expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
+  it('A<B 时交换竖式顺序计算绝对差、逐列借位并在结果前加负号', () => {
+    render(<DecimalSubtractionAnimation {...props} params={{ wholeA: 1, tenthsA: 8, hundredthsA: 7, wholeB: 2, tenthsB: 1, hundredthsB: 2 }} />);
+    expect(screen.getByRole('img', { name: /1\.87 − 2\.12 = −0\.25；A 小于 B，先按 B 减 A 求绝对差，再加负号；结果：1\.87 − 2\.12 = −0\.25/ })).toBeInTheDocument();
+    expect(screen.getByText('较大数 B')).toBeInTheDocument();
+    expect(screen.getByText('较小数 A')).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-borrow-hundredths')).toBeVisible();
+    expect(screen.getByTestId('decimal-borrow-tenths')).toBeVisible();
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('2+10−7=5 个百分之一');
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('1+10−1−8=2 个十分之一');
+    expect(screen.getByTestId('decimal-subtraction-calculation')).toHaveTextContent('2−1−1=0 个个位');
+    expect(screen.getByTestId('decimal-subtraction-result-sign')).toHaveTextContent('−');
+    expect(screen.getByTestId('decimal-subtraction-pending-result')).toHaveTextContent('−0.25');
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('−0.25');
   });
 
-  it('混合精度下 A 小于 B 时提示边界且不显示负差', () => {
+  it('混合精度下 A<B 时仍按补零后的 B−A 求绝对差', () => {
     render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 1, wholeA: 1, tenthsA: 1, hundredthsA: 9, wholeB: 2, tenthsB: 8, hundredthsB: 7 }} />);
-    expect(screen.getByRole('img', { name: /1\.1 小于 2\.87；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
-    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
-    expect(screen.queryByText('-1.77')).not.toBeInTheDocument();
-    expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /1\.1 − 2\.87 = −1\.77；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('−1.77');
   });
 
   it('模式 2 忽略 B 的百分位并显示补零，且只在十分位借位', () => {
@@ -73,11 +80,12 @@ describe('小数减法竖式动画', () => {
     expect(screen.getByText('0.10')).toBeInTheDocument();
   });
 
-  it('模式 2 在归一化后 A 小于 B 时阻止负差', () => {
+  it('模式 2 在归一化后 A<B 时用补零后的 B 计算负差', () => {
     render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 2, wholeA: 1, tenthsA: 0, hundredthsA: 0, wholeB: 1, tenthsB: 1, hundredthsB: 9 }} />);
-    expect(screen.getByRole('img', { name: /1\.00 小于 1\.1；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
-    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
-    expect(screen.queryByText('-0.10')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /1\.00 − 1\.1 = −0\.10；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero-b')).toHaveTextContent('0');
+    expect(screen.getByTestId('decimal-subtraction-padding-caption-b')).toHaveTextContent('补 0');
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('−0.10');
   });
 
   it('模式 3 把 A、B 的百分位都归零，保留百分位结果并逐一标示补零', () => {
@@ -92,12 +100,12 @@ describe('小数减法竖式动画', () => {
     expect(screen.getByText(/双十分位模式：A 和 B 都只到十分位/)).toBeInTheDocument();
   });
 
-  it('模式 3 使用归零后的两个百分位执行 A≥B 边界检查', () => {
+  it('模式 3 归零两个百分位后仍可正确显示负差', () => {
     render(<DecimalSubtractionAnimation {...props} params={{ precisionMode: 3, wholeA: 1, tenthsA: 0, hundredthsA: 9, wholeB: 1, tenthsB: 1, hundredthsB: 0 }} />);
-    expect(screen.getByRole('img', { name: /1\.0 小于 1\.1；本演示只计算被减数不小于减数/ })).toBeInTheDocument();
-    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('—');
-    expect(screen.queryByText('-0.10')).not.toBeInTheDocument();
-    expect(screen.getByText(/请先调节参数，使 A ≥ B/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /1\.0 − 1\.1 = −0\.10；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeInTheDocument();
+    expect(screen.getByTestId('decimal-subtraction-padded-zero-b')).toHaveTextContent('0');
+    expect(screen.getByTestId('decimal-subtraction-padded-zero')).toHaveTextContent('0');
+    expect(screen.getByText('差（保留两位）').parentElement).toHaveTextContent('−0.10');
   });
 
   it('按进度先后显示百分位与十分位借位', () => {

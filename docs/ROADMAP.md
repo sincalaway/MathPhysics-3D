@@ -1,3 +1,9 @@
+## 小学数学：小数减法的负差（2026-12-31）
+
+在既有 `primary-decimal-subtraction` 中只扩展 A<B 时的负差处理。输入仍限正数 `1.00–9.99`，沿用双百分位、两种单边十分位与双十分位四种模式；A<B 时互换竖式上下顺序，按 B−A 逐列求绝对差后加负号。例 `1.87−2.12=−(2.12−1.87)=−0.25`；跨模式结果范围 `−8.99–8.99`，零仍显示 `0.00`。不扩展负数输入、千分位及更高精度或其他运算；主题仍为草稿，不推定课程映射或人工学科审核。
+
+本地验收：负差定向 Vitest **27/27**；完整 Vitest **414 文件、2,503/2,503**；负差交互 Chromium **1/1**；全站根路径 Production 预览 Playwright **915/915**。严格 TypeScript、**213** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **295** 个文件、**5,484,462 B**；动画块 `DecimalSubtractionAnimation-YnZfr2Jj.js` 为 **11,713 B**，SHA-256 `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854`。
+
 ## 高中物理：单个点电荷产生的两点间电势差（2026-12-31）
 
 新增草稿专题 `senior-point-charge-potential-difference`，只研究真空中一个固定点源电荷 Q 与距源均严格大于零的观察点 A、B，并取 `V(∞)=0`：`V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，按 A→B 次序定义 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，得 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；Q=0 或两点等距时电势差为零，符号不是空间方向。范围不含试探电荷、电势能、电场矢量、多源、介质或运动；主题保持 `draft`、`lastReviewed=null`，课程映射与人工学科审核待完成。公式与无穷远零点参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential)。

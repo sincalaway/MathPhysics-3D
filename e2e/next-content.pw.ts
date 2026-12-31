@@ -318,8 +318,8 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   const mixedWholeA = page.locator('#parameter-wholeA');
   await mixedWholeA.focus();
   await page.keyboard.press('Home');
-  await expect(page.getByRole('img', { name: /1\.1 小于 2\.87；本演示只计算被减数不小于减数/ })).toBeVisible();
-  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await expect(page.getByRole('img', { name: /1\.1 − 2\.87 = −1\.77；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('−1.77');
   await mixedWholeA.focus();
   await page.keyboard.press('End');
   for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowLeft');
@@ -346,8 +346,8 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await expect(page.locator('#parameter-tenthsB')).toBeVisible();
   await page.locator('#parameter-wholeA').focus();
   await page.keyboard.press('Home');
-  await expect(page.getByRole('img', { name: /1\.13 小于 2\.8；本演示只计算被减数不小于减数/ })).toBeVisible();
-  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await expect(page.getByRole('img', { name: /1\.13 − 2\.8 = −1\.67；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('−1.67');
   await page.locator('#parameter-wholeA').fill('5');
   await expect(page.getByRole('img', { name: /5\.13 − 2\.8 = 2\.33/ })).toBeVisible();
   await page.getByRole('button', { name: '都到百分位' }).click();
@@ -365,8 +365,8 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await expect(page.getByText(/双十分位模式：A 和 B 都只到十分位/)).toBeVisible();
   await page.locator('#parameter-wholeA').focus();
   await page.keyboard.press('Home');
-  await expect(page.getByRole('img', { name: /1\.1 小于 2\.8；本演示只计算被减数不小于减数/ })).toBeVisible();
-  await expect(page.locator('.primary-animation-readout')).toContainText('—');
+  await expect(page.getByRole('img', { name: /1\.1 − 2\.8 = −1\.70；A 小于 B，先按 B 减 A 求绝对差，再加负号/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('−1.70');
   await page.locator('#parameter-wholeA').fill('5');
   await expect(page.getByRole('img', { name: /5\.1 − 2\.8 = 2\.30/ })).toBeVisible();
   await page.getByRole('button', { name: '都到百分位' }).click();
@@ -403,7 +403,7 @@ test('小数减法可逐位连续借位、校验参数边界、响应式公式�
   await page.keyboard.press('End');
   await page.locator('#parameter-hundredthsB').focus();
   await page.keyboard.press('End');
-  await expect(page.getByRole('img', { name: /9\.19 小于 9\.99/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /9\.19 − 9\.99 = −0\.80/ })).toBeVisible();
 
   await page.locator('#answer-decimal-subtraction-1').fill('2.26');
   await page.getByRole('button', { name: '检查答案' }).first().click();

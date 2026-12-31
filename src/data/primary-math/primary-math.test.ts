@@ -146,7 +146,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalSubtraction?.conditions.join(' ')).toContain('10 个百分之一');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('10 个十分之一');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('1.00–9.99');
-    expect(decimalSubtraction?.conditions.join(' ')).toContain('0.00–8.99');
+    expect(decimalSubtraction?.conditions.join(' ')).toContain('−8.99–8.99');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('A 到十分位/B 到百分位');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('A 到百分位/B 到十分位');
     expect(decimalSubtraction?.conditions.join(' ')).toContain('双十分位四种模式');
@@ -155,10 +155,10 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalSubtraction?.derivation.join(' ')).toContain('补成 2.80');
     expect(decimalSubtraction?.derivation.join(' ')).toContain('5.10−2.80=2.30');
     expect(decimalSubtraction?.textbookVersions.join(' ')).toContain('不代表标准原句');
-    expect(decimalSubtraction?.examples.map((example) => example.answer)).toEqual(['4.64', '2.26', '2.84', '8.99', '0.00', '2.23', '2.33', '2.30']);
-    expect(decimalSubtraction?.examples.at(-1)?.explanation).toContain('2.80');
-    expect(decimalSubtraction?.exercises.map((exercise) => exercise.answer)).toEqual(['2.26', '3.24', '2.84', '2.23', '2.33', '2.30']);
-    expect(decimalSubtraction?.exercises.at(-1)?.explanation).toContain('2.80');
+    expect(decimalSubtraction?.examples.map((example) => example.answer)).toEqual(['4.64', '2.26', '2.84', '8.99', '0.00', '2.23', '2.33', '2.30', '−0.25']);
+    expect(decimalSubtraction?.examples.find((example) => example.answer === '2.30')?.explanation).toContain('2.80');
+    expect(decimalSubtraction?.exercises.map((exercise) => exercise.answer)).toEqual(['2.26', '3.24', '2.84', '2.23', '2.33', '2.30', '−0.25']);
+    expect(decimalSubtraction?.exercises.find((exercise) => exercise.answer === '2.30')?.explanation).toContain('2.80');
     expect(decimalSubtraction?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NBT/B/7')).toBe(true);
     expect(decimalSubtraction?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalSubtraction?.reviewStatus).toBe('draft');

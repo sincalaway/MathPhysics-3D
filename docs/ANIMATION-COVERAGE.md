@@ -1542,7 +1542,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 尚未实现
 
-小学阶段仍待开发混合精度以外的更广小数加减法情形（负差、千分位及更高精度）、其他运算与位值、更广的一般比和百分数应用（含比例方程等），以及除已实现的简单条形统计图和简单折线统计图外的其他统计图。当前小数加减法均支持双百分位、两种单边十分位与双十分位四种模式；动画只是范围明确的位值示例，公式不受滑块范围限制；所有相关条目仍待审核。初中数学待继续覆盖整式、方程组与不等式、反比例函数、全等与相似、圆及锐角三角函数、统计与概率；高中数学及物理其他模块亦待逐项开发和审核。
+小学阶段仍待开发千分位及更高精度的加减法情形、其他运算与位值、更广的一般比和百分数应用（含比例方程等），以及除已实现的简单条形统计图和简单折线统计图外的其他统计图。当前小数加减法均支持双百分位、两种单边十分位与双十分位四种模式；减法仅接受 1.00–9.99 的正数输入，A<B 时按 B−A 逐列退位并显示负号，不扩展负数输入或更高精度。动画只是范围明确的位值示例，公式不受滑块范围限制；所有相关条目仍待审核。初中数学待继续覆盖整式、方程组与不等式、反比例函数、全等与相似、圆及锐角三角函数、统计与概率；高中数学及物理其他模块亦待逐项开发和审核。
 ## 历史批次：百分比增加与减少
 
 历史快照：独立懒加载 SVG 分四阶段展示原量、新量、`|N−O|` 和 `|N−O|/O×100%`；O=20–100、N=0–200；默认 60→90 增加 50%，含 900%、100%、0% 边界。该历史验证与部署记录不属于当前批次。
@@ -1761,3 +1761,8 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 本地验收：模型/动画单测 **14/14**；完整 Vitest **410 文件、2,477/2,477**；专题 Chromium **4/4**；全站根路径 Production 预览 Playwright **909/909**；严格 TypeScript、**211** 条主题索引检查、`git diff --check` 和根路径 Production 构建通过。`dist` 共 **293** 个文件、**5,456,351 B**。专属动画块 `SeniorPointChargePotentialDifferenceAnimation-D-TVXh42.js` 为 **6,047 B**，SHA-256 `050fbec412abec0c21fdb02cd13cd76743ae4e5b01c07063fc6de9ac599c2408`。
 
 **Production 与线上验收**：源码提交 `fe4b91837ebbe384bc788ad84f2c37cd1f287507` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` 部署 `3f4c8c52-a0e5-4a28-a942-2b09d9026c7d` 为 Production/main。正式域与[部署别名](https://3f4c8c52.mathphysics-3d.pages.dev/#/topic/senior-point-charge-potential-difference)专题 Chromium 各 **4/4**；两域全部 **293** 个 `dist` 文件共 **586/586** 次 HTTP 200，响应字节数和 SHA-256 均与本地一致。ZIP `/workspace/mathphysics-3d-senior-point-charge-potential-difference-root-2026-12-31.zip` 含 **293** 个文件、未压缩 **5,456,351 B**、压缩后 **2,222,270 B**，SHA-256 `c698cbc2b05c366efc381ae44519f8d708c946a3d864481ee375c09d05cae5ee`；完整关键资源表见 `ROADMAP.md`。
+
+## 小学数学：小数减法的负差（2026-12-31）
+沿用既有 `primary-decimal-subtraction-2d` 动画，只在 A<B 时交换竖式上下顺序，分列展示 B−A 的绝对差并在最终读数前加负号；按当前精度模式显示缺位补零和对应借位，不增加负数输入或更高精度。负差例 `1.87−2.12=−0.25` 展示百分位与十分位连续借位，混合及双十分位模式也覆盖 A<B。
+
+本地验收：负差定向 Vitest **27/27**，完整 Vitest **414 文件、2,503/2,503**；专题 Chromium **1/1**，全站根路径 Production 预览 Playwright **915/915**。严格 TypeScript、**213** 条主题索引检查与根路径 Production 构建通过；`dist` 共 **295** 个文件、**5,484,462 B**，动画块 `DecimalSubtractionAnimation-YnZfr2Jj.js` 为 **11,713 B**，SHA-256 `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854`。

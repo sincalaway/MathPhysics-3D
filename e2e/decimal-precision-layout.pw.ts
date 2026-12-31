@@ -81,3 +81,15 @@ test('小数减法精度选项在窄屏和桌面均有足够宽度且可切换',
   await expect(page.locator('#parameter-hundredthsA')).toHaveValue('3');
   await expect(page.locator('#parameter-hundredthsB')).toHaveValue('7');
 });
+
+test('小数减法 A<B 时按 B−A 求绝对差并显示负号', async ({ page }) => {
+  await page.goto('/#/topic/primary-decimal-subtraction');
+  await page.locator('#parameter-wholeA').press('Home');
+  await page.locator('#parameter-wholeB').press('End');
+  await expect(page.getByRole('img', { name: /1\.13 − 9\.87 = −8\.74.*A 小于 B/ })).toBeVisible();
+  await expect(page.locator('.primary-animation-readout')).toContainText('−8.74');
+  await expect(page.getByTestId('decimal-subtraction-result-sign')).toHaveText('−');
+  await expect(page.getByText('较大数 B')).toBeVisible();
+  await expect(page.getByText('较小数 A')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
