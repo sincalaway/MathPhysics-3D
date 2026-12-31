@@ -6,6 +6,8 @@
 ## 高中物理：理想平行板间电场能量密度（2026-12-31）
 对真空、忽略边缘效应的理想平行板，`C=ε₀A/d` 且 `E=V/d`。电场能量密度 `u_E=½ε₀E²`，板间体积为 `Ad`，所以 `U=u_EAd=½ε₀(V/d)²Ad=½(ε₀A/d)V²=½CV²`。单位分别为 `E: V/m`、`u_E: J/m³`、`Ad: m³`、`U: J`。默认 `A=0.1 m²、d=1 mm、V=10 V`，得到 `E=10,000 V/m`、`u_E≈4.4270939×10⁻⁴ J/m³`、`Ad=10⁻⁴ m³`、`U≈4.4270939×10⁻⁸ J`（`44.270939 nJ`）；另以 `½CV²` 交叉核对。`V=0` 时 `E、u_E、U` 均为零。来源：[OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)（平行板 `C` 与 `E` 关系），[OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)（场能密度和电容器能量）。只适用于真空理想匀强场；不扩展到介质、边缘场、击穿、漏电或电路暂态。主题仍为 `draft`、`lastReviewed=null`，教材映射与人工审核待完成。
 
+默认值以 `½CV²` 独立交叉核对通过；完整 Vitest **398 文件、2,383/2,383**，根路径 Production 预览全站 Playwright **885/885**。正式域与部署别名上的专题 Chromium 各 **4/4**，两域全部 **286** 个 `dist` 文件共 **572/572** 次请求均 HTTP 200，响应大小与 SHA-256 逐项匹配本地；页面错误与失败请求为 **0**。源码提交 `b9f3d498faaae0d86fc0b03eb66c27f8d6fa2fce` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `75a6b20f-0a3d-4f02-b880-929c5a246655`，资源哈希和 ZIP 归档见 `ROADMAP.md`。
+
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 只取正向切线性质：若直线 ℓ 在 T 点与圆 O 相切，则 `OT⊥ℓ`，夹角为 90°。为验证交互几何，取 `O=(0,0)`、`T=(r cosθ,r sinθ)`，并令单位切向量 `uℓ=(−sinθ,cosθ)`；则 `OT·uℓ=(r cosθ)(−sinθ)+(r sinθ)(cosθ)=0`，因此两方向垂直。默认 `r=5 cm、θ=60°`；有限演示范围为 `r∈[3,6] cm、θ∈[30°,150°]`，不限制一般性质。
 

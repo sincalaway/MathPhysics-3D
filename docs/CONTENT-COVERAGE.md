@@ -5,6 +5,10 @@
 
 本专题只讨论真空、理想平行且正对的极板间匀强场，忽略边缘效应：`E=V/d`，单位体积场能 `u_E=½ε₀E²`，板间体积为 `Ad`，故总场能 `U=u_EAd=½CV²`（`C=ε₀A/d` 用于交叉核对）。有限示例范围为 `A=0.02–0.2 m²、d=0.5–5 mm、V=0–100 V`；默认 `A=0.1 m²、d=1 mm、V=10 V`，得到 `E=10,000 V/m、u_E≈4.427×10⁻⁴ J/m³、Ad=10⁻⁴ m³、U≈44.271 nJ`。不扩展到介质、边缘场、击穿、漏电或电路暂态；主题保持 `draft`、`lastReviewed=null`，课程模块映射与人工学科审核待完成。公式参照 [OpenStax《University Physics Volume 2》§8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)；平行板几何关系参照 [OpenStax《College Physics 2e》§19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics)。
 
+本地验收：完整 Vitest **398 文件、2,383/2,383**；全站根路径 Production 预览 Playwright **885/885**；严格 TypeScript、**205** 条主题索引检查和根路径 Production 构建通过。
+
+**Production 与归档**：公开 `main` 源码提交 `b9f3d498faaae0d86fc0b03eb66c27f8d6fa2fce` 已推送并 fetch 核对。Cloudflare Pages `mathphysics-3d` 部署 `75a6b20f-0a3d-4f02-b880-929c5a246655` 为 Production/main、来源 `b9f3d49`；正式域与[部署别名](https://75a6b20f.mathphysics-3d.pages.dev/#/topic/senior-parallel-plate-field-energy-density)专题 Chromium 各 **4/4**。两域全部 **286** 个 `dist` 文件共 **572/572** 次请求均 HTTP 200，响应大小和 SHA-256 逐项匹配，页面错误与失败请求均为 **0**。ZIP `/workspace/mathphysics-3d-senior-parallel-plate-field-energy-density-root-2026-12-31.zip` 含 **286** 个文件、**2,199,251 B**，逐文件匹配 `dist`，SHA-256 `265e41ce49b5b5762c920094f3f396c58c5bb97664f5a2e2339c0a85cbe19d4a`；关键资源哈希见 `ROADMAP.md`。
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

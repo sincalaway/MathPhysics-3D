@@ -19,6 +19,20 @@ ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` �
 
 新增独立草稿专题 `senior-parallel-plate-field-energy-density`，范围为真空理想平行板间均匀电场、忽略边缘效应；由 `E=V/d`、`u_E=½ε₀E²` 与 `U=u_EAd=½CV²` 串联电场强度、能量密度、板间体积和总场能。纯模型使用 SI 单位并以 `½CV²` 交叉核对；专属懒加载 SVG 随 `A、d、V` 控件同步显示数值，默认 `A=0.1 m²、d=1 mm、V=10 V`。不涵盖介质、边缘场、击穿、漏电或电路暂态。参考 [OpenStax College Physics 2e §19.5](https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics) 和 [OpenStax University Physics Volume 2 §8.3](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor)；主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：完整 Vitest **398 文件、2,383/2,383**；全站根路径 Production 预览 Playwright **885/885**；严格 TypeScript、**205** 条主题索引检查、`git diff --check` 和 `VITE_BASE_PATH=/` Production 构建通过。`dist` 共 **286** 个文件、**5,374,790 B**；专题动画 chunk `SeniorParallelPlateFieldEnergyDensityAnimation-B-hZ7tjs.js` 为 **5,884 B**，SHA-256 `abfa84aca877c06028a90a47695ba3e10d1ad12024708478dcc76a0b3a06ea68`。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与归档**：源码提交 `b9f3d498faaae0d86fc0b03eb66c27f8d6fa2fce` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `75a6b20f-0a3d-4f02-b880-929c5a246655` 确认为 Production/main、来源 `b9f3d49`。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/senior-parallel-plate-field-energy-density) 与[部署别名专题页](https://75a6b20f.mathphysics-3d.pages.dev/#/topic/senior-parallel-plate-field-energy-density) 的 Chromium 专题验收各 **4/4**；两域全部 **286** 个 `dist` 文件共 **572/572** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地，页面错误和失败请求均为 **0**。
+
+ZIP `/workspace/mathphysics-3d-senior-parallel-plate-field-energy-density-root-2026-12-31.zip` 含 **286** 个文件、**2,199,251 B**，逐文件匹配 `dist`，SHA-256 `265e41ce49b5b5762c920094f3f396c58c5bb97664f5a2e2339c0a85cbe19d4a`；ZIP 仅作归档，发布内容为 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `4787daefb32f7b257245d95e3e2db4e1e45eda26ce9f8e4c7d043fe6a6d41c94` |
+| `assets/index-GH2ubfcC.js` | 601,226 B | `882052efbc898664e3889cb9521dfb870e9c1f94bf4f3053faa5f0b9663a1ca2` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/TopicPage-CsXDpe30.js` | 91,655 B | `6dc784cac6b4c8fc97cb9652556e0e302c520de6a3b3606dd717977cecadf604` |
+| `assets/SeniorParallelPlateFieldEnergyDensityAnimation-B-hZ7tjs.js` | 5,884 B | `abfa84aca877c06028a90a47695ba3e10d1ad12024708478dcc76a0b3a06ea68` |
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 
 新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。

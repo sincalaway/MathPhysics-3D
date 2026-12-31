@@ -14,6 +14,10 @@
 ## 高中物理：理想平行板间电场能量密度（2026-12-31）
 新增 `senior-parallel-plate-field-energy-density-2d` 专属懒加载静态 SVG：真空理想平行板内以均匀箭头表示场方向，以板间阴影体积提示 `Ad`，并随 `A、d、V` 控件联动显示 `E=V/d`、`u_E=½ε₀E²`、`Ad` 与 `U=u_EAd`。默认 `A=0.1 m²、d=1 mm、V=10 V`；零电压时保留几何示意、场与能量读数为零。范围限于忽略边缘效应的真空匀强场，不表示介质、边缘场、击穿、漏电或电路暂态；专题保持 `draft`、`lastReviewed=null`，自动化结果不替代人工学科审核。
 
+本地验收：完整 Vitest **398 文件、2,383/2,383**；全站根路径 Production 预览 Playwright **885/885**；静态 SVG 无需播放/进度控件，默认值、参数联动和 320px 舞台键盘横向滚动均纳入专题 Chromium 四项检查。专属动画 chunk **5,884 B**，SHA-256 `abfa84aca877c06028a90a47695ba3e10d1ad12024708478dcc76a0b3a06ea68`。
+
+**Production 与线上验收**：部署 `75a6b20f-0a3d-4f02-b880-929c5a246655` 为 Cloudflare Pages Production/main、来源 `b9f3d49`；正式域与[部署别名](https://75a6b20f.mathphysics-3d.pages.dev/#/topic/senior-parallel-plate-field-energy-density)的专题 Chromium 各 **4/4**。两域全部 **286** 个 `dist` 文件共 **572/572** 次请求均 HTTP 200，响应大小和 SHA-256 与本地一致；页面错误、失败请求均为 **0**。源码提交、ZIP 与关键资源哈希见 `ROADMAP.md`。
+
 ## 同圆中圆周角与圆心角的关系（2026-12-21）
 新增 `junior-inscribed-central-angle` 专属懒加载 SVG：展示同圆 O、关于过 O 水平中心线对称的 A/B，以及位于 AB 优弧内部的 C；圆心角 θ 与所截小弧 AB 的关系驱动 `∠ACB=θ/2`。三阶段依次说明圆心角与小弧、圆周角截弧、两角关系；进度只切换讲解步骤，不表示时间。窄屏舞台允许内部横向滚动并由方向键查看，页面本身保持无横向溢出；主题保持 `draft`、`lastReviewed=null`，自动化不等同人工学科审核。
 
