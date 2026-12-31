@@ -1,3 +1,20 @@
+## 基础公式显示：算术平均数 x̄（2026-12-31）
+
+将变量说明中的 `\bar{x}` 接入按需加载的行内 KaTeX 渲染，并调整窄屏变量说明列为可收缩、自动换行布局；主公式与定义符号均断言存在 KaTeX 上横线。本批仅修复符号显示与排版，不改均值计算逻辑。
+
+本地验收：组件定向 Vitest **8/8**；完整 Vitest **396 文件、2372/2372**；根路径 Production 预览均值专题 Chromium **1/1**（320px）；严格 TypeScript、**204** 条主题索引检查及 `VITE_BASE_PATH=/` Production 构建通过。全站 Production 预览 Playwright 首轮 **875/881**；6 个失败项单 worker 复测 **6/6**；3 个既有测试文件在 Production 预览定向 **29/29**。构建保留既有 Zod 源码注释提示及约 **891.51 kB** Cuboid 分块警告。根路径 `dist` 共 **284** 个文件、**5,363,130 B**。首次部署入口仍指向 `/MathPhysics-3D/assets/` 子路径，导致 Pages 根目录下页面未能启动；已改用根路径基址重建并重新发布。
+
+**Production 与归档**：源码提交 `38856653d9821e1faf26ce67a9d51514686107bf` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。最终 Cloudflare Pages `mathphysics-3d` 部署 `d0e4d953-162a-4ad6-90d9-c88e03a9bdc8` 确认为 Production/main、来源 `3885665`；Wrangler 上传 **208** 个新文件、复用 **76** 个。正式域 [均值专题页](https://mathphysics-3d.pages.dev/#/topic/primary-average-meaning) 与[部署别名专题页](https://d0e4d953.mathphysics-3d.pages.dev/#/topic/primary-average-meaning) 均通过 320px x̄ 浏览器验收：主公式与变量定义均有上横线，符号和说明分离，页面宽度不超过 320px，页面错误与失败请求均为 0。正式域与部署别名各对全部 **284** 个构建文件完成 HTTP 200 与字节数/SHA-256 逐项一致校验，共 **568/568** 次通过。
+
+ZIP `/workspace/mathphysics-3d-primary-average-xbar-production-2026-12-31.zip` 含 **284** 个文件、**2,212,138 B**，逐文件匹配 `dist`，SHA-256 `e03b92e631a5ea7a02a84c7305163e76ec4ed51651502e1a4df09966e9fb7cbd`；ZIP 仅作归档，发布内容为 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `988d9f206e041700d82f8d9b774b937607c52486c64d572021dfa2e4cb30d284` |
+| `assets/index-BIJ0nu54.js` | 599,958 B | `bb7ca51ea47da51a38ccbb684b9ccb07dfeb8467e6e8cef0bf755631630eb6f1` |
+| `assets/index-CHZK67kQ.css` | 199,446 B | `da788d2704bd5856fb8df8fc2b7969abda7fa7bc832f64ffb12878a960e93c97` |
+| `assets/TopicPage-OdJIdhQd.js` | 91,364 B | `cd04adf560e6de5b6c8337a29a715375c17f89bb1f6258a03425ed13ce7290d8` |
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 
 新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。
