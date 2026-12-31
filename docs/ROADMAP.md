@@ -2,7 +2,19 @@
 
 新增 `junior-parallelogram-opposite-sides`，仅实现平行四边形两组对边相等及其对角线 BD—内错角—公共边—ASA 证明。数据、纯几何模型和专属懒加载 SVG 已接入；交互范围只构造非退化平行四边形。明确排除逆命题、对角线/角性质、矩形/菱形判定、面积及其他四边形。概念参照 [K12 LibreTexts · Parallelograms](https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/05%3A_Quadrilaterals_and_Polygons/5.09%3A_Parallelograms)，不据此推定中国教材年级或单元；主题为 `draft`、`lastReviewed=null`。
 
-本地验收：完整 Vitest **395 文件、2370/2370**；全站根路径 Production 预览 Playwright **880/880**；平行四边形与骰子分布专项 **8/8**，其中骰子页 **320px** 无页面及推导卡横向溢出。严格 TypeScript、**204** 条主题索引检查、`git diff --check` 与根路径 Production 构建通过。Cloudflare Production、双域核验与归档记录将在发布后补录。
+本地验收：完整 Vitest **395 文件、2370/2370**；全站根路径 Production 预览 Playwright **880/880**；平行四边形与骰子分布专项 **8/8**，其中骰子页 **320px** 无页面及推导卡横向溢出。严格 TypeScript、**204** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过；保留既有 Zod 源码注释提示与 **891.51 kB** Cuboid 分块警告。`dist` 共 **284** 个文件、**5,362,221 B**。
+
+**Production 与归档**：源码提交 `c13eaa108285fa9d46e8c2a83e754cbe77186e5d` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `d6ca5a59-f898-4822-b6cb-916920c98ffe` 确认为 Production/main、来源 `c13eaa1`；Wrangler 上传 **214** 个新文件、复用 **70** 个。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-parallelogram-opposite-sides) 与[部署别名专题页](https://d6ca5a59.mathphysics-3d.pages.dev/#/topic/junior-parallelogram-opposite-sides)的专题交互、320px 窄屏与骰子页检查均通过，页面错误 **0**。正式域和部署别名各对全部 **284** 个 `dist` 文件完成 **284/284** 次 HTTP 200 校验，共 **568/568** 次；响应字节数与 SHA-256 均逐项匹配本地。ZIP `/workspace/mathphysics-3d-junior-parallelogram-opposite-sides-root-2026-12-30.zip` 含 **284** 个文件、**2,192,239 B**，逐文件匹配 `dist`，SHA-256 `b647738eafe2e8154f4b8f692a0b368ea9e025bfc8a6dd7a1151cf97ad0fe55c`；ZIP 仅用于归档，发布内容为 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `3979de95494be317dfd5228fbfc696c0a16fb414df2237969e0215346dde49c4` |
+| `assets/index-BdHKt7OU.js` | 599,958 B | `8fa15aead7af948e1de64c7404ca84aee01427b7798196c2b0dd9740602c274e` |
+| `assets/index-Bt--UVzM.css` | 199,194 B | `7b99358c5e68690bb0d8e23fda18ece8f4a02dfa5c1515bdec183095effaf3e4` |
+| `assets/TopicPage-zdj8E2XV.js` | 90,707 B | `7833d9f0d0c6feebe15f900f46c99df8605503727294ce349dadb050c6327e3c` |
+| `assets/topic-ROW-Svc6.js` | 95,979 B | `f171e987b3e9e558ba9fb94f4765bc5bd904038a252ad578d768117ff3153ff6` |
+| `assets/topics-CGPfMRQ8.js` | 86,745 B | `3e38e45da5a5053d94ae0066646f41038b15e14b8026a497d1e1ca3de1782671` |
+| `assets/JuniorParallelogramOppositeSidesAnimation-nyf4Z24c.js` | 7,227 B | `7ae564e561ed77d77e211c7fa6cf1733be3b3545a292fc3ec20c963fc2aaa5b3` |
 
 ## 初中数学：圆的切线性质——切线在切点处垂直于半径（2026-12-21）
 
