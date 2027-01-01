@@ -5,7 +5,11 @@
 
 固定等分四格转盘只含红、蓝、黄、绿。固定事件“转到红色”判为可能（有红色格，但也有其他格，所以可能但非必然），“转到紫色”判为不可能（没有紫色格），“转到任意颜色”判为必然（一定停在四种颜色中的一种）。专题只做三类语言分类与步骤讲解，不做随机模拟、数值概率、分数百分数或开放编辑。MathsLinks [ACMSP047](https://mathslinks.net/browse/2_ACMSP047) 仅作 chance、certain、possible、impossible 概念参考，不用于中国教材年级映射。主题保持 `draft`、`lastReviewed=null`。
 
-覆盖验收：源码注册、索引、模型和动画定向 Vitest **41/41**；完整 Vitest 首轮 **2,564/2,566**，其中超时的 `CourseNavigation` **5/5** 与 `MagneticWireForceAnimation` **9/9** 后续隔离通过，累计 **2,566** 项均至少通过一次。严格 TypeScript、`npm run check:topic-index`、`git diff --check` 与根路径 Production 构建通过；运行时主题总数 **219**，小学数学 **35**。专题 Playwright **3/3**（首页入口、三事件切换与步骤、320px 练习/无横向溢出）。全站根路径 Production 预览首轮 **906/931**；修正 18 处旧 34 条基线后，受影响的 19 个规格共 **48/48** 通过；完整复跑 **924/931**。余下 7 项既有溢出失败经三份规格单 worker 隔离复测仍失败（课程目录 320px 4 项、混联电路公式 1 项、阶段七首页 320px 与 768px 各 1 项），因此全站 E2E 不能记为通过；这 7 项不在本专题改动范围。Production 发布与双域核验待完成；教材映射、人工学科审核、真机触控与读屏检查待完成。
+覆盖验收：源码注册、索引、模型和动画定向 Vitest **41/41**；完整 Vitest 首轮 **2,564/2,566**，其中超时的 `CourseNavigation` **5/5** 与 `MagneticWireForceAnimation` **9/9** 后续隔离通过，累计 **2,566** 项均至少通过一次。严格 TypeScript、`npm run check:topic-index`、`git diff --check` 与根路径 Production 构建通过；运行时主题总数 **219**，小学数学 **35**。专题 Playwright **3/3**（首页入口、三事件切换与步骤、320px 练习/无横向溢出）。全站根路径 Production 预览首轮 **906/931**；修正 18 处旧 34 条基线后，受影响的 19 个规格共 **48/48** 通过；完整复跑 **924/931**。余下 7 项既有溢出失败经三份规格单 worker 隔离复测仍失败（课程目录 320px 4 项、混联电路公式 1 项、阶段七首页 320px 与 768px 各 1 项），因此全站 E2E 不能记为通过；这 7 项不在本专题改动范围。教材映射、人工学科审核、真机触控与读屏检查待完成。
+
+Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `62bf4f9e-ea8d-44bb-98f2-33d5433d42a0` 为 Production/main、来源 `1e3dfca`，部署别名为 [62bf4f9e.mathphysics-3d.pages.dev](https://62bf4f9e.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-simple-likelihood)与部署别名专题页的 Chromium 各 **3/3**；301 个本地 `dist` 文件在两域共 **602/602** 次 GET 均为 HTTP 200，响应大小与 SHA-256 逐项匹配。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个 `dist` 文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。ZIP 逐文件匹配本地 `dist`；实际 Production 上传的是根路径 `dist`。
 
 ## 小学数学：四类别固定数据象形统计图（2026-12-31）
 | ID | 主题 | 学段 | 状态 |

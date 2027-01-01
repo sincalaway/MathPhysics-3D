@@ -2,7 +2,19 @@
 
 新增草稿专题 `primary-simple-likelihood`，固定等分四格红、蓝、黄、绿转盘，固定三类事件：转到红色=可能、转到紫色=不可能、转到任意颜色=必然。动画用四步说明逐格观察、对照事件、判断是否有机会发生和说出分类；明确“可能但非必然”。选项仅在这三种事件间切换，练习要求回答可能/不可能/必然；不做随机模拟、数值概率、分数百分数、开放编辑或其他课题。概念参考 [MathsLinks ACMSP047](https://mathslinks.net/browse/2_ACMSP047) 对 chance、certain、possible、impossible 的区分，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
 
-本地验收：严格 TypeScript、`npm run check:topic-index`、`git diff --check` 与根路径 Production 构建通过；主题索引 **219** 项。定向 Vitest **41/41**；完整 Vitest 首轮 **2,564/2,566**，两项超时分别在隔离运行中通过（`CourseNavigation` **5/5**、`MagneticWireForceAnimation` **9/9**），累计 **2,566** 项均至少通过一次。专题 Chromium **3/3**。全站根路径 Production 预览首轮 **906/931**；18 处旧 34 条小学主题基线断言修正后，受影响的 19 个规格 **48/48** 通过；完整复跑 **924/931**。余下 7 项既有溢出失败经三份规格单 worker 隔离复测仍失败（课程目录 320px 4 项、混联电路公式 1 项、阶段七首页 320px 与 768px 各 1 项）；因此全站 E2E 不能记为通过，且这些失败不在本专题改动范围。Production 发布与双域核验待完成；教材映射、教师/学科人工审核、真机触控与屏幕阅读器检查仍未完成。
+本地验收：严格 TypeScript、`npm run check:topic-index`、`git diff --check` 与根路径 Production 构建通过；主题索引 **219** 项。定向 Vitest **41/41**；完整 Vitest 首轮 **2,564/2,566**，两项超时分别在隔离运行中通过（`CourseNavigation` **5/5**、`MagneticWireForceAnimation` **9/9**），累计 **2,566** 项均至少通过一次。专题 Chromium **3/3**。全站根路径 Production 预览首轮 **906/931**；18 处旧 34 条小学主题基线断言修正后，受影响的 19 个规格 **48/48** 通过；完整复跑 **924/931**。余下 7 项既有溢出失败经三份规格单 worker 隔离复测仍失败（课程目录 320px 4 项、混联电路公式 1 项、阶段七首页 320px 与 768px 各 1 项）；因此全站 E2E 不能记为通过，且这些失败不在本专题改动范围。教材映射、教师/学科人工审核、真机触控与屏幕阅读器检查仍未完成。
+
+Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `62bf4f9e-ea8d-44bb-98f2-33d5433d42a0` 为 Production/main、来源 `1e3dfca`，别名为 [62bf4f9e.mathphysics-3d.pages.dev](https://62bf4f9e.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-simple-likelihood)与部署别名专题页 Chromium 各 **3/3**；两域全部 **301** 个 `dist` 文件共 **602/602** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `693f24d04d8094e894c5bb8201c4649ce05837db89916b0acc212a9e0f4d11b6` |
+| `assets/index-D6gd8IJW.js` | 622,226 B | `a8e19f87853650207a8b2285a064f8fefdf9aa988d7aeaee6afbc2d5dd85a2a8` |
+| `assets/index-Bk7i3WEY.css` | 205,140 B | `9b62f15f90e3efcb8525d99b5801d957a65b42a38b370ecde640acb69174e3df` |
+| `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
+| `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
 ## 小学数学：四类别固定数据象形统计图（2026-12-31）
 
