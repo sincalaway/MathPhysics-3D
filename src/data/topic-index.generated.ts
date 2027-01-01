@@ -99,6 +99,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "分数乘法：用矩形面积模型理解分数相乘 数与运算 · 分数乘法面积模型 小学数学主题参考；具体年级与教材版本待核 把两个正真分数分别看作同一矩形的高度和宽度，交叉区域占整个矩形的 ac/bd；再把乘积约分为最简分数。 \\frac{a}{b}\\times\\frac{c}{d}=\\frac{ac}{bd},\\quad 0<a<b,\\ 0<c<d math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a、b 因数 A 的分子与分母 c、d 因数 B 的分子与分母 ac 矩形中交叉区域的小格数 bd 矩形内全部等大小小格数 数与运算 分数 分数乘法 矩形面积模型 约分"
   },
   {
+    "id": "primary-integer-times-proper-fraction",
+    "title": "整数乘正真分数：把同一分数重复 n 组",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 整数乘正真分数",
+    "formulaLatex": "n\\times\\frac{a}{b}=\\frac{na}{b},\\quad n\\in\\mathbb{Z}_{>0},\\ 0<a<b",
+    "summary": "把整数乘正真分数理解为相同真分数的重复等组：n 组 a/b 一共有 n×a 个 1/b；先保留结果 na/b，若超过一个整体，再按每 b 份合成一个整体表示带分数。",
+    "animationType": "integer-times-proper-fraction-2d",
+    "searchText": "整数乘正真分数：把同一分数重复 n 组 数与运算 · 整数乘正真分数 小学数学主题参考；具体年级与教材版本待核 把整数乘正真分数理解为相同真分数的重复等组：n 组 a/b 一共有 n×a 个 1/b；先保留结果 na/b，若超过一个整体，再按每 b 份合成一个整体表示带分数。 n\\times\\frac{a}{b}=\\frac{na}{b},\\quad n\\in\\mathbb{Z}_{>0},\\ 0<a<b math 小学数学主题参考；不据此推断中国教材年级、版本或课次，具体映射待核。 n 相同分数的组数 a 每组取出的等份数 b 一个整体平均分成的等份数 na 合并后的 1/b 等份总数 数与运算 分数 整数乘正真分数 重复等组 假分数 带分数"
+  },
+  {
     "id": "primary-fraction-addition-different-denominators",
     "title": "异分母分数加法：先通分再合并相同份数",
     "subject": "math",

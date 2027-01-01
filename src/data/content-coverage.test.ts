@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(231);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(46);
+    expect(topics).toHaveLength(232);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(47);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -56,6 +56,36 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('ac/(bd)');
     expect(cells[5]).toContain('6/15=2/5');
     expect(cells[5]).toContain('不含零分数');
+  });
+
+  it('整数乘正真分数以重复等组关系独立登记，且不混入分数乘分数模型', () => {
+    const topic = topics.find((item) => item.id === 'primary-integer-times-proper-fraction');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '整数乘正真分数：把同一分数重复 n 组',
+      animationType: 'integer-times-proper-fraction-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('n\\times\\frac{a}{b}=\\frac{na}{b}');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['multiplier', 'numerator', 'denominator']);
+    expect(topic?.conditions.join(' ')).toContain('不扩展到分数乘分数矩形面积模型');
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4/tasks/857')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-integer-times-proper-fraction` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('n×(a/b)=(n×a)/b');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('4×2/5=8/5=1 3/5');
+    expect(cells[5]).toContain('不约分');
+    expect(cells[5]).toContain('不含分数乘分数');
   });
 
   it('分数约分专题在详情登记与主汇总表中保留正真分数和最简边界', () => {

@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十六条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十七条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -27,6 +27,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-equivalent-fractions',
       'primary-fraction-simplification',
       'primary-fraction-multiplication-area',
+      'primary-integer-times-proper-fraction',
       'primary-fraction-addition-different-denominators',
       'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
@@ -66,8 +67,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(46);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(46);
+    expect(primaryMathTopics).toHaveLength(47);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(47);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -82,6 +83,8 @@ describe('阶段二小学数学首批内容', () => {
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
         : topic.id === 'primary-fraction-multiplication-area'
           ? 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4'
+        : topic.id === 'primary-integer-times-proper-fraction'
+          ? 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4'
         : topic.id === 'primary-fraction-simplification'
           ? 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions'
         : ['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
@@ -218,6 +221,32 @@ describe('阶段二小学数学首批内容', () => {
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
+  it('整数乘正真分数用重复等组推导并保留未约分分数结果', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-integer-times-proper-fraction');
+    expect(topic).toMatchObject({
+      title: '整数乘正真分数：把同一分数重复 n 组',
+      animationType: 'integer-times-proper-fraction-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('n\\times\\frac{a}{b}=\\frac{na}{b},\\quad n\\in\\mathbb{Z}_{>0},\\ 0<a<b');
+    expect(topic?.parameters).toEqual([
+      { key: 'multiplier', label: '整数倍数 n', min: 1, max: 6, step: 1, initial: 4, unit: '组' },
+      { key: 'numerator', label: '分子 a', min: 1, max: 11, step: 1, initial: 2, unit: '份' },
+      { key: 'denominator', label: '分母 b', min: 2, max: 12, step: 1, initial: 5, unit: '份' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('n×(a/b) 看作 n 个相同的 a/b 相加');
+    expect(topic?.conditions.join(' ')).toContain('不做约分');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到分数乘分数矩形面积模型');
+    expect(topic?.derivation.join(' ')).toContain('n×(a/b)=(n×a)/b');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['8/5=1 3/5', '3/4', '24/11=2 2/11']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['8/5=1 3/5', '3/4', '24/11=2 2/11']);
+    expect(topic?.relatedTopics).toContain('primary-fraction-multiplication-area');
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4/tasks/857')).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('梯形面积专题只使用两条平行底边、垂直高与对角线分解', () => {
     const topic = primaryMathTopics.find((item) => item.id === 'primary-trapezoid-area');
     expect(topic).toMatchObject({
@@ -284,6 +313,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-equivalent-fractions': '2/4',
       'primary-fraction-simplification': '2/3',
       'primary-fraction-multiplication-area': '2/5',
+      'primary-integer-times-proper-fraction': '8/5=1 3/5',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

@@ -30,6 +30,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'equivalent-fractions-2d': lazy(() => import('./EquivalentFractionsAnimation').then((module) => ({ default: module.EquivalentFractionsAnimation }))),
   'fraction-simplification-2d': lazy(() => import('./FractionSimplificationAnimation').then((module) => ({ default: module.FractionSimplificationAnimation }))),
   'fraction-multiplication-area-2d': lazy(() => import('./FractionMultiplicationAreaAnimation').then((module) => ({ default: module.FractionMultiplicationAreaAnimation }))),
+  'integer-times-proper-fraction-2d': lazy(() => import('./IntegerTimesProperFractionAnimation').then((module) => ({ default: module.IntegerTimesProperFractionAnimation }))),
   'primary-number-composition-2d': lazy(() => import('./PrimaryNumberCompositionAnimation').then((module) => ({ default: module.PrimaryNumberCompositionAnimation }))),
   'decimal-number-line-2d': lazy(() => import('./DecimalNumberLineAnimation').then((module) => ({ default: module.DecimalNumberLineAnimation }))),
   'junior-number-line-addition': lazy(() => import('./JuniorNumberLineAdditionAnimation')),
