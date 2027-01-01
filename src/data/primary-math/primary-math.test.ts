@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十八条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -29,6 +29,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-multiplication-area',
       'primary-integer-times-proper-fraction',
       'primary-proper-fraction-divided-by-integer',
+      'primary-improper-fraction-mixed-number-conversion',
       'primary-fraction-addition-different-denominators',
       'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
@@ -68,8 +69,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(48);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(48);
+    expect(primaryMathTopics).toHaveLength(49);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(49);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -80,7 +81,7 @@ describe('阶段二小学数学首批内容', () => {
         ? 'https://www2.cde.ca.gov/cacs/id/web/377'
         : ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
-        : topic.id === 'primary-equivalent-fractions'
+        : ['primary-equivalent-fractions', 'primary-improper-fraction-mixed-number-conversion'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
         : topic.id === 'primary-fraction-multiplication-area'
           ? 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4'
@@ -321,6 +322,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-multiplication-area': '2/5',
       'primary-integer-times-proper-fraction': '8/5=1 3/5',
       'primary-proper-fraction-divided-by-integer': '2/12',
+      'primary-improper-fraction-mixed-number-conversion': '1 3/5',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

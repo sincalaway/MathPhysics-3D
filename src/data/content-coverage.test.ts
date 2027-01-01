@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(233);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(48);
+    expect(topics).toHaveLength(234);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(49);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -116,6 +116,36 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('2/3÷4=2/12');
     expect(cells[5]).toContain('一般式由单位分数等分模型推导');
     expect(cells[5]).toContain('不含分数除分数');
+  });
+
+  it('假分数与带分数双向互化主题在详情和主表中保持正数、原分母与整除边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-improper-fraction-mixed-number-conversion');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '假分数与带分数互化：按分母成组',
+      animationType: 'improper-fraction-mixed-number-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('p=kq+r');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['direction', 'numerator', 'denominator', 'whole', 'remainder']);
+    expect(topic?.conditions.join(' ')).toContain('不自动约分');
+    expect(topic?.conditions.join(' ')).toContain('不处理真分数转带分数');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-improper-fraction-mixed-number-conversion` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('p=kq+r');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('8/5=1 3/5');
+    expect(cells[5]).toContain('12/4=3');
+    expect(cells[5]).toContain('不约分');
   });
 
   it('分数约分专题在详情登记与主汇总表中保留正真分数和最简边界', () => {

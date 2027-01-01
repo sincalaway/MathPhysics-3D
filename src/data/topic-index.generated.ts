@@ -123,6 +123,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "正真分数除以正整数：平均分成 n 份 数与运算 · 正真分数除以正整数 小学数学主题参考；具体年级与教材版本待核 把正真分数 a/b 表示的已有份额平均分成 n 份；每个 1/b 再均分成 n 个 1/(bn)，所以每一份含 a 个这样的小份，得到 a/(bn)。 \\frac{a}{b}\\div n=\\frac{a}{bn},\\quad 0<a<b,\\ n\\in\\mathbb{Z}_{>0} math 仅作数学关系参考；中国课程年级与教材版本待核。 a 原来取出的等份数 b 一个整体原来平均分成的份数 n 平均分享的份数 bn 细分后的等份总数 数与运算 分数 分数除法 正真分数 平均分 等分分享"
   },
   {
+    "id": "primary-improper-fraction-mixed-number-conversion",
+    "title": "假分数与带分数互化：按分母成组",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 假分数与带分数",
+    "formulaLatex": "p=kq+r,\\quad \\frac{p}{q}=k+\\frac{r}{q},\\quad q>0,\\ 0\\le r<q",
+    "summary": "将假分数的单位分数按分母个数合成整体，用商表示完整整体、余数表示剩余份数；也可把带分数按原分母合成为假分数。",
+    "animationType": "improper-fraction-mixed-number-2d",
+    "searchText": "假分数与带分数互化：按分母成组 数与运算 · 假分数与带分数 小学数学主题参考；具体年级与教材版本待核 将假分数的单位分数按分母个数合成整体，用商表示完整整体、余数表示剩余份数；也可把带分数按原分母合成为假分数。 p=kq+r,\\quad \\frac{p}{q}=k+\\frac{r}{q},\\quad q>0,\\ 0\\le r<q math 仅作数学关系参考；中国课程年级与教材版本待核。 p 假分数的分子 q 原分母 k 完整整体的个数 r 剩余单位分数的个数 数与运算 分数 假分数 带分数 商和余数 单位分数"
+  },
+  {
     "id": "primary-fraction-addition-different-denominators",
     "title": "异分母分数加法：先通分再合并相同份数",
     "subject": "math",

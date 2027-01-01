@@ -37,6 +37,13 @@ Production 双域验收：源码提交 `ad99a1026d959f77ed9160b7108b2fca7ef38ccf
 | --- | --- | --- | --- |
 | `primary-proper-fraction-divided-by-integer` | 正真分数除以正整数：平均分成 n 份 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
+## 小学数学：假分数与带分数互化：按分母成组（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-improper-fraction-mixed-number-conversion` | 假分数与带分数互化：按分母成组 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅讨论正假分数 `p/q`（`q≥2`、`q≤p<5q`）与整数部分为正的带分数互化。整数除法 `p=kq+r` 给出商与余数，故 `p/q=k r/q`；反向按 `kq+r` 合并单位分数，余数为 0 时直接写整数。动画演示 `2≤q≤12`、`1≤k≤4`、`0≤r<q`，保留原分母、不自动约分。默认 `8/5=1 3/5`，边界 `12/4=3`，反向 `2 2/7=16/7`。不含真分数转带分数、负数、小数、零分母或其他分数运算。互化规则与单位分数组合参考 [OpenStax Prealgebra 2e §4.1](https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions)；仅作数学内容参考，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
+
 范围仅为正真分数 `a/b` 平均分给正整数 `n` 份，`0<a<b`、`n>0`；将每个 `1/b` 再等分成 n 个 `1/(bn)`，每份得到 a 个小份，所以 `a/b÷n=a/(bn)`。动画演示范围为 `2≤n≤6`、`2≤b≤8`、`1≤a<b`，结果保持未约分。[Illustrative Mathematics Grade 5 Unit 3 Lesson 11](https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html) 与 [Common Core 5.NF.B.7 官方标准](https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf) 直接涉及单位分数除以整数；一般 `a>1` 形式在本专题中明确作为等分模型的数学推导，不声称是标准原文的直接要求。两来源不用于推断中国教材年级或版本。排除分数除分数、整数除以分数、带分数、小数、负数和应用题解析；主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：Vitest 全量首轮 **2,896/2,898**，两项为小学数学主题 ID 与练习答案旧基线未加入本专题，补正后受影响定向测试 **82/82**、完整复跑 **455 个文件、2,898/2,898** 通过；严格 TypeScript、**233** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过；本专题根路径 Production-preview Chromium **4/4**。全站根路径 Production-preview E2E **976/983**：7 项失败为课程导航 320px 首页、目录面板、dark 与 light 横溢 4 项，课程目录键盘收起当前章节 1 项，混联电路公式 320px 页面横溢 1 项，阶段七首页 320px 横溢 1 项；本次 768px 阶段七通过。7 项均位于本专题之外，全站 E2E 不记为通过。
@@ -2035,7 +2042,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **233**，其中小学数学 **48** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **234**，其中小学数学 **49** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2052,6 +2059,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-fraction-multiplication-area` | 分数乘法：用矩形面积模型理解分数相乘 | 小学数学主题参考；具体年级与教材版本待核 | `(a/b)×(c/d)=ac/(bd)`（`2≤b,d≤12`、`1≤a<b`、`1≤c<d`） | 草稿 | 专属懒加载 SVG；矩形分为 `bd` 个等面积小格，交叉区域 `ac` 格；默认 `2/3×3/5=6/15=2/5` 并约分；不含零分数、假分数、带分数、分数乘整数或其他分数运算 |
 | `primary-integer-times-proper-fraction` | 整数乘正真分数：把同一分数重复 n 组 | 小学数学主题参考；具体年级与教材版本待核 | `n×(a/b)=(n×a)/b`（`1≤n≤6`、`2≤b≤12`、`1≤a<b`） | 草稿 | 专属懒加载 SVG 重复等组；默认 `4×2/5=8/5=1 3/5`；显示未约分假分数、不约分并给出带分数/整数；不含分数乘分数 |
 | `primary-proper-fraction-divided-by-integer` | 正真分数除以正整数：平均分成 n 份 | 小学数学主题参考；具体年级与教材版本待核 | `a/b÷n=a/(bn)`（`0<a<b`、`n>0`） | 草稿 | 专属懒加载 SVG；默认 `2/3÷4=2/12`，把每个三分之一再切为四个十二分之一并等分给四份；结果不约分；一般式由单位分数等分模型推导；不含分数除分数、整数除以分数、带分数或小数 |
+| `primary-improper-fraction-mixed-number-conversion` | 假分数与带分数互化：按分母成组 | 小学数学主题参考；具体年级与教材版本待核 | `p=kq+r`，`p/q=k+r/q`（`q=2..12`、`1≤k≤4`、`0≤r<q`） | 草稿 | 专属懒加载 SVG；默认 `8/5=1 3/5`、整除 `12/4=3`、反向 `2 2/7=16/7`；保留原分母、不约分；不含真分数转带分数或其他分数运算 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |
 | `primary-triangle-area` | 三角形面积的拼接推导 | 五至六年级常见编排参考 | `S = bh/2` | 草稿 | 两块全等三角形拼成平行四边形；1 道练习 |

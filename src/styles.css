@@ -517,6 +517,16 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .proper-fraction-divided-by-integer-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
 .proper-fraction-divided-by-integer-stage .primary-animation-readout { width: 760px; min-width: 760px; }
 .proper-fraction-divided-by-integer-stage .primary-animation-note { width: 760px; min-width: 760px; }
+.improper-fraction-mixed-number-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.improper-fraction-mixed-number-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.improper-fraction-mixed-number-step { margin: 0 0 4px; color: #e6f0f5; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+.primary-svg.improper-fraction-mixed-number-svg { width: 760px; min-width: 760px; max-width: none; max-height: none; margin-inline: 0; }
+.improper-fraction-mixed-number-svg .primary-svg-kicker { font-size: 16px; }
+.improper-fraction-mixed-number-svg .primary-svg-small { font-size: 12px; }
+.improper-fraction-mixed-number-svg .primary-svg-label { font-size: 14px; }
+.improper-fraction-mixed-number-svg .primary-svg-caption { font-size: 13px; }
+.improper-fraction-mixed-number-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
+.improper-fraction-mixed-number-stage .primary-animation-readout, .improper-fraction-mixed-number-stage .primary-animation-note { width: 760px; min-width: 760px; }
 .decimal-addition-svg .primary-svg-kicker { font-size: 19px; }
 .decimal-addition-svg .primary-svg-label { font-size: 20px; }
 .decimal-addition-svg .primary-svg-small { font-size: 16px; }
