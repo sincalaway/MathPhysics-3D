@@ -22,6 +22,18 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 本地验收：模型、动画无障碍、课程登记与覆盖定向 Vitest **78/78**（4 个文件）；当前工作树完整 Vitest **449 个测试文件、2,838/2,838** 通过。主题索引生成与检查均为 **230** 项，严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/ npm run build` 通过。根路径 Production 预览专题 Chromium **4/4** 通过；此前定位器失败的两项随后单独复测 **2/2**。本批验证针对新专题，不是全站 E2E。构建保留既有 Zod 第三方注释提示与约 **891.51 kB** Cuboid 分块警告。
 
+**Production 与归档**：源码提交 `adf6d0e7b437b0b3e30669513988d1ada34b6202` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `ebf6fb7c-f810-49f0-a209-bdeaedd6af20` 为 **Production/main**、来源 `adf6d0e`，部署别名为 [ebf6fb7c.mathphysics-3d.pages.dev](https://ebf6fb7c.mathphysics-3d.pages.dev)。正式域专题页与部署别名专题页的 Chromium 均 **7/7**；部署别名首次交互尝试未及时渲染标题，随后新浏览器会话完整渲染并通过 7/7。该会话无 `console.error` 或 `pageerror`；重载时一条 KaTeX 字体请求以 `net::ERR_ABORTED` 取消，没有 HTTP 错误。两域全部 **312** 个 `dist` 文件共 **624/624** 次 GET 均返回 HTTP 200，响应大小与 SHA-256 逐项匹配本地；`index.html` 经规范化跳转到 `/` 后仍返回相同 628 B 响应。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-comparison-different-denominators.zip` 仅含 **312** 个 `dist` 文件、未压缩 **5,715,090 B**、压缩后 **2,296,316 B**，逐文件与本地构建字节一致；SHA-256 `bcc42e7cf09f32e0d1eba3b10051d6101172fde226468b8843bf40f6bcf83acd`。ZIP 仅作归档，Production 上传内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `011063fed72b495a5836156c20f28cf1ebc5bdc97c17feb4de047f865d243fc1` |
+| `assets/index-CaTAuMGd.js` | 637,035 B | `ff21ff7725bddaba79054212f88fe79620c47616f4b3cb65d094d6c101cdc146` |
+| `assets/index-Dsrg92GW.css` | 216,277 B | `2bd2310d723373b7a7a1eba43d3e6ca517c3af10a23658ca3d1b6fc9dd8417b4` |
+| `assets/TopicPage-CdIgVdbm.js` | 103,069 B | `9adc8f3f9bd0ebf4e8f981fc0a6c66ce3a839711ed4c0f1417a139877c843c09` |
+| `assets/FractionComparisonDifferentDenominatorsAnimation-BseivgN2.js` | 6,410 B | `eab2c0683c5282c2211e7a115c9ac09b4a6320686f1d98885ff4f841c118a7ec` |
+
 ## 小学数学：分数约分为最简分数（2027-01-01）
 
 新增草稿专题 `primary-fraction-simplification`，仅处理整数正真分数 `0<a<b`。令 `g=gcd(a,b)`，分子与分母同时除以 g 得到等值分数；约分后验证 `gcd=1`。若 `g=1`，原分数保持不变并判为已最简。默认示例 `10/15=(10÷5)/(15÷5)=2/3`，再检验 `gcd(2,3)=1`；另演示 `12/18→2/3`、`2/3` 与 `19/20` 保持不变。动画演示控件限定分母 2–20、分子 1 到 `b−1`，不作为数学定义域；不覆盖零分子、假分数、带分数或其他分数运算。规则与示例参考 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)，只核对数学内容，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。

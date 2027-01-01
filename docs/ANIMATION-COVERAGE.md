@@ -10,6 +10,8 @@
 
 本地验收：动画无障碍测试通过；模型、动画、课程登记与覆盖定向 Vitest **78/78**，当前工作树完整 Vitest **449 个测试文件、2,838/2,838**，根路径 Production 构建均通过。新专题 Chromium **4/4**，此前失败的两项在单独复测中 **2/2**；索引 **230** 项，严格 TypeScript 与 `git diff --check` 通过。
 
+**Production 与线上验收**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `ebf6fb7c-f810-49f0-a209-bdeaedd6af20`、来源 `adf6d0e`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)与[部署别名专题页](https://ebf6fb7c.mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)交互各 **7/7**。别名首次交互尝试后以新浏览器会话通过 7/7；未见 `console.error` 或 `pageerror`，重载时一条字体请求被浏览器以 `ERR_ABORTED` 取消。两域 **312** 个 `dist` 文件共 **624/624** 次 GET 的响应大小和 SHA-256 均与本地匹配；ZIP 及关键资源指纹见 `ROADMAP.md`。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 新增 `decimal-addition-thousandths-2d` 独立懒加载 SVG：先对齐小数点并说明整数千分之一份数，再依次从千分位、百分位、十分位、个位向左计算，显示各列结果和进位箭头；个位满十时可见进到十位。默认 `5.997+2.006=8.003`，参数可更新为 `1.999+8.001=10.000`；和固定保留三位小数。只接受两个 1.000–9.999 固定三位小数示例范围，不涉及负数输入、混合精度、更高精度或其他运算；页面保留独立三题练习和专题深链，320px 窄屏无页面横向溢出。专题保持 `draft`、`lastReviewed=null`。
 
