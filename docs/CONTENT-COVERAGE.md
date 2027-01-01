@@ -2424,4 +2424,6 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 
 本地验收：模型、动画和主题注册相关 Vitest **64/64**；完整 Vitest **440 个文件、2,721/2,721**。严格 TypeScript、**225** 条主题索引、`git diff --check` 与根路径 Production 构建通过；专题 Chromium **4/4**。全站 Production preview **946/952**；课程导航 4 项、混联电路公式 1 项、阶段七首页 320px 溢出 1 项失败；单 worker 隔离的 8 项中 2 项通过、这 6 项复现，因此全站 E2E 不记为通过，且失败不在本专题范围。
 
+线上发布与归档：源码提交 `6ed649ab8ec75a9c24c5caf5f95b10dc47e98d0b` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `6f8d87ba-643b-4421-8fa0-1b59a1c9ddf3` 为 Production/main、来源元数据 `6ed649a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-equivalent-fractions)与[部署别名专题页](https://6f8d87ba.mathphysics-3d.pages.dev/#/topic/primary-equivalent-fractions) Chromium 各 **4/4**。两域全部 **307** 个 `dist` 文件共 **614/614** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建。ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307** 个文件、未压缩 **5,646,623 B**、压缩后 **2,295,060 B**，逐文件匹配 `dist`；SHA-256 `2804fb378ce097d2168941aa08bd6694c6986d4c0392b2f84aa5ff184dcb9f14`。关键资源哈希见 `ROADMAP.md`。
+
 ## 小学数学：简单可能性——必然、可能与不可能（2026-12-31）

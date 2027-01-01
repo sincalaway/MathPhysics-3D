@@ -2853,6 +2853,20 @@ ZIP `/workspace/MathPhysics-3D/dist-primary-number-composition.zip` 仅含 **305
 
 本地验收：模型、动画及主题注册定向 Vitest **64/64**；完整 Vitest **440 个文件、2,721/2,721**。严格 TypeScript、**225** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；等值分数专题 Production preview Chromium **4/4**。全站根路径 Production preview Playwright **946/952**；6 项失败均为既有范围外窄屏问题（课程导航 4 项、混联电路公式 1 项、阶段七首页 320px 溢出 1 项）。对相关规格以单 worker 复测共 **8** 项，其中 **2** 项通过、上述 **6** 项重现；全站 E2E 不记为通过，这些失败不涉及本专题。
 
+Production 与双域验收：源码提交 `6ed649ab8ec75a9c24c5caf5f95b10dc47e98d0b` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `6f8d87ba-643b-4421-8fa0-1b59a1c9ddf3` 为 Production/main、提交元数据 `6ed649a`，别名为 [6f8d87ba.mathphysics-3d.pages.dev](https://6f8d87ba.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-equivalent-fractions)与部署别名专题 Chromium 各 **4/4**；两域全部 **307** 个 `dist` 文件共 **614/614** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307** 个文件、未压缩 **5,646,623 B**、压缩后 **2,295,060 B**，逐文件匹配 `dist`；SHA-256 `2804fb378ce097d2168941aa08bd6694c6986d4c0392b2f84aa5ff184dcb9f14`。
+
+关键资源（本地 `dist` 与两线上域逐字节一致）：
+
+| 文件 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `8c9dd89ff461717f4163886b703f1c059777748c6ed6cb800cac69dd05db665f` |
+| `assets/index-CUwXet42.js` | 629,779 B | `73a657a3a0a08f93daafa2cb74207d8df825343cef88ec5042558cdf65c52846` |
+| `assets/index-aeGfrvGZ.css` | 211,228 B | `d5373a136f485a5a7cb0bbfe4d53606e00f286745d2d86acb7293153f207e719` |
+| `assets/TopicPage-HQz0EcjK.js` | 98,898 B | `6732e3b297353a52d251414671129f4116f1ba796235d2af4ac3814c14a03c4e` |
+| `assets/EquivalentFractionsAnimation-DgDlmmOr.js` | 5,029 B | `dac2555442f2678ee8ecab2d395319c87d3d74a9f2fb481de4c11cc84ed39fcf` |
+
 ## 小学数学：简单可能性——必然、可能与不可能（2026-12-31）
 
 新增草稿专题 `primary-simple-likelihood`，固定等分四格红、蓝、黄、绿转盘，固定三类事件：转到红色=可能、转到紫色=不可能、转到任意颜色=必然。动画用四步说明逐格观察、对照事件、判断是否有机会发生和说出分类；明确“可能但非必然”。选项仅在这三种事件间切换，练习要求回答可能/不可能/必然；不做随机模拟、数值概率、分数百分数、开放编辑或其他课题。概念参考 [MathsLinks ACMSP047](https://mathslinks.net/browse/2_ACMSP047) 对 chance、certain、possible、impossible 的区分，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
