@@ -1844,3 +1844,12 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 
 **Production 与线上验收**：源码提交 `3d4720c225aa29581d68696295e4c92654f03878` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` 部署 `27548f1e-a84e-43bf-993b-60da9f096b1c` 为 Production/main，正式主题页与[部署别名](https://27548f1e.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-same-denominator)各通过专题 Chromium **4/4**。两域全部 **304** 个构建文件共 **608/608** 次 HTTP 200，响应大小和 SHA-256 与本地完全一致；动画 chunk `assets/FractionAdditionSameDenominatorAnimation-C4SccgkB.js` 为 **4,521 B**，SHA-256 `383be50a4cb0db82898c20d92c3673d333273f23b521663b6157897bf51d4264`。ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-same-denominator.zip` 含 **304** 个文件、未压缩 **5,614,427 B**、压缩后 **2,267,366 B**，SHA-256 `cfa64d18986ecbd732201ddcdb5dacc299f3cba269cd228689f691c3e9a646ad`；全站 E2E 的范围外失败及未通过状态见 `CONTENT-COVERAGE.md`。
+
+
+## 小学数学：箱线图：由五数概括画出箱与须（2027-01-01）
+
+新增 `primary-box-plot-2d` 专属懒加载 SVG 分步动画，固定记录 `[7,2,11,4,9,3,5]` 排序后为 `[2,3,4,5,7,9,11]`；按奇数记录排除总体中位数后分别取两半中位数，得到五数概括 `(2,3,5,9,11)`，箱体端点为 `Q₁=3、Q₃=9`，中位线为 `Q₂=5`，须端为 2 和 11。舞台 640px，在组件内部横向滚动并支持方向键；320px 页面不应横向溢出。只画数轴箱与须，不含异常值围栏、IQR 规则、组间比较、总体推断或开放数据输入；主题保持 `draft`、`lastReviewed=null`，不推断中国教材年级映射。
+
+方法参考 [OpenStax §2.4](https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots)、[NIST Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm) 与 [LibreTexts Five Number Summary and Box Plots](https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1) 仅作五数概括与箱线图方法参考，不代表中国教材映射。
+
+本地验收：箱线图模型/动画及主题登记定向 Vitest **83/83**；完整 Vitest **465 个文件、2,969/2,969**；严格 TypeScript、**238** 项主题索引和根路径 Production 构建通过。箱线图专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **994/1,001**；7 项范围外失败为课程导航 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项，因此不记为全站通过。Production 双域交互及 640 个域-资源请求的核验结果待发布后补记。

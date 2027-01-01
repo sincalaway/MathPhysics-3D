@@ -388,6 +388,24 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-animation-readout span { display: grid; gap: 5px; min-width: 0; padding: 9px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; color: #91a5b5; background: rgba(255,255,255,.025); font-size: 9px; }
 .primary-animation-readout strong { color: #dff6ef; font: 11px 'DM Mono', 'Noto Sans SC', monospace; overflow-wrap: anywhere; }
 .primary-animation-note { margin: 9px 0 0; color: #899bac; font-size: 9px; line-height: 1.55; }
+.primary-box-plot-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.primary-box-plot-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.primary-svg.primary-box-plot-svg { width: 640px; min-width: 640px; max-width: none; max-height: none; margin-inline: 0; }
+.primary-box-plot-svg .primary-svg-kicker { font-size: 16px; }
+.primary-box-plot-svg .primary-svg-small { font-size: 12px; }
+.primary-box-plot-svg .primary-svg-label { font-size: 14px; }
+.primary-box-plot-record { fill: rgba(190,213,239,.1); stroke: rgba(190,213,239,.32); stroke-width: 1; }
+.primary-box-plot-sorted { fill: rgba(190,213,239,.07); stroke: rgba(190,213,239,.4); stroke-width: 1; }
+.primary-box-plot-sorted--median { fill: rgba(240,198,111,.22); stroke: #f0c66f; stroke-width: 1.7; }
+.primary-box-plot-sorted--quartile { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 1.7; }
+.primary-box-plot-whisker, .primary-box-plot-cap { stroke: #70d8c0; stroke-width: 2.2; }
+.primary-box-plot-box { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 2; }
+.primary-box-plot-median { stroke: #f0c66f; stroke-width: 3; }
+.primary-box-plot-axis { stroke: rgba(190,213,239,.58); stroke-width: 1.2; }
+.primary-box-plot-mark-guide { stroke: rgba(190,213,239,.45); stroke-width: 1; stroke-dasharray: 2 3; }
+.primary-box-plot-readout { width: 640px; min-width: 640px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.primary-box-plot-readout small { color: #91a5b5; font-size: 10px; line-height: 1.4; }
+.primary-box-plot-note { width: 640px; min-width: 640px; line-height: 1.65; }
 .double-bar-chart-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
 .double-bar-chart-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
 .primary-svg.double-bar-chart-svg { width: 560px; min-width: 560px; max-width: none; max-height: none; margin-inline: 0; }

@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十二条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十三条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -58,6 +58,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart',
       'primary-dot-plot-fixed-integer-data',
       'primary-histogram-equal-width-fixed-integer-data',
+      'primary-box-plot-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -72,13 +73,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(52);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(52);
+    expect(primaryMathTopics).toHaveLength(53);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(53);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-histogram-equal-width-fixed-integer-data'
+      const expectedSource = topic.id === 'primary-box-plot-fixed-integer-data'
+        ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots'
+        : topic.id === 'primary-histogram-equal-width-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs'
         : topic.id === 'primary-pie-chart-fixed-categories'
         ? 'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data'
@@ -134,6 +137,29 @@ describe('阶段二小学数学首批内容', () => {
       'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data',
       'https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling',
     ]);
+  });
+
+  it('箱线图明确排除总体中位数后分别取两半中位数，并只画五数概括对应的箱与须', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-box-plot-fixed-integer-data');
+    expect(topic).toMatchObject({
+      title: '箱线图：由五数概括画出箱与须',
+      animationType: 'primary-box-plot-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toContain('Q_2');
+    expect(topic?.conditions.join(' ')).toContain('排除总体中位数');
+    expect(topic?.conditions.join(' ')).toContain('五数概括依次为最小值 2、Q₁=3、Q₂=5、Q₃=9、最大值 11');
+    expect(topic?.conditions.join(' ')).toContain('不使用异常值围栏、IQR 规则');
+    expect(topic?.examples[2].answer).toBe('(2, 3, 5, 9, 11)');
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['2', '5', '9']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+      'https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
   it('20以内数的组成只描述完整的十和剩下的个位', () => {
@@ -335,6 +361,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-line-chart': '22',
       'primary-dot-plot-fixed-integer-data': '4',
       'primary-histogram-equal-width-fixed-integer-data': '6',
+      'primary-box-plot-fixed-integer-data': '2',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',

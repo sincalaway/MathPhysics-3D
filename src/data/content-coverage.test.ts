@@ -26,10 +26,10 @@ const historicalIds = [
 
 describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
-    const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
+    const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(237);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(52);
+    expect(topics).toHaveLength(238);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(53);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -869,6 +869,40 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('20 条固定虚构整数阅读时长记录');
     expect(cells[5]).toContain('频数 4、5、6、5');
     expect(cells[5]).toContain('不含不等宽区间');
+  });
+
+  it('箱线图固定七条整数记录并按排除中位数的两半约定计算五数概括', () => {
+    const topic = topics.find((item) => item.id === 'primary-box-plot-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '箱线图：由五数概括画出箱与须',
+      animationType: 'primary-box-plot-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.parameters).toEqual([]);
+    expect(topic?.conditions.join(' ')).toContain('固定的虚构整数记录');
+    expect(topic?.conditions.join(' ')).toContain('Q₂=5');
+    expect(topic?.conditions.join(' ')).toContain('Q₁=3、Q₃=9');
+    expect(topic?.conditions.join(' ')).toContain('不使用异常值围栏');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+      'https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-box-plot-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('S₅');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('五数概括为 2、3、5、9、11');
+    expect(cells[5]).toContain('不推断中国教材年级映射');
   });
 
   it('扇形图只表示互斥且完整的固定分类份额，且覆盖表与主汇总行一致', () => {

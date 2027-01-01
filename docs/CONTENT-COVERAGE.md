@@ -2077,7 +2077,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **237**，其中小学数学 **52** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **238**，其中小学数学 **53** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2117,6 +2117,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-pie-chart-fixed-categories` | 扇形统计图：固定分类数据的整体份额 | 小学数学主题参考；具体年级与教材版本待核 | `pᵢ=fᵢ/N`；`θᵢ=360°×fᵢ/N`（完整圆周角推导） | 草稿 | 固定 16 名学生各选一种；读书/足球/画画/音乐为 8/4/2/2；份额 `1/2、1/4、1/8、1/8`，圆心角 `180°、90°、45°、45°`；互斥且穷尽；不讲百分率、概率、趋势或总体推断；不开放编辑；不推断中国教材年级映射 |
 | `primary-dot-plot-fixed-integer-data` | 点图：在数轴上读取数值频数 | 小学数学主题参考；具体年级与教材版本待核 | 每个点=1 条；`f(x)` 为数值 x 的点数 | 草稿 | 0–4 数轴上的固定 12 条虚构整数记录，每个点代表一条记录，相同值逐个向上堆叠；最终频数为 1、2、4、2、3；只练读数与频数比较；CCSS 6.SP.B.4、Illustrative Mathematics 仅作方法参考，不推断中国教材年级映射 |
 | `primary-histogram-equal-width-fixed-integer-data` | 直方图：按等宽区间读取整数数据频数 | 小学数学主题参考；具体年级与教材版本待核 | `fⱼ=# {i: aⱼ≤xᵢ<aⱼ+w}`，`w=5` | 草稿 | 20 条固定虚构整数阅读时长记录分入 `[0,5)`、`[5,10)`、`[10,15)`、`[15,20)`；等宽 5 分钟、左闭右开、相邻矩形无缝；频数 4、5、6、5，合计 20；只读区间频数，不含不等宽区间、频率密度、概率推断或开放编辑；OpenStax §2.2 与 NIST 仅作统计图方法参考 |
+| `primary-box-plot-fixed-integer-data` | 箱线图：由五数概括画出箱与须 | 小学数学主题参考；具体年级与教材版本待核 | `S₅=(min,Q₁,Q₂,Q₃,max)`；排除整体中位数后取两半中位数 | 草稿 | 固定记录 `[7,2,11,4,9,3,5]`；排序后五数概括为 2、3、5、9、11；数轴箱体 `[3,9]`、中位线 5、须端 2 与 11；仅表示五数概括，不做异常值围栏、IQR 规则、组间比较、总体推断或开放输入；OpenStax、NIST、LibreTexts 仅作箱线图方法参考，不推断中国教材年级映射 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
 | `primary-decimal-times-integer-thousandths` | 千分位小数乘整数：逐列计算与进位 | 小学数学主题参考；千分位方法扩展示例，不绑定年级或教材 | `x=M/1000`；`M=1000m+100a+10b+c`；`P=nM/1000` | 草稿 | 固定因数 `1.000–9.999`，乘数 `0–9`；以整数千分之一逐列乘并传递进位；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，最大 `9.999×9=89.991`；三位小数保留末尾零；4 道练习；不含负数输入或非整数乘数；OpenStax §5.2 仅作算法方法参考 |
@@ -2605,3 +2606,11 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 线上发布与归档：源码提交 `6ed649ab8ec75a9c24c5caf5f95b10dc47e98d0b` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `6f8d87ba-643b-4421-8fa0-1b59a1c9ddf3` 为 Production/main、来源元数据 `6ed649a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-equivalent-fractions)与[部署别名专题页](https://6f8d87ba.mathphysics-3d.pages.dev/#/topic/primary-equivalent-fractions) Chromium 各 **4/4**。两域全部 **307** 个 `dist` 文件共 **614/614** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建。ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307** 个文件、未压缩 **5,646,623 B**、压缩后 **2,295,060 B**，逐文件匹配 `dist`；SHA-256 `2804fb378ce097d2168941aa08bd6694c6986d4c0392b2f84aa5ff184dcb9f14`。关键资源哈希见 `ROADMAP.md`。
 
 ## 小学数学：简单可能性——必然、可能与不可能（2026-12-31）
+
+
+## 小学数学：箱线图：由五数概括画出箱与须（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-box-plot-fixed-integer-data` | 箱线图：由五数概括画出箱与须 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+固定记录 `[7,2,11,4,9,3,5]` 排序后为 `[2,3,4,5,7,9,11]`。按奇数记录排除总体中位数，再分别取上下两半中位数，得 `Q₁=3、Q₂=5、Q₃=9`，五数概括为 `(2,3,5,9,11)`；仅在数轴上表示最小值、箱体、中位线和最大值。范围不含异常值围栏、IQR 规则、组间比较、总体推断或开放输入。方法参考 [OpenStax §2.4](https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots)、[NIST Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm) 与 [LibreTexts Five Number Summary and Box Plots](https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1) 仅核对箱线图和四分位数方法，不推断中国教材年级映射；主题保持 `draft`、`lastReviewed=null`。

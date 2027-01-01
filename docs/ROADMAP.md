@@ -34,6 +34,12 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-Bq-Q_-8F.js` | 104,400 B | `a2c9713ee39fe3040abbebc9a7008ce7e19cbf429b68b529d1dc58eba38db421` |
 | `assets/PrimaryDotPlotAnimation-BELZwCPa.js` | 3,513 B | `328007af67722b11659b4a1f44155c9df8e70be7c9a57f3054d9ae277a64301c` |
 
+## 小学数学：箱线图：由五数概括画出箱与须（2027-01-01）
+
+排重路线图与课程覆盖表后新增单范围草稿专题 `primary-box-plot-fixed-integer-data`。固定记录 `[7,2,11,4,9,3,5]` 排序后为 `[2,3,4,5,7,9,11]`；按奇数记录排除总体中位数后分别取上下两半中位数，得到 `Q₁=3、Q₂=5、Q₃=9`，五数概括 `(2,3,5,9,11)`。动画在数轴上画出最小值、箱体、中位线和最大值；仅展示固定数据，不做异常值围栏、IQR 规则、组间比较、总体推断或开放输入。OpenStax §2.4、NIST Box Plot 与 LibreTexts Five Number Summary and Box Plots 只作箱线图/四分位数方法参考，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：箱线图模型/动画及主题和覆盖定向 Vitest **83/83**；完整 Vitest **465 个文件、2,969/2,969**；严格 TypeScript、**238** 项主题索引、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题根路径 Production-preview Chromium **3/3**，包括 320px 页面无溢出、舞台键盘横滚、固定五数概括和练习。全站根路径 Production-preview E2E **994/1,001**；7 项范围外失败为课程导航 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。
+
 ## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
 
 排重路线图与课程覆盖表后新增草稿专题 `primary-pie-chart-fixed-categories`。使用 16 名虚构学生各选一种课余活动，四类互斥且穷尽：读书 8、足球 4、画画 2、音乐 2。类别份额 `pᵢ=fᵢ/N` 分别约成 `1/2、1/4、1/8、1/8`；由完整圆周角 360° 推得 `θᵢ=360°×pᵢ`，对应 `180°、90°、45°、45°`。四步懒加载 SVG 先呈现空整圆、核对总数、读份额，再逐个出现有类别标签的扇形；画画和音乐各 2 人但仍保留不同标签。只讲固定互斥完整分类的整体份额，不含百分率、随机概率、总体推断、趋势、因果解释或可编辑数据。OpenStax [Contemporary Mathematics §8.2](https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data) 参考分类份额、扇形与图例；[Introductory Statistics 2e §1.2](https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling) 参考互斥完整分类前提。圆心角公式是由整圆角度推导的几何关系，不说成来源逐字公式，也不据此推断中国教材年级；主题保持 `draft`、`lastReviewed=null`。
