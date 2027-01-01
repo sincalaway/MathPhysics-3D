@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(219);
+    expect(topics).toHaveLength(220);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -480,4 +480,20 @@ describe('内容覆盖结构化索引', () => {
       });
     }
   });
+  it('有限重复试验频率专题在初中数学主汇总表中明确标为估计', () => {
+    const topic = topics.find((item) => item.id === 'probability-from-relative-frequency');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('\\frac{m}{n}');
+    expect(topic?.conditions.join(' ')).toContain('不生成随机记录');
+    expect(topic?.conditions.join(' ')).toContain('不表示有限频率必然稳定或收敛');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/principles-data-science/pages/3-4-probability-theory')).toBe(true);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `probability-from-relative-frequency` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('m/n');
+    expect(cells[5]).toContain('有限记录');
+    expect(cells[5]).toContain('不生成随机试验');
+  });
+
 });

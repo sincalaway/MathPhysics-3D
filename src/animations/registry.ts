@@ -70,6 +70,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'simple-bar-chart-2d': lazy(() => import('./SimpleBarChartAnimation')),
   'scaled-pictograph-2d': lazy(() => import('./ScaledPictographAnimation')),
   'simple-likelihood-2d': lazy(() => import('./SimpleLikelihoodAnimation')),
+  'probability-from-relative-frequency-2d': lazy(() => import('./ProbabilityFromRelativeFrequencyAnimation')),
   'simple-line-chart-2d': lazy(() => import('./SimpleLineChartAnimation')),
   'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),
   'triangle-area-2d': lazy(() => import('./TriangleAreaAnimation').then((module) => ({ default: module.TriangleAreaAnimation }))),

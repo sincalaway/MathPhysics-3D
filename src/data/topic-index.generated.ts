@@ -723,6 +723,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平行四边形的对边相等：对角线与 ASA 全等证明 图形与几何 · 四边形 七至九年级（常见编排参考） 在平行四边形 ABCD 中作对角线 BD，利用两组内错角和公共边 BD 按 ASA 证明 △ABD≅△CDB，再由对应边相等得到两组对边相等。 AB=CD,\\quad AD=BC math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ABCD 按顺序命名的平行四边形 AB∥CD、AD∥BC 平行四边形定义中的两组对边平行 BD 连接 B、D 的辅助对角线，也是两个三角形的公共边 AB、CD、AD、BC 平行四边形的四条边 图形与几何 四边形 平行四边形 全等三角形 ASA"
   },
   {
+    "id": "probability-from-relative-frequency",
+    "title": "重复试验的相对频率与概率估计",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级常见编排参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 相对频率",
+    "formulaLatex": "\\hat p_{\\mathrm{est}}=\\frac{m}{n}\\quad(n>0,\\ 0\\le m\\le n)",
+    "summary": "用一份有限记录中事件出现次数 m 与总试验次数 n 的比值 m/n 作为事件概率估计，并显示为分数、小数和百分数。",
+    "animationType": "probability-from-relative-frequency-2d",
+    "searchText": "重复试验的相对频率与概率估计 统计与概率 · 相对频率 七至九年级常见编排参考；具体年级与教材版本待核 用一份有限记录中事件出现次数 m 与总试验次数 n 的比值 m/n 作为事件概率估计，并显示为分数、小数和百分数。 \\hat p_{\\mathrm{est}}=\\frac{m}{n}\\quad(n>0,\\ 0\\le m\\le n) math 初中数学统计与概率主题方向参考；具体年级、教材版本与单元映射待核，不据此声称已审核。 m 记录中事件出现的次数 n 这份记录的总试验次数 \\hat p_{\\mathrm{est}} 根据该记录得到的概率估计 统计与概率 相对频率 概率估计 有限试验记录"
+  },
+  {
     "id": "junior-density",
     "title": "密度与排水法测体积",
     "subject": "physics",

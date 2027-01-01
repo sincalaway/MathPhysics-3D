@@ -39,6 +39,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
       'junior-parallelogram-opposite-sides',
+      'probability-from-relative-frequency',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
       'function-2d',
@@ -67,6 +68,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
       'junior-parallelogram-opposite-sides',
+      'probability-from-relative-frequency-2d',
     ]);
     for (const topic of juniorMathTopics) {
       expect(topic.stage).toBe('junior');
@@ -132,6 +134,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-combine-like-terms': '5',
       'junior-rational-division': '-2',
       'junior-real-number-classification': '无理数',
+      'probability-from-relative-frequency': '3/8；0.375；37.5%',
     });
     expect(juniorMathTopics.find((topic) => topic.id === 'linear-function')?.conditions.join(' ')).toContain('k ≠ 0');
     expect(juniorMathTopics.find((topic) => topic.id === 'junior-linear-equation')?.derivation.join(' ')).toContain('同时除以 a');
