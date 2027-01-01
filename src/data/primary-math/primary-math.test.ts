@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -56,6 +56,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart',
       'primary-double-bar-chart',
       'primary-simple-line-chart',
+      'primary-dot-plot-fixed-integer-data',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
       'primary-decimal-times-integer-thousandths',
@@ -69,14 +70,16 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(49);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(49);
+    expect(primaryMathTopics).toHaveLength(50);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(50);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
       const expectedSource = topic.id === 'primary-double-bar-chart'
         ? 'https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3'
+        : topic.id === 'primary-dot-plot-fixed-integer-data'
+          ? 'https://www.thecorestandards.org/Math/Content/6/SP/B/4/'
         : topic.id === 'primary-fraction-comparison-different-denominators'
         ? 'https://www2.cde.ca.gov/cacs/id/web/377'
         : ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
@@ -302,6 +305,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-bar-chart': '8',
       'primary-double-bar-chart': '7',
       'primary-simple-line-chart': '22',
+      'primary-dot-plot-fixed-integer-data': '4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
       'primary-decimal-times-decimal': '0.0864',
@@ -705,6 +709,26 @@ describe('阶段二小学数学首批内容', () => {
     expect(simpleLineChart?.exercises.map((exercise) => exercise.answer)).toEqual(['22', '8', '8']);
     expect(simpleLineChart?.sources.some((source) => source.url === 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs')).toBe(true);
     expect(simpleLineChart?.relatedTopics).toEqual(['primary-simple-bar-chart', 'primary-average-meaning']);
+  });
+
+  it('固定整数点图按值堆叠每条记录，并限制在读数与频数比较', () => {
+    const dotPlot = primaryMathTopics.find((topic) => topic.id === 'primary-dot-plot-fixed-integer-data');
+    expect(dotPlot).toMatchObject({
+      title: '点图：在数轴上读取数值频数',
+      animationType: 'primary-dot-plot-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(dotPlot?.formulaLatex).toBe('f(v)=\\text{数值 }v\\text{ 的点数}');
+    expect(dotPlot?.parameters).toEqual([]);
+    expect(dotPlot?.conditions.join(' ')).toContain('12 条虚构整数记录：0、1、1、2、2、2、2、3、3、4、4、4');
+    expect(dotPlot?.conditions.join(' ')).toContain('每条观测恰好对应一个点');
+    expect(dotPlot?.conditions.join(' ')).toContain('不计算均值、中位数、极差、分布形状或概率');
+    expect(dotPlot?.exercises.map((exercise) => exercise.answer)).toEqual(['4', '3', '4']);
+    expect(dotPlot?.sources.map((source) => source.url)).toEqual([
+      'https://www.thecorestandards.org/Math/Content/6/SP/B/4/',
+      'https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026',
+    ]);
   });
 
   it('小数乘整数草稿用百分之一整数模型覆盖两种精度并保留草稿状态', () => {

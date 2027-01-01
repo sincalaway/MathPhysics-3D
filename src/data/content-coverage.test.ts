@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(234);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(49);
+    expect(topics).toHaveLength(235);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(50);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -802,6 +802,38 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('两班各 20 人');
     expect(cells[5]).toContain('非真实调查');
+    expect(cells[5]).toContain('不推断中国教材年级映射');
+  });
+
+  it('点图只表示固定虚构整数记录，且覆盖表与主汇总行一致', () => {
+    const topic = topics.find((item) => item.id === 'primary-dot-plot-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '点图：在数轴上读取数值频数',
+      animationType: 'primary-dot-plot-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.parameters).toEqual([]);
+    expect(topic?.conditions.join(' ')).toContain('12 条虚构整数记录');
+    expect(topic?.conditions.join(' ')).toContain('同值点逐个向上等间距堆叠');
+    expect(topic?.conditions.join(' ')).toContain('不计算均值、中位数、极差、分布形状或概率');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.thecorestandards.org/Math/Content/6/SP/B/4/',
+      'https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-dot-plot-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('每个点=1 条');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('12 条虚构整数记录');
     expect(cells[5]).toContain('不推断中国教材年级映射');
   });
 
