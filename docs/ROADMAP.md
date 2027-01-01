@@ -2878,3 +2878,16 @@ ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307*
 新增草稿专题 `primary-fraction-addition-different-denominators`，仅处理两个非负真分数且分母不同、均为 2–10；先以 `L=lcm(b,d)` 通分，再合并同样大小的份数。默认 `1/3+1/4=4/12+3/12=7/12`，和超过一个整体时不显示结果，保留通分后的最小公分母且不约分；不扩展到减法、乘除或超过一个整体。方法参考 [OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators)，只作运算规则核对，不据此推定中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：严格 TypeScript、主题索引 **226** 项及 `npm run check:topic-index`、`git diff --check`、`VITE_BASE_PATH=/` 根路径 Production 构建通过；完整 Vitest **442 个文件、2,744/2,744**，专题 Chromium **4/4**。全站根路径 Production 预览 Playwright **949/956**；7 项失败与此前记录的范围外基线相同（课程导航 4 项、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项），不涉及本专题，全站 E2E 不记为通过。`dist` 共 **308** 个文件、**5,660,950 B**；专题动画块 `FractionAdditionDifferentDenominatorsAnimation-D6V7nm0Z.js` **6,095 B**，SHA-256 `87323d356924bef469e34432d687cd5c162f81b88f9138883c7071114200371b`。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+
+**Production 与归档**：源码提交 `1de7313f151f68d1cbc5d6ae98bb1672cc7dbae7` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7967924c-54dd-4143-9b59-4e37c4762f50` 为 Production/main、来源 `1de7313`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-different-denominators)与[部署别名专题页](https://7967924c.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-different-denominators)的 Chromium 各 **4/4**。两域全部 **308** 个 `dist` 文件共 **616/616** 次 GET 均 HTTP 200，响应字节数和 SHA-256 逐项匹配本地构建；实际发布内容为根路径 `dist`。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-different-denominators.zip` 含 **308** 个文件、未压缩 **5,660,950 B**、压缩后 **2,280,903 B**，逐文件匹配 `dist`；SHA-256 `5164e4c08e4664d7b343abc693e35502b33c4bade4d1d51c2f761713793691dd`。ZIP 仅作归档，不是 Cloudflare 上传包。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `f1859a5fd6d831c1873225f81d4dfc1f17a786f683061e13b5e26e3660aa2393` |
+| `assets/index-DUlpbCSl.js` | 631,291 B | `8cb2b9a7906b06846b6856b25260a53c25dea2f046f86fbad303827797f141a2` |
+| `assets/index-BgB1qOC0.css` | 212,444 B | `dd08f83134154b5973d610997864a9b3bebe28bd2bc43db2edc4ce99472b0d0c` |
+| `assets/TopicPage-EUk-NA7X.js` | 100,107 B | `ac5afb7b5ad7805e97531b3472a145654f2993fae240374b06b2d5b4b5f95c09` |
+| `assets/FractionAdditionDifferentDenominatorsAnimation-D6V7nm0Z.js` | 6,095 B | `87323d356924bef469e34432d687cd5c162f81b88f9138883c7071114200371b` |

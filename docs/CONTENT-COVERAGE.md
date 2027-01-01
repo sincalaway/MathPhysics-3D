@@ -20,6 +20,10 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 本地验收：完整 Vitest **442 个文件、2,744/2,744**；异分母分数加法专题 Chromium **4/4**。严格 TypeScript、**226** 条主题索引检查、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。`dist` 共 **308** 个文件、**5,660,950 B**；专属动画块 `FractionAdditionDifferentDenominatorsAnimation-D6V7nm0Z.js` 为 **6,095 B**，SHA-256 `87323d356924bef469e34432d687cd5c162f81b88f9138883c7071114200371b`。全站根路径 Production 预览 Playwright **949/956**；7 项失败与此前记录的范围外基线相同（课程导航 4 项、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项），不涉及本专题，因此全站 E2E 不记为通过。
 
+Production 双域验收：源码提交 `1de7313f151f68d1cbc5d6ae98bb1672cc7dbae7` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7967924c-54dd-4143-9b59-4e37c4762f50` 为 Production/main、来源 `1de7313`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-different-denominators)与[部署别名专题页](https://7967924c.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-different-denominators)的 Chromium 各 **4/4**。两域全部 **308** 个 `dist` 文件共 **616/616** 次 GET 均 HTTP 200，响应字节数和 SHA-256 逐项匹配本地构建。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-different-denominators.zip` 含 **308** 个文件、未压缩 **5,660,950 B**、压缩后 **2,280,903 B**，逐文件匹配 `dist`；ZIP SHA-256 `5164e4c08e4664d7b343abc693e35502b33c4bade4d1d51c2f761713793691dd`。ZIP 仅作归档，实际发布内容为根路径 `dist`。
+
 ## 小学数学：梯形面积：两底之和乘高的一半（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
