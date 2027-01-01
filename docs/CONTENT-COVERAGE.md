@@ -20,6 +20,10 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 本地验收：模型、动画、主题、总数基线和覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败为旧的 220 条主题数断言，更新至 221/小学 36 后相关 67 项通过，累计 **2,597** 项均至少通过一次。严格 TypeScript、**221** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Production preview Chromium **3/3**。全站 Chromium **930/937**，7 项范围外失败经单 worker 隔离仍复现：课程目录 5 项、混联电路公式窄屏 1 项、阶段七首页 320px 溢出 1 项；本专题范围内 E2E 全部通过。
 
+Production 双域验收：源码提交 `3da169a3c14ba2194ec40a053228769db4adee0a` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7122b7c9-61af-424c-a195-ba3734683a62` 为 Production/main、来源 `3da169a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)与[部署别名专题页](https://7122b7c9.mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area) Chromium 各 **3/3**。两域的全部 **303** 个 `dist` 文件共 **606/606** 次 GET 均为 HTTP 200，响应大小及 SHA-256 逐项匹配本地构建。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-trapezoid-area.zip` 仅含 **303** 个 `dist` 文件，未压缩 **5,602,846 B**、压缩后 **2,284,648 B**，逐文件匹配本地 `dist`；SHA-256 `491f5dccc4831af2ebe87b67eafd8e2efa4372b1f9d99fac26c6cc4f964daedf`。关键资源哈希见 `ROADMAP.md`。
+
 ## 小学数学：四类别固定数据象形统计图（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

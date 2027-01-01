@@ -20,7 +20,18 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 新增草稿专题 `primary-trapezoid-area`，只讨论两条平行底边 `a、b` 和两底间垂直高 `h`，以 `S=½(a+b)h` 求面积。沿对角线拆成以两底为底且高度均为 h 的三角形，先显示 `½ah+½bh` 再合并公式；动画参数范围为 `a=3–7、b=8–12、h=2–6 cm`，默认 `4、8、3 cm` 得 `18 cm²`，练习 `3、8、3 cm` 得 `16.5 cm²`。示例令 `a<b` 仅为标注便利，交换底边不改变公式；斜边不是高。本批不含周长、复合图形或不规则图形。数学方法参考 [OpenStax Prealgebra 2e §9.4](https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids)，不据此推定中国年级或教材映射；主题保持 `draft`、`lastReviewed=null`。
 
-本地验收：模型、动画、主题、总数基线及覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败是既有总数断言仍为 220，更新为 221/小学 36 后，相关 67 项全过，累计 **2,597** 项均至少通过一次。严格 TypeScript、221 条主题索引检查和 `git diff --check` 通过；`VITE_BASE_PATH=/` 根路径 Production 构建通过，保留既有约 **891.51 kB** Cuboid 分块警告。专题 Production preview Chromium **3/3**（入口计数、分解推导与半整数结果、320px 键盘横滚和练习）。完整全站 Playwright **930/937**；单 worker 隔离的 9 个筛选项中 7 个旧失败仍复现，另 2 个窄屏课程目录用例通过。7 个失败在课程目录（首页 320px 溢出、详情键盘收起当前章节、320px 面板/暗主题/亮主题各一项）、混联电路公式 320px 溢出、阶段七首页 320px 溢出；均不在本专题范围，全站 E2E 不记为通过。
+本地验收：模型、动画、主题、总数基线及覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败是既有总数断言仍为 220，更新为 221/小学 36 后，相关 67 项全过，累计 **2,597** 项均至少通过一次。严格 TypeScript、221 条主题索引检查和 `git diff --check` 通过；`VITE_BASE_PATH=/` 根路径 Production 构建通过，保留既有约 **891.51 kB** Cuboid 分块警告。专题 Production preview Chromium **3/3**（入口计数、分解推导与半整数结果、320px 键盘横滚和练习）。完整全站 Playwright **930/937**；单 worker 隔离的 9 个筛选项中 7 个范围外失败仍复现，另 2 个窄屏课程目录用例通过。7 个失败在课程目录（首页 320px 溢出、详情键盘收起当前章节、320px 面板/暗主题/亮主题各一项）、混联电路公式 320px 溢出、阶段七首页 320px 溢出；均不在本专题范围，全站 E2E 不记为通过。
+
+**Production 与归档**：源码提交 `3da169a3c14ba2194ec40a053228769db4adee0a` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7122b7c9-61af-424c-a195-ba3734683a62` 为 Production/main、来源 `3da169a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)与[部署别名专题页](https://7122b7c9.mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area) Chromium 各 **3/3**。两域全部 **303** 个 `dist` 文件共 **606/606** 次 GET 均 HTTP 200，响应字节数和 SHA-256 逐项匹配本地构建。直接上传的来源字段为提交元数据；资源逐字节核验另行证明部署内容与本地 `dist` 一致。
+
+归档 ZIP `/workspace/MathPhysics-3D/dist-primary-trapezoid-area.zip` 仅含 **303** 个 `dist` 文件、未压缩 **5,602,846 B**，逐文件匹配 `dist`；压缩后 **2,284,648 B**，SHA-256 `491f5dccc4831af2ebe87b67eafd8e2efa4372b1f9d99fac26c6cc4f964daedf`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `ec4cbaa1758535a989bdd5182d6bf55e20772eb4f1a97499ab8b08b55eba7603` |
+| `assets/index-CMkrhVmT.css` | 207,087 B | `fe2e077f85e54921bae9b777c821e689152bf62e6a3ed1429be2964ac9f3cc05` |
+| `assets/index-DOonpdPp.js` | 624,668 B | `8a460f4c75a6da638c92e6fb16bcb34638b1a325680419e62e651a0cc87f7fa4` |
+| `assets/TrapezoidAreaAnimation-Bnlg-phm.js` | 5,301 B | `bcaf8d76802a23d08931d2eb11ec9c84b936f6ce7eabb288b718e6f3de86b795` |
 
 ## 小学数学：重复试验的相对频率与概率估计（2026-12-31）
 
