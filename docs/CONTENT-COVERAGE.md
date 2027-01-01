@@ -20,6 +20,10 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 本地验收：模型 Vitest **18/18**；主题、注册与覆盖定向测试 **75/75**；完整 Vitest **443 个文件、2,764/2,764**。严格 TypeScript、**227** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **4/4**。全站根路径 Production 预览 Playwright **952/960**：多 worker 首轮 8 项失败，其中电功率/电能与反比例函数相关的 6 个规格单 worker 复测 **6/6** 通过；课程导航、混联电路公式、阶段七窄屏等范围外规格单 worker 共 **29/36**，7 项仍失败（课程导航 5 项，其中 4 项为 320px 溢出、1 项为详情目录键盘收起；混联电路公式窄屏 1 项；阶段七首页 320px 溢出 1 项）。全站 E2E 不记为通过，失败不在本专题范围。`dist` 共 **309** 个文件、**5,676,090 B**；懒加载动画块 `FractionSubtractionDifferentDenominatorsAnimation-Czi4-I1o.js` **6,441 B**，SHA-256 `383607ef32d0dca98390637209797605af33df25545dabf4f10662f0cb960656`。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
 
+Production 双域验收：源码提交 `027b2ed31ba36cd576d469a9bfbf9831f3d5ca63` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `3d7274a3-58e6-4ffd-b37a-18827a7e8b27` 为 Production/main、来源 `027b2ed`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-subtraction-different-denominators)与[部署别名专题页](https://3d7274a3.mathphysics-3d.pages.dev/#/topic/primary-fraction-subtraction-different-denominators)的 Chromium 各 **4/4**。两域全部 **309** 个 `dist` 文件共 **618/618** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建；实际发布内容为根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-subtraction-different-denominators.zip` 含 **309** 个文件、未压缩 **5,676,090 B**、压缩后 **2,284,387 B**，逐文件匹配本地 `dist`；SHA-256 `d5ee5d65bd45f542e939834d9783c76efd606810787f27a366172959b236dde0`。ZIP 仅作归档，不是 Cloudflare 上传包。
+
 ## 小学数学：异分母分数加法：先通分再合并相同份数（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

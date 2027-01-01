@@ -2891,3 +2891,21 @@ ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307*
 | `assets/index-BgB1qOC0.css` | 212,444 B | `dd08f83134154b5973d610997864a9b3bebe28bd2bc43db2edc4ce99472b0d0c` |
 | `assets/TopicPage-EUk-NA7X.js` | 100,107 B | `ac5afb7b5ad7805e97531b3472a145654f2993fae240374b06b2d5b4b5f95c09` |
 | `assets/FractionAdditionDifferentDenominatorsAnimation-D6V7nm0Z.js` | 6,095 B | `87323d356924bef469e34432d687cd5c162f81b88f9138883c7071114200371b` |
+
+## 小学数学：异分母分数减法：先通分再相减（2027-01-01）
+
+新增草稿专题 `primary-fraction-subtraction-different-denominators`，仅处理两个非负真分数 `a/b−c/d`，分母 `b,d=2..10` 且不同、`0≤a<b`、`0≤c<d`，只在 `a/b≥c/d` 时显示非负差。先取最小公分母 `L=lcm(b,d)`，分别通分，再相减分子并保留通分后的公分母形式；默认 `3/4−1/3=9/12−4/12=5/12`，不约分、不交换顺序、不显示负差。数学步骤参考 [OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators)，仅用于规则核对，不推断中国教材映射；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型 Vitest **18/18**；主题、注册与覆盖定向测试 **75/75**；完整 Vitest **443 个文件、2,764/2,764**；严格 TypeScript、**227** 条主题索引检查、`git diff --check`、`VITE_BASE_PATH=/` 根路径 Production 构建与专题 Chromium **4/4** 均通过。全站根路径 Production 预览 Playwright **952/960**：电功率/电能与反比例函数的 6 项在单 worker 复测 **6/6**；课程导航、混联电路公式与阶段七范围外规格共 **29/36**，仍有 7 项失败（课程导航 5 项：320px 溢出 4 项、详情目录键盘收起 1 项；混联电路窄屏 1 项；阶段七首页 320px 溢出 1 项），不在本专题改动范围，全站 E2E 不记为通过。`dist` 共 **309** 个文件、**5,676,090 B**；懒加载动画块 **6,441 B**。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与双域验收**：源码提交 `027b2ed31ba36cd576d469a9bfbf9831f3d5ca63` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `3d7274a3-58e6-4ffd-b37a-18827a7e8b27` 为 Production/main、来源 `027b2ed`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-subtraction-different-denominators)与[部署别名专题页](https://3d7274a3.mathphysics-3d.pages.dev/#/topic/primary-fraction-subtraction-different-denominators)的 Chromium 各 **4/4**。两域全部 **309** 个 `dist` 文件共 **618/618** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建；实际上传的是根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-subtraction-different-denominators.zip` 含 **309** 个文件、未压缩 **5,676,090 B**、压缩后 **2,284,387 B**，逐文件匹配 `dist`；SHA-256 `d5ee5d65bd45f542e939834d9783c76efd606810787f27a366172959b236dde0`。ZIP 仅作本地归档，不是 Cloudflare 上传包。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `b62549dcee0b31a1c92a319f48ccae89ee1b864bd4dc127052218a95ab1637b3` |
+| `assets/index-MhWfZtTD.js` | 632,817 B | `9e0f4539c300a1907fad43711fb601f042b415ba4a13d6ead3b3444adedd30ce` |
+| `assets/index-46LuYI_G.css` | 214,010 B | `e00efcb8433433dcbd4e0b8f2b52fb4726b110e8afdd4d3b3830861d0dc2af80` |
+| `assets/TopicPage-CoTTG53Q.js` | 101,357 B | `11f49041698f575f60bf9e96ca2d722c9ca845b6059ff26c4d0db51e80ad098d` |
+| `assets/FractionSubtractionDifferentDenominatorsAnimation-Czi4-I1o.js` | 6,441 B | `383607ef32d0dca98390637209797605af33df25545dabf4f10662f0cb960656` |
