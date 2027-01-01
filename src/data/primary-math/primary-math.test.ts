@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十四条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十五条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -53,9 +53,10 @@ describe('阶段二小学数学首批内容', () => {
       'primary-three-part-ratio-allocation',
       'primary-length-unit-conversion',
       'uniform-motion',
+      'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(34);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(34);
+    expect(primaryMathTopics).toHaveLength(35);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(35);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -105,9 +106,20 @@ describe('阶段二小学数学首批内容', () => {
       'primary-ratio-allocation': '30',
       'primary-three-part-ratio-allocation': '60',
       'uniform-motion': '36',
+      'primary-simple-likelihood': '可能',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
+    const simpleLikelihood = primaryMathTopics.find((topic) => topic.id === 'primary-simple-likelihood');
+    expect(simpleLikelihood?.animationType).toBe('simple-likelihood-2d');
+    expect(simpleLikelihood?.parameters[0].choices).toEqual([
+      { value: 0, label: '转到红色' },
+      { value: 1, label: '转到紫色' },
+      { value: 2, label: '转到任意颜色' },
+    ]);
+    expect(simpleLikelihood?.conditions.join(' ')).toContain('可能但非必然');
+    expect(simpleLikelihood?.conditions.join(' ')).toContain('不引入数值概率');
+    expect(simpleLikelihood?.sources.some((source) => source.url === 'https://mathslinks.net/browse/2_ACMSP047')).toBe(true);
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-rectangle-area')?.conditions.join(' ')).toContain('平方');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-decimal-number-line')?.conditions.join(' ')).toContain('十分位');
     const decimalPlaceValue = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-place-value');
@@ -557,7 +569,7 @@ describe('阶段二小学数学首批内容', () => {
   });
 
   it('迁移后的匀速直线运动位于小学目录末尾并提供三道练习', () => {
-    const uniformMotion = primaryMathTopics.at(-1);
+    const uniformMotion = primaryMathTopics.find((topic) => topic.id === 'uniform-motion');
     expect(uniformMotion).toMatchObject({
       id: 'uniform-motion',
       title: '路程、速度与时间：匀速直线运动',

@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(218);
+    expect(topics).toHaveLength(219);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {

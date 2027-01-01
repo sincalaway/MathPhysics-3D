@@ -67,6 +67,7 @@ export const AnimationTypeSchema = z.enum([
   'average-2d',
   'simple-bar-chart-2d',
   'scaled-pictograph-2d',
+  'simple-likelihood-2d',
   'simple-line-chart-2d',
   'rectangle-measure-2d',
   'triangle-area-2d',

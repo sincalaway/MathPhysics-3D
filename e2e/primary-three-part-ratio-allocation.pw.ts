@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-three-part-ratio-allocation';
 const title = '三部分按比例分配';
@@ -9,7 +9,7 @@ test('三部分专题可从目录打开，默认按 2:3:5 将 120 分成 24、36
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-three-part-ratio-allocation$/);
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

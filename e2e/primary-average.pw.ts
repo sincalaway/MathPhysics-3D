@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-average-meaning';
 const title = '平均数的意义与求平均数';
@@ -15,7 +15,7 @@ test('首页计数更新，并可进入平均数草稿主题', async ({ page }) 
   await page.goto('/');
 
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   const topicLink = page.getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();

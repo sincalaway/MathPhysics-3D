@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/uniform-motion';
 const title = '路程、速度与时间：匀速直线运动';
@@ -17,7 +17,7 @@ test('首页最新计数、草稿主题、KaTeX 与原 Hash 深链可恢复', as
   await page.goto('/');
 
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   await expect(page.locator('.scope-note')).toContainText('0 条工程演示');
 
   const topicLink = page.getByRole('link', { name: title }).first();

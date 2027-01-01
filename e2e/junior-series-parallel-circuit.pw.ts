@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/junior-series-parallel-circuit';
 const title = '串联与并联电路中的电流、电压关系';
 const readout = (page: import('@playwright/test').Page) => page.getByTestId('series-parallel-readout');
 const parameter = (page: import('@playwright/test').Page, key: string) => page.locator(`#parameter-${key}`);
 
-test('首页总数和小学数学 34 条基线正确，初中物理四十四项列出串并联主题', async ({ page }) => {
+test('首页总数和小学数学 35 条基线正确，初中物理四十四项列出串并联主题', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   await expect(page.getByRole('heading', { name: '初中物理 · 已有44项' })).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/junior-series-parallel-circuit$/);

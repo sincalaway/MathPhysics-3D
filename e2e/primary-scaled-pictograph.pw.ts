@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-scaled-pictograph';
 const title = '象形统计图：读图例并比较分类数量';
@@ -11,7 +11,7 @@ test('首页主题计数更新，并可进入固定数据象形图草稿', async
   await page.goto('/');
 
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   const topicLink = page.getByRole('link', { name: title }).first();
   await expect(topicLink).toBeVisible();
   await topicLink.click();

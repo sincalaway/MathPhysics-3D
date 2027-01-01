@@ -753,6 +753,17 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .scaled-pictograph-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .scaled-pictograph-readout small { color: #91a5b5; font-size: 10px; }
 .scaled-pictograph-comparison { margin: 0; color: #e6f0f5; font-weight: 700; text-align: center; }
+.simple-likelihood-stage { align-items: stretch; }
+.simple-likelihood-step { margin: 0 0 4px; color: #e6f0f5; font-size: 14px; font-weight: 700; text-align: center; }
+.simple-likelihood-svg { width: min(100%, 620px); max-height: 390px; }
+.simple-likelihood-svg .primary-svg-kicker { font-size: 17px; }
+.simple-likelihood-svg .primary-svg-label { font-size: 16px; }
+.simple-likelihood-class { fill: #70d8c0; font-size: 28px; font-weight: 800; }
+.simple-likelihood-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.simple-likelihood-readout span { font-size: 12px; }
+.simple-likelihood-readout small { color: #91a5b5; font-size: 10px; }
+.simple-likelihood-readout strong { color: #e6f0f5; font: 700 16px/1.35 'Noto Sans SC', sans-serif; }
+.simple-likelihood-explanation { margin: 0; color: #e6f0f5; font-size: 15px; font-weight: 700; line-height: 1.55; text-align: center; }
 
 /* Focused primary-math batch: time-ordered line chart. */
 .simple-line-chart-stage { overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
@@ -772,6 +783,7 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
   .simple-bar-chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scaled-pictograph-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scaled-pictograph-svg .primary-svg-label { font-size: 14px; }
+  .simple-likelihood-svg .primary-svg-label { font-size: 14px; }
 }
 
 

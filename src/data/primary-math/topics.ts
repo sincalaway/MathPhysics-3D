@@ -2089,6 +2089,59 @@ const primaryTopicRecords = [
     reviewStatus: 'draft',
     lastReviewed: null,
   },
+  {
+    id: 'primary-simple-likelihood',
+    title: '简单可能性：必然、可能与不可能',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；年级与教材版本待核，不作固定年级断言',
+    chapter: '统计与概率 · 简单可能性',
+    formulaLatex: '\\text{可能（有机会发生）、必然（一定发生）、不可能（不会发生）}',
+    summary: '用固定等分的红、蓝、黄、绿四格转盘判断事件：转到红色是可能，转到紫色是不可能，转到任意颜色是必然。',
+    variables: [
+      { symbol: 'Ω', name: '转盘上的四种颜色', unit: '红、蓝、黄、绿' },
+      { symbol: 'E', name: '要判断的事件', unit: '转到红色、紫色或任意颜色' },
+      { symbol: 'L', name: '事件的可能性分类', unit: '可能、必然或不可能' },
+    ],
+    conditions: [
+      '转盘固定等分为四格，颜色恰为红、蓝、黄、绿；不进行随机次数模拟。',
+      '“转到红色”是可能：红色格存在，但蓝、黄、绿格也存在，所以可能但非必然。',
+      '“转到紫色”是不可能：转盘上没有紫色格。',
+      '“转到任意颜色”是必然：转盘一定停在四格中的某一格；任意颜色指红、蓝、黄、绿中的一种。',
+      '本专题只练习语言分类，不引入数值概率、分数、百分数或开放编辑。',
+    ],
+    derivation: [
+      '先逐格观察固定转盘，列出转盘上实际出现的颜色：红、蓝、黄、绿。',
+      '事件若在转盘上有对应格，就有机会发生；因此转到红色是可能。',
+      '可能不等于一定：转盘也可能停在蓝色、黄色或绿色，所以转到红色不是必然。',
+      '事件若没有对应格，就不会发生；紫色不在转盘上，所以转到紫色是不可能。',
+      '转到任意颜色时，四个格都符合事件，因此转盘一定满足它，是必然。',
+    ],
+    parameters: [
+      { key: 'event', label: '选择要判断的事件', min: 0, max: 2, step: 1, initial: 0, unit: '', choices: [{ value: 0, label: '转到红色' }, { value: 1, label: '转到紫色' }, { value: 2, label: '转到任意颜色' }] },
+    ],
+    animationType: 'simple-likelihood-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '固定四格转盘上有红、蓝、黄、绿。转到红色属于哪一类？', answer: '可能', explanation: '红色格存在，所以有机会转到红色；但还有其他颜色，因此可能但非必然。' },
+      { prompt: '固定四格转盘上没有紫色。转到紫色属于哪一类？', answer: '不可能', explanation: '转盘上没有紫色格，所以不会转到紫色。' },
+      { prompt: '转盘一定会停在红、蓝、黄、绿中的一种。转到任意颜色属于哪一类？', answer: '必然', explanation: '四格都是颜色，转盘停下时一定会落在其中一种颜色上。' },
+    ],
+    exercises: [
+      { id: 'simple-likelihood-red', prompt: '转到红色属于“可能、必然、不可能”中的哪一类？请输入分类。', answer: '可能', explanation: '红色格存在，所以有机会发生；但其他颜色格也存在，所以不是必然。' },
+      { id: 'simple-likelihood-purple', prompt: '转到紫色属于“可能、必然、不可能”中的哪一类？请输入分类。', answer: '不可能', explanation: '四格转盘没有紫色格，所以不会发生。' },
+      { id: 'simple-likelihood-any-color', prompt: '转到任意颜色属于“可能、必然、不可能”中的哪一类？请输入分类。', answer: '必然', explanation: '转盘一定停在红、蓝、黄、绿中的某一种颜色上。' },
+    ],
+    relatedTopics: ['primary-simple-bar-chart', 'primary-scaled-pictograph'],
+    curriculumTags: ['统计与概率', '可能性', '必然', '可能', '不可能'],
+    textbookVersions: ['本条仅作小学数学主题参考；不做教材版本或固定年级映射，仍待人工学科审核。'],
+    sources: [
+      curriculumSource,
+      { label: 'MathsLinks ACMSP047：Chance and probability language', url: 'https://mathslinks.net/browse/2_ACMSP047', note: '参考 chance 语境及 certain、possible、impossible 的概念区分；不用于中国教材年级映射。' },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
 ] satisfies Topic[];
 
 export const primaryMathTopics: Topic[] = primaryTopicRecords.map((topic) => TopicSchema.parse(topic));

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { COURSE_TOTAL_COUNT } from './test-baselines';
+import { COURSE_TOTAL_COUNT, PRIMARY_MATH_TOPIC_COUNT } from './test-baselines';
 
 const topicPath = '/#/topic/primary-successive-percent-change';
 const title = '连续两次百分比变化';
@@ -10,12 +10,12 @@ const readout = (page: import('@playwright/test').Page) =>
 const parameter = (page: import('@playwright/test').Page, key: string) =>
   page.locator(`#parameter-${key}`);
 
-test('首页统计与小学数学 34 条基线正确，并可进入连续百分比变化详情', async ({ page }) => {
+test('首页统计与小学数学 35 条基线正确，并可进入连续百分比变化详情', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('34');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText(String(PRIMARY_MATH_TOPIC_COUNT));
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-successive-percent-change$/);
