@@ -27,6 +27,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'fraction-subtraction-same-denominator-2d': lazy(() => import('./FractionSubtractionSameDenominatorAnimation').then((module) => ({ default: module.FractionSubtractionSameDenominatorAnimation }))),
   'fraction-subtraction-different-denominators-2d': lazy(() => import('./FractionSubtractionDifferentDenominatorsAnimation').then((module) => ({ default: module.FractionSubtractionDifferentDenominatorsAnimation }))),
   'equivalent-fractions-2d': lazy(() => import('./EquivalentFractionsAnimation').then((module) => ({ default: module.EquivalentFractionsAnimation }))),
+  'fraction-simplification-2d': lazy(() => import('./FractionSimplificationAnimation').then((module) => ({ default: module.FractionSimplificationAnimation }))),
   'primary-number-composition-2d': lazy(() => import('./PrimaryNumberCompositionAnimation').then((module) => ({ default: module.PrimaryNumberCompositionAnimation }))),
   'decimal-number-line-2d': lazy(() => import('./DecimalNumberLineAnimation').then((module) => ({ default: module.DecimalNumberLineAnimation }))),
   'junior-number-line-addition': lazy(() => import('./JuniorNumberLineAdditionAnimation')),

@@ -24,6 +24,15 @@ Production 双域验收：源码提交 `027b2ed31ba36cd576d469a9bfbf9831f3d5ca63
 
 归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-subtraction-different-denominators.zip` 含 **309** 个文件、未压缩 **5,676,090 B**、压缩后 **2,284,387 B**，逐文件匹配本地 `dist`；SHA-256 `d5ee5d65bd45f542e939834d9783c76efd606810787f27a366172959b236dde0`。ZIP 仅作归档，不是 Cloudflare 上传包。
 
+## 小学数学：分数约分为最简分数（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-fraction-simplification` | 分数约分为最简分数 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理整数正真分数 `a/b`，满足 `0<a<b`。令 `g=gcd(a,b)`，把分子和分母同时除以这个正整数：`a/b=(a÷g)/(b÷g)`；同除一个因数保持分数值不变，随后检验约分结果的最大公因数为 1。若 `g=1`，原分数已经最简并保持不变。默认 `10/15=(10÷5)/(15÷5)=2/3`，再验 `gcd(2,3)=1`；另示 `12/18=2/3`、`2/3` 已最简，以及练习中的 `19/20` 已最简。动画输入仅取 `b=2..20`、`a=1..b−1`，是有限的演示控件范围，不是规则的完整定义域；不涉及零分子、假分数、带分数或其他分数运算。规则与示例参照 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)，仅用于数学定义核对，不推断中国教材年级或版本。专题保持 `draft`、`lastReviewed=null`。
+
+本地验收：约分模型、动画组件、主题列表与覆盖登记定向 Vitest **59/59**；完整 Vitest **445 个测试文件、2,786/2,786**。严格 TypeScript、**228** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题根路径 Production 预览 Chromium **4/4**。全站根路径 Production 预览 Playwright **957/964**，7 项范围外失败：课程目录窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 溢出各 1 项；全站 E2E 不记为通过。`dist` 共 **310** 个文件、**5,688,523 B**；专属懒加载动画块 `assets/FractionSimplificationAnimation-B7fIvyk3.js` **5,478 B**，SHA-256 `0a02c57c056837b877a06f97abff5d6b036759f3fecfd0701a070f4e3d6c6d91`；`index.html` **658 B**，SHA-256 `3c159ddc7cd78a2f592f4ba57cab3363ac0796e0619e7e4eafac5909cfca8a92`。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+
 ## 小学数学：异分母分数加法：先通分再合并相同份数（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1937,7 +1946,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **227**，其中小学数学 **42** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **228**，其中小学数学 **43** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1949,6 +1958,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-fraction-subtraction-same-denominator` | 同分母分数减法：从相同大小的份数中取走 | 小学数学主题参考；具体年级与教材版本待核 | `b/n−a/n=(b−a)/n`（`n=2..12`、`0≤a≤b≤n`） | 草稿 | 专属懒加载 SVG；默认 `7/8−2/8=5/8`，以 n 等分条表示从 b 份中拿走 a 份、留下 b−a 份；结果保留同分母原始形式；不含异分母、负结果或约分 |
 | `primary-fraction-subtraction-different-denominators` | 异分母分数减法：先通分再相减 | 小学数学主题参考；具体年级与教材版本待核 | `a/b−c/d=[a(L/b)−c(L/d)]/L`，`L=lcm(b,d)`，`a/b≥c/d`（`b,d=2..10`、`b≠d`、非负真分数） | 草稿 | 独立懒加载 SVG；默认 `3/4−1/3=9/12−4/12=5/12`，先求最小公分母、通分再减分子；保留公分母不约分；不含负差 |
 | `primary-equivalent-fractions` | 等值分数：同乘分子和分母表示同一部分 | 小学数学主题参考；具体年级与教材版本待核 | `a/n=(ka)/(kn)`（`n=2..10`、`0≤a≤n`、`k=2..6`） | 草稿 | 独立懒加载 SVG；默认 `1/2=2/4`，逐份细分同一整体并同步扩展分子分母；不含约分、通分、分数运算或应用题 |
+| `primary-fraction-simplification` | 分数约分为最简分数 | 小学数学主题参考；具体年级与教材版本待核 | `a/b=(a÷g)/(b÷g)`，`g=gcd(a,b)`，`0<a<b` | 草稿 | 独立懒加载 SVG；默认 `10/15=2/3` 并检查 `gcd(2,3)=1`；已最简的 `2/3` 保持不变；交互演示分母 2–20；不含零分子、假分数、带分数或其他运算 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |
 | `primary-triangle-area` | 三角形面积的拼接推导 | 五至六年级常见编排参考 | `S = bh/2` | 草稿 | 两块全等三角形拼成平行四边形；1 道练习 |

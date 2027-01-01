@@ -468,6 +468,17 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .equivalent-fractions-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
 .equivalent-fractions-stage .primary-animation-readout { width: 700px; min-width: 700px; }
 .equivalent-fractions-stage .primary-animation-note { width: 700px; min-width: 700px; }
+.fraction-simplification-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.fraction-simplification-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.fraction-simplification-step { margin: 0 0 4px; color: #e6f0f5; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+.primary-svg.fraction-simplification-svg { width: 760px; min-width: 760px; max-width: none; max-height: none; margin-inline: 0; }
+.fraction-simplification-svg .primary-svg-kicker { font-size: 16px; }
+.fraction-simplification-svg .primary-svg-small { font-size: 12px; }
+.fraction-simplification-svg .primary-svg-label { font-size: 14px; }
+.fraction-simplification-svg .primary-svg-caption { font-size: 13px; }
+.fraction-simplification-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
+.fraction-simplification-stage .primary-animation-readout { width: 760px; min-width: 760px; }
+.fraction-simplification-stage .primary-animation-note { width: 760px; min-width: 760px; }
 .decimal-addition-svg .primary-svg-kicker { font-size: 19px; }
 .decimal-addition-svg .primary-svg-label { font-size: 20px; }
 .decimal-addition-svg .primary-svg-small { font-size: 16px; }

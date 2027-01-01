@@ -17,13 +17,14 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十二条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十三条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
       'primary-fraction-addition-same-denominator',
       'primary-fraction-subtraction-same-denominator',
       'primary-equivalent-fractions',
+      'primary-fraction-simplification',
       'primary-fraction-addition-different-denominators',
       'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
@@ -62,8 +63,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(42);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(42);
+    expect(primaryMathTopics).toHaveLength(43);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(43);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -72,6 +73,8 @@ describe('阶段二小学数学首批内容', () => {
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
         : topic.id === 'primary-equivalent-fractions'
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
+        : topic.id === 'primary-fraction-simplification'
+          ? 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions'
         : ['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
           ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
           : officialPdf;
@@ -160,6 +163,30 @@ describe('阶段二小学数学首批内容', () => {
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
+  it('正真分数同除最大公因数约为最简形式并检查无剩余公因数', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-fraction-simplification');
+    expect(topic).toMatchObject({
+      title: '分数约分为最简分数',
+      animationType: 'fraction-simplification-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('g=\\gcd(a,b)');
+    expect(topic?.parameters).toEqual([
+      { key: 'numerator', label: '分子 a', min: 1, max: 19, step: 1, initial: 10, unit: '份' },
+      { key: 'denominator', label: '分母 b', min: 2, max: 20, step: 1, initial: 15, unit: '份' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('0<a<b');
+    expect(topic?.conditions.join(' ')).toContain('分数值保持不变');
+    expect(topic?.conditions.join(' ')).toContain('最大公因数为 1');
+    expect(topic?.conditions.join(' ')).toContain('不处理零分子、假分数、带分数');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['2/3', '2/3', '不能，2/3 已最简']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['2/3', '2/3', '19/20']);
+    expect(topic?.relatedTopics).toContain('primary-equivalent-fractions');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions')).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('梯形面积专题只使用两条平行底边、垂直高与对角线分解', () => {
     const topic = primaryMathTopics.find((item) => item.id === 'primary-trapezoid-area');
     expect(topic).toMatchObject({
@@ -222,6 +249,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-subtraction-different-denominators': '1/6',
       'primary-fraction-subtraction-same-denominator': '5/8',
       'primary-equivalent-fractions': '2/4',
+      'primary-fraction-simplification': '2/3',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

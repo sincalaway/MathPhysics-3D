@@ -28,7 +28,34 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(227);
+    expect(topics).toHaveLength(228);
+  });
+
+  it('分数约分专题在详情登记与主汇总表中保留正真分数和最简边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-simplification');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '分数约分为最简分数',
+      animationType: 'fraction-simplification-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.conditions.join(' ')).toContain('0<a<b');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-simplification` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('g=gcd(a,b)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('10/15=2/3');
+    expect(cells[5]).toContain('gcd(2,3)=1');
+    expect(cells[5]).toContain('不含零分子');
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {

@@ -63,6 +63,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "等值分数：同乘分子和分母表示同一部分 数与运算 · 分数的等值表示 小学数学主题参考；具体年级与教材版本待核 把同一个整体平均分成 n 份后，将每一份再平均分成 k 份；原来选中的 a 份变成 ak 个小份，整体大小不变，所以两种分数表示同一部分。 \\frac{a}{n}=\\frac{ka}{kn}\\quad(n>0,\\ k\\in\\mathbb{Z}_{>0}) math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 原来选中的份数（分子） n 原来整体平均分成的份数（分母） k 每一原份再平均分成的份数 数与运算 分数 等值分数"
   },
   {
+    "id": "primary-fraction-simplification",
+    "title": "分数约分为最简分数",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数约分",
+    "formulaLatex": "\\frac{a}{b}=\\frac{a\\div g}{b\\div g},\\quad g=\\gcd(a,b),\\quad 0<a<b",
+    "summary": "把正真分数的分子和分母同时除以最大公因数，分数值不变；再检查约分后没有大于 1 的公因数，得到最简分数。",
+    "animationType": "fraction-simplification-2d",
+    "searchText": "分数约分为最简分数 数与运算 · 分数约分 小学数学主题参考；具体年级与教材版本待核 把正真分数的分子和分母同时除以最大公因数，分数值不变；再检查约分后没有大于 1 的公因数，得到最简分数。 \\frac{a}{b}=\\frac{a\\div g}{b\\div g},\\quad g=\\gcd(a,b),\\quad 0<a<b math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。 a 正真分数的分子 b 正真分数的分母 g 分子与分母的最大公因数 数与运算 分数 约分 最简分数 最大公因数"
+  },
+  {
     "id": "primary-fraction-addition-different-denominators",
     "title": "异分母分数加法：先通分再合并相同份数",
     "subject": "math",
