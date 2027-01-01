@@ -422,6 +422,18 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .fraction-addition-same-denominator-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
 .fraction-addition-same-denominator-stage .primary-animation-readout { width: 700px; min-width: 700px; }
 .fraction-addition-same-denominator-stage .primary-animation-note { width: 700px; min-width: 700px; }
+.fraction-subtraction-same-denominator-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.fraction-subtraction-same-denominator-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.fraction-subtraction-same-denominator-step { margin: 0 0 4px; color: #e6f0f5; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+.primary-svg.fraction-subtraction-same-denominator-svg { width: 700px; min-width: 700px; max-width: none; max-height: none; margin-inline: 0; }
+.fraction-subtraction-same-denominator-svg .primary-svg-kicker { font-size: 16px; }
+.fraction-subtraction-same-denominator-svg .primary-svg-small { font-size: 12px; }
+.fraction-subtraction-same-denominator-svg .primary-svg-label { font-size: 14px; }
+.fraction-subtraction-same-denominator-svg .primary-svg-caption { font-size: 13px; }
+.fraction-subtraction-same-denominator-cell-label { fill: #25324b; font-size: 12px; text-anchor: middle; }
+.fraction-subtraction-same-denominator-error { margin: 0 0 5px; color: #f0c66f; font-size: 11px; line-height: 1.55; }
+.fraction-subtraction-same-denominator-stage .primary-animation-readout { width: 700px; min-width: 700px; }
+.fraction-subtraction-same-denominator-stage .primary-animation-note { width: 700px; min-width: 700px; }
 .decimal-addition-svg .primary-svg-kicker { font-size: 19px; }
 .decimal-addition-svg .primary-svg-label { font-size: 20px; }
 .decimal-addition-svg .primary-svg-small { font-size: 16px; }
@@ -497,6 +509,10 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .fraction-addition-same-denominator-svg .primary-svg-kicker { font-size: 14px; }
   .fraction-addition-same-denominator-svg .primary-svg-label { font-size: 12px; }
   .fraction-addition-same-denominator-svg .primary-svg-caption { font-size: 11px; }
+  .fraction-subtraction-same-denominator-step { font-size: 12px; }
+  .fraction-subtraction-same-denominator-svg .primary-svg-kicker { font-size: 14px; }
+  .fraction-subtraction-same-denominator-svg .primary-svg-label { font-size: 12px; }
+  .fraction-subtraction-same-denominator-svg .primary-svg-caption { font-size: 11px; }
   .trapezoid-area-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trapezoid-area-readout span:last-child { grid-column: 1 / -1; }
   .relative-frequency-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }

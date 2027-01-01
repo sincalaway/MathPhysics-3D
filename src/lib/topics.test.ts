@@ -124,8 +124,8 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(223);
-    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(38);
+    expect(topics).toHaveLength(224);
+    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(39);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(27);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(60);
@@ -152,6 +152,15 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
       id: 'primary-fraction-addition-same-denominator',
       title: '同分母分数加法：合并相同大小的份数',
       animationType: 'fraction-addition-same-denominator-2d',
+      stage: 'primary',
+      subject: 'math',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topics.find((topic) => topic.id === 'primary-fraction-subtraction-same-denominator')).toMatchObject({
+      id: 'primary-fraction-subtraction-same-denominator',
+      title: '同分母分数减法：从相同大小的份数中取走',
+      animationType: 'fraction-subtraction-same-denominator-2d',
       stage: 'primary',
       subject: 'math',
       reviewStatus: 'draft',

@@ -17,11 +17,12 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
       'primary-fraction-addition-same-denominator',
+      'primary-fraction-subtraction-same-denominator',
       'primary-rectangle-area',
       'cuboid-volume',
       'primary-triangle-area',
@@ -58,13 +59,13 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(38);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(38);
+    expect(primaryMathTopics).toHaveLength(39);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(39);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      expect(topic.sources.some((source) => source.url === (topic.id === 'primary-fraction-addition-same-denominator'
+      expect(topic.sources.some((source) => source.url === (['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
         : officialPdf))).toBe(true);
       expect(topic.exercises.length).toBeGreaterThan(0);
@@ -89,6 +90,25 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.examples.map((example) => example.answer)).toEqual(['1 个十和 4 个一', '17', '2 个十和 0 个一']);
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1', '17', '2']);
     expect(topic?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('同分母分数减法只从起始份数中取走相同大小的部分', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-fraction-subtraction-same-denominator');
+    expect(topic).toMatchObject({
+      title: '同分母分数减法：从相同大小的份数中取走',
+      animationType: 'fraction-subtraction-same-denominator-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('\\frac{b}{n}-\\frac{a}{n}=\\frac{b-a}{n}');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['n', 'a', 'b']);
+    expect(topic?.conditions.join(' ')).toContain('0≤a≤b≤n');
+    expect(topic?.conditions.join(' ')).toContain('不涉及异分母、负结果或约分');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['5/8', '0/8', '6/12']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['5/8', '0/8', '7/12']);
+    expect(topic?.relatedTopics).toEqual(['primary-fraction-comparison', 'primary-fraction-addition-same-denominator']);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators')).toBe(true);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
@@ -150,6 +170,7 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion': '36',
       'primary-simple-likelihood': '可能',
       'primary-fraction-addition-same-denominator': '5/8',
+      'primary-fraction-subtraction-same-denominator': '5/8',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

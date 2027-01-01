@@ -39,6 +39,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "同分母分数加法：合并相同大小的份数 数与运算 · 分数加法 小学数学主题参考；具体年级与教材版本待核 同一个整体被平均分成 n 份，每份大小相同；取 a 份和 b 份合并，就是取 a+b 份，分母保持为 n。 \\frac{a}{n}+\\frac{b}{n}=\\frac{a+b}{n} math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 n 整体平均分成的份数（分母） a 第一部分取出的份数（分子） b 第二部分取出的份数（分子） 数与运算 分数 同分母分数加法"
   },
   {
+    "id": "primary-fraction-subtraction-same-denominator",
+    "title": "同分母分数减法：从相同大小的份数中取走",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数减法",
+    "formulaLatex": "\\frac{b}{n}-\\frac{a}{n}=\\frac{b-a}{n}",
+    "summary": "把同一个整体平均分成 n 份，从 b 份里拿走 a 份，剩下 b−a 份；分母仍表示这个整体的等分数 n。",
+    "animationType": "fraction-subtraction-same-denominator-2d",
+    "searchText": "同分母分数减法：从相同大小的份数中取走 数与运算 · 分数减法 小学数学主题参考；具体年级与教材版本待核 把同一个整体平均分成 n 份，从 b 份里拿走 a 份，剩下 b−a 份；分母仍表示这个整体的等分数 n。 \\frac{b}{n}-\\frac{a}{n}=\\frac{b-a}{n} math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。 n 整体平均分成的份数（分母） a 要减去的份数 b 起始的份数（被减数分子） 数与运算 分数 同分母分数减法"
+  },
+  {
     "id": "primary-rectangle-area",
     "title": "长方形的周长与面积",
     "subject": "math",
