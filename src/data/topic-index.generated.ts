@@ -63,6 +63,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平行四边形面积的剪拼转化 图形与几何 · 多边形面积 五至六年级（常见编排参考） 沿高剪下侧边三角形并平移，拼成等底等高的长方形，面积不变。 S=bh math 义务教育数学课程标准（2022年版）；具体教材版本待核对 b 选定的底边 h 对应底边上的垂直高 S 平行四边形面积 图形与几何 测量 多边形面积"
   },
   {
+    "id": "primary-trapezoid-area",
+    "title": "梯形面积：两底之和乘高的一半",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "图形与几何 · 多边形面积",
+    "formulaLatex": "S=\\frac{1}{2}(a+b)h",
+    "summary": "用梯形两条平行底边 a、b 的长度与它们之间的垂直高 h 计算面积；沿对角线分成两个高均为 h 的三角形后相加。",
+    "animationType": "trapezoid-area-2d",
+    "searchText": "梯形面积：两底之和乘高的一半 图形与几何 · 多边形面积 小学数学主题参考；具体年级与教材版本待核 用梯形两条平行底边 a、b 的长度与它们之间的垂直高 h 计算面积；沿对角线分成两个高均为 h 的三角形后相加。 S=\\frac{1}{2}(a+b)h math 小学数学“图形与几何/多边形面积”方向参考；具体年级与教材版本待核 a、b 两条平行底边的长度 h 两条平行底边之间的垂直距离 S 梯形面积 图形与几何 测量 多边形面积"
+  },
+  {
     "id": "primary-circle-area-derivation",
     "title": "圆面积公式动态推导",
     "subject": "math",

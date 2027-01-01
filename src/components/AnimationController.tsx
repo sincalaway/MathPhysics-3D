@@ -40,6 +40,7 @@ const explanationAnimationTypes = new Set<string>([
   'ratio-allocation-2d',
   'three-part-ratio-allocation-2d',
   'primary-length-unit-conversion-2d',
+  'trapezoid-area-2d',
   'decimal-integer-division-2d',
   'regular-triangular-prism-3d',
   'regular-tetrahedron-3d',

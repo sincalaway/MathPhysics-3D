@@ -73,6 +73,7 @@ export const AnimationTypeSchema = z.enum([
   'rectangle-measure-2d',
   'triangle-area-2d',
   'parallelogram-area-2d',
+  'trapezoid-area-2d',
   'circle-area-rearrangement-2d',
   'circle-circumference-unroll-2d',
   'linear-equation-2d',

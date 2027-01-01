@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(220);
+    expect(topics).toHaveLength(221);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -50,6 +50,36 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('四类固定数据');
     expect(cells[5]).toContain('不含半图标');
+  });
+
+  it('梯形面积专题在详情登记表和六列表中保留推导与垂直高范围', () => {
+    const topic = topics.find((item) => item.id === 'primary-trapezoid-area');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '梯形面积：两底之和乘高的一半',
+      animationType: 'trapezoid-area-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('\\frac{1}{2}(a+b)h');
+    expect(topic?.conditions.join(' ')).toContain('斜边不是高');
+    expect(topic?.derivation.join(' ')).toContain('½ah 与 ½bh');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-trapezoid-area` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('具体年级与教材版本待核');
+    expect(cells[3]).toContain('S=½(a+b)h');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('沿对角线');
+    expect(cells[5]).toContain('18 cm²');
+    expect(cells[5]).toContain('16.5 cm²');
+    expect(cells[5]).toContain('斜边不是高');
   });
 
   it('千分位小数加法在详情登记表和六列表中保留范围与连续进位边界', () => {

@@ -398,6 +398,18 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .relative-frequency-cell.is-no-event { fill: rgba(190,213,239,.06); stroke: rgba(190,213,239,.35); }
 .relative-frequency-cell-label { fill: #e7edf4; font-size: 11px; text-anchor: middle; }
 .relative-frequency-error { fill: #f0c66f; font-size: 13px; }
+.trapezoid-area-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; }
+.trapezoid-area-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.trapezoid-area-step { margin: 0 0 4px; color: #e6f0f5; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+.primary-svg.trapezoid-area-svg { width: min(100%, 620px); min-width: 560px; max-height: none; }
+.trapezoid-area-svg .primary-svg-kicker { font-size: 18px; }
+.trapezoid-area-svg .primary-svg-small { font-size: 13px; }
+.trapezoid-area-svg .primary-svg-label { font-size: 16px; }
+.trapezoid-area-svg .primary-svg-caption { font-size: 14px; }
+.trapezoid-area-piece-label { font-weight: 700; }
+.trapezoid-area-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trapezoid-area-readout small { color: #91a5b5; font-size: 10px; line-height: 1.5; }
+.trapezoid-area-note { line-height: 1.65; }
 .decimal-addition-svg .primary-svg-kicker { font-size: 19px; }
 .decimal-addition-svg .primary-svg-label { font-size: 20px; }
 .decimal-addition-svg .primary-svg-small { font-size: 16px; }
@@ -468,6 +480,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .primary-svg-small { font-size: 10px; }
   .primary-svg-caption { font-size: 10px; }
   .primary-animation-readout { grid-template-columns: 1fr; }
+  .trapezoid-area-step { font-size: 12px; }
+  .trapezoid-area-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trapezoid-area-readout span:last-child { grid-column: 1 / -1; }
   .relative-frequency-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .relative-frequency-interpretation, .relative-frequency-warning { font-size: 10px; }
   .practice-answer-row { grid-template-columns: 1fr; }

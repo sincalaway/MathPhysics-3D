@@ -16,6 +16,12 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：梯形面积：两底之和乘高的一半（2026-12-31）
+
+新增草稿专题 `primary-trapezoid-area`，只讨论两条平行底边 `a、b` 和两底间垂直高 `h`，以 `S=½(a+b)h` 求面积。沿对角线拆成以两底为底且高度均为 h 的三角形，先显示 `½ah+½bh` 再合并公式；动画参数范围为 `a=3–7、b=8–12、h=2–6 cm`，默认 `4、8、3 cm` 得 `18 cm²`，练习 `3、8、3 cm` 得 `16.5 cm²`。示例令 `a<b` 仅为标注便利，交换底边不改变公式；斜边不是高。本批不含周长、复合图形或不规则图形。数学方法参考 [OpenStax Prealgebra 2e §9.4](https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids)，不据此推定中国年级或教材映射；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画、主题、总数基线及覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败是既有总数断言仍为 220，更新为 221/小学 36 后，相关 67 项全过，累计 **2,597** 项均至少通过一次。严格 TypeScript、221 条主题索引检查和 `git diff --check` 通过；`VITE_BASE_PATH=/` 根路径 Production 构建通过，保留既有约 **891.51 kB** Cuboid 分块警告。专题 Production preview Chromium **3/3**（入口计数、分解推导与半整数结果、320px 键盘横滚和练习）。完整全站 Playwright **930/937**；单 worker 隔离的 9 个筛选项中 7 个旧失败仍复现，另 2 个窄屏课程目录用例通过。7 个失败在课程目录（首页 320px 溢出、详情键盘收起当前章节、320px 面板/暗主题/亮主题各一项）、混联电路公式 320px 溢出、阶段七首页 320px 溢出；均不在本专题范围，全站 E2E 不记为通过。
+
 ## 小学数学：重复试验的相对频率与概率估计（2026-12-31）
 
 新增草稿专题 `probability-from-relative-frequency`，只以有限记录中事件出现 `m` 次、总计 `n` 次形成相对频率 `m/n` 作为概率估计，限定 `n>0、0≤m≤n`；可查看原始/约分分数、小数和百分数。用固定记录示意与手动输入，默认 `13/20=0.65=65%`，练习例 `3/8=0.375=37.5%`。明确有限记录估计不是已知真实概率的精确值，也不保证未来频率稳定或收敛；不做随机模拟，不扩展到理论等可能概率、条件/复合概率或分布。来源：[OpenStax《Principles of Data Science》§3.4](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory)。主题保持 `draft`、`lastReviewed=null`。

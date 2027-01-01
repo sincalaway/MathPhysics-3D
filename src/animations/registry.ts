@@ -75,6 +75,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),
   'triangle-area-2d': lazy(() => import('./TriangleAreaAnimation').then((module) => ({ default: module.TriangleAreaAnimation }))),
   'parallelogram-area-2d': lazy(() => import('./ParallelogramAreaAnimation').then((module) => ({ default: module.ParallelogramAreaAnimation }))),
+  'trapezoid-area-2d': lazy(() => import('./TrapezoidAreaAnimation').then((module) => ({ default: module.TrapezoidAreaAnimation }))),
   'circle-area-rearrangement-2d': lazy(() => import('./CircleAreaAnimation').then((module) => ({ default: module.CircleAreaAnimation }))),
   'circle-circumference-unroll-2d': lazy(() => import('./CircleCircumferenceAnimation').then((module) => ({ default: module.CircleCircumferenceAnimation }))),
   'linear-equation-2d': lazy(() => import('./LinearEquationAnimation')),

@@ -17,13 +17,14 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十五条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
       'cuboid-volume',
       'primary-triangle-area',
       'primary-parallelogram-area',
+      'primary-trapezoid-area',
       'primary-circle-area-derivation',
       'primary-circle-circumference',
       'primary-decimal-addition',
@@ -55,8 +56,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(35);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(35);
+    expect(primaryMathTopics).toHaveLength(36);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(36);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -69,6 +70,23 @@ describe('阶段二小学数学首批内容', () => {
     }
   });
 
+  it('梯形面积专题只使用两条平行底边、垂直高与对角线分解', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-trapezoid-area');
+    expect(topic).toMatchObject({
+      title: '梯形面积：两底之和乘高的一半',
+      animationType: 'trapezoid-area-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('S=\\frac{1}{2}(a+b)h');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['baseA', 'baseB', 'height']);
+    expect(topic?.conditions.join(' ')).toContain('斜边不是高');
+    expect(topic?.conditions.join(' ')).toContain('不延伸到周长、复合图形或不规则图形');
+    expect(topic?.derivation.join(' ')).toContain('S=½ah+½bh');
+    expect(topic?.exercises[0].answer).toBe('16.5');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids')).toBe(true);
+  });
+
   it('练习答案与逐步算式相符，演示说明突出适用边界', () => {
     const answers = Object.fromEntries(primaryMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
@@ -77,6 +95,7 @@ describe('阶段二小学数学首批内容', () => {
       'cuboid-volume': '24',
       'primary-triangle-area': '20',
       'primary-parallelogram-area': '36',
+      'primary-trapezoid-area': '16.5',
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',
