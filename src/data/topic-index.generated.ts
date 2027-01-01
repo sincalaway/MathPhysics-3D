@@ -63,6 +63,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "等值分数：同乘分子和分母表示同一部分 数与运算 · 分数的等值表示 小学数学主题参考；具体年级与教材版本待核 把同一个整体平均分成 n 份后，将每一份再平均分成 k 份；原来选中的 a 份变成 ak 个小份，整体大小不变，所以两种分数表示同一部分。 \\frac{a}{n}=\\frac{ka}{kn}\\quad(n>0,\\ k\\in\\mathbb{Z}_{>0}) math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 原来选中的份数（分子） n 原来整体平均分成的份数（分母） k 每一原份再平均分成的份数 数与运算 分数 等值分数"
   },
   {
+    "id": "primary-fraction-addition-different-denominators",
+    "title": "异分母分数加法：先通分再合并相同份数",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 异分母分数加法",
+    "formulaLatex": "\\frac{a}{b}+\\frac{c}{d}=\\frac{a\\times(L/b)+c\\times(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d)",
+    "summary": "两个分数的分母不同，先取分母的最小公倍数 L，把两分数改写成分母为 L 的等值分数；每份大小相同后相加分子，结果保留公分母形式。",
+    "animationType": "fraction-addition-different-denominators-2d",
+    "searchText": "异分母分数加法：先通分再合并相同份数 数与运算 · 异分母分数加法 小学数学主题参考；具体年级与教材版本待核 两个分数的分母不同，先取分母的最小公倍数 L，把两分数改写成分母为 L 的等值分数；每份大小相同后相加分子，结果保留公分母形式。 \\frac{a}{b}+\\frac{c}{d}=\\frac{a\\times(L/b)+c\\times(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d) math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 第一分数的分子 b 第一分数的分母 c 第二分数的分子 d 第二分数的分母 L 两个分母的最小公倍数 数与运算 分数 异分母分数加法 通分"
+  },
+  {
     "id": "primary-rectangle-area",
     "title": "长方形的周长与面积",
     "subject": "math",

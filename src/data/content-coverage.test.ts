@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(225);
+    expect(topics).toHaveLength(226);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -527,6 +527,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('a/n+b/n');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('3/8+2/8=5/8');
+    expect(cells[5]).toContain('不约分');
+  });
+
+  it('异分母分数加法专题限定通分、非负真分数和不约分结果', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-addition-different-denominators');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '异分母分数加法：先通分再合并相同份数', animationType: 'fraction-addition-different-denominators-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('lcm');
+    expect(topic?.conditions.join(' ')).toContain('b、d 为 2–10 的不同整数');
+    expect(topic?.conditions.join(' ')).toContain('不涉及减法、乘除');
+    expect(topic?.exercises[0].answer).toBe('7/12');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([{ id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' }]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-addition-different-denominators` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('lcm(b,d)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('最小公分母');
     expect(cells[5]).toContain('不约分');
   });
 
