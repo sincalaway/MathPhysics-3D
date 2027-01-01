@@ -40,6 +40,18 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 本地验收：箱线图模型/动画及主题和覆盖定向 Vitest **83/83**；完整 Vitest **465 个文件、2,969/2,969**；严格 TypeScript、**238** 项主题索引、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题根路径 Production-preview Chromium **3/3**，包括 320px 页面无溢出、舞台键盘横滚、固定五数概括和练习。全站根路径 Production-preview E2E **994/1,001**；7 项范围外失败为课程导航 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。
 
+**Production 与双域验收**：源码提交 `5a444c09594fd74c295e8a45b65e64cb0bd99418` 已推送并 fetch 核对授权公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `8522c512-f925-44a6-8705-2fe9168bdd5d` 为 **Production/main**，来源提交 `5a444c0`，别名为 [8522c512.mathphysics-3d.pages.dev](https://8522c512.mathphysics-3d.pages.dev)。正式域箱线图专题 Chromium **3/3**；部署别名 **2/3**，其中一次直接打开专题页在 5 秒断言时仍显示“正在加载知识详情…”，草稿标记尚未出现；该次无 `console.error` 或 `pageerror`，其余两项通过。两域全部 **320** 个 `dist` 文件各 **320/320** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地构建，共 **640/640** 精确匹配。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-box-plot-fixed-integer-data.zip` 含 **320** 个文件、未压缩 **5,818,922 B**、压缩后 **2,330,402 B**，SHA-256 `cbb57230f1296e062ed75be9177ec66043b369e33ecf190bd56080493d592d5d`；ZIP 文件集和逐文件内容均与 `dist` 一致。Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `725e1d32adfd95c6c3925268b184e81258a30253415ac85cbdc34b10269a6cc4` |
+| `assets/index-78cvztZQ.js` | 648,368 B | `a4d27ac2b7392efd94ae3b8dad21a52845f9f1f805c3d3f774737e93ba37683f` |
+| `assets/index-CUL7DGHq.css` | 224,815 B | `b6d1fc1130ab66519c139655c86332ee2bc0ed6055414a86e0c0977206379694` |
+| `assets/TopicPage-DQRiqUt8.js` | 104,891 B | `52740a210b136cf2c5e4f4be795c943434bd5e230c5b1248ad70b791d6719b4b` |
+| `assets/PrimaryBoxPlotAnimation-BNSeliHW.js` | 6,751 B | `043f51f41acb1c373cd2fc3485f55e63930e0cbd45e70f6d600f81dae3d1c557` |
+
 ## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
 
 排重路线图与课程覆盖表后新增草稿专题 `primary-pie-chart-fixed-categories`。使用 16 名虚构学生各选一种课余活动，四类互斥且穷尽：读书 8、足球 4、画画 2、音乐 2。类别份额 `pᵢ=fᵢ/N` 分别约成 `1/2、1/4、1/8、1/8`；由完整圆周角 360° 推得 `θᵢ=360°×pᵢ`，对应 `180°、90°、45°、45°`。四步懒加载 SVG 先呈现空整圆、核对总数、读份额，再逐个出现有类别标签的扇形；画画和音乐各 2 人但仍保留不同标签。只讲固定互斥完整分类的整体份额，不含百分率、随机概率、总体推断、趋势、因果解释或可编辑数据。OpenStax [Contemporary Mathematics §8.2](https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data) 参考分类份额、扇形与图例；[Introductory Statistics 2e §1.2](https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling) 参考互斥完整分类前提。圆心角公式是由整圆角度推导的几何关系，不说成来源逐字公式，也不据此推断中国教材年级；主题保持 `draft`、`lastReviewed=null`。
