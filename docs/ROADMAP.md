@@ -16,6 +16,24 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：正真分数除以正整数——平均分成 n 份（2027-01-01）
+
+新增草稿专题 `primary-proper-fraction-divided-by-integer`：仅把正真分数 `a/b` 平均分成正整数 `n` 份，`0<a<b`、`n>0`；每个 `1/b` 再等分为 n 个 `1/(bn)`，每份取得 a 个小份，所以 `a/b÷n=a/(bn)`。默认 `2/3÷4=2/12`；交互限 `2≤n≤6`、`2≤b≤8`、`1≤a<b`，结果保留未约分。排除分数除分数、整数除以分数、带分数、小数、负数和应用题解析。[Illustrative Mathematics Grade 5 Unit 3 Lesson 11](https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html) 与 [Common Core 5.NF.B.7 官方标准](https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf) 直接涉及单位分数除以整数；一般 `a>1` 形式是本专题由等分模型推导，并非标准原文的直接要求，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：Vitest 全量首轮 **2,896/2,898**，两项为旧小学数学主题与答案基线遗漏新专题；补齐后定向测试 **82/82**，全量复跑 **455 个文件、2,898/2,898** 通过。严格 TypeScript、**233** 项主题索引、`git diff --check`、根路径 Production 构建及专题 Chromium **4/4** 通过。全站根路径 Production-preview E2E **976/983**；7 项失败为课程导航 320px 首页/目录面板/dark/light 横溢 4 项、课程目录键盘收起当前章节 1 项、混联电路公式 320px 横溢 1 项、阶段七首页 320px 横溢 1 项；本次 768px 阶段七通过。上述失败位于本专题之外，全站 E2E 不记为通过。
+
+**Production 与归档**：源码提交 `9a82765f472ab0cd9370f37924baad89e9e5dc8e` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main` 并 fetch/远端核对一致。Cloudflare Pages `mathphysics-3d` 部署 `02f052dd-4088-4fdb-b568-62c4cee1c057` 为 Production/main、来源 `9a82765`，别名为 [02f052dd.mathphysics-3d.pages.dev](https://02f052dd.mathphysics-3d.pages.dev)。正式域和部署别名专题 Chromium 各 **4/4**；两域全部 **315** 个 `dist` 文件共 **630/630** 次 GET 均 HTTP 200，响应大小及 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/mathphysics-fraction-next/dist-primary-proper-fraction-divided-by-integer.zip` 仅含 **315** 个构建文件、未压缩 **5,756,285 B**、压缩后 **2,309,302 B**；文件集和逐文件字节与 `dist` 一致，ZIP SHA-256 `71568d4becb41c0a8108e9c00e9fc8f1ba3a1878e547bb662a8a6fb1efdfca67`。ZIP 仅作归档，Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `388b7cd6102a68e7437f01977cf34efe0b2d8c020059b9303928d530defe4d93` |
+| `assets/index-BMSxjwQF.js` | 641,115 B | `a8941fc5e1b82bdd247328b60cdb20d22633d3dfe430c3e6c6e6aaa4221e777b` |
+| `assets/index-BkJQo2P7.css` | 219,911 B | `51e2d6636b2aadd009048b2a15a7ddc11d7633e0add000b0118bb6767f0e5cb0` |
+| `assets/TopicPage-Cx3YKg8M.js` | 103,977 B | `9b3fd08ea366a30b43c8c4ca4f6be1d393be2e9671edfb5945b2d2ca51a9e783` |
+| `assets/ProperFractionDividedByIntegerAnimation-CUycQRse.js` | 7,167 B | `f31c80a526413cc20ddcde97d1e83f1f15ed688e3cc8520c69a558e776047ca2` |
+
 ## 小学数学：整数乘正真分数——把同一分数重复 n 组（2027-01-01）
 
 新增独立草稿专题 `primary-integer-times-proper-fraction`，仅讨论正整数 `n` 乘正真分数 `a/b`（`0<a<b`）。把 `a/b` 重复 n 组、每组含 a 个 `1/b`，得到 `n×(a/b)=(n×a)/b`；控件范围 `1≤n≤6`、`2≤b≤12`、`1≤a<b`。允许乘积大于 1，保留未约分假分数 `na/b`，并按 b 个 `1/b` 合成带分数或整数；默认 `4×2/5=8/5=1 3/5`。不扩展到分数乘分数、其他运算或应用题。概念与关系参考 [Illustrative Mathematics 4.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4)，重复等组及条形示意参考 [Task 857](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4/tasks/857)；均不用于推断中国教材年级、版本或单元。主题保持 `draft`、`lastReviewed=null`。
