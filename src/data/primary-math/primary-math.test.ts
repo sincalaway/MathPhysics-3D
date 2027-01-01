@@ -17,8 +17,9 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十八条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
+      'primary-number-composition',
       'primary-fraction-comparison',
       'primary-fraction-addition-same-denominator',
       'primary-rectangle-area',
@@ -57,8 +58,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(37);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(37);
+    expect(primaryMathTopics).toHaveLength(38);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(38);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -71,6 +72,24 @@ describe('阶段二小学数学首批内容', () => {
       expect(topic.conditions.length).toBeGreaterThan(0);
       expect(topic.derivation.length).toBeGreaterThan(0);
     }
+  });
+
+  it('20以内数的组成只描述完整的十和剩下的个位', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-number-composition');
+    expect(topic).toMatchObject({
+      title: '20 以内数的组成：十和个位',
+      animationType: 'primary-number-composition-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('n=10t+u,\\quad 0\\le n\\le20,\\quad t=\\lfloor n/10\\rfloor,\\quad u=n-10t');
+    expect(topic?.parameters).toEqual([{ key: 'number', label: '整体数 n', min: 0, max: 20, step: 1, initial: 14, unit: '个' }]);
+    expect(topic?.conditions.join(' ')).toContain('若 t=2，则 u=0');
+    expect(topic?.conditions.join(' ')).toContain('不讨论其他加法拆分、一般加减策略');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['1 个十和 4 个一', '17', '2 个十和 0 个一']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1', '17', '2']);
+    expect(topic?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
   it('梯形面积专题只使用两条平行底边、垂直高与对角线分解', () => {
@@ -93,6 +112,7 @@ describe('阶段二小学数学首批内容', () => {
   it('练习答案与逐步算式相符，演示说明突出适用边界', () => {
     const answers = Object.fromEntries(primaryMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
+      'primary-number-composition': '1',
       'primary-fraction-comparison': '7/8',
       'primary-rectangle-area': '21',
       'cuboid-volume': '24',

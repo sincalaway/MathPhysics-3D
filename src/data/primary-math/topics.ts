@@ -8,6 +8,52 @@ const curriculumSource = {
 
 const primaryTopicRecords = [
   {
+    id: 'primary-number-composition',
+    title: '20 以内数的组成：十和个位',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；具体年级与教材版本待核',
+    chapter: '数与运算 · 20 以内数的组成',
+    formulaLatex: 'n=10t+u,\\quad 0\\le n\\le20,\\quad t=\\lfloor n/10\\rfloor,\\quad u=n-10t',
+    summary: '把 0–20 的整数表示成完整的十和剩下的一，也可由十和一合成整数；这里只展示十进制位值组成，不扩展到其他拆分方法或加减算法。',
+    variables: [
+      { symbol: 'n', name: '整体整数', unit: '0–20 的整数' },
+      { symbol: 't', name: '完整的十的个数', unit: '0、1 或 2 个十' },
+      { symbol: 'u', name: '剩下的个位数', unit: '0–9 个一' },
+    ],
+    conditions: [
+      'n 是 0–20 范围内的整数；每 10 个一组成 1 个十。',
+      't=floor(n/10) 表示完整的十的个数，u=n−10t 表示剩下的个位数；若 t=2，则 u=0。',
+      '本专题仅讨论 0–20 整数的十和个位表示与互相转换；不讨论其他加法拆分、一般加减策略、进位退位或应用题。',
+    ],
+    derivation: [
+      '从整体整数 n 开始，每满 10 个一组成 1 个十，所以完整的十有 t=floor(n/10) 个。',
+      '去掉这些整十后，剩下 u=n−10t 个一；在 0–20 范围内，t 只能是 0、1 或 2，u 在 0–9 之间。',
+      '因此 n=10t+u。例如 14=10×1+4，20=10×2+0；由 t 个十和 u 个一也能合成同一个 n。',
+    ],
+    parameters: [
+      { key: 'number', label: '整体数 n', min: 0, max: 20, step: 1, initial: 14, unit: '个' },
+    ],
+    animationType: 'primary-number-composition-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: '14 由几个十和几个一组成？', answer: '1 个十和 4 个一', explanation: '14=10×1+4；一个完整的十加上 4 个一。' },
+      { prompt: '把 1 个十和 7 个一合成一个整数。', answer: '17', explanation: '1 个十是 10，10+7=17。' },
+      { prompt: '20 由几个十和几个一组成？', answer: '2 个十和 0 个一', explanation: '20=10×2+0；到 20 时正好有 2 个完整的十，没有剩下的一。' },
+    ],
+    exercises: [
+      { id: 'primary-number-composition-1', prompt: '14 里面有几个十？请输入十的个数。', answer: '1', explanation: '14=10×1+4，所以完整的十有 1 个。' },
+      { id: 'primary-number-composition-2', prompt: '1 个十和 7 个一合成哪个数？请输入整数。', answer: '17', explanation: '1 个十是 10，10+7=17。' },
+      { id: 'primary-number-composition-3', prompt: '20 里面有几个十？请输入十的个数。', answer: '2', explanation: '20=10×2+0，所以完整的十有 2 个，剩下 0 个一。' },
+    ],
+    relatedTopics: [],
+    curriculumTags: ['数与运算', '数的认识', '整数的十进制位值', '20 以内数的组成'],
+    textbookVersions: ['小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。'],
+    sources: [curriculumSource],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
+  {
     id: 'primary-fraction-comparison',
     title: '分数的意义与同分母比较',
     subject: 'math',

@@ -28,7 +28,7 @@ describe('searchTopics', () => {
 
   it('支持检索小数位值、百分之一与千分位主题', () => {
     expect(searchTopics(topics, '百分之一').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction', 'primary-decimal-subtraction-thousandths', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-decimal', 'primary-decimal-integer-division']);
-    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-decimal-addition', 'primary-decimal-addition-thousandths', 'primary-decimal-subtraction', 'primary-decimal-subtraction-thousandths', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-integer-thousandths', 'primary-decimal-times-decimal', 'primary-decimal-integer-division']);
+    expect(searchTopics(topics, '位值').map((topic) => topic.id)).toEqual(['primary-number-composition', 'primary-decimal-addition', 'primary-decimal-addition-thousandths', 'primary-decimal-subtraction', 'primary-decimal-subtraction-thousandths', 'primary-decimal-place-value', 'primary-decimal-times-integer', 'primary-decimal-times-integer-thousandths', 'primary-decimal-times-decimal', 'primary-decimal-integer-division']);
     expect(searchTopics(topics, '千分位').map((topic) => topic.id)).toEqual(['primary-decimal-addition-thousandths', 'primary-decimal-subtraction-thousandths', 'primary-decimal-times-integer-thousandths']);
     expect(searchTopics(topics, '小数除以整数').map((topic) => topic.id)).toEqual(['primary-decimal-integer-division']);
   });

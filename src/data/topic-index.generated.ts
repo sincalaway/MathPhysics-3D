@@ -3,6 +3,18 @@ import type { TopicIndexEntry } from './topic-index';
 
 export const topicIndex: TopicIndexEntry[] = [
   {
+    "id": "primary-number-composition",
+    "title": "20 以内数的组成：十和个位",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 20 以内数的组成",
+    "formulaLatex": "n=10t+u,\\quad 0\\le n\\le20,\\quad t=\\lfloor n/10\\rfloor,\\quad u=n-10t",
+    "summary": "把 0–20 的整数表示成完整的十和剩下的一，也可由十和一合成整数；这里只展示十进制位值组成，不扩展到其他拆分方法或加减算法。",
+    "animationType": "primary-number-composition-2d",
+    "searchText": "20 以内数的组成：十和个位 数与运算 · 20 以内数的组成 小学数学主题参考；具体年级与教材版本待核 把 0–20 的整数表示成完整的十和剩下的一，也可由十和一合成整数；这里只展示十进制位值组成，不扩展到其他拆分方法或加减算法。 n=10t+u,\\quad 0\\le n\\le20,\\quad t=\\lfloor n/10\\rfloor,\\quad u=n-10t math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。 n 整体整数 t 完整的十的个数 u 剩下的个位数 数与运算 数的认识 整数的十进制位值 20 以内数的组成"
+  },
+  {
     "id": "primary-fraction-comparison",
     "title": "分数的意义与同分母比较",
     "subject": "math",
