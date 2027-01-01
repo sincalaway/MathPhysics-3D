@@ -17,9 +17,10 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十六条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十七条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
+      'primary-fraction-addition-same-denominator',
       'primary-rectangle-area',
       'cuboid-volume',
       'primary-triangle-area',
@@ -56,13 +57,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(36);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(36);
+    expect(primaryMathTopics).toHaveLength(37);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(37);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      expect(topic.sources.some((source) => source.url === officialPdf)).toBe(true);
+      expect(topic.sources.some((source) => source.url === (topic.id === 'primary-fraction-addition-same-denominator'
+        ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
+        : officialPdf))).toBe(true);
       expect(topic.exercises.length).toBeGreaterThan(0);
       expect(topic.variables.length).toBeGreaterThan(0);
       expect(topic.conditions.length).toBeGreaterThan(0);
@@ -126,6 +129,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-three-part-ratio-allocation': '60',
       'uniform-motion': '36',
       'primary-simple-likelihood': '可能',
+      'primary-fraction-addition-same-denominator': '5/8',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

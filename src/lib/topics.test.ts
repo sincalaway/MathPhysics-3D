@@ -124,8 +124,8 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
   });
 
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(221);
-    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(36);
+    expect(topics).toHaveLength(222);
+    expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(37);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(27);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(60);
@@ -147,6 +147,15 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
       title: '三部分按比例分配',
       animationType: 'three-part-ratio-allocation-2d',
       stage: 'primary',
+    });
+    expect(topics.find((topic) => topic.id === 'primary-fraction-addition-same-denominator')).toMatchObject({
+      id: 'primary-fraction-addition-same-denominator',
+      title: '同分母分数加法：合并相同大小的份数',
+      animationType: 'fraction-addition-same-denominator-2d',
+      stage: 'primary',
+      subject: 'math',
+      reviewStatus: 'draft',
+      lastReviewed: null,
     });
     expect(topics.find((topic) => topic.id === 'primary-decimal-integer-division')).toMatchObject({
       id: 'primary-decimal-integer-division',

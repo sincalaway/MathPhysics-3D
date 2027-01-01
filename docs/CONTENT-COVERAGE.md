@@ -20,6 +20,8 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 本地验收：模型、动画、主题、总数基线和覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败为旧的 220 条主题数断言，更新至 221/小学 36 后相关 67 项通过，累计 **2,597** 项均至少通过一次。严格 TypeScript、**221** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Production preview Chromium **3/3**。全站 Chromium **930/937**，7 项范围外失败经单 worker 隔离仍复现：课程目录 5 项、混联电路公式窄屏 1 项、阶段七首页 320px 溢出 1 项；本专题范围内 E2E 全部通过。
 
+补跑完整 Vitest：**432 个文件、2,597/2,597 通过**。
+
 Production 双域验收：源码提交 `3da169a3c14ba2194ec40a053228769db4adee0a` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7122b7c9-61af-424c-a195-ba3734683a62` 为 Production/main、来源 `3da169a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)与[部署别名专题页](https://7122b7c9.mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area) Chromium 各 **3/3**。两域的全部 **303** 个 `dist` 文件共 **606/606** 次 GET 均为 HTTP 200，响应大小及 SHA-256 逐项匹配本地构建。
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-trapezoid-area.zip` 仅含 **303** 个 `dist` 文件，未压缩 **5,602,846 B**、压缩后 **2,284,648 B**，逐文件匹配本地 `dist`；SHA-256 `491f5dccc4831af2ebe87b67eafd8e2efa4372b1f9d99fac26c6cc4f964daedf`。关键资源哈希见 `ROADMAP.md`。
@@ -1909,12 +1911,13 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **221**，其中小学数学 **36** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **222**，其中小学数学 **37** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
 | `uniform-motion` | 路程、速度与时间：匀速直线运动 | 小学数学主题参考；年级、教材版本待核 | `s=vt`；`v=s/t`（`t>0`）；`t=s/v`（`v>0`） | 草稿 | 同方向匀速直线模型；m/s、s、m 同单位示例；三道分别求路程、速度、时间的练习；原工程演示迁入小学数学，动画限恒速、不含变速/转弯 |
 | `primary-fraction-comparison` | 分数的意义与同分母比较 | 三至四年级常见编排参考 | 同整体、同分母时比较分子 | 草稿 | 8 等分条形图；1 道可提交练习 |
+| `primary-fraction-addition-same-denominator` | 同分母分数加法：合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/n+b/n=(a+b)/n`（`n=2..12`、`a+b≤n`） | 草稿 | 专属懒加载 SVG；默认 `3/8+2/8=5/8`，按不约分格式作答；`a+b=n` 保留 `n/n`；不含异分母、约分或大于一整体 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |
 | `primary-triangle-area` | 三角形面积的拼接推导 | 五至六年级常见编排参考 | `S = bh/2` | 草稿 | 两块全等三角形拼成平行四边形；1 道练习 |
@@ -2374,3 +2377,11 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 仅讨论真空中一个固定点源电荷 Q，以及距源均严格大于零的观察点 A、B；以无穷远为共同零电势参考，分别计算 `V_A=kₑQ/r_A`、`V_B=kₑQ/r_B`，并明确按 A→B 次序定义 `ΔV_AB=V_B−V_A=kₑQ(1/r_B−1/r_A)`。默认 `Q=+2 μC、r_A=20 cm、r_B=40 cm`，得 `V_A≈+89875.52 V、V_B≈+44937.76 V、ΔV_AB≈−44937.76 V`；控件范围 `Q=−5…+5 μC`、`r_A/r_B=10…60 cm`，步长分别为 1 μC、10 cm。`Q=0` 或 `r_A=r_B` 时电势差为零；正负号只表示电势差代数符号，不表示空间方向。A、B 以距离而非位置向量指定，径向示意不表示运动或实际比例。不含试探电荷、电势能、电场矢量、多源、介质或粒子运动。公式与无穷远参考参照 [OpenStax《University Physics Volume 2》§7.3](https://openstax.org/books/university-physics-volume-2/pages/7-3-calculations-of-electric-potential) 和 [《College Physics 2e》§19.3](https://openstax.org/books/college-physics-2e/pages/19-3-electric-potential-due-to-a-point-charge)。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
 
 发布验收：源码提交 `fe4b91837ebbe384bc788ad84f2c37cd1f287507`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `3f4c8c52-a0e5-4a28-a942-2b09d9026c7d`。正式域与[部署别名](https://3f4c8c52.mathphysics-3d.pages.dev/#/topic/senior-point-charge-potential-difference)专题 Chromium 各 **4/4**；全量 Vitest **2,477/2,477**、根路径 Production 预览全站 Chromium **909/909**。两域全部 293 个构建文件共 **586/586** 次 HTTP 200，响应大小和 SHA-256 与本地一致。ZIP `/workspace/mathphysics-3d-senior-point-charge-potential-difference-root-2026-12-31.zip` 含 293 个文件、2,222,270 B，SHA-256 `c698cbc2b05c366efc381ae44519f8d708c946a3d864481ee375c09d05cae5ee`。
+## 小学数学：同分母分数加法：合并相同大小的份数（2026-12-31）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-fraction-addition-same-denominator` | 同分母分数加法：合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理两个非负同分母分数 `a/n+b/n=(a+b)/n`：`n=2..12`、`a,b=0..12`，且仅当 `a+b≤n` 合法，结果不大于一个整体。默认 `3/8+2/8=5/8`；`a+b=n` 时保留 `n/n`，不约分、不改写为整数。练习统一按不约分的 `a/n` 格式作答；不含异分母、约分或大于一整体。理论概念参考 [OpenStax Prealgebra 2e §4.4](https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators)，仅作概念参考，不声明中国教材年级映射。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画、主题集成、覆盖登记与主题索引定向 Vitest **5 文件、78/78**；专题根路径 Production preview Chromium **4/4**。严格 TypeScript、**222** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；`dist` 共 **304** 个文件。全量 Vitest 首轮 **434 文件、2,625/2,627**，两个通用 UI 超时用例在单 worker 隔离复测 **23/23**，累计所有 2,627 项均至少通过一次。全站根路径 Production preview Playwright **934/941**；本专题 4/4 全过，7 项范围外失败经单 worker 隔离复现 **7/7**：课程目录首页 320px 溢出、窄屏目录溢出、暗/亮主题窄屏溢出（4 项），混联电路公式 320px 溢出（1 项），阶段七首页 320px 与 768px 溢出（2 项）。全站 E2E 不记为通过。保留既有 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块警告；教材年级映射、人工学科审核、真机触控与读屏检查待完成。

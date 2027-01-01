@@ -15,6 +15,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "分数的意义与同分母比较 数与运算 · 分数 三至四年级（常见编排参考） 把同一个整体平均分成相同份数后，取的份数越多，分数就越大。 \\frac{a}{n}\\gtrless\\frac{b}{n}\\quad(n>0) math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a、b 取出的份数（分子） n 平均分成的份数（分母） 数与代数 数的认识 分数"
   },
   {
+    "id": "primary-fraction-addition-same-denominator",
+    "title": "同分母分数加法：合并相同大小的份数",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数加法",
+    "formulaLatex": "\\frac{a}{n}+\\frac{b}{n}=\\frac{a+b}{n}",
+    "summary": "同一个整体被平均分成 n 份，每份大小相同；取 a 份和 b 份合并，就是取 a+b 份，分母保持为 n。",
+    "animationType": "fraction-addition-same-denominator-2d",
+    "searchText": "同分母分数加法：合并相同大小的份数 数与运算 · 分数加法 小学数学主题参考；具体年级与教材版本待核 同一个整体被平均分成 n 份，每份大小相同；取 a 份和 b 份合并，就是取 a+b 份，分母保持为 n。 \\frac{a}{n}+\\frac{b}{n}=\\frac{a+b}{n} math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 n 整体平均分成的份数（分母） a 第一部分取出的份数（分子） b 第二部分取出的份数（分子） 数与运算 分数 同分母分数加法"
+  },
+  {
     "id": "primary-rectangle-area",
     "title": "长方形的周长与面积",
     "subject": "math",

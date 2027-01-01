@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(221);
+    expect(topics).toHaveLength(222);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -510,6 +510,26 @@ describe('内容覆盖结构化索引', () => {
       });
     }
   });
+  it('同分母分数加法专题在登记表与主汇总表中保持不约分边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-addition-same-denominator');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '同分母分数加法：合并相同大小的份数', animationType: 'fraction-addition-same-denominator-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe('\\frac{a}{n}+\\frac{b}{n}=\\frac{a+b}{n}');
+    expect(topic?.conditions.join(' ')).toContain('a+b≤n');
+    expect(topic?.conditions.join(' ')).toContain('不涉及异分母、通分、约分或超过一个整体');
+    expect(topic?.exercises[1].answer).toBe('8/8');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([{ id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' }]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-addition-same-denominator` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('小学数学主题参考');
+    expect(cells[3]).toContain('a/n+b/n');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('3/8+2/8=5/8');
+    expect(cells[5]).toContain('不约分');
+  });
+
   it('有限重复试验频率专题在初中数学主汇总表中明确标为估计', () => {
     const topic = topics.find((item) => item.id === 'probability-from-relative-frequency');
     expect(topic).toMatchObject({ stage: 'junior', subject: 'math', reviewStatus: 'draft', lastReviewed: null });

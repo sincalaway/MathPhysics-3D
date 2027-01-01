@@ -11,6 +11,7 @@ import { seniorUnderdampedSeriesRlcState } from '../lib/seniorUnderdampedSeriesR
 import { seniorCriticalOverdampedSeriesRlcState } from '../lib/seniorCriticalOverdampedSeriesRlc';
 import { getJuniorLinearInequalityStep } from '../lib/juniorLinearInequality';
 import { getJuniorLinearSystemEliminationStep } from '../lib/juniorLinearSystemElimination';
+import { getSameDenominatorFractionAddition } from '../data/primary-math/fraction-addition-same-denominator.model';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
 const explanationAnimationTypes = new Set<string>([
@@ -18,6 +19,7 @@ const explanationAnimationTypes = new Set<string>([
   'electric-power-energy-2d', 'sound-wave-relation-2d', 'senior-doppler-effect-2d', 'sound-intensity-level-2d',
   'atmospheric-pressure-2d', 'fixed-pulley-2d', 'pulley-system-2d', 'kinetic-friction-2d',
   'newtons-third-law-2d',
+  'fraction-addition-same-denominator-2d',
   'junior-linear-inequality',
   'probability-from-relative-frequency-2d',
   'junior-linear-system-elimination', 'junior-inverse-proportional-function',
@@ -90,6 +92,11 @@ export function AnimationController({ topic }: { topic: Topic }) {
   const isIdealLcOscillation = topic.animationType === 'senior-ideal-lc-oscillation-2d';
   const isRlcOscillation = topic.animationType === 'senior-underdamped-series-rlc-oscillation-2d';
   const isCriticalOverdampedRlc = topic.animationType === 'senior-critical-overdamped-series-rlc-response-2d';
+  const isFractionAdditionSameDenominator = topic.animationType === 'fraction-addition-same-denominator-2d';
+  const fractionAdditionModel = isFractionAdditionSameDenominator
+    ? getSameDenominatorFractionAddition(params.a ?? Number.NaN, params.b ?? Number.NaN, params.n ?? Number.NaN)
+    : null;
+  const fractionAdditionInvalid = isFractionAdditionSameDenominator && fractionAdditionModel === null;
   const isDopplerEffect = topic.animationType === 'senior-doppler-effect-2d';
   const isSeniorSquarePyramidSlicingIntegral = topic.animationType === 'senior-square-pyramid-slicing-integral-2d';
   const squarePyramidSlicingStep = isSeniorSquarePyramidSlicingIntegral
@@ -140,6 +147,7 @@ export function AnimationController({ topic }: { topic: Topic }) {
     : null;
 
   useEffect(() => {
+    if (fractionAdditionInvalid) setPlaying(false);
     if (!playing) return undefined;
     const timer = window.setInterval(() => {
       setProgress((current) => {
@@ -151,9 +159,13 @@ export function AnimationController({ topic }: { topic: Topic }) {
       });
     }, 50);
     return () => window.clearInterval(timer);
-  }, [playing, speed]);
+  }, [fractionAdditionInvalid, playing, speed]);
 
   const togglePlayback = () => {
+    if (fractionAdditionInvalid) {
+      setPlaying(false);
+      return;
+    }
     if (!playing && progress >= 1) setProgress(0);
     setPlaying((value) => !value);
   };
@@ -184,14 +196,18 @@ export function AnimationController({ topic }: { topic: Topic }) {
 
       <div className={`animation-viewport animation-viewport--${topic.animationType}`} onKeyDown={handleAnimationViewportKeyDown}>
         <Suspense fallback={<div className="animation-loading" role="status" aria-live="polite"><span className="animation-loading-shimmer" aria-hidden="true" />正在加载此演示…</div>}>
-          <Animation params={params} progress={progress} quality={quality} />
+          {fractionAdditionInvalid ? (
+            <div className="animation-loading" role="status" aria-live="polite">参数不合法：需要 n 在 2 到 12 之间，a、b 为非负整数，且 a+b≤n。请调整参数后再显示结果。</div>
+          ) : (
+            <Animation params={params} progress={progress} quality={quality} />
+          )}
         </Suspense>
       </div>
 
       {isStaticCapacitor ? <div className="playback-controls"><button className="icon-button" type="button" onClick={reset} aria-label="重置参数"><RotateCcw size={17} /></button><span>静态参数对照，不模拟充放电过程</span></div> : <>
       <div className="playback-controls">
         <div className="playback-buttons">
-          <button className="play-button" type="button" onClick={togglePlayback} aria-label={isJuniorLinearSystemElimination ? (playing ? '暂停消元法讲解' : '开始消元法讲解') : isJuniorLinearInequality ? (playing ? '暂停不等式讲解' : '开始不等式讲解') : isRelativeFrequencyEstimate ? (playing ? '暂停相对频率讲解' : '开始相对频率讲解') : isSeniorSquarePyramidSlicingIntegral ? (playing ? '暂停正四棱锥积分讲解' : '开始正四棱锥积分讲解') : isJuniorSimilarTriangleProportions ? (playing ? '暂停相似三角形比例讲解' : '开始相似三角形比例讲解') : isJuniorAcuteAngleTrigonometry ? (playing ? '暂停锐角三角函数讲解' : '开始锐角三角函数讲解') : isJuniorCircleTangentRadiusPerpendicular ? (playing ? '暂停圆的切线性质讲解' : '开始圆的切线性质讲解') : isGratingAngleScan ? (playing ? '暂停观察角扫描' : '开始观察角扫描') : isFresnelPositionScan ? (playing ? '暂停屏上位置扫描' : '开始屏上位置扫描') : isMaxwellBoltzmannScan ? (playing ? '暂停速率扫描' : '开始速率扫描') : (playing ? '暂停动画' : '播放动画')}>
+          <button className="play-button" type="button" onClick={togglePlayback} disabled={fractionAdditionInvalid} aria-label={isJuniorLinearSystemElimination ? (playing ? '暂停消元法讲解' : '开始消元法讲解') : isJuniorLinearInequality ? (playing ? '暂停不等式讲解' : '开始不等式讲解') : isRelativeFrequencyEstimate ? (playing ? '暂停相对频率讲解' : '开始相对频率讲解') : isSeniorSquarePyramidSlicingIntegral ? (playing ? '暂停正四棱锥积分讲解' : '开始正四棱锥积分讲解') : isJuniorSimilarTriangleProportions ? (playing ? '暂停相似三角形比例讲解' : '开始相似三角形比例讲解') : isJuniorAcuteAngleTrigonometry ? (playing ? '暂停锐角三角函数讲解' : '开始锐角三角函数讲解') : isJuniorCircleTangentRadiusPerpendicular ? (playing ? '暂停圆的切线性质讲解' : '开始圆的切线性质讲解') : isGratingAngleScan ? (playing ? '暂停观察角扫描' : '开始观察角扫描') : isFresnelPositionScan ? (playing ? '暂停屏上位置扫描' : '开始屏上位置扫描') : isMaxwellBoltzmannScan ? (playing ? '暂停速率扫描' : '开始速率扫描') : (playing ? '暂停动画' : '播放动画')}>
             {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
           </button>
           <button className="icon-button" type="button" onClick={reset} aria-label="重置动画和参数"><RotateCcw size={17} /></button>

@@ -22,6 +22,8 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 本地验收：模型、动画、主题、总数基线及覆盖登记定向 Vitest **67/67**；完整 Vitest 首轮 **2,596/2,597**，唯一失败是既有总数断言仍为 220，更新为 221/小学 36 后，相关 67 项全过，累计 **2,597** 项均至少通过一次。严格 TypeScript、221 条主题索引检查和 `git diff --check` 通过；`VITE_BASE_PATH=/` 根路径 Production 构建通过，保留既有约 **891.51 kB** Cuboid 分块警告。专题 Production preview Chromium **3/3**（入口计数、分解推导与半整数结果、320px 键盘横滚和练习）。完整全站 Playwright **930/937**；单 worker 隔离的 9 个筛选项中 7 个范围外失败仍复现，另 2 个窄屏课程目录用例通过。7 个失败在课程目录（首页 320px 溢出、详情键盘收起当前章节、320px 面板/暗主题/亮主题各一项）、混联电路公式 320px 溢出、阶段七首页 320px 溢出；均不在本专题范围，全站 E2E 不记为通过。
 
+补跑完整 Vitest：**432 个文件、2,597/2,597 通过**。
+
 **Production 与归档**：源码提交 `3da169a3c14ba2194ec40a053228769db4adee0a` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7122b7c9-61af-424c-a195-ba3734683a62` 为 Production/main、来源 `3da169a`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)与[部署别名专题页](https://7122b7c9.mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area) Chromium 各 **3/3**。两域全部 **303** 个 `dist` 文件共 **606/606** 次 GET 均 HTTP 200，响应字节数和 SHA-256 逐项匹配本地构建。直接上传的来源字段为提交元数据；资源逐字节核验另行证明部署内容与本地 `dist` 一致。
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-trapezoid-area.zip` 仅含 **303** 个 `dist` 文件、未压缩 **5,602,846 B**，逐文件匹配 `dist`；压缩后 **2,284,648 B**，SHA-256 `491f5dccc4831af2ebe87b67eafd8e2efa4372b1f9d99fac26c6cc4f964daedf`。
@@ -2795,3 +2797,9 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `assets/index-BAYlv0XA.css` | 196,843 B | `064058c843fb8782c21195cceced52816eb3eff432fd9af0ee46e55f3355fabd` |
 | `assets/TopicPage-DagFSCtu.js` | 81,873 B | `645ef31595b3fe87619819bbe5390a82ccc84e97471d19825f93e2fe203f9193` |
 | `assets/JuniorBinomialSquareAnimation-fbiI5j3X.js` | 5,101 B | `f551775b295bee0fea7684d9f9f524d33103f46700cb41e7df06d4d69c5a1522` |
+## 小学数学：同分母分数加法：合并相同大小的份数（2026-12-31）
+新增草稿专题 `primary-fraction-addition-same-denominator`，动画类型为 `fraction-addition-same-denominator-2d`。仅处理 `n=2..12`、`a,b=0..12` 且 `a+b≤n` 的 `a/n+b/n=(a+b)/n`；默认 `n=8、a=3、b=2`，显示 `3/8+2/8=5/8`。练习按不约分的同分母 `a/n` 格式作答；当 `a+b=n` 时保留 `n/n`。不含异分母、约分或大于一整体。理论概念参考 [OpenStax Prealgebra 2e §4.4](https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators)，不据此声明中国教材年级映射；主题保持 `draft`、`lastReviewed=null`。
+
+
+
+本地验收：模型、动画、主题集成、覆盖登记与索引定向 Vitest **5 文件、78/78**；专题 Production preview Chromium **4/4**。严格 TypeScript、**222** 条主题索引检查、`git diff --check` 与根路径 `VITE_BASE_PATH=/` 构建通过，`dist` 共 **304** 个文件；构建保留 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块警告。全量 Vitest 首轮 **434 文件、2,625/2,627**，两个通用 UI 超时（App 搜索/详情交互、课程目录三级全主题渲染）隔离单 worker 复跑 **23/23**，累计 2,627 项均至少通过一次。全站根路径 Production preview Playwright **934/941**，新专题 **4/4**；7 项范围外失败单 worker 隔离复现 **7/7**，均为课程目录四项窄屏横向溢出、混联电路公式 320px 溢出一项、阶段七首页 320px/768px 溢出两项。全站 E2E 不记为通过。

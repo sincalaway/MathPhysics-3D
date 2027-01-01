@@ -1804,3 +1804,9 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 本地验收：负差定向 Vitest **27/27**，完整 Vitest **414 文件、2,503/2,503**；专题 Chromium **1/1**，全站根路径 Production 预览 Playwright **915/915**。严格 TypeScript、**213** 条主题索引检查与根路径 Production 构建通过；`dist` 共 **295** 个文件、**5,484,462 B**，动画块 `DecimalSubtractionAnimation-YnZfr2Jj.js` 为 **11,713 B**，SHA-256 `133d42c243c019683351575fe7c00978ba9faccc6577702c1088e9a9b98e0854`。
 
 **Production 与线上验收**：源码提交 `2481695a1d9e5c2a13a719aed79b2b9befde8b69` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` 部署 `d6212856-b2af-448d-ba20-fe19cab790dd` 为 Production/main、来源 `2481695`。正式域与[部署别名](https://d6212856.mathphysics-3d.pages.dev/#/topic/primary-decimal-subtraction)均通过 320px Chromium 负差、四精度模式、连续借位及负差练习验收；两域全部 **295** 个 `dist` 文件共 **590/590** 次 HTTP 200，响应字节数和 SHA-256 与本地一致。ZIP `/workspace/mathphysics-3d-decimal-negative-difference-root-2026-12-31.zip` 含 **295** 个文件、未压缩 **5,484,462 B**、压缩后 **2,230,289 B**，SHA-256 `157a58abfeacea07ccb07ca011ac6853ac7e7cfa0f4bab40c74e323b646bbcdd`；完整关键资源表见 `ROADMAP.md`。
+## 小学数学：同分母分数加法：合并相同大小的份数（2026-12-31）
+新增 `fraction-addition-same-denominator-2d` 独立懒加载 SVG：默认以 `3/8+2/8=5/8` 说明两个同分母分数把分子相加、分母保持不变；`n=2..12`、`a,b=0..12`，仅接受 `a+b≤n`，并在 `a+b=n` 时保留 `n/n`。练习统一要求不约分的 `a/n` 格式作答；范围不含异分母、约分或大于一整体。理论概念参考 [OpenStax Prealgebra 2e §4.4](https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators)，不作中国教材年级映射。专题保持 `draft`、`lastReviewed=null`。
+
+
+
+本地验收：动画组件 Vitest **5/5**，模型与主题集成定向 Vitest 合计 **5 文件、78/78**；根路径 Production preview 专题 Chromium **4/4**。全量 Vitest 首轮 **2,625/2,627**，两项范围外 UI 超时单 worker 隔离 **23/23**；全站 Production preview Playwright **934/941**，7 个范围外溢出失败复测仍复现，详见 `CONTENT-COVERAGE.md`。根路径构建与 222 条索引检查通过；真机触控、人工读屏与学科审核待完成。
