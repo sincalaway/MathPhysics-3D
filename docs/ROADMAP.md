@@ -16,6 +16,21 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：重复试验的相对频率与概率估计（2026-12-31）
+
+新增草稿专题 `probability-from-relative-frequency`，只以有限记录中事件出现 `m` 次、总计 `n` 次形成相对频率 `m/n` 作为概率估计，限定 `n>0、0≤m≤n`；可查看原始/约分分数、小数和百分数。用固定记录示意与手动输入，默认 `13/20=0.65=65%`，练习例 `3/8=0.375=37.5%`。明确有限记录估计不是已知真实概率的精确值，也不保证未来频率稳定或收敛；不做随机模拟，不扩展到理论等可能概率、条件/复合概率或分布。来源：[OpenStax《Principles of Data Science》§3.4](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory)。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、专题数据、动画和覆盖相关定向 Vitest **69/69**；完整 Vitest **430 文件、2,576/2,576**；严格 TypeScript、主题索引 **220** 项、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过；新专题根路径 Production 预览 Chromium **3/3**。全站根路径 Production 预览 E2E 首轮 **926/934**：7 项既有窄屏溢出失败（课程目录/首页及旧公式）；另有 1 项消元法专题标题超时在与新专题合并定向复测 **6/6** 中未复现，因此全站 E2E 不记为通过。根路径 `dist` 共 **302** 个文件、**5,592,547 B**；动画块 `ProbabilityFromRelativeFrequencyAnimation-CaACK3wm.js` 为 **5,290 B**，SHA-256 `7ba253c9d7d2cbf8a34c087d3b48709a25ea642ea81d3aaeb11df673e8e796c9`。
+
+**Production 与归档**：源码提交 `901d8651b7ee404a0a527ac354e82bb510bf0f44` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `cd903693-fca8-45f4-9d2c-e4255fd6c5c5` 确认为 Production/main、来源 `901d865`；正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/probability-from-relative-frequency)与[部署别名专题页](https://cd903693.mathphysics-3d.pages.dev/#/topic/probability-from-relative-frequency)的 Chromium 各 **3/3**。两域全部 **302** 个构建文件共 **604/604** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/MathPhysics-3D/dist-primary-probability-from-relative-frequency.zip` 含 **302** 个文件、未压缩 **5,592,547 B**，逐文件匹配 `dist`；压缩后 **2,260,476 B**，SHA-256 `64352bc7bfa512e9db11c153fb9f6e725fdd1cb9c29e203fb12c6dabc2aff73d`。ZIP 仅作归档，发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `be503693f46c6c3e44a3a82a2f1cdb75dab08c2b4733e36ca3c0c614ca0929ca` |
+| `assets/ProbabilityFromRelativeFrequencyAnimation-CaACK3wm.js` | 5,290 B | `7ba253c9d7d2cbf8a34c087d3b48709a25ea642ea81d3aaeb11df673e8e796c9` |
+
 ## 小学数学：四类别固定数据象形统计图（2026-12-31）
 
 新增草稿专题 `primary-scaled-pictograph`，固定苹果、香蕉、橙子、梨四类，完整星形数分别为 3、5、2、4；每个完整星形表示相同票数，图例单位可调为 1–5 票。按 `Nᵢ=pᵢ×u` 读数，以 `D=(pₘₐₓ−pₘᵢₙ)×u` 做一步比较。默认 `u=2`，四类票数为 6、10、4、8，香蕉比橙子多 6 票；`u=5` 时为 15、25、10、20，差 15 票。不含半图标、开放式数据编辑、额外统计图或统计量。Common Core State Standards 3.MD.B.3 仅作缩放象形图的一般概念参考；其明确的多少比较文字针对条形图，不据此推断中国年级或教材映射。主题保持 `draft`、`lastReviewed=null`。

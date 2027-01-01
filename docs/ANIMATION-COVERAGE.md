@@ -5,6 +5,14 @@
 
 线上验收：Cloudflare Pages Production/main 部署 `fbaa43fd-b32e-4e8d-a02d-053cfc7fbb5f`，来源 `105584b`；[正式域名](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)与[部署别名](https://fbaa43fd.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)交互各 **2/2**。专属动画块及其余构建资源均在两域 HTTP 200 并与本地大小、SHA-256 一致；详细清单摘要见 `ROADMAP.md`。
 
+## 小学数学：重复试验的相对频率与概率估计（2026-12-31）
+
+新增 `probability-from-relative-frequency` 独立懒加载 SVG：以有限记录中事件出现次数 `m` 和总试验次数 `n` 展示 `m/n`，并联动原始分数、约分分数、小数与百分数；默认 `13/20=0.65=65%`。使用固定记录示意和手动输入，不做随机模拟。明确这只是有限记录上的概率估计，不是已知真实概率的精确值，也不保证未来频率稳定或收敛；仅处理 `n>0、0≤m≤n`，不延伸到理论等可能概率、条件/复合概率或分布。参考 [OpenStax《Principles of Data Science》§3.4](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory)。
+
+本地验收：模型、主题、动画与覆盖相关定向 Vitest **69/69**；完整 Vitest **430 文件、2,576/2,576**；严格 TypeScript、主题索引 **220** 项、`git diff --check` 与 `VITE_BASE_PATH=/` Production 构建通过；新专题根路径 Production 预览 Chromium **3/3**。全站 Production 预览 E2E 首轮 **926/934**：7 项既有窄屏溢出失败；另有 1 项消元法专题标题超时在与本专题合并定向复测 **6/6** 中未复现。全站 E2E 不记为通过。动画 chunk `ProbabilityFromRelativeFrequencyAnimation-CaACK3wm.js` 为 **5,290 B**，SHA-256 `7ba253c9d7d2cbf8a34c087d3b48709a25ea642ea81d3aaeb11df673e8e796c9`。
+
+**Production 与线上验收**：公开 `main` 源码提交 `901d8651b7ee404a0a527ac354e82bb510bf0f44` 已推送并核对。Cloudflare Pages `mathphysics-3d` Production/main 部署 `cd903693-fca8-45f4-9d2c-e4255fd6c5c5`，来源 `901d865`；正式域与[部署别名专题页](https://cd903693.mathphysics-3d.pages.dev/#/topic/probability-from-relative-frequency)的 Chromium 各 **3/3**。两域全部 **302** 个 `dist` 文件共 **604/604** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地；ZIP 与关键资源哈希见 `ROADMAP.md`。
+
 ## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
 新增 `senior-two-point-charge-electric-potential-superposition-2d` 专属懒加载 SVG 三阶段讲解：先定位 q₁、q₂ 与两者之间的 P 及 r₁/r₂，再分别显示 `V₁=kₑq₁/r₁` 和 `V₂=kₑq₂/r₂`，最后展示 `V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`。控件为 `q₁、q₂=−5…+5 μC`（步长 1 μC）、`r₁、r₂=10…60 cm`（步长 10 cm），默认 `+2 μC、−1 μC、20 cm、40 cm`。电势是带符号标量，动画不画方向箭头；零总电势显示为标量抵消，不推定电场为零。SVG 动态具名替代文本包含当前电荷、距离、电势读数和无穷远零点约定；舞台可聚焦并支持窄屏内部横向滚动和方向键。范围只含真空中两个固定点电荷及二者之间的观察点，不含电场矢量、试探电荷、电势能、介质或连续电荷；主题保持 `draft`、`lastReviewed=null`。
 
