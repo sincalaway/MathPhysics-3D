@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十一条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十二条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -27,6 +27,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-area-derivation',
       'primary-circle-circumference',
       'primary-decimal-addition',
+      'primary-decimal-addition-thousandths',
       'primary-decimal-subtraction',
       'primary-decimal-subtraction-thousandths',
       'primary-decimal-number-line',
@@ -51,8 +52,8 @@ describe('阶段二小学数学首批内容', () => {
       'primary-length-unit-conversion',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(31);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(31);
+    expect(primaryMathTopics).toHaveLength(32);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(32);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -76,6 +77,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',
+      'primary-decimal-addition-thousandths': '8.003',
       'primary-decimal-subtraction': '2.26',
       'primary-decimal-subtraction-thousandths': '3.655',
       'primary-decimal-number-line': '1.6',
@@ -134,6 +136,32 @@ describe('阶段二小学数学首批内容', () => {
     expect(decimalAddition?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
     expect(decimalAddition?.reviewStatus).toBe('draft');
     expect(decimalAddition?.lastReviewed).toBeNull();
+    expect(decimalAddition?.conditions.join(' ')).toContain('千分位及更高精度');
+    const decimalAdditionThousandths = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-addition-thousandths');
+    expect(decimalAdditionThousandths).toMatchObject({
+      title: '千分位小数加法中的数位对齐与连续进位',
+      animationType: 'decimal-addition-thousandths-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(decimalAdditionThousandths?.formulaLatex).toBe('\\begin{aligned}N_A&=1000m+100a+10b+c\\\\N_B&=1000n+100d+10e+f\\\\x&=N_A/1000,\\quad y=N_B/1000\\\\x+y&=(N_A+N_B)/1000\\end{aligned}');
+    expect(decimalAdditionThousandths?.parameters.map((parameter) => parameter.key)).toEqual(['wholeA', 'tenthsA', 'hundredthsA', 'thousandthsA', 'wholeB', 'tenthsB', 'hundredthsB', 'thousandthsB']);
+    expect(decimalAdditionThousandths?.parameters.filter((parameter) => parameter.key.startsWith('whole')).every((parameter) => parameter.min === 1 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalAdditionThousandths?.parameters.filter((parameter) => !parameter.key.startsWith('whole')).every((parameter) => parameter.min === 0 && parameter.max === 9 && parameter.step === 1)).toBe(true);
+    expect(decimalAdditionThousandths?.conditions.join(' ')).toContain('1.000–9.999');
+    expect(decimalAdditionThousandths?.conditions.join(' ')).toContain('最小输入和为 2.000，最大输入和为 19.998');
+    expect(decimalAdditionThousandths?.conditions.join(' ')).toContain('千分位可能进到百分位');
+    expect(decimalAdditionThousandths?.conditions.join(' ')).toContain('个位满十时向十位进 1');
+    expect(decimalAdditionThousandths?.conditions.join(' ')).toContain('不含负数输入、混合精度');
+    expect(decimalAdditionThousandths?.derivation.join(' ')).toContain('5.997+2.006');
+    expect(decimalAdditionThousandths?.derivation.join(' ')).toContain('1.999+8.001');
+    expect(decimalAdditionThousandths?.examples.map((example) => example.answer)).toEqual(['5.555', '8.003', '10.000', '19.998']);
+    expect(decimalAdditionThousandths?.exercises.map((exercise) => exercise.answer)).toEqual(['8.003', '10.000', '19.998']);
+    expect(decimalAdditionThousandths?.relatedTopics).toEqual(['primary-decimal-addition', 'primary-decimal-subtraction-thousandths', 'primary-decimal-place-value']);
+    expect(decimalAdditionThousandths?.sources.some((source) => source.url === officialPdf)).toBe(true);
+    expect(decimalAdditionThousandths?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations')).toBe(true);
+    expect(decimalAdditionThousandths?.textbookVersions.join(' ')).toContain('不代表标准原文');
+    expect(TopicSchema.safeParse(decimalAdditionThousandths).success).toBe(true);
     const decimalSubtraction = primaryMathTopics.find((topic) => topic.id === 'primary-decimal-subtraction');
     expect(decimalSubtraction?.animationType).toBe('decimal-subtraction-2d');
     expect(decimalSubtraction?.formulaLatex).toBe('\\begin{aligned}x&=m+\\frac{a}{10}+\\frac{b}{100}\\\\y&=n+\\frac{c}{10}+\\frac{d}{100}\\\\x-y&=\\frac{100m+10a+b-(100n+10c+d)}{100}\\end{aligned}');

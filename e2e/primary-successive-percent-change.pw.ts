@@ -15,7 +15,7 @@ test('首页统计与小学数学 30 条基线正确，并可进入连续百分�
   await page.goto('/');
 
   await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('31');
+  await expect(page.locator('.hero-stat').filter({ hasText: '小学数学首批' }).locator('strong')).toHaveText('32');
   await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(/#\/topic\/primary-successive-percent-change$/);

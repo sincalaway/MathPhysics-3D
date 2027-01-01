@@ -1,3 +1,9 @@
+## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
+
+新增独立草稿专题 `primary-decimal-addition-thousandths`，仅处理两个 `1.000–9.999` 固定三位小数的相加。将加数转成整数千分之一份数 `N_A=1000A`、`N_B=1000B`，计算 `A+B=(N_A+N_B)/1000`，从千分位向左逐列传递进位并保留三位小数。默认 `5.997+2.006=8.003`，进至十位示例 `1.999+8.001=10.000`，和范围 `2.000–19.998`；不含负数输入、混合精度、更高精度或其他运算，既有百分位加法专题范围不变。小数点对齐与按整数逐列计算参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是方法扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型与动画定向 Vitest **18/18**；完整 Vitest **421 个测试文件、2,546/2,546**；专题 Chromium **2/2**，根路径 Production preview 全站 Chromium **923/923**（2 workers）。严格 TypeScript、主题索引 **216 项**、索引检查、`git diff --check` 与根路径 Production 构建均通过。`dist` 共 **298** 个文件、**5,539,110 B**；动画块 `DecimalAdditionThousandthsAnimation-5EwGORML.js` **11,178 B**，SHA-256 `046bba210f8df5dbc2ce142ef93832caff83b8e0f00d7b326a7d1d14908f333a`。
+
 ## 小学数学：小数减法的负差（2026-12-31）
 
 在既有 `primary-decimal-subtraction` 中只扩展 A<B 时的负差处理。输入仍限正数 `1.00–9.99`，沿用双百分位、两种单边十分位与双十分位四种模式；A<B 时互换竖式上下顺序，按 B−A 逐列求绝对差后加负号。例 `1.87−2.12=−(2.12−1.87)=−0.25`；跨模式结果范围 `−8.99–8.99`，零仍显示 `0.00`。不扩展负数输入、千分位及更高精度或其他运算；主题仍为草稿，不推定课程映射或人工学科审核。

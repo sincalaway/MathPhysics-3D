@@ -399,6 +399,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .decimal-addition-rule { stroke: rgba(210,225,240,.58); stroke-width: 1.6; }
 .decimal-addition-pending { fill: #75899c; }
 .decimal-addition-result { fill: #70d8c0; }
+.decimal-addition-thousandths-carry { fill: #70d8c0; font: 600 15px 'Noto Sans SC', sans-serif; }
 .decimal-subtraction-svg .primary-svg-kicker { font-size: 19px; }
 .decimal-subtraction-svg .primary-svg-label { font-size: 20px; }
 .decimal-subtraction-svg .primary-svg-small { font-size: 16px; }

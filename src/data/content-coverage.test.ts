@@ -28,7 +28,32 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(215);
+    expect(topics).toHaveLength(216);
+  });
+
+  it('千分位小数加法在详情登记表和六列表中保留范围与连续进位边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-decimal-addition-thousandths');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '千分位小数加法中的数位对齐与连续进位',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('N_A+N_B');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；千分位方法扩展示例，不绑定年级或教材', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-decimal-addition-thousandths` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('千分位方法扩展示例');
+    expect(cells[3]).toContain('N_A+N_B');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('5.997+2.006=8.003');
+    expect(cells[5]).toContain('进至十位');
   });
 
   it('千分位小数减法在详情登记表和六列表中保持固定三位、非负差范围', () => {
