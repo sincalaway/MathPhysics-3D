@@ -97,6 +97,7 @@ export function TopicPage() {
           <section className="detail-card conditions-card">
             <div className="side-card-heading"><div><span className="eyebrow">MODEL NOTES</span><h2>适用条件</h2></div></div>
             <ul className="conditions-list">{topic.conditions.map((condition) => <li key={condition}><span />{condition}</li>)}</ul>
+            {topic.textbookVersions.length > 0 && <p className="curriculum-note" data-testid="topic-curriculum-note"><strong>教材版本说明：</strong>{topic.textbookVersions.join('；')}</p>}
             <div className="review-reminder"><CircleHelp size={15} /><span>示例内容为草稿，需结合教材版本和可靠来源进行人工审核。</span></div>
           </section>
           {related.length > 0 && <section className="related-card"><span className="eyebrow">KEEP EXPLORING</span><h2>继续探索</h2>{related.map((item) => <Link key={item.id} to={`/topic/${item.id}`} className="related-link"><span>{item.title}<small>{item.stage === 'primary' ? '小学数学' : item.stage === 'junior' ? item.subject === 'physics' ? '初中物理' : '初中数学' : item.stage === 'senior' ? item.subject === 'physics' ? '高中物理' : '高中数学' : item.subject === 'math' ? '数学工程演示' : '物理工程演示'}</small></span><ArrowRight size={16} /></Link>)}</section>}

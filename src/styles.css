@@ -388,6 +388,11 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-animation-readout span { display: grid; gap: 5px; min-width: 0; padding: 9px; border: 1px solid rgba(190,213,239,.1); border-radius: 5px; color: #91a5b5; background: rgba(255,255,255,.025); font-size: 9px; }
 .primary-animation-readout strong { color: #dff6ef; font: 11px 'DM Mono', 'Noto Sans SC', monospace; overflow-wrap: anywhere; }
 .primary-animation-note { margin: 9px 0 0; color: #899bac; font-size: 9px; line-height: 1.55; }
+.double-bar-chart-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.double-bar-chart-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.primary-svg.double-bar-chart-svg { width: 560px; min-width: 560px; max-width: none; max-height: none; margin-inline: 0; }
+.double-bar-chart-stage .double-bar-chart-readout,
+.double-bar-chart-stage .primary-animation-note { width: 560px; min-width: 560px; }
 .relative-frequency-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; }
 .relative-frequency-svg { width: min(100%, 620px); min-width: 560px; max-height: none; }
 .relative-frequency-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -858,6 +863,21 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .simple-bar-chart-bar { fill: #79bfe6; stroke: #d1f0ff; stroke-width: 1.2; }
 .simple-bar-chart-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .simple-bar-chart-readout small { color: #91a5b5; font-size: 9px; }
+
+/* Focused primary-math batch: fixed-data paired bar chart. */
+.double-bar-chart-stage { min-width: 0; overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
+.double-bar-chart-svg { width: min(100%, 560px); min-width: 560px; max-height: 390px; }
+.double-bar-chart-svg .primary-svg-kicker { font-size: 16px; }
+.double-bar-chart-svg .primary-svg-label { font-size: 16px; }
+.double-bar-chart-svg .primary-svg-small { font-size: 13px; }
+.double-bar-chart-axis { stroke: #a7bac8; stroke-width: 1.5; }
+.double-bar-chart-grid { stroke: rgba(143,171,205,.24); stroke-width: 1; stroke-dasharray: 3 4; }
+.double-bar-chart-bar-a { fill: #79bfe6; stroke: #d1f0ff; stroke-width: 1.2; }
+.double-bar-chart-bar-b { fill: #f0c66f; stroke: #fff2ca; stroke-width: 1.2; }
+.double-bar-chart-legend text { fill: #e6f0f5; font-size: 13px; }
+.double-bar-chart-value { fill: #e6f0f5; font-weight: 700; }
+.double-bar-chart-readout { min-width: 560px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.double-bar-chart-readout small { color: #91a5b5; font-size: 10px; }
 
 /* Focused primary-math batch: fixed-data scaled pictograph. */
 .scaled-pictograph-stage { align-items: stretch; }

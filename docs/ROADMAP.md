@@ -20,7 +20,9 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 新增草稿专题 `primary-fraction-comparison-different-denominators`，范围只含同一个整体的两个正真分数 `a/b`、`c/d`，交互分母 `2≤b,d≤10` 且 `b≠d`，`1≤a<b`、`1≤c<d`。先求 `L=lcm(b,d)`，分别通分为 `[a×(L/b)]/L` 与 `[c×(L/d)]/L`，再比较通分后的分子并给出 `<`、`=` 或 `>`；默认 `2/3>3/5`，通分为 `10/15>9/15`。只演示通分法，不含零分数、假分数、带分数、其他比较方法、排序或其他运算。California Department of Education [4.NF.2](https://www2.cde.ca.gov/cacs/id/web/377) 作为分数比较与公分母方法的概念参考；[OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators) 仅核对通分步骤，不据此推断中国教材年级、版本或课次。主题保持 `draft`、`lastReviewed=null`。
 
-本地验收：模型、动画无障碍、课程登记与覆盖定向 Vitest **78/78**（4 个文件）；当前工作树完整 Vitest **449 个测试文件、2,838/2,838** 通过。主题索引生成与检查均为 **230** 项，严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/ npm run build` 通过。根路径 Production 预览专题 Chromium **4/4** 通过；此前定位器失败的两项随后单独复测 **2/2**。本批验证针对新专题，不是全站 E2E。构建保留既有 Zod 第三方注释提示与约 **891.51 kB** Cuboid 分块警告。
+本地验收：模型、动画无障碍、课程登记与覆盖定向 Vitest **78/78**（4 个文件）；当前工作树完整 Vitest **449 个测试文件、2,838/2,838** 通过。主题索引生成与检查均为 **230** 项，严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/ npm run build` 通过。根路径 Production 预览专题 Chromium **4/4** 通过；此前定位器失败的两项随后单独复测 **2/2**。上述 4/4 是新专题专项，不等同于全站 E2E。构建保留既有 Zod 第三方注释提示与约 **891.51 kB** Cuboid 分块警告。
+
+上一批根路径 Production-preview 全站 Playwright 为 **965/972**，7 项失败且未复测：`course-navigation` 的 320px 首页、320px 目录面板场景、320px dark 与 light 菜单场景均报告页面横溢（4）；`formula-display` 的 320px 页面宽 327px（1）；`phase-seven` 首页 320px 宽 327px、768px 宽 786px（2）。
 
 **Production 与归档**：源码提交 `adf6d0e7b437b0b3e30669513988d1ada34b6202` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `ebf6fb7c-f810-49f0-a209-bdeaedd6af20` 为 **Production/main**、来源 `adf6d0e`，部署别名为 [ebf6fb7c.mathphysics-3d.pages.dev](https://ebf6fb7c.mathphysics-3d.pages.dev)。正式域专题页与部署别名专题页的 Chromium 均 **7/7**；部署别名首次交互尝试未及时渲染标题，随后新浏览器会话完整渲染并通过 7/7。该会话无 `console.error` 或 `pageerror`；重载时一条 KaTeX 字体请求以 `net::ERR_ABORTED` 取消，没有 HTTP 错误。两域全部 **312** 个 `dist` 文件共 **624/624** 次 GET 均返回 HTTP 200，响应大小与 SHA-256 逐项匹配本地；`index.html` 经规范化跳转到 `/` 后仍返回相同 628 B 响应。
 
@@ -33,6 +35,12 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/index-Dsrg92GW.css` | 216,277 B | `2bd2310d723373b7a7a1eba43d3e6ca517c3af10a23658ca3d1b6fc9dd8417b4` |
 | `assets/TopicPage-CdIgVdbm.js` | 103,069 B | `9adc8f3f9bd0ebf4e8f981fc0a6c66ce3a839711ed4c0f1417a139877c843c09` |
 | `assets/FractionComparisonDifferentDenominatorsAnimation-BseivgN2.js` | 6,410 B | `eab2c0683c5282c2211e7a115c9ac09b4a6320686f1d98885ff4f841c118a7ec` |
+
+## 小学数学：双条形统计图：比较两组固定分类数据（2027-01-01）
+
+新增草稿专题 `primary-double-bar-chart`，固定四类水果、甲乙两班各 20 人的假设数据：苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)。使用共享零基线与 0–10 人纵轴、每格 2 人，同类别两柱并排并以图例区分班级；关系 `hᵢⱼ=kfᵢⱼ`。动画四步说明分类、共用坐标、配对柱和比较，示范乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。该组数字不是实际调查数据；不开放编辑、不做总体推断或额外统计分析。参考 [Open University OpenLearn](https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3) 与 [K12 LibreTexts](https://k12.libretexts.org/Bookshelves/Mathematics/Statistics/02%3A_Visualizing_Data_-_Data_Representation/2.03%3A_Bar_Graphs/2.3.02%3A_Double_Bar_Graphs)，仅作图表方法来源，不推断中国教材年级、版本或单元。主题保持 `draft`、`lastReviewed=null`。
+
+本地终检：最终根路径 `VITE_BASE_PATH=/ npm run build` 与 `git diff --check` 通过。`/`、`/assets/index-DWTj06L7.js`、`/assets/index-C16aG2Q8.css` 均 HTTP 200，大小与 SHA-256 逐字节匹配 `dist`：HTML 628 B / `5d4566f801457bd388c22d28361ca1c70a186d2015934bdacd27fc9daf213343`，JS 638,281 B / `79447d5655bae3a819b53184860241f95239893512584a433a436bb39e2b0f41`，CSS 217,666 B / `093d9c6dfb8c10aafcb000025971aff2a9f5da957aa0f24d23ef8bfb4a675bcf`；独立根页检查没有 console/page error。最终专题 Playwright **3/3**。先前预览 0/3 的根因是 `/MathPhysics-3D/` base 使根路径 JS/CSS 404；修正后中间一轮 1/3，另外两项暴露教材元数据未按登记值显示和键盘横移缺口，修复后的最终专项为 3/3。此前全量 Vitest **451 个文件、2,845/2,845** 是这些最终 UI 修复之前的结果，本批未重跑；当前 Production、双域及归档结果待补录。
 
 ## 小学数学：分数约分为最简分数（2027-01-01）
 

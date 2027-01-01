@@ -77,6 +77,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'whole-from-percent-2d': lazy(() => import('./WholeFromPercentAnimation')),
   'average-2d': lazy(() => import('./AverageAnimation')),
   'simple-bar-chart-2d': lazy(() => import('./SimpleBarChartAnimation')),
+  'double-bar-chart-2d': lazy(() => import('./PrimaryDoubleBarChartAnimation')),
   'scaled-pictograph-2d': lazy(() => import('./ScaledPictographAnimation')),
   'simple-likelihood-2d': lazy(() => import('./SimpleLikelihoodAnimation')),
   'probability-from-relative-frequency-2d': lazy(() => import('./ProbabilityFromRelativeFrequencyAnimation')),

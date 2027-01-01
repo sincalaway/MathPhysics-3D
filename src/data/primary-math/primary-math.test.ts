@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十五条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十六条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -51,6 +51,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-average-meaning',
       'primary-scaled-pictograph',
       'primary-simple-bar-chart',
+      'primary-double-bar-chart',
       'primary-simple-line-chart',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -65,13 +66,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(45);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(45);
+    expect(primaryMathTopics).toHaveLength(46);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(46);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-fraction-comparison-different-denominators'
+      const expectedSource = topic.id === 'primary-double-bar-chart'
+        ? 'https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3'
+        : topic.id === 'primary-fraction-comparison-different-denominators'
         ? 'https://www2.cde.ca.gov/cacs/id/web/377'
         : ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
@@ -261,6 +264,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-average-meaning': '5',
       'primary-scaled-pictograph': '6',
       'primary-simple-bar-chart': '8',
+      'primary-double-bar-chart': '7',
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',

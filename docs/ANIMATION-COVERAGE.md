@@ -12,6 +12,11 @@
 
 **Production 与线上验收**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `ebf6fb7c-f810-49f0-a209-bdeaedd6af20`、来源 `adf6d0e`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)与[部署别名专题页](https://ebf6fb7c.mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)交互各 **7/7**。别名首次交互尝试后以新浏览器会话通过 7/7；未见 `console.error` 或 `pageerror`，重载时一条字体请求被浏览器以 `ERR_ABORTED` 取消。两域 **312** 个 `dist` 文件共 **624/624** 次 GET 的响应大小和 SHA-256 均与本地匹配；ZIP 及关键资源指纹见 `ROADMAP.md`。
 
+## 小学数学：双条形统计图：比较两组固定分类数据（2027-01-01）
+新增 `double-bar-chart-2d` 专属懒加载 SVG 四步讲解：标出共同分类、建立共用零基线和刻度、逐类画出甲/乙班并列柱、最后按图例比较同类数量。固定假设数据为苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)，纵轴 0–10 人、每格 2 人；显示乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。图表替代文本和读数区列全四类、系列与单位；320px 下内部横滚容器为可聚焦 `role="region"`，可访问名称提示左右方向键，左右各滚动 48px，页面本身不溢出。数据不是实际调查，不开放编辑或作代表性推断；主题保持 `draft`、`lastReviewed=null`。
+
+最终专题 Playwright **3/3**；覆盖首页入口及计数、图表/公式/登记教材元数据与动画控制、320px 内部溢出和方向键横移/练习/深链刷新。根页无 console/page error；根路径构建、HTTP 入口资源和 `dist` 字节一致性记录见 `ROADMAP.md`。此前全量 Vitest 2,845/2,845 在最终 UI 修复前通过，本批未重跑。Production 双域及归档结果待补录。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 新增 `decimal-addition-thousandths-2d` 独立懒加载 SVG：先对齐小数点并说明整数千分之一份数，再依次从千分位、百分位、十分位、个位向左计算，显示各列结果和进位箭头；个位满十时可见进到十位。默认 `5.997+2.006=8.003`，参数可更新为 `1.999+8.001=10.000`；和固定保留三位小数。只接受两个 1.000–9.999 固定三位小数示例范围，不涉及负数输入、混合精度、更高精度或其他运算；页面保留独立三题练习和专题深链，320px 窄屏无页面横向溢出。专题保持 `draft`、`lastReviewed=null`。
 
