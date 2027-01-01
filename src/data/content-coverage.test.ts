@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(224);
+    expect(topics).toHaveLength(225);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -548,6 +548,23 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('7/8−2/8=5/8');
     expect(cells[5]).toContain('保留同分母原始形式');
+  });
+
+  it('等值分数只展示同一个整体内分子分母同乘正整数', () => {
+    const topic = topics.find((item) => item.id === 'primary-equivalent-fractions');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '等值分数：同乘分子和分母表示同一部分', animationType: 'equivalent-fractions-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('\\frac{a}{n}=\\frac{ka}{kn}');
+    expect(topic?.conditions.join(' ')).toContain('0≤a≤n');
+    expect(topic?.conditions.join(' ')).toContain('不涉及约分、通分');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([{ id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' }]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-equivalent-fractions` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('a/n=(ka)/(kn)');
+    expect(cells[5]).toContain('1/2=2/4');
+    expect(cells[5]).toContain('不含约分');
   });
 
   it('有限重复试验频率专题在初中数学主汇总表中明确标为估计', () => {

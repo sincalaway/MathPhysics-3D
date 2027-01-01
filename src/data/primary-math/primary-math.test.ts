@@ -17,12 +17,13 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
       'primary-fraction-addition-same-denominator',
       'primary-fraction-subtraction-same-denominator',
+      'primary-equivalent-fractions',
       'primary-rectangle-area',
       'cuboid-volume',
       'primary-triangle-area',
@@ -59,15 +60,18 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(39);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(39);
+    expect(primaryMathTopics).toHaveLength(40);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(40);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      expect(topic.sources.some((source) => source.url === (['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
-        ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
-        : officialPdf))).toBe(true);
+      const expectedSource = topic.id === 'primary-equivalent-fractions'
+        ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
+        : ['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
+          ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
+          : officialPdf;
+      expect(topic.sources.some((source) => source.url === expectedSource)).toBe(true);
       expect(topic.exercises.length).toBeGreaterThan(0);
       expect(topic.variables.length).toBeGreaterThan(0);
       expect(topic.conditions.length).toBeGreaterThan(0);
@@ -109,6 +113,25 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['5/8', '0/8', '7/12']);
     expect(topic?.relatedTopics).toEqual(['primary-fraction-comparison', 'primary-fraction-addition-same-denominator']);
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators')).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('等值分数只对同一整体的分子分母同乘相同正整数', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-equivalent-fractions');
+    expect(topic).toMatchObject({
+      title: '等值分数：同乘分子和分母表示同一部分',
+      animationType: 'equivalent-fractions-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('\\frac{a}{n}=\\frac{ka}{kn}\\quad(n>0,\\ k\\in\\mathbb{Z}_{>0})');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['n', 'a', 'k']);
+    expect(topic?.conditions.join(' ')).toContain('0≤a≤n');
+    expect(topic?.conditions.join(' ')).toContain('不涉及约分、通分');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['1/2=2/4', '6/9', '12/20']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['2/4', '6/9', '12/15']);
+    expect(topic?.relatedTopics).toContain('primary-fraction-comparison');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions')).toBe(true);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
@@ -171,6 +194,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-likelihood': '可能',
       'primary-fraction-addition-same-denominator': '5/8',
       'primary-fraction-subtraction-same-denominator': '5/8',
+      'primary-equivalent-fractions': '2/4',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

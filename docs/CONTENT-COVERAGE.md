@@ -1911,7 +1911,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **224**，其中小学数学 **39** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **225**，其中小学数学 **40** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1920,6 +1920,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-fraction-comparison` | 分数的意义与同分母比较 | 三至四年级常见编排参考 | 同整体、同分母时比较分子 | 草稿 | 8 等分条形图；1 道可提交练习 |
 | `primary-fraction-addition-same-denominator` | 同分母分数加法：合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/n+b/n=(a+b)/n`（`n=2..12`、`a+b≤n`） | 草稿 | 专属懒加载 SVG；默认 `3/8+2/8=5/8`，按不约分格式作答；`a+b=n` 保留 `n/n`；不含异分母、约分或大于一整体 |
 | `primary-fraction-subtraction-same-denominator` | 同分母分数减法：从相同大小的份数中取走 | 小学数学主题参考；具体年级与教材版本待核 | `b/n−a/n=(b−a)/n`（`n=2..12`、`0≤a≤b≤n`） | 草稿 | 专属懒加载 SVG；默认 `7/8−2/8=5/8`，以 n 等分条表示从 b 份中拿走 a 份、留下 b−a 份；结果保留同分母原始形式；不含异分母、负结果或约分 |
+| `primary-equivalent-fractions` | 等值分数：同乘分子和分母表示同一部分 | 小学数学主题参考；具体年级与教材版本待核 | `a/n=(ka)/(kn)`（`n=2..10`、`0≤a≤n`、`k=2..6`） | 草稿 | 独立懒加载 SVG；默认 `1/2=2/4`，逐份细分同一整体并同步扩展分子分母；不含约分、通分、分数运算或应用题 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |
 | `primary-triangle-area` | 三角形面积的拼接推导 | 五至六年级常见编排参考 | `S = bh/2` | 草稿 | 两块全等三角形拼成平行四边形；1 道练习 |
@@ -2413,3 +2414,14 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 本地验收：模型与动画定向 Vitest **29/29**；专题及主题/覆盖相关 **5 个文件、81/81**；完整 Vitest **438 个文件、2,699/2,699**。严格 TypeScript、**224** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **4/4**。全站根路径 Production preview Playwright **941/948**；7 项范围外失败为课程目录 320px 横向溢出 4 项、混联电路公式窄屏 1 项和阶段七首页 320px/768px 横向溢出 2 项，全站 E2E 不记为通过。
 
 Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `7ece5517-8862-4cb7-8a74-1b96d4e1795a` 为 Production/main、来源元数据 `c05d835`；正式域与[部署别名专题页](https://7ece5517.mathphysics-3d.pages.dev/#/topic/primary-fraction-subtraction-same-denominator) Chromium 各 **4/4**。两域全部 **306** 个 `dist` 文件共 **612/612** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配。ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-subtraction-same-denominator.zip` 含 **306** 个文件、未压缩 **5,635,038 B**、压缩后 **2,273,528 B**，逐文件匹配 `dist`；SHA-256 `364f450dae6e55ca000b1cc7a3e4759bd36b0ace4dec8c5194fd1cd824adaf3d`。关键资源哈希见 `ROADMAP.md`。
+
+## 小学数学：等值分数——同乘分子和分母（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-equivalent-fractions` | 等值分数：同乘分子和分母表示同一部分 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+在同一整体中，将每个原份再平均分为 `k` 份；原来选中的 `a` 份变为 `ak` 个小份，总份数从 `n` 变为 `nk`，故 `a/n=(ak)/(nk)`。有限交互范围为整数 `n=2–10`、`0≤a≤n`、`k=2–6`，默认 `1/2=2/4`；此范围仅为交互示例，不是性质完整定义域。不涉及约分、通分、分数运算、比较算法或应用题。概念参考 [OpenStax Prealgebra 2e §4.1](https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions)，不用于推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画和主题注册相关 Vitest **64/64**；完整 Vitest **440 个文件、2,721/2,721**。严格 TypeScript、**225** 条主题索引、`git diff --check` 与根路径 Production 构建通过；专题 Chromium **4/4**。全站 Production preview **946/952**；课程导航 4 项、混联电路公式 1 项、阶段七首页 320px 溢出 1 项失败；单 worker 隔离的 8 项中 2 项通过、这 6 项复现，因此全站 E2E 不记为通过，且失败不在本专题范围。
+
+## 小学数学：简单可能性——必然、可能与不可能（2026-12-31）

@@ -51,6 +51,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "同分母分数减法：从相同大小的份数中取走 数与运算 · 分数减法 小学数学主题参考；具体年级与教材版本待核 把同一个整体平均分成 n 份，从 b 份里拿走 a 份，剩下 b−a 份；分母仍表示这个整体的等分数 n。 \\frac{b}{n}-\\frac{a}{n}=\\frac{b-a}{n} math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。 n 整体平均分成的份数（分母） a 要减去的份数 b 起始的份数（被减数分子） 数与运算 分数 同分母分数减法"
   },
   {
+    "id": "primary-equivalent-fractions",
+    "title": "等值分数：同乘分子和分母表示同一部分",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数的等值表示",
+    "formulaLatex": "\\frac{a}{n}=\\frac{ka}{kn}\\quad(n>0,\\ k\\in\\mathbb{Z}_{>0})",
+    "summary": "把同一个整体平均分成 n 份后，将每一份再平均分成 k 份；原来选中的 a 份变成 ak 个小份，整体大小不变，所以两种分数表示同一部分。",
+    "animationType": "equivalent-fractions-2d",
+    "searchText": "等值分数：同乘分子和分母表示同一部分 数与运算 · 分数的等值表示 小学数学主题参考；具体年级与教材版本待核 把同一个整体平均分成 n 份后，将每一份再平均分成 k 份；原来选中的 a 份变成 ak 个小份，整体大小不变，所以两种分数表示同一部分。 \\frac{a}{n}=\\frac{ka}{kn}\\quad(n>0,\\ k\\in\\mathbb{Z}_{>0}) math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 原来选中的份数（分子） n 原来整体平均分成的份数（分母） k 每一原份再平均分成的份数 数与运算 分数 等值分数"
+  },
+  {
     "id": "primary-rectangle-area",
     "title": "长方形的周长与面积",
     "subject": "math",
