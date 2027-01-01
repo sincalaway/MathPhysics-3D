@@ -16,6 +16,24 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：整数乘正真分数——把同一分数重复 n 组（2027-01-01）
+
+新增独立草稿专题 `primary-integer-times-proper-fraction`，仅讨论正整数 `n` 乘正真分数 `a/b`（`0<a<b`）。把 `a/b` 重复 n 组、每组含 a 个 `1/b`，得到 `n×(a/b)=(n×a)/b`；控件范围 `1≤n≤6`、`2≤b≤12`、`1≤a<b`。允许乘积大于 1，保留未约分假分数 `na/b`，并按 b 个 `1/b` 合成带分数或整数；默认 `4×2/5=8/5=1 3/5`。不扩展到分数乘分数、其他运算或应用题。概念与关系参考 [Illustrative Mathematics 4.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4)，重复等组及条形示意参考 [Task 857](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4/tasks/857)；均不用于推断中国教材年级、版本或单元。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：完整 Vitest **453 个文件、2,871/2,871**；严格 TypeScript、**232** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题 Production-preview Chromium **4/4**。全站根路径 Production-preview Playwright **972/979**；7 项失败仍为范围外旧溢出问题：课程目录 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。
+
+**Production 与归档**：源码提交 `ad99a1026d959f77ed9160b7108b2fca7ef38ccf` 已推送到授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，并通过远端引用核对。Cloudflare Pages `mathphysics-3d` 部署 `fcabc4b5-66df-4efe-8dc8-51c32b828a66` 为 Production/main、来源 `ad99a10`，部署别名为 [fcabc4b5.mathphysics-3d.pages.dev](https://fcabc4b5.mathphysics-3d.pages.dev)；正式域专题页与部署别名专题页 Chromium 各 **4/4**。两域全部 **314** 个 `dist` 文件共 **628/628** 次 GET 均 HTTP 200，响应大小及 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/mathphysics-fraction-next/dist-primary-integer-times-proper-fraction.zip` 仅含 **314** 个构建文件、未压缩 **5,741,559 B**、压缩后 **2,304,805 B**；全部文件逐项与 `dist` 字节相同，ZIP SHA-256 `6e4e9b9be2e2e752334ef4e0a2dd1f54a8b7dbd2f0bfd4b22e47ff8f59f20c2a`。ZIP 仅作归档，实际 Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `19ea84317e2ea2a342123aa77b6c27e570c39f61a175b5f7f4f5d9cf725ada19` |
+| `assets/index-C9hKic6Q.js` | 639,742 B | `69f0b5f5b47ff9e707c160198bccd4e182360206c8fd17df7029552c3efd4593` |
+| `assets/index-SmcqmyeH.css` | 218,761 B | `6c9e54c117b9331e8e1f80ecb15d37fe233515b220be4b7b077cc821dcccdf8f` |
+| `assets/TopicPage-dysnG1eu.js` | 103,703 B | `340d0118bdfd7496fcab7566e22eb1015ec2f85ddaa213412a46aecb7d4c4745` |
+| `assets/IntegerTimesProperFractionAnimation-DzQKm6V-.js` | 5,874 B | `00092c7d970dabaed796da786aea1b063649ef8f93a9e5c1ffc281b8edacfdf2` |
+
 ## 小学数学：异分母分数大小比较：先通分再比较（2027-01-01）
 
 新增草稿专题 `primary-fraction-comparison-different-denominators`，范围只含同一个整体的两个正真分数 `a/b`、`c/d`，交互分母 `2≤b,d≤10` 且 `b≠d`，`1≤a<b`、`1≤c<d`。先求 `L=lcm(b,d)`，分别通分为 `[a×(L/b)]/L` 与 `[c×(L/d)]/L`，再比较通分后的分子并给出 `<`、`=` 或 `>`；默认 `2/3>3/5`，通分为 `10/15>9/15`。只演示通分法，不含零分数、假分数、带分数、其他比较方法、排序或其他运算。California Department of Education [4.NF.2](https://www2.cde.ca.gov/cacs/id/web/377) 作为分数比较与公分母方法的概念参考；[OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators) 仅核对通分步骤，不据此推断中国教材年级、版本或课次。主题保持 `draft`、`lastReviewed=null`。

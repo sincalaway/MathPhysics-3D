@@ -18,6 +18,20 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 范围仅为正整数 `n` 乘正真分数 `a/b`（`0<a<b`）：把 `a/b` 重复 n 组，每组 a 个 `1/b`，所以 `n×(a/b)=(n×a)/b`。动画控件取 `1≤n≤6`、`2≤b≤12`、`1≤a<b`；乘积可大于 1，保留未约分的 `na/b`，并按 b 个 `1/b` 合成带分数或整数，不做约分。默认 `4×2/5=8/5=1 3/5`。不扩展到分数乘分数矩形面积模型、其他运算或应用题。概念与关系参考 [Illustrative Mathematics 4.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4)；重复等组与条形示意参考 [Task 857](https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4/tasks/857)。这些来源不用于推断中国教材年级、版本或单元；主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：完整 Vitest **453 个文件、2,871/2,871**；严格 TypeScript、**232** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Production-preview Chromium **4/4**。全站根路径 Production-preview E2E **972/979**；7 项范围外失败为课程目录 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 横溢各 1 项，因此全站 E2E 不记为通过。
+
+Production 双域验收：源码提交 `ad99a1026d959f77ed9160b7108b2fca7ef38ccf` 已推送并核对授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `fcabc4b5-66df-4efe-8dc8-51c32b828a66` 为 **Production/main**、来源提交 `ad99a10`，部署别名为 [fcabc4b5.mathphysics-3d.pages.dev](https://fcabc4b5.mathphysics-3d.pages.dev)。正式域专题页与部署别名专题页 Chromium 各 **4/4**；本地 `dist` 的 **314** 个文件在两域共 **628/628** 次 GET 均为 HTTP 200，响应大小及 SHA-256 逐项匹配。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-integer-times-proper-fraction.zip` 含且仅含 **314** 个 `dist` 文件，未压缩 **5,741,559 B**、压缩后 **2,304,805 B**；ZIP 内文件集与 `dist` 无缺漏、无额外项，逐文件字节相同；SHA-256 `6e4e9b9be2e2e752334ef4e0a2dd1f54a8b7dbd2f0bfd4b22e47ff8f59f20c2a`。Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `19ea84317e2ea2a342123aa77b6c27e570c39f61a175b5f7f4f5d9cf725ada19` |
+| `assets/index-C9hKic6Q.js` | 639,742 B | `69f0b5f5b47ff9e707c160198bccd4e182360206c8fd17df7029552c3efd4593` |
+| `assets/index-SmcqmyeH.css` | 218,761 B | `6c9e54c117b9331e8e1f80ecb15d37fe233515b220be4b7b077cc821dcccdf8f` |
+| `assets/TopicPage-dysnG1eu.js` | 103,703 B | `340d0118bdfd7496fcab7566e22eb1015ec2f85ddaa213412a46aecb7d4c4745` |
+| `assets/IntegerTimesProperFractionAnimation-DzQKm6V-.js` | 5,874 B | `00092c7d970dabaed796da786aea1b063649ef8f93a9e5c1ffc281b8edacfdf2` |
+
 ## 小学数学：异分母分数大小比较：先通分再比较（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
