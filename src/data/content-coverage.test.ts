@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(236);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(51);
+    expect(topics).toHaveLength(237);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(52);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -835,6 +835,40 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('12 条虚构整数记录');
     expect(cells[5]).toContain('不推断中国教材年级映射');
+  });
+
+  it('等组距直方图只统计固定整数记录的半开区间频数，且覆盖表与主汇总行一致', () => {
+    const topic = topics.find((item) => item.id === 'primary-histogram-equal-width-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '直方图：按等宽区间读取整数数据频数',
+      animationType: 'primary-histogram-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.parameters).toEqual([]);
+    expect(topic?.formulaLatex).toContain('a_j\\le x_i<a_j+w');
+    expect(topic?.conditions.join(' ')).toContain('20 条虚构的整数阅读时长记录');
+    expect(topic?.conditions.join(' ')).toContain('左端点计入本区间、右端点不计入');
+    expect(topic?.conditions.join(' ')).toContain('频率密度、相对频率/百分率、概率推断');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-histogram-equal-width-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('fⱼ');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('20 条固定虚构整数阅读时长记录');
+    expect(cells[5]).toContain('频数 4、5、6、5');
+    expect(cells[5]).toContain('不含不等宽区间');
   });
 
   it('扇形图只表示互斥且完整的固定分类份额，且覆盖表与主汇总行一致', () => {

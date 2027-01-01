@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十一条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十二条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -57,6 +57,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-double-bar-chart',
       'primary-simple-line-chart',
       'primary-dot-plot-fixed-integer-data',
+      'primary-histogram-equal-width-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -71,13 +72,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(51);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(51);
+    expect(primaryMathTopics).toHaveLength(52);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(52);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-pie-chart-fixed-categories'
+      const expectedSource = topic.id === 'primary-histogram-equal-width-fixed-integer-data'
+        ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs'
+        : topic.id === 'primary-pie-chart-fixed-categories'
         ? 'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data'
         : topic.id === 'primary-double-bar-chart'
         ? 'https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3'
@@ -331,6 +334,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-double-bar-chart': '7',
       'primary-simple-line-chart': '22',
       'primary-dot-plot-fixed-integer-data': '4',
+      'primary-histogram-equal-width-fixed-integer-data': '6',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',

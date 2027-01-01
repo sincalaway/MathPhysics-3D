@@ -459,6 +459,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "点图：在数轴上读取数值频数 统计与概率 · 点图 小学数学主题参考；具体年级与教材版本待核 把每条数值记录放在数轴的对应整数处；相同值的点向上堆叠，通过点数读取该数值在这组数据中的频数。 f(v)=\\text{数值 }v\\text{ 的点数} math 小学数学主题参考；具体中国课程、年级、版本及单元映射待核验。 v 数轴上要读取的整数数值 x_i 第 i 条虚构记录的整数值 f(v) 数值 v 对应的记录点数（频数） 统计与概率 数据整理 数据表达 点图 数值数据 频数"
   },
   {
+    "id": "primary-histogram-equal-width-fixed-integer-data",
+    "title": "直方图：按等宽区间读取整数数据频数",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 直方图",
+    "formulaLatex": "f_j=\\#\\{i\\mid a_j\\le x_i<a_j+w\\}",
+    "summary": "先把固定的一组整数数据分进等宽、相邻的数值区间，再读取每个区间的频数；直方图相邻矩形的高度表示对应区间频数。",
+    "animationType": "primary-histogram-2d",
+    "searchText": "直方图：按等宽区间读取整数数据频数 统计与概率 · 直方图 小学数学主题参考；具体年级与教材版本待核 先把固定的一组整数数据分进等宽、相邻的数值区间，再读取每个区间的频数；直方图相邻矩形的高度表示对应区间频数。 f_j=\\#\\{i\\mid a_j\\le x_i<a_j+w\\} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 xᵢ 第 i 条虚构的阅读时长整数记录 aⱼ 第 j 个区间的左端点 w 每个区间的宽度，本例固定为 5 fⱼ 落入第 j 个区间的记录条数（频数） 统计与概率 数据整理 数据表达 直方图 数值数据 区间频数"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

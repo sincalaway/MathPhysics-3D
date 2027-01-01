@@ -962,6 +962,19 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .dot-plot-readout small { color: #91a5b5; font-size: 10px; }
 .dot-plot-note { min-width: 560px; }
 
+/* Focused primary-math batch: fixed-data equal-width histogram. */
+.primary-histogram-stage { min-width: 0; overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
+.primary-histogram-svg { width: min(100%, 560px); min-width: 560px; max-height: 390px; }
+.primary-histogram-svg .primary-svg-kicker { font-size: 16px; }
+.primary-histogram-svg .primary-svg-label { font-size: 15px; }
+.primary-histogram-svg .primary-svg-small { font-size: 12px; }
+.primary-histogram-axis { stroke: #a7bac8; stroke-width: 1.6; }
+.primary-histogram-grid { stroke: rgba(143,171,205,.24); stroke-width: 1; }
+.primary-histogram-bar { fill: #79bfe6; stroke: #e9f5fc; stroke-width: 1.2; }
+.primary-histogram-readout { min-width: 560px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.primary-histogram-readout small { color: #91a5b5; font-size: 10px; }
+.primary-histogram-note { min-width: 560px; }
+
 /* Focused primary-math batch: fixed-category pie chart. */
 .primary-pie-chart-stage { min-width: 0; overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
 .primary-pie-chart-svg { width: min(100%, 560px); min-width: 560px; max-height: 390px; }
