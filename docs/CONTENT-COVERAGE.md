@@ -40,6 +40,12 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 固定 20 条虚构整数阅读时长记录按 `[0,5)`、`[5,10)`、`[10,15)`、`[15,20)` 四个等宽、相邻区间分组；区间左闭右开，5、10、15 分钟分别属于以下一个区间，20 不在定义域内。频数依次为 4、5、6、5，合计 20。相邻柱无缝、宽度相同，纵轴从零起按统一刻度表示各段频数。只讲这组固定记录的分箱计数和读图；不含不等宽区间、频率密度、相对频率/百分率、概率推断、总体分布判断、其他统计量、累积直方图或开放数据编辑。方法参考 [OpenStax Introductory Statistics 2e §2.2](https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs) 与 [NIST/SEMATECH Histogram](https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm)，仅作图表方法依据；具体中国课程、年级、教材版本与单元映射待核验。主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：定向 Vitest **82/82**，完整 Vitest **463 个文件、2,958/2,958**；严格 TypeScript、**237** 项主题索引检查、`git diff --check` 和根路径 Production 构建通过。专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **992/998**；6 项范围外失败为课程导航 320px **4** 项、混联电路公式窄屏 **1** 项、阶段七首页 320px **1** 项，不计作全站通过。
+
+Production 双域验收：源码提交 `078f8ae2afa06dd46d16711a8deb9fa58e3e7211` 已推送并 fetch 核对授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `cfec9735-eb7e-48e1-92f8-bbe2ea827f0d` 为 **Production/main**、来源提交 `078f8ae`，部署别名为 [cfec9735.mathphysics-3d.pages.dev](https://cfec9735.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-histogram-equal-width-fixed-integer-data)与部署别名专题页 Chromium 各 **3/3**；两域 **319** 个构建文件共 **638/638** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-histogram-equal-width-fixed-integer-data.zip` 含且仅含 **319** 个 `dist` 文件，未压缩 **5,804,268 B**、压缩后 **2,344,304 B**；文件集及逐文件字节与 `dist` 精确一致，SHA-256 `21143a24228048ae540ffc6d6b0a5eab8f4f4d43428729b1bcf22113475ae404`。关键线上资源：`index.html` **628 B**、SHA-256 `e61ba4c2474d28c72274ca4019a1eb2ff62ce9b10898b3810203c1c2e0fa0893`；`assets/PrimaryHistogramAnimation-BZGOY012.js` **4,910 B**、SHA-256 `2c25576cf96431ce4eae5a622c379d26d1ec2eef281efa04d359eff6d440aac7`。Production 实际上传的是根路径 `dist`。
+
 ## 小学数学：整数乘正真分数：把同一分数重复 n 组（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

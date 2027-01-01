@@ -27,6 +27,8 @@
 ## 小学数学：直方图：按等宽区间读取整数数据频数（2027-01-01）
 新增 `primary-histogram-2d` 专属懒加载 SVG 四步讲解：先建立四个等宽相邻区间，再逐条分入固定记录，随后按频数画柱，最后读取并核对总数。固定频数为 `[4,5,6,5]`；图像替代文本和读数区注明左闭右开边界、横轴区间、纵轴频数、20 条合计。舞台可聚焦，320px 窄屏在舞台内部横向滚动并支持左右方向键；页面本身保持无横向溢出。只覆盖固定数据分箱与频数读图，不延伸到相对频率、概率密度、概率推断、不等宽分箱或开放编辑。
 
+验收：模型、动画、课程清单与覆盖定向 Vitest **82/82**；完整 Vitest **463 个文件、2,958/2,958**，严格 TypeScript、主题索引、根路径 Production 构建均通过。专题根路径 Production-preview Chromium **3/3**；全站 E2E **992/998**，6 项失败是范围外课程导航窄屏 4 项、混联电路公式页 1 项、阶段七首页 320px 溢出 1 项。Cloudflare Pages 部署 `cfec9735-eb7e-48e1-92f8-bbe2ea827f0d` 为 Production/main，源码 `078f8ae`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-histogram-equal-width-fixed-integer-data)与[部署别名专题页](https://cfec9735.mathphysics-3d.pages.dev/#/topic/primary-histogram-equal-width-fixed-integer-data)交互各 **3/3**。两域各 **319/319** 个资源、共 **638/638** 次 GET 均 HTTP 200 且长度和 SHA-256 与 `dist` 一致。动画块 `PrimaryHistogramAnimation-BZGOY012.js` **4,910 B**、SHA-256 `2c25576cf96431ce4eae5a622c379d26d1ec2eef281efa04d359eff6d440aac7`；ZIP `/workspace/mathphysics-fraction-next/dist-primary-histogram-equal-width-fixed-integer-data.zip` **2,344,304 B**、SHA-256 `21143a24228048ae540ffc6d6b0a5eab8f4f4d43428729b1bcf22113475ae404`，319/319 文件与 `dist` 精确匹配。
+
 ## 小学数学：双条形统计图：比较两组固定分类数据（2027-01-01）
 新增 `double-bar-chart-2d` 专属懒加载 SVG 四步讲解：标出共同分类、建立共用零基线和刻度、逐类画出甲/乙班并列柱、最后按图例比较同类数量。固定假设数据为苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)，纵轴 0–10 人、每格 2 人；显示乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。图表替代文本和读数区列全四类、系列与单位；320px 下内部横滚容器为可聚焦 `role="region"`，可访问名称提示左右方向键，左右各滚动 48px，页面本身不溢出。数据不是实际调查，不开放编辑或作代表性推断；主题保持 `draft`、`lastReviewed=null`。
 
