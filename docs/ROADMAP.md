@@ -3018,3 +3018,21 @@ ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307*
 | `assets/index-46LuYI_G.css` | 214,010 B | `e00efcb8433433dcbd4e0b8f2b52fb4726b110e8afdd4d3b3830861d0dc2af80` |
 | `assets/TopicPage-CoTTG53Q.js` | 101,357 B | `11f49041698f575f60bf9e96ca2d722c9ca845b6059ff26c4d0db51e80ad098d` |
 | `assets/FractionSubtractionDifferentDenominatorsAnimation-Czi4-I1o.js` | 6,441 B | `383607ef32d0dca98390637209797605af33df25545dabf4f10662f0cb960656` |
+
+## 小学数学：假分数与带分数互化（2027-01-01）
+
+新增草稿专题 `primary-improper-fraction-mixed-number-conversion`，只覆盖正假分数与整数部分为正的带分数双向互化：分母 `2≤q≤12`、假分子 `q≤p<5q`，按 `p=kq+r` 分成 `k` 个完整整体和 `r/q`；反向以整数部分 `1..4`、分子余数 `0≤r<q` 及原分母构成 `(kq+r)/q`。余数为 0 时只显示整数，不写 `0/q`；保留原分母且不约分。默认 `8/5=1 3/5`，整除边界 `12/4=3`，反向示例 `2 2/7=16/7`。不扩展到负数、约分教学或其他分数运算。概念及推导参考 [OpenStax Prealgebra 2e §4.1](https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions)；[Common Core 4.NF.B.3/4](https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf) 仅作单位分数组合与大于 1 的分数模型背景，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。覆盖登记总数 **234**，小学数学 **49**。
+
+本地验收：定向 Vitest **96/96**；完整 Vitest **457 个文件、2,928/2,928**；严格 TypeScript、主题索引 **234** 项、索引检查、`git diff --check`、`VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题 Chromium **6/6**。全站根路径 Production-preview E2E **982/989**，7 项范围外失败为课程导航 320px 首页、目录面板、dark 与 light 主题各横溢 1 项；混联电路公式窄屏页面宽 **327px**（1 项）；阶段七首页 320px 宽 **327px**、768px 宽 **786px**（2 项）。这些失败不在本专题范围，全站 E2E 不记为通过。构建保留既有 Zod 注释提示及 Cuboid 分块警告。
+
+**Production 与双域验收**：源码提交 `e3233a87ebbe1cbebe0fe97b2b6b86fc70a70f6b` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `aa87d9f4-e257-4085-9632-81d61d383799` 为 Production/main、来源 `e3233a8`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-improper-fraction-mixed-number-conversion)与[部署别名专题页](https://aa87d9f4.mathphysics-3d.pages.dev/#/topic/primary-improper-fraction-mixed-number-conversion)的 Chromium 各 **6/6**。两域全部 **316** 个 `dist` 文件共 **632/632** 次 GET 均 HTTP 200，响应字节数及 SHA-256 逐项匹配本地构建；实际上传的是根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-improper-fraction-mixed-number-conversion.zip` 含 **316** 个构建文件、未压缩 **5,769,651 B**、压缩后 **2,313,398 B**，逐文件与 `dist` 一致；SHA-256 `454dba28723daa5968139ad42fd2363e666fcbcc05e9f68e1f1dd9bb08b68d7e`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `0ef4225c0643ec43199f5e7232773e579f77be8be5f52537db68d5650858f79b` |
+| `assets/index-hG9P1S62.js` | 642,413 B | `48034c39e2aa71a40ea55ccd9f697d97f226ced5d4c5ef238ada71bb1219deb9` |
+| `assets/index-BPoSTj0Q.css` | 221,017 B | `6187ff2da173de1393bf57bb56186b5b682437d71477542209fff708e997469a` |
+| `assets/TopicPage-WiRdgpM1.js` | 104,239 B | `a25497f0f73068bdfde97577f0755b2ae4d7386991cd0ba6d6771fadb94e8af3` |
+| `assets/ImproperFractionMixedNumberAnimation-D2K1wYDD.js` | 6,638 B | `9267bbae3c121b3100bd0889e5d9c157df539bd7215bea89016eb7959f493cdc` |
