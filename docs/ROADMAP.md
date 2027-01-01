@@ -40,7 +40,18 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 新增草稿专题 `primary-double-bar-chart`，固定四类水果、甲乙两班各 20 人的假设数据：苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)。使用共享零基线与 0–10 人纵轴、每格 2 人，同类别两柱并排并以图例区分班级；关系 `hᵢⱼ=kfᵢⱼ`。动画四步说明分类、共用坐标、配对柱和比较，示范乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。该组数字不是实际调查数据；不开放编辑、不做总体推断或额外统计分析。参考 [Open University OpenLearn](https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3) 与 [K12 LibreTexts](https://k12.libretexts.org/Bookshelves/Mathematics/Statistics/02%3A_Visualizing_Data_-_Data_Representation/2.03%3A_Bar_Graphs/2.3.02%3A_Double_Bar_Graphs)，仅作图表方法来源，不推断中国教材年级、版本或单元。主题保持 `draft`、`lastReviewed=null`。
 
-本地终检：最终根路径 `VITE_BASE_PATH=/ npm run build` 与 `git diff --check` 通过。`/`、`/assets/index-DWTj06L7.js`、`/assets/index-C16aG2Q8.css` 均 HTTP 200，大小与 SHA-256 逐字节匹配 `dist`：HTML 628 B / `5d4566f801457bd388c22d28361ca1c70a186d2015934bdacd27fc9daf213343`，JS 638,281 B / `79447d5655bae3a819b53184860241f95239893512584a433a436bb39e2b0f41`，CSS 217,666 B / `093d9c6dfb8c10aafcb000025971aff2a9f5da957aa0f24d23ef8bfb4a675bcf`；独立根页检查没有 console/page error。最终专题 Playwright **3/3**。先前预览 0/3 的根因是 `/MathPhysics-3D/` base 使根路径 JS/CSS 404；修正后中间一轮 1/3，另外两项暴露教材元数据未按登记值显示和键盘横移缺口，修复后的最终专项为 3/3。此前全量 Vitest **451 个文件、2,845/2,845** 是这些最终 UI 修复之前的结果，本批未重跑；当前 Production、双域及归档结果待补录。
+本地终检：最终根路径 `VITE_BASE_PATH=/ npm run build` 与 `git diff --check` 通过。`/`、`/assets/index-DWTj06L7.js`、`/assets/index-C16aG2Q8.css` 均 HTTP 200，大小与 SHA-256 逐字节匹配 `dist`：HTML 628 B / `5d4566f801457bd388c22d28361ca1c70a186d2015934bdacd27fc9daf213343`，JS 638,281 B / `79447d5655bae3a819b53184860241f95239893512584a433a436bb39e2b0f41`，CSS 217,666 B / `093d9c6dfb8c10aafcb000025971aff2a9f5da957aa0f24d23ef8bfb4a675bcf`；独立根页检查没有 console/page error。最终专题 Playwright **3/3**。先前预览 0/3 的根因是 `/MathPhysics-3D/` base 使根路径 JS/CSS 404；修正后中间一轮 1/3，另外两项暴露教材元数据未按登记值显示和键盘横移缺口，修复后的最终专项为 3/3。此前全量 Vitest **451 个文件、2,845/2,845** 是这些最终 UI 修复之前的结果，本批未重跑。
+
+**Production 与双域验收**：源码提交 `a6facf2bad8da4a846db788841f157868a33214d` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `9d7f43f5-4e78-4774-8d70-b4c6388fb314`，来源提交 `a6facf2`，部署别名为 [9d7f43f5.mathphysics-3d.pages.dev](https://9d7f43f5.mathphysics-3d.pages.dev)。[正式域](https://mathphysics-3d.pages.dev/#/topic/primary-double-bar-chart)与[部署别名](https://9d7f43f5.mathphysics-3d.pages.dev/#/topic/primary-double-bar-chart)专题 Chromium 各 **3/3**；独立检查两域均无 `console.error`、`pageerror` 或 HTTP 错误。当前 `dist` 的 **313** 个文件在两域各 **313/313**、合计 **626/626** 次 GET 均 HTTP 200，响应内容逐字节及 SHA-256 匹配本地构建。
+
+**归档**：ZIP `/workspace/mathphysics-fraction-next/dist-primary-double-bar-chart.zip` 仅含 **313** 个 `dist` 文件，未压缩 **5,728,229 B**、ZIP 文件 **2,319,379 B**；逐文件与 `dist` 字节一致，SHA-256 `9bd268ed539b78dead5ea85389556ce50ac3aff94fe385649747cfe2c725b06b`。ZIP 仅作归档；Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `5d4566f801457bd388c22d28361ca1c70a186d2015934bdacd27fc9daf213343` |
+| `assets/index-DWTj06L7.js` | 638,281 B | `79447d5655bae3a819b53184860241f95239893512584a433a436bb39e2b0f41` |
+| `assets/index-C16aG2Q8.css` | 217,666 B | `093d9c6dfb8c10aafcb000025971aff2a9f5da957aa0f24d23ef8bfb4a675bcf` |
+| `assets/PrimaryDoubleBarChartAnimation-BQbN_OnJ.js` | 5,596 B | `21263ffca4aeae49035a4649bcdc066fb31b848abf63c73eb0f9dd76bf4236e9` |
 
 ## 小学数学：分数约分为最简分数（2027-01-01）
 
