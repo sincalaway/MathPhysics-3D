@@ -16,6 +16,24 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：分数约分为最简分数（2027-01-01）
+
+新增草稿专题 `primary-fraction-simplification`，仅处理整数正真分数 `0<a<b`。令 `g=gcd(a,b)`，分子与分母同时除以 g 得到等值分数；约分后验证 `gcd=1`。若 `g=1`，原分数保持不变并判为已最简。默认示例 `10/15=(10÷5)/(15÷5)=2/3`，再检验 `gcd(2,3)=1`；另演示 `12/18→2/3`、`2/3` 与 `19/20` 保持不变。动画演示控件限定分母 2–20、分子 1 到 `b−1`，不作为数学定义域；不覆盖零分子、假分数、带分数或其他分数运算。规则与示例参考 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)，只核对数学内容，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画组件、主题与覆盖登记定向 Vitest **59/59**；完整 Vitest **445 个测试文件、2,786/2,786**。严格 TypeScript、**228** 条主题索引和 `git diff --check` 通过；使用 `VITE_BASE_PATH=/ npm run build` 生成根路径 Production 构建，本地专题 Chromium **4/4**。全站根路径 Production 预览 Playwright **957/964**，7 项范围外失败为课程目录窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 溢出各 1 项；全站 E2E 不记为通过。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+Production 双域验收：源码提交 `de722ec94ac88ef8ff539673e9ee7ac3ad26633b` 已推送并核对公开仓库 [`sincalaway/MathPhysics-3D`](https://github.com/sincalaway/MathPhysics-3D) 的 `main`。Cloudflare Pages `mathphysics-3d` 最终部署 `93dc85d2-c51c-4e14-877b-b70ae6b69847` 为 **Production/main**、来源 `de722ec`，部署别名为 [93dc85d2.mathphysics-3d.pages.dev](https://93dc85d2.mathphysics-3d.pages.dev)；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-simplification)与部署别名专题页 Chromium 各 **4/4**。首轮线上核验发现默认子路径资源 URL 与根目录部署不匹配，已通过 `VITE_BASE_PATH=/` 重建并重新发布；此处列出修正后的最终部署。两域全部 **310** 个 `dist` 文件共 **620/620** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地 Production 构建。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-simplification.zip` 含 **310** 个文件、未压缩 **5,687,593 B**、压缩后 **2,287,795 B**，逐文件匹配本地根路径 `dist`；SHA-256 `43f823b125b9ce5ef24c6bb59d70ada664846b09e04bd26e77d166cf2c454ebf`。实际 Production 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `2e4dc5d9e569673fdd8a3de488ff53b5464fcad2852fb586723191a7561b4f64` |
+| `assets/index-BvCk9-9B.js` | 634,047 B | `9c285888732f8087b098820296ef5cdd36314c70e3d096dcb570da885e5525ee` |
+| `assets/index-uyGl485l.css` | 215,039 B | `90ab5df6a172c130c02f2ae8d0487f50a939e33fc153a7e2d250df5d5e2d041a` |
+| `assets/TopicPage-CcpdVmm5.js` | 101,596 B | `165a092ac2ab82e71ba2860e2ec075d8d53bcafdbb98c65e4eb37273d62b0393` |
+| `assets/FractionSimplificationAnimation-1P2VyElm.js` | 5,478 B | `55df492c78dc7174f36bfd690ccc96c236c5809ac07fe8b99de513e48682ad38` |
+
 ## 小学数学：梯形面积：两底之和乘高的一半（2026-12-31）
 
 新增草稿专题 `primary-trapezoid-area`，只讨论两条平行底边 `a、b` 和两底间垂直高 `h`，以 `S=½(a+b)h` 求面积。沿对角线拆成以两底为底且高度均为 h 的三角形，先显示 `½ah+½bh` 再合并公式；动画参数范围为 `a=3–7、b=8–12、h=2–6 cm`，默认 `4、8、3 cm` 得 `18 cm²`，练习 `3、8、3 cm` 得 `16.5 cm²`。示例令 `a<b` 仅为标注便利，交换底边不改变公式；斜边不是高。本批不含周长、复合图形或不规则图形。数学方法参考 [OpenStax Prealgebra 2e §9.4](https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids)，不据此推定中国年级或教材映射；主题保持 `draft`、`lastReviewed=null`。

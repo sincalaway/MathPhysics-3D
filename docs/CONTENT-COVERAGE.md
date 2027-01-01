@@ -31,7 +31,19 @@ Production 双域验收：源码提交 `027b2ed31ba36cd576d469a9bfbf9831f3d5ca63
 
 仅处理整数正真分数 `a/b`，满足 `0<a<b`。令 `g=gcd(a,b)`，把分子和分母同时除以这个正整数：`a/b=(a÷g)/(b÷g)`；同除一个因数保持分数值不变，随后检验约分结果的最大公因数为 1。若 `g=1`，原分数已经最简并保持不变。默认 `10/15=(10÷5)/(15÷5)=2/3`，再验 `gcd(2,3)=1`；另示 `12/18=2/3`、`2/3` 已最简，以及练习中的 `19/20` 已最简。动画输入仅取 `b=2..20`、`a=1..b−1`，是有限的演示控件范围，不是规则的完整定义域；不涉及零分子、假分数、带分数或其他分数运算。规则与示例参照 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)，仅用于数学定义核对，不推断中国教材年级或版本。专题保持 `draft`、`lastReviewed=null`。
 
-本地验收：约分模型、动画组件、主题列表与覆盖登记定向 Vitest **59/59**；完整 Vitest **445 个测试文件、2,786/2,786**。严格 TypeScript、**228** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题根路径 Production 预览 Chromium **4/4**。全站根路径 Production 预览 Playwright **957/964**，7 项范围外失败：课程目录窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 溢出各 1 项；全站 E2E 不记为通过。`dist` 共 **310** 个文件、**5,688,523 B**；专属懒加载动画块 `assets/FractionSimplificationAnimation-B7fIvyk3.js` **5,478 B**，SHA-256 `0a02c57c056837b877a06f97abff5d6b036759f3fecfd0701a070f4e3d6c6d91`；`index.html` **658 B**，SHA-256 `3c159ddc7cd78a2f592f4ba57cab3363ac0796e0619e7e4eafac5909cfca8a92`。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+本地验收：约分模型、动画组件、主题列表与覆盖登记定向 Vitest **59/59**；完整 Vitest **445 个测试文件、2,786/2,786**。严格 TypeScript、**228** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/ npm run build` 根路径 Production 构建通过；本地专题 Chromium **4/4**，双域线上专题 Chromium 各 **4/4**。全站根路径 Production 预览 Playwright **957/964**，7 项范围外失败：课程目录窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 溢出各 1 项；全站 E2E 不记为通过。最终 `dist` 共 **310** 个文件、**5,687,593 B**；动画块 `assets/FractionSimplificationAnimation-1P2VyElm.js` **5,478 B**、SHA-256 `55df492c78dc7174f36bfd690ccc96c236c5809ac07fe8b99de513e48682ad38`；`index.html` **628 B**、SHA-256 `2e4dc5d9e569673fdd8a3de488ff53b5464fcad2852fb586723191a7561b4f64`。保留既有 Zod 注释提示和约 **891.51 kB** Cuboid 分块警告。
+
+Production 双域验收：源码提交 `de722ec94ac88ef8ff539673e9ee7ac3ad26633b` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 最终部署 `93dc85d2-c51c-4e14-877b-b70ae6b69847` 为 **Production/main**，来源 `de722ec`，部署别名 [93dc85d2.mathphysics-3d.pages.dev](https://93dc85d2.mathphysics-3d.pages.dev)；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-simplification)与[部署别名专题页](https://93dc85d2.mathphysics-3d.pages.dev/#/topic/primary-fraction-simplification) Chromium 各 **4/4**。首轮核验发现默认子路径资源 URL 与根目录部署不匹配，已使用 `VITE_BASE_PATH=/` 重建并重新发布；以下为修正后的最终部署。两域全部 **310** 个 `dist` 文件共 **620/620** 次 GET 均 HTTP 200，响应字节数及 SHA-256 逐项匹配本地构建。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-simplification.zip` 含 **310** 个文件、未压缩 **5,687,593 B**、压缩后 **2,287,795 B**，逐文件匹配本地 `dist`；SHA-256 `43f823b125b9ce5ef24c6bb59d70ada664846b09e04bd26e77d166cf2c454ebf`。ZIP 仅作归档，Cloudflare 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `2e4dc5d9e569673fdd8a3de488ff53b5464fcad2852fb586723191a7561b4f64` |
+| `assets/index-BvCk9-9B.js` | 634,047 B | `9c285888732f8087b098820296ef5cdd36314c70e3d096dcb570da885e5525ee` |
+| `assets/index-uyGl485l.css` | 215,039 B | `90ab5df6a172c130c02f2ae8d0487f50a939e33fc153a7e2d250df5d5e2d041a` |
+| `assets/TopicPage-CcpdVmm5.js` | 101,596 B | `165a092ac2ab82e71ba2860e2ec075d8d53bcafdbb98c65e4eb37273d62b0393` |
+| `assets/FractionSimplificationAnimation-1P2VyElm.js` | 5,478 B | `55df492c78dc7174f36bfd690ccc96c236c5809ac07fe8b99de513e48682ad38` |
 
 ## 小学数学：异分母分数加法：先通分再合并相同份数（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
