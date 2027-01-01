@@ -4,6 +4,8 @@
 
 本地验收：模型、动画、主题注册及覆盖测试 **43/43**；完整 Vitest **423 个测试文件、2,555/2,555**；新专题根路径 Chromium **2/2**。根路径 Production 构建通过，运行时索引 **217** 项、小学数学 **33** 项。全站 Chromium 首轮 **919/925**；三个既有页面规格单 worker 隔离复测 **29/36**，仍有 7 项既有窄屏/导航回归失败（320px 首页、目录/键盘焦点、混联电路公式与阶段七溢出），不涉及本专题交互。`dist` 共 **299** 个文件、**5,558,280 B**；专题动画 chunk `DecimalIntegerMultiplicationThousandthsAnimation-BOcykIOU.js` **11,131 B**，SHA-256 `ac5fbd408ec4eb6de86b04d74c98173a973f61336e3406112120530fd115d3a9`。
 
+Production 与归档：源码提交 `3d9a6d923864a15527a0fc59bddc96cf7c82193` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `edc3069c-245a-4d9b-b68e-ddcbe5af77b8`，来源提交 `3d9a6d9`，别名为 [edc3069c.mathphysics-3d.pages.dev](https://edc3069c.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名专题 Chromium 各 **2/2**；两域全部 **299** 个 `dist` 文件共 **598/598** 次 GET 均为 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。归档 `/workspace/MathPhysics-3D/dist-primary-decimal-multiplication-thousandths.zip` 仅含 `dist` 内 **299** 个文件，未压缩 **5,558,280 B**、压缩后 **2,249,382 B**，SHA-256 `9380079af7693b238d8cdde661ea8800e3cd474fac5b4e1b3180ba276093bc32`。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 
 新增独立草稿专题 `primary-decimal-addition-thousandths`，仅处理两个 `1.000–9.999` 固定三位小数的相加。将加数转成整数千分之一份数 `N_A=1000A`、`N_B=1000B`，计算 `A+B=(N_A+N_B)/1000`，从千分位向左逐列传递进位并保留三位小数。默认 `5.997+2.006=8.003`，进至十位示例 `1.999+8.001=10.000`，和范围 `2.000–19.998`；不含负数输入、混合精度、更高精度或其他运算，既有百分位加法专题范围不变。小数点对齐与按整数逐列计算参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是方法扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。

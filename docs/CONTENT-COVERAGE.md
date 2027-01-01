@@ -7,6 +7,8 @@
 
 覆盖验收：模型、动画、主题清单与覆盖记录定向 Vitest **43/43**；完整 Vitest **423 个测试文件、2,555/2,555**；新专题根路径 Chromium **2/2**。本批后运行时主题总数为 **217**，其中小学数学 **33**。全站 Chromium 首轮 **919/925**；相关三个既有页面规格单 worker 隔离复测 **29/36**，仍有 7 项既有 320px 页面/目录、键盘焦点与窄屏公式检查失败，不涉及新专题。
 
+线上验收：源码提交 `3d9a6d923864a15527a0fc59bddc96cf7c82193` 已推送至公开 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `edc3069c-245a-4d9b-b68e-ddcbe5af77b8`，来源 `3d9a6d9`；正式域与[部署别名专题页](https://edc3069c.mathphysics-3d.pages.dev/#/topic/primary-decimal-times-integer-thousandths)交互各 **2/2**。两域各 **299** 个 `dist` 文件共 **598/598** 次 GET 均为 HTTP 200，大小与 SHA-256 逐项匹配本地构建。归档：`/workspace/MathPhysics-3D/dist-primary-decimal-multiplication-thousandths.zip`，仅含 **299** 个构建文件，未压缩 **5,558,280 B**、压缩后 **2,249,382 B**，SHA-256 `9380079af7693b238d8cdde661ea8800e3cd474fac5b4e1b3180ba276093bc32`。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
