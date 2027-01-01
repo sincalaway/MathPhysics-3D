@@ -5,6 +5,11 @@
 
 **Production 与线上验收**：公开 `main` 源码提交 `3da169a3c14ba2194ec40a053228769db4adee0a` 已推送并核对。Cloudflare Pages `mathphysics-3d` Production/main 部署 `7122b7c9-61af-424c-a195-ba3734683a62`，来源 `3da169a`；[正式域](https://mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)与[部署别名](https://7122b7c9.mathphysics-3d.pages.dev/#/topic/primary-trapezoid-area)专题 Chromium 各 **3/3**。两域全部 **303** 个 `dist` 文件共 **606/606** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配本地。专属动画 `TrapezoidAreaAnimation-Bnlg-phm.js` 为 **5,301 B**，SHA-256 `bcaf8d76802a23d08931d2eb11ec9c84b936f6ce7eabb288b718e6f3de86b795`；ZIP 与其他关键资源哈希见 `ROADMAP.md`。
 
+## 小学数学：异分母分数大小比较：先通分再比较
+新增 `fraction-comparison-different-denominators-2d` 专属懒加载 SVG 三阶段讲解：先列出两组分母倍数并确定最小公倍数，再显示两个分数的等值通分与乘数，最后只比较通分后的分子并显示 `<`、`=` 或 `>`。两条分数条表示同一个整体，默认由 `2/3` 与 `3/5` 得到 `10/15>9/15`。SVG 替代文本在第一步包含两组倍数和最小公倍数，在第二步包含最小公分母、两个乘数与等值分数；live region 同步播报当前步骤数值。舞台可聚焦，窄屏可用左右方向键横向查看；参数非法时不显示结果。范围不含零分数、其他比较方法或其他运算；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：动画无障碍测试通过；模型、动画、课程登记与覆盖定向 Vitest **78/78**，当前工作树完整 Vitest **449 个测试文件、2,838/2,838**，根路径 Production 构建均通过。新专题 Chromium **4/4**，此前失败的两项在单独复测中 **2/2**；索引 **230** 项，严格 TypeScript 与 `git diff --check` 通过。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 新增 `decimal-addition-thousandths-2d` 独立懒加载 SVG：先对齐小数点并说明整数千分之一份数，再依次从千分位、百分位、十分位、个位向左计算，显示各列结果和进位箭头；个位满十时可见进到十位。默认 `5.997+2.006=8.003`，参数可更新为 `1.999+8.001=10.000`；和固定保留三位小数。只接受两个 1.000–9.999 固定三位小数示例范围，不涉及负数输入、混合精度、更高精度或其他运算；页面保留独立三题练习和专题深链，320px 窄屏无页面横向溢出。专题保持 `draft`、`lastReviewed=null`。
 

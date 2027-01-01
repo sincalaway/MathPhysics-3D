@@ -27,6 +27,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "分数的意义与同分母比较 数与运算 · 分数 三至四年级（常见编排参考） 把同一个整体平均分成相同份数后，取的份数越多，分数就越大。 \\frac{a}{n}\\gtrless\\frac{b}{n}\\quad(n>0) math 义务教育数学课程标准（2022年版）；具体教材版本待核对 a、b 取出的份数（分子） n 平均分成的份数（分母） 数与代数 数的认识 分数"
   },
   {
+    "id": "primary-fraction-comparison-different-denominators",
+    "title": "异分母分数大小比较：先通分再比较",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数大小比较",
+    "formulaLatex": "\\frac{a}{b}\\diamond\\frac{c}{d}\\Longleftrightarrow\\frac{a(L/b)}{L}\\diamond\\frac{c(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d),\\quad\\diamond\\in\\{<,=,>\\}",
+    "summary": "对同一个整体的两个正真分数，先用分母的最小公倍数通分，再比较通分后的分子；只演示这一种比较方法，不扩展到排序或其他运算。",
+    "animationType": "fraction-comparison-different-denominators-2d",
+    "searchText": "异分母分数大小比较：先通分再比较 数与运算 · 分数大小比较 小学数学主题参考；具体年级与教材版本待核 对同一个整体的两个正真分数，先用分母的最小公倍数通分，再比较通分后的分子；只演示这一种比较方法，不扩展到排序或其他运算。 \\frac{a}{b}\\diamond\\frac{c}{d}\\Longleftrightarrow\\frac{a(L/b)}{L}\\diamond\\frac{c(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d),\\quad\\diamond\\in\\{<,=,>\\} math 仅参考 California Mathematics Content Standard 4.NF.2 概念范围；不表示与中国年级、教材版本或课次对应。 a、c 两个分数取出的份数（分子） b、d 两个分数的等分份数（分母） L 两个分母的最小公倍数 数与代数 数的认识 分数大小比较"
+  },
+  {
     "id": "primary-fraction-addition-same-denominator",
     "title": "同分母分数加法：合并相同大小的份数",
     "subject": "math",

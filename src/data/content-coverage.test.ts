@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(229);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(44);
+    expect(topics).toHaveLength(230);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(45);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -622,6 +622,24 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('3/4−1/3=9/12−4/12=5/12');
     expect(cells[5]).toContain('不约分');
+  });
+
+  it('异分母分数大小比较专题只用最小公分母通分法且登记文档示例', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-comparison-different-denominators');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '异分母分数大小比较：先通分再比较', animationType: 'fraction-comparison-different-denominators-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('\\operatorname{lcm}(b,d)');
+    expect(topic?.conditions.join(' ')).toContain('1≤a<b、1≤c<d');
+    expect(topic?.conditions.join(' ')).toContain('不采用其他比较方法');
+    expect(topic?.sources.some((source) => source.url === 'https://www2.cde.ca.gov/cacs/id/web/377')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([{ id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' }]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-comparison-different-denominators` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('L=lcm(b,d)');
+    expect(cells[5]).toContain('2/3>3/5');
+    expect(cells[5]).toContain('不含零分数');
   });
 
   it('同分母分数减法专题在登记表与主汇总表中保持 a≤b 且结果非负', () => {

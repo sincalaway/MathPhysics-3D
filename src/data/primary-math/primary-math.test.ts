@@ -17,10 +17,11 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十四条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十五条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
+      'primary-fraction-comparison-different-denominators',
       'primary-fraction-addition-same-denominator',
       'primary-fraction-subtraction-same-denominator',
       'primary-equivalent-fractions',
@@ -64,13 +65,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(44);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(44);
+    expect(primaryMathTopics).toHaveLength(45);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(45);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
+      const expectedSource = topic.id === 'primary-fraction-comparison-different-denominators'
+        ? 'https://www2.cde.ca.gov/cacs/id/web/377'
+        : ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
         : topic.id === 'primary-equivalent-fractions'
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
@@ -234,6 +237,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(answers).toEqual({
       'primary-number-composition': '1',
       'primary-fraction-comparison': '7/8',
+      'primary-fraction-comparison-different-denominators': '>',
       'primary-rectangle-area': '21',
       'cuboid-volume': '24',
       'primary-triangle-area': '20',

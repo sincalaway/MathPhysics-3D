@@ -11,6 +11,13 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个 `dist` 文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。ZIP 逐文件匹配本地 `dist`；实际 Production 上传的是根路径 `dist`。
 
+## 小学数学：异分母分数大小比较：先通分再比较（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-fraction-comparison-different-denominators` | 异分母分数大小比较：先通分再比较 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理同一个整体的两个正真分数 `a/b`、`c/d`，其中 `2≤b,d≤10`、`b≠d`、`1≤a<b`、`1≤c<d`。取 `L=lcm(b,d)`，分别写成 `a×(L/b)/L` 和 `c×(L/d)/L`，再比较通分后的分子并记录 `<`、`=` 或 `>`。默认 `2/3>3/5`，通分为 `10/15>9/15`；示例还覆盖小于与等于。明确排除零分数、假分数、带分数、其他比较方法、排序及加减乘除。概念与比较符号参考 [California Department of Education 4.NF.2](https://www2.cde.ca.gov/cacs/id/web/377)；[OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators) 仅用于核对通分步骤。来源不用于推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
+
 ## 小学数学：分数乘法——用矩形面积模型理解分数相乘（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1979,13 +1986,14 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **229**，其中小学数学 **44** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **230**，其中小学数学 **45** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
 | `uniform-motion` | 路程、速度与时间：匀速直线运动 | 小学数学主题参考；年级、教材版本待核 | `s=vt`；`v=s/t`（`t>0`）；`t=s/v`（`v>0`） | 草稿 | 同方向匀速直线模型；m/s、s、m 同单位示例；三道分别求路程、速度、时间的练习；原工程演示迁入小学数学，动画限恒速、不含变速/转弯 |
 | `primary-number-composition` | 20 以内数的组成：十和个位 | 小学数学主题参考；具体年级与教材版本待核 | `n=10t+u`，`t=floor(n/10)`，`u=n−10t`，`0≤n≤20` | 草稿 | 独立懒加载 SVG；0–20 整数按完整的十与剩下的个位表示并可互相转换；例 `14=10×1+4`、`20=10×2+0`；3 道练习；不涉及其他拆分方法、加减策略或应用题 |
 | `primary-fraction-comparison` | 分数的意义与同分母比较 | 三至四年级常见编排参考 | 同整体、同分母时比较分子 | 草稿 | 8 等分条形图；1 道可提交练习 |
+| `primary-fraction-comparison-different-denominators` | 异分母分数大小比较：先通分再比较 | 小学数学主题参考；具体年级与教材版本待核 | `a/b ⋄ c/d ⇔ a(L/b)/L ⋄ c(L/d)/L`，`L=lcm(b,d)`（`b,d=2..10`、`b≠d`、`1≤a<b`、`1≤c<d`） | 草稿 | 专属懒加载 SVG 三阶段讲解；默认 `2/3>3/5`，通分为 `10/15>9/15`；只用最小公分母比较；不含零分数、其他比较方法、排序或其他运算 |
 | `primary-fraction-addition-same-denominator` | 同分母分数加法：合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/n+b/n=(a+b)/n`（`n=2..12`、`a+b≤n`） | 草稿 | 专属懒加载 SVG；默认 `3/8+2/8=5/8`，按不约分格式作答；`a+b=n` 保留 `n/n`；不含异分母、约分或大于一整体 |
 | `primary-fraction-addition-different-denominators` | 异分母分数加法：先通分再合并相同份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/b+c/d=[a(L/b)+c(L/d)]/L`，`L=lcm(b,d)`（`b,d=2..10`、`b≠d`、`0≤a<b`、`0≤c<d`、和≤1） | 草稿 | 独立懒加载 SVG；默认 `1/3+1/4=7/12`，先求最小公分母、通分成等值分数再加分子；保留公分母、不约分；不含减法、乘除或超过一个整体 |
 | `primary-fraction-subtraction-same-denominator` | 同分母分数减法：从相同大小的份数中取走 | 小学数学主题参考；具体年级与教材版本待核 | `b/n−a/n=(b−a)/n`（`n=2..12`、`0≤a≤b≤n`） | 草稿 | 专属懒加载 SVG；默认 `7/8−2/8=5/8`，以 n 等分条表示从 b 份中拿走 a 份、留下 b−a 份；结果保留同分母原始形式；不含异分母、负结果或约分 |

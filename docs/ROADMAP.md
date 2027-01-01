@@ -16,6 +16,12 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：异分母分数大小比较：先通分再比较（2027-01-01）
+
+新增草稿专题 `primary-fraction-comparison-different-denominators`，范围只含同一个整体的两个正真分数 `a/b`、`c/d`，交互分母 `2≤b,d≤10` 且 `b≠d`，`1≤a<b`、`1≤c<d`。先求 `L=lcm(b,d)`，分别通分为 `[a×(L/b)]/L` 与 `[c×(L/d)]/L`，再比较通分后的分子并给出 `<`、`=` 或 `>`；默认 `2/3>3/5`，通分为 `10/15>9/15`。只演示通分法，不含零分数、假分数、带分数、其他比较方法、排序或其他运算。California Department of Education [4.NF.2](https://www2.cde.ca.gov/cacs/id/web/377) 作为分数比较与公分母方法的概念参考；[OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators) 仅核对通分步骤，不据此推断中国教材年级、版本或课次。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画无障碍、课程登记与覆盖定向 Vitest **78/78**（4 个文件）；当前工作树完整 Vitest **449 个测试文件、2,838/2,838** 通过。主题索引生成与检查均为 **230** 项，严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/ npm run build` 通过。根路径 Production 预览专题 Chromium **4/4** 通过；此前定位器失败的两项随后单独复测 **2/2**。本批验证针对新专题，不是全站 E2E。构建保留既有 Zod 第三方注释提示与约 **891.51 kB** Cuboid 分块警告。
+
 ## 小学数学：分数约分为最简分数（2027-01-01）
 
 新增草稿专题 `primary-fraction-simplification`，仅处理整数正真分数 `0<a<b`。令 `g=gcd(a,b)`，分子与分母同时除以 g 得到等值分数；约分后验证 `gcd=1`。若 `g=1`，原分数保持不变并判为已最简。默认示例 `10/15=(10÷5)/(15÷5)=2/3`，再检验 `gcd(2,3)=1`；另演示 `12/18→2/3`、`2/3` 与 `19/20` 保持不变。动画演示控件限定分母 2–20、分子 1 到 `b−1`，不作为数学定义域；不覆盖零分子、假分数、带分数或其他分数运算。规则与示例参考 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)，只核对数学内容，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
