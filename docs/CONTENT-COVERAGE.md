@@ -2389,3 +2389,15 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 
 线上发布与归档：源码提交 `3d4720c225aa29581d68696295e4c92654f03878` 已推送公开 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages `mathphysics-3d` 部署 `27548f1e-a84e-43bf-993b-60da9f096b1c` 为 Production/main、来源 `3d4720c`。正式主题页与[本次部署别名](https://27548f1e.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-same-denominator) Chromium 各 **4/4**；正式域和部署别名的 304 个 `dist` 文件各自均为 HTTP 200，响应大小和 SHA-256 与本地完全一致，共 **608/608** 次一致。ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-same-denominator.zip` 含 **304** 个文件、未压缩 **5,614,427 B**、压缩后 **2,267,366 B**，SHA-256 `cfa64d18986ecbd732201ddcdb5dacc299f3cba269cd228689f691c3e9a646ad`。全站根路径 Production preview Playwright 仍记录为 **934/941**，7 项范围外溢出失败隔离复现 **7/7**，不记为全站通过。
+
+
+## 小学数学：20 以内数的组成：十和个位（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-number-composition` | 20 以内数的组成：十和个位 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理 `0≤n≤20` 整数的完整十与剩余个位：`t=floor(n/10)`、`u=n−10t`、`n=10t+u`，并支持互相转换；20 只表示为 2 个十和 0 个一。动画以整体数、十格条和个位块分步讲解；不含其他拆分方法、加减策略或应用题。主题仍为草稿，年级、教材映射与学科审核待核。
+
+本地验收：模型 Vitest **37/37**、动画与集成定向测试 **51/51**、覆盖与搜索定向测试 **36/36**；完整 Vitest **436 文件、2,668/2,668**，严格 TypeScript、223 条主题索引检查、根路径 Production 构建通过，专题浏览器 **3/3**。全站根路径 Production preview E2E **938/944**，6 项未改动的其他范围失败（课程导航窄屏 4 项、混联电路公式 1 项、阶段七首页 1 项），全站不记为通过。
+
+线上发布与归档：源码提交 `96f5b831153358fcd829d5c137a7427366a8755c` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `53de59ef-3685-4d22-8adb-9f717aef68b2`，来源 `96f5b83`。正式域与[部署别名](https://53de59ef.mathphysics-3d.pages.dev/#/topic/primary-number-composition)专题 Chromium 各 **3/3**；两域全部 **305** 个 `dist` 文件共 **610/610** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配。ZIP `/workspace/MathPhysics-3D/dist-primary-number-composition.zip` 含 **305** 个文件、未压缩 **5,622,845 B**、压缩后 **2,270,426 B**，SHA-256 `43de8681c45b4cd761ea520cf7e7971e0914122e3f2ebb33b5bd0d822ac543b4`；关键资源哈希见 `ROADMAP.md`。

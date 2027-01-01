@@ -2815,3 +2815,24 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `assets/index-BynIEp3U.js` | 625,899 B | `425fa999212465a892f0c5bc4cb0efbe073d6f392389b6f37429ba9ea54cf38f` |
 | `assets/index-CQUuEXDH.css` | 208,597 B | `980b5e4c44cbd220463e0673cd20ba474b1ce54df0d9dd3cf7c94168a9f277d3` |
 | `assets/FractionAdditionSameDenominatorAnimation-C4SccgkB.js` | 4,521 B | `383be50a4cb0db82898c20d92c3673d333273f23b521663b6157897bf51d4264` |
+
+
+## 小学数学：20 以内数的组成：十和个位（2027-01-01）
+
+新增独立草稿专题 `primary-number-composition`，仅处理整数 `0≤n≤20` 的十位和个位表示：`t=floor(n/10)`、`u=n−10t`、`n=10t+u`，并可由十和个位合成整体数；20 表示 2 个十和 0 个一。三步懒加载 SVG 展示整体数、十格条与个位块。本专题不涉及其他拆分方法、加减策略或应用题。
+
+本地验收：专题模型 Vitest **37/37**、动画及集成定向测试 **51/51**、覆盖文档与搜索定向测试 **36/36**；完整 Vitest **436 个文件、2,668/2,668**。严格 TypeScript、**223** 条主题索引检查、`VITE_BASE_PATH=/` 根路径 Production 构建通过；专题浏览器测试 **3/3**。全站根路径 Production preview E2E **938/944**；6 项失败均在未改动范围（课程导航 320px 溢出 4 项、混联电路公式 1 项、阶段七首页 1 项），本专题全站运行专项仍 **3/3**，因此全站 E2E 不记为通过。`dist` 共 **305** 个文件、**5,622,845 B**。
+
+Production 与归档：源码提交 `96f5b831153358fcd829d5c137a7427366a8755c` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `53de59ef-3685-4d22-8adb-9f717aef68b2` 为 Production/main、来源提交 `96f5b83`，别名为 [53de59ef.mathphysics-3d.pages.dev](https://53de59ef.mathphysics-3d.pages.dev)。正式域与部署别名专题 Chromium 各 **3/3**，覆盖首页入口与草稿标记、分步拆分和 0/20 边界、320px 练习无横向溢出；页面错误和失败请求均为 **0**。两域全部 305 个 `dist` 文件共 **610/610** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/MathPhysics-3D/dist-primary-number-composition.zip` 仅含 **305** 个 `dist` 文件，未压缩 **5,622,845 B**、压缩后 **2,270,426 B**，SHA-256 `43de8681c45b4cd761ea520cf7e7971e0914122e3f2ebb33b5bd0d822ac543b4`。
+
+关键资源（本地 `dist` 与两线上域逐字节一致）：
+
+| 文件 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `44c5bddf43fca62e0ede25bb3badd9e332f1ea3e841d438fac867587506c345c` |
+| `assets/index-DYbKZXDd.js` | 627,206 B | `6955e8bda676adc072ac63add65fa11a81a62211abdbe8509a14b03d1ee58850` |
+| `assets/index-CQUuEXDH.css` | 208,597 B | `980b5e4c44cbd220463e0673cd20ba474b1ce54df0d9dd3cf7c94168a9f277d3` |
+| `assets/TopicPage-CnGJcrNK.js` | 97,781 B | `5104c4b28c0b7bec31fb83aedb09fcfbec62d6be3ef2640f7dc056d2a4f169af` |
+| `assets/PrimaryNumberCompositionAnimation-RB7fgBD_.js` | 4,019 B | `bbb99325e43eb0b0ec444de51b1f7a31ed7e135af805c30f1c9fdd638af0d419` |
