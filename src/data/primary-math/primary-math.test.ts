@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十一条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十二条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -25,6 +25,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-subtraction-same-denominator',
       'primary-equivalent-fractions',
       'primary-fraction-addition-different-denominators',
+      'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
       'cuboid-volume',
       'primary-triangle-area',
@@ -61,13 +62,13 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(41);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(41);
+    expect(primaryMathTopics).toHaveLength(42);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(42);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-fraction-addition-different-denominators'
+      const expectedSource = ['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-different-denominators'].includes(topic.id)
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
         : topic.id === 'primary-equivalent-fractions'
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
@@ -116,6 +117,27 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['5/8', '0/8', '7/12']);
     expect(topic?.relatedTopics).toEqual(['primary-fraction-comparison', 'primary-fraction-addition-same-denominator']);
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators')).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('异分母分数减法先通分后相减，只显示非负且未约分结果', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-fraction-subtraction-different-denominators');
+    expect(topic).toMatchObject({
+      title: '异分母分数减法：先通分再相减',
+      animationType: 'fraction-subtraction-different-denominators-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('lcm');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['numeratorA', 'denominatorA', 'numeratorB', 'denominatorB']);
+    expect(topic?.conditions.join(' ')).toContain('b、d 为 2–10 的不同整数');
+    expect(topic?.conditions.join(' ')).toContain('第一分数不小于第二分数');
+    expect(topic?.conditions.join(' ')).toContain('不生成负差');
+    expect(topic?.conditions.join(' ')).toContain('不约分');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['5/12', '3/6', '0/4']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1/6', '7/12', '3/8']);
+    expect(topic?.relatedTopics).toEqual(['primary-fraction-addition-different-denominators', 'primary-fraction-subtraction-same-denominator', 'primary-equivalent-fractions']);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators')).toBe(true);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
@@ -197,6 +219,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-simple-likelihood': '可能',
       'primary-fraction-addition-same-denominator': '5/8',
       'primary-fraction-addition-different-denominators': '7/12',
+      'primary-fraction-subtraction-different-denominators': '1/6',
       'primary-fraction-subtraction-same-denominator': '5/8',
       'primary-equivalent-fractions': '2/4',
     });

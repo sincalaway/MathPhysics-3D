@@ -14,6 +14,7 @@ import { getJuniorLinearSystemEliminationStep } from '../lib/juniorLinearSystemE
 import { getSameDenominatorFractionAddition } from '../data/primary-math/fraction-addition-same-denominator.model';
 import { getSameDenominatorFractionSubtraction } from '../data/primary-math/fraction-subtraction-same-denominator.model';
 import { getDifferentDenominatorFractionAddition } from '../data/primary-math/fraction-addition-different-denominators.model';
+import { getDifferentDenominatorFractionSubtraction } from '../data/primary-math/fraction-subtraction-different-denominators.model';
 
 const qualityLabels: Record<Quality, string> = { low: '低', medium: '中', high: '高' };
 const explanationAnimationTypes = new Set<string>([
@@ -24,6 +25,7 @@ const explanationAnimationTypes = new Set<string>([
   'fraction-addition-same-denominator-2d',
   'fraction-addition-different-denominators-2d',
   'fraction-subtraction-same-denominator-2d',
+  'fraction-subtraction-different-denominators-2d',
   'primary-number-composition-2d',
   'junior-linear-inequality',
   'probability-from-relative-frequency-2d',
@@ -112,12 +114,19 @@ export function AnimationController({ topic }: { topic: Topic }) {
     ? getSameDenominatorFractionSubtraction(params.a ?? Number.NaN, params.b ?? Number.NaN, params.n ?? Number.NaN)
     : null;
   const fractionSubtractionInvalid = isFractionSubtractionSameDenominator && fractionSubtractionModel === null;
-  const fractionOperationInvalid = fractionAdditionInvalid || fractionAdditionDifferentDenominatorsInvalid || fractionSubtractionInvalid;
+  const isFractionSubtractionDifferentDenominators = topic.animationType === 'fraction-subtraction-different-denominators-2d';
+  const fractionSubtractionDifferentDenominatorsModel = isFractionSubtractionDifferentDenominators
+    ? getDifferentDenominatorFractionSubtraction(params.numeratorA ?? Number.NaN, params.denominatorA ?? Number.NaN, params.numeratorB ?? Number.NaN, params.denominatorB ?? Number.NaN)
+    : null;
+  const fractionSubtractionDifferentDenominatorsInvalid = isFractionSubtractionDifferentDenominators && fractionSubtractionDifferentDenominatorsModel === null;
+  const fractionOperationInvalid = fractionAdditionInvalid || fractionAdditionDifferentDenominatorsInvalid || fractionSubtractionInvalid || fractionSubtractionDifferentDenominatorsInvalid;
   const fractionInvalidMessage = fractionAdditionInvalid
     ? '参数不合法：需要 n 在 2 到 12 之间，a、b 为非负整数，且 a+b≤n。请调整参数后再显示结果。'
     : fractionAdditionDifferentDenominatorsInvalid
       ? '参数不合法：需要两个分母各在 2 到 10 之间且不同、分子为非负整数并小于对应分母，且和不超过 1。请调整参数后再显示结果。'
-      : '参数不合法：需要 n 在 2 到 12 之间，a、b 为非负整数，且 0≤a≤b≤n。请调整参数后再显示结果。';
+      : fractionSubtractionDifferentDenominatorsInvalid
+        ? '参数不合法：需要两个分母各在 2 到 10 之间且不同、分子为非负整数并小于对应分母，且第一分数不小于第二分数。请调整参数后再显示结果。'
+        : '参数不合法：需要 n 在 2 到 12 之间，a、b 为非负整数，且 0≤a≤b≤n。请调整参数后再显示结果。';
   const isDopplerEffect = topic.animationType === 'senior-doppler-effect-2d';
   const isSeniorSquarePyramidSlicingIntegral = topic.animationType === 'senior-square-pyramid-slicing-integral-2d';
   const squarePyramidSlicingStep = isSeniorSquarePyramidSlicingIntegral

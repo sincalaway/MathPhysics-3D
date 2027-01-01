@@ -75,6 +75,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "异分母分数加法：先通分再合并相同份数 数与运算 · 异分母分数加法 小学数学主题参考；具体年级与教材版本待核 两个分数的分母不同，先取分母的最小公倍数 L，把两分数改写成分母为 L 的等值分数；每份大小相同后相加分子，结果保留公分母形式。 \\frac{a}{b}+\\frac{c}{d}=\\frac{a\\times(L/b)+c\\times(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d) math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 第一分数的分子 b 第一分数的分母 c 第二分数的分子 d 第二分数的分母 L 两个分母的最小公倍数 数与运算 分数 异分母分数加法 通分"
   },
   {
+    "id": "primary-fraction-subtraction-different-denominators",
+    "title": "异分母分数减法：先通分再相减",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 异分母分数减法",
+    "formulaLatex": "\\frac{a}{b}-\\frac{c}{d}=\\frac{a(L/b)-c(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d),\\quad \\frac{a}{b}\\ge\\frac{c}{d}",
+    "summary": "两个非负真分数的分母不同，先取最小公分母 L，将两分数改写为同分母等值分数；再相减分子并保留公分母形式。仅显示非负差。",
+    "animationType": "fraction-subtraction-different-denominators-2d",
+    "searchText": "异分母分数减法：先通分再相减 数与运算 · 异分母分数减法 小学数学主题参考；具体年级与教材版本待核 两个非负真分数的分母不同，先取最小公分母 L，将两分数改写为同分母等值分数；再相减分子并保留公分母形式。仅显示非负差。 \\frac{a}{b}-\\frac{c}{d}=\\frac{a(L/b)-c(L/d)}{L},\\quad L=\\operatorname{lcm}(b,d),\\quad \\frac{a}{b}\\ge\\frac{c}{d} math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a 第一分数的分子 b 第一分数的分母 c 第二分数的分子 d 第二分数的分母 L 两个分母的最小公倍数 数与运算 分数 异分母分数减法 通分"
+  },
+  {
     "id": "primary-rectangle-area",
     "title": "长方形的周长与面积",
     "subject": "math",

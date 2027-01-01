@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(226);
+    expect(topics).toHaveLength(227);
   });
 
   it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
@@ -547,6 +547,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('lcm(b,d)');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('最小公分母');
+    expect(cells[5]).toContain('不约分');
+  });
+
+  it('异分母分数减法专题限定通分、非负真分数和不约分结果', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-subtraction-different-denominators');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '异分母分数减法：先通分再相减', animationType: 'fraction-subtraction-different-denominators-2d', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toContain('lcm}(b,d)');
+    expect(topic?.conditions.join(' ')).toContain('0≤a<b、0≤c<d');
+    expect(topic?.conditions.join(' ')).toContain('不生成负差');
+    expect(topic?.exercises[1].answer).toBe('7/12');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([{ id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' }]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-subtraction-different-denominators` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('lcm(b,d)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('3/4−1/3=9/12−4/12=5/12');
     expect(cells[5]).toContain('不约分');
   });
 

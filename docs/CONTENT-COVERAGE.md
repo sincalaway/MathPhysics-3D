@@ -11,10 +11,19 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个 `dist` 文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。ZIP 逐文件匹配本地 `dist`；实际 Production 上传的是根路径 `dist`。
 
+## 小学数学：异分母分数减法：先通分再相减（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-fraction-subtraction-different-denominators` | 异分母分数减法：先通分再相减 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理两个非负真分数 `a/b−c/d`，其中 `b,d=2..10` 且不同、`0≤a<b`、`0≤c<d`；只在 `a/b≥c/d` 时显示非负差。先取 `L=lcm(b,d)`，改写成 `a×(L/b)/L−c×(L/d)/L`，再相减分子并保留最小公分母形式。默认 `3/4−1/3=9/12−4/12=5/12`；不继续约分，不交换顺序或生成负差。公式步骤参考 [OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators)，仅用于数学规则核对，不推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型 Vitest **18/18**；主题、注册与覆盖定向测试 **75/75**；完整 Vitest **443 个文件、2,764/2,764**。严格 TypeScript、**227** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **4/4**。全站根路径 Production 预览 Playwright **952/960**：多 worker 首轮 8 项失败，其中电功率/电能与反比例函数相关的 6 个规格单 worker 复测 **6/6** 通过；课程导航、混联电路公式、阶段七窄屏等范围外规格单 worker 共 **29/36**，7 项仍失败（课程导航 5 项，其中 4 项为 320px 溢出、1 项为详情目录键盘收起；混联电路公式窄屏 1 项；阶段七首页 320px 溢出 1 项）。全站 E2E 不记为通过，失败不在本专题范围。`dist` 共 **309** 个文件、**5,676,090 B**；懒加载动画块 `FractionSubtractionDifferentDenominatorsAnimation-Czi4-I1o.js` **6,441 B**，SHA-256 `383607ef32d0dca98390637209797605af33df25545dabf4f10662f0cb960656`。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告。
+
 ## 小学数学：异分母分数加法：先通分再合并相同份数（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
-| `primary-fraction-addition-different-denominators` | 异分母分数加法：先通分再合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+| `primary-fraction-addition-different-denominators` | 异分母分数加法：先通分再合并相同份数 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 仅演示两个非负真分数 `a/b+c/d`，其中 `b,d=2..10` 且不同、`0≤a<b`、`0≤c<d`；先取 `L=lcm(b,d)`，改写成 `a×(L/b)/L` 与 `c×(L/d)/L`，再相加相同大小的份数。默认 `1/3+1/4=4/12+3/12=7/12`；只有和不超过一个整体时显示结果，并保留通分后的最小公分母形式，不再约分。不含减法、乘法、除法或超过一个整体的和。步骤参考 [OpenStax Prealgebra 2e §4.5](https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators)，仅用于数学规则核对，不推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
 
@@ -1924,7 +1933,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **226**，其中小学数学 **41** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **227**，其中小学数学 **42** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1934,6 +1943,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-fraction-addition-same-denominator` | 同分母分数加法：合并相同大小的份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/n+b/n=(a+b)/n`（`n=2..12`、`a+b≤n`） | 草稿 | 专属懒加载 SVG；默认 `3/8+2/8=5/8`，按不约分格式作答；`a+b=n` 保留 `n/n`；不含异分母、约分或大于一整体 |
 | `primary-fraction-addition-different-denominators` | 异分母分数加法：先通分再合并相同份数 | 小学数学主题参考；具体年级与教材版本待核 | `a/b+c/d=[a(L/b)+c(L/d)]/L`，`L=lcm(b,d)`（`b,d=2..10`、`b≠d`、`0≤a<b`、`0≤c<d`、和≤1） | 草稿 | 独立懒加载 SVG；默认 `1/3+1/4=7/12`，先求最小公分母、通分成等值分数再加分子；保留公分母、不约分；不含减法、乘除或超过一个整体 |
 | `primary-fraction-subtraction-same-denominator` | 同分母分数减法：从相同大小的份数中取走 | 小学数学主题参考；具体年级与教材版本待核 | `b/n−a/n=(b−a)/n`（`n=2..12`、`0≤a≤b≤n`） | 草稿 | 专属懒加载 SVG；默认 `7/8−2/8=5/8`，以 n 等分条表示从 b 份中拿走 a 份、留下 b−a 份；结果保留同分母原始形式；不含异分母、负结果或约分 |
+| `primary-fraction-subtraction-different-denominators` | 异分母分数减法：先通分再相减 | 小学数学主题参考；具体年级与教材版本待核 | `a/b−c/d=[a(L/b)−c(L/d)]/L`，`L=lcm(b,d)`，`a/b≥c/d`（`b,d=2..10`、`b≠d`、非负真分数） | 草稿 | 独立懒加载 SVG；默认 `3/4−1/3=9/12−4/12=5/12`，先求最小公分母、通分再减分子；保留公分母不约分；不含负差 |
 | `primary-equivalent-fractions` | 等值分数：同乘分子和分母表示同一部分 | 小学数学主题参考；具体年级与教材版本待核 | `a/n=(ka)/(kn)`（`n=2..10`、`0≤a≤n`、`k=2..6`） | 草稿 | 独立懒加载 SVG；默认 `1/2=2/4`，逐份细分同一整体并同步扩展分子分母；不含约分、通分、分数运算或应用题 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |

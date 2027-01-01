@@ -23,6 +23,7 @@ export const AnimationTypeSchema = z.enum([
   'fraction-addition-same-denominator-2d',
   'fraction-addition-different-denominators-2d',
   'fraction-subtraction-same-denominator-2d',
+  'fraction-subtraction-different-denominators-2d',
   'equivalent-fractions-2d',
   'primary-number-composition-2d',
   'decimal-number-line-2d',
