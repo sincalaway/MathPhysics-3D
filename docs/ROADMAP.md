@@ -16,6 +16,24 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：点图：在数轴上读取数值频数（2027-01-01）
+
+新增草稿专题 `primary-dot-plot-fixed-integer-data`，使用 12 条固定虚构整数记录 `[0,1,1,2,2,2,2,3,3,4,4,4]`，数轴 0–4；每条记录放一个点，同值点沿竖直方向逐个堆叠，最终频数为 `[1,2,4,2,3]`。动画只演示认识刻度、逐条放点、同值堆叠及读取频数四步；范围限数值读数与频数比较，不计算均值、中位数、极差、分布形状或概率，也不开放编辑或作总体推断。参考 [Common Core Grade 6 6.SP.B.4](https://www.thecorestandards.org/Math/Content/6/SP/B/4/) 和 [Illustrative Mathematics Puppy Weights](https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026) 仅用于点图和数值数据呈现的方法/课程背景，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画、课程登记与覆盖定向 Vitest **68/68**；完整 Vitest **459 个文件、2,939/2,939**；严格 TypeScript、**235** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Chromium **3/3**，涵盖入口、12 个记录点、五个频数、练习、播放/暂停/重置、320px 键盘横滚和深链刷新，浏览器错误断言通过。全站根路径 Production-preview E2E **986/992**；6 项范围外失败为课程导航 320px 首页、目录面板、dark 与 light 场景各 1 项，混联电路公式窄屏 1 项，阶段七首页 320px 溢出 1 项；全站 E2E 不记为通过。`dist` 共 **317** 个文件、**5,779,031 B**；构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与双域验收**：源码提交 `366dbe8555ca5946b952e363261fbf45736ff944` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `621beeea-e21a-401b-bd17-ba22e98de2f6` 为 **Production/main**、来源 `366dbe8`，别名为 [621beeea.mathphysics-3d.pages.dev](https://621beeea.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-dot-plot-fixed-integer-data)与部署别名专题页 Chromium 各 **3/3**，两边无 `console.error` 或 `pageerror`。正式域与别名全部 **317** 个构建文件共 **634/634** 次 GET 均返回 HTTP 200，响应大小及 SHA-256 逐项匹配本地 Production 构建。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-dot-plot-fixed-integer-data.zip` 含 **317** 个文件、未压缩 **5,779,031 B**、压缩后 **2,316,920 B**，SHA-256 `8e63363811205ecc908e940c2a4aa8863db4a3a50d31f4ce30a51a7294459707`；清单及逐文件字节与根路径 `dist` 一致。Production 上传的是 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `21b156be1cc7f5cdc8c655484e87a961567ff68378b7c124590753a3f6408ec2` |
+| `assets/index-C95fa4UX.js` | 643,581 B | `ceebdafa6e4601d99b52f698d7b25f2c617d797dde84b856e771fe79cc5879f8` |
+| `assets/index-BLV-7Fi4.css` | 221,585 B | `13702e03a31c71ea884f0fdd1844fb105943e3fb63d6e5ab526338d08befc08d` |
+| `assets/TopicPage-Bq-Q_-8F.js` | 104,400 B | `a2c9713ee39fe3040abbebc9a7008ce7e19cbf429b68b529d1dc58eba38db421` |
+| `assets/PrimaryDotPlotAnimation-BELZwCPa.js` | 3,513 B | `328007af67722b11659b4a1f44155c9df8e70be7c9a57f3054d9ae277a64301c` |
+
 ## 小学数学：正真分数除以正整数——平均分成 n 份（2027-01-01）
 
 新增草稿专题 `primary-proper-fraction-divided-by-integer`：仅把正真分数 `a/b` 平均分成正整数 `n` 份，`0<a<b`、`n>0`；每个 `1/b` 再等分为 n 个 `1/(bn)`，每份取得 a 个小份，所以 `a/b÷n=a/(bn)`。默认 `2/3÷4=2/12`；交互限 `2≤n≤6`、`2≤b≤8`、`1≤a<b`，结果保留未约分。排除分数除分数、整数除以分数、带分数、小数、负数和应用题解析。[Illustrative Mathematics Grade 5 Unit 3 Lesson 11](https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html) 与 [Common Core 5.NF.B.7 官方标准](https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf) 直接涉及单位分数除以整数；一般 `a>1` 形式是本专题由等分模型推导，并非标准原文的直接要求，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。

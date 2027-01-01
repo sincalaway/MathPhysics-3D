@@ -20,6 +20,10 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 本地验收：模型、动画、课程登记与覆盖定向 Vitest **68/68**；完整 Vitest **459 个文件、2,939/2,939**；严格 TypeScript、**235** 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Chromium **3/3**，含页面错误及 `console.error` 断言。全站根路径 Production-preview E2E **986/992**；6 项范围外失败为课程导航 320px 首页/目录面板/dark/light 各 1 项、混联电路公式窄屏 1 项、阶段七首页 320px 溢出 1 项，因此全站 E2E 不记为通过。
 
+**Production 与双域验收**：源码提交 `366dbe8555ca5946b952e363261fbf45736ff944` 已推送并 fetch 核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `621beeea-e21a-401b-bd17-ba22e98de2f6` 为 **Production/main**、来源 `366dbe8`，部署别名为 [621beeea.mathphysics-3d.pages.dev](https://621beeea.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-dot-plot-fixed-integer-data)与部署别名专题页 Chromium 各 **3/3**，两边均无 `console.error` 或 `pageerror`。两域全部 **317** 个构建文件共 **634/634** 次 GET 均 HTTP 200，响应大小及 SHA-256 逐项匹配本地 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-dot-plot-fixed-integer-data.zip` 含 **317** 个文件、未压缩 **5,779,031 B**、压缩后 **2,316,920 B**，SHA-256 `8e63363811205ecc908e940c2a4aa8863db4a3a50d31f4ce30a51a7294459707`；清单及逐文件字节与根路径 `dist` 一致，Production 实际上传的是 `dist`。
+
 ## 小学数学：整数乘正真分数：把同一分数重复 n 组（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

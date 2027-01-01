@@ -12,6 +12,13 @@
 
 **Production 与线上验收**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `ebf6fb7c-f810-49f0-a209-bdeaedd6af20`、来源 `adf6d0e`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)与[部署别名专题页](https://ebf6fb7c.mathphysics-3d.pages.dev/#/topic/primary-fraction-comparison-different-denominators)交互各 **7/7**。别名首次交互尝试后以新浏览器会话通过 7/7；未见 `console.error` 或 `pageerror`，重载时一条字体请求被浏览器以 `ERR_ABORTED` 取消。两域 **312** 个 `dist` 文件共 **624/624** 次 GET 的响应大小和 SHA-256 均与本地匹配；ZIP 及关键资源指纹见 `ROADMAP.md`。
 
+## 小学数学：点图：在数轴上读取数值频数（2027-01-01）
+新增 `primary-dot-plot-2d` 专属懒加载 SVG 四步讲解：先认清 0–4 等距整数刻度，再从固定的 12 条虚构记录逐条放点、将相同值垂直堆叠，最后数点读取频数。点位一一对应于 `[0,1,1,2,2,2,2,3,3,4,4,4]`；完整频数为 `[1,2,4,2,3]`，保留未出现数值刻度的模型能力。阶段进度控制点的呈现，末步显示汇总读数；窄屏舞台可聚焦并用左右方向键横向查看，320px 下页面本身无溢出。只覆盖数值读数与频数比较，不做其他统计量、概率、编辑或总体推断；点图与数值数据呈现参考 Common Core 6.SP.B.4 及 Illustrative Mathematics Puppy Weights，不映射中国教材年级。
+
+模型、动画、课程登记与覆盖定向 Vitest **68/68**；完整 Vitest **459 个文件、2,939/2,939**；严格 TypeScript、**235** 条主题索引和根路径 Production 构建通过。本专题 Chromium **3/3**，包含首页入口、固定 12 点与频数、练习、播放/暂停/重置、320px 键盘滚动及深链刷新，并断言无页面错误和 `console.error`。全站 E2E **986/992**，6 项范围外窄屏失败详见 `ROADMAP.md`，不记为全站通过。
+
+**Production 与线上验收**：公开 `main` 源码提交 `366dbe8555ca5946b952e363261fbf45736ff944`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `621beeea-e21a-401b-bd17-ba22e98de2f6`、来源 `366dbe8`。正式域与[部署别名专题页](https://621beeea.mathphysics-3d.pages.dev/#/topic/primary-dot-plot-fixed-integer-data) Chromium 各 **3/3**；两域共 **634/634** 次构建资源 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地。ZIP 与关键资源哈希见 `ROADMAP.md`。
+
 ## 小学数学：双条形统计图：比较两组固定分类数据（2027-01-01）
 新增 `double-bar-chart-2d` 专属懒加载 SVG 四步讲解：标出共同分类、建立共用零基线和刻度、逐类画出甲/乙班并列柱、最后按图例比较同类数量。固定假设数据为苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)，纵轴 0–10 人、每格 2 人；显示乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。图表替代文本和读数区列全四类、系列与单位；320px 下内部横滚容器为可聚焦 `role="region"`，可访问名称提示左右方向键，左右各滚动 48px，页面本身不溢出。数据不是实际调查，不开放编辑或作代表性推断；主题保持 `draft`、`lastReviewed=null`。
 
