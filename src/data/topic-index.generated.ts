@@ -75,6 +75,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "分数约分为最简分数 数与运算 · 分数约分 小学数学主题参考；具体年级与教材版本待核 把正真分数的分子和分母同时除以最大公因数，分数值不变；再检查约分后没有大于 1 的公因数，得到最简分数。 \\frac{a}{b}=\\frac{a\\div g}{b\\div g},\\quad g=\\gcd(a,b),\\quad 0<a<b math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定教材映射。 a 正真分数的分子 b 正真分数的分母 g 分子与分母的最大公因数 数与运算 分数 约分 最简分数 最大公因数"
   },
   {
+    "id": "primary-fraction-multiplication-area",
+    "title": "分数乘法：用矩形面积模型理解分数相乘",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 分数乘法面积模型",
+    "formulaLatex": "\\frac{a}{b}\\times\\frac{c}{d}=\\frac{ac}{bd},\\quad 0<a<b,\\ 0<c<d",
+    "summary": "把两个正真分数分别看作同一矩形的高度和宽度，交叉区域占整个矩形的 ac/bd；再把乘积约分为最简分数。",
+    "animationType": "fraction-multiplication-area-2d",
+    "searchText": "分数乘法：用矩形面积模型理解分数相乘 数与运算 · 分数乘法面积模型 小学数学主题参考；具体年级与教材版本待核 把两个正真分数分别看作同一矩形的高度和宽度，交叉区域占整个矩形的 ac/bd；再把乘积约分为最简分数。 \\frac{a}{b}\\times\\frac{c}{d}=\\frac{ac}{bd},\\quad 0<a<b,\\ 0<c<d math 小学数学主题参考；具体年级、教材版本与单元顺序待核，不据此推定中国教材映射。 a、b 因数 A 的分子与分母 c、d 因数 B 的分子与分母 ac 矩形中交叉区域的小格数 bd 矩形内全部等大小小格数 数与运算 分数 分数乘法 矩形面积模型 约分"
+  },
+  {
     "id": "primary-fraction-addition-different-denominators",
     "title": "异分母分数加法：先通分再合并相同份数",
     "subject": "math",

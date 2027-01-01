@@ -11,6 +11,13 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个 `dist` 文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。ZIP 逐文件匹配本地 `dist`；实际 Production 上传的是根路径 `dist`。
 
+## 小学数学：分数乘法——用矩形面积模型理解分数相乘（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-fraction-multiplication-area` | 分数乘法：用矩形面积模型理解分数相乘 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅处理两个正真分数 `(a/b)×(c/d)`，其中 `2≤b,d≤12`、`1≤a<b`、`1≤c<d`。把矩形高度分成 b 等份、宽度分成 d 等份，共有 `bd` 个等面积小格；两个分数代表的区域交叉于 `ac` 格，所以乘积为 `ac/(bd)`，再将结果约分为最简分数。默认 `2/3×3/5=6/15=2/5`。范围不含零分数、假分数、带分数、分数乘整数、分数除法或加减法。矩形面积模型及乘积分子、分母相乘参照 [Illustrative Mathematics 5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4) 与 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)；仅作数学方法参考，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
+
 ## 小学数学：异分母分数减法：先通分再相减（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -1958,7 +1965,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **228**，其中小学数学 **43** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **229**，其中小学数学 **44** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -1971,6 +1978,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-fraction-subtraction-different-denominators` | 异分母分数减法：先通分再相减 | 小学数学主题参考；具体年级与教材版本待核 | `a/b−c/d=[a(L/b)−c(L/d)]/L`，`L=lcm(b,d)`，`a/b≥c/d`（`b,d=2..10`、`b≠d`、非负真分数） | 草稿 | 独立懒加载 SVG；默认 `3/4−1/3=9/12−4/12=5/12`，先求最小公分母、通分再减分子；保留公分母不约分；不含负差 |
 | `primary-equivalent-fractions` | 等值分数：同乘分子和分母表示同一部分 | 小学数学主题参考；具体年级与教材版本待核 | `a/n=(ka)/(kn)`（`n=2..10`、`0≤a≤n`、`k=2..6`） | 草稿 | 独立懒加载 SVG；默认 `1/2=2/4`，逐份细分同一整体并同步扩展分子分母；不含约分、通分、分数运算或应用题 |
 | `primary-fraction-simplification` | 分数约分为最简分数 | 小学数学主题参考；具体年级与教材版本待核 | `a/b=(a÷g)/(b÷g)`，`g=gcd(a,b)`，`0<a<b` | 草稿 | 独立懒加载 SVG；默认 `10/15=2/3` 并检查 `gcd(2,3)=1`；已最简的 `2/3` 保持不变；交互演示分母 2–20；不含零分子、假分数、带分数或其他运算 |
+| `primary-fraction-multiplication-area` | 分数乘法：用矩形面积模型理解分数相乘 | 小学数学主题参考；具体年级与教材版本待核 | `(a/b)×(c/d)=ac/(bd)`（`2≤b,d≤12`、`1≤a<b`、`1≤c<d`） | 草稿 | 专属懒加载 SVG；矩形分为 `bd` 个等面积小格，交叉区域 `ac` 格；默认 `2/3×3/5=6/15=2/5` 并约分；不含零分数、假分数、带分数、分数乘整数或其他分数运算 |
 | `primary-rectangle-area` | 长方形的周长与面积 | 三至四年级常见编排参考 | `S = ab`；`P = 2(a+b)` | 草稿 | 单位方格计数；分别读面积和周长；1 道练习 |
 | `cuboid-volume` | 长方体与正方体的体积 | 小学数学主题参考；年级、教材版本待核 | `V=lwh=Bh`；正方体 `V=a³` | 草稿 | 复用长方体 3D 场景；长宽高 1–6 cm、步长 0.5 cm；显示底面积、累积高度与目标体积；三边相等时显示正方体特例；3 道练习 |
 | `primary-triangle-area` | 三角形面积的拼接推导 | 五至六年级常见编排参考 | `S = bh/2` | 草稿 | 两块全等三角形拼成平行四边形；1 道练习 |

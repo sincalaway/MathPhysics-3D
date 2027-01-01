@@ -28,7 +28,34 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(228);
+    expect(topics).toHaveLength(229);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(44);
+  });
+
+  it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
+    const topic = topics.find((item) => item.id === 'primary-fraction-multiplication-area');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '分数乘法：用矩形面积模型理解分数相乘',
+      animationType: 'fraction-multiplication-area-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('\\frac{ac}{bd}');
+    expect(topic?.conditions.join(' ')).toContain('不处理零分数');
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-fraction-multiplication-area` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('ac/(bd)');
+    expect(cells[5]).toContain('6/15=2/5');
+    expect(cells[5]).toContain('不含零分数');
   });
 
   it('分数约分专题在详情登记与主汇总表中保留正真分数和最简边界', () => {

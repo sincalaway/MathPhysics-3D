@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十三条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十四条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -25,6 +25,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-subtraction-same-denominator',
       'primary-equivalent-fractions',
       'primary-fraction-simplification',
+      'primary-fraction-multiplication-area',
       'primary-fraction-addition-different-denominators',
       'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
@@ -63,8 +64,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(43);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(43);
+    expect(primaryMathTopics).toHaveLength(44);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(44);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -73,6 +74,8 @@ describe('阶段二小学数学首批内容', () => {
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators'
         : topic.id === 'primary-equivalent-fractions'
         ? 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions'
+        : topic.id === 'primary-fraction-multiplication-area'
+          ? 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4'
         : topic.id === 'primary-fraction-simplification'
           ? 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions'
         : ['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
@@ -187,6 +190,28 @@ describe('阶段二小学数学首批内容', () => {
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
+  it('正真分数乘法以矩形交叉面积计数并约分乘积', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-fraction-multiplication-area');
+    expect(topic).toMatchObject({
+      title: '分数乘法：用矩形面积模型理解分数相乘',
+      animationType: 'fraction-multiplication-area-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toBe('\\frac{a}{b}\\times\\frac{c}{d}=\\frac{ac}{bd},\\quad 0<a<b,\\ 0<c<d');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['denominatorA', 'numeratorA', 'denominatorB', 'numeratorB']);
+    expect(topic?.conditions.join(' ')).toContain('2≤b,d≤12');
+    expect(topic?.conditions.join(' ')).toContain('共 ac 格');
+    expect(topic?.conditions.join(' ')).toContain('最大公因数');
+    expect(topic?.conditions.join(' ')).toContain('不处理零分数、假分数、带分数');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['2/5', '1/4', '3/10']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['2/5', '1/8', '3/10']);
+    expect(topic?.relatedTopics).toEqual(['primary-fraction-comparison', 'primary-rectangle-area', 'primary-fraction-simplification']);
+    expect(topic?.sources.some((source) => source.url === 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions')).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('梯形面积专题只使用两条平行底边、垂直高与对角线分解', () => {
     const topic = primaryMathTopics.find((item) => item.id === 'primary-trapezoid-area');
     expect(topic).toMatchObject({
@@ -250,6 +275,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-subtraction-same-denominator': '5/8',
       'primary-equivalent-fractions': '2/4',
       'primary-fraction-simplification': '2/3',
+      'primary-fraction-multiplication-area': '2/5',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');
