@@ -7,6 +7,10 @@
 
 本地验收：严格 TypeScript 与根路径 Production 构建通过；主题索引 **218** 项且检查通过；专题及主题/覆盖定向 Vitest **57/57**，完整 Vitest **425 个文件、2,561/2,561**；专题 Chromium **3/3**。全站 Playwright **928 项中 919 项通过**；9 项失败均在已有的课程目录窄屏、混联电路公式可视、加载重试、阶段七横向溢出及主题分块性能用例，专题专项不受影响。构建保留 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块体积警告。
 
+**Production 与归档**：源码提交 `149db3df49a08d8dec5a79e5287a4aae59601bbe` 已推送公开 `main`。首次部署入口误引用子路径，导致根路径空白；重建根路径资源并重新发布后，Cloudflare Pages `mathphysics-3d` 部署 `69fef617-9725-49d8-9a35-ba8fdf8d8b87` 为 Production/main、来源 `149db3d`。正式域与[部署别名专题页](https://69fef617.mathphysics-3d.pages.dev/#/topic/primary-scaled-pictograph)的 Chromium 各 **3/3**；两域全部 **300** 个文件共 **600/600** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项与本地构建一致。
+
+ZIP `/workspace/MathPhysics-3D/dist-primary-scaled-pictograph.zip` 含 **300** 个文件、未压缩 **5,569,198 B**，压缩后 **2,252,944 B**，逐文件匹配 `dist`；SHA-256 `0245186f586c07e9092a5e68193cc3541418868d889031ad8c8fc6879f112a53`。关键资源哈希与完整过程见 `ROADMAP.md`。
+
 ## 小学数学：千分位小数乘整数：逐列计算与进位（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

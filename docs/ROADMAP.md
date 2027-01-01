@@ -4,6 +4,20 @@
 
 本地验收：严格 TypeScript 与根路径 Production 构建通过；主题索引 **218** 项且检查通过；专题与主题/覆盖定向 Vitest **57/57**，完整 Vitest **425 个文件、2,561/2,561**；象形图专题 Chromium **3/3**。全站 Playwright **928 项中 919 项通过**；9 项失败均在已有的课程目录窄屏、混联电路公式可视、加载重试、阶段七横向溢出及主题分块性能用例，专题专项不受影响。构建保留 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块体积警告。
 
+**Production 与归档**：源码提交 `149db3df49a08d8dec5a79e5287a4aae59601bbe` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。首次部署 `0dff9621-23f0-41f2-8672-8cec4008a33f` 的入口误引用 `/MathPhysics-3D/assets/`，导致根路径空白；以 `VITE_BASE_PATH=/` 重建、核对入口引用 `/assets/` 后重新发布。本地 Production 预览也以 `VITE_BASE_PATH=/` 启动，专题 Chromium **3/3**。
+
+最终 Cloudflare Pages `mathphysics-3d` 部署 `69fef617-9725-49d8-9a35-ba8fdf8d8b87` 为 Production/main、来源 `149db3d`，上传 **222** 个文件、复用 **78** 个。正式域[专题页](https://mathphysics-3d.pages.dev/#/topic/primary-scaled-pictograph)与[部署别名专题页](https://69fef617.mathphysics-3d.pages.dev/#/topic/primary-scaled-pictograph)的 Chromium 各 **3/3**，覆盖首页入口、单位与步骤、练习、320px 和深链刷新。两域全部 **300** 个 `dist` 文件共 **600/600** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。
+
+ZIP `/workspace/MathPhysics-3D/dist-primary-scaled-pictograph.zip` 仅含 **300** 个文件、未压缩 **5,569,198 B**，逐文件匹配 `dist`；压缩后 **2,252,944 B**，SHA-256 `0245186f586c07e9092a5e68193cc3541418868d889031ad8c8fc6879f112a53`。ZIP 仅供归档，实际发布内容为根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `8c6237bd0aef65e9e18f2e81d42cd99853dd5abfc1d6656ef08bdd8c593ec1f9` |
+| `assets/index-BJOCKj3L.js` | 620,910 B | `03571c9b1398be9c3bace4f71b8c56cd37efb52bc8280af513264b20a0737765` |
+| `assets/index-DHeR_5RI.css` | 204,312 B | `9746731f6005e0530c686329111922d1092403c8a09b89ebf211da4c95447089` |
+| `assets/TopicPage-Dr98K7gc.js` | 95,200 B | `6b6349ed70bc59f33469d76e78e385a132480a412d7b4618947ee6afe9f6fbdc` |
+| `assets/ScaledPictographAnimation-tZosUB_w.js` | 4,346 B | `b3f798d020b1b11ce0d291fdae5ebcfb5af221da10b97b351af6c1b1696047ae` |
+
 ## 小学数学：千分位小数乘整数：逐列计算与进位（2026-12-31）
 
 对照路线图与覆盖表后，排除已由既有主题、源码及 E2E 覆盖的“理想平行板电容器的电容与储能”旧候选，避免重复。新增独立草稿专题 `primary-decimal-times-integer-thousandths`，只处理 `1.000–9.999` 的固定三位小数乘以 `0–9` 的非负整数。令 `x=M/1000`、`M=1000m+100a+10b+c`，逐列计算整数积 `nM` 并传递进位，按千分位还原且固定保留三位小数；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，上端点 `9.999×9=89.991`，零乘数结果 `0.000`。不含负数因数、非整数乘数或更高精度。算法方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。
