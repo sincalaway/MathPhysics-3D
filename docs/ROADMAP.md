@@ -34,6 +34,14 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-Bq-Q_-8F.js` | 104,400 B | `a2c9713ee39fe3040abbebc9a7008ce7e19cbf429b68b529d1dc58eba38db421` |
 | `assets/PrimaryDotPlotAnimation-BELZwCPa.js` | 3,513 B | `328007af67722b11659b4a1f44155c9df8e70be7c9a57f3054d9ae277a64301c` |
 
+## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
+
+排重路线图与课程覆盖表后新增草稿专题 `primary-pie-chart-fixed-categories`。使用 16 名虚构学生各选一种课余活动，四类互斥且穷尽：读书 8、足球 4、画画 2、音乐 2。类别份额 `pᵢ=fᵢ/N` 分别约成 `1/2、1/4、1/8、1/8`；由完整圆周角 360° 推得 `θᵢ=360°×pᵢ`，对应 `180°、90°、45°、45°`。四步懒加载 SVG 先呈现空整圆、核对总数、读份额，再逐个出现有类别标签的扇形；画画和音乐各 2 人但仍保留不同标签。只讲固定互斥完整分类的整体份额，不含百分率、随机概率、总体推断、趋势、因果解释或可编辑数据。OpenStax [Contemporary Mathematics §8.2](https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data) 参考分类份额、扇形与图例；[Introductory Statistics 2e §1.2](https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling) 参考互斥完整分类前提。圆心角公式是由整圆角度推导的几何关系，不说成来源逐字公式，也不据此推断中国教材年级；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画、主题注册与覆盖定向 Vitest **77/77**；完整 Vitest **461 个文件、2,947/2,947**；主题索引 **236** 项、严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Chromium **3/3**。全站根路径 Production-preview Playwright **988/995**；7 项范围外失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项，因此全站 E2E 不记为通过。`dist` 共 **318** 个文件、**5,791,987 B**；专属动画块 `PrimaryPieChartAnimation-Cd2liIB2.js` **5,001 B**，SHA-256 `a4f434afa061d68f11c2e0f76f758c28136d48098d25e2ed5ec67dd630738121`。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+Production 双域验收与 ZIP 归档在发布核验后追加。
+
 ## 小学数学：正真分数除以正整数——平均分成 n 份（2027-01-01）
 
 新增草稿专题 `primary-proper-fraction-divided-by-integer`：仅把正真分数 `a/b` 平均分成正整数 `n` 份，`0<a<b`、`n>0`；每个 `1/b` 再等分为 n 个 `1/(bn)`，每份取得 a 个小份，所以 `a/b÷n=a/(bn)`。默认 `2/3÷4=2/12`；交互限 `2≤n≤6`、`2≤b≤8`、`1≤a<b`，结果保留未约分。排除分数除分数、整数除以分数、带分数、小数、负数和应用题解析。[Illustrative Mathematics Grade 5 Unit 3 Lesson 11](https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html) 与 [Common Core 5.NF.B.7 官方标准](https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf) 直接涉及单位分数除以整数；一般 `a>1` 形式是本专题由等分模型推导，并非标准原文的直接要求，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。

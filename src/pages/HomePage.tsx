@@ -7,6 +7,7 @@ import { juniorMathGrades } from '../data/junior-math/curriculum';
 import { seniorMathDirectory } from '../data/senior-math/curriculum';
 import { searchTopics } from '../lib/search';
 import { DeferredFormulaPreview } from '../components/DeferredFormulaPreview';
+import { PieChart } from 'lucide-react';
 import { useLearningStore } from '../stores/learningStore';
 import type { AnimationType } from '../types/topic';
 import type { TopicIndexEntry } from '../data/topic-index';
@@ -35,6 +36,7 @@ const icons: Record<AnimationType, typeof Box> = {
   'probability-from-relative-frequency-2d': CircleDot,
   'simple-line-chart-2d': LineChart,
   'primary-dot-plot-2d': CircleDot,
+  'primary-pie-chart-2d': PieChart,
   'function-2d': FunctionSquare,
   'quadratic-function-2d': FunctionSquare,
   'exponential-function-2d': FunctionSquare,
@@ -272,6 +274,7 @@ const animationLabels: Record<AnimationType, string> = {
   'probability-from-relative-frequency-2d': '有限记录相对频率与概率估计',
   'simple-line-chart-2d': '按时间观察数据变化的折线图',
   'primary-dot-plot-2d': '在数轴上读取重复数值的点图',
+  'primary-pie-chart-2d': '表示固定分类数据整体份额的扇形统计图',
   'function-2d': '2D 函数图像',
   'quadratic-function-2d': '二次函数图像与参数',
   'exponential-function-2d': '指数函数增长与衰减图像',

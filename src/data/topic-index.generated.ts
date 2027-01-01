@@ -459,6 +459,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "点图：在数轴上读取数值频数 统计与概率 · 点图 小学数学主题参考；具体年级与教材版本待核 把每条数值记录放在数轴的对应整数处；相同值的点向上堆叠，通过点数读取该数值在这组数据中的频数。 f(v)=\\text{数值 }v\\text{ 的点数} math 小学数学主题参考；具体中国课程、年级、版本及单元映射待核验。 v 数轴上要读取的整数数值 x_i 第 i 条虚构记录的整数值 f(v) 数值 v 对应的记录点数（频数） 统计与概率 数据整理 数据表达 点图 数值数据 频数"
   },
   {
+    "id": "primary-pie-chart-fixed-categories",
+    "title": "扇形统计图：固定分类数据的整体份额",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 扇形统计图",
+    "formulaLatex": "p_i=\\frac{f_i}{N},\\quad \\theta_i=360^\\circ p_i",
+    "summary": "把整圆看作一组完整分类数据；每个扇形表示一个类别人数占总人数的份额，圆心角按整圆 360° 与该份额对应。",
+    "animationType": "primary-pie-chart-2d",
+    "searchText": "扇形统计图：固定分类数据的整体份额 统计与概率 · 扇形统计图 小学数学主题参考；具体年级与教材版本待核 把整圆看作一组完整分类数据；每个扇形表示一个类别人数占总人数的份额，圆心角按整圆 360° 与该份额对应。 p_i=\\frac{f_i}{N},\\quad \\theta_i=360^\\circ p_i math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 N 整组分类数据的总人数 f_i 第 i 个类别的人数 p_i 第 i 个类别占整体的份额 f_i/N θ_i 第 i 个类别扇形的圆心角 统计与概率 数据整理 数据表达 扇形统计图 分类数据 整体份额"
+  },
+  {
     "id": "primary-whole-from-percent",
     "title": "已知百分率与比较量求基准量",
     "subject": "math",

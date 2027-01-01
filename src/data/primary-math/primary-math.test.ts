@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十一条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -57,6 +57,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-double-bar-chart',
       'primary-simple-line-chart',
       'primary-dot-plot-fixed-integer-data',
+      'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
       'primary-decimal-times-integer-thousandths',
@@ -70,13 +71,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(50);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(50);
+    expect(primaryMathTopics).toHaveLength(51);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(51);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-double-bar-chart'
+      const expectedSource = topic.id === 'primary-pie-chart-fixed-categories'
+        ? 'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data'
+        : topic.id === 'primary-double-bar-chart'
         ? 'https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=83404&section=3.1.3'
         : topic.id === 'primary-dot-plot-fixed-integer-data'
           ? 'https://www.thecorestandards.org/Math/Content/6/SP/B/4/'
@@ -106,6 +109,28 @@ describe('阶段二小学数学首批内容', () => {
       expect(topic.conditions.length).toBeGreaterThan(0);
       expect(topic.derivation.length).toBeGreaterThan(0);
     }
+  });
+
+  it('扇形图只把互斥且穷尽的固定计数转换为份额和圆心角', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-pie-chart-fixed-categories');
+    expect(topic).toMatchObject({
+      title: '扇形统计图：固定分类数据的整体份额',
+      animationType: 'primary-pie-chart-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toContain('p_i=\\frac{f_i}{N}');
+    expect(topic?.formulaLatex).toContain('360^\\circ p_i');
+    expect(topic?.conditions.join(' ')).toContain('互斥且穷尽');
+    expect(topic?.conditions.join(' ')).toContain('四类份额依次为 1/2、1/4、1/8、1/8');
+    expect(topic?.conditions.join(' ')).toContain('不讲百分率、随机概率、总体代表性推断');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['1/4', '1/2；180°', '画画和音乐；各 45°']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1/4', '180', '画画和音乐']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data',
+      'https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling',
+    ]);
   });
 
   it('20以内数的组成只描述完整的十和剩下的个位', () => {
@@ -306,6 +331,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-double-bar-chart': '7',
       'primary-simple-line-chart': '22',
       'primary-dot-plot-fixed-integer-data': '4',
+      'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
       'primary-decimal-times-decimal': '0.0864',

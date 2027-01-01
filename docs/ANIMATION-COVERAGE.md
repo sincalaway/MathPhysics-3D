@@ -19,8 +19,14 @@
 
 **Production 与线上验收**：公开 `main` 源码提交 `366dbe8555ca5946b952e363261fbf45736ff944`；Cloudflare Pages `mathphysics-3d` Production/main 部署 `621beeea-e21a-401b-bd17-ba22e98de2f6`、来源 `366dbe8`。正式域与[部署别名专题页](https://621beeea.mathphysics-3d.pages.dev/#/topic/primary-dot-plot-fixed-integer-data) Chromium 各 **3/3**；两域共 **634/634** 次构建资源 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地。ZIP 与关键资源哈希见 `ROADMAP.md`。
 
+## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
+新增 `primary-pie-chart-2d` 专属懒加载 SVG 四步讲解：以空白整圆表示 16 人完整整体，核对四类人数合计为 16，读取每类份额，最后按整圆 360° 逐个呈现扇形。固定虚构计数为读书/足球/画画/音乐 8/4/2/2，份额 `1/2、1/4、1/8、1/8`，圆心角 `180°、90°、45°、45°`；相等大小的画画与音乐扇形保留各自类别标签。动画图例、替代文本、读数区与屏幕阅读器播报分别明确类别、人数、份额和圆心角；320px 舞台可聚焦并用左右方向键横向查看，页面本身无溢出。只描述固定分类数据的整体份额，不做百分率、随机概率、代表性推断、趋势、因果解释或数据编辑；主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：定向 Vitest **77/77**，完整 Vitest **461 个测试文件、2,947/2,947**；专题根路径 Production-preview Chromium **3/3**，覆盖首页入口和计数、四个扇形读数、动画控制、320px 内部键盘横滚、三道练习和深链刷新，无 `console.error` 或 `pageerror`。全站根路径 Production-preview Playwright **988/995**；7 项范围外失败为课程导航窄屏 4 项、混联电路公式 1 项、阶段七首页 320px 与 768px 各 1 项，单 worker 隔离复测中 **7/7 仍失败**。Production 双域与归档数据在发布核验后补录。
+
 ## 小学数学：双条形统计图：比较两组固定分类数据（2027-01-01）
 新增 `double-bar-chart-2d` 专属懒加载 SVG 四步讲解：标出共同分类、建立共用零基线和刻度、逐类画出甲/乙班并列柱、最后按图例比较同类数量。固定假设数据为苹果 (9,4)、香蕉 (4,7)、橙子 (5,5)、梨 (2,4)，纵轴 0–10 人、每格 2 人；显示乙班香蕉 7 人、苹果甲班多 5 人、橙子两班同为 5 人。图表替代文本和读数区列全四类、系列与单位；320px 下内部横滚容器为可聚焦 `role="region"`，可访问名称提示左右方向键，左右各滚动 48px，页面本身不溢出。数据不是实际调查，不开放编辑或作代表性推断；主题保持 `draft`、`lastReviewed=null`。
+
 
 最终专题 Playwright **3/3**；覆盖首页入口及计数、图表/公式/登记教材元数据与动画控制、320px 内部溢出和方向键横移/练习/深链刷新。根页无 console/page error；根路径构建、HTTP 入口资源和 `dist` 字节一致性记录见 `ROADMAP.md`。此前全量 Vitest **451 个文件、2,845/2,845** 在最终 UI 修复前通过，本批未重跑。Cloudflare Pages Production/main 部署 `9d7f43f5-4e78-4774-8d70-b4c6388fb314`，来源 `a6facf2`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-double-bar-chart)与[部署别名专题页](https://9d7f43f5.mathphysics-3d.pages.dev/#/topic/primary-double-bar-chart)交互各 **3/3**。两域均无 `console.error`、`pageerror` 或 HTTP 错误；两域各 **313/313** 个 `dist` 文件共 **626/626** 次 GET 与本地逐字节、SHA-256 一致，ZIP 指纹见 `ROADMAP.md`。
 

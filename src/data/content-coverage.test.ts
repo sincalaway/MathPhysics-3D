@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(235);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(50);
+    expect(topics).toHaveLength(236);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(51);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -834,6 +834,39 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('每个点=1 条');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('12 条虚构整数记录');
+    expect(cells[5]).toContain('不推断中国教材年级映射');
+  });
+
+  it('扇形图只表示互斥且完整的固定分类份额，且覆盖表与主汇总行一致', () => {
+    const topic = topics.find((item) => item.id === 'primary-pie-chart-fixed-categories');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '扇形统计图：固定分类数据的整体份额',
+      animationType: 'primary-pie-chart-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.parameters).toEqual([]);
+    expect(topic?.conditions.join(' ')).toContain('16 名学生各选一种课余活动');
+    expect(topic?.conditions.join(' ')).toContain('四类互斥且穷尽');
+    expect(topic?.conditions.join(' ')).toContain('份额依次为 1/2、1/4、1/8、1/8');
+    expect(topic?.conditions.join(' ')).toContain('不讲百分率、随机概率、总体代表性推断');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data',
+      'https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-pie-chart-fixed-categories` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('pᵢ=fᵢ/N');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('16 名学生');
     expect(cells[5]).toContain('不推断中国教材年级映射');
   });
 
