@@ -111,6 +111,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "整数乘正真分数：把同一分数重复 n 组 数与运算 · 整数乘正真分数 小学数学主题参考；具体年级与教材版本待核 把整数乘正真分数理解为相同真分数的重复等组：n 组 a/b 一共有 n×a 个 1/b；先保留结果 na/b，若超过一个整体，再按每 b 份合成一个整体表示带分数。 n\\times\\frac{a}{b}=\\frac{na}{b},\\quad n\\in\\mathbb{Z}_{>0},\\ 0<a<b math 小学数学主题参考；不据此推断中国教材年级、版本或课次，具体映射待核。 n 相同分数的组数 a 每组取出的等份数 b 一个整体平均分成的等份数 na 合并后的 1/b 等份总数 数与运算 分数 整数乘正真分数 重复等组 假分数 带分数"
   },
   {
+    "id": "primary-proper-fraction-divided-by-integer",
+    "title": "正真分数除以正整数：平均分成 n 份",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "数与运算 · 正真分数除以正整数",
+    "formulaLatex": "\\frac{a}{b}\\div n=\\frac{a}{bn},\\quad 0<a<b,\\ n\\in\\mathbb{Z}_{>0}",
+    "summary": "把正真分数 a/b 表示的已有份额平均分成 n 份；每个 1/b 再均分成 n 个 1/(bn)，所以每一份含 a 个这样的小份，得到 a/(bn)。",
+    "animationType": "proper-fraction-divided-by-integer-2d",
+    "searchText": "正真分数除以正整数：平均分成 n 份 数与运算 · 正真分数除以正整数 小学数学主题参考；具体年级与教材版本待核 把正真分数 a/b 表示的已有份额平均分成 n 份；每个 1/b 再均分成 n 个 1/(bn)，所以每一份含 a 个这样的小份，得到 a/(bn)。 \\frac{a}{b}\\div n=\\frac{a}{bn},\\quad 0<a<b,\\ n\\in\\mathbb{Z}_{>0} math 仅作数学关系参考；中国课程年级与教材版本待核。 a 原来取出的等份数 b 一个整体原来平均分成的份数 n 平均分享的份数 bn 细分后的等份总数 数与运算 分数 分数除法 正真分数 平均分 等分分享"
+  },
+  {
     "id": "primary-fraction-addition-different-denominators",
     "title": "异分母分数加法：先通分再合并相同份数",
     "subject": "math",

@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前四十七条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前四十八条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -28,6 +28,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-simplification',
       'primary-fraction-multiplication-area',
       'primary-integer-times-proper-fraction',
+      'primary-proper-fraction-divided-by-integer',
       'primary-fraction-addition-different-denominators',
       'primary-fraction-subtraction-different-denominators',
       'primary-rectangle-area',
@@ -67,8 +68,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(47);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(47);
+    expect(primaryMathTopics).toHaveLength(48);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(48);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -85,12 +86,17 @@ describe('阶段二小学数学首批内容', () => {
           ? 'https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4'
         : topic.id === 'primary-integer-times-proper-fraction'
           ? 'https://tasks.illustrativemathematics.org/content-standards/4/NF/B/4'
+        : topic.id === 'primary-proper-fraction-divided-by-integer'
+          ? 'https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html'
         : topic.id === 'primary-fraction-simplification'
           ? 'https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions'
         : ['primary-fraction-addition-same-denominator', 'primary-fraction-subtraction-same-denominator'].includes(topic.id)
           ? 'https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators'
           : officialPdf;
       expect(topic.sources.some((source) => source.url === expectedSource)).toBe(true);
+      if (topic.id === 'primary-proper-fraction-divided-by-integer') {
+        expect(topic.sources.some((source) => source.url === 'https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf')).toBe(true);
+      }
       expect(topic.exercises.length).toBeGreaterThan(0);
       expect(topic.variables.length).toBeGreaterThan(0);
       expect(topic.conditions.length).toBeGreaterThan(0);
@@ -314,6 +320,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-fraction-simplification': '2/3',
       'primary-fraction-multiplication-area': '2/5',
       'primary-integer-times-proper-fraction': '8/5=1 3/5',
+      'primary-proper-fraction-divided-by-integer': '2/12',
     });
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-triangle-area')?.conditions.join(' ')).toContain('垂直高度');
     expect(primaryMathTopics.find((topic) => topic.id === 'primary-parallelogram-area')?.conditions.join(' ')).toContain('斜边长度不能直接代替高');

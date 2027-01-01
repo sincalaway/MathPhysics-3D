@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(232);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(47);
+    expect(topics).toHaveLength(233);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(48);
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
@@ -86,6 +86,36 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('4×2/5=8/5=1 3/5');
     expect(cells[5]).toContain('不约分');
     expect(cells[5]).toContain('不含分数乘分数');
+  });
+
+  it('正真分数除以正整数主题明确等分推导、来源范围与未约分边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-proper-fraction-divided-by-integer');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '正真分数除以正整数：平均分成 n 份',
+      animationType: 'proper-fraction-divided-by-integer-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('\\frac{a}{b}\\div n=\\frac{a}{bn}');
+    expect(topic?.parameters.map((parameter) => parameter.key)).toEqual(['numerator', 'denominator', 'divisor']);
+    expect(topic?.conditions.join(' ')).toContain('不扩展到分数除分数');
+    expect(topic?.sources.some((source) => source.url === 'https://curriculum.illustrativemathematics.org/k5/teachers/grade-5/unit-3/lesson-11/lesson.html')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-proper-fraction-divided-by-integer` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('a/b÷n=a/(bn)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('2/3÷4=2/12');
+    expect(cells[5]).toContain('一般式由单位分数等分模型推导');
+    expect(cells[5]).toContain('不含分数除分数');
   });
 
   it('分数约分专题在详情登记与主汇总表中保留正真分数和最简边界', () => {

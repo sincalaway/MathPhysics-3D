@@ -29,6 +29,7 @@ export const AnimationTypeSchema = z.enum([
   'fraction-simplification-2d',
   'fraction-multiplication-area-2d',
   'integer-times-proper-fraction-2d',
+  'proper-fraction-divided-by-integer-2d',
   'primary-number-composition-2d',
   'decimal-number-line-2d',
   'junior-number-line-addition',
