@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前三十三条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
+  it('当前三十四条内容各有专属模型，数据都保留草稿审核状态和官方来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-fraction-comparison',
       'primary-rectangle-area',
@@ -39,6 +39,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-successive-percent-change',
       'primary-percent-rate',
       'primary-average-meaning',
+      'primary-scaled-pictograph',
       'primary-simple-bar-chart',
       'primary-simple-line-chart',
       'primary-whole-from-percent',
@@ -53,8 +54,8 @@ describe('阶段二小学数学首批内容', () => {
       'primary-length-unit-conversion',
       'uniform-motion',
     ]);
-    expect(primaryMathTopics).toHaveLength(33);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(33);
+    expect(primaryMathTopics).toHaveLength(34);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(34);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -91,6 +92,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-successive-percent-change': '96',
       'primary-whole-from-percent': '60',
       'primary-average-meaning': '5',
+      'primary-scaled-pictograph': '6',
       'primary-simple-bar-chart': '8',
       'primary-simple-line-chart': '22',
       'primary-decimal-times-integer': '0.72',

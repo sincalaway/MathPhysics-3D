@@ -740,6 +740,20 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .simple-bar-chart-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .simple-bar-chart-readout small { color: #91a5b5; font-size: 9px; }
 
+/* Focused primary-math batch: fixed-data scaled pictograph. */
+.scaled-pictograph-stage { align-items: stretch; }
+.scaled-pictograph-svg { width: min(100%, 560px); max-height: 360px; }
+.scaled-pictograph-svg .primary-svg-kicker { font-size: 17px; }
+.scaled-pictograph-svg .primary-svg-label { font-size: 15px; }
+.scaled-pictograph-svg .primary-svg-small { font-size: 12px; }
+.scaled-pictograph-legend-box { fill: rgba(121,191,230,.1); stroke: #79bfe6; stroke-width: 1.2; }
+.scaled-pictograph-legend { font-size: 14px !important; font-weight: 700; }
+.scaled-pictograph-star { stroke: rgba(255,255,255,.86); stroke-width: 1.2; transition: opacity .24s ease; }
+.scaled-pictograph-value { font-weight: 700; }
+.scaled-pictograph-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scaled-pictograph-readout small { color: #91a5b5; font-size: 10px; }
+.scaled-pictograph-comparison { margin: 0; color: #e6f0f5; font-weight: 700; text-align: center; }
+
 /* Focused primary-math batch: time-ordered line chart. */
 .simple-line-chart-stage { overflow-x: auto; align-items: stretch; overscroll-behavior-inline: contain; }
 .simple-line-chart-svg { width: min(100%, 560px); min-width: 520px; max-height: 360px; }
@@ -756,6 +770,8 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 
 @media (max-width: 470px) {
   .simple-bar-chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scaled-pictograph-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scaled-pictograph-svg .primary-svg-label { font-size: 14px; }
 }
 
 

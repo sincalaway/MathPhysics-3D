@@ -28,7 +28,28 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(217);
+    expect(topics).toHaveLength(218);
+  });
+
+  it('固定数据象形图在详情登记和主汇总表中保留图例单位与整图标边界', () => {
+    const topic = topics.find((item) => item.id === 'primary-scaled-pictograph');
+    expect(topic).toMatchObject({ stage: 'primary', subject: 'math', title: '象形统计图：读图例并比较分类数量', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.parameters).toEqual([{ key: 'keyUnit', label: '图例：每个完整星形代表', min: 1, max: 5, step: 1, initial: 2, unit: '票' }]);
+    expect(topic?.conditions.join(' ')).toContain('不使用半图标');
+    expect(topic?.sources.some((source) => source.url === 'https://www.thecorestandards.org/Math/Content/3/MD/B/3/')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-scaled-pictograph` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[2]).toContain('小学数学主题参考');
+    expect(cells[3]).toContain('Nᵢ=pᵢ×u');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('四类固定数据');
+    expect(cells[5]).toContain('不含半图标');
   });
 
   it('千分位小数加法在详情登记表和六列表中保留范围与连续进位边界', () => {

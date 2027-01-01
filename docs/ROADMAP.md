@@ -1,10 +1,16 @@
+## 小学数学：四类别固定数据象形统计图（2026-12-31）
+
+新增草稿专题 `primary-scaled-pictograph`，固定苹果、香蕉、橙子、梨四类，完整星形数分别为 3、5、2、4；每个完整星形表示相同票数，图例单位可调为 1–5 票。按 `Nᵢ=pᵢ×u` 读数，以 `D=(pₘₐₓ−pₘᵢₙ)×u` 做一步比较。默认 `u=2`，四类票数为 6、10、4、8，香蕉比橙子多 6 票；`u=5` 时为 15、25、10、20，差 15 票。不含半图标、开放式数据编辑、额外统计图或统计量。Common Core State Standards 3.MD.B.3 仅作缩放象形图的一般概念参考；其明确的多少比较文字针对条形图，不据此推断中国年级或教材映射。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：严格 TypeScript 与根路径 Production 构建通过；主题索引 **218** 项且检查通过；专题与主题/覆盖定向 Vitest **57/57**，完整 Vitest **425 个文件、2,561/2,561**；象形图专题 Chromium **3/3**。全站 Playwright **928 项中 919 项通过**；9 项失败均在已有的课程目录窄屏、混联电路公式可视、加载重试、阶段七横向溢出及主题分块性能用例，专题专项不受影响。构建保留 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块体积警告。
+
 ## 小学数学：千分位小数乘整数：逐列计算与进位（2026-12-31）
 
 对照路线图与覆盖表后，排除已由既有主题、源码及 E2E 覆盖的“理想平行板电容器的电容与储能”旧候选，避免重复。新增独立草稿专题 `primary-decimal-times-integer-thousandths`，只处理 `1.000–9.999` 的固定三位小数乘以 `0–9` 的非负整数。令 `x=M/1000`、`M=1000m+100a+10b+c`，逐列计算整数积 `nM` 并传递进位，按千分位还原且固定保留三位小数；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，上端点 `9.999×9=89.991`，零乘数结果 `0.000`。不含负数因数、非整数乘数或更高精度。算法方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：模型、动画、主题注册及覆盖测试 **43/43**；完整 Vitest **423 个测试文件、2,555/2,555**；新专题根路径 Chromium **2/2**。根路径 Production 构建通过，运行时索引 **217** 项、小学数学 **33** 项。全站 Chromium 首轮 **919/925**；三个既有页面规格单 worker 隔离复测 **29/36**，仍有 7 项既有窄屏/导航回归失败（320px 首页、目录/键盘焦点、混联电路公式与阶段七溢出），不涉及本专题交互。`dist` 共 **299** 个文件、**5,558,280 B**；专题动画 chunk `DecimalIntegerMultiplicationThousandthsAnimation-BOcykIOU.js` **11,131 B**，SHA-256 `ac5fbd408ec4eb6de86b04d74c98173a973f61336e3406112120530fd115d3a9`。
 
-Production 与归档：源码提交 `3d9a6d923864a15527a0fc59bddc96cf7c82193` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `edc3069c-245a-4d9b-b68e-ddcbe5af77b8`，来源提交 `3d9a6d9`，别名为 [edc3069c.mathphysics-3d.pages.dev](https://edc3069c.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名专题 Chromium 各 **2/2**；两域全部 **299** 个 `dist` 文件共 **598/598** 次 GET 均为 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。归档 `/workspace/MathPhysics-3D/dist-primary-decimal-multiplication-thousandths.zip` 仅含 `dist` 内 **299** 个文件，未压缩 **5,558,280 B**、压缩后 **2,249,382 B**，SHA-256 `9380079af7693b238d8cdde661ea8800e3cd474fac5b4e1b3180ba276093bc32`。
+Production 与归档：源码提交 `3d9a6d923c864a15527a0fc59bddc96cf7c82193` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `edc3069c-245a-4d9b-b68e-ddcbe5af77b8`，来源提交 `3d9a6d9`，别名为 [edc3069c.mathphysics-3d.pages.dev](https://edc3069c.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名专题 Chromium 各 **2/2**；两域全部 **299** 个 `dist` 文件共 **598/598** 次 GET 均为 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。归档 `/workspace/MathPhysics-3D/dist-primary-decimal-multiplication-thousandths.zip` 仅含 `dist` 内 **299** 个文件，未压缩 **5,558,280 B**、压缩后 **2,249,382 B**，SHA-256 `9380079af7693b238d8cdde661ea8800e3cd474fac5b4e1b3180ba276093bc32`。
 
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 

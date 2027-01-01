@@ -243,6 +243,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平均数的意义与求平均数 统计与概率 · 平均数 小学数学主题参考；具体年级与教材版本待核 把一组同单位数据相加，再把总数平均分成相同份数；每一份的数量就是算术平均数。 \\bar{x}=\\frac{x_1+x_2+\\cdots+x_n}{n}=\\frac{T}{n}\\quad(n>0) math 教育部《义务教育数学课程标准（2022年版）》仅作课程背景参照；具体年级、教材版本和平均数条目映射待核对。 \\bar{x} 算术平均数 x_i 第 i 个数据 T 所有数据的总和 n 数据个数 统计与概率 数据分析 平均数 算术平均数"
   },
   {
+    "id": "primary-scaled-pictograph",
+    "title": "象形统计图：读图例并比较分类数量",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 象形统计图",
+    "formulaLatex": "N_i=p_i\\times u,\\quad D=(p_{\\max}-p_{\\min})\\times u",
+    "summary": "每个完整星形图标代表相同票数；先读图例，再用完整图标数乘图例单位，最后比较分类数量。",
+    "animationType": "scaled-pictograph-2d",
+    "searchText": "象形统计图：读图例并比较分类数量 统计与概率 · 象形统计图 小学数学主题参考；具体年级与教材版本待核 每个完整星形图标代表相同票数；先读图例，再用完整图标数乘图例单位，最后比较分类数量。 N_i=p_i\\times u,\\quad D=(p_{\\max}-p_{\\min})\\times u math 教育部《义务教育数学课程标准（2022年版）》仅作课程背景参照；具体年级、教材版本与统计图条目映射待核对。 p_i 第 i 类的完整星形图标数 u 图例中每个完整星形代表的票数 N_i 第 i 类的总票数 D 两类票数的差 统计与概率 数据表示 象形统计图 分类数据"
+  },
+  {
     "id": "primary-simple-bar-chart",
     "title": "简单条形统计图：分类数据的数量比较",
     "subject": "math",
