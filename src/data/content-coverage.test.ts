@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(216);
+    expect(topics).toHaveLength(217);
   });
 
   it('千分位小数加法在详情登记表和六列表中保留范围与连续进位边界', () => {

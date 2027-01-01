@@ -774,6 +774,14 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 .decimal-integer-hundredth.is-filled { fill: #79bfe6; stroke: #d1f0ff; }
 .decimal-integer-multiplication-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .decimal-integer-multiplication-readout small { color: #91a5b5; font-size: 9px; }
+.decimal-integer-multiplication-thousandths-stage { align-items: stretch; }
+.decimal-integer-multiplication-thousandths-svg { width: min(100%, 760px); max-height: 420px; }
+.decimal-integer-multiplication-thousandths-svg .primary-svg-kicker { font-size: 17px; }
+.decimal-integer-multiplication-thousandths-svg .primary-svg-label { font-size: 15px; }
+.decimal-integer-multiplication-thousandths-svg .primary-svg-small { font-size: 12px; }
+.decimal-integer-multiplication-thousandths-carry { fill: #70d8c0; font-size: 11px; font-weight: 700; }
+.decimal-integer-multiplication-thousandths-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.decimal-integer-multiplication-thousandths-readout span { font-size: 10px; }
 .decimal-decimal-multiplication-svg .primary-svg-label { font-size: 15px; }
 .decimal-decimal-multiplication-svg .primary-svg-small { font-size: 12px; }
 .decimal-decimal-equation { font-size: 24px !important; font-weight: 700; }
@@ -840,6 +848,7 @@ input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-of
 
 @media (max-width: 470px) {
   .decimal-integer-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decimal-integer-multiplication-thousandths-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .decimal-decimal-multiplication-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proportion-svg { max-height: 250px; }
   .proportion-equation { font-size: 26px; }

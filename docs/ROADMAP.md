@@ -1,3 +1,9 @@
+## 小学数学：千分位小数乘整数：逐列计算与进位（2026-12-31）
+
+对照路线图与覆盖表后，排除已由既有主题、源码及 E2E 覆盖的“理想平行板电容器的电容与储能”旧候选，避免重复。新增独立草稿专题 `primary-decimal-times-integer-thousandths`，只处理 `1.000–9.999` 的固定三位小数乘以 `0–9` 的非负整数。令 `x=M/1000`、`M=1000m+100a+10b+c`，逐列计算整数积 `nM` 并传递进位，按千分位还原且固定保留三位小数；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，上端点 `9.999×9=89.991`，零乘数结果 `0.000`。不含负数因数、非整数乘数或更高精度。算法方法参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画、主题注册及覆盖测试 **43/43**；完整 Vitest **423 个测试文件、2,555/2,555**；新专题根路径 Chromium **2/2**。根路径 Production 构建通过，运行时索引 **217** 项、小学数学 **33** 项。全站 Chromium 首轮 **919/925**；三个既有页面规格单 worker 隔离复测 **29/36**，仍有 7 项既有窄屏/导航回归失败（320px 首页、目录/键盘焦点、混联电路公式与阶段七溢出），不涉及本专题交互。`dist` 共 **299** 个文件、**5,558,280 B**；专题动画 chunk `DecimalIntegerMultiplicationThousandthsAnimation-BOcykIOU.js` **11,131 B**，SHA-256 `ac5fbd408ec4eb6de86b04d74c98173a973f61336e3406112120530fd115d3a9`。
+
 ## 小学数学：千分位小数加法中的数位对齐与连续进位（2026-12-31）
 
 新增独立草稿专题 `primary-decimal-addition-thousandths`，仅处理两个 `1.000–9.999` 固定三位小数的相加。将加数转成整数千分之一份数 `N_A=1000A`、`N_B=1000B`，计算 `A+B=(N_A+N_B)/1000`，从千分位向左逐列传递进位并保留三位小数。默认 `5.997+2.006=8.003`，进至十位示例 `1.999+8.001=10.000`，和范围 `2.000–19.998`；不含负数输入、混合精度、更高精度或其他运算，既有百分位加法专题范围不变。小数点对齐与按整数逐列计算参考 [OpenStax Prealgebra 2e §5.2](https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations)；千分位是方法扩展示例，不据此推定课程年级或教材映射，主题保持 `draft`、`lastReviewed=null`。
@@ -1029,7 +1035,7 @@ ZIP `/workspace/mathphysics-3d-senior-parallel-plate-field-energy-density-root-2
 | `assets/index-DMomhvmZ.js` | `bc6f42b3b7ce468386c75c551215611d5255d06c8887fea4b2eab0d22a988176` |
 | `assets/SeniorUniformFieldInductionAnimation-DCKPo6KL.js` | `7567943836d2f6ac758669fda4efcebe718a8784ec7b08c642dce207c68d953b` |
 
-下一有界专题：理想平行板电容器的电容与储能 `senior-parallel-plate-capacitor-energy`，限定静态、真空/空气、忽略边缘效应，展示 `C=ε₀A/d`、`Q=CV`、`U=½CV²`；不模拟 RC 时间响应、网络、击穿或真实器件寄生效应。此为待实施路线，不表示已经实现或发布。
+路线去重核验：理想平行板电容器的电容与储能 `senior-parallel-plate-capacitor-energy` 已实现并发布，详情见本文件的历史批次记录及 `CONTENT-COVERAGE.md`；从待实施候选中移除，后续路线需重新对照结构化覆盖表。
 
 ## 已发布 Production 草稿批次：带电粒子垂直匀强磁场的二维运动（2026-12-06）
 新增高中物理专题 `senior-uniform-magnetic-field-charged-particle` 和动画 `uniform-magnetic-field-particle-2d`。模型只限非相对论点粒子在垂直速度的匀强磁场中仅受磁力：`F⃗=qv⃗×B⃗`、`|F|=|q|vB`、`r=mv/(|q|B)`、`T=2πm/(|q|B)`，`B=|Bz|>0`；磁力垂直速度，不做功，速率及动能恒定。电荷或 `Bz` 变号使转向反转；不模拟电场、重力、场边缘、辐射、螺旋运动或回旋加速器。图形箭头和轨道只示意、相位 `p` 映射到 `t=pT`，进度本身不是时间。
