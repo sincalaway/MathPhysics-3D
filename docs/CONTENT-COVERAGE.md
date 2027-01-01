@@ -18,6 +18,20 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 仅处理两个正真分数 `(a/b)×(c/d)`，其中 `2≤b,d≤12`、`1≤a<b`、`1≤c<d`。把矩形高度分成 b 等份、宽度分成 d 等份，共有 `bd` 个等面积小格；两个分数代表的区域交叉于 `ac` 格，所以乘积为 `ac/(bd)`，再将结果约分为最简分数。默认 `2/3×3/5=6/15=2/5`。范围不含零分数、假分数、带分数、分数乘整数、分数除法或加减法。矩形面积模型及乘积分子、分母相乘参照 [Illustrative Mathematics 5.NF.B.4](https://tasks.illustrativemathematics.org/content-standards/5/NF/B/4) 与 [OpenStax Prealgebra 2e §4.2](https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions)；仅作数学方法参考，不据此推断中国教材年级或版本。主题保持 `draft`、`lastReviewed=null`。
 
+本地验收：模型、动画、主题注册和覆盖定向 Vitest **84/84**；完整 Vitest 首轮 **445 个文件、2,809/2,811 项通过**，`App` 导航与 `CourseNavigation` 各有一次失败，随后隔离复测两文件共 **23/23** 通过；按本批要求未再运行完整 Vitest。严格 TypeScript、**229** 条主题索引检查、`git diff --check` 和 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Chromium 本地 **4/4**；全站 E2E 未运行。初次冷启动预览 **0/4** 的直接原因是挂载路径错配：服务实际指向 `/MathPhysics-3D/`，测试访问 `/`；改用根路径 Production 构建与预览后，页面脚本、样式和懒加载 chunk 均正常，控制台及网络错误为 0，专题 **4/4**。
+
+Production 双域验收：源码提交 `53780bd95d8e96feb8eadc5a9a77c41b7fb96549` 已推送并核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `a6cba3e3-98a6-4145-8cd8-a21757548047` 为 **Production/main**、来源 `53780bd`，部署别名为 [a6cba3e3.mathphysics-3d.pages.dev](https://a6cba3e3.mathphysics-3d.pages.dev)；正式域专题页与部署别名专题 Chromium 各 **4/4**。两域全部 **311** 个 `dist` 文件共 **622/622** 次 GET 均为 HTTP 200，响应字节数与 SHA-256 逐项匹配本地根路径构建。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-fraction-multiplication-area.zip` 含 **311** 个文件、未压缩 **5,700,411 B**、压缩后 **2,292,397 B**，逐文件匹配本地 `dist`；SHA-256 `a7c3e941c59166f74a9b5fc5d4077564f7f63375f7f66d1eadb28edaea8b3a34`。ZIP 仅作归档，Cloudflare 上传的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `4438d4836079c4d94100276f55729156779ae2c40cb764f00ee8d1d53358baca` |
+| `assets/index-CJM8D9-K.js` | 635,404 B | `f348bdd2cd0044cb4760d6b75d75dd979c00b826ec083a1b704e4861221f3064` |
+| `assets/index-uyGl485l.css` | 215,039 B | `90ab5df6a172c130c02f2ae8d0487f50a939e33fc153a7e2d250df5d5e2d041a` |
+| `assets/TopicPage-CKX0mA6O.js` | 101,857 B | `e8e487d1d4105b0b60226e23cb2af250bfdae9d54449390cac241a6849c2761b` |
+| `assets/FractionMultiplicationAreaAnimation-Chmxyphc.js` | 6,567 B | `111631bc1d2398ceda4a99e07b3f9358d4eaae65805924da70308b5c15cadc56` |
+
 ## 小学数学：异分母分数减法：先通分再相减（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
