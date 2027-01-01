@@ -4,6 +4,8 @@
 
 本地验收：模型与动画定向 Vitest **18/18**；完整 Vitest **421 个测试文件、2,546/2,546**；专题 Chromium **2/2**，根路径 Production preview 全站 Chromium **923/923**（2 workers）。严格 TypeScript、主题索引 **216 项**、索引检查、`git diff --check` 与根路径 Production 构建均通过。`dist` 共 **298** 个文件、**5,539,110 B**；动画块 `DecimalAdditionThousandthsAnimation-5EwGORML.js` **11,178 B**，SHA-256 `046bba210f8df5dbc2ce142ef93832caff83b8e0f00d7b326a7d1d14908f333a`。
 
+Production 与线上核验：源码提交 `105584bdf94ae54be2a089c4922660cbb5c227ea` 已推送并核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `fbaa43fd-b32e-4e8d-a02d-053cfc7fbb5f`，记录来源提交 `105584b`，别名为 [fbaa43fd.mathphysics-3d.pages.dev](https://fbaa43fd.mathphysics-3d.pages.dev)。[正式域名](https://mathphysics-3d.pages.dev)与部署别名的专题 Chromium 各 **2/2**；两域全部 **298** 个构建文件共 **596/596** 次 GET 均为 HTTP 200，响应大小与 SHA-256 逐项匹配本地 `dist`。本地 ZIP 含 **298** 个文件、未压缩 **5,539,110 B**、归档 **2,244,220 B**，SHA-256 `0e30ac2a0910fba222494a1783f1ca5f5c60870c34315b0d9eaf00ab01ab92c7`；ZIP 仅作本地归档，不是 Cloudflare 上传包。
+
 ## 小学数学：小数减法的负差（2026-12-31）
 
 在既有 `primary-decimal-subtraction` 中只扩展 A<B 时的负差处理。输入仍限正数 `1.00–9.99`，沿用双百分位、两种单边十分位与双十分位四种模式；A<B 时互换竖式上下顺序，按 B−A 逐列求绝对差后加负号。例 `1.87−2.12=−(2.12−1.87)=−0.25`；跨模式结果范围 `−8.99–8.99`，零仍显示 `0.00`。不扩展负数输入、千分位及更高精度或其他运算；主题仍为草稿，不推定课程映射或人工学科审核。

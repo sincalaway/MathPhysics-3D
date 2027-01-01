@@ -7,6 +7,8 @@
 
 覆盖验收：模型与动画定向 Vitest **18/18**，专题浏览器测试 **2/2**；完整 Vitest **2,546/2,546**，根路径 Production preview 全站 Playwright **923/923**。主题覆盖总数为 **216**，其中小学数学 **32**。
 
+线上验收：源码提交 `105584bdf94ae54be2a089c4922660cbb5c227ea` 已在授权公开 `main`；Cloudflare Pages Production/main 部署 `fbaa43fd-b32e-4e8d-a02d-053cfc7fbb5f` 来源 `105584b`。正式域与[部署别名](https://fbaa43fd.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)交互各 **2/2**；两域全部 **298** 个 `dist` 文件逐项 HTTP 200，大小与 SHA-256 均匹配本地构建。ZIP 指纹与大小见 `ROADMAP.md`。
+
 ## 高中数学：正四棱锥体积——截面积积分（2026-12-31）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

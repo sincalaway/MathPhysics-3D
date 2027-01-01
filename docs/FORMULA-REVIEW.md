@@ -5,6 +5,8 @@
 
 自动化校核覆盖默认 `5.997+2.006=8.003` 的逐列进位、`1.999+8.001=10.000` 的连续进至十位、不进位、最小/最大和与非法输入；模型和动画定向 Vitest **18/18**，完整 Vitest **2,546/2,546**。这验证实现与上述限定范围一致，不替代人工学科审核。
 
+Production 来源提交为 `105584bdf94ae54be2a089c4922660cbb5c227ea`；Cloudflare Pages Production/main 部署 `fbaa43fd-b32e-4e8d-a02d-053cfc7fbb5f`。正式域与[部署别名专题页](https://fbaa43fd.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)的线上浏览器交互各 **2/2**，相关内容和资源的双域逐字节核验已通过；完整发布与 ZIP 记录见 `ROADMAP.md`。
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 平行四边形 ABCD 按定义满足 `AB∥CD`、`AD∥BC`。作对角线 BD，由 `AB∥CD` 得内错角 `∠ABD=∠CDB`，由 `AD∥BC` 得 `∠ADB=∠CBD`；且 `BD=DB` 为公共边。两组角及其夹边相等，故 `△ABD≅△CDB（ASA）`；对应关系 `A↔C、B↔D、D↔B` 给出 `AB=CD`、`AD=CB`。
 

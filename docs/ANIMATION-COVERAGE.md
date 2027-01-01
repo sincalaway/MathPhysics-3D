@@ -3,6 +3,8 @@
 
 验收：逐列进位动画单测 **3/3**，模型与动画定向 Vitest **18/18**，全站 Chromium **923/923**。Production 构建的动画块 `DecimalAdditionThousandthsAnimation-5EwGORML.js` 为 **11,178 B**，SHA-256 `046bba210f8df5dbc2ce142ef93832caff83b8e0f00d7b326a7d1d14908f333a`。
 
+线上验收：Cloudflare Pages Production/main 部署 `fbaa43fd-b32e-4e8d-a02d-053cfc7fbb5f`，来源 `105584b`；[正式域名](https://mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)与[部署别名](https://fbaa43fd.mathphysics-3d.pages.dev/#/topic/primary-decimal-addition-thousandths)交互各 **2/2**。专属动画块及其余构建资源均在两域 HTTP 200 并与本地大小、SHA-256 一致；详细清单摘要见 `ROADMAP.md`。
+
 ## 高中物理：同一直线上两个点电荷的标量电势叠加（2026-12-31）
 新增 `senior-two-point-charge-electric-potential-superposition-2d` 专属懒加载 SVG 三阶段讲解：先定位 q₁、q₂ 与两者之间的 P 及 r₁/r₂，再分别显示 `V₁=kₑq₁/r₁` 和 `V₂=kₑq₂/r₂`，最后展示 `V=V₁+V₂=kₑ(q₁/r₁+q₂/r₂)`。控件为 `q₁、q₂=−5…+5 μC`（步长 1 μC）、`r₁、r₂=10…60 cm`（步长 10 cm），默认 `+2 μC、−1 μC、20 cm、40 cm`。电势是带符号标量，动画不画方向箭头；零总电势显示为标量抵消，不推定电场为零。SVG 动态具名替代文本包含当前电荷、距离、电势读数和无穷远零点约定；舞台可聚焦并支持窄屏内部横向滚动和方向键。范围只含真空中两个固定点电荷及二者之间的观察点，不含电场矢量、试探电荷、电势能、介质或连续电荷；主题保持 `draft`、`lastReviewed=null`。
 
