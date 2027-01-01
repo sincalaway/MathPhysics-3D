@@ -1810,3 +1810,6 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 
 本地验收：动画组件 Vitest **5/5**，模型与主题集成定向 Vitest 合计 **5 文件、78/78**；根路径 Production preview 专题 Chromium **4/4**。全量 Vitest 首轮 **2,625/2,627**，两项范围外 UI 超时单 worker 隔离 **23/23**；全站 Production preview Playwright **934/941**，7 个范围外溢出失败复测仍复现，详见 `CONTENT-COVERAGE.md`。根路径构建与 222 条索引检查通过；真机触控、人工读屏与学科审核待完成。
+
+
+**Production 与线上验收**：源码提交 `3d4720c225aa29581d68696295e4c92654f03878` 已推送公开 `main`；Cloudflare Pages `mathphysics-3d` 部署 `27548f1e-a84e-43bf-993b-60da9f096b1c` 为 Production/main，正式主题页与[部署别名](https://27548f1e.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-same-denominator)各通过专题 Chromium **4/4**。两域全部 **304** 个构建文件共 **608/608** 次 HTTP 200，响应大小和 SHA-256 与本地完全一致；动画 chunk `assets/FractionAdditionSameDenominatorAnimation-C4SccgkB.js` 为 **4,521 B**，SHA-256 `383be50a4cb0db82898c20d92c3673d333273f23b521663b6157897bf51d4264`。ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-same-denominator.zip` 含 **304** 个文件、未压缩 **5,614,427 B**、压缩后 **2,267,366 B**，SHA-256 `cfa64d18986ecbd732201ddcdb5dacc299f3cba269cd228689f691c3e9a646ad`；全站 E2E 的范围外失败及未通过状态见 `CONTENT-COVERAGE.md`。

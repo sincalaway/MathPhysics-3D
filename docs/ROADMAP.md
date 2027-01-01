@@ -2803,3 +2803,15 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 
 本地验收：模型、动画、主题集成、覆盖登记与索引定向 Vitest **5 文件、78/78**；专题 Production preview Chromium **4/4**。严格 TypeScript、**222** 条主题索引检查、`git diff --check` 与根路径 `VITE_BASE_PATH=/` 构建通过，`dist` 共 **304** 个文件；构建保留 Zod 注释位置提示与约 **891.51 kB** Cuboid 分块警告。全量 Vitest 首轮 **434 文件、2,625/2,627**，两个通用 UI 超时（App 搜索/详情交互、课程目录三级全主题渲染）隔离单 worker 复跑 **23/23**，累计 2,627 项均至少通过一次。全站根路径 Production preview Playwright **934/941**，新专题 **4/4**；7 项范围外失败单 worker 隔离复现 **7/7**，均为课程目录四项窄屏横向溢出、混联电路公式 320px 溢出一项、阶段七首页 320px/768px 溢出两项。全站 E2E 不记为通过。
+
+
+线上发布与归档：源码提交 `3d4720c225aa29581d68696295e4c92654f03878` 已 fast-forward 推送公开 `sincalaway/MathPhysics-3D` 的 `main`；Cloudflare Pages `mathphysics-3d` 部署 `27548f1e-a84e-43bf-993b-60da9f096b1c` 为 Production/main，来源提交前缀 `3d4720c`。正式域与[部署别名](https://27548f1e.mathphysics-3d.pages.dev/#/topic/primary-fraction-addition-same-denominator)专题 Chromium 各 **4/4**；两域全部 **304** 个 dist 文件均 HTTP 200，大小与 SHA-256 逐项同本地一致，共 **608/608**。全站根路径 Production preview Playwright **934/941**，7 项范围外窄屏溢出失败隔离复现 **7/7**，全站不记为通过。ZIP `/workspace/MathPhysics-3D/dist-primary-fraction-addition-same-denominator.zip` 含 **304** 个文件、未压缩 **5,614,427 B**、压缩后 **2,267,366 B**，SHA-256 `cfa64d18986ecbd732201ddcdb5dacc299f3cba269cd228689f691c3e9a646ad`。
+
+关键资源（本地 dist 与两线上域逐字节一致）：
+
+| 文件 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `ca2a7e87c2b051dee214b6dcfcd7289b127e06b5c912be53690581ff9c36cd9b` |
+| `assets/index-BynIEp3U.js` | 625,899 B | `425fa999212465a892f0c5bc4cb0efbe073d6f392389b6f37429ba9ea54cf38f` |
+| `assets/index-CQUuEXDH.css` | 208,597 B | `980b5e4c44cbd220463e0673cd20ba474b1ce54df0d9dd3cf7c94168a9f277d3` |
+| `assets/FractionAdditionSameDenominatorAnimation-C4SccgkB.js` | 4,521 B | `383be50a4cb0db82898c20d92c3673d333273f23b521663b6157897bf51d4264` |
