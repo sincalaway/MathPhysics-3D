@@ -3163,3 +3163,21 @@ Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述
 | `assets/index-BHksL5e8.css` | 228,815 B | `52990b9d469bc5267036b023a15292645564797c04b8c782b3765b00cce1f17d` |
 | `assets/TopicPage-D84BRXvl.js` | 105,532 B | `0192de30c46f24565c7f99a71268139c3449b06f7e9fe538c4ee91f497b267a2` |
 | `assets/PrimaryRangeAnimation-CsZ6x7vK.js` | 5,554 B | `ee959b12cdcb4b3f6379eed2b25a81e3a5091b000c045dd9ae51d1cc1d26156e` |
+
+
+## 小学数学：固定整数记录的四分位距专题发布归档（2027-01-01）
+
+**范围**：`primary-interquartile-range-fixed-integer-data`，只用两组固定虚构整数展示四分位距 `IQR=Q₃−Q₁`。7 条记录 `[3,5,6,9,12,14,18]` 排除总体中位数 9 后，`Q₁=5、Q₃=14、IQR=9`；8 条记录 `[2,4,6,7,9,10,12,14]` 分成两半后，`Q₁=5、Q₃=11、IQR=6`。本专题采用与现有箱线图相同的上下半组各取中位数约定，并说明四分位数存在不同计算约定，不称该算法为唯一规则。仅解释 Q₁ 到 Q₃ 之间中间 50% 数据的跨度；不含异常值围栏、其他离散程度指标、分组数据、总体推断或开放输入。定义与解释参考 [NIST Dataplot IQR](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm)、[OpenStax Introductory Statistics 2e §2.3](https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data) 与 [NIST Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm)；不据此推断中国课程年级映射。
+
+**本地验证**：IQR 模型、专属四阶段动画、主题登记与覆盖定向 Vitest **88/88**；完整 Vitest **475 个测试文件、3,026/3,026 项**通过。严格 TypeScript、**243** 项主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Chromium **3/3**。全站根路径 Production-preview E2E 共 **1,016** 项，**1,010** 项通过、**6** 项范围外失败：课程导航 320px 首页、目录面板、dark/light 各 1 项，混联电路公式 320px 横溢 1 项，阶段七首页 320px 横溢 1 项；全站 E2E 不记为通过。`dist` 共 **326** 个文件、**5,878,964 B**；专属动画块 `assets/PrimaryInterquartileRangeAnimation-y_QgIF_k.js` **5,898 B**。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `fa57ffc4d642255335db4638e9ad841e959500a7` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 后与远端一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `9cdb34ae-763d-4416-87a1-55e594847ca4`，来源提交 `fa57ffc`，别名 [9cdb34ae.mathphysics-3d.pages.dev](https://9cdb34ae.mathphysics-3d.pages.dev)。正式域专题页与部署别名专题 Chromium 各 **3/3**；正式域与别名全部 **326** 个 `dist` 文件各 **326/326** 次 HTTP 200、共 **652/652**，响应长度与 SHA-256 逐项匹配本地构建。Production 上传的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-interquartile-range-fixed-integer-data.zip` 仅含 **326** 个构建文件，未压缩 **5,878,964 B**、ZIP **2,349,935 B**，SHA-256 `9de6b727a1efc83595d369cf67cc660e239347126b4918b39908c58933742b51`；文件集与每个文件字节均和 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `2b484445595ebb1d3257f1bfbb266acd2e10f3a8a0766235acc72e83a125b0ba` |
+| `assets/index-B4iYORfl.js` | 654,783 B | `d8909bda61cffdd5266fa4a01c52624f3687fa9628066ce48a845e04e105a97a` |
+| `assets/index-Bn_rwxoJ.css` | 229,922 B | `9352c11707633506a8f1833a008d71689064295eebacfcdb261c6eec1d0e40f4` |
+| `assets/PrimaryInterquartileRangeAnimation-y_QgIF_k.js` | 5,898 B | `7d87255c9047c1973390961deb2bb4c89ee8020c9dbc9004a217cbb28355e4c0` |
