@@ -2935,3 +2935,9 @@ Turnstile 继续留到内容批次全部完成后。
 | `primary-frequency-table-fixed-integer-data` | 固定整数数据的频数表：逐值计数与总数核验 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 固定 15 条虚构整数记录 `[2,1,3,2,4,1,5,3,2,4,1,2,5,3,4]`，升序列出不同数值 `1、2、3、4、5`，频数依次为 `3、4、3、3、2`；频数合计 `3+4+3+3+2=15`，与记录条数一致。记 `f(v)` 为数值 `v` 在记录中出现的次数，并核对 `Σᵥ f(v)=n`。动画四步为查看原始记录、列出升序不同值、逐值计数、核对合计。范围只处理固定整数频数表，不重做众数判断，不扩展到点图/直方图、相对频数、百分率、概率、其他统计量或开放输入。频数定义与合计关系参考 [OpenStax Introductory Statistics 2e §1.3](https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement)；整数值频数表的逐值计数方式参考 [NIST Integer Frequency Table](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/intfreq.htm)。NIST 页面面向卡方检验的低频合并建议不属于本专题范围。来源仅作数学定义与方法参考，不推断中国教材年级映射；主题保持 `draft`、`lastReviewed=null`。
+
+## 初中数学：平行线被截线所截——同位角相等发布归档（2027-01-02）
+
+专题 `junior-corresponding-angles-equal` 仅说明两平行线被一条截线所截时一对同位角相等，示例 θ=30°–150°；不包含逆命题或其他角关系。完整 Vitest **3,139/3,139**、主题 Chromium **3/3**、255 项主题索引、严格 TypeScript 与根路径构建通过。全站根路径 E2E **1,030/1,052**，其中旧入口/状态用例隔离后 **16/16** 通过，仍有 6 项既有范围外窄屏溢出（课程导航 4、混联电路公式 1、阶段七首页 1），因此不记为全站通过。
+
+源码提交 `5f9383717dbbe7098a751df6914c8b89d51556e1` 已推送并核对授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `e57ded5d-9781-4e2e-a1d1-3ded2f1c55cb`，来源 `5f93837`，别名 [e57ded5d.mathphysics-3d.pages.dev](https://e57ded5d.mathphysics-3d.pages.dev)。正式域与部署别名交互检查通过；两域 **340** 个 `dist` 资源共 **680/680** 次 GET 均 HTTP 200，大小和 SHA-256 逐项匹配本地构建。归档 ZIP `/workspace/mathphysics-fraction-next/dist-junior-corresponding-angles-equal.zip` 含 **340** 个文件、未压缩 **6,023,430 B**、压缩 **2,395,971 B**，SHA-256 `075fa21fc01fa42f4821c72100f48b6e6ac31bc7290825f498605b5c96cb9bf4`，清单和逐文件内容均与 `dist` 完全一致。关键资源哈希详见 `ROADMAP.md`。Turnstile 仍留待所有内容批次之后。

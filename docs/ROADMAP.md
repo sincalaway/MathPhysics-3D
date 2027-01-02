@@ -3402,3 +3402,23 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/JuniorAlternateInteriorAnglesEqualAnimation-DN5OfnqS.js` | 5,640 B | `58da1d4ccf21b3c3794d19e49862f960d86cefd644ed4c9319621831d84ad190` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+## 初中数学：平行线被截线所截——同位角相等专题发布归档（2027-01-02）
+
+**范围**：专题 `junior-corresponding-angles-equal` 只演示两条平行线 ℓ₁、ℓ₂ 被一条截线 t 所截时，标记的同位角 `∠BPR` 与 `∠DQP` 相等。默认 θ=60°，30°–150°为交互示例范围；不扩展到逆命题、其他截线角关系或综合角追踪。数学概念参考 [OpenStax Contemporary Mathematics §10.2 Angles](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，不据此推断中国教材年级或版本；专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：完整 Vitest **497 个测试文件、3,139/3,139**；严格 TypeScript、**255** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,030/1,052**，故不记为全站通过。首轮 22 项失败中，16 项旧专题入口/状态用例隔离后 **16/16** 通过（其中遗漏匹配的固定整数直方图首页用例另行 **1/1**）；6 项范围外窄屏溢出仍可复现：课程导航 4 项、混联电路公式 1 项、阶段七首页 1 项。`dist` 共 **340** 个文件、**6,023,430 B**；专属动画资源 `assets/JuniorCorrespondingAnglesEqualAnimation-8fPiQ6Rm.js` 为 **5,907 B**。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `5f9383717dbbe7098a751df6914c8b89d51556e1` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 部署 `e57ded5d-9781-4e2e-a1d1-3ded2f1c55cb` 为 **Production/main**、来源提交 `5f93837`，部署别名为 [e57ded5d.mathphysics-3d.pages.dev](https://e57ded5d.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名的本专题交互均通过：主题入口、角度滑块至 150°、练习正确反馈、320px 横向键盘滚动及深链刷新。两域全部 **340** 个 `dist` 文件共 **680/680** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地构建。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-junior-corresponding-angles-equal.zip` 含且仅含 **340** 个 `dist` 文件，未压缩 **6,023,430 B**、压缩 **2,395,971 B**，SHA-256 `075fa21fc01fa42f4821c72100f48b6e6ac31bc7290825f498605b5c96cb9bf4`；ZIP 文件集与每个文件的字节内容逐项一致。
+
+| `dist` 关键资源 | 大小 | SHA-256（本地与正式域、部署别名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `2da7e4460985bf9a6b94f87b9d6f762e26d4c6c5d992527375c612995f426d40` |
+| `assets/index-6TGkWGLT.js` | 673,054 B | `a82a6c81becbbb766ec6f4f5c034cfdf249d8325967561967ff79eefab872391` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-CMDtMzv0.js` | 108,383 B | `4d124edaaf7ac4f578a20be99769c448624302d17322f13adcdaa13c59a9b22d` |
+| `assets/JuniorCorrespondingAnglesEqualAnimation-8fPiQ6Rm.js` | 5,907 B | `72ea943d04767220cba43fe26b30e06d83303260c72be102660a9b2769d685ec` |
+
+Turnstile 仍延后至所有内容批次完成后。
