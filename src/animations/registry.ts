@@ -91,6 +91,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'primary-box-plot-2d': lazy(() => import('./PrimaryBoxPlotAnimation')),
   'primary-median-2d': lazy(() => import('./PrimaryMedianAnimation')),
   'primary-mode-2d': lazy(() => import('./PrimaryModeAnimation')),
+  'primary-frequency-table-2d': lazy(() => import('./PrimaryFrequencyTableAnimation')),
   'primary-range-2d': lazy(() => import('./PrimaryRangeAnimation')),
   'primary-interquartile-range-2d': lazy(() => import('./PrimaryInterquartileRangeAnimation')),
   'primary-mean-absolute-deviation-2d': lazy(() => import('./PrimaryMeanAbsoluteDeviationAnimation')),

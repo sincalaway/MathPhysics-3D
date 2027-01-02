@@ -440,6 +440,18 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-mode-frequency-box--maximum { fill: rgba(112,216,192,.16); stroke: #70d8c0; stroke-width: 1.6; }
 .primary-mode-result-box { fill: rgba(112,216,192,.08); stroke: rgba(112,216,192,.5); stroke-width: 1.2; }
 .primary-mode-note { width: 720px; min-width: 720px; line-height: 1.65; }
+.primary-frequency-table-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.primary-frequency-table-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.primary-svg.primary-frequency-table-svg { width: 720px; min-width: 720px; max-width: none; max-height: none; margin-inline: 0; }
+.primary-frequency-table-svg .primary-svg-kicker { font-size: 16px; }
+.primary-frequency-table-svg .primary-svg-small { font-size: 12px; }
+.primary-frequency-table-svg .primary-svg-label { font-size: 14px; }
+.primary-frequency-record { fill: rgba(190,213,239,.1); stroke: rgba(190,213,239,.32); stroke-width: 1; }
+.primary-frequency-distinct-box { fill: rgba(112,216,192,.08); stroke: rgba(112,216,192,.5); stroke-width: 1.2; }
+.primary-frequency-row-box { fill: rgba(190,213,239,.06); stroke: rgba(190,213,239,.2); stroke-width: 1; }
+.primary-frequency-tally { stroke: #70d8c0; stroke-width: 2.4; stroke-linecap: round; }
+.primary-frequency-total-box { fill: rgba(112,216,192,.08); stroke: rgba(112,216,192,.5); stroke-width: 1.2; }
+.primary-frequency-table-note { width: 720px; min-width: 720px; line-height: 1.65; }
 .primary-range-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
 .primary-range-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
 .primary-svg.primary-range-svg { width: 720px; min-width: 720px; max-width: none; max-height: none; margin-inline: 0; }

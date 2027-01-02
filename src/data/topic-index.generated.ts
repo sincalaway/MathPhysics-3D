@@ -519,6 +519,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "众数：用最高频数识别最常见数值 统计与概率 · 众数 小学数学主题参考；具体年级与教材版本待核 统计每个不同数值出现的频数；出现次数达到最高频数的值都是众数。不同数值若各出现相同次数、没有一个比其他值更常出现，则这组数据无众数。 f(v)=\\#\\{i:x_i=v\\},\\quad \\mathrm{Mode}(X)=\\{v:f(v)=f_{\\max}\\} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 v 一项不同的记录值 f(v) 记录值 v 出现的频数 f_{max} 所有记录值中的最高频数 Mode(X) 达到最高频数的众数集合 统计与概率 数据整理 数值数据 频数 众数"
   },
   {
+    "id": "primary-frequency-table-fixed-integer-data",
+    "title": "固定整数数据的频数表：逐值计数与总数核验",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 频数表",
+    "formulaLatex": "f(v)=\\#\\{i:x_i=v\\},\\quad\\sum_{v\\in V}f(v)=n",
+    "summary": "将固定整数记录中的不同数值按升序列出，逐项统计频数，并核对频数合计是否等于记录条数。",
+    "animationType": "primary-frequency-table-2d",
+    "searchText": "固定整数数据的频数表：逐值计数与总数核验 统计与概率 · 频数表 小学数学主题参考；具体年级与教材版本待核 将固定整数记录中的不同数值按升序列出，逐项统计频数，并核对频数合计是否等于记录条数。 f(v)=\\#\\{i:x_i=v\\},\\quad\\sum_{v\\in V}f(v)=n math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 v 一项不同的记录值 f(v) 记录值 v 出现的频数 V 记录中出现的不同整数值集合 n 原始记录总条数 统计与概率 数据整理 整数数据 频数 频数表"
+  },
+  {
     "id": "primary-range-fixed-integer-data",
     "title": "极差：最大值与最小值之差",
     "subject": "math",

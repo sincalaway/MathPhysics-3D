@@ -89,6 +89,7 @@ export const AnimationTypeSchema = z.enum([
   'primary-box-plot-2d',
   'primary-median-2d',
   'primary-mode-2d',
+  'primary-frequency-table-2d',
   'primary-range-2d',
   'primary-interquartile-range-2d',
   'primary-mean-absolute-deviation-2d',

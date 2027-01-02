@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(248);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(60);
+    expect(topics).toHaveLength(249);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(61);
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {
@@ -203,6 +203,39 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('1、2 并列为众数');
     expect(cells[5]).toContain('四个不同值均只出现一次时无众数');
+  });
+
+  it('固定整数频数表独立记录升序逐值计数与合计校验，不重复众数判断', () => {
+    const topic = topics.find((item) => item.id === 'primary-frequency-table-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '固定整数数据的频数表：逐值计数与总数核验',
+      animationType: 'primary-frequency-table-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('f(v)');
+    expect(topic?.formulaLatex).toContain('n');
+    expect(topic?.conditions.join(' ')).toContain('不同数值按升序列为 1、2、3、4、5');
+    expect(topic?.conditions.join(' ')).toContain('频数合计 3+4+3+3+2=15');
+    expect(topic?.conditions.join(' ')).toContain('不讲众数判定、相对频数或百分率');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement',
+      'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/intfreq.htm',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-frequency-table-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('f(v)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('3+4+3+3+2=15');
+    expect(cells[5]).toContain('不比较众数');
   });
 
   it('固定整数极差独立记录最大值减最小值及相同端点对照', () => {
