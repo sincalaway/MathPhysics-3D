@@ -1083,6 +1083,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "对顶角相等：两条相交直线的角关系 图形与几何 · 相交线与角 七至九年级（常见编排参考） 两条直线 AC 与 BD 相交于 O 时，两组对顶角分别相等；用两组平角等于 180° 的关系逐步消去共同邻角证明。 m(\\angle AOB)=m(\\angle COD),\\quad m(\\angle BOC)=m(\\angle DOA) math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 A、O、C 同一直线 AC 上的三点，O 为交点 B、O、D 另一条直线 BD 上的三点，O 为交点 θ=m(∠BOC) 一组对顶角的角度；动画仅示例 30°–150° 180°−θ 与 θ 相邻的两个角各自的度数 图形与几何 相交线 对顶角 平角"
   },
   {
+    "id": "junior-alternate-interior-angles-equal",
+    "title": "平行线被截线所截：内错角相等",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 相交线与平行线",
+    "formulaLatex": "\\ell_1\\parallel\\ell_2,\\quad m(\\angle APQ)=m(\\angle PQR)=\\theta",
+    "summary": "两条平行线被截线所截时，一对位于两平行线之间、分居截线两侧的内错角相等；动画用 ∠APQ 与 ∠PQR 演示。",
+    "animationType": "junior-alternate-interior-angles-equal",
+    "searchText": "平行线被截线所截：内错角相等 图形与几何 · 相交线与平行线 七至九年级（常见编排参考） 两条平行线被截线所截时，一对位于两平行线之间、分居截线两侧的内错角相等；动画用 ∠APQ 与 ∠PQR 演示。 \\ell_1\\parallel\\ell_2,\\quad m(\\angle APQ)=m(\\angle PQR)=\\theta math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ℓ₁、ℓ₂ 两条不同的平行直线 t 分别交 ℓ₁、ℓ₂ 于 P、Q 的截线 ∠APQ、∠PQR 位于两平行线之间且分居截线两侧的一对内错角 θ 两内错角的共同度数；动画仅示例 30°–150° 图形与几何 平行线 截线 内错角"
+  },
+  {
     "id": "probability-from-relative-frequency",
     "title": "重复试验的相对频率与概率估计",
     "subject": "math",
