@@ -3125,3 +3125,22 @@ Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述
 | `assets/index-DaVTuGV6.css` | 226,654 B | `2ddf7b5cfb8415f02cdfe27c870dfa056a07b248d3c88f2d3b4d94c7e4a8c216` |
 | `assets/TopicPage-BlWAv6p2.js` | 105,222 B | `7e8cdcf83923be493118be232c34ae64d54c11660fd7157706d91a63c7c35259` |
 | `assets/PrimaryMedianAnimation-C7ORU0im.js` | 4,516 B | `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2` |
+
+
+## 小学数学：固定整数记录的众数专题发布归档（2027-01-01）
+
+**范围**：`primary-mode-fixed-integer-data`，仅对固定整数记录逐值计数并判定众数。唯一众数示例 `[4,6,3,6,5,6,3]` 排序后为 `[3,3,4,5,6,6,6]`，频数为 `2、1、1、3`，众数为 6；`[1,1,2,2,3,4]` 中 1 与 2 并列达到最高频数 2；`[2,5,7,9]` 四个值各出现一次，按本专题约定无众数。重复记录保留；不含开放输入、分组数据、异常值或总体推断。定义参考 [OpenStax Introductory Statistics 2e §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data)，频数读取与无众数说明参考 [OpenStax Prealgebra 2e §5.5](https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability)；不据此推断中国课程年级映射。
+
+**本地验证**：众数模型、动画、主题登记与覆盖定向 Vitest **90/90**；全量 Vitest **471 个测试文件、3,004/3,004 项**通过。严格 TypeScript、**241** 项主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,003/1,010**；7 项失败均在本专题范围外：课程导航 5 项（首页 320px、目录键盘收起、320px 目录面板、dark/light 主题 320px 各 1 项），混联电路公式窄屏 1 项，阶段七首页 320px 横溢 1 项；因此全站 E2E 不记为通过。`dist` 共 **323** 个文件、未压缩 **5,853,590 B**；专属动画块 `assets/PrimaryModeAnimation-DiRTg3My.js` **5,457 B**。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与Production**：源码提交 `a04d7710d0d4b6378970e422d9f8a0d044bd8f9d` 已推送到获授权的公开仓库 `sincalaway/MathPhysics-3D` `main`，并用远端分支 SHA 核对一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `7fb77e6b-1ab5-4b1b-8fa6-6ef397af936d`，来源提交 `a04d771`，别名 [7fb77e6b.mathphysics-3d.pages.dev](https://7fb77e6b.mathphysics-3d.pages.dev)。正式域专题 Chromium **3/3**；部署别名首轮 **2/3**，唯一失败是“草稿”标记等待超时，针对该用例复测 **1/1** 通过；各专题用例均无 console/pageerror。两域全部 **323** 个 `dist` 文件共 **646/646** 次 GET 最终均 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建；首轮并发核验有两项响应截断，重取后均逐字节匹配。Wrangler 提示工作树有既存未跟踪文件；部署来源明确标记为上述提交，双域全资源核验确认上传内容与 `dist` 一致。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-mode-fixed-integer-data.zip` 含且仅含 **323** 个构建文件、未压缩 **5,853,590 B**、压缩 **2,341,881 B**，SHA-256 `ba13fd28c84209a9c877b0058585d73bee8137dfdda349b9c1932ba14b8dbb47`；文件清单和逐文件字节与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `8c01f1b7bceb61a505279870979e185ba7aa7a9eced565366849819b5836600c` |
+| `assets/index-B_V-fm4L.js` | 652,377 B | `d1bae84681c09a02f141a203e1c52e6b54d92090e8d16e0c537c9d5797bb4547` |
+| `assets/index-DaZ98rFV.css` | 227,630 B | `5a45c116d254940edaa38967f6c2e2eee31cf70879b40554fa1326b5db390452` |
+| `assets/TopicPage--0oA980A.js` | 105,378 B | `9c90e0cc2404f23b213aeb3c12a4e1a3fe3b8ed0cb7d9ab3962a736f96fbefbd` |
+| `assets/PrimaryModeAnimation-DiRTg3My.js` | 5,457 B | `76dbd5dcc55103550b8e3a30c416c534c48ea9a4436e7773db66fa458a6120ae` |
