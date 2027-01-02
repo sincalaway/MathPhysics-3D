@@ -543,6 +543,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "四分位距：Q₃−Q₁ 表示中间一半数据的跨度 统计与概率 · 四分位距 小学数学主题参考；具体年级与教材版本待核 先排序，再按本专题明示的上下半组中位数约定求 Q₁ 和 Q₃；四分位距 IQR=Q₃−Q₁，表示 Q₁ 到 Q₃ 之间中间一半（50%）数据的跨度。 IQR=Q_3-Q_1 math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 n 记录条数 Q_1 下半组的中位数（下四分位数） Q_3 上半组的中位数（上四分位数） IQR 四分位距 Q₃−Q₁ 统计与概率 数据整理 数值数据 四分位数 四分位距 数据跨度"
   },
   {
+    "id": "primary-mean-absolute-deviation-fixed-integer-data",
+    "title": "平均绝对偏差：平均每条记录离算术平均数多远",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 平均绝对偏差",
+    "formulaLatex": "\\mathrm{MAD}=\\frac{1}{n}\\sum_{i=1}^{n}|x_i-\\bar{x}|,\\quad\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i",
+    "summary": "先求固定记录的算术平均数 x̄，再求每条记录到 x̄ 的绝对偏差，并对这些距离取平均；本专题的中心明确是算术平均数，不是中位数。",
+    "animationType": "primary-mean-absolute-deviation-2d",
+    "searchText": "平均绝对偏差：平均每条记录离算术平均数多远 统计与概率 · 平均绝对偏差 小学数学主题参考；具体年级与教材版本待核 先求固定记录的算术平均数 x̄，再求每条记录到 x̄ 的绝对偏差，并对这些距离取平均；本专题的中心明确是算术平均数，不是中位数。 \\mathrm{MAD}=\\frac{1}{n}\\sum_{i=1}^{n}|x_i-\\bar{x}|,\\quad\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条固定整数记录 n 记录条数 \\bar{x} 记录的算术平均数 |x_i-\\bar{x}| 第 i 条记录到算术平均数的绝对距离 \\mathrm{MAD} 关于算术平均数的平均绝对偏差 统计与概率 算术平均数 绝对偏差 平均绝对偏差 数据离散程度"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

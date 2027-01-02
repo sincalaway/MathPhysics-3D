@@ -2082,7 +2082,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **243**，其中小学数学 **58** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **244**，其中小学数学 **59** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2128,6 +2128,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-mode-fixed-integer-data` | 众数：用最高频数识别最常见数值 | 小学数学主题参考；具体年级与教材版本待核 | `f(v)=值 v 出现的次数`；达到最高频数的值为众数 | 草稿 | 固定记录 `[4,6,3,6,5,6,3]` 的众数为 6；`[1,1,2,2,3,4]` 的 1、2 并列为众数；`[2,5,7,9]` 四个不同值均只出现一次时无众数；逐值数频数、不开放输入；OpenStax §2.5、Prealgebra §5.5 仅作定义和方法参考 |
 | `primary-range-fixed-integer-data` | 极差：最大值与最小值之差 | 小学数学主题参考；具体年级与教材版本待核 | `R=x_max−x_min` | 草稿 | 固定整数记录 `[9,4,16,7,12]` 与 `[4,4,5,15,16,16]` 端点均为 4、16，极差都为 12；`[6,11,8,9]` 极差为 5；重复记录保留；极差不描述中间数据的分散情况；不含其他离散程度指标、异常值、分组数据、总体推断或开放输入；NIST §1.3.5.6 仅作方法参考，不推断中国教材年级映射 |
 | `primary-interquartile-range-fixed-integer-data` | 四分位距：Q₃−Q₁ 表示中间一半数据的跨度 | 小学数学主题参考；具体年级与教材版本待核 | `IQR=Q3−Q1` | 草稿 | 固定整数记录按明确的上下半组中位数约定求 Q₁、Q₃；奇数条先排除总中位数、偶数条平分；示例 `IQR=9`、`IQR=6`；解释 Q₁ 到 Q₃ 之间中间 50% 的跨度；不含异常值围栏、其他离散程度指标、分组数据、总体推断或开放输入；NIST、OpenStax 仅作定义和解释参考，不推断中国教材年级映射 |
+| `primary-mean-absolute-deviation-fixed-integer-data` | 平均绝对偏差：平均每条记录离算术平均数多远 | 小学数学主题参考；具体年级与教材版本待核 | `MAD=(1/n)Σabs(xᵢ−x̄)` | 草稿 | 固定记录 `[2,4,4,6]`、`[1,3,5,7]` 的算术平均数均为 4；绝对偏差分别为 `[2,0,0,2]`、`[3,1,1,3]`，MAD 分别为 1、2；中心是算术平均数，不是中位数；不含中位绝对偏差、极差、IQR、方差、标准差、分组数据、总体推断或开放输入；Khan Academy 与 Statistics by Jim 仅作定义/单位参考 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
 | `primary-decimal-times-integer-thousandths` | 千分位小数乘整数：逐列计算与进位 | 小学数学主题参考；千分位方法扩展示例，不绑定年级或教材 | `x=M/1000`；`M=1000m+100a+10b+c`；`P=nM/1000` | 草稿 | 固定因数 `1.000–9.999`，乘数 `0–9`；以整数千分之一逐列乘并传递进位；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，最大 `9.999×9=89.991`；三位小数保留末尾零；4 道练习；不含负数输入或非整数乘数；OpenStax §5.2 仅作算法方法参考 |
@@ -2694,3 +2695,11 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 | `assets/index-B4iYORfl.js` | 654,783 B | `d8909bda61cffdd5266fa4a01c52624f3687fa9628066ce48a845e04e105a97a` |
 | `assets/index-Bn_rwxoJ.css` | 229,922 B | `9352c11707633506a8f1833a008d71689064295eebacfcdb261c6eec1d0e40f4` |
 | `assets/PrimaryInterquartileRangeAnimation-y_QgIF_k.js` | 5,898 B | `7d87255c9047c1973390961deb2bb4c89ee8020c9dbc9004a217cbb28355e4c0` |
+
+
+## 小学数学：固定整数记录的平均绝对偏差（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-mean-absolute-deviation-fixed-integer-data` | 平均绝对偏差：平均每条记录离算术平均数多远 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+只用两组固定虚构整数记录 `[2,4,4,6]` 与 `[1,3,5,7]`。两组算术平均数均为 `x̄=4`；绝对偏差分别为 `[2,0,0,2]`、`[3,1,1,3]`，所以关于算术平均数的平均绝对偏差 `MAD=(Σ|xᵢ−x̄|)/n` 分别为 1 与 2。MAD 保持原数据单位。本专题明确以算术平均数为中心，以免与以中位数为中心的中位绝对偏差混淆；不扩展到极差、四分位距、方差、标准差、分组数据、总体推断或开放输入。定义步骤参考 [Khan Academy 的 MAD review](https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review) 与 [Statistics by Jim 的 MAD 说明](https://statisticsbyjim.com/basics/mean-absolute-deviation/)；不据此推断中国课程年级映射。主题保持 `draft`、`lastReviewed=null`。

@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(243);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(58);
+    expect(topics).toHaveLength(244);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(59);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -179,6 +179,37 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('IQR=9');
     expect(cells[5]).toContain('IQR=6');
+  });
+
+  it('固定整数平均绝对偏差明确以算术平均数为中心并区分中位绝对偏差', () => {
+    const topic = topics.find((item) => item.id === 'primary-mean-absolute-deviation-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '平均绝对偏差：平均每条记录离算术平均数多远',
+      animationType: 'primary-mean-absolute-deviation-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('x_i-\\bar{x}');
+    expect(topic?.conditions.join(' ')).toContain('第一组绝对偏差为 [2,0,0,2]，第二组为 [3,1,1,3]');
+    expect(topic?.conditions.join(' ')).toContain('中位绝对偏差是不同概念');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review',
+      'https://statisticsbyjim.com/basics/mean-absolute-deviation/',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-mean-absolute-deviation-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('MAD=(1/n)Σabs(xᵢ−x̄)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('MAD 分别为 1、2');
+    expect(cells[5]).toContain('不含中位绝对偏差');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {

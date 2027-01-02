@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十八条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -64,6 +64,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-mode-fixed-integer-data',
       'primary-range-fixed-integer-data',
       'primary-interquartile-range-fixed-integer-data',
+      'primary-mean-absolute-deviation-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -78,14 +79,16 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(58);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(58);
+    expect(primaryMathTopics).toHaveLength(59);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(59);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
       const expectedSource = ['primary-mode-fixed-integer-data', 'primary-median-fixed-integer-data'].includes(topic.id)
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
+        : topic.id === 'primary-mean-absolute-deviation-fixed-integer-data'
+        ? 'https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review'
         : topic.id === 'primary-interquartile-range-fixed-integer-data'
         ? 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm'
         : topic.id === 'primary-range-fixed-integer-data'
@@ -237,6 +240,27 @@ describe('阶段二小学数学首批内容', () => {
       'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm',
       'https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data',
       'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('平均绝对偏差以算术平均数为中心并保留固定记录范围', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-mean-absolute-deviation-fixed-integer-data');
+    expect(topic).toMatchObject({
+      title: '平均绝对偏差：平均每条记录离算术平均数多远',
+      animationType: 'primary-mean-absolute-deviation-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toContain('x_i-\\bar{x}');
+    expect(topic?.conditions.join(' ')).toContain('MAD 分别为 1 和 2');
+    expect(topic?.conditions.join(' ')).toContain('以中位数为中心的中位绝对偏差是不同概念');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['1', '2']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['1', '2', '2']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review',
+      'https://statisticsbyjim.com/basics/mean-absolute-deviation/',
     ]);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
@@ -446,6 +470,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-mode-fixed-integer-data': '6',
       'primary-range-fixed-integer-data': '9',
       'primary-interquartile-range-fixed-integer-data': '6',
+      'primary-mean-absolute-deviation-fixed-integer-data': '1',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
