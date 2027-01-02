@@ -83,6 +83,8 @@ ZIP `/workspace/mathphysics-fraction-next/dist-primary-angle-classification.zip`
 
 本地验收：模型、动画、主题和覆盖定向 Vitest **7 文件、107/107**；完整 Vitest **494 文件、3,106/3,106**。严格 TypeScript、**252** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**；全站根路径 Production-preview E2E **1,037/1,043**，6 项范围外失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 1 项；因此全站 E2E 不记为通过。
 
+Production 双域验收：源码提交 `cb51da49847de87a146f258a30b711ac6535bb3a` 已推送并 fetch 核对授权公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `12ae2ddd-7a96-42b2-a5d0-47f2385f01ca` 为 **Production/main**、来源 `cb51da4`，别名 [12ae2ddd.mathphysics-3d.pages.dev](https://12ae2ddd.mathphysics-3d.pages.dev)。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **337** 个 `dist` 文件共 **674/674** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地。归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-angle-complementary-supplementary.zip` 含且仅含 **337** 个构建文件、未压缩 **5,990,288 B**、压缩后 **2,385,540 B**，SHA-256 `177608773813dbb051cecc70697c0e2e0147b830db48187ae2250c0ac95d045a`；ZIP 文件集与逐文件字节 **337/337** 一致。Turnstile 仍延后至所有内容批次完成后。
+
 ## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
 
 | ID | 主题 | 学段 | 状态 |

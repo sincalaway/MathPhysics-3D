@@ -34,6 +34,24 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-CDXN_6G6.js` | 107,527 B | `6eeced55f61f8f3a653e7b71d13812efed13d296604fe7bbab92fe56aa4ae4b5` |
 | `assets/PrimaryAngleClassificationAnimation-JmpF702u.js` | 4,990 B | `ae501c4e966463d3a185e3fa8a730f9e6c877f90a5be7511bec28d17fed8baf2` |
 
+## 小学数学：余角与补角：角度和决定关系（2027-01-02）
+
+新增草稿专题 `primary-angle-complementary-supplementary`。对两个正角度数 `α、β`，`α+β=90°` 时互余、`α+β=180°` 时互补；已知角 `α` 后分别用 `90°−α` 或 `180°−α` 求另一角，并要求另一角为正。交互示例角 `θ` 限定为 1°–89°整度，同时演示两种关系；四个角分别画在不同顶点，明确关系只由度数和决定、不要求相邻。四步讲解和四道练习包含 `90°+90°=180°`。定义参考 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，不据此推断中国教材年级、版本或编排；不扩展到量角器、角分类、相邻角定理、垂直角、平行线或三角形角和。主题保持 `draft`、`lastReviewed=null`，教材映射与人工学科审核待完成。
+
+本地验收：模型、动画、主题数据和覆盖登记定向 Vitest **7 文件、107/107**；完整 Vitest **494 文件、3,106/3,106**。严格 TypeScript、**252** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；构建仍显示既有 Zod 第三方注释提示及约 **891.51 kB** 的 Cuboid 分块警告。首次预览构建未设 `VITE_BASE_PATH=/`，造成根路径浏览器请求 404；按根路径重建后专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,037/1,043**，6 项范围外失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 1 项，因此全站 E2E 不记为通过。
+
+**Production 与双域验收**：源码提交 `cb51da49847de87a146f258a30b711ac6535bb3a` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `12ae2ddd-7a96-42b2-a5d0-47f2385f01ca` 为 **Production/main**、来源 `cb51da4`，别名为 [12ae2ddd.mathphysics-3d.pages.dev](https://12ae2ddd.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-angle-complementary-supplementary)与[部署别名专题页](https://12ae2ddd.mathphysics-3d.pages.dev/#/topic/primary-angle-complementary-supplementary) Chromium 各 **3/3**；两域全部 **337** 个构建文件各 **337/337**、共 **674/674** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地 `dist`；Wrangler 上传 **262** 个文件、复用 **75** 个缓存文件。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-angle-complementary-supplementary.zip` 含且仅含 **337** 个 `dist` 文件，未压缩 **5,990,288 B**、压缩后 **2,385,540 B**，SHA-256 `177608773813dbb051cecc70697c0e2e0147b830db48187ae2250c0ac95d045a`；文件集与逐文件内容 **337/337** 一致。Turnstile 仍延后至所有内容批次完成后。
+
+| 关键 `dist` 资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `f3e1995e556b1e37e3cf23f60d6a5f6ac0ff0f7f51cfcdcc2935993e6f8c68df` |
+| `assets/index-B0jC2nRX.js` | 668,814 B | `fd7f305241068fdfd494a065baa05bc5ac23e184e6d6277d65e41ec90b61ad37` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-B6BvmP3C.js` | 107,764 B | `25d16316dc3ecd37ad677861dfdbdc51eb254ddedbb92b54a1f35ca58a456932` |
+| `assets/PrimaryAngleComplementarySupplementaryAnimation-fPUhFEr7.js` | 6,032 B | `ae0f2041f009600a1b7f2985487c84cbe690f0f221b2b498b9258812ca0950b2` |
+
 ## 小学数学：点图：在数轴上读取数值频数（2027-01-01）
 
 新增草稿专题 `primary-dot-plot-fixed-integer-data`，使用 12 条固定虚构整数记录 `[0,1,1,2,2,2,2,3,3,4,4,4]`，数轴 0–4；每条记录放一个点，同值点沿竖直方向逐个堆叠，最终频数为 `[1,2,4,2,3]`。动画只演示认识刻度、逐条放点、同值堆叠及读取频数四步；范围限数值读数与频数比较，不计算均值、中位数、极差、分布形状或概率，也不开放编辑或作总体推断。参考 [Common Core Grade 6 6.SP.B.4](https://www.thecorestandards.org/Math/Content/6/SP/B/4/) 和 [Illustrative Mathematics Puppy Weights](https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026) 仅用于点图和数值数据呈现的方法/课程背景，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。

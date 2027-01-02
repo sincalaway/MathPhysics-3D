@@ -13,6 +13,12 @@ Production 来源提交为 `105584bdf94ae54be2a089c4922660cbb5c227ea`；Cloudfla
 
 本地专题模型、动画、主题和覆盖定向 Vitest **4 个文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**。主题索引 **251** 项、严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。根路径 Production-preview 专题 Chromium **3/3**；全站 Production-preview E2E **1,033/1,040**，7 项范围外横溢失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项。开发服务器首轮因共享 KaTeX 字体路径返回 403，改用根路径 Production 预览后专题全过。源码提交 `36b8f78a279afd81cca824ee121e3bb6794f9d54` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `37a39428-8c16-463c-afec-e5c7eb36e0de`，正式域与部署别名专题 Chromium 各 **3/3**，两域 **336** 个 `dist` 资源共 **672/672** 次 GET 均 HTTP 200，响应长度和 SHA-256 逐项匹配。ZIP 及关键资源哈希见 `ROADMAP.md`。自动化校核不代替人工学科审核。
 
+## 小学数学：余角与补角：角度和决定关系（2027-01-02）
+
+对正整度角 `α、β`，`α+β=90°` 当且仅当两角互余；已知 `α` 时另一角为 `β=90°−α`，且两角均须为正（整数角各在 1°–89°）。`α+β=180°` 当且仅当两角互补；已知 `α` 时 `β=180°−α`，且两角均须为正（整数角各在 1°–179°），所以 `90°+90°=180°` 也构成互补。判定仅依赖度数和，不要求相邻或共顶点；交互示例角限为 1°–89°，并将余角对、补角对分别画在不同顶点。定义参照 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)。范围不含量角器、角分类、相邻角定理、垂直角、平行线或三角形角和；主题保持 `draft`、`lastReviewed=null`，中国教材映射及人工学科审查待完成。
+
+模型、动画、主题与覆盖登记定向 Vitest **7 文件、107/107**；完整 Vitest **494 文件、3,106/3,106**。严格 TypeScript、**252** 项主题索引、`git diff --check` 与根路径 Production 构建通过；专题 Production-preview Chromium **3/3**。全站 Production-preview E2E **1,037/1,043**，6 项范围外失败为课程导航窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 1 项，因此不记全站通过。源码提交 `cb51da49847de87a146f258a30b711ac6535bb3a` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `12ae2ddd-7a96-42b2-a5d0-47f2385f01ca`，正式域与部署别名 Chromium 各 **3/3**；两域全部 **337** 个构建资源共 **674/674** 次 GET 的 HTTP 状态、响应长度与 SHA-256 均和本地一致。ZIP 与关键资源哈希见 `ROADMAP.md`；自动化校核不代替人工学科审核。
+
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 平行四边形 ABCD 按定义满足 `AB∥CD`、`AD∥BC`。作对角线 BD，由 `AB∥CD` 得内错角 `∠ABD=∠CDB`，由 `AD∥BC` 得 `∠ADB=∠CBD`；且 `BD=DB` 为公共边。两组角及其夹边相等，故 `△ABD≅△CDB（ASA）`；对应关系 `A↔C、B↔D、D↔B` 给出 `AB=CD`、`AD=CB`。
 
