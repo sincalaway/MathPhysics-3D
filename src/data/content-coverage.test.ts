@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(241);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(56);
+    expect(topics).toHaveLength(242);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(57);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -118,6 +118,34 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('1、2 并列为众数');
     expect(cells[5]).toContain('四个不同值均只出现一次时无众数');
+  });
+
+  it('固定整数极差独立记录最大值减最小值及相同端点对照', () => {
+    const topic = topics.find((item) => item.id === 'primary-range-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '极差：最大值与最小值之差',
+      animationType: 'primary-range-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('x_{\\max}-x_{\\min}');
+    expect(topic?.conditions.join(' ')).toContain('记录 A 与 B 的中间记录不同但极差相同');
+    expect(topic?.conditions.join(' ')).toContain('不能描述中间记录怎样分散');
+    expect(topic?.sources.some((source) => source.url === 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-range-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('R=x_max−x_min');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('极差都为 12');
+    expect(cells[5]).toContain('极差不描述中间数据的分散情况');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {

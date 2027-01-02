@@ -519,6 +519,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "众数：用最高频数识别最常见数值 统计与概率 · 众数 小学数学主题参考；具体年级与教材版本待核 统计每个不同数值出现的频数；出现次数达到最高频数的值都是众数。不同数值若各出现相同次数、没有一个比其他值更常出现，则这组数据无众数。 f(v)=\\#\\{i:x_i=v\\},\\quad \\mathrm{Mode}(X)=\\{v:f(v)=f_{\\max}\\} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 v 一项不同的记录值 f(v) 记录值 v 出现的频数 f_{max} 所有记录值中的最高频数 Mode(X) 达到最高频数的众数集合 统计与概率 数据整理 数值数据 频数 众数"
   },
   {
+    "id": "primary-range-fixed-integer-data",
+    "title": "极差：最大值与最小值之差",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 极差",
+    "formulaLatex": "R=x_{\\max}-x_{\\min}",
+    "summary": "固定整数记录的极差等于最大值减最小值；极差只由这两个端点决定。",
+    "animationType": "primary-range-2d",
+    "searchText": "极差：最大值与最小值之差 统计与概率 · 极差 小学数学主题参考；具体年级与教材版本待核 固定整数记录的极差等于最大值减最小值；极差只由这两个端点决定。 R=x_{\\max}-x_{\\min} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 x_{min} 所有记录中的最小值 x_{max} 所有记录中的最大值 R 极差 统计与概率 数据整理 数值数据 极差 最大值 最小值"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

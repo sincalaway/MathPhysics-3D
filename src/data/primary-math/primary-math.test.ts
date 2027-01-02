@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十六条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十七条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -62,6 +62,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-stem-and-leaf-fixed-integer-data',
       'primary-median-fixed-integer-data',
       'primary-mode-fixed-integer-data',
+      'primary-range-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -76,14 +77,16 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(56);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(56);
+    expect(primaryMathTopics).toHaveLength(57);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(57);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
       const expectedSource = ['primary-mode-fixed-integer-data', 'primary-median-fixed-integer-data'].includes(topic.id)
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
+        : topic.id === 'primary-range-fixed-integer-data'
+        ? 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm'
         : topic.id === 'primary-box-plot-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots'
         : topic.id === 'primary-histogram-equal-width-fixed-integer-data'
@@ -187,6 +190,26 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.sources.map((source) => source.url)).toEqual([
       'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data',
       'https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('固定整数记录的极差只由最大值与最小值决定', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-range-fixed-integer-data');
+    expect(topic).toMatchObject({
+      title: '极差：最大值与最小值之差',
+      animationType: 'primary-range-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toBe('R=x_{\\max}-x_{\\min}');
+    expect(topic?.conditions.join(' ')).toContain('中间记录不同但极差相同');
+    expect(topic?.conditions.join(' ')).toContain('不能描述中间记录怎样分散');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['12', '12', '5']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['9', '12', '0']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm',
     ]);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
@@ -394,6 +417,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-stem-and-leaf-fixed-integer-data': '23',
       'primary-median-fixed-integer-data': '5',
       'primary-mode-fixed-integer-data': '6',
+      'primary-range-fixed-integer-data': '9',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
