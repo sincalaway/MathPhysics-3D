@@ -438,6 +438,18 @@ ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-roo
 
 归档 ZIP `/workspace/mathphysics-fraction-next/dist-junior-vertical-angles-equal.zip` 含且仅含 **338** 个 `dist` 文件，未压缩 **6,001,493 B**、压缩后 **2,389,064 B**，SHA-256 `542736e9920a246304dd3c12a473938a7aabbe8cf6f2743eb590bc8877bc637d`；文件集与逐文件字节 **338/338** 一致。
 
+**Production 与双域验收**：源码提交 `a11bb11ad77bca291a0bbdd2a80eed2ff8f32877` 已推送并 fetch 核对授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `10a445bc-0242-40f6-8c93-524104e43aa8` 为 **Production/main**、来源 `a11bb11`，部署别名为 [10a445bc.mathphysics-3d.pages.dev](https://10a445bc.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/junior-vertical-angles-equal)与部署别名专题页 Chromium 各 **3/3**；两域全部 **338** 个 `dist` 文件各 **338/338**、共 **676/676** 次 GET 均 HTTP 200，响应大小和 SHA-256 逐项匹配本地构建。Wrangler 上传 **262** 个文件、复用 **76** 个缓存文件；Production 发布的是根路径 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `a9236ec38b2c0af296f5fedaab57e8bea7335b4d88bb1fc9a0e38728992c4b9d` |
+| `assets/index-D6xq4R87.js` | 670,203 B | `d3ec3e322cc599888a4b1d81017ad8a293403c7402392d67abab880885be336c` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-B95oBwmR.js` | 107,956 B | `1b3bcd847301b17dc842de3ba4855b7b639100104685c1ff46c9281956d44c97` |
+| `assets/JuniorVerticalAnglesEqualAnimation-DNZorbwq.js` | 5,635 B | `e1de4b12c4c40f3db1ac437b3b3bb695790bbabdf60648c11b3c410bb8df8c12` |
+
+Turnstile 仍延后至所有内容批次完成后。
+
 ## 初中数学：圆外一点引两条切线段相等（2026-12-26）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

@@ -3361,3 +3361,23 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/PrimaryAngleMeasurementAnimation-B4tsIWlm.js` | 5,118 B | `a1e247102264672690b1e7ec049f357e6d58fa8bf2fa5cade146d8524d45a82f` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+## 初中数学：对顶角相等专题发布归档（2027-01-02）
+
+**范围**：新增 `junior-vertical-angles-equal`，仅讨论两条直线 AC、BD 相交于 O 所成的两组对顶角。以两组平角各等于 180°并消去共同邻角证明 `m(∠AOB)=m(∠COD)` 与 `m(∠BOC)=m(∠DOA)`；滑块 `θ=m(∠BOC)` 的 30°–150°只是演示范围。概念参考 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，证明思路参考 [Khan Academy](https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/proof-vertical-angles-are-equal)。不扩展到平行线/截线或综合角追踪；主题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：专题模型、动画、覆盖和登记定向 Vitest **104/104**；完整 Vitest **495 个文件、3,119/3,119**。严格 TypeScript、**253** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,018/1,046**，28 项范围外失败涉及课程导航窄屏溢出、混联电路公式窄屏、其他专题入口/状态断言和简谐能量动画时序，因此全站 E2E 不记为通过。全站中失败的旧专题线性不等式与消元法，各自单 worker 定向复测 **3/3** 通过（合计 **6/6**）。`dist` 共 **338** 个文件、**6,001,493 B**；专属动画块 `assets/JuniorVerticalAnglesEqualAnimation-DNZorbwq.js` **5,635 B**。
+
+**公开仓库与 Production**：源码提交 `a11bb11ad77bca291a0bbdd2a80eed2ff8f32877` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 部署 ID `10a445bc-0242-40f6-8c93-524104e43aa8` 为 **Production/main**、来源提交 `a11bb11`，部署别名 [10a445bc.mathphysics-3d.pages.dev](https://10a445bc.mathphysics-3d.pages.dev)。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **338** 个 `dist` 文件各 **338/338**、合计 **676/676** 次 GET 均 HTTP 200，响应大小及 SHA-256 逐项匹配本地构建；Wrangler 上传 **262** 个文件、复用 **76** 个缓存文件。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-junior-vertical-angles-equal.zip` 含且仅含 **338** 个 `dist` 文件，未压缩 **6,001,493 B**、压缩 **2,389,064 B**，SHA-256 `542736e9920a246304dd3c12a473938a7aabbe8cf6f2743eb590bc8877bc637d`；清单与逐文件字节 **338/338** 一致。
+
+| `dist` 资源 | 大小 | SHA-256（本地与正式域、部署别名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `a9236ec38b2c0af296f5fedaab57e8bea7335b4d88bb1fc9a0e38728992c4b9d` |
+| `assets/index-D6xq4R87.js` | 670,203 B | `d3ec3e322cc599888a4b1d81017ad8a293403c7402392d67abab880885be336c` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-B95oBwmR.js` | 107,956 B | `1b3bcd847301b17dc842de3ba4855b7b639100104685c1ff46c9281956d44c97` |
+| `assets/JuniorVerticalAnglesEqualAnimation-DNZorbwq.js` | 5,635 B | `e1de4b12c4c40f3db1ac437b3b3bb695790bbabdf60648c11b3c410bb8df8c12` |
+
+Turnstile 仍延后至所有内容批次完成后。
