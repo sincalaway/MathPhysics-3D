@@ -3223,3 +3223,24 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/PrimaryVarianceStandardDeviationAnimation-DqFa1abd.js` | 6,409 B | `f84c0a13da32ffa69c54a646a530d9b4dd0dad5a537a19c0d6c6c73f0113c04c` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 高中数学：固定整数样本的样本方差与样本标准差专题发布归档（2027-01-01）
+
+**范围**：`senior-sample-variance-standard-deviation-fixed-integer-data`，固定整数样本 `[2,4,6]`：`n=3`、`x̄=4`、平方离差和 `8`、`n−1=2`、`s²=4 u²`、`s=2 u`。五阶段专属 SVG 动画与练习仅覆盖均值、平方离差、`n−1` 分母、样本方差和样本标准差；不扩展到总体方差重讲、随机变量分布、随机抽样/模拟、标准误、置信区间或推断检验。公式与定义参考 [OpenStax Introductory Statistics 2e §2.7](https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data)；[教育部高中课程方案通知](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html) 仅作课程框架背景，不用于断言具体教材、模块或年级映射。专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：源码提交 `d9214592f27f99e86021b57a0192f2fcb8f51adc` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main`，GitHub API 核对远端一致。完整 Vitest **482 个文件、3,051/3,051 项通过**；严格 TypeScript、**246** 条主题索引、`git diff --check` 和根路径 Production 构建通过。专题 Chromium 本地 **3/3**。全站根路径 Production-preview E2E **993/1,025**，32 项失败：课程导航 5 项、混联电路公式 1 项、阶段七首页窄屏 1 项、既有高中专题首页计数断言 25 项；如实保留失败数，不记为全站通过。构建保留既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告；`dist` 为 **329** 个文件、**5,916,368 B**。
+
+**公开仓库与 Production**：Cloudflare Pages `mathphysics-3d` 环境 **Production**、分支 `main`、来源提交 `d921459`，部署 ID `14b4d0f8-5194-4274-a9f3-0245cce9645c`，别名 [14b4d0f8.mathphysics-3d.pages.dev](https://14b4d0f8.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 和部署别名专题 Chromium 各 **3/3**；两域的全部 **329** 个资源逐项 HTTP 200、响应长度与 SHA-256 均匹配 `dist`，共 **658/658** 项。部署上传 255 个文件、复用 74 个缓存文件。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-senior-sample-variance-standard-deviation-fixed-integer-data.zip` 含 **329** 个构建文件，未压缩 **5,916,368 B**、ZIP **2,361,228 B**，SHA-256 `ed3b7c141d07f4eafdabf664c2183298d368d0bbe9712fab13bdd414713a9d07`；文件集与逐文件字节均和 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `b962e6eaa845ceb4bc0f5dff0aaed528ff14081296782f3da9c0e12b5193c690` |
+| `assets/index-Bg17hjos.js` | 659,832 B | `374f4de24c72bd75904fc03c282ecb5c10d7b199e001c23d53385ec6dee4c8f0` |
+| `assets/index-DKyU0Buy.css` | 231,745 B | `37c1856eed36ff408d6def9af0ce5b60fa0111ef8f3d334cbc44310fca9d3f7f` |
+| `assets/TopicPage-DOQ9I6nq.js` | 106,420 B | `77b5bacb0217247fd07c50ec44722b4c0f91382be6214c104ec0ea0498b8db7d` |
+| `assets/SeniorSampleVarianceStandardDeviationAnimation-BdxHT3YZ.js` | 4,714 B | `b287e058bccfa971b41827e6407fabe3d9b21b2831c3da2fc9733c032e843984` |
+
+Turnstile 仍延后至所有内容批次完成后。

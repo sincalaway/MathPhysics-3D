@@ -2754,3 +2754,22 @@ Turnstile 继续留到内容批次全部完成后。
 只使用固定整数样本 `[2,4,6]`，`n=3`、样本均值 `x̄=4`、平方离差和为 8；样本方差 `s²=Σ(xᵢ−x̄)²/(n−1)=8/(3−1)=4 u²`，样本标准差 `s=√s²=2 u`。`n−1` 是样本方差估计所用分母，不把有限样本说成总体完整记录或精确总体方差；方差单位为 `u²`，标准差回到 `u`。排除总体方差重讲、随机变量分布方差、随机抽样/随机模拟、标准误、置信区间和推断检验。样本公式与样本标准差定义参考 [OpenStax Introductory Statistics 2e §2.7](https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data)；教育部高中课程方案通知仅作课程框架背景，不据此断言具体教材、模块或年级映射。主题保持 `draft`、`lastReviewed=null`。
 
 Turnstile 继续留到内容批次全部完成后。
+
+
+## 高中数学：固定整数样本的样本方差与样本标准差——发布验收（2027-01-01）
+
+**代码与本地验收**：源码提交 `d9214592f27f99e86021b57a0192f2fcb8f51adc` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main`，GitHub API 核对远端一致。完整 Vitest **482 个文件、3,051/3,051 项通过**；严格 TypeScript、**246 条主题索引**、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Chromium 本地 **3/3**。全站根路径 Production-preview E2E **993/1,025**；32 项失败包括课程导航 5 项、混联电路公式 1 项、阶段七首页窄屏 1 项，以及既有高中专题首页计数断言 25 项；全站 E2E 不记为通过。构建产物 `dist` 共 **329** 个文件、**5,916,368 B**；既有 Zod 注释提示与约 **891.51 kB** Cuboid 分块警告仍在。
+
+**Cloudflare Pages Production 与双域验收**：项目 `mathphysics-3d`，环境 **Production**、分支 `main`、来源提交 `d921459`，部署 ID `14b4d0f8-5194-4274-a9f3-0245cce9645c`，部署别名 [14b4d0f8.mathphysics-3d.pages.dev](https://14b4d0f8.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名专题 Chromium 各 **3/3**。两域的全部 **329** 个 `dist` 文件均逐项 HTTP 200，响应长度及 SHA-256 匹配本地文件，共 **658/658** 项；上传 255 个文件、复用 74 个缓存文件。
+
+**Production ZIP**：`/workspace/mathphysics-fraction-next/dist-senior-sample-variance-standard-deviation-fixed-integer-data.zip` 含 **329** 个文件，未压缩 **5,916,368 B**、ZIP **2,361,228 B**，SHA-256 `ed3b7c141d07f4eafdabf664c2183298d368d0bbe9712fab13bdd414713a9d07`；ZIP 文件集与逐文件字节均和 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `b962e6eaa845ceb4bc0f5dff0aaed528ff14081296782f3da9c0e12b5193c690` |
+| `assets/index-Bg17hjos.js` | 659,832 B | `374f4de24c72bd75904fc03c282ecb5c10d7b199e001c23d53385ec6dee4c8f0` |
+| `assets/index-DKyU0Buy.css` | 231,745 B | `37c1856eed36ff408d6def9af0ce5b60fa0111ef8f3d334cbc44310fca9d3f7f` |
+| `assets/TopicPage-DOQ9I6nq.js` | 106,420 B | `77b5bacb0217247fd07c50ec44722b4c0f91382be6214c104ec0ea0498b8db7d` |
+| `assets/SeniorSampleVarianceStandardDeviationAnimation-BdxHT3YZ.js` | 4,714 B | `b287e058bccfa971b41827e6407fabe3d9b21b2831c3da2fc9733c032e843984` |
+
+Turnstile 继续留到内容批次全部完成后。
