@@ -483,6 +483,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "箱线图：由五数概括画出箱与须 统计与概率 · 箱线图与五数概括 小学数学主题参考；具体年级与教材版本待核 对一组固定整数数据排序，按明确的两半中位数约定求五数概括，并在数轴上画出从 Q₁ 到 Q₃ 的箱及延至最小值、最大值的须。 S_5=(x_{\\min},Q_1,Q_2,Q_3,x_{\\max}) math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 xᵢ 固定记录中的第 i 个整数 Q₁ 排除总体中位数后，下半组的中位数 Q₂ 整组数据的中位数 Q₃ 排除总体中位数后，上半组的中位数 S₅ 按最小值、Q₁、Q₂、Q₃、最大值排列的五数概括 统计与概率 数据整理 数值数据 箱线图 五数概括"
   },
   {
+    "id": "primary-stem-and-leaf-fixed-integer-data",
+    "title": "茎叶图：按位分组并读取固定整数记录",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 茎叶图",
+    "formulaLatex": "x=10s+\\ell,\\quad s=\\lfloor x/10\\rfloor,\\quad \\ell=x-10s",
+    "summary": "将两位整数的十位作为茎、个位作为叶；茎按升序排列，同一茎的叶也按升序排列，并保留每条重复记录。",
+    "animationType": "primary-stem-and-leaf-2d",
+    "searchText": "茎叶图：按位分组并读取固定整数记录 统计与概率 · 茎叶图 小学数学主题参考；具体年级与教材版本待核 将两位整数的十位作为茎、个位作为叶；茎按升序排列，同一茎的叶也按升序排列，并保留每条重复记录。 x=10s+\\ell,\\quad s=\\lfloor x/10\\rfloor,\\quad \\ell=x-10s math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x 一条固定的两位整数记录 s 茎：整数 x 的十位数字 ℓ 叶：整数 x 的个位数字 统计与概率 数据整理 数据表达 茎叶图 数值数据 频数"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

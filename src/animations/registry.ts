@@ -87,6 +87,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'simple-line-chart-2d': lazy(() => import('./SimpleLineChartAnimation')),
   'primary-dot-plot-2d': lazy(() => import('./PrimaryDotPlotAnimation')),
   'primary-histogram-2d': lazy(() => import('./PrimaryHistogramAnimation')),
+  'primary-stem-and-leaf-2d': lazy(() => import('./PrimaryStemAndLeafAnimation')),
   'primary-box-plot-2d': lazy(() => import('./PrimaryBoxPlotAnimation')),
   'primary-pie-chart-2d': lazy(() => import('./PrimaryPieChartAnimation')),
   'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),

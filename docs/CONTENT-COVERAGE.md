@@ -46,6 +46,11 @@ Production 双域验收：源码提交 `078f8ae2afa06dd46d16711a8deb9fa58e3e7211
 
 归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-histogram-equal-width-fixed-integer-data.zip` 含且仅含 **319** 个 `dist` 文件，未压缩 **5,804,268 B**、压缩后 **2,344,304 B**；文件集及逐文件字节与 `dist` 精确一致，SHA-256 `21143a24228048ae540ffc6d6b0a5eab8f4f4d43428729b1bcf22113475ae404`。关键线上资源：`index.html` **628 B**、SHA-256 `e61ba4c2474d28c72274ca4019a1eb2ff62ce9b10898b3810203c1c2e0fa0893`；`assets/PrimaryHistogramAnimation-BZGOY012.js` **4,910 B**、SHA-256 `2c25576cf96431ce4eae5a622c379d26d1ec2eef281efa04d359eff6d440aac7`。Production 实际上传的是根路径 `dist`。
 
+## 小学数学：茎叶图：按位分组并读取固定整数记录（2027-01-01）
+登记：`primary-stem-and-leaf-fixed-integer-data`；小学数学主题参考，具体年级与教材版本待核；`draft`。
+
+固定 20 条虚构两位整数记录按十位茎分行，个位叶逐行升序排列；每个叶表示一条记录并保留重复值。默认记录的分组为 `1 | 2 3 5 8 8`、`2 | 1 2 3 4 5 7 9`、`3 | 1 5 5 8`、`4 | 2 4 7 9`，键 `2 | 3 = 23`。只讲固定数据的整理与读取，不含开放输入、并列茎叶图、异常值规则或总体推断。方法参考 [OpenStax Introductory Statistics 2e §2.1](https://openstax.org/books/introductory-statistics-2e/pages/2-1-stem-and-leaf-graphs-stemplots-line-graphs-and-bar-graphs)；不据此推断中国教材年级映射。主题保持 `draft`、`lastReviewed=null`。
+
 ## 小学数学：整数乘正真分数：把同一分数重复 n 组（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -2077,7 +2082,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **238**，其中小学数学 **53** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **239**，其中小学数学 **54** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2118,6 +2123,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-dot-plot-fixed-integer-data` | 点图：在数轴上读取数值频数 | 小学数学主题参考；具体年级与教材版本待核 | 每个点=1 条；`f(x)` 为数值 x 的点数 | 草稿 | 0–4 数轴上的固定 12 条虚构整数记录，每个点代表一条记录，相同值逐个向上堆叠；最终频数为 1、2、4、2、3；只练读数与频数比较；CCSS 6.SP.B.4、Illustrative Mathematics 仅作方法参考，不推断中国教材年级映射 |
 | `primary-histogram-equal-width-fixed-integer-data` | 直方图：按等宽区间读取整数数据频数 | 小学数学主题参考；具体年级与教材版本待核 | `fⱼ=# {i: aⱼ≤xᵢ<aⱼ+w}`，`w=5` | 草稿 | 20 条固定虚构整数阅读时长记录分入 `[0,5)`、`[5,10)`、`[10,15)`、`[15,20)`；等宽 5 分钟、左闭右开、相邻矩形无缝；频数 4、5、6、5，合计 20；只读区间频数，不含不等宽区间、频率密度、概率推断或开放编辑；OpenStax §2.2 与 NIST 仅作统计图方法参考 |
 | `primary-box-plot-fixed-integer-data` | 箱线图：由五数概括画出箱与须 | 小学数学主题参考；具体年级与教材版本待核 | `S₅=(min,Q₁,Q₂,Q₃,max)`；排除整体中位数后取两半中位数 | 草稿 | 固定记录 `[7,2,11,4,9,3,5]`；排序后五数概括为 2、3、5、9、11；数轴箱体 `[3,9]`、中位线 5、须端 2 与 11；仅表示五数概括，不做异常值围栏、IQR 规则、组间比较、总体推断或开放输入；OpenStax、NIST、LibreTexts 仅作箱线图方法参考，不推断中国教材年级映射 |
+| `primary-stem-and-leaf-fixed-integer-data` | 茎叶图：按位分组并读取固定整数记录 | 小学数学主题参考；具体年级与教材版本待核 | `x=10s+ℓ`（十位茎 `s`、个位叶 `ℓ`） | 草稿 | 20 条固定虚构两位整数记录，茎升序、行内叶升序；重复叶保留，每叶对应一条记录；键 `2&nbsp;|&nbsp;3 = 23`；不含开放输入；不含并列茎叶图、异常值规则或总体推断；OpenStax §2.1 仅作茎叶图方法参考 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
 | `primary-decimal-times-integer-thousandths` | 千分位小数乘整数：逐列计算与进位 | 小学数学主题参考；千分位方法扩展示例，不绑定年级或教材 | `x=M/1000`；`M=1000m+100a+10b+c`；`P=nM/1000` | 草稿 | 固定因数 `1.000–9.999`，乘数 `0–9`；以整数千分之一逐列乘并传递进位；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，最大 `9.999×9=89.991`；三位小数保留末尾零；4 道练习；不含负数输入或非整数乘数；OpenStax §5.2 仅作算法方法参考 |
@@ -2614,3 +2620,10 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 | `primary-box-plot-fixed-integer-data` | 箱线图：由五数概括画出箱与须 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 固定记录 `[7,2,11,4,9,3,5]` 排序后为 `[2,3,4,5,7,9,11]`。按奇数记录排除总体中位数，再分别取上下两半中位数，得 `Q₁=3、Q₂=5、Q₃=9`，五数概括为 `(2,3,5,9,11)`；仅在数轴上表示最小值、箱体、中位线和最大值。范围不含异常值围栏、IQR 规则、组间比较、总体推断或开放输入。方法参考 [OpenStax §2.4](https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots)、[NIST Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm) 与 [LibreTexts Five Number Summary and Box Plots](https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1) 仅核对箱线图和四分位数方法，不推断中国教材年级映射；主题保持 `draft`、`lastReviewed=null`。
+
+## 小学数学：茎叶图：按位分组并读取固定整数记录（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-stem-and-leaf-fixed-integer-data` | 茎叶图：按位分组并读取固定整数记录 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+固定记录 `[27,12,35,18,42,23,49,15,31,18,24,38,21,44,35,29,13,47,22,25]` 排序后按十位分为 `1 | 2 3 5 8 8`、`2 | 1 2 3 4 5 7 9`、`3 | 1 5 5 8`、`4 | 2 4 7 9`。每个叶表示一条记录，重复叶保留；键 `2 | 3 = 23`。仅做固定记录的整理、逐步排序和读取，不含开放输入、并列茎叶图、异常值规则或总体推断。方法参考 [OpenStax Introductory Statistics 2e §2.1](https://openstax.org/books/introductory-statistics-2e/pages/2-1-stem-and-leaf-graphs-stemplots-line-graphs-and-bar-graphs)；不据此推断中国课程年级映射；主题保持 `draft`、`lastReviewed=null`。
