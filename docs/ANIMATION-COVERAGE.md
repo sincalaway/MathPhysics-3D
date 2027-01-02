@@ -1855,3 +1855,16 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 本地验收：箱线图模型/动画及主题登记定向 Vitest **83/83**；完整 Vitest **465 个文件、2,969/2,969**；严格 TypeScript、**238** 项主题索引和根路径 Production 构建通过。箱线图专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **994/1,001**；7 项范围外失败为课程导航 320px 场景 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项，因此不记为全站通过。
 
 **Production 与线上验收**：Cloudflare Pages `mathphysics-3d` Production/main 部署 `8522c512-f925-44a6-8705-2fe9168bdd5d`，来源提交 `5a444c0`；[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-box-plot-fixed-integer-data) Chromium **3/3**，[部署别名专题页](https://8522c512.mathphysics-3d.pages.dev/#/topic/primary-box-plot-fixed-integer-data) **2/3**。别名有一项直达专题页检查在 5 秒时仍停留于“正在加载知识详情…”，未找到草稿标记，未见 `console.error` 或 `pageerror`；其余两项通过。两域全部 **320** 个 `dist` 文件各 **320/320** 次 GET 均 HTTP 200，长度及 SHA-256 与本地逐项匹配，共 **640/640**。归档 ZIP 含 **320** 个文件，未压缩 **5,818,922 B**、压缩后 **2,330,402 B**，SHA-256 `cbb57230f1296e062ed75be9177ec66043b369e33ecf190bd56080493d592d5d`，与根路径 `dist` 文件集和内容完全一致；动画块及关键资源指纹见 `ROADMAP.md`。
+
+
+## 小学数学：固定整数茎叶图（2027-01-01）
+
+| 主题 ID | 动画类型 | 覆盖范围 |
+| --- | --- | --- |
+| `primary-stem-and-leaf-fixed-integer-data` | `primary-stem-and-leaf-2d` | 对固定 20 条虚构两位整数依次排序、按十位分组为茎、排列个位叶并读取记录；叶序升序且重复值保留，键 `2 | 3 = 23`。 |
+
+**边界**：单列固定数据；不支持开放输入、并列茎叶图或异常值规则，不作总体推断。方法参考 [OpenStax Introductory Statistics 2e §2.1](https://openstax.org/books/introductory-statistics-2e/pages/2-1-stem-and-leaf-graphs-stemplots-line-graphs-and-bar-graphs)。
+
+**验收**：茎叶图专项 Vitest **75/75**；全量 Vitest **467 个文件、2,980/2,980**；严格 TypeScript、239 项主题索引及根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **998/1,004**，6 项均为范围外失败（课程导航 320px 场景 4 项；混联电路公式窄屏 1 项；阶段七首页 320px 1 项），故不记作全站通过。
+
+**线上**：Cloudflare Pages Production/main 部署 `89a75263-8bec-4c5e-a045-221bb8933022`，别名 `https://89a75263.mathphysics-3d.pages.dev`；正式域与别名的茎叶图交互各 **3/3**。两域各 **321/321** 个资源 HTTP 200 且长度和 SHA-256 均匹配，共 **642/642**。归档 ZIP 与关键资源哈希记录在 `ROADMAP.md`。

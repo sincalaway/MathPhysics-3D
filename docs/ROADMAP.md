@@ -3088,3 +3088,22 @@ ZIP `/workspace/MathPhysics-3D/dist-primary-equivalent-fractions.zip` 含 **307*
 | `assets/index-BPoSTj0Q.css` | 221,017 B | `6187ff2da173de1393bf57bb56186b5b682437d71477542209fff708e997469a` |
 | `assets/TopicPage-WiRdgpM1.js` | 104,239 B | `a25497f0f73068bdfde97577f0755b2ae4d7386991cd0ba6d6771fadb94e8af3` |
 | `assets/ImproperFractionMixedNumberAnimation-D2K1wYDD.js` | 6,638 B | `9267bbae3c121b3100bd0889e5d9c157df539bd7215bea89016eb7959f493cdc` |
+
+
+## 小学数学：固定整数茎叶图专题发布归档（2027-01-01）
+
+**范围**：`primary-stem-and-leaf-fixed-integer-data`，固定 20 条虚构两位整数，以十位为茎、个位为叶；升序排列并保留重复记录，键 `2 | 3 = 23`。提供分组、构图与读取步骤；不含开放输入、并列茎叶图、异常值规则或总体推断。方法参考 [OpenStax Introductory Statistics 2e §2.1](https://openstax.org/books/introductory-statistics-2e/pages/2-1-stem-and-leaf-graphs-stemplots-line-graphs-and-bar-graphs)。
+
+**本地验证**：茎叶图专项 Vitest **75/75**；全量 Vitest **467 个文件、2,980/2,980 项**通过。严格 TypeScript 检查、**239** 项主题索引检查、`git diff --check` 与根路径 `VITE_BASE_PATH=/` Production 构建通过。茎叶图专项 Playwright **3/3**。全站根路径 Production-preview E2E **998/1,004**，余下 6 项均在本专题范围外：课程导航首页/目录面板/dark/light 主题的 320px 检查 4 项，混联电路公式页面宽 327px 检查 1 项，阶段七首页 320px 检查（测得页面宽 327px）1 项；不记为全站通过。构建保留既存 Zod 注释提示及 Cuboid 分块约 891.51 kB 警告。
+
+**公开仓库与 Production**：源码提交 `dbca431721bd5157da3ca17a2cd40588e022c9dc` 推送到授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 后与远端一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `89a75263-8bec-4c5e-a045-221bb8933022`，别名 `https://89a75263.mathphysics-3d.pages.dev`，来源提交 `dbca431`；部署入口为[茎叶图专题](https://89a75263.mathphysics-3d.pages.dev/#/topic/primary-stem-and-leaf-fixed-integer-data)。正式域 `https://mathphysics-3d.pages.dev/#/topic/primary-stem-and-leaf-fixed-integer-data` 与部署别名专题 Chromium 各 **3/3**，无 console/pageerror。两域全部 **321** 个 `dist` 文件各 **321/321** 次 HTTP GET 全部 200，长度及 SHA-256 逐项匹配，共 **642/642**。
+
+Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述已推送源码重新构建的根路径产物，并完成两域逐文件校验。ZIP `/workspace/mathphysics-fraction-next/dist-primary-stem-and-leaf-fixed-integer-data.zip` 含 **321** 个文件、未压缩 **5,830,416 B**、ZIP **2,334,478 B**，SHA-256 `a53f643d480f08557ff0d793bca017736eb35b1a38c2cf64ecf4cb506df75d64`。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `68236bb756310df1aa212df9c4cf4785b47f528ae4c4935eceff7ca7d2287fe2` |
+| `assets/index-BR7ykQOA.js` | 649,633 B | `72e1b06f73e18470b3d535d702275ac94699a1e169a19e2936861cd5a9ec891f` |
+| `assets/index-BlrgU7Eq.css` | 225,742 B | `39b02e78f36880649138db3f1191cb8e4c3625f42de4230e5ce60c3e216b62e6` |
+| `assets/TopicPage-rUXG1YhX.js` | 105,065 B | `28d3ac229e76ef361064c8e105532f354cd0e4861f40ec75fe422a462f355abe` |
+| `assets/PrimaryStemAndLeafAnimation-Bgb98D0n.js` | 4,948 B | `cd96dc9ee26cc24c09226449435c9c8c913ca7597eba8134410ae5e0af9d610c` |
