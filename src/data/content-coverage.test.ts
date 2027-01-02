@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(256);
+    expect(topics).toHaveLength(257);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(64);
   });
 
@@ -52,6 +52,37 @@ describe('内容覆盖结构化索引', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toContain('m(∠APQ)+m(∠BQP)=180°');
     expect(rows[0]).toContain('以平角关系及一对对应角作辅助证明');
+  });
+
+  it('初中三角形内角和专题独立登记非退化条件、证明范围与来源', () => {
+    const topic = topics.find((item) => item.id === 'junior-triangle-interior-angle-sum');
+    expect(topic).toMatchObject({
+      stage: 'junior',
+      subject: 'math',
+      title: '三角形内角和：三个内角之和为 180°',
+      animationType: 'junior-triangle-interior-angle-sum',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('180^\\circ');
+    expect(topic?.conditions.join(' ')).toContain('非退化三角形');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到三角形外角定理');
+    expect(topic?.sources.map((source) => source.url)).toEqual(expect.arrayContaining([
+      'https://openstax.org/books/contemporary-mathematics/pages/10-3-triangles',
+      'https://www.khanacademy.org/math/geometry/hs-geo-congruence/hs-geo-congruence-theorems/v/proof-sum-of-measures-of-angles-in-a-triangle-are-180',
+    ]));
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-triangle-interior-angle-sum` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('α+β+γ=180°');
+    expect(cells[3]).toContain('非退化平面三角形');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不含三角形外角定理');
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {

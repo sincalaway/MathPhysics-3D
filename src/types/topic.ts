@@ -50,6 +50,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-alternate-interior-angles-equal',
   'junior-corresponding-angles-equal',
   'junior-same-side-interior-angles-supplementary',
+  'junior-triangle-interior-angle-sum',
   'junior-rational-multiplication-sign',
   'junior-combine-like-terms',
   'junior-common-factor',

@@ -11,7 +11,7 @@ test.describe('junior same-side interior angles supplementary', () => {
   test('homepage entry, source, draft status and default supplementary theorem are visible', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 31 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 32 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-same-side-interior-angles-supplementary"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-same-side-interior-angles-supplementary$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

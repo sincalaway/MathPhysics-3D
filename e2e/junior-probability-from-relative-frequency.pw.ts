@@ -8,7 +8,7 @@ test.describe('junior probability from relative frequency', () => {
   test('首页入口、有限记录默认计数、来源和草稿状态可见', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 31 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 32 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="probability-from-relative-frequency"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/probability-from-relative-frequency$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

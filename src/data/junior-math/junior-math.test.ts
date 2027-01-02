@@ -43,6 +43,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-alternate-interior-angles-equal',
       'junior-corresponding-angles-equal',
       'junior-same-side-interior-angles-supplementary',
+      'junior-triangle-interior-angle-sum',
       'probability-from-relative-frequency',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
@@ -76,6 +77,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-alternate-interior-angles-equal',
       'junior-corresponding-angles-equal',
       'junior-same-side-interior-angles-supplementary',
+      'junior-triangle-interior-angle-sum',
       'probability-from-relative-frequency-2d',
     ]);
     for (const topic of juniorMathTopics) {
@@ -137,6 +139,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-alternate-interior-angles-equal': '125',
       'junior-corresponding-angles-equal': '125',
       'junior-same-side-interior-angles-supplementary': '52',
+      'junior-triangle-interior-angle-sum': '53',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',
@@ -492,6 +495,24 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.examples[0]?.answer).toBe('116°');
     expect(topic?.exercises[0]?.answer).toBe('52');
     expect(topic?.sources.some((source) => source.url === 'https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/3.6/primary/lesson/same-side-interior-angles-bsc-geom/')).toBe(true);
+  });
+
+  it('三角形内角和专题只覆盖非退化平面三角形的 180° 定理及平行线辅助证明', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-triangle-interior-angle-sum');
+    expect(topic).toMatchObject({ animationType: 'junior-triangle-interior-angle-sum', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe(String.raw`m(\angle A)+m(\angle B)+m(\angle C)=180^\circ`);
+    expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+      { key: 'alpha', min: 30, max: 70, step: 1, initial: 50 },
+      { key: 'beta', min: 30, max: 60, step: 1, initial: 60 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('欧氏平面内的非退化三角形');
+    expect(topic?.conditions.join(' ')).toContain('范围只用于交互');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到三角形外角定理');
+    expect(topic?.derivation.join(' ')).toContain('组成平角');
+    expect(topic?.examples[0]?.answer).toBe('70°');
+    expect(topic?.exercises[0]?.answer).toBe('53');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-3-triangles')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://www.khanacademy.org/math/geometry/hs-geo-congruence/hs-geo-congruence-theorems/v/proof-sum-of-measures-of-angles-in-a-triangle-are-180')).toBe(true);
   });
 
   it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形求弦长', () => {

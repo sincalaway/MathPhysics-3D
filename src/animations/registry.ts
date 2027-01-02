@@ -52,6 +52,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-alternate-interior-angles-equal': lazy(() => import('./JuniorAlternateInteriorAnglesEqualAnimation')),
   'junior-corresponding-angles-equal': lazy(() => import('./JuniorCorrespondingAnglesEqualAnimation')),
   'junior-same-side-interior-angles-supplementary': lazy(() => import('./JuniorSameSideInteriorAnglesSupplementaryAnimation')),
+  'junior-triangle-interior-angle-sum': lazy(() => import('./JuniorTriangleInteriorAngleSumAnimation')),
   'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'junior-combine-like-terms': lazy(() => import('./JuniorCombineLikeTermsAnimation')),
   'junior-common-factor': lazy(() => import('./JuniorCommonFactorAnimation')),

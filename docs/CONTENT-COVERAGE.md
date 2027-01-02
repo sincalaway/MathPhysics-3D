@@ -473,6 +473,14 @@ Turnstile 仍延后至所有内容批次完成后。
 
 Turnstile 仍延后至所有内容批次完成后。
 
+## 初中数学：非退化平面三角形内角和（2027-01-02）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-triangle-interior-angle-sum` | 三角形内角和：三个内角之和为 180° | 初中数学 | `draft` |
+
+只讨论欧氏平面内非退化三角形 △ABC 的内角 α、β、γ，结论为 `α+β+γ=180°`。证明过 C 作 `ℓ∥AB`，把 C 点处两个辅助角分别与 α、β 对应，再与 γ 拼成平角；辅助角关系仅服务于本证明。动画仅示例 `α=30°–70°、β=30°–60°`，范围不限制定理的一般条件。参考 [OpenStax Contemporary Mathematics §10.3 · Triangles](https://openstax.org/books/contemporary-mathematics/pages/10-3-triangles) 与 [Khan Academy · Angles in a triangle sum to 180° proof](https://www.khanacademy.org/math/geometry/hs-geo-congruence/hs-geo-congruence-theorems/v/proof-sum-of-measures-of-angles-in-a-triangle-are-180)；不据此推断中国教材具体年级、版本或单元。不扩展到三角形外角定理、角分类、综合角追踪或非欧几何；保持 `draft`、`lastReviewed=null`。
+
 ## 初中数学：圆外一点引两条切线段相等（2026-12-26）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -2203,7 +2211,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **256**，其中小学数学 **64** 个、初中数学 **31** 个；高中数学共 **57** 个。
+当前运行时主题总数 **257**，其中小学数学 **64** 个、初中数学 **32** 个；高中数学共 **57** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2286,6 +2294,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-alternate-interior-angles-equal` | 平行线被截线所截：内错角相等 | 七至九年级常见编排参考；教材映射待核 | `ℓ₁∥ℓ₂`；`m(∠APQ)=m(∠PQR)=θ` | 草稿 | 专属懒加载 SVG；两条不同平行线与一条截线；只标一对位于平行线之间、分居截线两侧的内错角；`θ=30°–150°` 仅为示例；不含逆命题、其他截线角关系或综合角追踪 |
 | `junior-corresponding-angles-equal` | 平行线被截线所截：同位角相等 | 七至九年级常见编排参考；教材映射待核 | `ℓ₁∥ℓ₂`；`m(∠BPR)=m(∠DQP)=θ` | 草稿 | 专属懒加载 SVG；只展示两条不同平行线与一条截线在两个交点相同相对位置的一对同位角；`θ=30°–150°` 仅为示例；不含逆命题、其他截线角关系或综合角追踪 |
 | `junior-same-side-interior-angles-supplementary` | 平行线被截线所截：同旁内角互补 | 七至九年级常见编排参考；教材映射待核 | `ℓ₁∥ℓ₂`；`m(∠APQ)+m(∠BQP)=180°` | 草稿 | 专属懒加载 SVG 四步展示两线之间、截线同侧的一对内角；`θ=30°–150°` 仅为示例，另一角为 `180°−θ`；以平角关系及一对对应角作辅助证明，不扩展其他截线角关系或综合角追踪 |
+| `junior-triangle-interior-angle-sum` | 三角形内角和：三个内角之和为 180° | 七至九年级常见编排参考；教材映射待核 | `α+β+γ=180°`（非退化平面三角形） | 草稿 | 专属懒加载 SVG；过 C 作 `ℓ∥AB`，把两个辅助角与 γ 拼成平角；α=30°–70°、β=30°–60°仅为示例；1 道练习；不含三角形外角定理、角分类或综合角追踪 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |
