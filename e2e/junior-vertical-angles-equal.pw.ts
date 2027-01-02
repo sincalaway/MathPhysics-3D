@@ -8,7 +8,7 @@ test.describe('junior vertical angles equal', () => {
   test('homepage entry, sources, draft status and default theorem are visible', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.getByText('当前已有 30 个范围明确的专题')).toBeVisible();
+    await expect(page.getByText('当前已有 31 个范围明确的专题')).toBeVisible();
     await page.locator('a[href*="junior-vertical-angles-equal"]').first().click();
     await expect(page).toHaveURL(/#\/topic\/junior-vertical-angles-equal$/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

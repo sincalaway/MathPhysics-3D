@@ -1107,6 +1107,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平行线被截线所截：同位角相等 图形与几何 · 相交线与平行线 七至九年级（常见编排参考） 两条平行线被一条截线所截时，处于两个交点相同相对位置的一对同位角相等；动画只演示 ∠BPR 与 ∠DQP。 \\ell_1\\parallel\\ell_2,\\quad m(\\angle BPR)=m(\\angle DQP)=\\theta math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ℓ₁、ℓ₂ 两条不同的平行直线 t 分别交 ℓ₁、ℓ₂ 于 P、Q 的截线 ∠BPR、∠DQP 位于两个交点相同相对位置的一对同位角 θ 两同位角的共同度数；动画仅示例 30°–150° 图形与几何 平行线 截线 同位角"
   },
   {
+    "id": "junior-same-side-interior-angles-supplementary",
+    "title": "平行线被截线所截：同旁内角互补",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 相交线与平行线",
+    "formulaLatex": "\\ell_1\\parallel\\ell_2,\\quad m(\\angle APQ)+m(\\angle BQP)=180^\\circ",
+    "summary": "两条平行线被一条截线所截时，位于两线之间且在截线同一侧的一对同旁内角互补；动画只演示 ∠APQ 与 ∠BQP。",
+    "animationType": "junior-same-side-interior-angles-supplementary",
+    "searchText": "平行线被截线所截：同旁内角互补 图形与几何 · 相交线与平行线 七至九年级（常见编排参考） 两条平行线被一条截线所截时，位于两线之间且在截线同一侧的一对同旁内角互补；动画只演示 ∠APQ 与 ∠BQP。 \\ell_1\\parallel\\ell_2,\\quad m(\\angle APQ)+m(\\angle BQP)=180^\\circ math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ℓ₁、ℓ₂ 两条不同的平行直线 t 分别交 ℓ₁、ℓ₂ 于 P、Q 的截线 ∠APQ、∠BQP 位于两平行线之间、在截线同一侧的一对同旁内角 θ m(∠APQ) 的示例度数；动画仅示例 30°–150° 图形与几何 平行线 截线 同旁内角 互补角"
+  },
+  {
     "id": "probability-from-relative-frequency",
     "title": "重复试验的相对频率与概率估计",
     "subject": "math",

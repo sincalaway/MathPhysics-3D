@@ -42,6 +42,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-vertical-angles-equal',
       'junior-alternate-interior-angles-equal',
       'junior-corresponding-angles-equal',
+      'junior-same-side-interior-angles-supplementary',
       'probability-from-relative-frequency',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
@@ -74,6 +75,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-vertical-angles-equal',
       'junior-alternate-interior-angles-equal',
       'junior-corresponding-angles-equal',
+      'junior-same-side-interior-angles-supplementary',
       'probability-from-relative-frequency-2d',
     ]);
     for (const topic of juniorMathTopics) {
@@ -134,6 +136,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-vertical-angles-equal': '128',
       'junior-alternate-interior-angles-equal': '125',
       'junior-corresponding-angles-equal': '125',
+      'junior-same-side-interior-angles-supplementary': '52',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',
@@ -473,6 +476,22 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.conditions.join(' ')).toContain('不讨论逆命题、内错角');
     expect(topic?.exercises[0]?.answer).toBe('125');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+  });
+
+  it('平行线同旁内角专题只覆盖一对同侧内角互补', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-same-side-interior-angles-supplementary');
+    expect(topic).toMatchObject({ animationType: 'junior-same-side-interior-angles-supplementary', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe(String.raw`\ell_1\parallel\ell_2,\quad m(\angle APQ)+m(\angle BQP)=180^\circ`);
+    expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+      { key: 'angle', min: 30, max: 150, step: 1, initial: 60 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('位于两平行线之间');
+    expect(topic?.conditions.join(' ')).toContain('位于截线 t 的同一侧');
+    expect(topic?.conditions.join(' ')).toContain('不扩展为对应角关系的独立教学');
+    expect(topic?.derivation.join(' ')).toContain('构成平角');
+    expect(topic?.examples[0]?.answer).toBe('116°');
+    expect(topic?.exercises[0]?.answer).toBe('52');
+    expect(topic?.sources.some((source) => source.url === 'https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/3.6/primary/lesson/same-side-interior-angles-bsc-geom/')).toBe(true);
   });
 
   it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形求弦长', () => {

@@ -4,6 +4,7 @@ import { probabilityFromRelativeFrequencyTopic } from './probability-from-relati
 import { juniorVerticalAnglesEqualTopic } from './junior-vertical-angles-equal.topic';
 import { juniorAlternateInteriorAnglesEqualTopic } from './junior-alternate-interior-angles-equal.topic';
 import { juniorCorrespondingAnglesEqualTopic } from './junior-corresponding-angles-equal.topic';
+import { juniorSameSideInteriorAnglesSupplementaryTopic } from './junior-same-side-interior-angles-supplementary.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育数学课程标准（2022年版）》',
@@ -1107,6 +1108,7 @@ const juniorTopicRecords = [
   juniorVerticalAnglesEqualTopic,
   juniorAlternateInteriorAnglesEqualTopic,
   juniorCorrespondingAnglesEqualTopic,
+  juniorSameSideInteriorAnglesSupplementaryTopic,
   probabilityFromRelativeFrequencyTopic,
 ] satisfies Topic[];
 

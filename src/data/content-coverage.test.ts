@@ -28,8 +28,30 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(255);
+    expect(topics).toHaveLength(256);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(64);
+  });
+
+  it('初中同旁内角专题同时记录定理条件、来源与覆盖表', () => {
+    const topic = topics.find((item) => item.id === 'junior-same-side-interior-angles-supplementary');
+    expect(topic).toMatchObject({
+      stage: 'junior',
+      subject: 'math',
+      title: '平行线被截线所截：同旁内角互补',
+      animationType: 'junior-same-side-interior-angles-supplementary',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('180^\\circ');
+    expect(topic?.conditions.join(' ')).toContain('位于截线 t 的同一侧');
+    expect(topic?.sources.some((source) => source.url === 'https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/3.6/primary/lesson/same-side-interior-angles-bsc-geom/')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-same-side-interior-angles-supplementary` |'));
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toContain('m(∠APQ)+m(∠BQP)=180°');
+    expect(rows[0]).toContain('以平角关系及一对对应角作辅助证明');
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {
