@@ -3286,3 +3286,24 @@ Turnstile 继续留到所有内容批次完成后。
 | `assets/SeniorRiemannSumsLinearAreaAnimation-SVxEuh6j.js` | 5,083 B | `30f0243912f7ade557f9053b1ffaf698dff1c999aae4c03fae5e3fdf37b3fe5d` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 小学数学：固定整数数据的频数表——逐值计数与总数核验专题发布归档（2027-01-02）
+
+**范围**：`primary-frequency-table-fixed-integer-data`，仅展示固定 15 条虚构整数记录 `[2,1,3,2,4,1,5,3,2,4,1,2,5,3,4]`，升序列出不同值 `1、2、3、4、5`，频数为 `3、4、3、3、2`，合计 15 并与记录条数核对。专属四阶段 SVG 依次展示记录、升序不同值、逐值计数和总数核验；不重复众数判断，也不扩展到相对频数、百分率、概率、其他统计量或开放输入。频数定义及合计关系参考 [OpenStax Introductory Statistics 2e §1.3](https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement)；逐值整数频数表方法参考 [NIST Integer Frequency Table](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/intfreq.htm)，不采用该页面针对卡方检验的低频合并建议。主题保持 `draft`、`lastReviewed=null`，不推断具体中国教材年级映射。
+
+**本地验收**：模型、主题登记与覆盖定向 Vitest **87/87**；主题总量汇总断言 **10/10**；完整 Vitest **488 个测试文件、3,081/3,081**。严格 TypeScript、**249** 条主题索引检查、`git diff --check` 与根路径 `VITE_BASE_PATH=/` Production 构建通过。专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,027/1,034**；7 项范围外失败为课程导航窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 横溢各 1 项，因此全站 E2E 不记为通过。`dist` 共 **333** 个文件、**5,952,428 B**；专属动画块 `PrimaryFrequencyTableAnimation-B9j4q2yS.js` **5,472 B**。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `e6b2d1c17847409fae8eb0ed77f74c0eaf58a5e5` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 部署 `9103db5a-b4bd-44bf-a68e-e36986003755` 为 **Production/main**、来源提交 `e6b2d1c`，别名为 [9103db5a.mathphysics-3d.pages.dev](https://9103db5a.mathphysics-3d.pages.dev)；Wrangler 上传 **259** 个新文件、复用 **74** 个缓存文件。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与本次部署别名的专题 Chromium 各 **3/3**。两域全部 **333** 个 `dist` 文件各 **333/333**、共 **666/666** 次 GET 均 HTTP 200，响应长度和 SHA-256 逐项匹配本地构建。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-frequency-table-fixed-integer-data.zip` 含且仅含 **333** 个构建文件，未压缩 **5,952,428 B**、压缩 **2,373,835 B**，SHA-256 `3c2c1573e9b36951871b6dd6ba3f323de82dc117d583381a0409e06a97c7c343`；已核对文件集及每个文件内容与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `50be0e9fadd6f66f652f2f7cbbcc7905e44236f9a94eb6d266b351a62d77ee97` |
+| `assets/index-BNFb2t8C.js` | 664,868 B | `7d91fdf172f0d03aa4d3dbcab0651cf44e8def05873c93d86377347d29751f12` |
+| `assets/index-iSI1PxpL.css` | 232,911 B | `04aa9026a96dab2b58879eefb987f30217c5809f8f99e0cc1d21faea24fb5876` |
+| `assets/TopicPage-_bUgSHp4.js` | 107,079 B | `f4e0b21688ea429c12f08988636172f397cf5ffc69adc5b1696078dae09fa546` |
+| `assets/PrimaryFrequencyTableAnimation-B9j4q2yS.js` | 5,472 B | `246e69795b06f7b2d027eb7df1e77fedde13ed239ae8941bca56b208401391df` |
+
+Turnstile 仍延后至所有内容批次完成后。

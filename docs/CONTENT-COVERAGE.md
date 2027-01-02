@@ -11,6 +11,30 @@ Production 双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c6e2
 
 归档 ZIP `/workspace/MathPhysics-3D/dist-primary-simple-likelihood.zip` 含 **301** 个 `dist` 文件、未压缩 **5,579,595 B**、压缩后 **2,274,005 B**，SHA-256 `10a3df0537ac9d295eb98eab0020a51b1de4a563138b7f1314f17d63f0f13e66`。ZIP 逐文件匹配本地 `dist`；实际 Production 上传的是根路径 `dist`。
 
+## 小学数学：固定整数数据的频数表——逐值计数与总数核验（2027-01-02）
+
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-frequency-table-fixed-integer-data` | 固定整数数据的频数表：逐值计数与总数核验 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+固定 15 条虚构整数记录 `[2,1,3,2,4,1,5,3,2,4,1,2,5,3,4]`，升序列出 `1、2、3、4、5`，频数依次为 `3、4、3、3、2`；合计 `3+4+3+3+2=15`，与原记录条数一致。只做升序逐值计数与合计核验，不比较众数，不扩展到相对频数、百分率、概率、其他统计量或开放输入。频数定义和合计关系参考 [OpenStax Introductory Statistics 2e §1.3](https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement)；逐值计数方法参考 [NIST Integer Frequency Table](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/intfreq.htm)，其面向卡方检验的低频合并建议不属于本专题范围。主题保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、主题登记与覆盖定向 Vitest **87/87**；主题汇总断言 **10/10**；完整 Vitest **488 个测试文件、3,081/3,081**。严格 TypeScript、**249** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。本专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,027/1,034**；7 项范围外失败为课程导航窄屏 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 横溢各 1 项；全站 E2E 不记为通过。根路径 `dist` 共 **333** 个文件、**5,952,428 B**；专属动画块 `PrimaryFrequencyTableAnimation-B9j4q2yS.js` 为 **5,472 B**。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**Production 与双域验收**：源码提交 `e6b2d1c17847409fae8eb0ed77f74c0eaf58a5e5` 已推送并 fetch 核对公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `9103db5a-b4bd-44bf-a68e-e36986003755` 为 **Production/main**、来源 `e6b2d1c`，部署别名为 [9103db5a.mathphysics-3d.pages.dev](https://9103db5a.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-frequency-table-fixed-integer-data)与部署别名专题页 Chromium 各 **3/3**。两域全部 **333** 个 `dist` 文件各 **333/333**、共 **666/666** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地构建；Wrangler 上传 **259** 个文件、复用 **74** 个缓存文件。Production 发布的是根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-frequency-table-fixed-integer-data.zip` 含 **333** 个文件、未压缩 **5,952,428 B**、压缩 **2,373,835 B**，SHA-256 `3c2c1573e9b36951871b6dd6ba3f323de82dc117d583381a0409e06a97c7c343`；文件集和逐文件字节均与 `dist` 完全匹配，ZIP 仅作归档，Production 上传的是 `dist`。
+
+| 关键资源 | 大小 | SHA-256（本地 `dist` 与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `50be0e9fadd6f66f652f2f7cbbcc7905e44236f9a94eb6d266b351a62d77ee97` |
+| `assets/index-BNFb2t8C.js` | 664,868 B | `7d91fdf172f0d03aa4d3dbcab0651cf44e8def05873c93d86377347d29751f12` |
+| `assets/index-iSI1PxpL.css` | 232,911 B | `04aa9026a96dab2b58879eefb987f30217c5809f8f99e0cc1d21faea24fb5876` |
+| `assets/TopicPage-_bUgSHp4.js` | 107,079 B | `f4e0b21688ea429c12f08988636172f397cf5ffc69adc5b1696078dae09fa546` |
+| `assets/PrimaryFrequencyTableAnimation-B9j4q2yS.js` | 5,472 B | `246e69795b06f7b2d027eb7df1e77fedde13ed239ae8941bca56b208401391df` |
+
+Turnstile 仍延后至所有内容批次完成后。
+
 ## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
