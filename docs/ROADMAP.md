@@ -3202,3 +3202,24 @@ Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述
 | `assets/PrimaryMeanAbsoluteDeviationAnimation-Dnf_08_h.js` | 5,329 B | `9266e0041884e0e52009f7053b4cd070a93b05df7cc3fe5a90362395adb248bd` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 小学数学：固定整数记录的方差与标准差专题发布归档（2027-01-01）
+
+**范围**：`primary-variance-standard-deviation-fixed-integer-data`，只针对固定整数记录整体计算总体方差与标准差，分母为 `N`：`σ²=(1/N)Σ(xᵢ−μ)²`、`σ=√σ²`。三组固定记录 `[1,1,3,3]`、`[0,0,4,4]`、`[2,2,2,2]` 的均值均为 2，方差依次为 1、4、0，标准差依次为 1、2、0。明确不使用样本 `n−1` 分母、不做总体推断、不扩展到随机变量分布或样本估计；方差单位为原记录单位的平方，标准差回到原记录单位。公式分母与标准差定义参考 [OpenStax Introductory Statistics 2e §2.7](https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data)，单位关系参考 [NIST/SEMATECH e-Handbook：Measures of Scale](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)。主题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：模型、五阶段专属动画、主题登记与覆盖/基线定向 Vitest **92/92**；完整 Vitest **479 个测试文件、3,044/3,044 项**通过。严格 TypeScript、**245** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,015/1,022**；7 项范围外失败为课程导航 320px 首页、目录面板、dark 与 light 各 1 项，混联电路公式窄屏 1 项，阶段七首页 320px 1 项，以及简谐能量动画重播进度断言 1 项；最后一项单独复测 **1/1** 通过。全站 E2E 不记为通过。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `ea5763e7702fd989a35e6dffcba130a73eddd108` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 与 GitHub API 均核对远端一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `55c8a60a-c317-4c03-8104-990c21cc23bf`，来源提交 `ea5763e`，部署别名 [55c8a60a.mathphysics-3d.pages.dev](https://55c8a60a.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与部署别名专题 Chromium 各 **3/3**；两域全部 **328** 个 `dist` 文件共 **656/656** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐文件匹配本地构建。Production 上传的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-variance-standard-deviation-fixed-integer-data.zip` 仅含 **328** 个构建文件，未压缩 **5,905,477 B**、ZIP **2,357,535 B**，SHA-256 `0a9e56cf89660ab040b8808cdd2e86e3432831b41f5503970da4dba1abcf73f9`；文件集与逐文件字节均和 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `676d66098cd27e572308318c18c11bc1ed93df9c1e614b309c9322c555f3ec57` |
+| `assets/index-BHEomNil.js` | 658,112 B | `372a85fb508c3cd70c2570b76596552662565357e7d04de312d0738ef42f9941` |
+| `assets/index-DKyU0Buy.css` | 231,745 B | `37c1856eed36ff408d6def9af0ce5b60fa0111ef8f3d334cbc44310fca9d3f7f` |
+| `assets/TopicPage-GEnuIDtl.js` | 106,188 B | `0f25b2bc20c886e39db13e1be40d0dea221b4cd34b2a0bb3177f32877bc493a6` |
+| `assets/PrimaryVarianceStandardDeviationAnimation-DqFa1abd.js` | 6,409 B | `f84c0a13da32ffa69c54a646a530d9b4dd0dad5a537a19c0d6c6c73f0113c04c` |
+
+Turnstile 仍延后至所有内容批次完成后。

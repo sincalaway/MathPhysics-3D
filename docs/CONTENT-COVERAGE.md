@@ -2729,3 +2729,20 @@ Turnstile 继续留到内容批次全部完成后。
 | `primary-variance-standard-deviation-fixed-integer-data` | 固定整数记录的方差与标准差：平均平方偏差与开平方 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 仅用三组固定、虚构的四条整数记录 `[1,1,3,3]`、`[0,0,4,4]`、`[2,2,2,2]`，每组均值为 2。平方偏差分别全为 1、全为 4、全为 0，因此总体方差分别为 1、4、0，标准差分别为 1、2、0。把每组固定记录视为本例所描述的全部数据，使用 `σ²=Σ(xᵢ−μ)²/N`，不使用样本方差的 `n−1` 分母，也不作总体推断。方差单位是原记录单位的平方，标准差开平方后回到原记录单位。范围不扩展到随机变量分布、样本估计或其他离散程度指标。公式分母与标准差定义参考 [OpenStax Introductory Statistics 2e §2.7](https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data)；方差和标准差的单位关系参考 [NIST/SEMATECH e-Handbook：Measures of Scale](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)。不据此推断中国课程年级映射；主题保持 `draft`、`lastReviewed=null`。
+
+
+**本批验收与发布归档（2027-01-01）**：模型、五阶段动画、主题登记与覆盖/基线定向 Vitest **92/92**；完整 Vitest **479 个文件、3,044/3,044 项通过**。TypeScript、245 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,015/1,022**，7 项范围外失败：课程导航 320px 首页、目录面板、dark/light 各 1 项，混联电路公式窄屏 1 项，阶段七首页 320px 1 项，简谐能量动画重播进度断言 1 项；末项单独复测 **1/1** 通过。全站 E2E 不记为通过。既有 Zod 注释提示与约 891.51 kB Cuboid 分块警告仍存在。
+
+**公开仓库与 Production**：源码提交 `ea5763e7702fd989a35e6dffcba130a73eddd108` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main`，fetch 与 GitHub API 核对一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `55c8a60a-c317-4c03-8104-990c21cc23bf`，来源提交 `ea5763e`，别名 [55c8a60a.mathphysics-3d.pages.dev](https://55c8a60a.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与别名专题 Chromium 各 **3/3**。两域 **328** 个 `dist` 文件各 **328/328** HTTP 200，响应长度与 SHA-256 全匹配本地构建，共 **656/656** 次 GET；Production 上传的是根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-variance-standard-deviation-fixed-integer-data.zip` 仅含 **328** 个构建文件，未压缩 **5,905,477 B**、ZIP **2,357,535 B**，SHA-256 `0a9e56cf89660ab040b8808cdd2e86e3432831b41f5503970da4dba1abcf73f9`；逐文件校验与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `676d66098cd27e572308318c18c11bc1ed93df9c1e614b309c9322c555f3ec57` |
+| `assets/index-BHEomNil.js` | 658,112 B | `372a85fb508c3cd70c2570b76596552662565357e7d04de312d0738ef42f9941` |
+| `assets/index-DKyU0Buy.css` | 231,745 B | `37c1856eed36ff408d6def9af0ce5b60fa0111ef8f3d334cbc44310fca9d3f7f` |
+| `assets/TopicPage-GEnuIDtl.js` | 106,188 B | `0f25b2bc20c886e39db13e1be40d0dea221b4cd34b2a0bb3177f32877bc493a6` |
+| `assets/PrimaryVarianceStandardDeviationAnimation-DqFa1abd.js` | 6,409 B | `f84c0a13da32ffa69c54a646a530d9b4dd0dad5a537a19c0d6c6c73f0113c04c` |
+
+Turnstile 继续留到内容批次全部完成后。
