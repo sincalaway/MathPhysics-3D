@@ -500,6 +500,27 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-angle-classification-card.is-current { border-color: rgba(112,216,192,.65); background: rgba(112,216,192,.09); box-shadow: inset 0 0 0 1px rgba(112,216,192,.12); }
 .primary-angle-classification-card.is-current strong { color: #70d8c0; }
 .primary-angle-classification-note { line-height: 1.65; }
+.primary-angle-relation-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.primary-angle-relation-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.primary-svg.primary-angle-relation-svg { width: 980px; min-width: 980px; max-width: none; max-height: none; margin-inline: 0; }
+.primary-angle-relation-svg .primary-svg-kicker { font-size: 16px; }
+.primary-angle-relation-svg .primary-svg-small { font-size: 12px; }
+.primary-angle-relation-svg .primary-svg-caption { font-size: 12px; }
+.primary-angle-relation-panel { fill: rgba(190,213,239,.025); stroke: rgba(190,213,239,.22); stroke-width: 1.2; }
+.primary-angle-relation-panel--complementary { stroke: rgba(112,216,192,.45); }
+.primary-angle-relation-panel--supplementary { stroke: rgba(167,139,250,.48); }
+.primary-angle-relation-heading { fill: #e5edf5; font: 700 17px 'Noto Sans SC', sans-serif; }
+.primary-angle-relation-small { fill: #9fb1c2; font: 12px 'Noto Sans SC', sans-serif; }
+.primary-angle-relation-start-ray { stroke: rgba(190,213,239,.55); stroke-width: 2; stroke-linecap: round; }
+.primary-angle-relation-ray { stroke: #70d8c0; stroke-width: 3; stroke-linecap: round; }
+.primary-angle-relation-arc { fill: none; stroke: #f0c66f; stroke-width: 2.5; stroke-linecap: round; }
+.primary-angle-relation-vertex { fill: #f0c66f; stroke: #111d2c; stroke-width: 2; }
+.primary-angle-relation-value { fill: #ffe1a2; font: 700 14px 'DM Mono', 'Noto Sans SC', monospace; }
+.primary-angle-relation-equation { fill: #70d8c0; font: 700 15px 'DM Mono', 'Noto Sans SC', sans-serif; }
+.primary-angle-relation-conclusion { fill: #c4b5fd; font: 700 14px 'DM Mono', 'Noto Sans SC', sans-serif; }
+.primary-angle-relation-readout, .primary-angle-relation-note { width: 980px; min-width: 980px; }
+.primary-angle-relation-readout strong { display: block; margin-top: .25rem; color: #70d8c0; }
+.primary-angle-relation-note { line-height: 1.65; }
 .primary-range-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
 .primary-range-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
 .primary-svg.primary-range-svg { width: 720px; min-width: 720px; max-width: none; max-height: none; margin-inline: 0; }

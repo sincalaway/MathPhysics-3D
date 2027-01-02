@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(251);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(63);
+    expect(topics).toHaveLength(252);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(64);
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {
@@ -302,6 +302,35 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('θ=180°');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('不含量角器测量/作图');
+  });
+
+  it('余角与补角以90°或180°角度和单独登记，不把相邻作为条件', () => {
+    const topic = topics.find((item) => item.id === 'primary-angle-complementary-supplementary');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '余角与补角：角度和决定关系',
+      animationType: 'primary-angle-complementary-supplementary-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('90^\\circ');
+    expect(topic?.formulaLatex).toContain('180^\\circ');
+    expect(topic?.conditions.join(' ')).toContain('不必相邻，也不必共顶点');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到量角器测量/作图、角分类');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-angle-complementary-supplementary` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('α+β=90°');
+    expect(cells[3]).toContain('α+β=180°');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不要求相邻');
   });
 
   it('固定整数极差独立记录最大值减最小值及相同端点对照', () => {

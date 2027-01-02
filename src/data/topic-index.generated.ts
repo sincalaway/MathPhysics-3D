@@ -243,6 +243,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "角的分类：锐角、直角、钝角与平角 图形与几何 · 角的分类 小学数学主题参考；具体年级与教材版本待核 用 90°直角作比较基准，根据 θ 与 90°的严格大小关系，识别锐角、直角、钝角与平角。 0^\\circ<\\theta<90^\\circ,\\quad\\theta=90^\\circ,\\quad90^\\circ<\\theta<180^\\circ,\\quad\\theta=180^\\circ math 小学数学“图形与几何/角”方向参考；具体年级与教材版本待核，未据外部标准推定中国教材映射。 θ 凸角的度数（整度） 图形与几何 角 角的分类 锐角 直角 钝角 平角"
   },
   {
+    "id": "primary-angle-complementary-supplementary",
+    "title": "余角与补角：角度和决定关系",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "图形与几何 · 角的关系",
+    "formulaLatex": "\\alpha+\\beta=90^\\circ\\quad(\\text{互余}),\\qquad\\alpha+\\beta=180^\\circ\\quad(\\text{互补})",
+    "summary": "两个角的度数和为 90° 时互余，为 180° 时互补；关系由度数和决定，不要求两角相邻或共顶点。",
+    "animationType": "primary-angle-complementary-supplementary-2d",
+    "searchText": "余角与补角：角度和决定关系 图形与几何 · 角的关系 小学数学主题参考；具体年级与教材版本待核 两个角的度数和为 90° 时互余，为 180° 时互补；关系由度数和决定，不要求两角相邻或共顶点。 \\alpha+\\beta=90^\\circ\\quad(\\text{互余}),\\qquad\\alpha+\\beta=180^\\circ\\quad(\\text{互补}) math 小学数学“图形与几何/角”方向参考；具体年级、教材版本与单元顺序待核，未据外部标准推定中国教材映射。 α 第一个角的度数（整度） β 第二个角的度数（整度） θ 交互演示中给定角的度数（整度） 图形与几何 角 角的和 余角 补角"
+  },
+  {
     "id": "primary-circle-area-derivation",
     "title": "圆面积公式动态推导",
     "subject": "math",

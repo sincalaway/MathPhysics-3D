@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前六十三条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前六十四条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -39,6 +39,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-trapezoid-area',
       'primary-angle-measurement-protractor',
       'primary-angle-classification',
+      'primary-angle-complementary-supplementary',
       'primary-circle-area-derivation',
       'primary-circle-circumference',
       'primary-decimal-addition',
@@ -83,8 +84,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(63);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(63);
+    expect(primaryMathTopics).toHaveLength(64);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(64);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -92,6 +93,8 @@ describe('阶段二小学数学首批内容', () => {
       const expectedSource = topic.id === 'primary-angle-measurement-protractor'
         ? 'https://www.thecorestandards.org/Math/Content/4/MD/C/6/'
         : topic.id === 'primary-angle-classification'
+        ? 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles'
+        : topic.id === 'primary-angle-complementary-supplementary'
         ? 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles'
         : topic.id === 'primary-frequency-table-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement'
@@ -491,6 +494,32 @@ describe('阶段二小学数学首批内容', () => {
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
+  it('余角与补角只按两角和建立关系，不要求相邻或共顶点', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-angle-complementary-supplementary');
+    expect(topic).toMatchObject({
+      title: '余角与补角：角度和决定关系',
+      animationType: 'primary-angle-complementary-supplementary-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('\\alpha+\\beta=90^\\circ');
+    expect(topic?.formulaLatex).toContain('\\alpha+\\beta=180^\\circ');
+    expect(topic?.parameters).toEqual([
+      { key: 'angleDeg', label: '演示角 θ', min: 1, max: 89, step: 1, initial: 30, unit: '°' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('不必相邻，也不必共顶点');
+    expect(topic?.conditions.join(' ')).toContain('β=90°−α');
+    expect(topic?.conditions.join(' ')).toContain('β=180°−α');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到量角器测量/作图、角分类');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['60°', '150°', '互补']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['55', '140', '互余', '互补']);
+    expect(topic?.relatedTopics).toEqual(['primary-angle-measurement-protractor', 'primary-angle-classification']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('练习答案与逐步算式相符，演示说明突出适用边界', () => {
     const answers = Object.fromEntries(primaryMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
@@ -504,6 +533,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-trapezoid-area': '16.5',
       'primary-angle-measurement-protractor': '75',
       'primary-angle-classification': '锐角',
+      'primary-angle-complementary-supplementary': '55',
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',
