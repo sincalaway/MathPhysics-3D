@@ -91,6 +91,7 @@ export const AnimationTypeSchema = z.enum([
   'primary-mode-2d',
   'primary-frequency-table-2d',
   'primary-angle-measurement-protractor-2d',
+  'primary-angle-classification-2d',
   'primary-range-2d',
   'primary-interquartile-range-2d',
   'primary-mean-absolute-deviation-2d',

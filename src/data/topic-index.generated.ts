@@ -231,6 +231,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "用量角器测量和画整度角 图形与几何 · 角的测量 小学数学主题参考；具体年级与教材版本待核 量角器中心对准角的顶点，0° 基线沿起始射线放置；沿半圆刻度读取角度，也可按指定整度刻度画出另一条射线。 m(\\angle AOB)=\\theta^\\circ,\\quad 0^\\circ\\le\\theta\\le180^\\circ math 小学数学“图形与几何/角的测量”方向参考；具体年级与教材版本待核，未据外部标准推定中国教材映射。 θ 角的度数（整度） m(∠AOB) 角 AOB 的度数 图形与几何 角 度量 量角器"
   },
   {
+    "id": "primary-angle-classification",
+    "title": "角的分类：锐角、直角、钝角与平角",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "图形与几何 · 角的分类",
+    "formulaLatex": "0^\\circ<\\theta<90^\\circ,\\quad\\theta=90^\\circ,\\quad90^\\circ<\\theta<180^\\circ,\\quad\\theta=180^\\circ",
+    "summary": "用 90°直角作比较基准，根据 θ 与 90°的严格大小关系，识别锐角、直角、钝角与平角。",
+    "animationType": "primary-angle-classification-2d",
+    "searchText": "角的分类：锐角、直角、钝角与平角 图形与几何 · 角的分类 小学数学主题参考；具体年级与教材版本待核 用 90°直角作比较基准，根据 θ 与 90°的严格大小关系，识别锐角、直角、钝角与平角。 0^\\circ<\\theta<90^\\circ,\\quad\\theta=90^\\circ,\\quad90^\\circ<\\theta<180^\\circ,\\quad\\theta=180^\\circ math 小学数学“图形与几何/角”方向参考；具体年级与教材版本待核，未据外部标准推定中国教材映射。 θ 凸角的度数（整度） 图形与几何 角 角的分类 锐角 直角 钝角 平角"
+  },
+  {
     "id": "primary-circle-area-derivation",
     "title": "圆面积公式动态推导",
     "subject": "math",

@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(250);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(62);
+    expect(topics).toHaveLength(251);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(63);
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {
@@ -268,6 +268,40 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('0°≤θ≤180°');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('不扩展到角分类');
+  });
+
+  it('角分类专题单独登记四种严格边界，不重复量角器测量和作图', () => {
+    const topic = topics.find((item) => item.id === 'primary-angle-classification');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '角的分类：锐角、直角、钝角与平角',
+      animationType: 'primary-angle-classification-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('0^\\circ<\\theta<90^\\circ');
+    expect(topic?.formulaLatex).toContain('\\theta=90^\\circ');
+    expect(topic?.formulaLatex).toContain('90^\\circ<\\theta<180^\\circ');
+    expect(topic?.formulaLatex).toContain('\\theta=180^\\circ');
+    expect(topic?.conditions.join(' ')).toContain('0°是零角');
+    expect(topic?.conditions.join(' ')).toContain('大于 180°的反角不在本专题范围');
+    expect(topic?.conditions.join(' ')).toContain('不讲量角器测量/作图');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-angle-classification` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('0°<θ<90°');
+    expect(cells[3]).toContain('θ=90°');
+    expect(cells[3]).toContain('90°<θ<180°');
+    expect(cells[3]).toContain('θ=180°');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不含量角器测量/作图');
   });
 
   it('固定整数极差独立记录最大值减最小值及相同端点对照', () => {

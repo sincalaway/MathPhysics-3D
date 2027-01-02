@@ -16,6 +16,12 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 | `assets/TopicPage-D6-wzjzA.js` | 95,367 B | `78d62d4509d0276b7c2004ff82a0bae5b14f8977acdb9abe2549c0993ae25fa7` |
 | `assets/SimpleLikelihoodAnimation-DVsx08Yz.js` | 4,132 B | `092c4fb9e65aece887f9bfaed4dbf826cbb75ab813153b2312d4965c683cd58c` |
 
+## 小学数学：角的分类——锐角、直角、钝角与平角（2027-01-02）
+
+新增草稿专题 `primary-angle-classification`，仅按度数分类 1°–180°整度凸角：`0°<θ<90°` 为锐角、`θ=90°` 为直角、`90°<θ<180°` 为钝角、`θ=180°` 为平角。0°是零角，不并入四类；大于180°的反角不在交互范围。独立懒加载 SVG 以 90°虚线作基准，交互改变终边并呈现角弧、类别和范围，讲解分四步；含四道分类练习。概念定义依据 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，该来源分别将锐角定义为小于90°、直角为90°、钝角为90°与180°之间、平角为180°。本专题不重复量角器测量/作图，也不扩展到角关系、三角函数或复合几何；不据此推断中国教材年级或版本。状态保持 `draft`、`lastReviewed=null`。
+
+本地验收：角分类模型、动画组件、主题数据与覆盖登记定向 Vitest **4 个文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**。严格 TypeScript、**251** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。根路径 Production-preview 专题 Chromium **3/3**；全站 Production-preview E2E **1,033/1,040**，7 项范围外失败为课程导航 320px 首页/目录面板/dark/light 横溢 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 横溢各 1 项，因此全站 E2E 不记为通过。首次开发服务器专项因共享 KaTeX 字体目录超出 Vite 文件允许范围而返回 403；切到根路径 Production 预览后专题 3/3 通过。既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告仍在。
+
 ## 小学数学：点图：在数轴上读取数值频数（2027-01-01）
 
 新增草稿专题 `primary-dot-plot-fixed-integer-data`，使用 12 条固定虚构整数记录 `[0,1,1,2,2,2,2,3,3,4,4,4]`，数轴 0–4；每条记录放一个点，同值点沿竖直方向逐个堆叠，最终频数为 `[1,2,4,2,3]`。动画只演示认识刻度、逐条放点、同值堆叠及读取频数四步；范围限数值读数与频数比较，不计算均值、中位数、极差、分布形状或概率，也不开放编辑或作总体推断。参考 [Common Core Grade 6 6.SP.B.4](https://www.thecorestandards.org/Math/Content/6/SP/B/4/) 和 [Illustrative Mathematics Puppy Weights](https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026) 仅用于点图和数值数据呈现的方法/课程背景，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
