@@ -2703,3 +2703,20 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 | `primary-mean-absolute-deviation-fixed-integer-data` | 平均绝对偏差：平均每条记录离算术平均数多远 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 只用两组固定虚构整数记录 `[2,4,4,6]` 与 `[1,3,5,7]`。两组算术平均数均为 `x̄=4`；绝对偏差分别为 `[2,0,0,2]`、`[3,1,1,3]`，所以关于算术平均数的平均绝对偏差 `MAD=(Σ|xᵢ−x̄|)/n` 分别为 1 与 2。MAD 保持原数据单位。本专题明确以算术平均数为中心，以免与以中位数为中心的中位绝对偏差混淆；不扩展到极差、四分位距、方差、标准差、分组数据、总体推断或开放输入。定义步骤参考 [Khan Academy 的 MAD review](https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review) 与 [Statistics by Jim 的 MAD 说明](https://statisticsbyjim.com/basics/mean-absolute-deviation/)；不据此推断中国课程年级映射。主题保持 `draft`、`lastReviewed=null`。
+
+
+**本批验收与发布归档（2027-01-01）**：模型、动画、主题登记和覆盖结构定向 Vitest **92/92**；完整 Vitest **477 个文件、3,036/3,036 项通过**。严格 TypeScript、244 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。MAD 本地 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,012/1,019**；7 项范围外失败仍是既有窄屏溢出：课程导航 320px 首页、目录面板、dark 与 light 场景各 1 项，混联电路公式 1 项，阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `2dd3dd1efc18903bae3914b9e46367999e538be7` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main`，fetch 与 GitHub API 均核对远端一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `c812ab63-a102-45e5-bd19-a6d8bad77f88`，来源提交 `2dd3dd1`，部署别名 [c812ab63.mathphysics-3d.pages.dev](https://c812ab63.mathphysics-3d.pages.dev)。正式域专题页与部署别名 Chromium 各 **3/3**；正式域与别名全部 **327** 个 `dist` 文件各 **327/327** 次 HTTP 200、共 **654/654**，响应体字节数及 SHA-256 逐文件匹配本地构建。Production 上传的是根路径 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-mean-absolute-deviation-fixed-integer-data.zip` 仅含 **327** 个构建文件，未压缩 **5,891,196 B**、ZIP **2,353,939 B**，SHA-256 `438cd4c91e2ce72bd36161a0c535ab74c2545623e884bd653fc2fdccfc481c81`；文件集和逐文件内容均与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `e1822c4f7cb7b575180eab6198537f1401477ac41c7c079714526312c453bd75` |
+| `assets/index-CSzY6hkk.js` | 656,418 B | `9e145158a128e177dd2f53ab0e62716e019a31ca769335d0a1e5374813c0bf36` |
+| `assets/index-7Ms0n9No.css` | 230,767 B | `27b7774f8dd1524e74cf509b3dac3e511a276bcdbd427ecf094e9250a547fcd5` |
+| `assets/TopicPage-DGvz7Qh8.js` | 105,972 B | `8ba98621348cd777864368129aadb38205f2e46d0dcee1463ee2a3a668c9c327` |
+| `assets/PrimaryMeanAbsoluteDeviationAnimation-Dnf_08_h.js` | 5,329 B | `9266e0041884e0e52009f7053b4cd070a93b05df7cc3fe5a90362395adb248bd` |
+
+Turnstile 继续留到内容批次全部完成后。
