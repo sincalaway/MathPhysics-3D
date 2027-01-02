@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十四条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十五条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -60,6 +60,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-histogram-equal-width-fixed-integer-data',
       'primary-box-plot-fixed-integer-data',
       'primary-stem-and-leaf-fixed-integer-data',
+      'primary-median-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -74,13 +75,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(54);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(54);
+    expect(primaryMathTopics).toHaveLength(55);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(55);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-box-plot-fixed-integer-data'
+      const expectedSource = topic.id === 'primary-median-fixed-integer-data'
+        ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
+        : topic.id === 'primary-box-plot-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots'
         : topic.id === 'primary-histogram-equal-width-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs'
@@ -161,6 +164,28 @@ describe('阶段二小学数学首批内容', () => {
       'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots',
       'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
       'https://stats.libretexts.org/Courses/Rio_Hondo_College/Math_130%3A_Statistics/02%3A_Descriptive_Statistics/2.1.1%3A_Five_Number_Summary_and_Box_Plots_Part_1',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('中位数作为独立专题先排序并分别处理奇数条和偶数条记录', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-median-fixed-integer-data');
+    expect(topic).toMatchObject({
+      title: '中位数：排序后寻找中央值',
+      animationType: 'primary-median-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toContain('x_{(1)}\\leq');
+    expect(topic?.conditions.join(' ')).toContain('第 4 项 8 是唯一中央值');
+    expect(topic?.conditions.join(' ')).toContain('第 3、4 项是 6 和 7');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到众数');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['8', '6.5']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['5', '5', '7']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data',
+      'https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability',
     ]);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
@@ -366,6 +391,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-histogram-equal-width-fixed-integer-data': '6',
       'primary-box-plot-fixed-integer-data': '2',
       'primary-stem-and-leaf-fixed-integer-data': '23',
+      'primary-median-fixed-integer-data': '5',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',

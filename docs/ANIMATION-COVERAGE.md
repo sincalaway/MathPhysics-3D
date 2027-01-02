@@ -1868,3 +1868,12 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 **验收**：茎叶图专项 Vitest **75/75**；全量 Vitest **467 个文件、2,980/2,980**；严格 TypeScript、239 项主题索引及根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **998/1,004**，6 项均为范围外失败（课程导航 320px 场景 4 项；混联电路公式窄屏 1 项；阶段七首页 320px 1 项），故不记作全站通过。
 
 **线上**：Cloudflare Pages Production/main 部署 `89a75263-8bec-4c5e-a045-221bb8933022`，别名 `https://89a75263.mathphysics-3d.pages.dev`；正式域与别名的茎叶图交互各 **3/3**。两域各 **321/321** 个资源 HTTP 200 且长度和 SHA-256 均匹配，共 **642/642**。归档 ZIP 与关键资源哈希记录在 `ROADMAP.md`。
+
+## 小学数学：中位数：排序后寻找中央值（2027-01-01）
+
+新增 `primary-median-2d` 专属懒加载 SVG 四步讲解：先读取原记录，再逐步展示升序排列，随后标出奇数记录的唯一中央值或偶数记录的两个中央值，最后给出中位数读数。奇数示例 `[12,5,8,7,5,9,14]` 排序为 `[5,5,7,8,9,12,14]`、`M=8`；偶数示例 `[10,2,7,4,12,6]` 排序为 `[2,4,6,7,10,12]`、`M=(6+7)/2=6.5`。重复记录均保留。范围不含众数、异常值、四分位数/箱线图、分组数据、总体推断或开放输入；仅以有限固定记录演示。方法参考 [OpenStax Introductory Statistics 2e §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data) 与 [OpenStax Prealgebra 2e §5.5](https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability)，不映射中国教材年级。
+
+**本地验收**：模型、动画、主题登记和覆盖定向 Vitest **76/76**；全量 Vitest **469 个测试文件、2,991/2,991**；严格 TypeScript、240 项主题索引、根路径 Production 构建及 `git diff --check` 通过。专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview Playwright **999/1,007**，8 项失败均在本专题之外：课程导航 5 项、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项；因此全站 E2E 不记为通过。`dist` 共 **322** 个文件；专属动画块 **4,516 B**，SHA-256 `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2`。主题状态保持 `draft`、`lastReviewed=null`。
+
+**Production 与双域验收**：待本批发布后补记。
+归档 ZIP 与关键资源 SHA-256：待本批发布后补记。

@@ -495,6 +495,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "茎叶图：按位分组并读取固定整数记录 统计与概率 · 茎叶图 小学数学主题参考；具体年级与教材版本待核 将两位整数的十位作为茎、个位作为叶；茎按升序排列，同一茎的叶也按升序排列，并保留每条重复记录。 x=10s+\\ell,\\quad s=\\lfloor x/10\\rfloor,\\quad \\ell=x-10s math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x 一条固定的两位整数记录 s 茎：整数 x 的十位数字 ℓ 叶：整数 x 的个位数字 统计与概率 数据整理 数据表达 茎叶图 数值数据 频数"
   },
   {
+    "id": "primary-median-fixed-integer-data",
+    "title": "中位数：排序后寻找中央值",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 中位数",
+    "formulaLatex": "x_{(1)}\\leq\\cdots\\leq x_{(n)},\\quad M=\\begin{cases}x_{((n+1)/2)},&n\\text{ 为奇数}\\\\\\frac{x_{(n/2)}+x_{(n/2+1)}}{2},&n\\text{ 为偶数}\\end{cases}",
+    "summary": "先把 n 条固定整数记录从小到大排列；条数为奇数时取唯一中央值，条数为偶数时取两个中央值的算术平均。",
+    "animationType": "primary-median-2d",
+    "searchText": "中位数：排序后寻找中央值 统计与概率 · 中位数 小学数学主题参考；具体年级与教材版本待核 先把 n 条固定整数记录从小到大排列；条数为奇数时取唯一中央值，条数为偶数时取两个中央值的算术平均。 x_{(1)}\\leq\\cdots\\leq x_{(n)},\\quad M=\\begin{cases}x_{((n+1)/2)},&n\\text{ 为奇数}\\\\\\frac{x_{(n/2)}+x_{(n/2+1)}}{2},&n\\text{ 为偶数}\\end{cases} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_{(i)} 升序排列后第 i 条记录 n 记录条数 M 中位数 统计与概率 数据整理 数值数据 中位数 奇数条记录 偶数条记录"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

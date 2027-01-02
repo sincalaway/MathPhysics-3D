@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(239);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(54);
+    expect(topics).toHaveLength(240);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(55);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -58,6 +58,35 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('20 条固定虚构两位整数记录');
     expect(cells[5]).toContain('重复叶保留');
     expect(cells[5]).toContain('不含并列茎叶图');
+  });
+
+  it('中位数在登记表和主汇总表中独立记录奇偶中央值规则', () => {
+    const topic = topics.find((item) => item.id === 'primary-median-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '中位数：排序后寻找中央值',
+      animationType: 'primary-median-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.conditions.join(' ')).toContain('奇数组排序后为 5、5、7、8、9、12、14');
+    expect(topic?.conditions.join(' ')).toContain('偶数组排序后为 2、4、6、7、10、12');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到众数、异常值');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-median-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('奇数 `n` 取一个中央值');
+    expect(cells[3]).toContain('偶数 `n` 取两个中央值的算术平均');
+    expect(cells[5]).toContain('M=8');
+    expect(cells[5]).toContain('M=(6+7)/2=6.5');
+    expect(cells[5]).toContain('不含众数');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {
