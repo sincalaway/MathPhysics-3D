@@ -50,6 +50,7 @@ import { seniorTwoFairDiceSumCumulativeTopic } from './two-fair-dice-sum-cumulat
 import { seniorTwoFairDiceSumExpectedValueTopic } from './two-fair-dice-sum-expected-value.topic';
 import { seniorTwoFairDiceSumVarianceTopic } from './two-fair-dice-sum-variance.topic';
 import { seniorSampleVarianceStandardDeviationTopic } from './sample-variance-standard-deviation.topic';
+import { seniorSampleMeanStandardErrorTopic } from './sample-mean-standard-error.topic';
 
 const curriculumSource = {
   label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
@@ -279,6 +280,7 @@ const seniorMathTopicRecords = [
   seniorTwoFairDiceSumExpectedValueTopic,
   seniorTwoFairDiceSumVarianceTopic,
   seniorSampleVarianceStandardDeviationTopic,
+  seniorSampleMeanStandardErrorTopic,
 ] satisfies Topic[];
 
 export const seniorMathTopics: Topic[] = seniorMathTopicRecords.map((topic) => TopicSchema.parse(topic));

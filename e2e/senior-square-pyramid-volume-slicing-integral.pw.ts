@@ -23,7 +23,7 @@ test.describe('正四棱锥体积：截面积积分', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.locator('.hero-stat').filter({ hasText: '结构化知识点' }).locator('strong')).toHaveText(String(COURSE_TOTAL_COUNT));
-    await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('54');
+    await expect(page.locator('.hero-stat').filter({ hasText: '高中数学首批' }).locator('strong')).toHaveText('56');
     await page.getByRole('link', { name: title }).first().click();
     await expect(page).toHaveURL(/senior-square-pyramid-volume-slicing-integral/);
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();

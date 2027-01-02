@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(246);
+    expect(topics).toHaveLength(247);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(60);
   });
 
@@ -57,6 +57,34 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('[2,4,6]');
     expect(cells[5]).toContain('不做抽样模拟');
+  });
+
+  it('高中固定整数样本标准误独立登记抽样模型前提与估计边界', () => {
+    const topic = topics.find((item) => item.id === 'senior-standard-error-fixed-integer-sample');
+    expect(topic).toMatchObject({
+      stage: 'senior',
+      subject: 'math',
+      title: '固定整数样本的样本均值标准误估计',
+      animationType: 'senior-sample-mean-standard-error-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('s');
+    expect(topic?.conditions.join(' ')).toContain('独立同分布抽样模型');
+    expect(topic?.conditions.join(' ')).toContain('固定数据本身不能证明');
+    expect(topic?.conditions.join(' ')).toContain('不进行随机抽样或随机模拟');
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '高中（模块与年级待教材映射）', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-standard-error-fixed-integer-sample` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('s/√n');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('[2,4,6]');
+    expect(cells[5]).toContain('不证明抽样模型');
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {

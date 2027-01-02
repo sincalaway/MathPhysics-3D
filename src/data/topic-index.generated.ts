@@ -2223,6 +2223,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "固定整数样本的样本方差与样本标准差 概率与统计 · 样本数据离散程度 高中（模块与年级待教材映射） 对固定样本记录 [2,4,6]，先求样本均值 x̄=4，再将平方离差总和 8 除以 n−1=2，得到样本方差 s²=4 u²；开平方得到样本标准差 s=2 u。样本统计量用于估计更大总体的离散程度，不把样本误当成完整总体。 s^2=\\frac{\\sum_{i=1}^{n}(x_i-\\bar{x})^2}{n-1},\\quad s=\\sqrt{s^2},\\quad n\\ge2 math 普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对 n 样本记录条数 xᵢ 第 i 条样本记录 x̄ 样本均值 s² 样本方差 s 样本标准差 概率与统计 样本统计量 样本方差 样本标准差 n−1 分母 固定整数样本"
   },
   {
+    "id": "senior-standard-error-fixed-integer-sample",
+    "title": "固定整数样本的样本均值标准误估计",
+    "subject": "math",
+    "stage": "senior",
+    "grade": "高中（模块与年级待教材映射）",
+    "chapter": "概率与统计 · 样本均值的标准误估计",
+    "formulaLatex": "\\operatorname{SE}(\\bar{x})=\\frac{\\sigma}{\\sqrt{n}},\\quad \\widehat{\\operatorname{SE}}(\\bar{x})=\\frac{s}{\\sqrt{n}}",
+    "summary": "在独立同分布抽样模型下，样本均值的标准差为总体标准差 σ 除以 √n；σ 未知时，以样本标准差 s 得到标准误估计 s/√n。对固定记录 [2,4,6]，n=3、x̄=4、s=2u，因此估计值为 2/√3 u≈1.1547u。固定记录只用于展示计算，不证明抽样模型或实际重复抽样波动。",
+    "animationType": "senior-sample-mean-standard-error-2d",
+    "searchText": "固定整数样本的样本均值标准误估计 概率与统计 · 样本均值的标准误估计 高中（模块与年级待教材映射） 在独立同分布抽样模型下，样本均值的标准差为总体标准差 σ 除以 √n；σ 未知时，以样本标准差 s 得到标准误估计 s/√n。对固定记录 [2,4,6]，n=3、x̄=4、s=2u，因此估计值为 2/√3 u≈1.1547u。固定记录只用于展示计算，不证明抽样模型或实际重复抽样波动。 \\operatorname{SE}(\\bar{x})=\\frac{\\sigma}{\\sqrt{n}},\\quad \\widehat{\\operatorname{SE}}(\\bar{x})=\\frac{s}{\\sqrt{n}} math 普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对 n 样本记录条数 x̄ 样本均值 σ 抽样模型中的总体标准差 s 样本标准差（对 σ 的估计） SE(x̄) 样本均值的标准误 概率与统计 样本均值 标准误 固定整数样本 抽样模型"
+  },
+  {
     "id": "senior-horizontal-projectile",
     "title": "平抛运动（水平抛出）",
     "subject": "physics",

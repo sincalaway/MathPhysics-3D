@@ -2082,7 +2082,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **246**，其中小学数学 **60** 个、初中数学 **27** 个；高中数学共 **55** 个。
+当前运行时主题总数 **247**，其中小学数学 **60** 个、初中数学 **27** 个；高中数学共 **56** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2196,6 +2196,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `senior-hypergeometric-urn-red-count-expected-value` | 3 红 2 蓝无放回抽 2 球的红球数期望值 | 高中数学主题；模块与年级待教材映射 | `E(X)=ΣxP(X=x)=6/5=1.2`；`nK/N=2×3/5` | 草稿 | 固定 3 红 2 蓝、抽 2 球；`P(X=0,1,2)=1/10、6/10、3/10`；专属 SVG 展示球对分组、概率与加权贡献，含播放/暂停/重置、练习及键盘/窄屏浏览 |
 | `senior-hypergeometric-urn-red-count-variance` | 3 红 2 蓝无放回抽 2 球的红球数方差与标准差 | 高中数学主题；模块与年级待教材映射 | `Var(X)=Σ(x−6/5)²P(X=x)=9/25`；`σ=3/5` | 草稿 | 固定 3 红 2 蓝、抽 2 球；贡献 `36/250、6/250、48/250`；专属 SVG 逐项累加、播放/暂停/重置、练习和键盘/窄屏浏览；严格 TypeScript、Vitest 1174/1174、完整预览 E2E 469/469；正式域名与别名线上专项各 4/4；六次资源 GET 均 HTTP 200、SHA-256 与本地 Production 构建匹配；部署 `3fbea49c-5db7-49a9-a43b-56f24c96d27d`
 | `senior-sample-variance-standard-deviation-fixed-integer-data` | 固定整数样本的样本方差与样本标准差 | 高中数学主题；模块与年级待教材映射 | `s²=Σ(xᵢ−x̄)²/(n−1)`；`s=√s²`（`n≥2`） | 草稿 | 固定样本 `[2,4,6]`：`x̄=4`、平方离差和 `8`、`s²=4 u²`、`s=2 u`；专属五阶段 SVG；不做抽样模拟；不含总体方差、随机变量方差、标准误、置信区间或检验 |
+| `senior-standard-error-fixed-integer-sample` | 固定整数样本的样本均值标准误估计 | 高中数学主题；模块与年级待教材映射 | `SÊ(x̄)=s/√n`（`n≥2`） | 草稿 | 固定 `[2,4,6]`：`n=3`、`x̄=4`、`s=2 u`、估计值约 `1.1547 u`；前提为独立同分布抽样模型；滑条固定 `s=2 u` 仅比较公式值，不生成新样本，也不证明抽样模型成立；不扩展到抽样分布形状、中心极限定理、置信区间、检验或 p 值 |
 
 | `senior-independent-events-coin-tosses` | 两次公平硬币投掷中的独立事件 | 高中数学主题；模块与年级待核 | `P(A∩B)=P(A)P(B)` | 草稿 | 两次公平且独立的有序投掷；四结果理论枚举；进度仅浏览结果 |
 | `senior-three-fair-coin-heads-binomial` | 三次公平硬币正面次数的二项分布 | 高中数学主题；模块与年级待核 | `P(X=k)=C(3,k)(1/2)^3`（`k=0,1,2,3`） | 草稿 | 8 个等可能有序结果；正面次数 `X=0,1,2,3` 的计数 `1,3,3,1`、概率 `1/8,3/8,3/8,1/8`；专属 SVG、键盘/播放/暂停/重置；E2E 与真实文本标签布局回归 4/4 |
@@ -2773,3 +2774,11 @@ Turnstile 继续留到内容批次全部完成后。
 | `assets/SeniorSampleVarianceStandardDeviationAnimation-BdxHT3YZ.js` | 4,714 B | `b287e058bccfa971b41827e6407fabe3d9b21b2831c3da2fc9733c032e843984` |
 
 Turnstile 继续留到内容批次全部完成后。
+
+
+## 高中数学：固定整数样本的样本均值标准误估计（2027-01-01）
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `senior-standard-error-fixed-integer-sample` | 固定整数样本的样本均值标准误估计 | 高中（模块与年级待教材映射） | `draft` |
+
+固定样本 `[2,4,6]` 中，`n=3`、`x̄=4`，此前样本方差专题得到 `s=2 u`；标准误估计为 `SÊ(x̄)=s/√n=2/√3 u≈1.1547 u`。公式依赖独立同分布抽样模型；这组固定记录不能证明抽样模型成立，也不提供重复抽样波动证据。滑条 `n=2…12` 只在固定 `s=2 u` 下比较公式值，不生成新样本。样本均值的抽样标准差 `σ/√n` 参考 [OpenStax Introductory Statistics 2e §7.1](https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages)，未知 `σ` 时用 `s/√n` 作估计参考 [OpenStax §8.2](https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution)；只引用公式，不扩展到 t 分布教学。排除抽样分布形状、中心极限定理、置信区间、检验、p 值及其他推断。教育部高中课程方案通知仅作课程框架背景，不据此断言具体教材、模块或年级映射。专题保持 `draft`、`lastReviewed=null`。
