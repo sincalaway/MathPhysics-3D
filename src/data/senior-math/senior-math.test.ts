@@ -95,10 +95,11 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
     expect(seniorMathDirectory.laterAreas[0]).toContain('已开始：椭圆离心率');
     expect(seniorMathDirectory.laterAreas[1]).toContain('固定整数样本的样本均值标准误估计');
+    expect(seniorMathDirectory.laterAreas[2]).toContain('左右黎曼和');
   });
 
   it('高中数学记录保持草稿状态并覆盖课程或公式来源', () => {
-    expect(seniorMathTopics).toHaveLength(56);
+    expect(seniorMathTopics).toHaveLength(57);
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -156,6 +157,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-two-fair-dice-sum-variance',
       'senior-sample-variance-standard-deviation-fixed-integer-data',
       'senior-standard-error-fixed-integer-sample',
+      'senior-riemann-sums-linear-area',
     ]);
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('geometric-sequence-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('two-fair-coin-heads-variance-2d');
@@ -176,6 +178,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-circumsphere-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-insphere-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-square-pyramid-slicing-integral-2d');
+    expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('senior-riemann-sums-linear-area-2d');
     for (const topic of seniorMathTopics) {
       expect(topic.stage).toBe('senior');
       expect(topic.reviewStatus).toBe('draft');
@@ -203,6 +206,11 @@ describe('阶段四高中数学主题内容', () => {
         ]));
       } else if (topic.id === 'senior-square-pyramid-volume-slicing-integral') {
         expect(topic.sources.map((source) => source.url)).toContain('https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing');
+      } else if (topic.id === 'senior-riemann-sums-linear-area') {
+        expect(topic.sources.map((source) => source.url)).toEqual(expect.arrayContaining([
+          'https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas',
+          'https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral',
+        ]));
       } else {
         expect(topic.sources.some((source) => source.url === officialNotice)).toBe(true);
       }
@@ -248,7 +256,7 @@ describe('阶段四高中数学主题内容', () => {
     ]));
     expect(geometric?.conditions.join(' ')).toContain('不覆盖级数、无穷和、概率几何分布、复数或连续自变量');
     expect(geometric?.sources.map((source) => source.url)).toContain('https://openstax.org/books/college-algebra-2e/pages/9-3-geometric-sequences');
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '48 cm³', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6', 's²=1，s=1', '3/√3 u=√3 u≈1.7321 u']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '48 cm³', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6', 's²=1，s=1', '3/√3 u=√3 u≈1.7321 u', '1.5']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {

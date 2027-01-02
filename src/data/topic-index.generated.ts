@@ -2235,6 +2235,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "固定整数样本的样本均值标准误估计 概率与统计 · 样本均值的标准误估计 高中（模块与年级待教材映射） 在独立同分布抽样模型下，样本均值的标准差为总体标准差 σ 除以 √n；σ 未知时，以样本标准差 s 得到标准误估计 s/√n。对固定记录 [2,4,6]，n=3、x̄=4、s=2u，因此估计值为 2/√3 u≈1.1547u。固定记录只用于展示计算，不证明抽样模型或实际重复抽样波动。 \\operatorname{SE}(\\bar{x})=\\frac{\\sigma}{\\sqrt{n}},\\quad \\widehat{\\operatorname{SE}}(\\bar{x})=\\frac{s}{\\sqrt{n}} math 普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对 n 样本记录条数 x̄ 样本均值 σ 抽样模型中的总体标准差 s 样本标准差（对 σ 的估计） SE(x̄) 样本均值的标准误 概率与统计 样本均值 标准误 固定整数样本 抽样模型"
   },
   {
+    "id": "senior-riemann-sums-linear-area",
+    "title": "定积分入门：用左右矩形和逼近 y=x 的面积",
+    "subject": "math",
+    "stage": "senior",
+    "grade": "高中（模块与年级待教材映射）",
+    "chapter": "导数与积分基础 · 定积分与黎曼和",
+    "formulaLatex": "\\Delta x=\\frac{2}{n},\\quad L_n=2-\\frac{2}{n},\\quad R_n=2+\\frac{2}{n},\\quad \\int_0^2x\\,dx=2",
+    "summary": "把 y=x 在 [0,2] 上的曲边区域分成 n 个等宽小区间，用左端点矩形和与右端点矩形和夹住面积。两和分别为 2−2/n 与 2+2/n；n 增大时二者都趋于 2，因此该区域面积为定积分 ∫₀²x dx=2。",
+    "animationType": "senior-riemann-sums-linear-area-2d",
+    "searchText": "定积分入门：用左右矩形和逼近 y=x 的面积 导数与积分基础 · 定积分与黎曼和 高中（模块与年级待教材映射） 把 y=x 在 [0,2] 上的曲边区域分成 n 个等宽小区间，用左端点矩形和与右端点矩形和夹住面积。两和分别为 2−2/n 与 2+2/n；n 增大时二者都趋于 2，因此该区域面积为定积分 ∫₀²x dx=2。 \\Delta x=\\frac{2}{n},\\quad L_n=2-\\frac{2}{n},\\quad R_n=2+\\frac{2}{n},\\quad \\int_0^2x\\,dx=2 math OpenStax Calculus Volume 1；高中教材版本、模块与年级映射仍待核对 x 区间 [0,2] 上的横坐标 y 直线 y=x 的函数值 n 等分区间数 Δx 每个等分区间的宽度 Lₙ 左端点矩形面积和 Rₙ 右端点矩形面积和 A [0,2] 上 y=x 下方的面积 导数与积分基础 黎曼和 定积分 曲边面积 左端点和 右端点和"
+  },
+  {
     "id": "senior-horizontal-projectile",
     "title": "平抛运动（水平抛出）",
     "subject": "physics",

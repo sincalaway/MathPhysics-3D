@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(247);
+    expect(topics).toHaveLength(248);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(60);
   });
 
@@ -85,6 +85,36 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('[2,4,6]');
     expect(cells[5]).toContain('不证明抽样模型');
+  });
+
+  it('定积分入门专题独立登记本例左右黎曼和、收敛边界与来源', () => {
+    const topic = topics.find((item) => item.id === 'senior-riemann-sums-linear-area');
+    expect(topic).toMatchObject({
+      stage: 'senior',
+      subject: 'math',
+      title: '定积分入门：用左右矩形和逼近 y=x 的面积',
+      animationType: 'senior-riemann-sums-linear-area-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('L_n=2-\\frac{2}{n}');
+    expect(topic?.conditions.join(' ')).toContain('Rₙ−Lₙ=4/n');
+    expect(topic?.conditions.join(' ')).toContain('有限 n 的矩形和是近似');
+    expect(topic?.sources.map((source) => source.url)).toEqual(expect.arrayContaining([
+      'https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas',
+      'https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral',
+    ]));
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '高中（模块与年级待教材映射）', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `senior-riemann-sums-linear-area` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('Lₙ=2−2/n');
+    expect(cells[5]).toContain('n→∞');
+    expect(cells[5]).toContain('有限 n 是近似');
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {

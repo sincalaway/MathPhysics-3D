@@ -140,6 +140,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'senior-hypergeometric-urn-red-count-variance-2d': lazy(() => import('./SeniorHypergeometricUrnRedCountVarianceAnimation')),
   'senior-sample-variance-standard-deviation-2d': lazy(() => import('./SeniorSampleVarianceStandardDeviationAnimation')),
   'senior-sample-mean-standard-error-2d': lazy(() => import('./SeniorSampleMeanStandardErrorAnimation')),
+  'senior-riemann-sums-linear-area-2d': lazy(() => import('./SeniorRiemannSumsLinearAreaAnimation')),
   'fair-die-expected-value-2d': lazy(() => import('./FairDieExpectedValueAnimation')),
   'fair-die-variance-standard-deviation-2d': lazy(() => import('./FairDieVarianceStandardDeviationAnimation')),
   'fair-two-dice-sum-distribution-2d': lazy(() => import('./FairTwoDiceSumDistributionAnimation')),
