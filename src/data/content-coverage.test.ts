@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(244);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(59);
+    expect(topics).toHaveLength(245);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(60);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -210,6 +210,37 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('MAD 分别为 1、2');
     expect(cells[5]).toContain('不含中位绝对偏差');
+  });
+
+  it('固定整数记录方差与标准差使用总体分母并区别样本方差', () => {
+    const topic = topics.find((item) => item.id === 'primary-variance-standard-deviation-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '固定整数记录的方差与标准差：平均平方偏差与开平方',
+      animationType: 'primary-variance-standard-deviation-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('\\frac{1}{N}');
+    expect(topic?.conditions.join(' ')).toContain('方差为 1、标准差为 1');
+    expect(topic?.conditions.join(' ')).toContain('不使用样本方差的 n−1 分母');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-variance-standard-deviation-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('σ²=(1/N)Σ(xᵢ−μ)²');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('方差为 1、4、0');
+    expect(cells[5]).toContain('不使用样本 n−1');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {

@@ -555,6 +555,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平均绝对偏差：平均每条记录离算术平均数多远 统计与概率 · 平均绝对偏差 小学数学主题参考；具体年级与教材版本待核 先求固定记录的算术平均数 x̄，再求每条记录到 x̄ 的绝对偏差，并对这些距离取平均；本专题的中心明确是算术平均数，不是中位数。 \\mathrm{MAD}=\\frac{1}{n}\\sum_{i=1}^{n}|x_i-\\bar{x}|,\\quad\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条固定整数记录 n 记录条数 \\bar{x} 记录的算术平均数 |x_i-\\bar{x}| 第 i 条记录到算术平均数的绝对距离 \\mathrm{MAD} 关于算术平均数的平均绝对偏差 统计与概率 算术平均数 绝对偏差 平均绝对偏差 数据离散程度"
   },
   {
+    "id": "primary-variance-standard-deviation-fixed-integer-data",
+    "title": "固定整数记录的方差与标准差：平均平方偏差与开平方",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 方差与标准差",
+    "formulaLatex": "\\mu=\\frac{1}{N}\\sum_{i=1}^{N}x_i,\\quad\\sigma^2=\\frac{1}{N}\\sum_{i=1}^{N}(x_i-\\mu)^2,\\quad\\sigma=\\sqrt{\\sigma^2}",
+    "summary": "把固定记录集视为本例所描述的全部数据，先求平均数 μ，再把各偏差平方并除以记录数 N 得总体方差 σ²，最后开平方得到标准差 σ。",
+    "animationType": "primary-variance-standard-deviation-2d",
+    "searchText": "固定整数记录的方差与标准差：平均平方偏差与开平方 统计与概率 · 方差与标准差 小学数学主题参考；具体年级与教材版本待核 把固定记录集视为本例所描述的全部数据，先求平均数 μ，再把各偏差平方并除以记录数 N 得总体方差 σ²，最后开平方得到标准差 σ。 \\mu=\\frac{1}{N}\\sum_{i=1}^{N}x_i,\\quad\\sigma^2=\\frac{1}{N}\\sum_{i=1}^{N}(x_i-\\mu)^2,\\quad\\sigma=\\sqrt{\\sigma^2} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条固定整数记录 N 固定记录总条数 \\mu 全部固定记录的算术平均数 \\sigma^2 固定记录整体的总体方差 \\sigma 固定记录整体的总体标准差 统计与概率 算术平均数 平方偏差 总体方差 总体标准差 数据离散程度"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

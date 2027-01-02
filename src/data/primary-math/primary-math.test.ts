@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十九条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前六十条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -65,6 +65,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-range-fixed-integer-data',
       'primary-interquartile-range-fixed-integer-data',
       'primary-mean-absolute-deviation-fixed-integer-data',
+      'primary-variance-standard-deviation-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -79,8 +80,8 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(59);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(59);
+    expect(primaryMathTopics).toHaveLength(60);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(60);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
@@ -89,6 +90,8 @@ describe('阶段二小学数学首批内容', () => {
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
         : topic.id === 'primary-mean-absolute-deviation-fixed-integer-data'
         ? 'https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review'
+        : topic.id === 'primary-variance-standard-deviation-fixed-integer-data'
+        ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data'
         : topic.id === 'primary-interquartile-range-fixed-integer-data'
         ? 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm'
         : topic.id === 'primary-range-fixed-integer-data'
@@ -471,6 +474,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-range-fixed-integer-data': '9',
       'primary-interquartile-range-fixed-integer-data': '6',
       'primary-mean-absolute-deviation-fixed-integer-data': '1',
+      'primary-variance-standard-deviation-fixed-integer-data': '1；1',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
