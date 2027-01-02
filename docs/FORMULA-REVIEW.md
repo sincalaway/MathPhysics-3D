@@ -11,7 +11,7 @@ Production 来源提交为 `105584bdf94ae54be2a089c4922660cbb5c227ea`；Cloudfla
 
 分类按 `θ` 的度数判定：`0°<θ<90°` 为锐角，`θ=90°` 为直角，`90°<θ<180°` 为钝角，`θ=180°` 为平角。输入模型限定整度凸角 1°–180°；0°是零角，不属于上述四类，大于180°的反角不在本专题范围。边界 90° 与 180°分别单独归类，区间端点不重叠。角的术语和度数定义参照 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)；来源没有把0°或反角并入这四种分类。本专题仅做分类，不做量角器测量/作图、角关系或三角函数。课程年级映射和人工学科审核仍待完成，状态为 `draft`、`lastReviewed=null`。
 
-本地专题模型、动画、主题和覆盖定向 Vitest **4 个文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**。主题索引 **251** 项、严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。根路径 Production-preview 专题 Chromium **3/3**；全站 Production-preview E2E **1,033/1,040**，7 项范围外横溢失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项。开发服务器首轮因共享 KaTeX 字体路径返回 403，改用根路径 Production 预览后专题全过。自动化校核不代替人工学科审核。
+本地专题模型、动画、主题和覆盖定向 Vitest **4 个文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**。主题索引 **251** 项、严格 TypeScript、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。根路径 Production-preview 专题 Chromium **3/3**；全站 Production-preview E2E **1,033/1,040**，7 项范围外横溢失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项。开发服务器首轮因共享 KaTeX 字体路径返回 403，改用根路径 Production 预览后专题全过。源码提交 `36b8f78a279afd81cca824ee121e3bb6794f9d54` 已推送公开 `main`；Cloudflare Pages Production/main 部署 `37a39428-8c16-463c-afec-e5c7eb36e0de`，正式域与部署别名专题 Chromium 各 **3/3**，两域 **336** 个 `dist` 资源共 **672/672** 次 GET 均 HTTP 200，响应长度和 SHA-256 逐项匹配。ZIP 及关键资源哈希见 `ROADMAP.md`。自动化校核不代替人工学科审核。
 
 ## 初中数学：平行四边形的对边相等：对角线与 ASA 全等证明（2026-12-28）
 平行四边形 ABCD 按定义满足 `AB∥CD`、`AD∥BC`。作对角线 BD，由 `AB∥CD` 得内错角 `∠ABD=∠CDB`，由 `AD∥BC` 得 `∠ADB=∠CBD`；且 `BD=DB` 为公共边。两组角及其夹边相等，故 `△ABD≅△CDB（ASA）`；对应关系 `A↔C、B↔D、D↔B` 给出 `AB=CD`、`AD=CB`。

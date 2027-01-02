@@ -67,7 +67,11 @@ Turnstile 仍延后至所有内容批次完成后。
 
 交互范围为 1°–180°整度凸角，以 90°作比较基准：锐角满足 `0°<θ<90°`，直角 `θ=90°`，钝角 `90°<θ<180°`，平角 `θ=180°`。0°是零角，不属于这四类；大于 180°的反角不在范围内。独立动画逐步显示起始射线、90°参考射线、角度弧和四类范围卡片，并随角度参数更新当前分类。只做角的类别判定，不重复前一专题的量角器测量和作图，也不扩展到角相加、余角/补角、三角函数或综合几何。定义参考 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
 
-本地验收：模型、动画、主题与覆盖登记定向 Vitest **4 文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**；严格 TypeScript、**251** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,033/1,040**；7 项范围外失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项，全站 E2E 不记为通过。开发模式首轮因共享 KaTeX 字体路径被 Vite 拒绝而有 403，切到根路径 Production 预览后专题通过。Turnstile 仍延后至所有内容批次完成后。
+本地验收：模型、动画、主题与覆盖登记定向 Vitest **4 文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**；严格 TypeScript、**251** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**；全站根路径 Production-preview E2E **1,033/1,040**，7 项范围外失败为课程导航 320px 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项，全站不记为通过。开发模式首轮因共享 KaTeX 字体路径被 Vite 拒绝返回 403，Production-preview 专项复测通过。
+
+**Production 双域验收**：源码提交 `36b8f78a279afd81cca824ee121e3bb6794f9d54` 已推送并 fetch 核对授权公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `37a39428-8c16-463c-afec-e5c7eb36e0de` 为 **Production/main**、来源 `36b8f78`，别名 [37a39428.mathphysics-3d.pages.dev](https://37a39428.mathphysics-3d.pages.dev)。正式域和部署别名专题 Chromium 各 **3/3**；两域 **336** 个 `dist` 文件共 **672/672** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地。Wrangler 上传 **262** 个文件、复用 **74** 个缓存文件。
+
+ZIP `/workspace/mathphysics-fraction-next/dist-primary-angle-classification.zip` 含且仅含 **336** 个构建文件、未压缩 **5,976,777 B**、压缩后 **2,381,597 B**，SHA-256 `e12ff93cc6eb5b5a27341dbe8853cbebf0c24e966d5f4766b9d7acd968c64fa7`；文件集与逐文件内容 **336/336** 一致。Turnstile 仍延后至所有内容批次完成后。
 
 ## 小学数学：扇形统计图：固定分类数据的整体份额（2027-01-01）
 

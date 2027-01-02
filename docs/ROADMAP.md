@@ -22,6 +22,18 @@ Production 与双域验收：源码提交 `1e3dfca12951ce7186b2e2de20151faee156c
 
 本地验收：角分类模型、动画组件、主题数据与覆盖登记定向 Vitest **4 个文件、88/88**；完整 Vitest **492 个测试文件、3,095/3,095**。严格 TypeScript、**251** 项主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。根路径 Production-preview 专题 Chromium **3/3**；全站 Production-preview E2E **1,033/1,040**，7 项范围外失败为课程导航 320px 首页/目录面板/dark/light 横溢 4 项、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 横溢各 1 项，因此全站 E2E 不记为通过。首次开发服务器专项因共享 KaTeX 字体目录超出 Vite 文件允许范围而返回 403；切到根路径 Production 预览后专题 3/3 通过。既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告仍在。
 
+**Production 与双域验收**：源码提交 `36b8f78a279afd81cca824ee121e3bb6794f9d54` 已推送并 fetch 核对公开 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` 部署 `37a39428-8c16-463c-afec-e5c7eb36e0de` 为 **Production/main**、来源 `36b8f78`，别名为 [37a39428.mathphysics-3d.pages.dev](https://37a39428.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/primary-angle-classification)与部署别名专题页 Chromium 各 **3/3**；两域全部 **336** 个构建文件各 **336/336**、合计 **672/672** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地 `dist`；Wrangler 上传 **262** 个文件、复用 **74** 个缓存文件。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-angle-classification.zip` 含且仅含 **336** 个 `dist` 文件，未压缩 **5,976,777 B**、压缩后 **2,381,597 B**，SHA-256 `e12ff93cc6eb5b5a27341dbe8853cbebf0c24e966d5f4766b9d7acd968c64fa7`；文件集与逐文件内容 **336/336** 一致。
+
+| 关键 `dist` 资源 | 大小 | SHA-256（本地与两域一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `4fca42d376b4409b76017c11650dbbe79063b6ffe5da11c5ff761e75a0ff847e` |
+| `assets/index-C4eiwjNE.js` | 667,418 B | `b477ab0799b48cbd53a41d4f82b840cba3b6591029d9f2e4cbdf8bb6e5167d4e` |
+| `assets/index-n0CeszNB.css` | 237,177 B | `182dde22f7e9cd5aacf88be1e7daf941ae0c7e2087f0d317ee6f8e7896e848c3` |
+| `assets/TopicPage-CDXN_6G6.js` | 107,527 B | `6eeced55f61f8f3a653e7b71d13812efed13d296604fe7bbab92fe56aa4ae4b5` |
+| `assets/PrimaryAngleClassificationAnimation-JmpF702u.js` | 4,990 B | `ae501c4e966463d3a185e3fa8a730f9e6c877f90a5be7511bec28d17fed8baf2` |
+
 ## 小学数学：点图：在数轴上读取数值频数（2027-01-01）
 
 新增草稿专题 `primary-dot-plot-fixed-integer-data`，使用 12 条固定虚构整数记录 `[0,1,1,2,2,2,2,3,3,4,4,4]`，数轴 0–4；每条记录放一个点，同值点沿竖直方向逐个堆叠，最终频数为 `[1,2,4,2,3]`。动画只演示认识刻度、逐条放点、同值堆叠及读取频数四步；范围限数值读数与频数比较，不计算均值、中位数、极差、分布形状或概率，也不开放编辑或作总体推断。参考 [Common Core Grade 6 6.SP.B.4](https://www.thecorestandards.org/Math/Content/6/SP/B/4/) 和 [Illustrative Mathematics Puppy Weights](https://tasks.illustrativemathematics.org/content-standards/6/SP/B/4/tasks/1026) 仅用于点图和数值数据呈现的方法/课程背景，不据此推断中国教材年级或版本；主题保持 `draft`、`lastReviewed=null`。
