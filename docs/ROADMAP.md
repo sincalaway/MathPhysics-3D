@@ -3265,3 +3265,24 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/SeniorSampleMeanStandardErrorAnimation-DVrDaf70.js` | 4,713 B | `482723eaa95a654aa1fedf558b44fdb08466514f647b5837715b17b3d9003519` |
 
 Turnstile 继续留到所有内容批次完成后。
+
+
+## 高中数学：定积分入门——用左右矩形和逼近 y=x 在 [0,2] 上的面积专题发布归档（2027-01-02）
+
+**范围**：`senior-riemann-sums-linear-area`，仅以 `f(x)=x`、区间 `[0,2]` 演示定积分入门。将区间等分为 `n=1…16` 段，`Δx=2/n`、`xᵢ=2i/n`；左和 `Lₙ=2−2/n`、右和 `Rₙ=2+2/n`，差为 `4/n`。两和在 `n→∞` 时趋于 2，曲边区域面积为 `∫₀²x dx=2`；有限 `n` 的矩形和只是近似。使用专属五阶段 SVG 展示与可调分割数，不扩展到一般函数积分算法。公式参考 [OpenStax Calculus Volume 1 §5.1 Approximating Areas](https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas) 与 [§5.2 The Definite Integral](https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral)；本例通项由定义针对 `y=x` 推导，不称作教材原例公式，也不推断具体教材年级映射。专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：模型、主题和专属动画定向 Vitest **109/109**；完整 Vitest **487 个测试文件、3,072/3,072 项通过**。严格 TypeScript、**248** 条主题索引、`git diff --check`、`VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,023/1,031**；6 项范围外失败为课程导航的首页 320px 溢出、目录面板 320px 溢出及 dark/light 窄屏目录各 1 项，初中混联电路公式 320px 溢出 1 项，阶段七首页 320px 溢出 1 项；另有 RC 放电标题与初中同类项首页入口两项经隔离复核 **2/2**。全站 E2E 不记为通过。根路径 `dist` 共 **332** 个文件、**5,940,591 B**；保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `bdaea6dd32434aad47510b276e8b62f27ad45871` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 为 **Production/main**、来源提交 `bdaea6d`，最终部署 ID `c55956da-4ba5-4d10-a914-b87ec43ee245`，别名 [c55956da.mathphysics-3d.pages.dev](https://c55956da.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与本次部署别名的专题 Chromium 各 **3/3**；两域全部 **332** 个 `dist` 文件各 **332/332**、共 **664/664** 次 GET 均 HTTP 200 且 SHA-256 与本地构建逐项一致；最终部署上传 251 个文件、复用 81 个缓存文件。首次使用默认 GitHub Pages 前缀的部署别名 `be27c088.mathphysics-3d.pages.dev` 未通过线上检查，随后以 `VITE_BASE_PATH=/` 重建并由上述最终 Production 部署取代。最终发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-senior-riemann-sums-linear-area.zip` 含且仅含 **332** 个构建文件，未压缩 **5,940,591 B**、压缩 **2,370,563 B**，SHA-256 `5fd5d4e911d916b38ace3d4846aa6430b05395fc4a9e1e73cd3e49f551f57716`；已逐文件核对 ZIP 文件集及内容与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `a2b3ef16cba230085e0d20ffbb2c4c8ddddcc3d84b73d1e2a284b8362f5bc75c` |
+| `assets/index-BqeyXVD8.js` | 663,596 B | `652b0738384f6de857b4ec1b3342aef3a4bbee1044a92b4cb44abbff116dceb0` |
+| `assets/index-Cqjt5jxA.css` | 231,845 B | `39bfbf88f8e895bd1a9f689898c8577d539bf5f14707391e3d86491a8c2d58e8` |
+| `assets/TopicPage-BoLXKCbs.js` | 106,897 B | `14090f2ec436e0855724231c48e1fc5046366acbbc8c15dcd9fa048cf8d8749c` |
+| `assets/SeniorRiemannSumsLinearAreaAnimation-SVxEuh6j.js` | 5,083 B | `30f0243912f7ade557f9053b1ffaf698dff1c999aae4c03fae5e3fdf37b3fe5d` |
+
+Turnstile 仍延后至所有内容批次完成后。
