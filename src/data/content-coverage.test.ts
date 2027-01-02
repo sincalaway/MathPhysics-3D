@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(240);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(55);
+    expect(topics).toHaveLength(241);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(56);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -87,6 +87,37 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[5]).toContain('M=8');
     expect(cells[5]).toContain('M=(6+7)/2=6.5');
     expect(cells[5]).toContain('不含众数');
+  });
+
+  it('固定整数众数在登记表和主汇总表中涵盖唯一、并列与无众数', () => {
+    const topic = topics.find((item) => item.id === 'primary-mode-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '众数：用最高频数识别最常见数值',
+      animationType: 'primary-mode-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.conditions.join(' ')).toContain('频数 3→2、4→1、5→1、6→3');
+    expect(topic?.conditions.join(' ')).toContain('1 和 2 都是 2');
+    expect(topic?.conditions.join(' ')).toContain('没有哪个值比其他值更常出现');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data',
+      'https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-mode-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('f(v)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('1、2 并列为众数');
+    expect(cells[5]).toContain('四个不同值均只出现一次时无众数');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {

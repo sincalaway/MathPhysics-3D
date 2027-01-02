@@ -507,6 +507,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "中位数：排序后寻找中央值 统计与概率 · 中位数 小学数学主题参考；具体年级与教材版本待核 先把 n 条固定整数记录从小到大排列；条数为奇数时取唯一中央值，条数为偶数时取两个中央值的算术平均。 x_{(1)}\\leq\\cdots\\leq x_{(n)},\\quad M=\\begin{cases}x_{((n+1)/2)},&n\\text{ 为奇数}\\\\\\frac{x_{(n/2)}+x_{(n/2+1)}}{2},&n\\text{ 为偶数}\\end{cases} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_{(i)} 升序排列后第 i 条记录 n 记录条数 M 中位数 统计与概率 数据整理 数值数据 中位数 奇数条记录 偶数条记录"
   },
   {
+    "id": "primary-mode-fixed-integer-data",
+    "title": "众数：用最高频数识别最常见数值",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 众数",
+    "formulaLatex": "f(v)=\\#\\{i:x_i=v\\},\\quad \\mathrm{Mode}(X)=\\{v:f(v)=f_{\\max}\\}",
+    "summary": "统计每个不同数值出现的频数；出现次数达到最高频数的值都是众数。不同数值若各出现相同次数、没有一个比其他值更常出现，则这组数据无众数。",
+    "animationType": "primary-mode-2d",
+    "searchText": "众数：用最高频数识别最常见数值 统计与概率 · 众数 小学数学主题参考；具体年级与教材版本待核 统计每个不同数值出现的频数；出现次数达到最高频数的值都是众数。不同数值若各出现相同次数、没有一个比其他值更常出现，则这组数据无众数。 f(v)=\\#\\{i:x_i=v\\},\\quad \\mathrm{Mode}(X)=\\{v:f(v)=f_{\\max}\\} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 v 一项不同的记录值 f(v) 记录值 v 出现的频数 f_{max} 所有记录值中的最高频数 Mode(X) 达到最高频数的众数集合 统计与概率 数据整理 数值数据 频数 众数"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

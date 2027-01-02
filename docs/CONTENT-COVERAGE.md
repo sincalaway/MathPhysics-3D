@@ -2082,7 +2082,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **240**，其中小学数学 **55** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **241**，其中小学数学 **56** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2125,6 +2125,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-box-plot-fixed-integer-data` | 箱线图：由五数概括画出箱与须 | 小学数学主题参考；具体年级与教材版本待核 | `S₅=(min,Q₁,Q₂,Q₃,max)`；排除整体中位数后取两半中位数 | 草稿 | 固定记录 `[7,2,11,4,9,3,5]`；排序后五数概括为 2、3、5、9、11；数轴箱体 `[3,9]`、中位线 5、须端 2 与 11；仅表示五数概括，不做异常值围栏、IQR 规则、组间比较、总体推断或开放输入；OpenStax、NIST、LibreTexts 仅作箱线图方法参考，不推断中国教材年级映射 |
 | `primary-stem-and-leaf-fixed-integer-data` | 茎叶图：按位分组并读取固定整数记录 | 小学数学主题参考；具体年级与教材版本待核 | `x=10s+ℓ`（十位茎 `s`、个位叶 `ℓ`） | 草稿 | 20 条固定虚构两位整数记录，茎升序、行内叶升序；重复叶保留，每叶对应一条记录；键 `2&nbsp;|&nbsp;3 = 23`；不含开放输入；不含并列茎叶图、异常值规则或总体推断；OpenStax §2.1 仅作茎叶图方法参考 |
 | `primary-median-fixed-integer-data` | 中位数：排序后寻找中央值 | 小学数学主题参考；具体年级与教材版本待核 | 先升序排序；奇数 `n` 取一个中央值，偶数 `n` 取两个中央值的算术平均 | 草稿 | 7 条示例排序后 `M=8`；6 条示例中央值为 `6、7`，中位数 `M=(6+7)/2=6.5`；重复记录保留；不含众数、异常值、四分位数、分组数据、总体推断或开放输入 |
+| `primary-mode-fixed-integer-data` | 众数：用最高频数识别最常见数值 | 小学数学主题参考；具体年级与教材版本待核 | `f(v)=值 v 出现的次数`；达到最高频数的值为众数 | 草稿 | 固定记录 `[4,6,3,6,5,6,3]` 的众数为 6；`[1,1,2,2,3,4]` 的 1、2 并列为众数；`[2,5,7,9]` 四个不同值均只出现一次时无众数；逐值数频数、不开放输入；OpenStax §2.5、Prealgebra §5.5 仅作定义和方法参考 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
 | `primary-decimal-times-integer-thousandths` | 千分位小数乘整数：逐列计算与进位 | 小学数学主题参考；千分位方法扩展示例，不绑定年级或教材 | `x=M/1000`；`M=1000m+100a+10b+c`；`P=nM/1000` | 草稿 | 固定因数 `1.000–9.999`，乘数 `0–9`；以整数千分之一逐列乘并传递进位；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，最大 `9.999×9=89.991`；三位小数保留末尾零；4 道练习；不含负数输入或非整数乘数；OpenStax §5.2 仅作算法方法参考 |
@@ -2628,6 +2629,13 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 | `primary-median-fixed-integer-data` | 中位数：排序后寻找中央值 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
 
 只使用两组固定虚构整数：7 条奇数记录升序后为 `5、5、7、8、9、12、14`，唯一中央值 `M=8`；6 条偶数记录升序后为 `2、4、6、7、10、12`，中央两值 6 与 7 的算术平均为 `M=(6+7)/2=6.5`。重复记录保留；偶数条时的算术平均只针对两个中央值。范围不扩展到众数、异常值、四分位数/箱线图、分组数据、总体推断或开放输入。方法参考 [OpenStax Introductory Statistics 2e §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data) 与 [OpenStax Prealgebra 2e §5.5](https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability)，不据此推断中国课程年级映射；主题保持 `draft`、`lastReviewed=null`。
+
+## 小学数学：众数：用最高频数识别最常见数值
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-mode-fixed-integer-data` | 众数：用最高频数识别最常见数值 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+仅用三组固定虚构整数。`[4,6,3,6,5,6,3]` 排序后为 `[3,3,4,5,6,6,6]`，频数依次为 2、1、1、3，所以众数为 6；`[1,1,2,2,3,4]` 中 1 与 2 都以最高频数 2 出现，因此并列为众数；`[2,5,7,9]` 中四个不同值各出现一次，没有一个比其他值更常见，按本专题采用的约定为无众数。每条记录计一次、重复值保留；范围只包括固定整数的频数和众数，不含分组数据、开放输入、异常值或总体推断。参考 [OpenStax Introductory Statistics 2e §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data) 对“最高频值/并列最高频值”的定义，以及 [OpenStax Prealgebra 2e §5.5](https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability) 的频数读取方法与无众数约定；不据此推断中国课程年级映射。主题保持 `draft`、`lastReviewed=null`。
 
 本地验收：中位数模型、动画、主题登记与覆盖定向 Vitest **76/76**；完整 Vitest **469 个测试文件、2,991/2,991**；严格 TypeScript、**240** 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**；全站根路径 Production-preview Playwright **999/1,007**，8 项范围外失败为课程导航 5 项（首页、目录键盘收起、窄屏目录面板、dark/light 窄屏各 1 项）、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项；本专题 3 项均通过，全站 E2E 不记为通过。`dist` 共 **322** 个文件、**5,841,494 B**；专属动画块 `PrimaryMedianAnimation-C7ORU0im.js` **4,516 B**，SHA-256 `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2`。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
 

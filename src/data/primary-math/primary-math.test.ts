@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十五条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十六条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -61,6 +61,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-box-plot-fixed-integer-data',
       'primary-stem-and-leaf-fixed-integer-data',
       'primary-median-fixed-integer-data',
+      'primary-mode-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -75,13 +76,13 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(55);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(55);
+    expect(primaryMathTopics).toHaveLength(56);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(56);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-median-fixed-integer-data'
+      const expectedSource = ['primary-mode-fixed-integer-data', 'primary-median-fixed-integer-data'].includes(topic.id)
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
         : topic.id === 'primary-box-plot-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-4-box-plots'
@@ -392,6 +393,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-box-plot-fixed-integer-data': '2',
       'primary-stem-and-leaf-fixed-integer-data': '23',
       'primary-median-fixed-integer-data': '5',
+      'primary-mode-fixed-integer-data': '6',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
