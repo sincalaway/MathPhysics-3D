@@ -3144,3 +3144,22 @@ Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述
 | `assets/index-DaZ98rFV.css` | 227,630 B | `5a45c116d254940edaa38967f6c2e2eee31cf70879b40554fa1326b5db390452` |
 | `assets/TopicPage--0oA980A.js` | 105,378 B | `9c90e0cc2404f23b213aeb3c12a4e1a3fe3b8ed0cb7d9ab3962a736f96fbefbd` |
 | `assets/PrimaryModeAnimation-DiRTg3My.js` | 5,457 B | `76dbd5dcc55103550b8e3a30c416c534c48ea9a4436e7773db66fa458a6120ae` |
+
+
+## 小学数学：固定整数记录的极差专题发布归档（2027-01-01）
+
+**范围**：`primary-range-fixed-integer-data`，仅讲固定非空整数记录的极差，公式 `R=x_max−x_min`。虚构记录 A `[9,4,16,7,12]` 得 `16−4=12`；记录 B `[4,4,5,15,16,16]` 与 A 具有相同端点、极差也为 12，但中间记录不同；记录 C `[6,11,8,9]` 得 `11−6=5`。重复记录保留；极差只由最大值和最小值决定，不能描述中间数据的分散情况。范围不扩展到其他离散程度指标、异常值、分组数据、总体推断或开放输入。定义及局限参考 [NIST/SEMATECH e-Handbook §1.3.5.6](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)；不据此推断中国课程年级映射，主题保持 `draft`、`lastReviewed=null`。
+
+**本地验证**：极差模型、动画、主题登记与覆盖定向 Vitest **92/92**；全量 Vitest **473 个测试文件、3,018/3,018**。严格 TypeScript、**242** 项主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,006/1,013**，7 项范围外失败为课程导航 4 项（320px 首页、窄屏课程目录面板、dark/light 主题各 1 项）、混联电路公式窄屏 1 项、阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。`dist` 共 **324** 个文件、未压缩 **5,865,132 B**；专属动画块 `assets/PrimaryRangeAnimation-CsZ6x7vK.js` **5,554 B**。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `90f961402b95278f8c814ddadd4e1c0d7dba0ffa` 已推送并 fetch 核对至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `02e4c6fe-4324-4442-a4bf-775168a5186d`，来源提交 `90f9614`，别名 [https://02e4c6fe.mathphysics-3d.pages.dev](https://02e4c6fe.mathphysics-3d.pages.dev)。正式域专题页 [https://mathphysics-3d.pages.dev/#/topic/primary-range-fixed-integer-data](https://mathphysics-3d.pages.dev/#/topic/primary-range-fixed-integer-data) 与[本次部署别名专题页](https://02e4c6fe.mathphysics-3d.pages.dev/#/topic/primary-range-fixed-integer-data) Chromium 各 **3/3**。两域全部 **324** 个构建文件各自均 HTTP 200，响应长度与 SHA-256 逐项匹配，共 **648/648**。Wrangler 提示工作区有既存未跟踪文件；部署记录明确标记来源为 `90f9614`，资源逐项核验与本地 `dist` 一致。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-range-fixed-integer-data.zip` 含且仅含 **324** 个构建文件、未压缩 **5,865,132 B**、ZIP **2,345,574 B**，SHA-256 `f2143f2c5b22d0e1907bc876d9d0cf65252c85b6f2a949968c034e803868b929`；文件清单及逐文件字节均与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `66711e0a9d420603c36895fe231bcd7448b44cd4f23750ff4c55d13b32260c81` |
+| `assets/index-DzEcVnWF.js` | 653,410 B | `fcc15a929515aa0844fb73f5e4d5bcabb5059d17e23bd9742df4f1bb56a864c0` |
+| `assets/index-BHksL5e8.css` | 228,815 B | `52990b9d469bc5267036b023a15292645564797c04b8c782b3765b00cce1f17d` |
+| `assets/TopicPage-D84BRXvl.js` | 105,532 B | `0192de30c46f24565c7f99a71268139c3449b06f7e9fe538c4ee91f497b267a2` |
+| `assets/PrimaryRangeAnimation-CsZ6x7vK.js` | 5,554 B | `ee959b12cdcb4b3f6379eed2b25a81e3a5091b000c045dd9ae51d1cc1d26156e` |
