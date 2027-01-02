@@ -1071,6 +1071,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "平行四边形的对边相等：对角线与 ASA 全等证明 图形与几何 · 四边形 七至九年级（常见编排参考） 在平行四边形 ABCD 中作对角线 BD，利用两组内错角和公共边 BD 按 ASA 证明 △ABD≅△CDB，再由对应边相等得到两组对边相等。 AB=CD,\\quad AD=BC math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 ABCD 按顺序命名的平行四边形 AB∥CD、AD∥BC 平行四边形定义中的两组对边平行 BD 连接 B、D 的辅助对角线，也是两个三角形的公共边 AB、CD、AD、BC 平行四边形的四条边 图形与几何 四边形 平行四边形 全等三角形 ASA"
   },
   {
+    "id": "junior-vertical-angles-equal",
+    "title": "对顶角相等：两条相交直线的角关系",
+    "subject": "math",
+    "stage": "junior",
+    "grade": "七至九年级（常见编排参考）",
+    "chapter": "图形与几何 · 相交线与角",
+    "formulaLatex": "m(\\angle AOB)=m(\\angle COD),\\quad m(\\angle BOC)=m(\\angle DOA)",
+    "summary": "两条直线 AC 与 BD 相交于 O 时，两组对顶角分别相等；用两组平角等于 180° 的关系逐步消去共同邻角证明。",
+    "animationType": "junior-vertical-angles-equal",
+    "searchText": "对顶角相等：两条相交直线的角关系 图形与几何 · 相交线与角 七至九年级（常见编排参考） 两条直线 AC 与 BD 相交于 O 时，两组对顶角分别相等；用两组平角等于 180° 的关系逐步消去共同邻角证明。 m(\\angle AOB)=m(\\angle COD),\\quad m(\\angle BOC)=m(\\angle DOA) math 义务教育数学课程标准（2022年版）第四学段范围参考；具体教材版本、年级与单元待核对，不据此声称教材映射已审核 A、O、C 同一直线 AC 上的三点，O 为交点 B、O、D 另一条直线 BD 上的三点，O 为交点 θ=m(∠BOC) 一组对顶角的角度；动画仅示例 30°–150° 180°−θ 与 θ 相邻的两个角各自的度数 图形与几何 相交线 对顶角 平角"
+  },
+  {
     "id": "probability-from-relative-frequency",
     "title": "重复试验的相对频率与概率估计",
     "subject": "math",

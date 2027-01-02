@@ -427,6 +427,17 @@ ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-roo
 
 **Production 与归档**：公开 `main` 源码提交 `752550eb5257a2ba99f09e3dc4bccffd961690c0`；Cloudflare Pages `mathphysics-3d` 部署 `2de22c8e-95b2-49ea-bd16-e62465f5dc9c` 为 Production/main、来源 `752550e`。正式域与部署别名专题 Chromium 各 **3/3**；两域全部 **282** 个构建文件共 **564/564** 次请求均 HTTP 200，字节数和 SHA-256 与本地逐项一致。ZIP `/workspace/mathphysics-3d-junior-circle-tangent-radius-perpendicular-root-2026-12-21.zip` 共 **282** 个文件、**2,183,039 B**，逐文件匹配 `dist`，SHA-256 `fbbe038595dcea68774d90225f08a4a5397756f4c94e1b18691c79294e6bb89b`；关键资源哈希见 `ROADMAP.md`。
 
+## 初中数学：对顶角相等——两条相交直线的角关系
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `junior-vertical-angles-equal` | 对顶角相等：两条相交直线的角关系 | 初中数学 | `draft` |
+
+限定两条直线 AC、BD 相交于 O，角按 `∠AOB`、`∠BOC`、`∠COD`、`∠DOA` 标记。由 `m(∠AOB)+m(∠BOC)=180°` 与 `m(∠BOC)+m(∠COD)=180°` 消去共同邻角得 `m(∠AOB)=m(∠COD)`；再比较 `m(∠AOB)+m(∠BOC)=180°` 与 `m(∠AOB)+m(∠DOA)=180°`，消去共同的 `m(∠AOB)` 得 `m(∠BOC)=m(∠DOA)`。滑块 `θ=m(∠BOC)` 仅示例 30°–150°，不限制定理的一般条件。概念和对顶角相等结论参考 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，共同邻角的两组平角证明思路参考 [Khan Academy](https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/proof-vertical-angles-are-equal)；不据此推断中国教材年级或版本。本专题不扩展到平行线与截线、综合角追踪或其他几何，保持 `draft`、`lastReviewed=null`。
+
+本地验收：模型、动画与专题登记定向 Vitest **104/104**；完整 Vitest **495 个测试文件、3,119/3,119**。严格 TypeScript、**253** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**；全站根路径 Production-preview E2E **1,018/1,046**，28 项失败涉及课程导航窄屏溢出、混联电路公式窄屏、其他专题入口/状态断言及简谐能量动画时序，均非本专题范围，全站 E2E 不记为通过。前两项旧专题线性不等式与消元法在正确根路径预览的单 worker 定向复测分别 **3/3** 通过（共 **6/6**）；全站原始结果如实保留。根路径 `dist` 共 **338** 个文件、**6,001,493 B**；专属动画块 `assets/JuniorVerticalAnglesEqualAnimation-DNZorbwq.js` **5,635 B**。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-junior-vertical-angles-equal.zip` 含且仅含 **338** 个 `dist` 文件，未压缩 **6,001,493 B**、压缩后 **2,389,064 B**，SHA-256 `542736e9920a246304dd3c12a473938a7aabbe8cf6f2743eb590bc8877bc637d`；文件集与逐文件字节 **338/338** 一致。
+
 ## 初中数学：圆外一点引两条切线段相等（2026-12-26）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |
@@ -2157,7 +2168,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **252**，其中小学数学 **64** 个、初中数学 **27** 个；高中数学共 **57** 个。
+当前运行时主题总数 **253**，其中小学数学 **64** 个、初中数学 **28** 个；高中数学共 **57** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2236,6 +2247,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-circle-tangent-radius-perpendicular` | 圆的切线性质：切线垂直于切点半径 | 七至九年级常见编排参考；教材映射待核 | `ℓ 在 T 处切圆 O⇒OT⊥ℓ`；`OT·uℓ=0`；夹角 `90°` | 草稿 | 专属懒加载 SVG 三阶段展示切点、切线与半径及 90° 垂直标记；`r=3–6 cm`、`θ=30°–150°`，默认 `r=5、θ=60°`；不含逆命题、两切线段关系或其他圆性质 |
 | `junior-circle-tangent-segments-equal` | 圆外一点引两条切线：切线段相等 | 七至九年级常见编排参考；教材映射待核 | `PA=PB`；`PA²=OP²−r²`（`OP>r`） | 草稿 | 专属懒加载 SVG 三阶段显示圆外点、两切线和直角、HL/RHS 全等；`r=2–6 cm`、`δ=OP−r=1–4 cm`；默认 `r=3、δ=2、OP=5、PA=PB=4 cm`；不含逆命题、割线、圆幂或两圆公切线 |
 | `junior-parallelogram-opposite-sides` | 平行四边形的对边相等：对角线与 ASA 全等证明 | 七至九年级常见编排参考；教材映射待核 | `AB=CD、AD=BC`；`∠ABD=∠CDB`、`∠ADB=∠CBD`、`BD=DB` 判 ASA | 草稿 | 专属懒加载 SVG；显示平行四边形、辅助对角线 BD、两组内错角、公共边 BD、`△ABD≅△CDB（ASA）` 及两组对应边；1 道练习；不含逆命题、角/对角线性质、面积或其他四边形 |
+| `junior-vertical-angles-equal` | 对顶角相等：两条相交直线的角关系 | 七至九年级常见编排参考；教材映射待核 | `m(∠AOB)=m(∠COD)`；`m(∠BOC)=m(∠DOA)` | 草稿 | 专属懒加载 SVG；两条相交直线 AC、BD 形成四角；分别用两组平角等于 180°并消去共同邻角证明两组对顶角相等；`θ=m(∠BOC)=30°–150°` 仅为示例；不扩展到平行线、截线或综合角追踪 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |

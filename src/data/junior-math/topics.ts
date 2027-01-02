@@ -1,6 +1,7 @@
 import { TopicSchema, type Topic } from '../../types/topic';
 import { juniorParallelogramOppositeSidesTopic } from './junior-parallelogram-opposite-sides.topic';
 import { probabilityFromRelativeFrequencyTopic } from './probability-from-relative-frequency.topic';
+import { juniorVerticalAnglesEqualTopic } from './junior-vertical-angles-equal.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育数学课程标准（2022年版）》',
@@ -1101,6 +1102,7 @@ const juniorTopicRecords = [
     reviewStatus: 'draft', lastReviewed: null,
   },
   juniorParallelogramOppositeSidesTopic,
+  juniorVerticalAnglesEqualTopic,
   probabilityFromRelativeFrequencyTopic,
 ] satisfies Topic[];
 

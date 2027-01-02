@@ -48,6 +48,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'junior-circle-tangent-segments-equal': lazy(() => import('./JuniorCircleTangentSegmentsEqualAnimation')),
   'junior-congruent-triangle-correspondence': lazy(() => import('./JuniorCongruentTriangleCorrespondenceAnimation')),
   'junior-parallelogram-opposite-sides': lazy(() => import('./JuniorParallelogramOppositeSidesAnimation')),
+  'junior-vertical-angles-equal': lazy(() => import('./JuniorVerticalAnglesEqualAnimation')),
   'junior-rational-multiplication-sign': lazy(() => import('./JuniorRationalMultiplicationSignAnimation')),
   'junior-combine-like-terms': lazy(() => import('./JuniorCombineLikeTermsAnimation')),
   'junior-common-factor': lazy(() => import('./JuniorCommonFactorAnimation')),

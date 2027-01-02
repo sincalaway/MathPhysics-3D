@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(252);
+    expect(topics).toHaveLength(253);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(64);
   });
 
@@ -789,6 +789,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[3]).toContain('ASA');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('不含逆命题');
+  });
+
+  it('对顶角相等专题在登记表与主汇总表中限定两条相交直线', () => {
+    const topic = topics.find((item) => item.id === 'junior-vertical-angles-equal');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', title: '对顶角相等：两条相交直线的角关系', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.conditions.join(' ')).toContain('不扩展到平行线与截线');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === 'junior-vertical-angles-equal')).toEqual([
+      { id: 'junior-vertical-angles-equal', title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-vertical-angles-equal` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('m(∠AOB)=m(∠COD)');
+    expect(cells[3]).toContain('m(∠BOC)=m(∠DOA)');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('两条相交直线');
+    expect(cells[5]).toContain('不扩展到平行线');
   });
 
   it('垂径定理专题在登记表与六列表主索引中各有一条一致的草稿记录', () => {

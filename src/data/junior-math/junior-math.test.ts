@@ -39,6 +39,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
       'junior-parallelogram-opposite-sides',
+      'junior-vertical-angles-equal',
       'probability-from-relative-frequency',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
@@ -68,6 +69,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-circle-tangent-radius-perpendicular',
       'junior-circle-tangent-segments-equal',
       'junior-parallelogram-opposite-sides',
+      'junior-vertical-angles-equal',
       'probability-from-relative-frequency-2d',
     ]);
     for (const topic of juniorMathTopics) {
@@ -125,6 +127,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-number-line-addition': '-2.5',
       'junior-number-line-subtraction': '-2.5',
       'junior-parallelogram-opposite-sides': '8',
+      'junior-vertical-angles-equal': '128',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',
@@ -422,7 +425,24 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.sources.some((source) => source.url === 'https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/06%3A_Circles/6.14%3A_Inscribed_Angles_in_Circles')).toBe(true);
   });
 
-it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形求弦长', () => {
+  it('对顶角相等专题仅覆盖两条相交直线的两组对顶角及平角相减证明', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-vertical-angles-equal');
+    expect(topic).toMatchObject({ animationType: 'junior-vertical-angles-equal', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe(String.raw`m(\angle AOB)=m(\angle COD),\quad m(\angle BOC)=m(\angle DOA)`);
+    expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+      { key: 'angle', min: 30, max: 150, step: 1, initial: 60 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('m(∠AOB)=m(∠COD)');
+    expect(topic?.conditions.join(' ')).toContain('m(∠BOC)=m(∠DOA)');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到平行线与截线');
+    expect(topic?.derivation.join(' ')).toContain('消去共同的 m(∠AOB)');
+    expect(topic?.examples[0]?.answer).toBe('∠DOA=60°；∠AOB=∠COD=120°');
+    expect(topic?.exercises[0]?.answer).toBe('128');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+    expect(topic?.sources.some((source) => source.url === 'https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/proof-vertical-angles-are-equal')).toBe(true);
+  });
+
+  it('垂径定理专题限定圆心垂线平分弦，并以半弦直角三角形求弦长', () => {
   const topic = juniorMathTopics.find((item) => item.id === 'junior-perpendicular-chord-bisector');
   expect(topic).toMatchObject({ animationType: 'junior-perpendicular-chord-bisector', reviewStatus: 'draft', lastReviewed: null });
   expect(topic?.formulaLatex).toBe(String.raw`OM\perp AB\Rightarrow AM=MB,\quad AB=2\sqrt{r^2-d^2}`);

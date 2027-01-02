@@ -123,10 +123,27 @@ describe('阶段一演示与阶段二小学知识点数据', () => {
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
 
+  it('对顶角相等专题保留两组相交线角的平角证明边界', () => {
+    const topic = topics.find((entry) => entry.id === 'junior-vertical-angles-equal');
+    expect(topic).toMatchObject({
+      title: '对顶角相等：两条相交直线的角关系',
+      animationType: 'junior-vertical-angles-equal',
+      stage: 'junior',
+      subject: 'math',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain(String.raw`m(\angle AOB)`);
+    expect(topic?.derivation.join(' ')).toContain('m(∠BOC)=m(∠DOA)');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到平行线与截线');
+    expect(topic?.sources.some((source) => source.url?.includes('proof-vertical-angles-are-equal') ?? false)).toBe(true);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('迁移后总记录与阶段分布保持稳定', () => {
-    expect(topics).toHaveLength(252);
+    expect(topics).toHaveLength(253);
     expect(topics.filter((topic) => topic.stage === 'primary')).toHaveLength(64);
-    expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(27);
+    expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'math')).toHaveLength(28);
     expect(topics.filter((topic) => topic.stage === 'junior' && topic.subject === 'physics')).toHaveLength(44);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'physics')).toHaveLength(60);
     expect(topics.filter((topic) => topic.stage === 'senior' && topic.subject === 'math')).toHaveLength(57);
