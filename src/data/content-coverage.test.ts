@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(242);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(57);
+    expect(topics).toHaveLength(243);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(58);
   });
 
   it('固定整数茎叶图在主题登记、逐条覆盖表和六列表主表中保持位值与重复叶边界', () => {
@@ -146,6 +146,39 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('极差都为 12');
     expect(cells[5]).toContain('极差不描述中间数据的分散情况');
+  });
+
+  it('固定整数四分位距说明半组约定并只计算 Q₃−Q₁', () => {
+    const topic = topics.find((item) => item.id === 'primary-interquartile-range-fixed-integer-data');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '四分位距：Q₃−Q₁ 表示中间一半数据的跨度',
+      animationType: 'primary-interquartile-range-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('Q_3-Q_1');
+    expect(topic?.conditions.join(' ')).toContain('奇数条记录先排除总体中位数');
+    expect(topic?.conditions.join(' ')).toContain('四分位数在不同资料中存在多种计算约定');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到异常值围栏');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm',
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-interquartile-range-fixed-integer-data` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('IQR=Q3−Q1');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('IQR=9');
+    expect(cells[5]).toContain('IQR=6');
   });
 
   it('分数乘法矩形面积模型在登记表与主汇总表中保留公式、范围和示例', () => {

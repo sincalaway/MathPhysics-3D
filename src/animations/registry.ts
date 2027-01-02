@@ -92,6 +92,7 @@ export const animationRegistry: Record<AnimationType, LazyExoticComponent<Compon
   'primary-median-2d': lazy(() => import('./PrimaryMedianAnimation')),
   'primary-mode-2d': lazy(() => import('./PrimaryModeAnimation')),
   'primary-range-2d': lazy(() => import('./PrimaryRangeAnimation')),
+  'primary-interquartile-range-2d': lazy(() => import('./PrimaryInterquartileRangeAnimation')),
   'primary-pie-chart-2d': lazy(() => import('./PrimaryPieChartAnimation')),
   'rectangle-measure-2d': lazy(() => import('./RectangleMeasureAnimation').then((module) => ({ default: module.RectangleMeasureAnimation }))),
   'triangle-area-2d': lazy(() => import('./TriangleAreaAnimation').then((module) => ({ default: module.TriangleAreaAnimation }))),

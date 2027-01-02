@@ -2082,7 +2082,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **242**，其中小学数学 **57** 个、初中数学 **27** 个；高中数学共 **54** 个。
+当前运行时主题总数 **243**，其中小学数学 **58** 个、初中数学 **27** 个；高中数学共 **54** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2127,6 +2127,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `primary-median-fixed-integer-data` | 中位数：排序后寻找中央值 | 小学数学主题参考；具体年级与教材版本待核 | 先升序排序；奇数 `n` 取一个中央值，偶数 `n` 取两个中央值的算术平均 | 草稿 | 7 条示例排序后 `M=8`；6 条示例中央值为 `6、7`，中位数 `M=(6+7)/2=6.5`；重复记录保留；不含众数、异常值、四分位数、分组数据、总体推断或开放输入 |
 | `primary-mode-fixed-integer-data` | 众数：用最高频数识别最常见数值 | 小学数学主题参考；具体年级与教材版本待核 | `f(v)=值 v 出现的次数`；达到最高频数的值为众数 | 草稿 | 固定记录 `[4,6,3,6,5,6,3]` 的众数为 6；`[1,1,2,2,3,4]` 的 1、2 并列为众数；`[2,5,7,9]` 四个不同值均只出现一次时无众数；逐值数频数、不开放输入；OpenStax §2.5、Prealgebra §5.5 仅作定义和方法参考 |
 | `primary-range-fixed-integer-data` | 极差：最大值与最小值之差 | 小学数学主题参考；具体年级与教材版本待核 | `R=x_max−x_min` | 草稿 | 固定整数记录 `[9,4,16,7,12]` 与 `[4,4,5,15,16,16]` 端点均为 4、16，极差都为 12；`[6,11,8,9]` 极差为 5；重复记录保留；极差不描述中间数据的分散情况；不含其他离散程度指标、异常值、分组数据、总体推断或开放输入；NIST §1.3.5.6 仅作方法参考，不推断中国教材年级映射 |
+| `primary-interquartile-range-fixed-integer-data` | 四分位距：Q₃−Q₁ 表示中间一半数据的跨度 | 小学数学主题参考；具体年级与教材版本待核 | `IQR=Q3−Q1` | 草稿 | 固定整数记录按明确的上下半组中位数约定求 Q₁、Q₃；奇数条先排除总中位数、偶数条平分；示例 `IQR=9`、`IQR=6`；解释 Q₁ 到 Q₃ 之间中间 50% 的跨度；不含异常值围栏、其他离散程度指标、分组数据、总体推断或开放输入；NIST、OpenStax 仅作定义和解释参考，不推断中国教材年级映射 |
 | `primary-simple-line-chart` | 简单折线统计图：按时间观察变化 | 小学数学主题参考；具体年级与教材版本待核 | `P_i=(t_i,y_i)`；`Δ_i=y_{i+1}-y_i` | 草稿 | 周一至周五五个时间点，温度整数 0–30°C；统一纵轴从 0 起、每格 5°C；逐步标点并按序连接；默认 12、16、14、22、20；3 道练习；OpenStax Introductory Statistics 2e §2.2 仅作方法参考；连线不是中间实测或预测 |
 | `primary-decimal-times-integer` | 小数乘整数：把小数转化为整数计算 | 小学数学主题参考；年级、教材版本待核；不映射具体年级 | `H=100m+10a+b`；`x=H/100`；`P=nH/100` | 草稿 | 将 `x=0.00–9.99` 表示为整数个百分之一后乘 `n=0–9`；默认 `0.24×3=0.72`，含整数部分示例 `1.38×4=5.52`，最大端点 `9.99×9=89.91`；两位数整单位用精确计数及最多 8 个单块摘要表示；5 道示例、3 道练习；OpenStax §5.2 与 Illustrative Mathematics 5.NBT.B.7 仅作方法参考 |
 | `primary-decimal-times-integer-thousandths` | 千分位小数乘整数：逐列计算与进位 | 小学数学主题参考；千分位方法扩展示例，不绑定年级或教材 | `x=M/1000`；`M=1000m+100a+10b+c`；`P=nM/1000` | 草稿 | 固定因数 `1.000–9.999`，乘数 `0–9`；以整数千分之一逐列乘并传递进位；默认 `2.037×4=8.148`，连续进位 `1.999×9=17.991`，最大 `9.999×9=89.991`；三位小数保留末尾零；4 道练习；不含负数输入或非整数乘数；OpenStax §5.2 仅作算法方法参考 |
@@ -2672,3 +2673,10 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 本批验收：茎叶图相关定向 Vitest **75/75**、旧计数基线 `src/lib/topics.test.ts` **10/10**，全量 Vitest **467 个文件、2,980/2,980**；严格 TypeScript、**239** 项主题索引检查、`git diff --check`、`VITE_BASE_PATH=/` 根路径 Production 构建通过。茎叶图专题 Chromium **3/3**。全站根路径 Production-preview E2E **998/1,004**，6 项范围外失败：课程导航首页/目录面板/dark/light 主题 320px 无横溢共 4 项，混联电路公式页面宽 327px（1 项），阶段七首页 320px 页面宽 327px（1 项）；因此全站 E2E 不记为通过。构建保留既有 Zod 依赖注释提示及 Cuboid 分块 891.51 kB 警告。
 
 **Production 与线上验收**：源码提交 `dbca431721bd5157da3ca17a2cd40588e022c9dc` 已推送并 fetch 核对至公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `89a75263-8bec-4c5e-a045-221bb8933022`，来源 `dbca431`，本次上传 249 个文件、复用 72 个。正式域与[部署别名](https://89a75263.mathphysics-3d.pages.dev/#/topic/primary-stem-and-leaf-fixed-integer-data)的茎叶图线上 Chromium 各 **3/3**；两域全部 **321** 个 `dist` 文件共 **642/642** 次 GET 均 HTTP 200，响应长度和 SHA-256 与本地逐项匹配，且未见 console/pageerror。Wrangler 提示工作区含既存未跟踪文件；实际发布内容是从已推送源码重建的根路径 `dist`，双域全资源校验通过。ZIP `/workspace/mathphysics-fraction-next/dist-primary-stem-and-leaf-fixed-integer-data.zip` 含 **321** 个文件，未压缩 **5,830,416 B**、压缩后 **2,334,478 B**；ZIP SHA-256、关键资源哈希见 `ROADMAP.md`。
+
+## 小学数学：固定整数记录的四分位距
+| ID | 主题 | 学段 | 状态 |
+| --- | --- | --- | --- |
+| `primary-interquartile-range-fixed-integer-data` | 四分位距：Q₃−Q₁ 表示中间一半数据的跨度 | 小学数学主题参考；具体年级与教材版本待核 | `draft` |
+
+两组固定虚构整数分别有 7 条和 8 条记录。7 条记录排序后为 `[3,5,6,9,12,14,18]`，排除总体中位数 9 后，两半中位数为 `Q₁=5、Q₃=14`，`IQR=14−5=9`；8 条记录排序后均分为 `[2,4,6,7]` 与 `[9,10,12,14]`，两半中位数为 `Q₁=5、Q₃=11`，`IQR=11−5=6`。本专题采用与当前箱线图相同的“奇数条排除总体中位数、偶数条均分、各半取中位数”约定，并说明四分位数可能存在不同计算约定；范围只解释 Q₁ 到 Q₃ 之间中间 50% 数据的跨度，不含异常值围栏、其他离散程度指标、分组数据、总体推断或开放输入。参考 [NIST Dataplot 的 IQR 定义](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm)、[OpenStax Introductory Statistics 2e §2.3](https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data) 与 [NIST Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm)；这些来源用于定义及解释，不用于宣称本专题分半算法为唯一约定，也不推断中国课程年级映射。主题保持 `draft`、`lastReviewed=null`。

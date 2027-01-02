@@ -531,6 +531,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "极差：最大值与最小值之差 统计与概率 · 极差 小学数学主题参考；具体年级与教材版本待核 固定整数记录的极差等于最大值减最小值；极差只由这两个端点决定。 R=x_{\\max}-x_{\\min} math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 x_{min} 所有记录中的最小值 x_{max} 所有记录中的最大值 R 极差 统计与概率 数据整理 数值数据 极差 最大值 最小值"
   },
   {
+    "id": "primary-interquartile-range-fixed-integer-data",
+    "title": "四分位距：Q₃−Q₁ 表示中间一半数据的跨度",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "统计与概率 · 四分位距",
+    "formulaLatex": "IQR=Q_3-Q_1",
+    "summary": "先排序，再按本专题明示的上下半组中位数约定求 Q₁ 和 Q₃；四分位距 IQR=Q₃−Q₁，表示 Q₁ 到 Q₃ 之间中间一半（50%）数据的跨度。",
+    "animationType": "primary-interquartile-range-2d",
+    "searchText": "四分位距：Q₃−Q₁ 表示中间一半数据的跨度 统计与概率 · 四分位距 小学数学主题参考；具体年级与教材版本待核 先排序，再按本专题明示的上下半组中位数约定求 Q₁ 和 Q₃；四分位距 IQR=Q₃−Q₁，表示 Q₁ 到 Q₃ 之间中间一半（50%）数据的跨度。 IQR=Q_3-Q_1 math 小学数学主题参考；具体中国课程、年级、教材版本及单元映射待核验。 x_i 第 i 条整数记录 n 记录条数 Q_1 下半组的中位数（下四分位数） Q_3 上半组的中位数（上四分位数） IQR 四分位距 Q₃−Q₁ 统计与概率 数据整理 数值数据 四分位数 四分位距 数据跨度"
+  },
+  {
     "id": "primary-pie-chart-fixed-categories",
     "title": "扇形统计图：固定分类数据的整体份额",
     "subject": "math",

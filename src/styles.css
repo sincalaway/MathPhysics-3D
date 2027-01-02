@@ -456,6 +456,21 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 .primary-range-span-end { stroke: #70d8c0; stroke-width: 2; }
 .primary-range-result-box { fill: rgba(112,216,192,.08); stroke: rgba(112,216,192,.5); stroke-width: 1.2; }
 .primary-range-note { width: 720px; min-width: 720px; line-height: 1.65; }
+.primary-iqr-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
+.primary-iqr-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
+.primary-svg.primary-iqr-svg { width: 760px; min-width: 760px; max-width: none; max-height: none; margin-inline: 0; }
+.primary-iqr-svg .primary-svg-kicker { font-size: 16px; }
+.primary-iqr-svg .primary-svg-small { font-size: 12px; }
+.primary-iqr-svg .primary-svg-label { font-size: 14px; }
+.primary-iqr-record { fill: rgba(190,213,239,.1); stroke: rgba(190,213,239,.32); stroke-width: 1; }
+.primary-iqr-record--lower { fill: rgba(112,216,192,.18); stroke: #70d8c0; stroke-width: 1.6; }
+.primary-iqr-record--upper { fill: rgba(240,198,111,.2); stroke: #f0c66f; stroke-width: 1.6; }
+.primary-iqr-record--excluded-median { fill: rgba(190,213,239,.08); stroke: rgba(190,213,239,.46); stroke-width: 1.4; }
+.primary-iqr-quartile { fill: #c3fff0; }
+.primary-iqr-span { stroke: #70d8c0; stroke-width: 3; }
+.primary-iqr-span-end { stroke: #70d8c0; stroke-width: 2; }
+.primary-iqr-result-box { fill: rgba(112,216,192,.08); stroke: rgba(112,216,192,.5); stroke-width: 1.2; }
+.primary-iqr-note { width: 760px; min-width: 760px; line-height: 1.65; }
 .double-bar-chart-stage { width: 100%; min-width: 0; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(190,213,239,.28) transparent; }
 .double-bar-chart-stage:focus-visible { outline: 2px solid rgba(112,216,192,.72); outline-offset: -3px; }
 .primary-svg.double-bar-chart-svg { width: 560px; min-width: 560px; max-width: none; max-height: none; margin-inline: 0; }

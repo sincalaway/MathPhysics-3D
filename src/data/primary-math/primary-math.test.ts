@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前五十七条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前五十八条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -63,6 +63,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-median-fixed-integer-data',
       'primary-mode-fixed-integer-data',
       'primary-range-fixed-integer-data',
+      'primary-interquartile-range-fixed-integer-data',
       'primary-pie-chart-fixed-categories',
       'primary-whole-from-percent',
       'primary-decimal-times-integer',
@@ -77,14 +78,16 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(57);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(57);
+    expect(primaryMathTopics).toHaveLength(58);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(58);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
       const expectedSource = ['primary-mode-fixed-integer-data', 'primary-median-fixed-integer-data'].includes(topic.id)
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
+        : topic.id === 'primary-interquartile-range-fixed-integer-data'
+        ? 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm'
         : topic.id === 'primary-range-fixed-integer-data'
         ? 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm'
         : topic.id === 'primary-box-plot-fixed-integer-data'
@@ -210,6 +213,30 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['9', '12', '0']);
     expect(topic?.sources.map((source) => source.url)).toEqual([
       'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm',
+    ]);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
+  it('四分位距按明示的两半中位数约定计算 Q₃−Q₁', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-interquartile-range-fixed-integer-data');
+    expect(topic).toMatchObject({
+      title: '四分位距：Q₃−Q₁ 表示中间一半数据的跨度',
+      animationType: 'primary-interquartile-range-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+      parameters: [],
+    });
+    expect(topic?.formulaLatex).toBe('IQR=Q_3-Q_1');
+    expect(topic?.conditions.join(' ')).toContain('奇数条记录先排除总体中位数');
+    expect(topic?.conditions.join(' ')).toContain('IQR=14−5=9');
+    expect(topic?.conditions.join(' ')).toContain('IQR=11−5=6');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到异常值围栏');
+    expect(topic?.examples.map((example) => example.answer)).toEqual(['9', '6']);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['6', '8', '4']);
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/iqrange.htm',
+      'https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data',
+      'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
     ]);
     expect(TopicSchema.safeParse(topic).success).toBe(true);
   });
@@ -418,6 +445,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-median-fixed-integer-data': '5',
       'primary-mode-fixed-integer-data': '6',
       'primary-range-fixed-integer-data': '9',
+      'primary-interquartile-range-fixed-integer-data': '6',
       'primary-pie-chart-fixed-categories': '1/4',
       'primary-decimal-times-integer': '0.72',
       'primary-decimal-times-integer-thousandths': '8.148',
