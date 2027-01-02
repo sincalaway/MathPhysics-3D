@@ -28,8 +28,8 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(249);
-    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(61);
+    expect(topics).toHaveLength(250);
+    expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(62);
   });
 
   it('高中固定整数样本方差独立登记 n−1 分母、单位与固定示例', () => {
@@ -236,6 +236,38 @@ describe('内容覆盖结构化索引', () => {
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('3+4+3+3+2=15');
     expect(cells[5]).toContain('不比较众数');
+  });
+
+  it('量角器专题登记 0°–180°整度测量和作图，范围不扩展到角关系', () => {
+    const topic = topics.find((item) => item.id === 'primary-angle-measurement-protractor');
+    expect(topic).toMatchObject({
+      stage: 'primary',
+      subject: 'math',
+      title: '用量角器测量和画整度角',
+      animationType: 'primary-angle-measurement-protractor-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('m(\\angle AOB)');
+    expect(topic?.formulaLatex).toContain('0^\\circ');
+    expect(topic?.conditions.join(' ')).toContain('每一小格表示 1°');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到锐角、直角、钝角或平角分类');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.thecorestandards.org/Math/Content/4/MD/C/6/',
+      'https://www.thecorestandards.org/Math/Content/4/MD/C/5/a/',
+    ]);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '小学数学主题参考；具体年级与教材版本待核', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `primary-angle-measurement-protractor` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('m(∠AOB)=θ°');
+    expect(cells[3]).toContain('0°≤θ≤180°');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('不扩展到角分类');
   });
 
   it('固定整数极差独立记录最大值减最小值及相同端点对照', () => {

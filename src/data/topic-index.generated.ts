@@ -219,6 +219,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "梯形面积：两底之和乘高的一半 图形与几何 · 多边形面积 小学数学主题参考；具体年级与教材版本待核 用梯形两条平行底边 a、b 的长度与它们之间的垂直高 h 计算面积；沿对角线分成两个高均为 h 的三角形后相加。 S=\\frac{1}{2}(a+b)h math 小学数学“图形与几何/多边形面积”方向参考；具体年级与教材版本待核 a、b 两条平行底边的长度 h 两条平行底边之间的垂直距离 S 梯形面积 图形与几何 测量 多边形面积"
   },
   {
+    "id": "primary-angle-measurement-protractor",
+    "title": "用量角器测量和画整度角",
+    "subject": "math",
+    "stage": "primary",
+    "grade": "小学数学主题参考；具体年级与教材版本待核",
+    "chapter": "图形与几何 · 角的测量",
+    "formulaLatex": "m(\\angle AOB)=\\theta^\\circ,\\quad 0^\\circ\\le\\theta\\le180^\\circ",
+    "summary": "量角器中心对准角的顶点，0° 基线沿起始射线放置；沿半圆刻度读取角度，也可按指定整度刻度画出另一条射线。",
+    "animationType": "primary-angle-measurement-protractor-2d",
+    "searchText": "用量角器测量和画整度角 图形与几何 · 角的测量 小学数学主题参考；具体年级与教材版本待核 量角器中心对准角的顶点，0° 基线沿起始射线放置；沿半圆刻度读取角度，也可按指定整度刻度画出另一条射线。 m(\\angle AOB)=\\theta^\\circ,\\quad 0^\\circ\\le\\theta\\le180^\\circ math 小学数学“图形与几何/角的测量”方向参考；具体年级与教材版本待核，未据外部标准推定中国教材映射。 θ 角的度数（整度） m(∠AOB) 角 AOB 的度数 图形与几何 角 度量 量角器"
+  },
+  {
     "id": "primary-circle-area-derivation",
     "title": "圆面积公式动态推导",
     "subject": "math",

@@ -17,7 +17,7 @@ describe('阶段二小学数学首批内容', () => {
     expect(primaryMathGrades[5].plannedTopics.join(' ')).toContain('圆周长与圆面积');
   });
 
-  it('当前六十一条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
+  it('当前六十二条内容各有专属模型，数据都保留草稿审核状态和来源', () => {
     expect(primaryMathTopics.map((topic) => topic.id)).toEqual([
       'primary-number-composition',
       'primary-fraction-comparison',
@@ -37,6 +37,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-triangle-area',
       'primary-parallelogram-area',
       'primary-trapezoid-area',
+      'primary-angle-measurement-protractor',
       'primary-circle-area-derivation',
       'primary-circle-circumference',
       'primary-decimal-addition',
@@ -81,13 +82,15 @@ describe('阶段二小学数学首批内容', () => {
       'uniform-motion',
       'primary-simple-likelihood',
     ]);
-    expect(primaryMathTopics).toHaveLength(61);
-    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(61);
+    expect(primaryMathTopics).toHaveLength(62);
+    expect(new Set(primaryMathTopics.map((topic) => topic.animationType)).size).toBe(62);
     for (const topic of primaryMathTopics) {
       expect(topic.stage).toBe('primary');
       expect(topic.reviewStatus).toBe('draft');
       expect(topic.lastReviewed).toBeNull();
-      const expectedSource = topic.id === 'primary-frequency-table-fixed-integer-data'
+      const expectedSource = topic.id === 'primary-angle-measurement-protractor'
+        ? 'https://www.thecorestandards.org/Math/Content/4/MD/C/6/'
+        : topic.id === 'primary-frequency-table-fixed-integer-data'
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement'
         : ['primary-mode-fixed-integer-data', 'primary-median-fixed-integer-data'].includes(topic.id)
         ? 'https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data'
@@ -437,6 +440,29 @@ describe('阶段二小学数学首批内容', () => {
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids')).toBe(true);
   });
 
+  it('量角器专题只测量和画 0°–180° 整度角，不重复三角函数或角分类', () => {
+    const topic = primaryMathTopics.find((item) => item.id === 'primary-angle-measurement-protractor');
+    expect(topic).toMatchObject({
+      title: '用量角器测量和画整度角',
+      animationType: 'primary-angle-measurement-protractor-2d',
+      reviewStatus: 'draft',
+      lastReviewed: null,
+    });
+    expect(topic?.formulaLatex).toContain('0^\\circ');
+    expect(topic?.parameters).toEqual([
+      { key: 'angleDeg', label: '目标角 θ', min: 0, max: 180, step: 1, initial: 60, unit: '°' },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('每一小格表示 1°');
+    expect(topic?.conditions.join(' ')).toContain('0°–180° 的整度角');
+    expect(topic?.conditions.join(' ')).toContain('不扩展到锐角、直角、钝角或平角分类');
+    expect(topic?.sources.map((source) => source.url)).toEqual([
+      'https://www.thecorestandards.org/Math/Content/4/MD/C/6/',
+      'https://www.thecorestandards.org/Math/Content/4/MD/C/5/a/',
+    ]);
+    expect(topic?.exercises.map((exercise) => exercise.answer)).toEqual(['75', '120', '180']);
+    expect(TopicSchema.safeParse(topic).success).toBe(true);
+  });
+
   it('练习答案与逐步算式相符，演示说明突出适用边界', () => {
     const answers = Object.fromEntries(primaryMathTopics.map((topic) => [topic.id, topic.exercises[0].answer]));
     expect(answers).toEqual({
@@ -448,6 +474,7 @@ describe('阶段二小学数学首批内容', () => {
       'primary-triangle-area': '20',
       'primary-parallelogram-area': '36',
       'primary-trapezoid-area': '16.5',
+      'primary-angle-measurement-protractor': '75',
       'primary-circle-area-derivation': '78.5',
       'primary-circle-circumference': '31.4',
       'primary-decimal-addition': '5.80',

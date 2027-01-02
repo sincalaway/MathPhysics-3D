@@ -962,6 +962,62 @@ const primaryTopicRecords = [
     lastReviewed: null,
   },
   {
+    id: 'primary-angle-measurement-protractor',
+    title: '用量角器测量和画整度角',
+    subject: 'math',
+    stage: 'primary',
+    grade: '小学数学主题参考；具体年级与教材版本待核',
+    chapter: '图形与几何 · 角的测量',
+    formulaLatex: 'm(\\angle AOB)=\\theta^\\circ,\\quad 0^\\circ\\le\\theta\\le180^\\circ',
+    summary: '量角器中心对准角的顶点，0° 基线沿起始射线放置；沿半圆刻度读取角度，也可按指定整度刻度画出另一条射线。',
+    variables: [
+      { symbol: 'θ', name: '角的度数（整度）', unit: '°' },
+      { symbol: 'm(∠AOB)', name: '角 AOB 的度数', unit: '°' },
+    ],
+    conditions: [
+      '量角器中心与顶点 O 重合，0° 基线沿起始射线 OA 对齐；从 OA 对应的 0° 端开始读取。',
+      '量角器两侧会出现反向编号；选择以 OA 为 0° 的刻度列，避免从另一端读数。',
+      '范围仅为 0°–180° 的整度角；半圆刻度每一小格表示 1°，每隔 10° 标注。',
+      '按指定度数作图时，在目标刻度点定位，再从顶点 O 画出第二条射线 OB。',
+      '不扩展到锐角、直角、钝角或平角分类，角相加、余角/补角、三角函数或综合几何图形。',
+    ],
+    derivation: [
+      '把量角器中心放在角的顶点 O，并使 0° 基线与起始射线 OA 重合。',
+      '从 OA 对应的 0° 端沿半圆刻度找到另一条边 OB 指向的位置；每小格表示 1°。',
+      '该刻度读数就是角的度数 m(∠AOB)=θ°；作图时则由指定刻度确定 OB 的方向。',
+    ],
+    parameters: [
+      { key: 'angleDeg', label: '目标角 θ', min: 0, max: 180, step: 1, initial: 60, unit: '°' },
+    ],
+    animationType: 'primary-angle-measurement-protractor-2d',
+    difficulty: '基础',
+    examples: [
+      { prompt: 'OA 沿 0° 基线，OB 指向 60° 刻度，角 AOB 是多少度？', answer: '60°', explanation: '从 OA 对应的 0° 端读取，OB 指向 60°，所以 m(∠AOB)=60°。' },
+    ],
+    exercises: [
+      { id: 'primary-angle-measurement-1', prompt: 'OA 沿 0° 基线，OB 指向 75° 刻度，角 AOB 是多少度？请输入数字（°）。', answer: '75', explanation: '从 OA 对应的 0° 端读到 75°，所以角 AOB 的度数为 75°。' },
+      { id: 'primary-angle-measurement-2', prompt: '按 120° 刻度从顶点画出第二条射线，所成角是多少度？请输入数字（°）。', answer: '120', explanation: '按指定整度作图时，从顶点到 120° 刻度方向画出第二条射线。' },
+      { id: 'primary-angle-measurement-3', prompt: 'OA 与 OB 方向相反，OB 指向 180° 端点，角 AOB 是多少度？请输入数字（°）。', answer: '180', explanation: '在本专题 0°–180° 半圆刻度中，两条反向射线对应 180°。' },
+    ],
+    relatedTopics: [],
+    curriculumTags: ['图形与几何', '角', '度量', '量角器'],
+    textbookVersions: ['小学数学“图形与几何/角的测量”方向参考；具体年级与教材版本待核，未据外部标准推定中国教材映射。'],
+    sources: [
+      {
+        label: 'Common Core 4.MD.C.6 · 用量角器测量和画角',
+        url: 'https://www.thecorestandards.org/Math/Content/4/MD/C/6/',
+        note: '核对用量角器测量和画出整度角的学习要求；仅作方法和范围参考，不用于推断中国教材年级或版本。',
+      },
+      {
+        label: 'Common Core 4.MD.C.5(a) · 度数作为角度单位',
+        url: 'https://www.thecorestandards.org/Math/Content/4/MD/C/5/a/',
+        note: '核对度数与整圆 1/360 关系作为角度单位背景；本专题不扩展到角相加或其他角关系。',
+      },
+    ],
+    reviewStatus: 'draft',
+    lastReviewed: null,
+  },
+  {
     id: 'primary-circle-area-derivation',
     title: '圆面积公式动态推导',
     subject: 'math',
