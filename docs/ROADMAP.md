@@ -3306,4 +3306,22 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/TopicPage-_bUgSHp4.js` | 107,079 B | `f4e0b21688ea429c12f08988636172f397cf5ffc69adc5b1696078dae09fa546` |
 | `assets/PrimaryFrequencyTableAnimation-B9j4q2yS.js` | 5,472 B | `246e69795b06f7b2d027eb7df1e77fedde13ed239ae8941bca56b208401391df` |
 
+## 小学数学：用量角器测量和画整度角专题发布归档（2027-01-02）
+
+**范围**：`primary-angle-measurement-protractor`，只处理 0°–180°整度角及每 1°一格的半圆量角器。测量时把量角器中心对准顶点、0°基线对齐起始射线，并从起始射线所在的正确 0°端读取另一射线；作图时按指定刻度定位第二条射线。只讲测量与按角度作图，不延伸到角分类、角相加、余角/补角、三角函数或综合几何。Common Core [4.MD.C.6](https://www.thecorestandards.org/Math/Content/4/MD/C/6/) 与 [4.MD.C.5(a)](https://www.thecorestandards.org/Math/Content/4/MD/C/5/a/) 仅作量角器测量/作图和角度单位理解的方法参考，不用于推断中国教材年级。主题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：模型、专题登记和专属动画定向 Vitest **86/86**；总数基线更新为主题 **250**、小学数学 **62** 后，完整 Vitest **490 个测试文件、3,088/3,088 项通过**。严格 TypeScript、**250** 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,030/1,037**；7 项范围外失败为课程导航 5 项（320px 首页溢出、目录键盘收起/Escape 焦点、窄屏目录面板及 dark/light 各 1 项）、混联电路公式窄屏 1 项、阶段七首页 320px 横溢 1 项，因此全站 E2E 不记为通过。根路径 `dist` 共 **334** 个文件、**5,964,295 B**；专属动画块 `assets/PrimaryAngleMeasurementAnimation-B4tsIWlm.js` **5,118 B**。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `f438882b2ef076c70e30a90ad3945fdf6e83b30e` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 为 **Production/main**、来源提交 `f438882`，部署 ID `7791afd0-a485-40ba-98c7-6af12fc396c2`，别名 [7791afd0.mathphysics-3d.pages.dev](https://7791afd0.mathphysics-3d.pages.dev)。正式域专题页与本次部署别名专题页 Chromium 各 **3/3**。两域全部 **334** 个 `dist` 文件各 **334/334**、共 **668/668** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建；Wrangler 上传 **260** 个新文件、复用 **74** 个缓存文件。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-angle-measurement-protractor.zip` 含且仅含 **334** 个 `dist` 文件，未压缩 **5,964,295 B**、压缩 **2,382,017 B**，SHA-256 `0c48b368483afae14c9e97a0f65b171f2835f27f093c85f1a7cd8c5270ff7dc3`；已逐文件核对 ZIP 清单和内容与 `dist` 完全一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `c1c78a9b2518b4fca8b17fcfa0b21fd9eaba82d4f5512f4b796818b7d3673b88` |
+| `assets/index-CuzWQ024.js` | 666,157 B | `8542ce021e7341eeff3ac32e38f9d87229b5cb4abb02eaec7aeba0d9e664be3c` |
+| `assets/index-DuiTjlrU.css` | 234,748 B | `5fb5f8030b6cdf0321530f2f883de9dfc6cb5545129e77f6ec26a999acc71d9d` |
+| `assets/TopicPage-DCRhwYe8.js` | 107,278 B | `4303b4320c327e1353009782f9bda0bebd7f619bf2d8148a76ab6f88e5030289` |
+| `assets/PrimaryAngleMeasurementAnimation-B4tsIWlm.js` | 5,118 B | `a1e247102264672690b1e7ec049f357e6d58fa8bf2fa5cade146d8524d45a82f` |
+
 Turnstile 仍延后至所有内容批次完成后。
