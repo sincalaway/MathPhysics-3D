@@ -3,6 +3,7 @@ import { juniorParallelogramOppositeSidesTopic } from './junior-parallelogram-op
 import { probabilityFromRelativeFrequencyTopic } from './probability-from-relative-frequency.topic';
 import { juniorVerticalAnglesEqualTopic } from './junior-vertical-angles-equal.topic';
 import { juniorAlternateInteriorAnglesEqualTopic } from './junior-alternate-interior-angles-equal.topic';
+import { juniorCorrespondingAnglesEqualTopic } from './junior-corresponding-angles-equal.topic';
 
 const curriculumSource = {
   label: '教育部《义务教育数学课程标准（2022年版）》',
@@ -1105,6 +1106,7 @@ const juniorTopicRecords = [
   juniorParallelogramOppositeSidesTopic,
   juniorVerticalAnglesEqualTopic,
   juniorAlternateInteriorAnglesEqualTopic,
+  juniorCorrespondingAnglesEqualTopic,
   probabilityFromRelativeFrequencyTopic,
 ] satisfies Topic[];
 

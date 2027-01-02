@@ -41,6 +41,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-parallelogram-opposite-sides',
       'junior-vertical-angles-equal',
       'junior-alternate-interior-angles-equal',
+      'junior-corresponding-angles-equal',
       'probability-from-relative-frequency',
     ]);
     expect(juniorMathTopics.map((topic) => topic.animationType)).toEqual([
@@ -72,6 +73,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-parallelogram-opposite-sides',
       'junior-vertical-angles-equal',
       'junior-alternate-interior-angles-equal',
+      'junior-corresponding-angles-equal',
       'probability-from-relative-frequency-2d',
     ]);
     for (const topic of juniorMathTopics) {
@@ -131,6 +133,7 @@ describe('阶段三初中数学首批内容', () => {
       'junior-parallelogram-opposite-sides': '8',
       'junior-vertical-angles-equal': '128',
       'junior-alternate-interior-angles-equal': '125',
+      'junior-corresponding-angles-equal': '125',
       'junior-rational-multiplication-sign': '-3',
       'junior-common-factor': '4x(2+3x)',
       'junior-monomial-multiply-polynomial': '8x+12x²',
@@ -455,6 +458,19 @@ describe('阶段三初中数学首批内容', () => {
     expect(topic?.conditions.join(' ')).toContain('均在两平行线之间');
     expect(topic?.conditions.join(' ')).toContain('位于截线 t 的两侧');
     expect(topic?.conditions.join(' ')).toContain('不讨论逆命题、同位角');
+    expect(topic?.exercises[0]?.answer).toBe('125');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+  });
+
+  it('平行线同位角专题只覆盖一对相同相对位置的角', () => {
+    const topic = juniorMathTopics.find((item) => item.id === 'junior-corresponding-angles-equal');
+    expect(topic).toMatchObject({ animationType: 'junior-corresponding-angles-equal', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.formulaLatex).toBe(String.raw`\ell_1\parallel\ell_2,\quad m(\angle BPR)=m(\angle DQP)=\theta`);
+    expect(topic?.parameters.map(({ key, min, max, step, initial }) => ({ key, min, max, step, initial }))).toEqual([
+      { key: 'angle', min: 30, max: 150, step: 1, initial: 60 },
+    ]);
+    expect(topic?.conditions.join(' ')).toContain('处于相同相对位置');
+    expect(topic?.conditions.join(' ')).toContain('不讨论逆命题、内错角');
     expect(topic?.exercises[0]?.answer).toBe('125');
     expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
   });

@@ -48,6 +48,7 @@ export const AnimationTypeSchema = z.enum([
   'junior-parallelogram-opposite-sides',
   'junior-vertical-angles-equal',
   'junior-alternate-interior-angles-equal',
+  'junior-corresponding-angles-equal',
   'junior-rational-multiplication-sign',
   'junior-combine-like-terms',
   'junior-common-factor',

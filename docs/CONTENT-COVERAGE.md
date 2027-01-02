@@ -432,6 +432,7 @@ ZIP `/workspace/mathphysics-3d-senior-point-charge-electric-potential-energy-roo
 | --- | --- | --- | --- |
 | `junior-vertical-angles-equal` | 对顶角相等：两条相交直线的角关系 | 初中数学 | `draft` |
 | `junior-alternate-interior-angles-equal` | 平行线被截线所截：内错角相等 | 初中数学 | `draft` |
+| `junior-corresponding-angles-equal` | 平行线被截线所截：同位角相等 | 初中数学 | `draft` |
 
 限定两条直线 AC、BD 相交于 O，角按 `∠AOB`、`∠BOC`、`∠COD`、`∠DOA` 标记。由 `m(∠AOB)+m(∠BOC)=180°` 与 `m(∠BOC)+m(∠COD)=180°` 消去共同邻角得 `m(∠AOB)=m(∠COD)`；再比较 `m(∠AOB)+m(∠BOC)=180°` 与 `m(∠AOB)+m(∠DOA)=180°`，消去共同的 `m(∠AOB)` 得 `m(∠BOC)=m(∠DOA)`。滑块 `θ=m(∠BOC)` 仅示例 30°–150°，不限制定理的一般条件。概念和对顶角相等结论参考 [OpenStax Contemporary Mathematics §10.2](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，共同邻角的两组平角证明思路参考 [Khan Academy](https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-angles/v/proof-vertical-angles-are-equal)；不据此推断中国教材年级或版本。本专题不扩展到平行线与截线、综合角追踪或其他几何，保持 `draft`、`lastReviewed=null`。
 
@@ -2201,7 +2202,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 
 ## 当前结构化记录
 
-当前运行时主题总数 **254**，其中小学数学 **64** 个、初中数学 **29** 个；高中数学共 **57** 个。
+当前运行时主题总数 **255**，其中小学数学 **64** 个、初中数学 **30** 个；高中数学共 **57** 个。
 
 | ID | 主题 | 学段/范围标注 | 公式或关系 | 状态 | 动画与练习 |
 |---|---|---|---|---|---|
@@ -2282,6 +2283,7 @@ Cloudflare Pages **Production** 部署 `af784a89-51ca-4de4-aa92-25511fda83bb`，
 | `junior-parallelogram-opposite-sides` | 平行四边形的对边相等：对角线与 ASA 全等证明 | 七至九年级常见编排参考；教材映射待核 | `AB=CD、AD=BC`；`∠ABD=∠CDB`、`∠ADB=∠CBD`、`BD=DB` 判 ASA | 草稿 | 专属懒加载 SVG；显示平行四边形、辅助对角线 BD、两组内错角、公共边 BD、`△ABD≅△CDB（ASA）` 及两组对应边；1 道练习；不含逆命题、角/对角线性质、面积或其他四边形 |
 | `junior-vertical-angles-equal` | 对顶角相等：两条相交直线的角关系 | 七至九年级常见编排参考；教材映射待核 | `m(∠AOB)=m(∠COD)`；`m(∠BOC)=m(∠DOA)` | 草稿 | 专属懒加载 SVG；两条相交直线 AC、BD 形成四角；分别用两组平角等于 180°并消去共同邻角证明两组对顶角相等；`θ=m(∠BOC)=30°–150°` 仅为示例；不扩展到平行线、截线或综合角追踪 |
 | `junior-alternate-interior-angles-equal` | 平行线被截线所截：内错角相等 | 七至九年级常见编排参考；教材映射待核 | `ℓ₁∥ℓ₂`；`m(∠APQ)=m(∠PQR)=θ` | 草稿 | 专属懒加载 SVG；两条不同平行线与一条截线；只标一对位于平行线之间、分居截线两侧的内错角；`θ=30°–150°` 仅为示例；不含逆命题、其他截线角关系或综合角追踪 |
+| `junior-corresponding-angles-equal` | 平行线被截线所截：同位角相等 | 七至九年级常见编排参考；教材映射待核 | `ℓ₁∥ℓ₂`；`m(∠BPR)=m(∠DQP)=θ` | 草稿 | 专属懒加载 SVG；只展示两条不同平行线与一条截线在两个交点相同相对位置的一对同位角；`θ=30°–150°` 仅为示例；不含逆命题、其他截线角关系或综合角追踪 |
 | `junior-linear-system-elimination` | 二元一次方程组的消元法 | 七至九年级常见编排参考 | `ax+y=u`、`x−ky=v`；`x=(ku+v)/(ak+1)`、`y=(u−av)/(ak+1)` | 草稿 | 专属懒加载 SVG；a、k=1–4，u、v=−6–12 整数；倍乘第一式后相加消元、回代并检验两式；例 `(4,−1)`，练习 `(4,−2)`；仅该参数族保证唯一解；不含图像法、代入法、三元方程组、多解分类或应用题 |
 | `junior-pythagorean-theorem` | 勾股定理的面积拼图证明 | 七至九年级常见编排参考 | `a² + b² = c²` | 草稿 | 四个全等直角三角形和中央正方形面积分解；1 道练习 |
 | `junior-quadratic-function` | 二次函数图像与参数 | 七至九年级常见编排参考 | `y=ax²+bx+c`（a≠0）；`Δ=b²−4ac` | 草稿 | a、b、c 参数图像；顶点/对称轴/判别式/零点；a=0 退化；1 道练习 |

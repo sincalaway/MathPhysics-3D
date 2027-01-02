@@ -28,7 +28,7 @@ describe('内容覆盖结构化索引', () => {
   it('内容覆盖文档记录当前运行时主题总数', () => {
     const match = coverageDocument.match(/当前运行时主题总数 \*\*(\d+)\*/);
     expect(match?.[1]).toBe(String(topics.length));
-    expect(topics).toHaveLength(254);
+    expect(topics).toHaveLength(255);
     expect(topics.filter((topic) => topic.stage === 'primary' && topic.subject === 'math')).toHaveLength(64);
   });
 
@@ -826,6 +826,26 @@ describe('内容覆盖结构化索引', () => {
     expect(cells).toHaveLength(6);
     expect(cells[1]).toBe(topic!.title);
     expect(cells[3]).toContain('m(∠APQ)=m(∠PQR)=θ');
+    expect(cells[4]).toBe('草稿');
+    expect(cells[5]).toContain('专属懒加载 SVG');
+    expect(cells[5]).toContain('不含逆命题');
+  });
+
+  it('平行线同位角专题在登记表和主汇总表中限定一对同位角', () => {
+    const topic = topics.find((item) => item.id === 'junior-corresponding-angles-equal');
+    expect(topic).toMatchObject({ stage: 'junior', subject: 'math', title: '平行线被截线所截：同位角相等', reviewStatus: 'draft', lastReviewed: null });
+    expect(topic?.conditions.join(' ')).toContain('处于相同相对位置');
+    expect(topic?.conditions.join(' ')).toContain('不讨论逆命题、内错角');
+    expect(topic?.sources.some((source) => source.url === 'https://openstax.org/books/contemporary-mathematics/pages/10-2-angles')).toBe(true);
+    expect(detailedRows.filter((row) => row.id === topic!.id)).toEqual([
+      { id: topic!.id, title: topic!.title, stage: '初中数学', status: '`draft`' },
+    ]);
+    const rows = summarySection.split(/\r?\n/).filter((line) => line.startsWith('| `junior-corresponding-angles-equal` |'));
+    expect(rows).toHaveLength(1);
+    const cells = rows[0].slice(1, -1).split(' | ').map((cell) => cell.trim());
+    expect(cells).toHaveLength(6);
+    expect(cells[1]).toBe(topic!.title);
+    expect(cells[3]).toContain('m(∠BPR)=m(∠DQP)=θ');
     expect(cells[4]).toBe('草稿');
     expect(cells[5]).toContain('专属懒加载 SVG');
     expect(cells[5]).toContain('不含逆命题');
