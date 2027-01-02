@@ -2113,3 +2113,12 @@ OpenStax《College Physics 2e》[§20.2 欧姆定律](https://openstax.org/books
 概念依据为 [OpenStax Elementary Algebra 2e §6.4](https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products) 的 “Square a Binomial Using the Binomial Squares Pattern”：首项和末项分别平方，两个相等的交叉乘积合并成两项乘积的两倍。来源用于核对代数恒等式，不代表中国教材年级或单元映射。主题保持 `draft`、`lastReviewed=null`，人工学科审核待核。
 
 发布核验：源码提交 `b75fc4ca7e9d867c10e7617fc50d0df8afe83100` 已推送公开 `main`；最终 Cloudflare Pages Production/main 部署 `f2a9c65d-aa78-4e7c-bd8a-fed511314221`，来源 `b75fc4c`。正式域与部署别名专题 Chromium 各 4/4；双域 273 个 dist 文件共 546/546 次请求均为 HTTP 200，字节数与 SHA-256 匹配。全量 Vitest 2,214/2,214、严格 TypeScript、193 条结构化主题索引及根路径 Production 构建通过。
+
+
+## 初中数学：平行线被截线所截——同旁内角互补（2027-01-02）
+
+令不同平行线 ℓ₁∥ℓ₂ 被截线 t 截于 P、Q；A、B 分别沿两平行线向左，D 在 t 上且位于 P 的另一侧。`∠APQ` 与 `∠BQP` 位于两平行线之间并在截线同一侧。由于射线 PQ 与 PD 是反向射线，`∠APQ` 与 `∠APD` 构成平角：`m(∠APQ)+m(∠APD)=180°`。又因 ℓ₁∥ℓ₂，`∠APD` 与 `∠BQP` 为对应角，故二者相等。代入得 `m(∠APQ)+m(∠BQP)=180°`；若 `m(∠APQ)=θ`，则 `m(∠BQP)=180°−θ`。辅助对应角只用于该证明，不延伸成另一项教学专题。
+
+默认 `θ=60°` 得另一角 120°；示例 `64°` 得 `116°`，练习 `128°` 得 `52°`。动画输入 `30°≤θ≤150°` 仅是有限整数示例范围，不限制定理的一般成立条件。概念来源为 [CK-12 Basic Geometry Concepts §3.6 · Same Side Interior Angles](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/3.6/primary/lesson/same-side-interior-angles-bsc-geom/)，用于核对同旁内角的定义与平行线被截时的互补性质；教育部《义务教育数学课程标准（2022年版）》仅作第四学段范围背景，不代表具体教材版本、年级或单元已核实。专题保持 `draft`、`lastReviewed=null`，自动化校核不替代人工学科审核。
+
+本地模型、动画和主题覆盖定向 Vitest **108/108**；完整 Vitest **498 个测试文件、3,149/3,149**；专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,049/1,055**，6 项失败均在本专题范围外，分类与 Production 双域结果见 `ROADMAP.md`。源码提交 `fc0cbf7db722d9f236316da39e768cca3f022f86` 已推送授权公开 `main`；Cloudflare Pages Production/main 部署 `d28d88b0-e08b-40d4-aba5-070a6a77ed14`，正式域和别名专题 Chromium 各 **3/3**，两域 **682/682** 次资源 GET 均 HTTP 200 且响应长度与 SHA-256 匹配本地。完整关键资源和 ZIP 指纹见 `ROADMAP.md`。

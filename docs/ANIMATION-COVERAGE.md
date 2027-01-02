@@ -1877,3 +1877,12 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 **Production 与双域验收**：源码提交 `52db3692d5fb814a4ce8fd61767a8988bfc59e79` 已推送并 fetch 核对至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `f5950ca9-6d40-4e23-8fa5-cc370c605bd1`，别名 `https://f5950ca9.mathphysics-3d.pages.dev`；正式域与部署别名的中位数专题 Chromium 各 **3/3**，未见 console/pageerror。两域各 **322/322** 个资源均 HTTP 200，响应长度和 SHA-256 与本地逐文件匹配，共 **644/644**。
 **归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-median-fixed-integer-data.zip` 含 **322** 个文件、未压缩 **5,841,494 B**、ZIP **2,337,954 B**，SHA-256 `5ba79cef3c83c141940708eb4db07d9ef35f36ef5a8bdbc054bc277a474317c8`；关键资源哈希见 `ROADMAP.md`。
+
+
+## 初中数学：平行线被截线所截——同旁内角互补（2027-01-02）
+
+新增 `junior-same-side-interior-angles-supplementary` 专属懒加载 SVG 交互动画，只显示两条不同平行线与一条截线；高亮位于平行线之间、截线同一侧的 `∠APQ` 和 `∠BQP`，并联动 θ 与 `180°−θ`。默认 60°/120°，示例 64°/116°、练习 128°/52°；控件 θ=30°–150° 仅为演示范围。分步证明以平角和一对辅助对应角推出互补，不把对应角关系扩展为单独教学；不覆盖逆命题、其他截线角关系或综合角追踪。主题仍为 `draft`、`lastReviewed=null`。
+
+动画、模型、主题与覆盖登记定向 Vitest **108/108**；完整 Vitest **498 个测试文件、3,149/3,149**；严格 TypeScript、256 项主题索引检查、根路径 Production 构建通过。专题 Production-preview Chromium **3/3**；全站 E2E **1,049/1,055**，6 项范围外窄屏失败见 `ROADMAP.md`，因此不记为全站通过。专属动画 chunk `JuniorSameSideInteriorAnglesSupplementaryAnimation-BLqHV7SP.js` 为 **6,359 B**，SHA-256 `9514dca51c7eec5d98b4c58eee8a77c89231534f4bcca86a27d48ad746c9df0c`。
+
+**Production 与线上验收**：公开 `main` 源码提交 `fc0cbf7db722d9f236316da39e768cca3f022f86`；Cloudflare Pages Production/main 部署 `d28d88b0-e08b-40d4-aba5-070a6a77ed14`，别名 [d28d88b0.mathphysics-3d.pages.dev](https://d28d88b0.mathphysics-3d.pages.dev)。正式域与别名专题 Chromium 各 **3/3**；两域 **341** 个 `dist` 文件共 **682/682** 次 GET 均 HTTP 200，响应大小与 SHA-256 逐项匹配本地构建。ZIP 与关键资源哈希见 `ROADMAP.md`。

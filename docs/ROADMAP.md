@@ -3422,3 +3422,24 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/JuniorCorrespondingAnglesEqualAnimation-8fPiQ6Rm.js` | 5,907 B | `72ea943d04767220cba43fe26b30e06d83303260c72be102660a9b2769d685ec` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 初中数学：平行线被截线所截——同旁内角互补专题发布归档（2027-01-02）
+
+**范围**：新增草稿专题 `junior-same-side-interior-angles-supplementary`，仅讨论两条不同平行线 ℓ₁、ℓ₂ 被同一截线 t 所截时，同侧且位于两平行线之间的 `∠APQ` 与 `∠BQP` 满足 `m(∠APQ)+m(∠BQP)=180°`。证明先由反向射线得到平角，再把辅助角 `∠APD` 与 `∠BQP` 作为对应角相等代入；对应角只作证明辅助，不扩展成独立教学。动画 θ=30°–150°、默认 60°，另一角为 `180°−θ`；示例 64°→116°、练习 128°→52°。不扩展到逆命题、其他截线角关系或综合角追踪。参考 [CK-12 Basic Geometry Concepts §3.6 · Same Side Interior Angles](https://flexbooks.ck12.org/cbook/ck-12-basic-geometry-concepts/section/3.6/primary/lesson/same-side-interior-angles-bsc-geom/)；教育部《义务教育数学课程标准（2022年版）》只作第四学段范围背景，不据此声称具体教材映射已核实。专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：专题定向 Vitest **108/108**；完整 Vitest **498 个测试文件、3,149/3,149**。严格 TypeScript、**256** 项主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,049/1,055**，不记为全站通过；6 项范围外失败为课程导航窄屏 **4** 项、混联电路公式窄屏 **1** 项（页面实测宽 327px）、阶段七首页窄屏 **1** 项（页面实测宽 327px）。`dist` 共 **341** 个文件、未压缩 **6,035,454 B**；专属动画块 `assets/JuniorSameSideInteriorAnglesSupplementaryAnimation-BLqHV7SP.js` 为 **6,359 B**。
+
+**公开仓库与 Production**：源码提交 `fc0cbf7db722d9f236316da39e768cca3f022f86` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 部署 `d28d88b0-e08b-40d4-aba5-070a6a77ed14` 为 **Production/main**、来源提交 `fc0cbf7`，部署别名为 [d28d88b0.mathphysics-3d.pages.dev](https://d28d88b0.mathphysics-3d.pages.dev)。正式域与该部署别名的专题 Chromium 各 **3/3**；两域全部 **341** 个 `dist` 文件各 **341/341**、共 **682/682** 次 GET 均 HTTP 200，响应字节数与 SHA-256 逐项匹配本地构建。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-junior-same-side-interior-angles-supplementary.zip` 含且仅含 **341** 个构建文件，未压缩 **6,035,454 B**、压缩 **2,399,216 B**，SHA-256 `b5cef26fbb04bfc323953b010bc49c1c45d71b1aa5850ebf36cbab4479051dfd`；ZIP 文件集与每个文件的字节内容逐项一致。
+
+| `dist` 关键资源 | 大小 | SHA-256（本地与正式域、部署别名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `a9237e61637f5dbff4cdf4cec62e0e5ed99e8c5d42d6456393b58d9ec11a38db` |
+| `assets/index-Bqkd5yY-.js` | 674,563 B | `322bc8e3085496de158726f35509cdecfe4177c9b08f20964dd79f460c26e984` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-ChzIc-AR.js` | 108,625 B | `99715b0beda6cd4dd27202ea745511eeef15672f4319624b1e82aa86fa581000` |
+| `assets/JuniorSameSideInteriorAnglesSupplementaryAnimation-BLqHV7SP.js` | 6,359 B | `9514dca51c7eec5d98b4c58eee8a77c89231534f4bcca86a27d48ad746c9df0c` |
+
+Turnstile 仍延后至所有内容批次之后。
