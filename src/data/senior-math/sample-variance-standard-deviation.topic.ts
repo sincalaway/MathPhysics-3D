@@ -1,0 +1,66 @@
+import type { Topic } from '../../types/topic';
+
+export const seniorSampleVarianceStandardDeviationTopic: Topic = {
+  id: 'senior-sample-variance-standard-deviation-fixed-integer-data',
+  title: '固定整数样本的样本方差与样本标准差',
+  subject: 'math',
+  stage: 'senior',
+  grade: '高中（模块与年级待教材映射）',
+  chapter: '概率与统计 · 样本数据离散程度',
+  formulaLatex: 's^2=\\frac{\\sum_{i=1}^{n}(x_i-\\bar{x})^2}{n-1},\\quad s=\\sqrt{s^2},\\quad n\\ge2',
+  summary: '对固定样本记录 [2,4,6]，先求样本均值 x̄=4，再将平方离差总和 8 除以 n−1=2，得到样本方差 s²=4 u²；开平方得到样本标准差 s=2 u。样本统计量用于估计更大总体的离散程度，不把样本误当成完整总体。',
+  variables: [
+    { symbol: 'n', name: '样本记录条数', unit: '条' },
+    { symbol: 'xᵢ', name: '第 i 条样本记录', unit: 'u' },
+    { symbol: 'x̄', name: '样本均值', unit: 'u' },
+    { symbol: 's²', name: '样本方差', unit: 'u²' },
+    { symbol: 's', name: '样本标准差', unit: 'u' },
+  ],
+  conditions: [
+    '只使用给定的固定整数样本记录；默认样本为 [2,4,6]、n=3，u 表示原记录单位，不进行随机抽样或随机模拟。',
+    '样本至少包含两条记录（n≥2）；样本均值为 x̄=(1/n)Σxᵢ。',
+    '样本方差按 s²=Σ(xᵢ−x̄)²/(n−1) 计算，样本标准差为 s=√s²；n−1 是样本方差的分母，不能替换成总体记录数 N。',
+    '默认样本 x=[2,4,6] 的 x̄=4，离差为 [−2,0,2]，平方离差为 [4,0,4]，总和为 8；所以 s²=8/(3−1)=4 u²，s=2 u。',
+    '样本方差用于估计较大总体的方差，不是有限样本所代表总体的精确方差；方差单位是 u²，标准差回到 u。',
+    '本专题不讨论总体方差重讲、概率分布方差、标准误、置信区间、推断检验、抽样模拟或其他离散程度指标；教材版本、模块与年级映射仍待核对。',
+  ],
+  derivation: [
+    '将固定样本记为 x₁=2、x₂=4、x₃=6，样本量 n=3。',
+    '计算样本均值：x̄=(2+4+6)/3=4。',
+    '逐项求样本值相对样本均值的离差：2−4=−2、4−4=0、6−4=2；平方后为 4、0、4。',
+    '平方离差总和为 4+0+4=8；样本方差按 n−1=2 作分母，因此 s²=8/2=4 u²。',
+    '样本标准差为 s=√4=2 u；开平方使离散程度重新使用原样本单位 u。',
+    '样本均值确定后，n 个离差的总和为 0，因此只有 n−1 个独立离差信息；样本方差使用 n−1 分母来估计总体方差。',
+  ],
+  parameters: [],
+  animationType: 'senior-sample-variance-standard-deviation-2d',
+  difficulty: '基础',
+  examples: [{
+    prompt: '固定样本为 [2,4,6]，以 u 为单位。计算样本方差 s² 与样本标准差 s。',
+    answer: 's²=4 u²，s=2 u',
+    explanation: '样本均值 x̄=4，平方离差和为 (2−4)²+(4−4)²+(6−4)²=8。样本量 n=3，所以样本方差为 8/(3−1)=4 u²，样本标准差为 √4=2 u。',
+  }],
+  exercises: [{
+    id: 'senior-sample-variance-standard-deviation-fixed-integer-data-1',
+    prompt: '给定固定样本 [1,2,3]，求样本方差 s² 与样本标准差 s。',
+    answer: 's²=1，s=1',
+    explanation: '样本均值 x̄=2，平方离差和为 1+0+1=2；n=3，故 s²=2/(3−1)=1，s=√1=1。',
+  }],
+  relatedTopics: ['primary-variance-standard-deviation-fixed-integer-data', 'senior-die-variance-standard-deviation'],
+  curriculumTags: ['概率与统计', '样本统计量', '样本方差', '样本标准差', 'n−1 分母', '固定整数样本'],
+  textbookVersions: ['普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对'],
+  sources: [
+    {
+      label: '教育部《普通高中课程方案和学科课程标准（2017年版2020年修订）》印发通知',
+      url: 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html',
+      note: '仅用于高中课程框架背景；不证明本专题的具体教材版本、模块或年级映射。',
+    },
+    {
+      label: 'OpenStax Introductory Statistics 2e · 2.7 Measures of the Spread of the Data',
+      url: 'https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data',
+      note: '核对样本标准差以 n−1 为分母、样本标准差是样本方差的平方根，以及样本/总体标准差的分母区别；[2,4,6] 的示例数值为项目独立计算，不声称为教材原例或中国教材映射。',
+    },
+  ],
+  reviewStatus: 'draft',
+  lastReviewed: null,
+};

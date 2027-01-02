@@ -93,6 +93,7 @@ export const AnimationTypeSchema = z.enum([
   'primary-interquartile-range-2d',
   'primary-mean-absolute-deviation-2d',
   'primary-variance-standard-deviation-2d',
+  'senior-sample-variance-standard-deviation-2d',
   'primary-pie-chart-2d',
   'rectangle-measure-2d',
   'triangle-area-2d',

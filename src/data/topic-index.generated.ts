@@ -2211,6 +2211,18 @@ export const topicIndex: TopicIndexEntry[] = [
     "searchText": "两枚公平六面骰点数和的方差与标准差 概率与统计 · 离散随机变量的方差与标准差 高中（模块与年级待教材映射） 在两枚相互独立公平六面骰的 36 个等可能有序结果上，按点数和 S 的理论分布逐项计算平方偏差贡献，得到 Var(S)=35/6≈5.833，标准差 σ_S=√(35/6)≈2.415。 \\operatorname{Var}(S)=\\sum_{s=2}^{12}(s-7)^2P(S=s)=\\frac{35}{6},\\quad \\sigma_S=\\sqrt{\\frac{35}{6}}\\approx2.415 math 普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对 D₁ 第一枚公平六面骰的点数 D₂ 第二枚公平六面骰的点数 S 两枚骰子的点数和 D₁+D₂ s 随机变量 S 的一个可能取值 Nₛ 点数和等于 s 的有序结果数 P(S=s) 点数和为 s 的理论概率 Var(S) 点数和的理论方差 σ_S 点数和的理论标准差 概率与统计 离散随机变量 方差 标准差 独立变量之和 两枚公平六面骰"
   },
   {
+    "id": "senior-sample-variance-standard-deviation-fixed-integer-data",
+    "title": "固定整数样本的样本方差与样本标准差",
+    "subject": "math",
+    "stage": "senior",
+    "grade": "高中（模块与年级待教材映射）",
+    "chapter": "概率与统计 · 样本数据离散程度",
+    "formulaLatex": "s^2=\\frac{\\sum_{i=1}^{n}(x_i-\\bar{x})^2}{n-1},\\quad s=\\sqrt{s^2},\\quad n\\ge2",
+    "summary": "对固定样本记录 [2,4,6]，先求样本均值 x̄=4，再将平方离差总和 8 除以 n−1=2，得到样本方差 s²=4 u²；开平方得到样本标准差 s=2 u。样本统计量用于估计更大总体的离散程度，不把样本误当成完整总体。",
+    "animationType": "senior-sample-variance-standard-deviation-2d",
+    "searchText": "固定整数样本的样本方差与样本标准差 概率与统计 · 样本数据离散程度 高中（模块与年级待教材映射） 对固定样本记录 [2,4,6]，先求样本均值 x̄=4，再将平方离差总和 8 除以 n−1=2，得到样本方差 s²=4 u²；开平方得到样本标准差 s=2 u。样本统计量用于估计更大总体的离散程度，不把样本误当成完整总体。 s^2=\\frac{\\sum_{i=1}^{n}(x_i-\\bar{x})^2}{n-1},\\quad s=\\sqrt{s^2},\\quad n\\ge2 math 普通高中数学课程标准（2017年版2020年修订）；具体教材版本与教学模块待核对 n 样本记录条数 xᵢ 第 i 条样本记录 x̄ 样本均值 s² 样本方差 s 样本标准差 概率与统计 样本统计量 样本方差 样本标准差 n−1 分母 固定整数样本"
+  },
+  {
     "id": "senior-horizontal-projectile",
     "title": "平抛运动（水平抛出）",
     "subject": "physics",
