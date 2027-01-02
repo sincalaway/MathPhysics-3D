@@ -3107,3 +3107,21 @@ Wrangler 提示工作树有既存未跟踪文件；部署的 `dist` 是从上述
 | `assets/index-BlrgU7Eq.css` | 225,742 B | `39b02e78f36880649138db3f1191cb8e4c3625f42de4230e5ce60c3e216b62e6` |
 | `assets/TopicPage-rUXG1YhX.js` | 105,065 B | `28d3ac229e76ef361064c8e105532f354cd0e4861f40ec75fe422a462f355abe` |
 | `assets/PrimaryStemAndLeafAnimation-Bgb98D0n.js` | 4,948 B | `cd96dc9ee26cc24c09226449435c9c8c913ca7597eba8134410ae5e0af9d610c` |
+
+## 小学数学：中位数专题发布归档（2027-01-01）
+
+**范围**：`primary-median-fixed-integer-data`，只对两组固定整数记录排序并讲解奇数条取唯一中央值、偶数条取两个中央值的算术平均；示例结果分别为 `M=8`、`M=6.5`。重复记录保留；不含众数、异常值、四分位数/箱线图、分组数据、总体推断或开放输入。方法参考 [OpenStax Introductory Statistics 2e §2.5](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data) 与 [OpenStax Prealgebra 2e §5.5](https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability)。
+
+**本地验证**：中位数模型、动画、登记与覆盖定向 Vitest **76/76**；完整 Vitest **469 个测试文件、2,991/2,991 项**通过。严格 TypeScript、**240** 项主题索引检查、`git diff --check` 与根路径 `VITE_BASE_PATH=/` Production 构建通过。专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **999/1,007**；8 项范围外失败为课程导航 5 项（首页、详情页目录键盘收起、320px目录面板、dark/light 320px各1项），混联电路公式窄屏 1 项，阶段七首页 320px 与 768px 各 1 项；全站 E2E 不记为通过。`dist` 共 **322** 个文件、**5,841,494 B**；构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与Production**：源码提交 `52db3692d5fb814a4ce8fd61767a8988bfc59e79` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 后与远端一致。Cloudflare Pages `mathphysics-3d` Production/main 部署 ID `f5950ca9-6d40-4e23-8fa5-cc370c605bd1`，来源提交 `52db369`，别名 `https://f5950ca9.mathphysics-3d.pages.dev`。正式域 `https://mathphysics-3d.pages.dev/#/topic/primary-median-fixed-integer-data` 与部署别名专题 Chromium 各 **3/3**，未见 console/pageerror。两域各 **322/322** 个 `dist` 文件 HTTP 200，响应长度与 SHA-256 逐项匹配，共 **644/644**；ZIP 与本地构建逐文件一致。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-median-fixed-integer-data.zip` 含 **322** 个文件、未压缩 **5,841,494 B**、ZIP **2,337,954 B**，SHA-256 `5ba79cef3c83c141940708eb4db07d9ef35f36ef5a8bdbc054bc277a474317c8`。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `e97509b472d1ca0851dfbd1f559d4a972b58dbc5202e9ac3d7a512b29b3e7503` |
+| `assets/index-bZdcGKit.js` | 650,989 B | `f5bee5d554986d228b1db10c8305e675bc1efb40d7d33f9c0019ca4b7d849323` |
+| `assets/index-DaVTuGV6.css` | 226,654 B | `2ddf7b5cfb8415f02cdfe27c870dfa056a07b248d3c88f2d3b4d94c7e4a8c216` |
+| `assets/TopicPage-BlWAv6p2.js` | 105,222 B | `7e8cdcf83923be493118be232c34ae64d54c11660fd7157706d91a63c7c35259` |
+| `assets/PrimaryMedianAnimation-C7ORU0im.js` | 4,516 B | `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2` |

@@ -2631,6 +2631,8 @@ Production 与归档：源码提交 `c05d8353cc15c81323b9bd81fad37a36e93f907b` �
 
 本地验收：中位数模型、动画、主题登记与覆盖定向 Vitest **76/76**；完整 Vitest **469 个测试文件、2,991/2,991**；严格 TypeScript、**240** 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过。专题根路径 Production-preview Chromium **3/3**；全站根路径 Production-preview Playwright **999/1,007**，8 项范围外失败为课程导航 5 项（首页、目录键盘收起、窄屏目录面板、dark/light 窄屏各 1 项）、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项；本专题 3 项均通过，全站 E2E 不记为通过。`dist` 共 **322** 个文件、**5,841,494 B**；专属动画块 `PrimaryMedianAnimation-C7ORU0im.js` **4,516 B**，SHA-256 `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2`。构建保留既有 Zod 注释提示及约 **891.51 kB** Cuboid 分块警告。
 
+**Production 与双域验收**：源码提交 `52db3692d5fb814a4ce8fd61767a8988bfc59e79` 已推送并 fetch 核对至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `f5950ca9-6d40-4e23-8fa5-cc370c605bd1`，来源提交 `52db369`，别名 `https://f5950ca9.mathphysics-3d.pages.dev`；正式域与部署别名的中位数专题 Chromium 各 **3/3**，未见 console/pageerror。正式域与别名各 **322/322** 个 `dist` 文件均为 HTTP 200，响应长度和 SHA-256 与本地逐文件一致，共 **644/644**。归档 ZIP `/workspace/mathphysics-fraction-next/dist-primary-median-fixed-integer-data.zip` 含 **322** 个文件、未压缩 **5,841,494 B**、ZIP **2,337,954 B**，SHA-256 `5ba79cef3c83c141940708eb4db07d9ef35f36ef5a8bdbc054bc277a474317c8`。
+
 ## 小学数学：茎叶图：按位分组并读取固定整数记录（2027-01-01）
 | ID | 主题 | 学段 | 状态 |
 | --- | --- | --- | --- |

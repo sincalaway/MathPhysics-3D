@@ -1875,5 +1875,5 @@ Production 验收：正式[主题页](https://mathphysics-3d.pages.dev/#/topic/j
 
 **本地验收**：模型、动画、主题登记和覆盖定向 Vitest **76/76**；全量 Vitest **469 个测试文件、2,991/2,991**；严格 TypeScript、240 项主题索引、根路径 Production 构建及 `git diff --check` 通过。专题根路径 Production-preview Chromium **3/3**。全站根路径 Production-preview Playwright **999/1,007**，8 项失败均在本专题之外：课程导航 5 项、混联电路公式窄屏 1 项、阶段七首页 320px/768px 各 1 项；因此全站 E2E 不记为通过。`dist` 共 **322** 个文件；专属动画块 **4,516 B**，SHA-256 `adad5696e9f7807eea7d709187f6cc865d8e56a74135adff0efff464476efee2`。主题状态保持 `draft`、`lastReviewed=null`。
 
-**Production 与双域验收**：待本批发布后补记。
-归档 ZIP 与关键资源 SHA-256：待本批发布后补记。
+**Production 与双域验收**：源码提交 `52db3692d5fb814a4ce8fd61767a8988bfc59e79` 已推送并 fetch 核对至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`。Cloudflare Pages `mathphysics-3d` Production/main 部署 `f5950ca9-6d40-4e23-8fa5-cc370c605bd1`，别名 `https://f5950ca9.mathphysics-3d.pages.dev`；正式域与部署别名的中位数专题 Chromium 各 **3/3**，未见 console/pageerror。两域各 **322/322** 个资源均 HTTP 200，响应长度和 SHA-256 与本地逐文件匹配，共 **644/644**。
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-primary-median-fixed-integer-data.zip` 含 **322** 个文件、未压缩 **5,841,494 B**、ZIP **2,337,954 B**，SHA-256 `5ba79cef3c83c141940708eb4db07d9ef35f36ef5a8bdbc054bc277a474317c8`；关键资源哈希见 `ROADMAP.md`。
