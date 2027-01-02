@@ -28,7 +28,7 @@ const officialNotice = 'https://www.moe.gov.cn/srcsite/A26/s8001/202006/t2020060
 
 describe('阶段四高中数学主题内容', () => {
   it('路线精选目录数量准确且不作全国统一年级映射', () => {
-    expect(seniorMathDirectory.firstSet).toHaveLength(52);
+    expect(seniorMathDirectory.firstSet).toHaveLength(53);
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的二项分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：三次独立公平抛硬币正面次数的理论期望值');
     expect(seniorMathDirectory.firstSet).toContain('概率：公平硬币首次正面等待时间的几何分布');
@@ -36,6 +36,7 @@ describe('阶段四高中数学主题内容', () => {
     expect(seniorMathDirectory.firstSet).toContain('概率：3 红 2 蓝无放回抽 2 球的超几何分布');
     expect(seniorMathDirectory.firstSet).toContain('概率：3 红 2 蓝无放回抽 2 球红球数的期望值');
     expect(seniorMathDirectory.firstSet).toContain('统计：固定整数样本的样本方差与样本标准差');
+    expect(seniorMathDirectory.firstSet).toContain('统计：固定整数样本的样本均值标准误估计');
     expect(seniorMathDirectory.firstSet).toEqual([
       '三角函数：单位圆表示',
       '数列：等差通项与前 n 项和',
@@ -89,14 +90,15 @@ describe('阶段四高中数学主题内容', () => {
       '概率：两枚公平六面骰点数和的期望值',
       '概率：两枚公平六面骰点数和的方差与标准差',
       '统计：固定整数样本的样本方差与样本标准差',
+      '统计：固定整数样本的样本均值标准误估计',
     ]);
     expect(seniorMathDirectory.note).toContain('不把主题绑定到全国统一的年级');
     expect(seniorMathDirectory.laterAreas[0]).toContain('已开始：椭圆离心率');
-    expect(seniorMathDirectory.laterAreas[1]).toContain('3 红 2 蓝无放回抽 2 球的超几何红球数分布');
+    expect(seniorMathDirectory.laterAreas[1]).toContain('固定整数样本的样本均值标准误估计');
   });
 
   it('高中数学记录保持草稿状态并覆盖课程或公式来源', () => {
-    expect(seniorMathTopics).toHaveLength(55);
+    expect(seniorMathTopics).toHaveLength(56);
     expect(seniorMathTopics.map((topic) => topic.id)).toEqual([
       'senior-unit-circle-trigonometry',
       'senior-arithmetic-sequence',
@@ -153,6 +155,7 @@ describe('阶段四高中数学主题内容', () => {
       'senior-two-fair-dice-sum-expected-value',
       'senior-two-fair-dice-sum-variance',
       'senior-sample-variance-standard-deviation-fixed-integer-data',
+      'senior-standard-error-fixed-integer-sample',
     ]);
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('geometric-sequence-2d');
     expect(seniorMathTopics.map((topic) => topic.animationType)).toContain('two-fair-coin-heads-variance-2d');
@@ -245,7 +248,7 @@ describe('阶段四高中数学主题内容', () => {
     ]));
     expect(geometric?.conditions.join(' ')).toContain('不覆盖级数、无穷和、概率几何分布、复数或连续自变量');
     expect(geometric?.sources.map((source) => source.url)).toContain('https://openstax.org/books/college-algebra-2e/pages/9-3-geometric-sequences');
-    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '48 cm³', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6', 's²=1，s=1']);
+    expect(seniorMathTopics.map((topic) => topic.exercises[0].answer)).toEqual(['1', '40', '162', '0.0625', '1', '2', '(−4,0)，(4,0)', '5/6', 'F=(0,2)，准线 y=8；D=(3,8)，PF=3，PD=6，PF/PD=1/2=e', '2', 'F=(0,4)，准线 y=1；PF=6，PD=3，PF/PD=2=e', '(−5,0)，(5,0)', '(0,5)', '端点 (−6,3)、(6,3)；长度 12', 'p=2，T=(8,−8)，切线 x+2y+8=0；代入后为 (y+8)²=0。', 'p=2，T=(8,−8)，法线 y−2x+24=0。', '−1,0,1', 't=0；切线 x=0，是顶点处竖直切线，不是水平线。', '4π cm³', '8π cm²', '12π cm³', '15π cm²', '36π cm³', '36π cm²', '24√3 cm³', '16√3 cm²', '96 cm²', '9 cm²', '48 cm³', '在底面上（z=0）', '1.5 cm', '6.5', '1/2', '1/2', '2/3', '1/4', '1/2', '1/4', '1/2', '1/8', '3/2', '3/4', '7/8', '1/8', '5/16', '3/10', '6/5', '9/25', '不是', '35/12', '1/9', '13/18', '7', '35/6', 's²=1，s=1', '3/√3 u=√3 u≈1.7321 u']);
   });
 
   it('标准抛物线通径专题推导两种正向标准位置并保持草稿状态', () => {

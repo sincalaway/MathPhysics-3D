@@ -2782,3 +2782,10 @@ Turnstile 继续留到内容批次全部完成后。
 | `senior-standard-error-fixed-integer-sample` | 固定整数样本的样本均值标准误估计 | 高中（模块与年级待教材映射） | `draft` |
 
 固定样本 `[2,4,6]` 中，`n=3`、`x̄=4`，此前样本方差专题得到 `s=2 u`；标准误估计为 `SÊ(x̄)=s/√n=2/√3 u≈1.1547 u`。公式依赖独立同分布抽样模型；这组固定记录不能证明抽样模型成立，也不提供重复抽样波动证据。滑条 `n=2…12` 只在固定 `s=2 u` 下比较公式值，不生成新样本。样本均值的抽样标准差 `σ/√n` 参考 [OpenStax Introductory Statistics 2e §7.1](https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages)，未知 `σ` 时用 `s/√n` 作估计参考 [OpenStax §8.2](https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution)；只引用公式，不扩展到 t 分布教学。排除抽样分布形状、中心极限定理、置信区间、检验、p 值及其他推断。教育部高中课程方案通知仅作课程框架背景，不据此断言具体教材、模块或年级映射。专题保持 `draft`、`lastReviewed=null`。
+
+
+**本批验收与发布归档（2027-01-01）**：模型、主题登记与五阶段动画定向 Vitest **93/93**；完整 Vitest **485 个测试文件、3,059/3,059 项通过**。严格 TypeScript、247 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,022/1,028**；6 项范围外失败为课程导航 320px 首页、目录面板、dark/light 各 1 项，混联电路公式 320px 页面溢出 1 项，以及阶段七首页 320px 溢出 1 项；全站 E2E 不记为通过。`dist` 共 331 个文件、5,928,705 B。
+
+**Production 双域验收**：源码提交 `da5010ea1adde85f76d74fc9e363de5715feceab` 已推送至授权公开 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对一致。Cloudflare Pages `mathphysics-3d` 部署 `ad8c1d3f-2c95-4eff-8b57-495de6ef0b45` 为 Production/main，来源 `da5010e`，别名 [ad8c1d3f.mathphysics-3d.pages.dev](https://ad8c1d3f.mathphysics-3d.pages.dev)。正式域专题 Chromium 与部署别名专题 Chromium 各 **3/3**；两域 331 个构建文件共 **662/662** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地 `dist`。
+
+归档 ZIP `/workspace/mathphysics-fraction-next/dist-senior-standard-error-fixed-integer-sample.zip` 含且仅含 331 个构建文件，未压缩 5,928,705 B、压缩 2,366,284 B，SHA-256 `a15d657c42b7603b3bb6555d001b148bac8af2be7f02be409b0ced159785ee2b`；文件集及逐文件内容与 `dist` 一致。Turnstile 继续留到内容批次完成后。

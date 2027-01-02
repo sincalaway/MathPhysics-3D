@@ -3244,3 +3244,24 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/SeniorSampleVarianceStandardDeviationAnimation-BdxHT3YZ.js` | 4,714 B | `b287e058bccfa971b41827e6407fabe3d9b21b2831c3da2fc9733c032e843984` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 高中数学：固定整数样本的样本均值标准误估计专题发布归档（2027-01-01）
+
+**范围**：`senior-standard-error-fixed-integer-sample`，仅以固定样本 `[2,4,6]` 示范 `n=3`、`x̄=4`、既有样本标准差 `s=2 u`，并估计 `SÊ(x̄)=s/√n=2/√3 u≈1.1547 u`。公式依赖独立同分布抽样模型；固定记录不能证明模型成立，也不提供重复抽样波动证据。滑条 `n=2…12` 仅在固定 `s=2 u` 下展示公式值，不生成新样本。只引用样本均值抽样标准差 `σ/√n` 与未知 `σ` 时 `s/√n` 的估计公式，不扩展至抽样分布形状、中心极限定理、t 分布教学、置信区间、检验、p 值或其他推断。公式参考 [OpenStax Introductory Statistics 2e §7.1](https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages) 与 [§8.2](https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution)；教育部高中课程方案通知仅作框架背景，不推断具体教材、模块或年级映射。专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：模型、专题登记和专属五阶段动画定向 Vitest **93/93**；完整 Vitest **485 个测试文件、3,059/3,059 项通过**。严格 TypeScript、**247** 条主题索引、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；专题 Chromium **3/3**。全站根路径 Production-preview E2E **1,022/1,028**；6 项范围外失败为课程导航 320px 首页、目录面板、dark/light 各 1 项，混联电路公式 320px 页面溢出 1 项，阶段七首页 320px 溢出 1 项；全站 E2E 不记为通过。`dist` 共 **331** 个文件、**5,928,705 B**；专属动画块 `assets/SeniorSampleMeanStandardErrorAnimation-DVrDaf70.js` **4,713 B**。构建保留既有 Zod 第三方注释提示及约 **891.51 kB** Cuboid 分块警告。
+
+**公开仓库与 Production**：源码提交 `da5010ea1adde85f76d74fc9e363de5715feceab` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 为 **Production/main**、来源提交 `da5010e`，部署 ID `ad8c1d3f-2c95-4eff-8b57-495de6ef0b45`，别名 [ad8c1d3f.mathphysics-3d.pages.dev](https://ad8c1d3f.mathphysics-3d.pages.dev)。[正式域专题页](https://mathphysics-3d.pages.dev/#/topic/senior-standard-error-fixed-integer-sample)与[本次部署别名专题页](https://ad8c1d3f.mathphysics-3d.pages.dev/#/topic/senior-standard-error-fixed-integer-sample) Chromium 各 **3/3**。正式域与别名全部 **331** 个 `dist` 文件各 **331/331**、共 **662/662** 次 GET 均 HTTP 200，响应长度和 SHA-256 逐项匹配本地构建；部署上传 258 个文件、复用 73 个缓存文件。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-senior-standard-error-fixed-integer-sample.zip` 含且仅含 **331** 个 `dist` 文件，未压缩 **5,928,705 B**、压缩 **2,366,284 B**，SHA-256 `a15d657c42b7603b3bb6555d001b148bac8af2be7f02be409b0ced159785ee2b`；ZIP 文件集和逐文件内容均与 `dist` 一致。
+
+| `dist` 资源 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 628 B | `bdef1e37755b92858aee1f5b17d04bb93c66369f37c95ee4a0248ff35ecb72e5` |
+| `assets/index-DznT_8HH.js` | 661,863 B | `3138a7705dfc5e09a30192d35a7c06638b5282aab99be6a038ee4439581a4fba` |
+| `assets/index-Cqjt5jxA.css` | 231,845 B | `39bfbf88f8e895bd1a9f689898c8577d539bf5f14707391e3d86491a8c2d58e8` |
+| `assets/TopicPage-DMACN8K7.js` | 106,695 B | `fe75d81e9bcb77d1b326e0f23c4e2d298c45b9d0296c61edc284da954e2df532` |
+| `assets/SeniorSampleMeanStandardErrorAnimation-DVrDaf70.js` | 4,713 B | `482723eaa95a654aa1fedf558b44fdb08466514f647b5837715b17b3d9003519` |
+
+Turnstile 继续留到所有内容批次完成后。
