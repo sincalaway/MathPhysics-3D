@@ -3381,3 +3381,24 @@ Turnstile 仍延后至所有内容批次完成后。
 | `assets/JuniorVerticalAnglesEqualAnimation-DNZorbwq.js` | 5,635 B | `e1de4b12c4c40f3db1ac437b3b3bb695790bbabdf60648c11b3c410bb8df8c12` |
 
 Turnstile 仍延后至所有内容批次完成后。
+
+
+## 初中数学：平行线被截线所截——内错角相等专题发布归档（2027-01-02）
+
+**范围**：新增 `junior-alternate-interior-angles-equal`，只研究两条不同的平行线 ℓ₁、ℓ₂ 被截线 t 所截于 P、Q；内错角 `∠APQ` 与 `∠PQR` 满足 `m(∠APQ)=m(∠PQR)`。滑块 θ=30°–150°只是数值示例，不扩展到逆命题、同位角、外错角、同旁内角互补或综合角追踪。来源为 [OpenStax Contemporary Mathematics §10.2 Angles](https://openstax.org/books/contemporary-mathematics/pages/10-2-angles)，不据此推断中国教材年级或版本映射；专题保持 `draft`、`lastReviewed=null`。
+
+**本地验收**：专题模型、动画及覆盖登记定向 Vitest **93/93**；完整 Vitest **3,129/3,129**。严格 TypeScript、**254** 条主题索引检查、`git diff --check` 与 `VITE_BASE_PATH=/` 根路径 Production 构建通过；本专题 Production-preview Chromium **3/3**。全站根路径 Production-preview E2E **1,033/1,049**（16 项失败），不记为全站通过；10 个旧专题失败规格单 worker 复核 **29/29**。课程导航、混联电路公式及阶段七首页的 36 项聚焦复测为 **29/36**；6 项范围外窄屏溢出可复现：课程导航 4 项（320px 首页、目录面板、dark/light）、混联电路公式 1 项（页面宽 327px）、阶段七首页 1 项（320px 页面宽 327px）。聚焦组另有一次课程目录键盘收起失败，单项复跑 **1/1** 通过，属于间歇现象。`dist` 共 **339** 个文件、**6,012,350 B**；专属动画块 `assets/JuniorAlternateInteriorAnglesEqualAnimation-DN5OfnqS.js` 为 **5,640 B**。
+
+**公开仓库与 Production**：源码提交 `6aa349044e173cbeeb5de6f0e5f00ab2a4730d16` 已推送至授权公开仓库 `sincalaway/MathPhysics-3D` 的 `main`，fetch 核对远端 SHA 一致。Cloudflare Pages `mathphysics-3d` 部署 `02bbe051-319d-4ae7-839d-fdcf99d31d50` 为 **Production/main**、来源提交 `6aa3490`，部署别名为 [02bbe051.mathphysics-3d.pages.dev](https://02bbe051.mathphysics-3d.pages.dev)。正式域 [mathphysics-3d.pages.dev](https://mathphysics-3d.pages.dev) 与本次部署别名专题 Chromium 各 **3/3**。两域全部 **339** 个 `dist` 文件各 **339/339**、共 **678/678** 次 GET 均 HTTP 200，响应长度与 SHA-256 逐项匹配本地构建；Wrangler 上传 **263** 个新文件、复用 **76** 个缓存文件。Production 发布的是根路径 `dist`。
+
+**归档 ZIP**：`/workspace/mathphysics-fraction-next/dist-junior-alternate-interior-angles-equal.zip` 含且仅含 **339** 个构建文件，未压缩 **6,012,350 B**、压缩 **2,396,835 B**，SHA-256 `d83c1fa8f58b268fabc9c1e7c31968d042c04ec73697a06c6ced01f7261dd996`；已逐文件核对 ZIP 与 `dist` 内容完全一致。
+
+| `dist` 资源 | 大小 | SHA-256（本地与正式域、部署别名一致） |
+| --- | ---: | --- |
+| `index.html` | 628 B | `ab7e73b362017403a48d153d7b562729a9c174e35a025a051bf543527d3b753c` |
+| `assets/index-mXs8I5HQ.js` | 671,647 B | `099ee7fb8adc6e8cde8e5b5e4107b0a2bbb3e1a5a94387854b51273fa0deb8d6` |
+| `assets/index-BF6SPO2s.css` | 238,953 B | `2910841ef09226459f98ccf795525c8706a676f61cd0f4e8ddf0960702aa1f5e` |
+| `assets/TopicPage-0Od7NFSZ.js` | 108,176 B | `669e79ba9c3538cc43c791093cb136539124f39c54e2c7a0404a3c244c2254e0` |
+| `assets/JuniorAlternateInteriorAnglesEqualAnimation-DN5OfnqS.js` | 5,640 B | `58da1d4ccf21b3c3794d19e49862f960d86cefd644ed4c9319621831d84ad190` |
+
+Turnstile 仍延后至所有内容批次完成后。
